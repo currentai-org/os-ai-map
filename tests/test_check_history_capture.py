@@ -2,9 +2,9 @@ import json
 
 from build import check_history_capture as C
 
-GITHUB = C.HistoryModel("currentai.history.github_artifact_state", "currentai.signal_github.artifact_state",
+GITHUB = C.HistoryModel("currentai.osaimap_history.github_artifact_state", "currentai.signal_github.artifact_state",
                         "fetched_at")
-TRIAL = C.HistoryModel("currentai.history.product_adoption", "currentai.observations.product_adoption_current",
+TRIAL = C.HistoryModel("currentai.osaimap_history.product_adoption", "currentai.observations.product_adoption_current",
                        "fetched_at", status="trial")
 
 
@@ -41,7 +41,7 @@ def test_an_empty_model_or_upstream_is_not_ok():
 
 def test_a_failed_reading_is_unreadable_and_never_ok():
     def broken(sql):
-        raise RuntimeError("Table currentai.history.github_artifact_state not found")
+        raise RuntimeError("Table currentai.osaimap_history.github_artifact_state not found")
     (finding,) = C.check((GITHUB,), query=broken)
     assert finding.outcome == C.UNREADABLE and "not found" in finding.detail
 
@@ -52,7 +52,7 @@ def test_trial_models_are_not_checked():
 
 def test_the_query_dates_the_upstream_by_the_same_column_as_the_model():
     sql = C.capture_query(GITHUB)
-    assert "max(observed_date) FROM currentai.history.github_artifact_state" in sql
+    assert "max(observed_date) FROM currentai.osaimap_history.github_artifact_state" in sql
     assert "max(CAST(fetched_at AS DATE)) FROM currentai.signal_github.artifact_state" in sql
 
 
@@ -64,7 +64,7 @@ def test_timestamps_compare_by_day():
 def test_every_history_table_lives_in_the_history_dataset_without_repeating_its_name():
     for model in C.HISTORY_MODELS:
         org, dataset, table = model.table.split(".")
-        assert (org, dataset) == ("currentai", "history")
+        assert (org, dataset) == ("currentai", "osaimap_history")
         assert "history" not in table
         assert model.status in ("scheduled", "trial")
 

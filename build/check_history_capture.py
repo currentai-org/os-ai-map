@@ -6,7 +6,7 @@ platform sends no notice when a scheduled model run fails or reads a stale upstr
 R-2026-11-28-d makes this check the notice: `.github/workflows/history-capture.yml` runs it Sunday
 and Wednesday at 10:00 UTC, and a failure opens an issue through `report-failure.yml`.
 
-What it compares. For each model in `currentai.history` (R-2026-11-28-a), the latest
+What it compares. For each model in `currentai.osaimap_history` (R-2026-11-28-a), the latest
 `observed_date` it holds against the latest sweep date its upstream holds, taken from the same
 upstream column the model dates its rows by (R-2026-11-28-c). It compares each model with its own
 upstream, never with the calendar, so:
@@ -53,21 +53,21 @@ class HistoryModel:
 
 #: The production history models. Each table name is its upstream's dataset (without `signal_`)
 #: and table, per the naming rules in docs/architecture/data-architecture.md 11.1a: the dataset is
-#: `history`, so the table does not repeat it.
+#: `osaimap_history`, so the table does not repeat its name.
 HISTORY_MODELS: tuple[HistoryModel, ...] = (
-    HistoryModel("currentai.history.github_artifact_state", "currentai.signal_github.artifact_state", "fetched_at"),
-    HistoryModel("currentai.history.packages_package_metadata", "currentai.signal_packages.package_metadata",
+    HistoryModel("currentai.osaimap_history.github_artifact_state", "currentai.signal_github.artifact_state", "fetched_at"),
+    HistoryModel("currentai.osaimap_history.packages_package_metadata", "currentai.signal_packages.package_metadata",
                  "fetched_at"),
-    HistoryModel("currentai.history.huggingface_artifact_state", "currentai.signal_huggingface.artifact_state",
+    HistoryModel("currentai.osaimap_history.huggingface_artifact_state", "currentai.signal_huggingface.artifact_state",
                  "fetched_at"),
-    HistoryModel("currentai.history.goodailist_repo_catalog", "currentai.signal_goodailist.repo_catalog",
+    HistoryModel("currentai.osaimap_history.goodailist_repo_catalog", "currentai.signal_goodailist.repo_catalog",
                  "source_updated_at"),
-    HistoryModel("currentai.history.openrouter_models", "currentai.signal_openrouter.models", "fetched_at"),
-    HistoryModel("currentai.history.hfhub_model_universe", "currentai.signal_hfhub.model_universe", "fetched_at"),
-    HistoryModel("currentai.history.identity_candidates", "currentai.identity.candidates", "first_seen",
+    HistoryModel("currentai.osaimap_history.openrouter_models", "currentai.signal_openrouter.models", "fetched_at"),
+    HistoryModel("currentai.osaimap_history.hfhub_model_universe", "currentai.signal_hfhub.model_universe", "fetched_at"),
+    HistoryModel("currentai.osaimap_history.identity_candidates", "currentai.identity.candidates", "first_seen",
                  status="trial"),
     # The capture-date column is settled by the R-2026-11-28-f trial.
-    HistoryModel("currentai.history.product_adoption", "currentai.observations.product_adoption_current",
+    HistoryModel("currentai.osaimap_history.product_adoption", "currentai.observations.product_adoption_current",
                  "fetched_at", status="trial"),
 )
 

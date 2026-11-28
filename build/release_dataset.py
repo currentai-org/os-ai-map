@@ -24,7 +24,7 @@ it from its start and loses those rows for good.
   and no flag turns that off. A revision that changes the model's kind, unique key, time column
   or partition grain is refused. A re-lock (`--refresh`) of such a model is refused, because it
   cannot carry `forwardsOnly`.
-- Checked here, for the `history` dataset only (R-2026-11-28-a, -g): every model it releases is
+- Checked here, for the `osaimap_history` dataset only (R-2026-11-28-a, -g): every model it releases is
   of a kind that keeps rows and keys on `observed_date`, at `stage` and again at `commit`. This
   covers a first release and a revision that would turn a history model into a rebuild, which the
   checks above cannot see because they read the released kind.
@@ -90,7 +90,7 @@ ROW_KEY_OPTIONS = ("uniqueKeyColumns", "timeColumn", "partitionGrain")
 CHECK_DONE = frozenset({"SUCCESS", "FAILED", "CANCELED"})
 # The production dataset that holds only observation-history models (R-2026-11-28-a), and the
 # column every one of them keys on: the upstream sweep's date (R-2026-11-28-c).
-HISTORY_DATASET = "history"
+HISTORY_DATASET = "osaimap_history"
 HISTORY_DATE_COLUMN = "observed_date"
 # A commit runs the dataset check once more before it releases. For an 18-model dataset that took
 # longer than the 60 seconds a read is given, and the commit completed after the client gave up.
@@ -140,7 +140,7 @@ def history_dataset_problems(dataset: str, releasing: list[tuple[str, dict | Non
     """Why releasing these revisions into the history dataset would break R-2026-11-28-g.
 
     `releasing` pairs each model's name with the revision it would release, or None when that
-    revision cannot be read. Every model in `currentai.history` keeps history, so each revision
+    revision cannot be read. Every model in `currentai.osaimap_history` keeps history, so each revision
     must be of a kind that keeps rows and must key on the sweep date. A model that was never
     released is checked too: `keeps_history` reads the released kind, so it does not cover a
     first release or a revision that turns a history model into a rebuild. Empty for any other

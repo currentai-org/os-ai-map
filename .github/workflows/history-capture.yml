@@ -2,13 +2,13 @@
 #
 # Each upstream keeps one sweep and replaces it every Sunday, so a week a history model misses is
 # lost for good once the next sweep runs, and the platform sends no notice when a scheduled model
-# run fails or reads a stale upstream. This compares each model in currentai.history with its own
+# run fails or reads a stale upstream. This compares each model in currentai.osaimap_history with its own
 # upstream and fails when one is behind; report-failure.yml turns the failure into an issue.
 # Sunday 10:00 catches a miss two hours after the 08:00 history run; Wednesday 10:00 is the
 # reminder, with four days left to re-run before the week is lost. See
 # build/check_history_capture.py.
 #
-# Switched on by the repository variable HISTORY_CAPTURE_CHECK=on, once currentai.history exists.
+# Switched on by the repository variable HISTORY_CAPTURE_CHECK=on, once currentai.osaimap_history exists.
 # Until then the job is skipped.
 name: history-capture
 on:
