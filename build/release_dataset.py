@@ -24,6 +24,10 @@ it from its start and loses those rows for good.
   and no flag turns that off. A revision that changes the model's kind, unique key, time column
   or partition grain is refused. A re-lock (`--refresh`) of such a model is refused, because it
   cannot carry `forwardsOnly`.
+- Checked here, for the `history` dataset only (R-2026-11-28-a, -g): every model it releases is
+  of a kind that keeps rows and keys on `observed_date`, at `stage` and again at `commit`. This
+  covers a first release and a revision that would turn a history model into a rebuild, which the
+  checks above cannot see because they read the released kind.
 - Checked here, once the platform has resolved the candidate: a stored column the candidate
   removes or retypes. An unreleased revision has no schema to compare, so this cannot be seen
   before staging. `stage` then exits nonzero, `status` prints it, and `commit` refuses the
@@ -84,6 +88,10 @@ RECOMPUTED_KINDS = frozenset({"FULL", "VIEW"})
 # Kind options that decide which stored row a new row replaces. Changing one recomputes the model.
 ROW_KEY_OPTIONS = ("uniqueKeyColumns", "timeColumn", "partitionGrain")
 CHECK_DONE = frozenset({"SUCCESS", "FAILED", "CANCELED"})
+# The production dataset that holds only observation-history models (R-2026-11-28-a), and the
+# column every one of them keys on: the upstream sweep's date (R-2026-11-28-c).
+HISTORY_DATASET = "history"
+HISTORY_DATE_COLUMN = "observed_date"
 # A commit runs the dataset check once more before it releases. For an 18-model dataset that took
 # longer than the 60 seconds a read is given, and the commit completed after the client gave up.
 MUTATION_TIMEOUT = 600.0
@@ -126,6 +134,45 @@ def recompute_reasons(model: dict, revision: dict) -> list[str]:
         if old.get(option) != new.get(option):
             reasons.append(f"{option} changes from {old.get(option)!r} to {new.get(option)!r}")
     return reasons
+
+
+def history_dataset_problems(dataset: str, releasing: list[tuple[str, dict | None]]) -> list[str]:
+    """Why releasing these revisions into the history dataset would break R-2026-11-28-g.
+
+    `releasing` pairs each model's name with the revision it would release, or None when that
+    revision cannot be read. Every model in `currentai.history` keeps history, so each revision
+    must be of a kind that keeps rows and must key on the sweep date. A model that was never
+    released is checked too: `keeps_history` reads the released kind, so it does not cover a
+    first release or a revision that turns a history model into a rebuild. Empty for any other
+    dataset.
+    """
+    if dataset != HISTORY_DATASET:
+        return []
+    problems = []
+    for name, revision in sorted(releasing, key=lambda pair: pair[0]):
+        if revision is None:
+            problems.append(f"{name}: the revision it releases cannot be read, so it cannot be shown to keep history")
+            continue
+        if revision["kind"] in RECOMPUTED_KINDS:
+            problems.append(f"{name}: {revision['kind']} rebuilds on every run, and every model in "
+                            f"{HISTORY_DATASET} must keep its rows")
+        key = (revision.get("kindOptions") or {}).get("uniqueKeyColumns") or []
+        if HISTORY_DATE_COLUMN not in key:
+            problems.append(f"{name}: its unique key {key} does not include {HISTORY_DATE_COLUMN}, so a new "
+                            "sweep would overwrite the last one instead of adding a date")
+    return problems
+
+
+def candidate_revisions(candidate: dict, models: list[dict]) -> list[tuple[str, dict | None]]:
+    """Each model the candidate releases, with that revision as the models list reports it."""
+    by_id = {model["id"]: model for model in models}
+    out: list[tuple[str, dict | None]] = []
+    for entry in candidate["revisions"]:
+        model = by_id.get(entry["dataModel"]["id"]) or {}
+        known = [model.get("latestRevision"), (model.get("latestRelease") or {}).get("revision")]
+        out.append((entry["dataModel"]["name"],
+                    next((r for r in known if r and r["id"] == entry["revision"]["id"]), None)))
+    return out
 
 
 def stage_entries(models: list[dict], selected: dict[str, str | None],
@@ -509,6 +556,9 @@ def main(argv: list[str] | None = None, platform=None) -> int:
         selected = {name: (revision or None) for name, _, revision in (m.partition("=") for m in args.model)}
         models = platform.models(dataset_id)
         entries, problems = stage_entries(models, selected, _added_columns(args.added_column))
+        by_name = {model["name"]: model for model in models}
+        problems += history_dataset_problems(
+            args.dataset, [(name, (by_name.get(name) or {}).get("latestRevision")) for name in selected])
         refresh, refresh_problems = refresh_ids(models, args.refresh)
         problems += refresh_problems
         if problems:
@@ -548,8 +598,9 @@ def main(argv: list[str] | None = None, platform=None) -> int:
     if not problems:
         models = platform.models(dataset_id)
         record = json.loads(args.stage_record.read_text()) if args.stage_record else None
-        problems = history_schema_problems(pending, models) + record_problems(
-            record, pending, models, args.dataset, args.digest)
+        problems = (history_dataset_problems(args.dataset, candidate_revisions(pending, models))
+                    + history_schema_problems(pending, models)
+                    + record_problems(record, pending, models, args.dataset, args.digest))
     if problems:
         print("not committed:", file=sys.stderr)
         for problem in problems:
