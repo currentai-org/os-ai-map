@@ -45,7 +45,7 @@ No warehouse model or agent may silently replace an accepted assessment in `sour
 - Capability is recorded and mirrored but not recomputed.
 - `currentai.catalog` and the other peripheral OSO pipelines are out of scope (ADR-003): they model the OSO organization, not the Gap Map's data system, so they were externalized — frozen under platform ownership and removed from this repo's inventory and publisher.
 - External measurements generally expose current state rather than a durable observation history.
-- OSO supports incremental models, but no observation-history model is in production: ruling R-2026-11-21-g keeps them in a scratch dataset until their review ([`operations/history-models-review.md`](../operations/history-models-review.md)) is accepted. Until then the current normalized state stays a preserved timestamped snapshot rather than being mislabeled as an append-only history.
+- OSO supports incremental models, and the production design for observation history is ruled (R-2026-11-28-a to -g, §4.6), but `currentai.osaimap_history` does not exist yet: the history models still run in a scratch dataset. Until it does, the current normalized state stays a preserved timestamped snapshot rather than being mislabeled as an append-only history.
 - Platform model source is mirrored read-only under `warehouse/models/<dataset>/`; those mirrors are **dependency contracts in `warehouse/dependencies.yaml`**, each carrying a `mirror:` block, with no exception — `mirror_ownership_violations` compares the file's `PLATFORM MIRROR (read-only)` banner against both manifests and fails either way round. The platform remains authoritative for the deployed models; a mirror binds provenance, not ownership.
 - Dataset scheduling, model throttles, GitHub Actions schedules, and manual operations coexist. A configured cron is not treated as proof that a scheduled run fired; `last_observed_trigger` in `assets.yaml` records what actually did, and `build/assets.py` derives which schedules remain unobserved.
 - Some tracked assets have no reviewed in-repo consumer. The set is derived, not listed here: `build/assets.py::no_reviewed_consumers()`.
@@ -101,12 +101,12 @@ Measurements do not belong in either namespace. They belong in source-specific s
 
 Append-only observation history is the target contract. A new collection run should append a new observation rather than overwrite the prior one.
 
-**Current state:** OSO supports incremental models (by unique key and by time range), and history models run in a scratch dataset. Until ruling R-2026-11-21-g's review approves one as a production dataset, do not pretend that a full-refresh model is append-only, and do not build a brittle simulation from an ever-growing list of hardcoded snapshots. The interim implementation must:
+**Current state:** OSO supports incremental models (by unique key and by time range). The production history dataset is designed (§4.6) and not yet created; the history models still run in a scratch dataset. Until `currentai.osaimap_history` exists, do not pretend that a full-refresh model is append-only, and do not build a brittle simulation from an ever-growing list of hardcoded snapshots. The interim implementation must:
 
 1. publish a normalized full-refresh current-state model;
 2. preserve the current data as the first immutable, UTC-timestamped baseline snapshot;
 3. carry stable observation IDs and the time fields required by the eventual history table;
-4. move to an incremental history model once the review approves one for production.
+4. move to the incremental history model in `currentai.osaimap_history` (§4.6) once it exists.
 
 The baseline snapshot is the seed for the future incremental table. Later full-refresh executions must not overwrite or relabel that baseline.
 
@@ -422,7 +422,7 @@ Use three distinct objects so current state is never mislabeled as history:
 - `observations.source_runs` — the run contract described below. Required from day one; a read-only control-plane snapshot (Option B);
 - `observations.product_adoption_current` — a full-refresh normalized model holding the current source state (the latest normalized values). It cannot filter or attribute those values by run, since the warehouse carries no row-to-run binding, so it makes no completeness claim; see the source_runs rules below;
 - `observations.product_adoption_baseline` — the immutable first snapshot, backed by frozen bytes rather than a query. **Captured 2026-08-24T22:27:44Z** from the deployed `product_adoption_current` state, in Phase 2 and not deferred to Phase 2B: 654 rows over 392 products, file digest `84e0d574…a569`, content digest `3a942c39…9a9b`. §18 requires one preserved baseline snapshot for the whole temporary full-refresh period, and precisely because `product_adoption_current` is full-refresh (every run overwrites), those bytes would not have survived the next run had they not been frozen deliberately; waiting for 2B would have meant the first snapshot never existed. It anchors the future append-only history but did not wait for it. The capture records honestly that `source_run_id` is NULL for every one of the 654 rows and that no authoritative row-to-run binding exists in the warehouse; no run id is inferred from timestamps or from `source_runs`. It is immutable from here — later full-refresh executions must not overwrite or relabel it;
-- `observations.product_adoption` — the target incremental history table, created once a history model is approved for production (R-2026-11-21-g).
+- `osaimap_history.product_adoption` — the target incremental history table, in the history dataset rather than here (§4.6, R-2026-11-28-a), re-keyed on observation id plus capture date and released after its scratch trial (R-2026-11-28-f).
 
 #### The baseline is bytes, not a query
 
@@ -557,9 +557,11 @@ Rules:
 
 Reconciliation may proceed against `product_adoption_current`; it does not need to wait for incremental support. Historical trend claims must wait.
 
-#### `observations.product_adoption`
+#### `osaimap_history.product_adoption`
 
-Observations are ARTIFACT-level. Product-level measurement is a separate, deterministic
+The adoption history lives in the history dataset (§4.6, R-2026-11-28-a), keyed on observation id
+plus capture date (R-2026-11-28-f); what it holds is specified here, beside the observations it
+records. Observations are ARTIFACT-level. Product-level measurement is a separate, deterministic
 aggregation published in `evaluation`, not something reconciliation rediscovers.
 
 The distinction matters because a product routinely declares several GitHub repositories or
@@ -662,7 +664,7 @@ observation identity:
 (product_slug, artifact_kind, artifact_id, channel, metric_type, measurement_window_days)
 ```
 
-It holds the current source state and cannot filter or attribute observations by run: an unbound `SUCCESS` in `source_runs` stays `source_unavailable` for a warehouse-side reconciliation, not a validated current observation. It carries no row-to-run attribution. A repo-side reader combines the read-time binding in `build/read_binding.py` with the per-dataset run status in `source_runs` when it needs to treat a value as current. It begins as a full-refresh model; after the incremental history table exists, replace its implementation with a view over `observations.product_adoption` without changing the consumer-facing name or schema.
+It holds the current source state and cannot filter or attribute observations by run: an unbound `SUCCESS` in `source_runs` stays `source_unavailable` for a warehouse-side reconciliation, not a validated current observation. It carries no row-to-run attribution. A repo-side reader combines the read-time binding in `build/read_binding.py` with the per-dataset run status in `source_runs` when it needs to treat a value as current. It begins as a full-refresh model; after the incremental history table exists, replace its implementation with a view over `osaimap_history.product_adoption` without changing the consumer-facing name or schema.
 
 The view must use explicit ordering and tie-breaking. It must not use an unordered `MAX()` reduction that can combine fields from different rows.
 
@@ -1137,6 +1139,55 @@ Future release tables may include:
 
 Until consumers migrate, `registry.product_scores`, the generated JSON payload, and notebooks remain supported outputs.
 
+### 4.6 `currentai.osaimap_history`
+
+Purpose: observation history. One dataset holds every history model and nothing else, apart from
+the feeds the models read, so a feed's release can never recompute one (R-2026-11-28-a). Like the
+rest of observation history it is platform-owned (AD-2): the repository holds read-only mirrors
+and contracts for the models, and owns the rules below and the tools that enforce them.
+
+**What a history model is.** Each upstream feed is full-refresh and keeps only its latest sweep. A
+history model is incremental by unique key: it selects that sweep and adds `observed_date`, the
+date of the upstream's own sweep time, never the job's clock (R-2026-11-28-c). Its unique key is
+the upstream's natural key plus `observed_date`, so a run after a new sweep adds one row per key
+for the new date, a second run over the same sweep adds nothing, and earlier dates are never
+touched.
+
+**Names.** The dataset is `osaimap_history`, so a table does not repeat its name (11.1a rule 1): each table is
+named for its upstream's dataset, without `signal_`, and table, as in
+`osaimap_history.github_artifact_state`. The adoption history keeps the name the architecture already gave
+it, `osaimap_history.product_adoption` (11.1a rule 4). The list of models, with each one's upstream and
+sweep column, is `HISTORY_MODELS` in `build/check_history_capture.py`.
+
+**Schedule.** Every history model runs weekly, Sunday 08:00 UTC, after the last upstream sweep
+(R-2026-11-28-c). A failed run can be repeated at any time before the upstream's next sweep.
+
+**A missed week.** It cannot be recovered once the upstream sweeps again, and the platform sends no
+notice. `.github/workflows/history-capture.yml` runs `build.check_history_capture` Sunday and
+Wednesday at 10:00 UTC. It fails when a model's latest `observed_date` is behind its own
+upstream's latest sweep, so a run that succeeded over a stale upstream is caught and a late
+upstream is not reported as a history failure; the failure opens an issue through
+`report-failure.yml` (R-2026-11-28-d). A lost week is recorded as a missing date, never back-filled
+from a later sweep.
+
+**Releases and schema changes** (R-2026-11-28-g, building on R-2026-11-08-s). A history model is
+released only through `build/release_dataset.py`. The tool stages it forwards-only, and for the
+`osaimap_history` dataset it refuses any model that is not incremental or does not key on `observed_date`,
+including a first release. Removing or retyping a column, or changing a model's kind or unique key,
+is forbidden, and stays forbidden when the platform fixes OSO-8315; an exception needs its own
+ruling, an explicit migration and a verified export. An added column keeps existing rows and their
+meanings. `tests/test_release_dataset.py` enforces what the tool refuses.
+
+**Entering production.** The six models reviewed in
+[`operations/history-models-review.md`](../operations/history-models-review.md) are created here
+empty; the scratch dates are not copied in. `osaimap_history.identity_candidates` and
+`osaimap_history.product_adoption` first run in scratch over two sweeps and are reviewed the same way, and
+each is scheduled only if its review passes (R-2026-11-28-e, -f). The scratch dataset's two dates
+are exported, with the revision ids that wrote them, and the export is checked; scratch is retired
+only after this dataset has captured its first clean week and both trials are finished
+(R-2026-11-28-b). The pull request that creates the dataset adds the models' mirrors and contracts
+(11.7) and makes `build/check_history_capture.py` an audit root, whose reads then need them.
+
 ## 5. Target DAGs
 
 Do not implement one giant workflow. Implement three connected DAGs with different triggers and failure behavior.
@@ -1186,7 +1237,7 @@ external API/source
 
 Signal refresh does not write accepted scores. It may open a review PR containing explicit proposed changes after all packet-binding and evidence requirements pass.
 
-Until a history model is approved for production, the historical append step is skipped after the immutable baseline is captured. The full-refresh current-state model and reconciliation still run.
+Until `currentai.osaimap_history` (§4.6) exists, the historical append step is skipped after the immutable baseline is captured. The full-refresh current-state model and reconciliation still run.
 
 ### 5.3 Evidence and freshness DAG
 
@@ -1365,7 +1416,7 @@ For each table record:
 Migration rules:
 
 - Move curated identity and membership into `registry`.
-- Move measurement history into `observations` or its source-specific signal dataset.
+- Move measurement history into `osaimap_history` (§4.6), apart from the feeds it reads (R-2026-11-28-a).
 - Keep genuine discovered inventory in `catalog`.
 - Name external third-party maps explicitly; do not let them resemble Gap Map outputs.
 - Prefix frozen tables or move them to a historical namespace.
@@ -1407,8 +1458,8 @@ warehouse/
     observations/
       source_runs                        run contract; a Python control-plane snapshot now
                                          (build/snapshot_source_runs.py); no live emitter is planned
-      product_adoption.sql               incremental history — Phase 2B, pending review (R-2026-11-21-g)
-      product_adoption_current.sql       full-refresh now, a view over history later
+      product_adoption_current.sql       full-refresh now, a view over osaimap_history.product_adoption later
+    history/                             mirrors of the history models (§4.6), claimed by contracts once the dataset exists
     evaluation/
       product_adoption_measurements.sql  artifact observations -> product-level bands
       adoption_reconciliation.sql
@@ -1514,7 +1565,7 @@ recorded in 11.6, never a silent rename.
    correct when the tables implement a common interface and a compatible grain — the namespace
    is what distinguishes them. `signal_github.artifact_state` and
    `signal_huggingface.artifact_state` are the same concept per source, and
-   `signal_*.product_adoption` alongside `observations.product_adoption` are the same shape at
+   `signal_*.product_adoption` alongside `osaimap_history.product_adoption` are the same shape at
    different stages. All are fine.
    What is forbidden is the same name over DIFFERENT data, where a mistyped namespace returns
    plausible wrong numbers in silence. `registry.product_scores` stays as the front-end

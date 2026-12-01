@@ -88,6 +88,7 @@ state. What enforces it, and where:
 | A change of kind, unique key, time column or partition grain is refused | this tool | before staging |
 | `--refresh` of a history model is refused, since a re-lock cannot carry `forwardsOnly` | this tool | before staging |
 | A stored column the candidate removes or retypes is refused | this tool, comparing the released storage schema with the candidate's | after the check resolves the candidate: `stage` exits 1, `status` prints it, `commit` refuses |
+| In the `osaimap_history` dataset, every model is incremental and keys on `observed_date`, a first release included (R-2026-11-28-g) | this tool | at `stage`, and again at `commit` |
 | A history model in the candidate was sent `forwardsOnly` by the stage that was checked | this tool, from the stage record | at commit: `--stage-record` is required and must name the dataset, the candidate, its latest check and the reviewed digest, and stage exactly the revisions the candidate releases |
 | An added column needs a declared default (`--added-column MODEL.COLUMN[=VALUE]`) | the platform's check | observed 2026-11-21 on a scratch dataset: the check failed without one and passed with one |
 

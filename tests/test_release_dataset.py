@@ -426,3 +426,51 @@ def test_a_relocked_model_in_the_candidate_is_accounted_for_by_the_record():
         R.record_problems(R.stage_record("obs", candidate, payload), candidate, models, "obs", digest))
     relock = dict(payload, refreshUpstream=["m-b"])
     assert R.record_problems(R.stage_record("obs", candidate, relock), candidate, models, "obs", digest) == []
+
+
+# --- R-2026-11-28-g: every model in the history dataset keeps rows and keys on the sweep date ----------
+
+
+def test_a_first_release_into_history_must_key_on_the_sweep_date():
+    keyed = _revision("r1", **HISTORY)
+    unkeyed = _revision("r1", kind="INCREMENTAL_BY_UNIQUE_KEY", uniqueKeyColumns=["observation_id"])
+    assert R.history_dataset_problems("osaimap_history", [("a", keyed)]) == []
+    (problem,) = R.history_dataset_problems("osaimap_history", [("b", unkeyed)])
+    assert "does not include observed_date" in problem
+
+
+def test_a_rebuild_kind_is_refused_in_history_and_nowhere_else():
+    full = _revision("r1")
+    problems = R.history_dataset_problems("osaimap_history", [("a", full)])
+    assert any("FULL rebuilds on every run" in p for p in problems)
+    assert R.history_dataset_problems("scores", [("a", full)]) == []
+
+
+def test_a_revision_that_cannot_be_read_is_not_released_into_history():
+    (problem,) = R.history_dataset_problems("osaimap_history", [("a", None)])
+    assert "cannot be read" in problem
+
+
+def test_stage_refuses_a_never_released_rebuild_in_history(capsys, tmp_path):
+    # keeps_history reads the released kind, so it cannot see this model; the dataset rule does.
+    platform = FakePlatform([_model("a", _revision("r1"))])
+    assert R.main(["stage", "osaimap_history", "--model", "a", "--records-dir", str(tmp_path)], platform=platform) == 2
+    assert platform.mutations == []
+    assert "FULL rebuilds on every run" in capsys.readouterr().err
+
+
+def test_commit_refuses_a_history_candidate_whose_revision_turns_into_a_rebuild(capsys, tmp_path):
+    models = [_model("h", _revision("r2", number=2), released=_revision("r1", **HISTORY))]
+    pending = _candidate(revisions=(("h", "r2", "AUTHOR"),))
+    platform = FakePlatform(models, pending)
+    assert R.main(["commit", "osaimap_history", "--candidate", "c1", "--digest", R.candidate_digest(pending)],
+                  platform=platform) == 2
+    assert platform.mutations == []
+    assert "FULL rebuilds on every run" in capsys.readouterr().err
+
+
+def test_candidate_revisions_reads_the_staged_revision_or_reports_it_unreadable():
+    models = [_model("h", _revision("r2", **HISTORY), released=_revision("r1", **HISTORY))]
+    assert R.candidate_revisions(_candidate(revisions=(("h", "r2", "AUTHOR"),)), models)[0][1]["id"] == "r2"
+    assert R.candidate_revisions(_candidate(revisions=(("h", "r1", "AUTHOR"),)), models)[0][1]["id"] == "r1"
+    assert R.candidate_revisions(_candidate(revisions=(("h", "r9", "AUTHOR"),)), models)[0][1] is None

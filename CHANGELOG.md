@@ -18,6 +18,9 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- A twice-weekly check that every observation-history model holds its upstream's latest sweep, and a
+  release-tool refusal of any model in the history dataset that does not keep rows by sweep date
+  (R-2026-11-28-d, -g).
 - The proposals bridge: a daily workflow that reads platform proposals, re-derives each change with
   the repository's own tooling, and keeps one labeled pull request per kind, starting with openness
   re-dates (R-2026-11-21-f).

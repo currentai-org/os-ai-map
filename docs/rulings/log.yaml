@@ -5085,3 +5085,154 @@ rulings:
     executor: agent
     lands_in: [docs/operations/deploy-models.md]
     applied_in: []
+
+  - id: R-2026-11-28-a
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-21-g]
+    question: >-
+      Where do the observation-history models live in production?
+    ruling: >-
+      In one new production dataset, currentai.osaimap_history, holding only history models and kept
+      apart from the feeds they read.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-b
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-21-g, R-2026-11-21-j]
+    question: >-
+      What happens to the two observation dates the scratch history models hold, and when is the
+      scratch dataset retired?
+    ruling: >-
+      Export the scratch dates first, with the revision ids that wrote them, and check the export.
+      Production starts empty. Retire scratch only after production has captured its first clean
+      week and the trials in R-2026-11-28-e and R-2026-11-28-f are finished.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-c
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121"]
+    question: >-
+      When do the history models run?
+    ruling: >-
+      Weekly, every history model at Sunday 08:00 UTC. observed_date must come from the upstream's
+      sweep time, never from the job's own clock.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-d
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121"]
+    question: >-
+      How does a missed week reach a person, given that the platform sends no failure notice and a
+      week not captured before the next sweep is lost?
+    ruling: >-
+      A repository workflow runs Sunday and Wednesday at 10:00 UTC and fails when any history
+      model's latest captured date is behind its upstream's latest sweep; a successful run alone
+      does not count. A failure opens an issue through report-failure.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-e
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-21-g]
+    question: >-
+      identity_candidates_history was never released. How does it reach production?
+    ruling: >-
+      Release it in scratch, run it over two sweeps, and review it as the other history models were
+      reviewed. It is scheduled only if that review passes.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-f
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", "#352", R-2026-11-21-g]
+    question: >-
+      product_adoption_history keys on observation_id alone, so a changed value under the same id
+      overwrites the earlier one. Is it re-keyed, dropped, or checked first?
+    ruling: >-
+      Re-key it on observation id plus capture date before release, without waiting on a check of
+      how observation ids behave. It goes through the same scratch trial as identity candidates,
+      and the trial records how observation ids behave.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-g
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-08-s, OSO-8315]
+    question: >-
+      What schema changes may a history model receive, and how is it released?
+    ruling: >-
+      History models are released only through build/release_dataset.py, forwards-only. Removing
+      or retyping a column, or changing a model's kind or unique key, stays forbidden, including
+      after OSO-8315 is fixed. Any exception needs its own ruling, an explicit migration and a
+      verified export. An added column must keep existing rows and their meanings. A test enforces
+      the rule.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md, docs/operations/deploy-models.md]
+    applied_in: []
+
+  - id: R-2026-11-28-h
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-21-e, ADR-004]
+    question: >-
+      Should the step 5 claim_triage verdicts feed the proposals bridge?
+    ruling: >-
+      Not yet.
+    status: in-force
+    executor: none
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-28-i
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-21-e, R-2026-11-21-h, ADR-004]
+    question: >-
+      When a source's cited quote disappears, how is it re-checked, and who has to decide?
+    ruling: >-
+      Re-checks are fed by step 4's deterministic signal that a cited quote is gone. The LLM only
+      orders the queue and annotates entries; it never decides whether a source is re-checked.
+      Agents work the queue end to end within the steward budget, re-reading the source and sending
+      any finding as a packet through the bridge, which opens a pull request. A person is asked to
+      rule only on major cases: a change to a published score, class, stage or gap; a contested
+      license; or a methodology question. It switches on when step 4 is scheduled, with no further
+      ruling. Any measurement of the LLM's ordering is reported per verdict type, with cannot-tell
+      counted explicitly.
+    reasoning: >-
+      Reduce the dependency on human rulings to major cases only.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
