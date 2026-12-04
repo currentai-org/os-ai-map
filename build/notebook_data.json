@@ -140274,6 +140274,193 @@
           "version_note": "The inference stack and the end-user client are distributed differently, and the security model depends on Confer's own attestation infrastructure."
         },
         {
+          "slug": "tinfoil",
+          "product": "Tinfoil",
+          "org_slug": "tinfoil",
+          "org": "Tinfoil",
+          "type": "software",
+          "description": "Private AI chat app and OpenAI-compatible inference API that run open-weight models inside hardware secure enclaves on AMD SEV-SNP, Intel TDX and NVIDIA confidential-computing GPUs. Client SDKs check each enclave's attestation against reproducible builds pinned in a Sigstore transparency log before sending a request. Tinfoil, Inc. builds it in San Francisco, with the chat on web and iOS.",
+          "openness": {
+            "score": 2,
+            "class": "source_available",
+            "components": "license:AGPL-3.0(chat app, model router, CVM image)+Apache-2.0(client SDKs and CLI);source:partial(security-critical components public on github.com/tinfoilsh; billing and account management closed);service:proprietary-hosted;models:third-party-open-weight",
+            "confidence": "high",
+            "note": "Everything that handles prompts is published under OSI licenses: the chat app, model router and confidential VM image under AGPL-3.0, and the client SDKs under Apache-2.0. Billing and account management are closed, and the router depends on that control plane, so the published code verifies the hosted service rather than letting anyone run their own.",
+            "last_verified": "2026-12-04",
+            "sources": [
+              {
+                "url": "https://docs.tinfoil.sh/verification/attestation-architecture.md",
+                "shows": "Says \"All security-critical components are open source and available on GitHub\" and that billing and user account management \"are closed-source orchestration-layer components that do not receive prompt or response content.\"",
+                "accessed": "2026-12-04",
+                "http_status": 200,
+                "content_sha256": "130cd1533edee43de7db40fae52946ab09162b935f22fe5c728e959965d974a2",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://cdn.jsdelivr.net/gh/tinfoilsh/tinfoil-chat@main/LICENSE",
+                "shows": "The tinfoil-chat LICENSE is the GNU Affero General Public License, version 3.",
+                "accessed": "2026-12-04",
+                "http_status": 200,
+                "content_sha256": "a845e30ac80801ab9d1718245041a0907824582c122dae382a62e9e139a0749d",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://cdn.jsdelivr.net/gh/tinfoilsh/confidential-model-router@main/LICENSE",
+                "shows": "The confidential-model-router LICENSE is the GNU Affero General Public License, version 3.",
+                "accessed": "2026-12-04",
+                "http_status": 200,
+                "content_sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://cdn.jsdelivr.net/gh/tinfoilsh/cvmimage@main/LICENSE",
+                "shows": "The cvmimage LICENSE is the GNU Affero General Public License, version 3.",
+                "accessed": "2026-12-04",
+                "http_status": 200,
+                "content_sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://cdn.jsdelivr.net/gh/tinfoilsh/tinfoil-python@main/LICENSE",
+                "shows": "The tinfoil-python SDK LICENSE is the Apache License, Version 2.0.",
+                "accessed": "2026-12-04",
+                "http_status": 200,
+                "content_sha256": "a2513b503825100e03720ceb983365c431fa39d14acdddec7e802f26645324d0",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://cdn.jsdelivr.net/gh/tinfoilsh/confidential-model-router@main/README.md",
+                "shows": "The router README says that for each request it \"Authenticates the caller and checks rate limits with the control plane\", which is not among the published repositories.",
+                "accessed": "2026-12-04",
+                "http_status": 200,
+                "content_sha256": "4e63419a41331c7a5fc64484fcbf8997f335d18092a8118efd9ef389313e06a7",
+                "establishes": [
+                  "source"
+                ]
+              }
+            ],
+            "bucket": "open-ish",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "AGPL-3.0",
+                    "detail": "chat app, model router, CVM image"
+                  },
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "client SDKs and CLI"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "partial",
+                    "detail": "security-critical components public on github.com/tinfoilsh; billing and account management closed"
+                  }
+                ]
+              },
+              {
+                "key": "service",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "proprietary-hosted"
+                  }
+                ]
+              },
+              {
+                "key": "models",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "third-party-open-weight"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 3,
+            "signal_type": "reported_traction",
+            "reach": "niche",
+            "confidence": "medium",
+            "note": "DuckDuckGo uses Tinfoil to enforce Duck.ai's zero-retention policy with hardware attestation, and Maple, Screenpipe and Inrupt describe running their products on it. That is production use by known companies, but no user or request figure is published.",
+            "last_verified": "2026-12-04",
+            "sources": [
+              {
+                "url": "https://tinfoil.sh/customers",
+                "shows": "Customer stories, including Tim Raybould of DuckDuckGo: \"Every Duck.ai provider commits to zero data retention and no training. With Tinfoil, we are able to take it one step further with hardware attestation enforcing this policy.\" Also quotes from Maple, Screenpipe and Inrupt; no usage figure.",
+                "accessed": "2026-12-04",
+                "http_status": 200,
+                "content_sha256": "b1cb6eaf7d33ec4f2d4faa71a67310a0cc88454e778616f736e5f5cf4ab1dfca"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "feature_matrix",
+            "value": "interfaces: chat app (web, iOS) + OpenAI-compatible inference API + SDKs (Python, JavaScript, Go, Rust, Swift) + CLI and local proxy; models: open-weight chat, reasoning, embedding, speech-to-text, TTS and safeguard models; API features: tool calling, structured outputs, web search with PII filter, prompt caching, document, image and audio processing; chat: encrypted cloud sync, projects, file uploads, semantic search, voice input; confidential compute: CPU and GPU enclaves, client-side attestation, reproducible builds, Sigstore transparency log",
+            "confidence": "medium",
+            "note": "Tinfoil pairs a full chat app with an OpenAI-compatible API, SDKs in five languages that verify each enclave before connecting, and GPU confidential computing across a broad menu of open-weight models. It hosts other labs' models rather than training its own, and it offers no closed frontier models.",
+            "last_verified": "2026-12-04",
+            "sources": [
+              {
+                "url": "https://docs.tinfoil.sh/chat/overview.md",
+                "shows": "Says Tinfoil Chat \"runs in your browser and on iOS\" and offers \"file uploads, projects with shared instructions and reference documents, private keyword and semantic search, voice input, and a choice of models.\"",
+                "accessed": "2026-12-04",
+                "http_status": 200,
+                "content_sha256": "2391c3bb927f648d7be64781b0887a97e32fa34e70ed148056fc360987efd9d5"
+              },
+              {
+                "url": "https://docs.tinfoil.sh/sdk/overview.md",
+                "shows": "Says the SDKs are \"drop-in replacements for OpenAI clients with automatic security verification on every connection. Available for Python, TypeScript/Node, Go, Rust, and Swift.\"",
+                "accessed": "2026-12-04",
+                "http_status": 200,
+                "content_sha256": "9c331cc64fa3f9faf01b5a61a42e29951310a44f103c083b326be557b4938adb"
+              },
+              {
+                "url": "https://docs.tinfoil.sh/models/available-models.md",
+                "shows": "Lists the hosted models, including gpt-oss-120b, kimi-k3-1-pro, glm-5-3, deepseek-v4-1-flash, gemma4-31b, llama3-3-70b, nomic-embed-text, whisper-large-v3-turbo, voxtral and qwen3-tts, and gpt-oss-safeguard-120b.",
+                "accessed": "2026-12-04",
+                "http_status": 200,
+                "content_sha256": "9c0c0eec8b4cafa3d2de32100b1e21949dff854a52ac40363ddcb112676f6ea6"
+              },
+              {
+                "url": "https://docs.tinfoil.sh/verification/attestation-architecture.md",
+                "shows": "Describes the enclave stack: confidential VMs on AMD SEV-SNP and Intel TDX with NVIDIA GPUs, reproducible measured builds, and attestation checked by the client against a Sigstore transparency log.",
+                "accessed": "2026-12-04",
+                "http_status": 200,
+                "content_sha256": "130cd1533edee43de7db40fae52946ab09162b935f22fe5c728e959965d974a2"
+              }
+            ]
+          },
+          "overall_score": 3.3,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.3,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-04",
+            "basis": "verified"
+          }
+        },
+        {
           "slug": "poe",
           "product": "Poe",
           "org_slug": "quora",
@@ -243053,6 +243240,19 @@
         "tiledb"
       ]
     },
+    "tinfoil": {
+      "slug": "tinfoil",
+      "display_name": "Tinfoil",
+      "type": "company",
+      "homepage": "https://tinfoil.sh",
+      "github": [
+        "https://github.com/tinfoilsh"
+      ],
+      "country": "US",
+      "products": [
+        "tinfoil"
+      ]
+    },
     "tiny-corp": {
       "slug": "tiny-corp",
       "display_name": "tiny corp",
@@ -244250,7 +244450,7 @@
       "google-deepmind": "google"
     }
   },
-  "n_total": 1331,
+  "n_total": 1332,
   "generated": "2026-12-04",
   "version": "0.6.0",
   "released": "2026-11-12",
@@ -244263,8 +244463,8 @@
       "total": 66337,
       "matched": 1720,
       "overlap": 816,
-      "scored": 1331,
-      "scored_outside": 515,
+      "scored": 1332,
+      "scored_outside": 516,
       "uncategorized": 64617
     },
     "top": [
