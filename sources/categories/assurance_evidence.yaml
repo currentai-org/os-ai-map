@@ -101,6 +101,11 @@ comments: |
   third party can check with standard tools. It stays unscored for two reasons. Its evidence is
   about a device's boot chain, while nvtrust's GPU attestation is the nearest in-scope case.
   And it describes itself as pre-production, with one bench board.
+  Registry row added 2026-12-04 from an inbound suggestion by the vendor: morse-verify, the
+  npm CLI (@askmorse/verify) that checks Morse's AWS Nitro enclaves against the AGPL-3.0 source
+  in trymorse/morse-enclave and a signed pin list. It is an attestation verifier, so it sits
+  here beside nvtrust under the deployment exclusion. It is unscored: it checks one vendor's
+  service only, and it was first published to npm on 2026-11-09.
 
   LITMUS. Is the product's main artifact evidence that a third party consumes? Yes means here.
   TIE-BREAKER (from #93). When one artifact is both a control and its evidence, classify by what
@@ -151,7 +156,8 @@ comments: |
   TRUST TAG. Every row is self-attested (SA: an auditor reads it and takes it on trust) or
   independently verifiable (IV: a signature, attestation or proof a third party checks without
   trusting the operator). The registry has no field for it, so it is recorded here, per row:
-  - IV: model-signing, nvtrust, c2pa-sdk, halo-record, ezkl, deepprove, aicert, zkml.
+  - IV: model-signing, nvtrust, c2pa-sdk, halo-record, ezkl, deepprove, aicert, zkml,
+    morse-verify.
   - SA: compliance-trestle, ai-verify, mlte, croissant, owasp-aibom-generator, compl-ai,
     validmind-library, verifywise, venturalitica, air-blackbox, opencomplai,
     data-provenance-collection, verifyml, ibm-watsonx-governance, credo-ai.
