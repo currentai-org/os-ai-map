@@ -630,11 +630,17 @@ def test_load_inputs_reads_the_declaration_off_the_registry():
     assert inputs.non_primary_artifacts["muse-spark"] == {
         ("huggingface_model", "meta-models/Muse-Spark-Open-816B-A42B"),
         ("huggingface_model", "meta-models/Muse-Spark-Open-816B-A42B-NVFP4")}
+    # tinfoil bands on reported traction: its repositories follow R-2026-10-08-p and its API SDKs
+    # R-2026-10-08-r, since they count developer integrations and miss the chat app.
+    assert inputs.non_primary_artifacts["tinfoil"] == {
+        ("github", "tinfoilsh/tinfoil-chat"), ("github", "tinfoilsh/confidential-model-router"),
+        ("github", "tinfoilsh/cvmimage"), ("pypi", "tinfoil"), ("npm", "tinfoil")}
+    assert inputs.declared_artifacts["tinfoil"] == set()
     # Nothing else declares one, so nothing else can have moved.
     assert set(inputs.non_primary_artifacts) == {
         "hexabot", "yomo", "afrobench", "qdrant", "milvus", "langtrace", "carla", *speech_packages,
         "zkml", *vision_packages, *traction_repos, *rulings_r, "pi-coding-agent", "kimi-code-cli", "skyrl", "muse-glimmer",
-        "muse-spark",
+        "muse-spark", "tinfoil",
     }
 
 
