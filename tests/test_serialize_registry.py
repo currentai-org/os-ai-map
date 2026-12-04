@@ -361,6 +361,10 @@ TRACTION_REPOSITORIES = [
     ("hasher-matcher-actioner", "facebook/ThreatExchange"),
     ("public-ai-inference-utility", "forpublicai/platform.publicai.co"),
     ("bubblewrap", "containers/bubblewrap"),
+    # Added 2026-12-04 by the tinfoil add-product: the chat app, model router and CVM image repos of a
+    # hosted service that bands on reported traction, the same shape as confer and privatemode.
+    ("tinfoil", "tinfoilsh/tinfoil-chat"), ("tinfoil", "tinfoilsh/confidential-model-router"),
+    ("tinfoil", "tinfoilsh/cvmimage"),
 ]
 # R-2026-10-08-r: the measured package is not how the product is used.
 RULED_PACKAGES = {
@@ -368,6 +372,8 @@ RULED_PACKAGES = {
     ("langsmith", "pypi", "langsmith"), ("helm", "pypi", "crfm-helm"), ("swe-bench", "pypi", "swebench"),
     ("swe-agent", "pypi", "sweagent"), ("zentropi-cope", "huggingface_model", "zentropi-ai/cope-a-9b"),
     ("langflow", "pypi", "langflow"), ("n8n", "npm", "n8n"),
+    # tinfoil's API SDKs count developer integrations and miss the chat app, its consumer channel.
+    ("tinfoil", "pypi", "tinfoil"), ("tinfoil", "npm", "tinfoil"),
 }
 # The Pi promotion: the coding agent's first npm name, published for four releases before the
 # project moved to @mariozechner/pi-coding-agent, is declared for the record and kept out of the
