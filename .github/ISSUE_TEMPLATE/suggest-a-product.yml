@@ -1,8 +1,14 @@
 name: Suggest a product
 description: Propose a product for the AI Stack Map (no YAML required)
-title: "[product] <name>"
+title: "[product] "
 labels: ["product-suggestion"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        The map records products that people beyond their own maintainers already use, each in
+        exactly one category. Suggesting a project you maintain is welcome: say so below, and
+        suggest one project at a time. A batch of self-nominated projects is closed together.
   - type: input
     id: product_name
     attributes:
@@ -15,6 +21,16 @@ body:
     attributes:
       label: Organization / maintainer
       placeholder: e.g. Allen Institute for AI
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Your relationship to the product
+      options:
+        - None. I use it or came across it
+        - I maintain it, or work for the organization that does
+        - Other (explain under "Why it belongs on the map")
     validations:
       required: true
   - type: dropdown
@@ -77,9 +93,19 @@ body:
     validations:
       required: true
   - type: textarea
+    id: adoption
+    attributes:
+      label: Evidence of use outside the maintainers
+      description: >-
+        Links that show other people using it: package downloads, dependent projects, deployments,
+        citations, independent write-ups. Stars alone are weak evidence. If there is nothing to
+        link yet, the project is probably not ready for the map.
+    validations:
+      required: true
+  - type: textarea
     id: why
     attributes:
       label: Why it belongs on the map
-      description: Adoption signals, license, what makes it notable.
+      description: License, what it does, and what makes it notable in its category.
     validations:
       required: true
