@@ -448,6 +448,16 @@ What it may not do:
 These are curation rules and no gate enforces them; `docs/workflows/refresh-category.md` is where
 a pass applies them.
 
+- **A band moves on evidence in either direction, but automation never lowers one.** A product
+  stays on the map however far its use declines: ADR-004's "never demoted" is about membership,
+  not the band. The band describes current adoption, not the highest it ever reached, so a band a
+  sustained decline has overtaken is corrected. The bar for lowering is much higher than for
+  raising. One lower weekly measurement is recorded and changes nothing. Lowering needs a decline
+  that holds across weeks on the same instrument over the same declared artifacts, and a person who
+  re-reads the evidence makes the change. A measurement on a different instrument than the recorded
+  one is a coverage question and never lowers a band: `stars_fallback` is capped at level 3, so it
+  cannot confirm a usage band of 4 or 5. A confirmed factual error is corrected in either direction,
+  and a discontinued product keeps its place and records it in `lifecycle` (R-2026-12-07-a).
 - **A measured signal on an already-declared artifact beats a hand-set band.** The artifact was
   declared, so the count is the instrument the record already claims to have been read with, and
   the band follows the count. Re-band, and put the figure in the note.

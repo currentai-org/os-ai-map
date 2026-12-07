@@ -5085,3 +5085,104 @@ rulings:
     executor: agent
     lands_in: [docs/operations/deploy-models.md]
     applied_in: []
+
+  - id: R-2026-12-07-a
+    date: 2026-12-07
+    by: ccerv1
+    venue: session
+    refs: [ADR-004, "#1141", "#1145", "#1146"]
+    question: >-
+      Does ADR-004's "head products fade but are never demoted" mean a recorded adoption band can
+      never be lowered, and does a later measurement that disagrees cancel the date an earlier run
+      earned?
+    ruling: >-
+      Keep three things apart. Head membership is persistent: a product stays on the map however
+      far its use declines, and a discontinued one records it in lifecycle. The adoption band is an
+      evidence-based assessment: it can move in either direction, but no automation ever lowers it,
+      and lowering needs sustained, comparable evidence and a person's re-read. Freshness is the
+      time since the band was last confirmed: a confirmation that was valid when earned stays
+      valid, whatever later measurements show. Never demote automatically, never remove
+      automatically, and never suppress contradictory evidence.
+    reasoning: >-
+      A band that can only go up turns adoption into a high-water mark and biases category maturity
+      upward, because improvement is recognized and decline never is. The map should be stable
+      without losing the ability to reflect reality.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/adoption.md, docs/reference/evidence-and-freshness.md]
+    applied_in: []
+
+  - id: R-2026-12-07-b
+    date: 2026-12-07
+    by: ccerv1
+    venue: session
+    refs: ["#1145", "#1141"]
+    question: >-
+      What may the weekly adoption reconciliation do when the measured band disagrees with the
+      recorded one?
+    ruling: >-
+      Adopt an asymmetric policy. A match on a comparable instrument re-dates automatically. A
+      higher band on two consecutive weeks becomes an upgrade proposal for a person to merge. A
+      lower band in one week is recorded only. A lower band sustained for eight weeks opens an
+      investigation of the decline, which a person decides. A different instrument is a coverage
+      question, never evidence of decline. A confirmed factual error is proposed for correction in
+      either direction. The two- and eight-week thresholds are defaults, to be calibrated. Track
+      last observed apart from last verified, so a product measured every week whose band is
+      unresolved does not read as unmonitored.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-07-c
+    date: 2026-12-07
+    by: ccerv1
+    venue: session
+    refs: ["#410", "#1145"]
+    question: >-
+      Should the release gate in #410 block a release when recorded and measured adoption disagree?
+    ruling: >-
+      No. Replace the agreement gate with an integrity gate. A disagreement is a legitimate state of
+      the system, not a release failure. The gate blocks on invalid or missing provenance, a band
+      change no person authorized, an unearned verification date, a hold released without its
+      condition met, lost historical evidence, and a material disagreement that was not recorded.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-07-d
+    date: 2026-12-07
+    by: ccerv1
+    venue: session
+    refs: ["#1144", R-2026-11-21-f]
+    question: >-
+      Should the proposals bridge carry new tail candidates drawn from the platform's weekly product
+      lists (Hugging Face model universe, GoodAI List catalog, OpenRouter models)?
+    ruling: >-
+      Yes. Proceed with a candidate kind on the proposals bridge, opening tail-batch pull requests
+      that only a person merges. The retrieval cutoff, how a candidate gets its category, and
+      whether the platform or the bridge writes the proposal rows are settled with the
+      implementation in #1144.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-07-e
+    date: 2026-12-07
+    by: ccerv1
+    venue: session
+    refs: ["#1124", "#1132", "#1143", "#409", "#770"]
+    question: >-
+      How are unsolicited product suggestions handled, such as a batch of self-nominated projects
+      filed by their maintainer?
+    ruling: >-
+      Products enter the map through the systematic discovery and evaluation process. A batch of
+      unsolicited self-nominations is closed together, without a review of each. A single
+      suggestion that discloses the submitter's affiliation and links evidence of use beyond the
+      maintainers is read like any other.
+    status: in-force
+    executor: agent
+    lands_in: [CONTRIBUTING.md, .github/ISSUE_TEMPLATE/suggest-a-product.yml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1143"]
