@@ -24,7 +24,7 @@ where the gaps are — so the community can see where to build, where to invest,
 open things up.
 
 This repo is the data behind that map. Everything is curated YAML in `sources/`; a
-deterministic pipeline validates it, serializes it to `build/notebook_data.json`, and renders
+deterministic pipeline validates it, serializes it, and renders
 the published map.
 
 ---
