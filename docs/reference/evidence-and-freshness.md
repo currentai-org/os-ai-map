@@ -670,6 +670,12 @@ against the band the score records, and each row reaches one of two outcomes:
   person to settle. A run that disagrees with a score never writes to that score, and a date it
   declines to move is the normal outcome rather than a failure.
 
+**An earned date survives a later disagreement.** A confirmation holds for the observation it
+rests on. When a later run measures a different band, the axis keeps the date the last matching
+run earned, and that date is never discarded because a later reading differs. The date says when
+the band was last confirmed, not when the product was last measured: a product whose measured band
+has disagreed for weeks is still being measured every week (R-2026-12-07-a).
+
 **A match is not an agreement until the run is attributable.** A current-state table cannot show
 that a collector ran: a successful collection, a failed collector whose previous table stayed
 readable, and a source that never ran at all leave the same rows behind. An equal band is a
