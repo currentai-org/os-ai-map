@@ -33,7 +33,9 @@
 #         is that they do not move, and the gate rejects it if they do, so the next genuine resync
 #         DELETES the code_unchanged_from line. A `hash` finding at an unchanged revision number is
 #         not this case: there is no new revision to advance to, so it wants a look, not a marker.
-#       - oso.* upstream -> content_contract_sha256 over table + grain + TYPED expected_columns
+#       - oso.* upstream, or a currentai.* static model (`platform_kind: static_model`: an uploaded
+#         table with no code, so nothing to mirror and no files or mirror block) ->
+#         content_contract_sha256 over table + grain + TYPED expected_columns
 #         (name + type + nullable), recomputed by the gate + a verified_at date.
 #         Reproduce: sha256(table + "\n" + expected_grain + "\n" +
 #         "\n".join(sorted(f"{c['name']}:{c['type']}:{'null' if c['nullable'] else 'notnull'}")))
@@ -610,21 +612,73 @@ dependencies:
     last_observed_trigger: MANUAL
 - table: currentai.proposals.proposals
   purpose: platform_proposals_for_the_bridge
-  expected_grain: one row per proposal_id (one UNION ALL branch per producer; empty until the first producer exists)
-  freshness_requirement: none of its own; as fresh as its producers (no producer yet)
+  expected_grain: one row per proposal_id (one UNION ALL branch per producer)
+  freshness_requirement: none of its own; as fresh as its producers (int_source_checks.openness_source_checks, daily 09:00 UTC)
   required_by:
   - build/proposals.py
-  verified_revision: 3
+  verified_revision: 5
   owner: oso
   files:
     model: warehouse/models/proposals/proposals.sql
   mirror:
     model_id: 03f0521e-c811-4a73-b084-c6b95fb759dd
-    revision: 3
-    hash: ab772e19bce728cdb9da38cb58d891fbca7c9f303203f4e2b554163310a92f28
-    local_sha256: 31cb86271279db0d7532dd1eb5528891541663a422bfe3c8569c4041be36de56
-    synced_at: '2026-11-23'
+    revision: 5
+    hash: 848218bc59f859508884606cb61a92d6dd84e026533d467292254a45d9436aca
+    local_sha256: f4202942420ef0744571ced5b6c492a5340b3a10ce2ed8d79989295f95313ad7
+    synced_at: '2026-12-11'
   platform_schedule:
-    cron: null
+    cron: 30 10 * * *
     timezone: UTC
     last_observed_trigger: MANUAL
+- table: currentai.int_source_checks.openness_source_checks
+  purpose: openness_source_rechecks_for_redate_proposals
+  expected_grain: one row per (checked_on, product_slug, source_url)
+  freshness_requirement: daily (platform dataset cron 09:00 UTC, before proposals at 10:30)
+  required_by:
+  - warehouse/models/proposals/proposals.sql
+  verified_revision: 4
+  owner: oso
+  files:
+    model: warehouse/models/int_source_checks/openness_source_checks.py
+  mirror:
+    model_id: fea86b80-f71f-484f-a0db-0f3bb3067526
+    revision: 4
+    hash: 80d3bf7a33f88ac007fc31ba679f75f798b0d8dd0ec6762e696d9b7d42f79457
+    local_sha256: 5805755a69b50fd1e7e372265ec8d2baf89242270defb21edfd57a75c9968fec
+    synced_at: '2026-12-11'
+  platform_schedule:
+    cron: 0 9 * * *
+    timezone: UTC
+    last_observed_trigger: MANUAL
+- table: currentai.ops_source_checks.batch_settings
+  purpose: source_check_batch_size
+  platform_kind: static_model
+  expected_grain: one row per setting change (set_on); readers take the latest
+  expected_columns:
+  - name: batch_size
+    type: bigint
+    nullable: true
+  - name: sla_days
+    type: bigint
+    nullable: true
+  - name: lead_days
+    type: bigint
+    nullable: true
+  - name: max_batch_size
+    type: bigint
+    nullable: true
+  - name: set_on
+    type: varchar
+    nullable: true
+  - name: set_by
+    type: varchar
+    nullable: true
+  - name: reason
+    type: varchar
+    nullable: true
+  freshness_requirement: none; the latest row stands until the source-check batch agent (daily 08:30 UTC) writes another
+  required_by:
+  - warehouse/models/int_source_checks/openness_source_checks.py
+  content_contract_sha256: bdd75f1a66681a0566027c3905422dd6fd029fb940be5706309d651c9237d1b2
+  verified_at: '2026-12-11'
+  owner: oso

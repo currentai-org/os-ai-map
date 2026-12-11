@@ -48,10 +48,24 @@ two of its fields flat, because nested columns are awkward to write from a SQL m
 | `created_at` | timestamp | The bridge reads rows created in the last seven days |
 
 The table is `currentai.proposals.proposals`, a SQL model over its producers, one `UNION ALL`
-branch per producer, each emitting the columns above. Producers are added as they are built; the
-first is the source-observation model of build step 4. Until then it is an empty select. Its
+branch per producer, each emitting the columns above. Producers are added as they are built. The
+first, since revision 5 (2026-12-10), is `currentai.int_source_checks.openness_source_checks`. It runs
+daily at 09:00 UTC and re-fetches the cited openness sources of a rotating batch of products that
+are due for re-verification, the way `build/fetch_source.py` does. A product whose every source came
+back `unchanged` or `verified` that day becomes one `redate` proposal. The table runs at 10:30 UTC,
+after the producer and before the bridge's 11:40 UTC read. The batch size is a one-row
+static model, `currentai.ops_source_checks.batch_settings`, that a platform agent rewrites at
+08:30 UTC to keep openness inside the 45-day window. Its
 read-only mirror is `warehouse/models/proposals/proposals.sql`, and its contract, with the revision
-the repository reviewed, is in `warehouse/dependencies.yaml`. Adding a producer is a platform
+the repository reviewed, is in `warehouse/dependencies.yaml`. Each producer has a contract and a
+mirror there too, and `batch_settings`, which has no code, has a column contract
+(`platform_kind: static_model`).
+
+Expect few `redate` proposals. A product qualifies only when every cited source is byte-identical
+or still shows what it was cited for, and most pages change: on the producer's first day, none of
+the 50 products it checked qualified, and 26 of them missed by one source. The weekly
+re-verification, with its agent leg for drifted sources, stays the main route for freshness; the
+bridge picks up the products whose sources have not moved, sooner. Adding a producer is a platform
 revision, so it is a mirror resync in the same pull request (`docs/operations/deploy-models.md`).
 `created_at` is stored as `timestamp(6)`; the bridge reads it as text, so the precision does not
 matter to it.

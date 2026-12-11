@@ -108,11 +108,13 @@ graph LR
   currentai__identity__membership_edges[currentai.identity.membership_edges]:::dep --> currentai__identity__digest[currentai.identity.digest]:::dep
   currentai__identity__org_edges[currentai.identity.org_edges]:::dep --> build/identity_eval__py[build/identity_eval.py]:::audit
   currentai__identity__org_edges[currentai.identity.org_edges]:::dep --> currentai__identity__digest[currentai.identity.digest]:::dep
+  currentai__int_source_checks__openness_source_checks[currentai.int_source_checks.openness_source_checks]:::dep --> currentai__proposals__proposals[currentai.proposals.proposals]:::dep
   currentai__language_representation__classification[currentai.language_representation.classification]:::dep --> build/language_codes__py[build/language_codes.py]:::audit
   currentai__language_representation__classification[currentai.language_representation.classification]:::dep --> build/language_representation__py[build/language_representation.py]:::audit
   currentai__language_representation__classification_src[currentai.language_representation.classification_src]:::dep --> currentai__language_representation__classification[currentai.language_representation.classification]:::dep
   currentai__language_representation__measurements[currentai.language_representation.measurements]:::dep --> currentai__language_representation__classification_src[currentai.language_representation.classification_src]:::dep
   currentai__language_representation__measurements_src[currentai.language_representation.measurements_src]:::dep --> currentai__language_representation__measurements[currentai.language_representation.measurements]:::dep
+  currentai__ops_source_checks__batch_settings[currentai.ops_source_checks.batch_settings]:::dep --> currentai__int_source_checks__openness_source_checks[currentai.int_source_checks.openness_source_checks]:::dep
   currentai__proposals__proposals[currentai.proposals.proposals]:::dep --> build/proposals__py[build/proposals.py]:::audit
   currentai__scores__openness_computed[currentai.scores.openness_computed]:::dep --> build/apply_scores__py[build/apply_scores.py]:::audit
   currentai__scores__openness_computed[currentai.scores.openness_computed]:::dep --> build/check_parity__py[build/check_parity.py]:::audit

@@ -173,6 +173,62 @@ def test_dependency_with_both_provenance_anchors_is_flagged(monkeypatch):
     assert any("exactly one provenance anchor" in v for v in A.dependency_violations())
 
 
+def _static_dep(**over):
+    base = _oso_dep(table="currentai.ops_x.settings", platform_kind="static_model",
+                    content_contract_sha256=None)
+    base.pop("content_contract_sha256")
+    base.update(over)
+    base.setdefault("content_contract_sha256", A.contract_fingerprint(base))
+    return base
+
+
+def _only(monkeypatch, dep):
+    monkeypatch.setattr(A, "assets", lambda: [])
+    monkeypatch.setattr(A, "dependencies", lambda: [dep])
+    monkeypatch.setattr(A, "needed_tables", lambda: {dep["table"]})
+    monkeypatch.setattr(A, "dependency_readers",
+                        lambda: {dep["table"]: ["warehouse/models/signal_pypi/package_downloads.sql"]})
+    return A.dependency_violations()
+
+
+def test_a_currentai_static_model_takes_the_column_anchor(monkeypatch):
+    assert _only(monkeypatch, _static_dep()) == []
+
+
+def test_a_column_anchor_on_a_currentai_code_model_is_flagged(monkeypatch):
+    dep = _static_dep()
+    dep.pop("platform_kind")
+    assert any("this is neither" in v for v in _only(monkeypatch, dep))
+
+
+def test_a_static_model_with_a_revision_anchor_is_flagged(monkeypatch):
+    dep = _static_dep(verified_revision=3, mirror={"revision": 3, "model_id": "m"},
+                      files={"model": "warehouse/models/ops_x/settings.sql"})
+    dep.pop("content_contract_sha256")
+    dep.pop("verified_at")
+    assert any("no code revision to mirror" in v for v in _only(monkeypatch, dep))
+
+
+def test_a_static_model_claiming_a_mirror_file_is_flagged(monkeypatch):
+    dep = _static_dep(files={"model": "warehouse/models/ops_x/settings.sql"})
+    assert any("claims no files" in v for v in _only(monkeypatch, dep))
+
+
+def test_static_model_outside_currentai_is_flagged(monkeypatch):
+    dep = _static_dep(table="oso.x.settings")
+    dep["content_contract_sha256"] = A.contract_fingerprint(dep)
+    assert any("names a currentai.* upload" in v for v in _only(monkeypatch, dep))
+
+
+def test_an_unknown_platform_kind_is_flagged(monkeypatch):
+    assert any("platform_kind 'view'" in v for v in _only(monkeypatch, _oso_dep(platform_kind="view")))
+
+
+def test_a_static_model_contract_still_recomputes_its_fingerprint(monkeypatch):
+    dep = _static_dep(content_contract_sha256="b" * 64)
+    assert any("does not match the recomputed fingerprint" in v for v in _only(monkeypatch, dep))
+
+
 def test_dependency_owner_not_oso_is_flagged(monkeypatch):
     monkeypatch.setattr(A, "assets", lambda: [])
     monkeypatch.setattr(A, "dependencies", lambda: [_oso_dep(owner="carl")])
