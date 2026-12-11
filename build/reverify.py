@@ -59,11 +59,12 @@ import yaml
 
 from build import components
 from build.check_freshness import parse_date
-from build.check_rubric import (components_of, license_part, license_segments, normalize_license,
-                                structured_components_of)
-from build.check_verification import PLACEHOLDER_SHOWS, category_of, recorded_dimensions
+from build.check_rubric import license_part, license_segments, normalize_license
+from build.check_verification import PLACEHOLDER_SHOWS
 from build.fetch_source import fetch as _fetch
-from build.rubrics import load_product_types, load_shared, recipe_for, resolve_recipe_variants
+from build.source_claims import HUB_CLAIMS as _HUB_CLAIMS
+from build.source_claims import openness_claims, source_dimensions
+from build.source_claims import openness_dimensions as _openness_dimensions
 from build.taxonomy import category_statuses
 from build.vocabulary import axes as _axes
 
@@ -202,37 +203,6 @@ class ProductResult:
     skipped: list[tuple[str, str]] = field(default_factory=list)
 
 
-@functools.lru_cache(maxsize=None)
-def _recipe_context(root_str: str) -> tuple[dict[str, str], dict[str, dict], dict[str, str]]:
-    """(category slug per product, resolved recipe variants per category, product type per product).
-
-    Loaded the same way `build.check_verification.load` loads it, just parametrized on
-    `root` so tests can point it at a fixture corpus instead of the real one.
-    """
-    root = Path(root_str)
-    categories = {
-        p.stem: yaml.safe_load(p.read_text()) or {}
-        for p in sorted((root / "sources" / "categories").glob("*.yaml"))
-    }
-    shared = load_shared(root)
-    recipes: dict[str, dict] = {}
-    for slug, category in categories.items():
-        variants, errors = resolve_recipe_variants(category, shared)
-        if variants and not errors:
-            recipes[slug] = variants
-    return category_of(categories), recipes, load_product_types(root)
-
-
-def _openness_dimensions(root: Path, slug: str, block: dict) -> dict[str, str]:
-    """dimension name -> recorded key, for exactly the dimensions `check_verification`'s
-    invariant gate requires an establishing source for. Not re-derived: this calls the
-    gate's own `recorded_dimensions` against the recipe governing this product."""
-    owner, recipes, product_types = _recipe_context(str(root))
-    variants = recipes.get(owner.get(slug, ""), {})
-    recipe, _ = recipe_for(variants, product_types.get(slug, ""))
-    return recorded_dimensions(components_of(block), recipe or {})
-
-
 def plan_product(root: Path, slug: str, score: dict, axes: tuple[str, ...]
                  ) -> dict[str, dict[str, list[tuple[int, dict]]]]:
     """axis -> dimension -> digested sources that establish it, each with its position.
@@ -254,15 +224,12 @@ def plan_product(root: Path, slug: str, score: dict, axes: tuple[str, ...]
         # A source may name either the dimension or the recorded key that answers it
         # (`establishes: [post-training-data]` is more precise than `[data]`) — the same
         # either-or the invariant gate itself accepts.
-        aliases = {key: name for name, key in required.items() if key != name}
         for position, src in enumerate(block.get("sources") or []):
             if not src.get("content_sha256"):
                 continue
-            targets = src.get("establishes") if axis == "openness" else [axis]
-            for d in targets or []:
-                name = d if d in dims else aliases.get(d)
-                if name:
-                    dims[name].append((position, src))
+            targets = source_dimensions(required, src) if axis == "openness" else [axis]
+            for name in targets:
+                dims[name].append((position, src))
         plan[axis] = dims
     return plan
 
@@ -500,26 +467,6 @@ _HF_RECORD_RE = {
     "dataset": re.compile(r"^https://huggingface\.co/api/datasets/([^/?#]+(?:/[^/?#]+)?)/?(?:\?[^#]*)?$"),
 }
 
-#: The dimension each record kind can speak to, and the access states each recorded value
-#: claims. `weights: open` says the weights download. The model ladders give `weights` no gated
-#: value (`open`, `closed`, `pending`), so a gated download is recorded as `open`: any public
-#: state satisfies the value, and a gate the record itself names narrows it below. The dataset
-#: values carry the gate in the
-#: value. `yes` and `false` are open only under the keys that give them that sense: `ungated:
-#: yes` and `gated: false`. `terms-acceptance` is a click-through that grants without review,
-#: which is the Hub's `auto`. Anything not listed abstains.
-_HUB_CLAIMS: dict[str, tuple[str, dict[str, frozenset[str]]]] = {
-    "weights": ("model", {"open": frozenset({"unrestricted", "auto", "manual"})}),
-    "availability": ("dataset", {
-        **{v: frozenset({"unrestricted"}) for v in ("public", "ungated", "downloadable", "open", "yes", "false")},
-        "auto": frozenset({"auto"}),
-        "manual": frozenset({"manual"}),
-        "terms-acceptance": frozenset({"auto"}),
-        "terms-acceptance+contact-info": frozenset({"auto"}),
-        "hf-gated": frozenset({"auto", "manual"}),
-        "gated": frozenset({"auto", "manual"}),
-    }),
-}
 _KEY_BOUND_VALUES = {"yes": "ungated", "false": "gated"}
 
 #: A gate state named in the record's own words, the component's detail or the source's `shows`:
@@ -732,23 +679,12 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
     cache: dict[str, dict] = {}
     for axis, dims in plan_product(root, slug, score, axes).items():
         block = score[axis]
-        components_map = components_of(block) if axis == "openness" else {}
-        license_key = None
-        if axis == "openness":
-            required = _openness_dimensions(root, slug, block)
-            license_key = required.get("license")
-        recorded_license = components_map.get(license_key, "") if license_key else ""
-        # dimension -> (recorded key, value, detail) for the claims a Hub record can speak to.
+        # dimension -> (recorded key, value, detail) for the claims a Hub record can speak to,
+        # and the recorded license clause: from `openness_claims`, which the export shares.
         hub_claims: dict[str, tuple[str, object, str]] = {}
+        recorded_license = ""
         if axis == "openness":
-            structured = structured_components_of(block)
-            for name in _HUB_CLAIMS:
-                key = required.get(name)
-                part = structured.get(key) if key else None
-                if isinstance(part, dict):
-                    hub_claims[name] = (key, part.get("value"), str(part.get("detail") or ""))
-                elif isinstance(part, str):
-                    hub_claims[name] = (key, part, "")
+            _required, hub_claims, recorded_license = openness_claims(root, slug, block)
 
         ok = True
         # Keyed by position, so two entries citing one URL stay two confirmations. The

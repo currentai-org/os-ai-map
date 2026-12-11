@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from build import reverify
+from build import reverify, source_claims
 from build.check_verification import PLACEHOLDER_SHOWS
 
 
@@ -38,7 +38,7 @@ def test_oldest_products_ranks_by_min_axis_then_slug(tmp_path):
 
 # Minimal recipes so a dimension other than `license` (which is always required by
 # default — see `build.check_rubric.license_read_keys`) is required too, matching what
-# `build.check_verification.recorded_dimensions` reads off a category's own recipe.
+# `build.check_rubric.recorded_dimensions` reads off a category's own recipe.
 _SOURCE_RECIPE = {"openness": {"dimensions": {"source": {"reads": ["source"]}}}}
 _CORE_GATED_RECIPE = {"openness": {"dimensions": {"core-gated": {"reads": ["core-gated"]}}}}
 
@@ -456,7 +456,7 @@ def test_a_stamped_axis_satisfies_the_invariant_gate(tmp_path):
     assert result.stamped == ["openness"]
     reverify.apply(root, "p", result, date(2026, 9, 9))
 
-    owner, recipes, product_types = reverify._recipe_context(str(root))
+    owner, recipes, product_types = source_claims.recipe_context(str(root))
     scores = {"p": yaml.safe_load((root / "sources/scores/p.yaml").read_text())}
     categories = {p.stem: yaml.safe_load(p.read_text())
                   for p in sorted((root / "sources/categories").glob("*.yaml"))}
@@ -1187,3 +1187,70 @@ def test_the_absence_rule_reads_the_source_not_the_component_detail(tmp_path):
                           detail="the API-only tiers ship no weights", digest="a" * 64)
     assert result.stamped == []
     assert [found for _a, _u, _d, found in result.disagreed] == ["file list holds no weight files"]
+
+
+# --- the claims the platform producer reads, per source --------------------------------------
+
+_WEIGHTS_RECIPE = {"openness": {"dimensions": {"weights": {"reads": ["weights"]},
+                                               "source": {"reads": ["source"]}}}}
+
+
+def test_license_match_lists_the_ids_the_license_check_reads_as_the_recorded_one():
+    match = source_claims.license_match("Apache-2.0")
+    assert "apache-2.0" in match
+    # Every id it lists must be one `normalize_license` folds onto the recorded name, so the
+    # producer can test membership without a copy of the alias table.
+    from build.check_rubric import normalize_license
+    assert all(normalize_license(m).lower() == "apache-2.0" for m in match)
+    assert match == sorted(match)
+
+
+@pytest.mark.parametrize("recorded", ["", "Apache-2.0 + Llama-3.1-Community"])
+def test_license_match_is_none_where_the_license_check_abstains(recorded):
+    assert source_claims.license_match(recorded) is None
+
+
+def test_source_claims_carry_the_claim_each_source_is_checked_for(tmp_path):
+    root = _score_with_sources(tmp_path, [
+        _src("https://huggingface.co/api/models/o/m", "a" * 64, ["weights", "license"]),
+        _src("https://o.test/README", "b" * 64, ["source"]),
+        _src("https://o.test/blog", "c" * 64, ["paper"]),
+    ], dims=("license", "weights", "source"), recipe=_WEIGHTS_RECIPE)
+    path = root / "sources" / "scores" / "p.yaml"
+    score = yaml.safe_load(path.read_text())
+    score["openness"]["components"]["license"] = {"value": "Apache-2.0"}
+    score["openness"]["components"]["weights"] = {"value": "open", "detail": "ungated safetensors"}
+    claims = source_claims.openness_source_claims(root, "p", score)
+    assert [[c["check"] for c in cs] for cs in claims] == [["hub", "license"], ["shows"], []]
+    hub, lic = claims[0]
+    assert hub == {"dimension": "weights", "check": "hub", "key": "weights", "value": "open",
+                   "detail": "ungated safetensors"}
+    assert lic["dimension"] == "license" and "apache-2.0" in lic["license_match"]
+    assert claims[1] == [{"dimension": "source", "check": "shows"}]
+
+
+def test_source_claims_attribute_a_source_exactly_as_a_run_plans_it(tmp_path):
+    """The export and `plan_product` share `source_dimensions`, so a source the producer is
+    told to check for a dimension is one a run reads for that dimension, and no other."""
+    root = _score_with_sources(tmp_path, [
+        _src("https://a/LICENSE", "a" * 64, ["license"]),
+        _src("https://a/README", "b" * 64, ["source", "license"]),
+        _src("https://a/notes", "c" * 64, ["unrelated"]),
+    ], recipe=_SOURCE_RECIPE)
+    score = yaml.safe_load((root / "sources" / "scores" / "p.yaml").read_text())
+    planned: dict[int, set[str]] = {}
+    for dim, entries in reverify.plan_product(root, "p", score, ("openness",))["openness"].items():
+        for position, _src_entry in entries:
+            planned.setdefault(position, set()).add(dim)
+    claims = source_claims.openness_source_claims(root, "p", score)
+    exported = {i: {c["dimension"] for c in cs} for i, cs in enumerate(claims) if cs}
+    assert exported == planned
+
+
+def test_an_unverified_openness_block_exports_no_claims(tmp_path):
+    """A run skips a block with no `last_verified`, so the producer must not re-date it."""
+    root = _score_with_sources(tmp_path, [_src("https://a/LICENSE", "a" * 64, ["license"])],
+                               recipe=_SOURCE_RECIPE)
+    score = yaml.safe_load((root / "sources" / "scores" / "p.yaml").read_text())
+    del score["openness"]["last_verified"]
+    assert source_claims.openness_source_claims(root, "p", score) == [[]]

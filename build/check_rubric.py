@@ -688,6 +688,40 @@ def license_read_keys(recipe: dict) -> list[str]:
     return (((recipe.get("openness") or {}).get("license_tier") or {}).get("reads")) or ["license"]
 
 
+def recorded_dimensions(components: dict[str, str], recipe: dict) -> dict[str, str]:
+    """dimension -> the recorded key that answers it, for every dimension this score RECORDS.
+
+    Two things it is deliberately not:
+
+      * not the dimensions the winning rule reads. That is `dims_relied_on` in the
+        warehouse, and it is the wrong denominator — a rule can win on license alone while
+        `data` and `code` sit unconfirmed, so counting only what the rule read would let an
+        axis claim a confirmation of dimensions nobody looked at.
+      * not every key in the components string. Those carry plenty that no ladder scores —
+        `paper`, `model_card`, `self-host` — and demanding an establishing source for
+        `model_card:open` would make the gate expensive and pointless in the same move.
+
+    So: the dimensions the recipe DECLARES, that this product actually records, plus the
+    license, which is recorded rather than derived even though the formula reads the tier.
+
+    Returns the recorded key alongside the dimension name because attribution may use
+    either. `finetuned_chat` answers the data question under `post-training-data`, and a
+    source that says `establishes: [post-training-data]` is being more precise than one
+    saying `[data]`, not less.
+    """
+    declared = ((recipe.get("openness") or {}).get("dimensions")) or {}
+    found: dict[str, str] = {}
+    for name in declared:
+        key = resolve_dimension(components, name, recipe)
+        if key is not None:
+            found[name] = key
+    for key in license_read_keys(recipe):
+        if key in components:
+            found["license"] = key
+            break
+    return found
+
+
 def matches(rule_when: dict, facts: dict) -> bool:
     return all(facts.get(key) == value for key, value in rule_when.items())
 

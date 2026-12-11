@@ -106,12 +106,16 @@ direction is safe: the bridge's applier re-fetches and decides with the repo's c
 producer that confirms less only proposes fewer products. It never re-dates one the repo would
 not. Bringing the producer level takes three steps, in this order:
 
-1. **Export the claim a source backs.** `build/serialize_rubric.py` adds `source_establishes`
-   to `registry.product_score_sources`, and the maintainer reloads that static model. The
-   weights and availability checks are per claim, and today the platform table cannot say which
-   claim a source backs.
+1. **Export the claims a source backs.** `build/serialize_rubric.py` writes `source_claims` on
+   `registry.product_score_sources`: per openness source, a JSON list with one entry per required
+   dimension it establishes, from `source_claims.openness_source_claims`. An entry's `check` is `hub`
+   (with the recorded key, value and detail), `license` (with `license_match`, the license ids the
+   repo reads as the recorded one) or `shows`. An empty list means a run never reads the source.
+   The table is published by `registry.yml` on merge to `main`, so the column goes live with the
+   pull request; no maintainer reload is needed. Exporting the resolved claims, rather than the
+   bare `establishes` list, keeps the recipes and the license alias table out of the producer.
 2. **Commit producer revision 7.** Port `_hub_access_verdict`, its constants, and the dataset
-   branch of `_spdx_verdict` into the producer verbatim, read `source_establishes`, and group the
+   branch of `_spdx_verdict` into the producer verbatim, read `source_claims`, and group the
    batch by source and claim rather than by URL. Run the Hub check on an unchanged body too, as
    the repo does, so an identical digest cannot pass a record whose fields contradict its claim. Committing it needs explicit authorization
    naming the release candidate (R-2026-11-21-i).
