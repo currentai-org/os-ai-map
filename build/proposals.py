@@ -261,6 +261,8 @@ def apply_redate(root: Path, proposals: list[dict], today: date, *, dry_run: boo
             "unchanged": result.unchanged,
             "reconfirmed_by_shows": result.reconfirmed_by_shows,
             "reconfirmed_by_spdx": result.reconfirmed_by_spdx,
+            "reconfirmed_by_record": result.reconfirmed_by_record,
+            "disagreed": result.disagreed,
         })
         confirmed = axis in result.stamped
         reason = "" if confirmed else _unconfirmed_reason(result)

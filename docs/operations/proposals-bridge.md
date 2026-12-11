@@ -98,6 +98,26 @@ to confirm. The weekly
 re-verification, with its agent leg for drifted sources, stays the main route for freshness; the
 bridge picks up the products whose sources have not moved, sooner. Adding a producer is a platform
 revision, so it is a mirror resync in the same pull request (`docs/operations/deploy-models.md`).
+
+The producer runs fewer confirmations than `build/reverify.py`. Since 2026-12-11 the repo also
+confirms a dataset-info license tag (#1163) and a `weights` or `availability` claim from a Hub
+record's gate, visibility and file list (`_hub_access_verdict`). Revision 5 has neither. That
+direction is safe: the bridge's applier re-fetches and decides with the repo's code, so a
+producer that confirms less only proposes fewer products. It never re-dates one the repo would
+not. Bringing the producer level takes three steps, in this order:
+
+1. **Export the claim a source backs.** `build/serialize_rubric.py` adds `source_establishes`
+   to `registry.product_score_sources`, and the maintainer reloads that static model. The
+   weights and availability checks are per claim, and today the platform table cannot say which
+   claim a source backs.
+2. **Commit producer revision 7.** Port `_hub_access_verdict`, its constants, and the dataset
+   branch of `_spdx_verdict` into the producer verbatim, read `source_establishes`, and group the
+   batch by source and claim rather than by URL. Run the Hub check on an unchanged body too, as
+   the repo does, so an identical digest cannot pass a record whose fields contradict its claim. Committing it needs explicit authorization
+   naming the release candidate (R-2026-11-21-i).
+3. **Resync the mirror with a parity test.** In the same pull request, add a test that runs the
+   repo's functions and the mirror's over one shared set of recorded Hub responses and asserts
+   identical verdicts, so a later change to either side fails CI until the other follows.
 `created_at` is stored as `timestamp(6)`; the bridge reads it as text, so the precision does not
 matter to it.
 

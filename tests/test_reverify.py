@@ -853,3 +853,281 @@ def test_summarize_prints_a_saved_report_and_fetches_nothing(tmp_path, capsys):
                                                               unchanged=[["openness", "u1"]])]}))
     assert reverify.main(["--summarize", str(saved)], root=tmp_path) == 0
     assert "1 product(s) re-dated, on 1 source(s)" in capsys.readouterr().out
+
+
+# --- weights and availability, read from the Hub record the source cites -----------------
+
+_MODEL_URL = "https://huggingface.co/api/models/o/m"
+_DATASET_URL = "https://huggingface.co/api/datasets/o/d"
+_WEIGHTS = [{"rfilename": "config.json"}, {"rfilename": "tokenizer.json"},
+            {"rfilename": "model-00001-of-00002.safetensors"}, {"rfilename": "model-00002-of-00002.safetensors"}]
+_DATA = [{"rfilename": "README.md"}, {"rfilename": "data/train-00000-of-00001.parquet"}]
+
+
+def _record(repo="o/m", gated=False, private=False, disabled=False, siblings=_WEIGHTS, **extra):
+    record = {"id": repo, "gated": gated, "private": private, "disabled": disabled, "siblings": siblings}
+    record.update(extra)
+    return record
+
+
+def _fetched(tmp_path, payload, status=200, name="record.json"):
+    text = payload if isinstance(payload, str) else json.dumps(payload)
+    return {"http_status": status, "content_sha256": "b" * 64, "body_path": str(_body(tmp_path, name, text))}
+
+
+def _weights(tmp_path, payload, text="", value="open", url=_MODEL_URL, status=200):
+    return reverify._hub_access_verdict("weights", url, _fetched(tmp_path, payload, status), "weights", value, text)
+
+
+def _availability(tmp_path, payload, value, key="access", text="", url=_DATASET_URL):
+    return reverify._hub_access_verdict("availability", url, _fetched(tmp_path, payload), key, value, text)
+
+
+def test_ungated_weights_confirm_an_open_weights_claim_that_says_ungated(tmp_path):
+    assert _weights(tmp_path, _record(), text='Hub record: "gated": false, safetensors shards')[0] == reverify.CONFIRMS
+
+
+def test_a_gate_satisfies_open_weights_when_the_record_names_no_gate(tmp_path):
+    """The model ladders read a gate as friction, not a cap: `weights: open` holds behind one."""
+    assert _weights(tmp_path, _record(gated="manual"))[0] == reverify.CONFIRMS
+
+
+@pytest.mark.parametrize("text, gated, expected", [
+    ("weights download ungated", "manual", reverify.DISAGREES),
+    ('Hub record: gated "manual"', False, reverify.DISAGREES),
+    ("gating as auto", "auto", reverify.CONFIRMS),
+    ("gated is manual and private is false", "manual", reverify.CONFIRMS),
+])
+def test_a_gate_the_record_names_narrows_the_claim(tmp_path, text, gated, expected):
+    verdict, found = _weights(tmp_path, _record(gated=gated), text=text)
+    assert verdict == expected
+    assert (found != "") == (expected == reverify.DISAGREES)
+
+
+def test_words_naming_two_gate_states_abstain(tmp_path):
+    """`gated false ... searched for gated manual: none` names both; the record is ambiguous."""
+    text = "gated false and private false. Searched the record for gated manual: none."
+    assert _weights(tmp_path, _record(), text=text) == (reverify.ABSTAINS, "")
+
+
+@pytest.mark.parametrize("siblings, found", [
+    ([{"rfilename": "adapter_config.json"}, {"rfilename": "adapter_model.safetensors"}], "only adapters"),
+    ([{"rfilename": "config.json"}, {"rfilename": "tokenizer.model"}, {"rfilename": "training_args.bin"},
+      {"rfilename": "tokenizer.bin"}, {"rfilename": "README.md"}], "no weight files"),
+    ([{"rfilename": "model.safetensors", "size": 135}], "no weight files"),
+    ([], "no weight files"),
+])
+def test_a_file_list_without_real_weights_disagrees(tmp_path, siblings, found):
+    verdict, why = _weights(tmp_path, _record(siblings=siblings))
+    assert verdict == reverify.DISAGREES
+    assert found in why
+
+
+_ORBAX_METADATA = [{"rfilename": "README.md"}, {"rfilename": "_CHECKPOINT_METADATA"}, {"rfilename": "_METADATA"},
+                   {"rfilename": "manifest.ocdbt"}, {"rfilename": "ocdbt.process_0/manifest.ocdbt"}]
+
+
+def test_an_orbax_checkpoint_counts_as_weights_by_its_data_shards(tmp_path):
+    """The alphagenome shape: no file suffix any PyTorch format uses, and real weights."""
+    siblings = _ORBAX_METADATA + [{"rfilename": "ocdbt.process_0/d/41569d1134215cd16b582168403f7509"}]
+    assert _weights(tmp_path, _record(gated="auto", siblings=siblings), text='"gated":"auto"')[0] == reverify.CONFIRMS
+
+
+@pytest.mark.parametrize("siblings", [
+    _ORBAX_METADATA,
+    [{"rfilename": "README.md"}, {"rfilename": "checkpoint"}, {"rfilename": "model.ckpt.index"}],
+    [{"rfilename": "saved_model.pb"}, {"rfilename": "fingerprint.pb"}, {"rfilename": "variables/variables.index"}],
+])
+def test_checkpoint_metadata_alone_does_not_confirm_weights(tmp_path, siblings):
+    """Metadata says a checkpoint was written, not that its parameters are in the repository.
+    Without the data shards beside it the check neither confirms nor asserts absence."""
+    assert _weights(tmp_path, _record(siblings=siblings)) == (reverify.ABSTAINS, "")
+
+
+def test_a_tensorflow_checkpoint_counts_as_weights_by_its_data_shard(tmp_path):
+    siblings = [{"rfilename": "checkpoint"}, {"rfilename": "model.ckpt.index"},
+                {"rfilename": "model.ckpt.data-00000-of-00001"}]
+    assert _weights(tmp_path, _record(siblings=siblings))[0] == reverify.CONFIRMS
+
+
+def test_a_file_of_unknown_kind_beside_no_recognized_weights_abstains(tmp_path):
+    """No weight file is recognized, but a file of a kind the check does not know might be one,
+    so the record is not read as weightless."""
+    siblings = [{"rfilename": "README.md"}, {"rfilename": "config.json"}, {"rfilename": "model.baseline"}]
+    assert _weights(tmp_path, _record(siblings=siblings)) == (reverify.ABSTAINS, "")
+
+
+def test_a_safetensors_header_of_zero_parameters_is_a_placeholder(tmp_path):
+    payload = _record(siblings=[{"rfilename": "model.safetensors"}], safetensors={"total": 0})
+    assert _weights(tmp_path, payload)[0] == reverify.DISAGREES
+
+
+@pytest.mark.parametrize("name", ["onnx/model.onnx", "unet/diffusion_pytorch_model.safetensors",
+                                  "model-q4_k_m.gguf", "sam3.pt", "pytorch_model.bin"])
+def test_weight_formats_beyond_safetensors_count(tmp_path, name):
+    assert _weights(tmp_path, _record(siblings=[{"rfilename": name}]))[0] == reverify.CONFIRMS
+
+
+@pytest.mark.parametrize("payload, shown", [
+    (_record(private=True), "private"),
+    (_record(disabled=True), "disabled"),
+])
+def test_a_private_or_disabled_repository_disagrees(tmp_path, payload, shown):
+    verdict, found = _weights(tmp_path, payload)
+    assert verdict == reverify.DISAGREES
+    assert shown in found
+
+
+@pytest.mark.parametrize("payload, url, status", [
+    # An `expand[]=` query returns only what it names: no visibility, no file list.
+    ({"id": "o/m", "gated": False, "cardData": {}}, _MODEL_URL + "?expand[]=gated&expand[]=cardData", 200),
+    # A renamed repository redirects to a record for another id.
+    (_record(repo="new-org/m"), _MODEL_URL, 200),
+    # A record that does not say whether the file list is complete.
+    ({"id": "o/m", "gated": False, "private": False, "disabled": False}, _MODEL_URL, 200),
+    # An unknown gate value.
+    (_record(gated=True), _MODEL_URL, 200),
+    # A listing is many artifacts.
+    ([_record()], "https://huggingface.co/api/models?author=o&limit=100", 200),
+    # An error body, a failed fetch, a body that is not JSON.
+    ({"error": "Repository not found"}, _MODEL_URL, 401),
+    (_record(), _MODEL_URL, 500),
+    ("<html>bot wall</html>", _MODEL_URL, 200),
+])
+def test_an_incomplete_or_failed_observation_abstains(tmp_path, payload, url, status):
+    assert _weights(tmp_path, payload, url=url, status=status) == (reverify.ABSTAINS, "")
+
+
+@pytest.mark.parametrize("value", ["closed", "pending", "adapter-open", True])
+def test_weights_values_other_than_open_are_not_read(tmp_path, value):
+    assert _weights(tmp_path, _record(), value=value) == (reverify.ABSTAINS, "")
+
+
+@pytest.mark.parametrize("key, value, gated, expected", [
+    ("access", "public", False, reverify.CONFIRMS),
+    ("gated", "false", False, reverify.CONFIRMS),
+    ("ungated", "yes", False, reverify.CONFIRMS),
+    ("data", "downloadable", False, reverify.CONFIRMS),
+    ("access", "auto", "auto", reverify.CONFIRMS),
+    ("access", "manual", "manual", reverify.CONFIRMS),
+    ("gated", "terms-acceptance+contact-info", "auto", reverify.CONFIRMS),
+    ("access", "HF-gated", "manual", reverify.CONFIRMS),
+    ("access", "public", "auto", reverify.DISAGREES),
+    ("access", "auto", "manual", reverify.DISAGREES),
+    ("access", "manual", False, reverify.DISAGREES),
+    # `yes` means open only as `ungated: yes`, and `false` only as `gated: false`.
+    ("gated", "yes", False, reverify.ABSTAINS),
+    ("ungated", "false", False, reverify.ABSTAINS),
+    ("access", "internal-only", False, reverify.ABSTAINS),
+])
+def test_a_dataset_availability_value_names_the_access_it_claims(tmp_path, key, value, gated, expected):
+    payload = _record(repo="o/d", gated=gated, siblings=_DATA)
+    assert _availability(tmp_path, payload, value, key=key)[0] == expected
+
+
+def test_a_gate_a_dataset_record_names_narrows_a_generic_gated_value(tmp_path):
+    """`HF-gated` allows either mechanism; a `shows` that says "gating as auto" pins it."""
+    payload = _record(repo="o/d", gated="manual", siblings=_DATA)
+    assert _availability(tmp_path, payload, "HF-gated", text="reports gating as auto")[0] == reverify.DISAGREES
+
+
+@pytest.mark.parametrize("siblings", [
+    [{"rfilename": "README.md"}, {"rfilename": ".gitattributes"}],
+    [{"rfilename": "README.md"}, {"rfilename": "d.py"}],
+    [{"rfilename": "README.md"}, {"rfilename": "images/0001.png"}, {"rfilename": "dataset_infos.json"}],
+])
+def test_a_dataset_without_data_files_abstains(tmp_path, siblings):
+    """The corpus may be hosted elsewhere, behind a loading script or a link in the card."""
+    payload = _record(repo="o/d", siblings=siblings)
+    assert _availability(tmp_path, payload, "public") == (reverify.ABSTAINS, "")
+
+
+def _hub_product(tmp_path, record, shows, detail="checkpoints download from the Hub", digest="b" * 64,
+                 with_body=True):
+    recipe = {"openness": {"dimensions": {"weights": {"reads": ["weights"]}}}}
+    root = _score_with_sources(tmp_path, [_src(_MODEL_URL, "a" * 64, ["weights"], shows=shows),
+                                          _src("https://a/LICENSE", "c" * 64, ["license"])],
+                               dims=("license",), recipe=recipe)
+    path = root / "sources" / "scores" / "p.yaml"
+    data = yaml.safe_load(path.read_text())
+    data["openness"]["components"] = {"weights": {"value": "open", "detail": detail},
+                                      "license": {"value": "Apache-2.0"}}
+    sources = data["openness"].pop("sources")
+    data["openness"]["sources"] = sources
+    path.write_text(yaml.safe_dump(data, sort_keys=False, width=100))
+    body = _body(tmp_path, "record.json", json.dumps(record))
+
+    def fake(url, **kw):
+        if url == _MODEL_URL:
+            got = {"url": url, "http_status": 200, "content_sha256": digest}
+            if with_body:
+                got["body_path"] = str(body)
+            return got
+        return {"url": url, "http_status": 200, "content_sha256": "c" * 64}
+    return reverify.reverify_product(root, "p", date(2026, 12, 11), axes=("openness",), fetch=fake)
+
+
+def test_a_confirmed_hub_claim_re_dates_the_axis(tmp_path):
+    result = _hub_product(tmp_path, _record(), shows='Hub record: "gated": false')
+    assert result.stamped == ["openness"]
+    assert result.reconfirmed_by_record == [("openness", _MODEL_URL)]
+    counts = reverify.outcome_counts({
+        "stamped": result.stamped, "drifted": result.drifted, "transient": result.transient,
+        "unchanged": result.unchanged, "reconfirmed_by_record": result.reconfirmed_by_record})
+    assert (counts["verified"], counts["redated_verified"]) == (1, 1)
+
+
+def test_a_disagreeing_hub_record_is_drift_the_shows_match_cannot_rescue(tmp_path):
+    """The shard name the curator quoted is still in the body, and the repository is now
+    behind a manual gate the record says is not there. A surviving quote is not evidence."""
+    shows = 'ungated; the file list carries "model-00001-of-00002.safetensors"'
+    result = _hub_product(tmp_path, _record(gated="manual"), shows=shows)
+    assert result.stamped == []
+    assert result.reconfirmed_by_shows == []
+    assert result.drifted == [("openness", _MODEL_URL)]
+    assert [(dim, "manual" in found) for _a, _u, dim, found in result.disagreed] == [("weights", True)]
+
+
+def test_an_abstaining_hub_record_still_reaches_the_shows_match(tmp_path):
+    shows = 'the file list carries "model-00001-of-00002.safetensors"'
+    record = {"id": "o/m", "gated": False, "siblings": _WEIGHTS}  # no visibility fields
+    result = _hub_product(tmp_path, record, shows=shows)
+    assert result.reconfirmed_by_record == []
+    assert result.reconfirmed_by_shows == [("openness", _MODEL_URL)]
+    assert result.stamped == ["openness"]
+
+
+# --- an identical digest does not bypass a known structured contradiction -----------------
+
+def test_an_unchanged_record_that_contradicts_its_claim_is_not_re_dated(tmp_path):
+    """The body is byte-identical to the recorded one, and it already showed a manual gate the
+    record says is not there. Byte identity would re-affirm the contradiction, so the record's
+    fields are read on the unchanged body too, and the disagreement holds the axis back."""
+    result = _hub_product(tmp_path, _record(gated="manual"), shows='Hub record: "gated": false', digest="a" * 64)
+    assert ("openness", _MODEL_URL) not in result.unchanged
+    assert result.stamped == []
+    assert result.drifted == [("openness", _MODEL_URL)]
+    assert [dim for _a, _u, dim, _f in result.disagreed] == ["weights"]
+
+
+def test_an_unchanged_adapter_only_record_is_not_re_dated_as_open_weights(tmp_path):
+    adapter = [{"rfilename": "adapter_config.json"}, {"rfilename": "adapter_model.safetensors"}]
+    result = _hub_product(tmp_path, _record(siblings=adapter), shows="Hub record", digest="a" * 64)
+    assert result.stamped == []
+    assert [found for _a, _u, _d, found in result.disagreed] == ["file list holds only adapters"]
+
+
+def test_an_unchanged_record_that_agrees_still_confirms_as_unchanged(tmp_path):
+    result = _hub_product(tmp_path, _record(), shows='Hub record: "gated": false', digest="a" * 64)
+    assert ("openness", _MODEL_URL) in result.unchanged
+    assert result.reconfirmed_by_record == []
+    assert result.stamped == ["openness"]
+
+
+def test_an_unchanged_record_with_no_saved_body_stays_unchanged(tmp_path):
+    """Without a body there is nothing to read, so the check abstains and byte identity stands,
+    exactly as before the check existed."""
+    result = _hub_product(tmp_path, _record(gated="manual"), shows='"gated": false', digest="a" * 64,
+                          with_body=False)
+    assert ("openness", _MODEL_URL) in result.unchanged
+    assert result.stamped == ["openness"]
