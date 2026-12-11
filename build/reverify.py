@@ -535,15 +535,22 @@ _GATE_ASSERTIONS = {
 
 #: File names that hold model parameters. `.bin` and `.pt` also name training state, and a
 #: tokenizer can ship as `.bin`, so those names are excluded; `adapter_*` files are a LoRA or
-#: similar delta over another model's weights, counted apart. Orbax/TensorStore and TensorFlow
-#: checkpoints are recognized by their manifest and shard names. A file whose listed size is
-#: under 1 KiB is a placeholder or a bare LFS pointer. Sizes appear only when the cited URL asks
-#: for them; otherwise the name decides, and a `safetensors` header summary of zero parameters
+#: similar delta over another model's weights, counted apart. A file whose listed size is under
+#: 1 KiB is a placeholder or a bare LFS pointer. Sizes appear only when the cited URL asks for
+#: them; otherwise the name decides, and a `safetensors` header summary of zero parameters
 #: overrides the names.
 _WEIGHT_SUFFIXES = (".safetensors", ".bin", ".gguf", ".ggml", ".pt", ".pth", ".ckpt", ".onnx", ".onnx_data",
                     ".h5", ".msgpack", ".nemo", ".tflite", ".pdparams", ".pdiparams", ".npz", ".mlmodel",
-                    ".keras", ".llamafile", ".ocdbt")
-_WEIGHT_NAMES = re.compile(r"^(?:_checkpoint_metadata|saved_model\.pb)$|\.data-\d{5}-of-\d{5}$", re.IGNORECASE)
+                    ".keras", ".llamafile")
+#: A sharded checkpoint keeps its parameters in data shards and describes them in metadata files.
+#: Only the shards count as weights: an Orbax/TensorStore `d/<hash>` file, or a TensorFlow
+#: `*.data-00000-of-00001` file. The metadata (`_CHECKPOINT_METADATA`, `_METADATA`,
+#: `manifest.ocdbt`, a TensorFlow `checkpoint`, `*.index` or `saved_model.pb`) says a checkpoint
+#: was written, not that its parameters are in the repository, so on its own it confirms nothing
+#: and asserts nothing either: a list holding metadata and no shards abstains.
+_CHECKPOINT_SHARD = re.compile(r"(?:^|/)d/[0-9a-f]{16,}$|\.data-\d{5}-of-\d{5}$", re.IGNORECASE)
+_CHECKPOINT_METADATA = re.compile(r"^(?:_checkpoint_metadata|_metadata|_sharding|manifest\.ocdbt|checkpoint|"
+                                  r"saved_model\.pb|keras_metadata\.pb|fingerprint\.pb)$|\.index$", re.IGNORECASE)
 _NOT_WEIGHTS = re.compile(r"^(?:training_args|optimizer|scheduler|scaler|rng_state|trainer_state)|tokenizer",
                           re.IGNORECASE)
 #: Files that are known not to be weights: documentation, configuration, code, tokenizers,
@@ -594,11 +601,12 @@ def _hub_access(payload: dict) -> str | None:
 def _hub_files(payload: dict, kind: str) -> str | None:
     """What a record's file list holds: `weights`, `adapter` or `none` for a model; `data`,
     `script` or `none` for a dataset. None when the record carries no complete file list, or when
-    a model's list holds no recognized weights beside a file whose kind is not known."""
+    a model's list holds no recognized weights beside a file whose kind is not known or beside
+    checkpoint metadata without its shards."""
     siblings = payload.get("siblings")
     if not isinstance(siblings, list):
         return None
-    full = adapter = data = script = unknown = 0
+    full = adapter = data = script = unknown = metadata = 0
     for sibling in siblings:
         name = sibling.get("rfilename") if isinstance(sibling, dict) else None
         if not isinstance(name, str):
@@ -610,7 +618,11 @@ def _hub_files(payload: dict, kind: str) -> str | None:
         if kind == "model":
             if _NOT_WEIGHTS.search(base) or base.endswith(_KNOWN_NOT_WEIGHTS) or _KNOWN_NOT_WEIGHT_NAMES.search(base):
                 continue
-            if base.endswith(_WEIGHT_SUFFIXES) or _WEIGHT_NAMES.search(base):
+            if _CHECKPOINT_SHARD.search(name.lower()):
+                full += 1
+            elif _CHECKPOINT_METADATA.search(base):
+                metadata += 1
+            elif base.endswith(_WEIGHT_SUFFIXES):
                 if _ADAPTER_FILE.match(base):
                     adapter += 1
                 else:
@@ -627,7 +639,7 @@ def _hub_files(payload: dict, kind: str) -> str | None:
             full = 0
         if full:
             return "weights"
-        if unknown:
+        if unknown or metadata:
             return None
         return "adapter" if adapter else "none"
     return "data" if data else "script" if script else "none"
@@ -747,18 +759,26 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
                     result.transient.append((axis, url))
                     ok = False
                     continue
-                if got["content_sha256"] == src["content_sha256"]:
-                    confirmed[position] = Confirmation(url, got)
-                    result.unchanged.append((axis, url))
-                    continue
-                if dim == "license":
-                    verdict, found = _spdx_verdict(url, got, recorded_license)
-                elif dim in hub_claims:
+                unchanged = got["content_sha256"] == src["content_sha256"]
+                if dim in hub_claims:
                     key, value, detail = hub_claims[dim]
                     verdict, found = _hub_access_verdict(
                         dim, url, got, key, value, f"{detail} {src.get('shows') or ''}")
+                elif dim == "license" and not unchanged:
+                    verdict, found = _spdx_verdict(url, got, recorded_license)
                 else:
                     verdict, found = ABSTAINS, ""
+                # A byte-identical body is not a pass on a Hub record whose fields contradict the
+                # claim: the contradiction was already there when the source was recorded, and
+                # re-dating it would re-affirm it. The check runs on the unchanged body too, and a
+                # disagreement there is handled like any other below. A license is not re-read on
+                # an unchanged body: a license a classifier reports differently is swept by
+                # build/check_contradictions.py, where a person's ruling on it is recorded and
+                # honored, and this path has no access to those rulings.
+                if unchanged and verdict != DISAGREES:
+                    confirmed[position] = Confirmation(url, got)
+                    result.unchanged.append((axis, url))
+                    continue
                 if verdict == CONFIRMS:
                     confirmed[position] = Confirmation(url, got)
                     (result.reconfirmed_by_spdx if dim == "license"

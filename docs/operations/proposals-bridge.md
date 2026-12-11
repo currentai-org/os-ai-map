@@ -112,7 +112,8 @@ not. Bringing the producer level takes three steps, in this order:
    claim a source backs.
 2. **Commit producer revision 7.** Port `_hub_access_verdict`, its constants, and the dataset
    branch of `_spdx_verdict` into the producer verbatim, read `source_establishes`, and group the
-   batch by source and claim rather than by URL. Committing it needs explicit authorization
+   batch by source and claim rather than by URL. Run the Hub check on an unchanged body too, as
+   the repo does, so an identical digest cannot pass a record whose fields contradict its claim. Committing it needs explicit authorization
    naming the release candidate (R-2026-11-21-i).
 3. **Resync the mirror with a parity test.** In the same pull request, add a test that runs the
    repo's functions and the mirror's over one shared set of recorded Hub responses and asserts

@@ -635,7 +635,10 @@ hold at once.
 - **The file list holds real weights or data.** For a model, at least one weight file that is
   not an adapter (`adapter_*`), training state (`training_args.bin`, `optimizer.pt`), a
   tokenizer, or a placeholder. A placeholder is a listed file under 1 KiB, or a `safetensors`
-  summary of zero parameters. For a dataset, at least one data file. Images are not counted,
+  summary of zero parameters. A sharded checkpoint counts by its data shards (an Orbax
+  `d/<hash>` file, a TensorFlow `*.data-00000-of-00001`). Its metadata (`_CHECKPOINT_METADATA`,
+  `manifest.ocdbt`, `*.index`, `saved_model.pb`) only says a checkpoint was written, so metadata
+  without shards abstains. For a dataset, at least one data file. Images are not counted,
   because a card's figures are images too.
 
 The check abstains on anything incomplete, and the `shows` match then decides as before. That
@@ -647,6 +650,14 @@ failing, the source **disagrees**: a gate the claim does not allow, a private or
 repository, or a model with no weight files or only adapters. A disagreement is drift that the
 `shows` match may not rescue, because a quoted shard name can survive a new gate. The run log
 names what the record showed, and the source goes to the agent leg.
+
+A byte-identical body does not bypass this. The fields are read on an unchanged record too,
+because a record that contradicted its claim when it was recorded still contradicts it, and
+re-dating it on byte identity would re-affirm the contradiction. A license is not re-read on an
+unchanged body. A license that a classifier reports differently is swept by
+`build/check_contradictions.py`, which records a person's ruling on it in
+`sources/contradictions_settled.yaml` and honors it. The re-verification path cannot see those
+rulings.
 
 A changed digest therefore does not invalidate evidence whose cited extract is still present,
 and it is never reported as an unchanged source. The run's report and the description of the

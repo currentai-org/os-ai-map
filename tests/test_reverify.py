@@ -923,11 +923,31 @@ def test_a_file_list_without_real_weights_disagrees(tmp_path, siblings, found):
     assert found in why
 
 
-def test_an_orbax_checkpoint_counts_as_weights(tmp_path):
+_ORBAX_METADATA = [{"rfilename": "README.md"}, {"rfilename": "_CHECKPOINT_METADATA"}, {"rfilename": "_METADATA"},
+                   {"rfilename": "manifest.ocdbt"}, {"rfilename": "ocdbt.process_0/manifest.ocdbt"}]
+
+
+def test_an_orbax_checkpoint_counts_as_weights_by_its_data_shards(tmp_path):
     """The alphagenome shape: no file suffix any PyTorch format uses, and real weights."""
-    siblings = [{"rfilename": "README.md"}, {"rfilename": "_CHECKPOINT_METADATA"},
-                {"rfilename": "manifest.ocdbt"}, {"rfilename": "ocdbt.process_0/d/0a1b2c"}]
+    siblings = _ORBAX_METADATA + [{"rfilename": "ocdbt.process_0/d/41569d1134215cd16b582168403f7509"}]
     assert _weights(tmp_path, _record(gated="auto", siblings=siblings), text='"gated":"auto"')[0] == reverify.CONFIRMS
+
+
+@pytest.mark.parametrize("siblings", [
+    _ORBAX_METADATA,
+    [{"rfilename": "README.md"}, {"rfilename": "checkpoint"}, {"rfilename": "model.ckpt.index"}],
+    [{"rfilename": "saved_model.pb"}, {"rfilename": "fingerprint.pb"}, {"rfilename": "variables/variables.index"}],
+])
+def test_checkpoint_metadata_alone_does_not_confirm_weights(tmp_path, siblings):
+    """Metadata says a checkpoint was written, not that its parameters are in the repository.
+    Without the data shards beside it the check neither confirms nor asserts absence."""
+    assert _weights(tmp_path, _record(siblings=siblings)) == (reverify.ABSTAINS, "")
+
+
+def test_a_tensorflow_checkpoint_counts_as_weights_by_its_data_shard(tmp_path):
+    siblings = [{"rfilename": "checkpoint"}, {"rfilename": "model.ckpt.index"},
+                {"rfilename": "model.ckpt.data-00000-of-00001"}]
+    assert _weights(tmp_path, _record(siblings=siblings))[0] == reverify.CONFIRMS
 
 
 def test_a_file_of_unknown_kind_beside_no_recognized_weights_abstains(tmp_path):
@@ -1022,7 +1042,8 @@ def test_a_dataset_without_data_files_abstains(tmp_path, siblings):
     assert _availability(tmp_path, payload, "public") == (reverify.ABSTAINS, "")
 
 
-def _hub_product(tmp_path, record, shows, detail="checkpoints download from the Hub"):
+def _hub_product(tmp_path, record, shows, detail="checkpoints download from the Hub", digest="b" * 64,
+                 with_body=True):
     recipe = {"openness": {"dimensions": {"weights": {"reads": ["weights"]}}}}
     root = _score_with_sources(tmp_path, [_src(_MODEL_URL, "a" * 64, ["weights"], shows=shows),
                                           _src("https://a/LICENSE", "c" * 64, ["license"])],
@@ -1038,7 +1059,10 @@ def _hub_product(tmp_path, record, shows, detail="checkpoints download from the 
 
     def fake(url, **kw):
         if url == _MODEL_URL:
-            return {"url": url, "http_status": 200, "content_sha256": "b" * 64, "body_path": str(body)}
+            got = {"url": url, "http_status": 200, "content_sha256": digest}
+            if with_body:
+                got["body_path"] = str(body)
+            return got
         return {"url": url, "http_status": 200, "content_sha256": "c" * 64}
     return reverify.reverify_product(root, "p", date(2026, 12, 11), axes=("openness",), fetch=fake)
 
@@ -1070,4 +1094,40 @@ def test_an_abstaining_hub_record_still_reaches_the_shows_match(tmp_path):
     result = _hub_product(tmp_path, record, shows=shows)
     assert result.reconfirmed_by_record == []
     assert result.reconfirmed_by_shows == [("openness", _MODEL_URL)]
+    assert result.stamped == ["openness"]
+
+
+# --- an identical digest does not bypass a known structured contradiction -----------------
+
+def test_an_unchanged_record_that_contradicts_its_claim_is_not_re_dated(tmp_path):
+    """The body is byte-identical to the recorded one, and it already showed a manual gate the
+    record says is not there. Byte identity would re-affirm the contradiction, so the record's
+    fields are read on the unchanged body too, and the disagreement holds the axis back."""
+    result = _hub_product(tmp_path, _record(gated="manual"), shows='Hub record: "gated": false', digest="a" * 64)
+    assert ("openness", _MODEL_URL) not in result.unchanged
+    assert result.stamped == []
+    assert result.drifted == [("openness", _MODEL_URL)]
+    assert [dim for _a, _u, dim, _f in result.disagreed] == ["weights"]
+
+
+def test_an_unchanged_adapter_only_record_is_not_re_dated_as_open_weights(tmp_path):
+    adapter = [{"rfilename": "adapter_config.json"}, {"rfilename": "adapter_model.safetensors"}]
+    result = _hub_product(tmp_path, _record(siblings=adapter), shows="Hub record", digest="a" * 64)
+    assert result.stamped == []
+    assert [found for _a, _u, _d, found in result.disagreed] == ["file list holds only adapters"]
+
+
+def test_an_unchanged_record_that_agrees_still_confirms_as_unchanged(tmp_path):
+    result = _hub_product(tmp_path, _record(), shows='Hub record: "gated": false', digest="a" * 64)
+    assert ("openness", _MODEL_URL) in result.unchanged
+    assert result.reconfirmed_by_record == []
+    assert result.stamped == ["openness"]
+
+
+def test_an_unchanged_record_with_no_saved_body_stays_unchanged(tmp_path):
+    """Without a body there is nothing to read, so the check abstains and byte identity stands,
+    exactly as before the check existed."""
+    result = _hub_product(tmp_path, _record(gated="manual"), shows='"gated": false', digest="a" * 64,
+                          with_body=False)
+    assert ("openness", _MODEL_URL) in result.unchanged
     assert result.stamped == ["openness"]
