@@ -598,9 +598,12 @@ source's recorded `shows` still checks out against the fresh body, after both si
 whitespace-normalized and the body is tried through `html.unescape` (a placeholder `shows` —
 see `check_verification.placeholder_shows` — never confirms this way); or, for a source
 answering the `license` dimension from a GitHub license/repo API or a Hugging Face
-model-info endpoint, the fresh response's SPDX id normalizes (through
+model-info or dataset-info endpoint, the fresh response's SPDX id normalizes (through
 `check_rubric.normalize_license`) to the same license already recorded, so long as the
-recorded clause is a single license rather than a `+`-joined compound. Whichever path
+recorded clause is a single license rather than a `+`-joined compound. A dataset-info
+endpoint only ever confirms this way: when its tag disagrees it abstains and the shows match
+decides, because a dataset's recorded license routinely carries what its tag summarizes away
+(a per-subset license, or a card body that contradicts its own metadata). Whichever path
 confirms it, the source is rewritten with the fetch's actual `http_status` and its NEW
 `content_sha256` — a shows match records that the page still says what the source was cited
 for; the new digest is recorded so the next re-check compares against what was actually

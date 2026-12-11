@@ -68,10 +68,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # api.github.com/repos/<owner>/<repo>/license and the bare repo endpoint both carry a
 # `license.spdx_id`; a Hugging Face model-info endpoint carries the license under
-# `cardData.license` or, on older records, a top-level `license`.
+# `cardData.license` or, on older records, a top-level `license`. A Hugging Face dataset-info
+# endpoint carries it under `cardData.license` too, as a string or a list. Only the dataset's
+# own endpoint qualifies: a listing or a collection is many artifacts, not one.
 _GITHUB_LICENSE_RE = re.compile(r"^https://api\.github\.com/repos/[^/]+/[^/]+/license/?$")
 _GITHUB_REPO_RE = re.compile(r"^https://api\.github\.com/repos/[^/]+/[^/]+/?$")
 _HF_MODEL_RE = re.compile(r"^https://huggingface\.co/api/models/.+$")
+_HF_DATASET_RE = re.compile(r"^https://huggingface\.co/api/datasets/[^/?#]+/[^/?#]+/?$")
 
 #: Values that mean "this source has no answer", per route source, read from
 #: `sources/signal_routing.yaml` rather than written out here. That file owns source
@@ -369,7 +372,7 @@ def _shows_confirms(src: dict, fetched: dict) -> bool:
 
 def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, str]:
     """CONFIRMS, REFUTES or ABSTAINS on a license, from a GitHub license/repo API or an HF
-    model-info source.
+    model-info or dataset-info source.
 
     CONFIRMS: a fresh spdx id that normalizes to the recorded license.
     REFUTES:  a fresh, usable spdx id that normalizes to something else. The source is
@@ -378,7 +381,8 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
               unreadable or non-JSON body, a source URL that is not one of the recognized
               API endpoints, or a value that source declares as "no answer". Which values
               those are is SOURCE-SPECIFIC and read from `sources/signal_routing.yaml`:
-              GitHub declares `NOASSERTION`, the Hub declares `other` and bare `cc`.
+              GitHub declares `NOASSERTION`, the Hub declares `other` and bare `cc` for
+              models and datasets alike.
 
     Returns `(verdict, found)`, where `found` is the fresh spdx id the source carried and is
     `""` on anything but REFUTES. It comes back from here rather than from a second reader so
@@ -390,6 +394,8 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
     not: falling through would let a page whose `shows` string still appears confirm a
     license the same page now contradicts.
 
+    A dataset-info source confirms or abstains and never refutes; see the branch below for why.
+
     The source URL has to be one of those API endpoints, not merely the same host. A
     `github.com/<owner>/<repo>` or `huggingface.co/<org>/<model>` web page returns HTML, so
     it fails the JSON parse below and abstains -- 293 products in the corpus cite the right
@@ -400,6 +406,11 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
     tried). Both were ruled on 2026-09-25 (#691) and are implemented in `build/license_rows.py`,
     which judges such a citation from the artifact's weekly `artifact_state` row; it reports and
     does not yet date. This function deliberately does neither.
+
+    A dataset-info endpoint the score itself cites is a different case, and is read. The caller
+    asks only for the `license` dimension, so the license compared is the one the score records
+    for that dataset, from the dataset's own record: no URL is rewritten and no `data` dimension
+    is judged against it.
     """
     if not recorded_license:
         return ABSTAINS, ""
@@ -420,6 +431,14 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
         card = payload.get("cardData") if isinstance(payload, dict) else None
         spdx = (card or {}).get("license") or (payload.get("license") if isinstance(payload, dict) else None)
         source = "huggingface_model"
+    elif _HF_DATASET_RE.match(url):
+        card = payload.get("cardData") if isinstance(payload, dict) else None
+        spdx = (card or {}).get("license") if isinstance(card, dict) else None
+        # A dataset card may list its license. One entry is an answer; several are a compound
+        # the recorded single license cannot be compared with, so they abstain below.
+        if isinstance(spdx, list):
+            spdx = spdx[0] if len(spdx) == 1 else None
+        source = "huggingface_dataset"
     else:
         return ABSTAINS, ""
     abstain = _abstain_values(str(ROOT)).get(source, frozenset({""}))
@@ -433,6 +452,15 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
     # inside `normalize_license`, because the warehouse mirrors that function by hand.
     if normalize_license(spdx.strip()).lower() == normalize_license(recorded_name).lower():
         return CONFIRMS, ""
+    if source == "huggingface_dataset":
+        # A dataset card's license tag can confirm the record and never refutes it. Datasets
+        # record what curators found beyond the tag: a per-subset license the tag summarizes
+        # for the collection only, or a card body that contradicts its own metadata. Measured
+        # 2026-12-11 over the 124 dataset-info sources cited for a license dimension: 76
+        # confirmed and 9 disagreed, and all 9 were such a known disagreement, already
+        # written into the recorded license's qualifier. A refutation there would be a false
+        # finding, so the source abstains and the `shows` match decides, as before this route.
+        return ABSTAINS, ""
     return REFUTES, spdx.strip()
 
 

@@ -340,11 +340,59 @@ def test_a_case_only_difference_confirms_rather_than_refuting(tmp_path):
     assert result.reconfirmed_by_spdx == [("openness", "https://huggingface.co/api/models/o/m")]
 
 
+def _dataset_result(tmp_path, recorded, card, url="https://huggingface.co/api/datasets/o/d"):
+    body_path = _body(tmp_path, "dataset.json", json.dumps({"cardData": card}))
+    root = _score_with_license(tmp_path, recorded, [_src(url, "a" * 64, ["license"])])
+    fake = lambda url, **kw: {"url": url, "http_status": 200, "content_sha256": "b" * 64,  # noqa: E731
+                              "body_path": str(body_path)}
+    return reverify.reverify_product(root, "p", date(2026, 12, 11), axes=("openness",), fetch=fake)
+
+
+def test_a_dataset_card_license_confirms_the_recorded_license(tmp_path):
+    result = _dataset_result(tmp_path, "ODC-BY", {"license": "odc-by"})
+    assert result.refuted == []
+    assert result.reconfirmed_by_spdx == [("openness", "https://huggingface.co/api/datasets/o/d")]
+
+
+def test_a_dataset_card_with_a_one_entry_license_list_confirms(tmp_path):
+    result = _dataset_result(tmp_path, "CC-BY-4.0", {"license": ["cc-by-4.0"]})
+    assert result.reconfirmed_by_spdx == [("openness", "https://huggingface.co/api/datasets/o/d")]
+
+
+def test_a_dataset_card_that_disagrees_abstains_and_never_refutes(tmp_path):
+    """Curators record what a dataset tag summarizes away, so a disagreement is not a finding.
+
+    Measured 2026-12-11: every one of the 9 disagreements among 124 dataset-info sources was a
+    per-subset license or a card contradicting its own metadata, already in the recorded value.
+    """
+    result = _dataset_result(tmp_path, "CC-BY-NC-SA-4.0", {"license": "cc-by-nc-4.0"})
+    assert result.refuted == []
+    assert result.reconfirmed_by_spdx == []
+
+
+def test_a_dataset_card_with_several_licenses_abstains(tmp_path):
+    result = _dataset_result(tmp_path, "CC-BY-4.0", {"license": ["cc-by-4.0", "mit"]})
+    assert result.reconfirmed_by_spdx == []
+    assert result.refuted == []
+
+
+def test_a_dataset_card_saying_other_abstains(tmp_path):
+    result = _dataset_result(tmp_path, "Apache-2.0", {"license": "other"})
+    assert result.reconfirmed_by_spdx == []
+
+
+def test_a_dataset_listing_is_not_read_as_one_dataset(tmp_path):
+    url = "https://huggingface.co/api/datasets?author=o&limit=100"
+    result = _dataset_result(tmp_path, "Apache-2.0", {"license": "apache-2.0"}, url=url)
+    assert result.reconfirmed_by_spdx == []
+
+
 def test_abstentions_are_read_per_source_from_the_routing_declaration():
     """The Hub and GitHub declare different abstentions, and the code must not flatten them."""
     values = reverify._abstain_values(str(reverify.ROOT))
     assert "cc" in values["huggingface_model"]
     assert "other" in values["huggingface_model"]
+    assert {"cc", "other"} <= values["huggingface_dataset"]
     # GitHub declares NOASSERTION only; `other` is not its escape hatch and must not be
     # borrowed from the Hub's route.
     assert "noassertion" in values["github"]
