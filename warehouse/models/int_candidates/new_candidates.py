@@ -26,6 +26,14 @@ or variant of, if it is one. That is a suggestion (ruling R-2026-11-21-c): the a
 repository checks the category exists and resolves every artifact against its own registry, and a
 person approves by merging. Nothing the LLM says is written to the registry.
 
+The LLM is also told that two kinds of candidate are not products of their own, the boundaries the
+resolution ledger records as agent-skill-and-plugin-content and adapters-and-derivative-checkpoints:
+an add-on that runs only inside a host application (a plugin, extension, skill or node pack), and
+a model that only accompanies another (a speculative-decoding draft model, an adapter). It answers
+"none" for them and names the host or the model in the reason, so they are parked as no_category
+and stay visible in this table. The first reviewed batch (#1151, 2026-12-11) dropped 9 of 20
+proposals, 8 of them on these grounds.
+
 Every row the walk reaches is written with one outcome, so the table is the batch record:
 
     proposed           a category was suggested and the candidate is no variant: one proposal
@@ -157,6 +165,13 @@ For each candidate, answer:
 - category_slug: the one category whose description fits the candidate as a product, or "none".
   Answer "none" when no description fits, and when the candidate is a tutorial, course, book,
   list of links, demo, personal configuration, or software whose purpose is not AI.
+  Answer "none" also when the candidate is an add-on to another application rather than a
+  product of its own: a plugin, extension, skill, node pack, prompt pack or configuration bundle
+  that is installed into and runs only inside a host, such as a coding agent, an agent harness or
+  ComfyUI. Name the host in the reason.
+  Answer "none" for a model that exists to accompany another model rather than to be used on its
+  own: a draft model for speculative decoding, or an adapter such as a LoRA. Name the model it
+  accompanies in the reason.
 - variant_of: if publisher_products is not empty and the candidate is a new version, size,
   checkpoint, format or edition of one of those products, that product's slug exactly as given;
   otherwise an empty string.
