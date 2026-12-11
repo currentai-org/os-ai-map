@@ -62,7 +62,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import yaml
@@ -203,6 +205,12 @@ TABLES: dict[str, tuple[str, ...]] = {
         "grade",
         "admitted",
         "reject_reason",
+        # The claims `build.reverify` checks this source for, as JSON: one entry per required
+        # openness dimension it establishes, from `source_claims.openness_source_claims`. The
+        # platform freshness producer reads it so it checks each source for the claims the repo
+        # checks it for, without a copy of the recipes or the license alias table. Blank on
+        # adoption and capability rows, which a run does not read for a claim.
+        "source_claims",
     ),
     # The authored prose behind a score, which until now existed only in sources/scores and in
     # the notebook payload. Its own table rather than a column on product_scores because the
@@ -512,13 +520,19 @@ def evidence_abstentions(routing: dict) -> list[dict]:
     return rows
 
 
-def build_rubric(sources: dict, policy: dict, routing: dict) -> tuple[dict[str, list[dict]], list[str], list[str]]:
+def build_rubric(sources: dict, policy: dict, routing: dict,
+                 claims_for: Callable[[str, dict], list[list[dict]]] | None = None,
+                 ) -> tuple[dict[str, list[dict]], list[str], list[str]]:
     """Return (tables, errors, warnings).
 
     Errors are things that would make scoring wrong rather than merely incomplete:
     a malformed rule, or a rule that can never match. Warnings are coverage and
     data-quality facts — a category with no rubric yet, a recorded value outside
     its own declared enum, a source that cites nothing.
+
+    `claims_for(slug, record)` returns each openness source's claims by position, for the
+    `source_claims` column. `main` passes `source_claims.openness_source_claims` over the real
+    corpus; without it the column is blank, so a test can still pass a recipe inline.
     """
     categories: dict = sources["categories"]
     scores: dict = sources.get("scores") or {}
@@ -781,6 +795,7 @@ def build_rubric(sources: dict, policy: dict, routing: dict) -> tuple[dict[str, 
                     )
 
             rejected = 0
+            openness_claims = claims_for(product_slug, record) if claims_for else []
             for axis in AXES:
                 # An axis that abstains has no note, and an empty row would say "measured,
                 # said nothing" rather than "not measured". Absence is the honest encoding.
@@ -794,9 +809,13 @@ def build_rubric(sources: dict, policy: dict, routing: dict) -> tuple[dict[str, 
                             "note": note,
                         }
                     )
-                for source in (record.get(axis) or {}).get("sources") or []:
+                for position, source in enumerate((record.get(axis) or {}).get("sources") or []):
                     if not isinstance(source, dict):
                         continue
+                    claims = ""
+                    if axis == "openness" and position < len(openness_claims):
+                        claims = json.dumps(openness_claims[position], sort_keys=True,
+                                            separators=(",", ":"))
                     shows = source.get("shows") or ""
                     admitted, reason = admit(shows, policy)
                     rejected += 0 if admitted else 1
@@ -815,6 +834,7 @@ def build_rubric(sources: dict, policy: dict, routing: dict) -> tuple[dict[str, 
                             "grade": "document",
                             "admitted": admitted,
                             "reject_reason": reason,
+                            "source_claims": claims,
                         }
                     )
             if rejected:
@@ -837,7 +857,13 @@ def main() -> int:
 
     sources = load_sources(ROOT)
     sources["product_types"] = load_product_types(ROOT)
-    tables, errors, warnings = build_rubric(sources, load_policy(ROOT), load_routing(ROOT))
+    from build.source_claims import openness_source_claims
+
+    def claims_for(slug: str, record: dict) -> list[list[dict]]:
+        return openness_source_claims(ROOT, slug, record)
+
+    tables, errors, warnings = build_rubric(sources, load_policy(ROOT), load_routing(ROOT),
+                                            claims_for=claims_for)
 
     for name in TABLES:
         print(f"  {name:<27} {len(tables[name]):>5} rows")
