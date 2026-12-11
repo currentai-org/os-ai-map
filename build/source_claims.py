@@ -148,12 +148,25 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
     A source that establishes no required dimension gets an empty list, because a run never
     reads it. An openness block without `last_verified` gets empty lists throughout, because a
     run skips it. This is what `build.serialize_rubric` exports as `source_claims`, so that
-    the platform producer checks each source for the claims the repo checks it for."""
+    the platform producer checks each source for the claims the repo checks it for.
+
+    A required dimension that no digested source establishes holds a run back whatever the
+    sources say (`ProductResult.skipped`), and the producer judges sources one at a time, so it
+    cannot see that. Every digested source that carries a claim then also carries
+    `{"dimension": <name>, "check": "unestablished"}`, a check the producer does not read, which
+    it reports as `changed`. So the product is not proposed, as a run would not re-date it.
+    Measured 2026-12-11 on the 229 products the producer checked that day, this was the one
+    product the producer passed and a run refused (`berkeley-humanoid-lite`, whose
+    `board_design` reads the same recorded key as `form_factor`)."""
     block = score.get("openness")
     sources = (block or {}).get("sources") or [] if isinstance(block, dict) else []
     if not isinstance(block, dict) or not block.get("last_verified"):
         return [[] for _ in sources]
     required, hub_claims, recorded = openness_claims(root, slug, block)
+    established = {dim for src in sources if isinstance(src, dict) and src.get("content_sha256")
+                   for dim in source_dimensions(required, src)}
+    unestablished = [{"dimension": dim, "check": "unestablished"}
+                     for dim in required if dim not in established]
     out: list[list[dict]] = []
     for src in sources:
         claims: list[dict] = []
@@ -168,5 +181,7 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
                                    "license_match": license_match(recorded)})
                 else:
                     claims.append({"dimension": dim, "check": "shows"})
+            if claims and src.get("content_sha256"):
+                claims.extend(unestablished)
         out.append(claims)
     return out
