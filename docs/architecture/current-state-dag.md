@@ -92,6 +92,21 @@ graph LR
 
 ```mermaid
 graph LR
+  currentai__discovery__discovery_feed[currentai.discovery.discovery_feed]:::dep --> currentai__int_candidates__new_candidates[currentai.int_candidates.new_candidates]:::dep
+  currentai__discovery__linked_artifact_candidates[currentai.discovery.linked_artifact_candidates]:::dep --> currentai__discovery__raw_linked_artifact_stats[currentai.discovery.raw_linked_artifact_stats]:::dep
+  currentai__discovery__raw_arxiv[currentai.discovery.raw_arxiv]:::dep --> currentai__discovery__discovery_feed[currentai.discovery.discovery_feed]:::dep
+  currentai__discovery__raw_arxiv[currentai.discovery.raw_arxiv]:::dep --> currentai__discovery__linked_artifact_candidates[currentai.discovery.linked_artifact_candidates]:::dep
+  currentai__discovery__raw_github_search[currentai.discovery.raw_github_search]:::dep --> currentai__discovery__discovery_feed[currentai.discovery.discovery_feed]:::dep
+  currentai__discovery__raw_github_search[currentai.discovery.raw_github_search]:::dep --> currentai__discovery__linked_artifact_candidates[currentai.discovery.linked_artifact_candidates]:::dep
+  currentai__discovery__raw_hf_daily_papers[currentai.discovery.raw_hf_daily_papers]:::dep --> currentai__discovery__discovery_feed[currentai.discovery.discovery_feed]:::dep
+  currentai__discovery__raw_hf_daily_papers[currentai.discovery.raw_hf_daily_papers]:::dep --> currentai__discovery__linked_artifact_candidates[currentai.discovery.linked_artifact_candidates]:::dep
+  currentai__discovery__raw_hf_models[currentai.discovery.raw_hf_models]:::dep --> currentai__discovery__discovery_feed[currentai.discovery.discovery_feed]:::dep
+  currentai__discovery__raw_hf_models[currentai.discovery.raw_hf_models]:::dep --> currentai__discovery__linked_artifact_candidates[currentai.discovery.linked_artifact_candidates]:::dep
+  currentai__discovery__raw_hn_stories[currentai.discovery.raw_hn_stories]:::dep --> currentai__discovery__discovery_feed[currentai.discovery.discovery_feed]:::dep
+  currentai__discovery__raw_hn_stories[currentai.discovery.raw_hn_stories]:::dep --> currentai__discovery__linked_artifact_candidates[currentai.discovery.linked_artifact_candidates]:::dep
+  currentai__discovery__raw_linked_artifact_stats[currentai.discovery.raw_linked_artifact_stats]:::dep --> currentai__discovery__discovery_feed[currentai.discovery.discovery_feed]:::dep
+  currentai__discovery__raw_reddit_mentions[currentai.discovery.raw_reddit_mentions]:::dep --> currentai__discovery__discovery_feed[currentai.discovery.discovery_feed]:::dep
+  currentai__discovery__raw_reddit_mentions[currentai.discovery.raw_reddit_mentions]:::dep --> currentai__discovery__linked_artifact_candidates[currentai.discovery.linked_artifact_candidates]:::dep
   currentai__evidence__product_evidence[currentai.evidence.product_evidence]:::dep --> currentai__scores__openness_facts[currentai.scores.openness_facts]:::dep
   currentai__identity__artifact_identity_edges[currentai.identity.artifact_identity_edges]:::dep --> build/identity_eval__py[build/identity_eval.py]:::audit
   currentai__identity__artifact_nodes[currentai.identity.artifact_nodes]:::dep --> currentai__identity__artifact_identity_edges[currentai.identity.artifact_identity_edges]:::dep
@@ -108,6 +123,7 @@ graph LR
   currentai__identity__membership_edges[currentai.identity.membership_edges]:::dep --> currentai__identity__digest[currentai.identity.digest]:::dep
   currentai__identity__org_edges[currentai.identity.org_edges]:::dep --> build/identity_eval__py[build/identity_eval.py]:::audit
   currentai__identity__org_edges[currentai.identity.org_edges]:::dep --> currentai__identity__digest[currentai.identity.digest]:::dep
+  currentai__int_candidates__new_candidates[currentai.int_candidates.new_candidates]:::dep --> currentai__proposals__proposals[currentai.proposals.proposals]:::dep
   currentai__int_source_checks__openness_source_checks[currentai.int_source_checks.openness_source_checks]:::dep --> currentai__proposals__proposals[currentai.proposals.proposals]:::dep
   currentai__language_representation__classification[currentai.language_representation.classification]:::dep --> build/language_codes__py[build/language_codes.py]:::audit
   currentai__language_representation__classification[currentai.language_representation.classification]:::dep --> build/language_representation__py[build/language_representation.py]:::audit

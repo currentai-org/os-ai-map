@@ -16,16 +16,25 @@ proposal costs a fetch and nothing else, and a producer needs no write authority
 | Kind | Handler | What it writes | Label |
 |---|---|---|---|
 | `redate` | `build.reverify.reverify_product` on the named product and axis | `last_verified`, and each confirmed source's `accessed`, `http_status` and `content_sha256` | `freshness` |
+| `new-candidate` | `build.candidates.apply_new_candidate`, which resolves each named artifact against GitHub or Hugging Face itself | one row in `sources/registry/<category>.yaml`, and an organization file and handle when the publishing account is new | `tail-batch` |
 
 A `redate` proposal is limited to openness by the same refusal the weekly re-verification applies,
 and an axis is stamped only where the applier's own fetch confirms every recorded dimension
 (`docs/reference/evidence-and-freshness.md`, ruling R-2026-11-21-b). The producer's `evidence`
 field is shown to the reviewer, labeled untrusted, and decides nothing.
 
+A `new-candidate` proposal names a category and the candidate's artifacts. The applier fetches
+each artifact from its registry, refuses a fork, an archived repository and anything without a
+stated license (R-2026-11-18-s), checks the map, the registry and the resolution ledger for it
+again, derives the slug, display name, type and organization from what the registry returned, and
+appends the row as text. The category is the producer's suggestion (R-2026-11-21-c); the person
+who merges approves it, and the applier checks only that the category exists.
+
 Each proposal ends in one of four outcomes, counted apart in the pull request: **applied**, **not
 confirmed** (the applier read the sources and could not confirm the claim), **already current**
-(the axis was verified on or after the proposal's `observed_at`), and **rejected** (the row fails
-the schema, names no known product, or asks for an axis the kind may not touch).
+(the axis was verified on or after the proposal's `observed_at`, or the artifact is already on the
+map or the registry), and **rejected** (the row fails the schema, names no known product or
+category, or asks for something the kind may not touch).
 
 State is derived, never stored. A proposal whose axis is already current applies nothing, so the
 same row read on consecutive days, or after its pull request merged, is harmless.
@@ -39,12 +48,14 @@ two of its fields flat, because nested columns are awkward to write from a SQL m
 |---|---|---|
 | `proposal_id` | varchar | Stable and unique. Derive it from what was observed, e.g. `redate:<slug>:<axis>:<observed_at>`, so a re-run of the producer adds nothing new |
 | `kind` | varchar | A kind from the schema's enum |
-| `product_slug` | varchar | |
-| `axis` | varchar | |
+| `product_slug` | varchar | `redate` only; NULL for `new-candidate` |
+| `axis` | varchar | `redate` only; NULL for `new-candidate` |
+| `category_slug` | varchar | `new-candidate` only; NULL for `redate` |
+| `artifacts` | varchar | `new-candidate` only: a JSON object keyed by artifact kind (`github`, `huggingface_model`, `arxiv`, ...); NULL for `redate` |
 | `observed_at` | date | The day the producer made the observation |
 | `producer_model` | varchar | The model or rule that wrote the row |
 | `producer_revision` | varchar, nullable | Its revision, so a reviewer can trace a bad row to the code that wrote it |
-| `evidence` | varchar | JSON array of `{url, outcome, content_sha256?}`, `outcome` one of `unchanged`, `verified` |
+| `evidence` | varchar | JSON array. `redate`: `{url, outcome, content_sha256?}`, `outcome` one of `unchanged`, `verified`. `new-candidate`: `{url, source, summary, metrics?}`, what the producer saw |
 | `created_at` | timestamp | The bridge reads rows created in the last seven days |
 
 The table is `currentai.proposals.proposals`, a SQL model over its producers, one `UNION ALL`
@@ -69,6 +80,60 @@ bridge picks up the products whose sources have not moved, sooner. Adding a prod
 revision, so it is a mirror resync in the same pull request (`docs/operations/deploy-models.md`).
 `created_at` is stored as `timestamp(6)`; the bridge reads it as text, so the precision does not
 matter to it.
+
+### The new-candidate producer
+
+The second producer, since revision 6, is `currentai.int_candidates.new_candidates`. It runs daily
+at 07:30 UTC, after the discovery feed (`currentai.discovery.discovery_feed`, 05:00 UTC), and
+reads that feed's newest day. It keeps the repositories and Hugging Face models the feed saw for
+the first time that day, that state a license, and that the map does not hold: no product
+artifact, registry row or resolution-ledger ruling names them or the repository or model the feed
+links them to. That is the dedup `docs/workflows/discover-candidates.md` runs before a sweep.
+
+**Retrieval cutoff, predeclared.** Each kind is walked in descending order of its own traction
+signal: up to 30 repositories with at least 100 stars, and up to 10 models with at least 10 likes.
+A model whose repository name marks a weight-format conversion (GGUF, GPTQ, AWQ, EXL2, MLX, ONNX,
+FP8, NVFP4, INT4, INT8 and the like) is parked as `format_conversion` and does not take a slot.
+That is a retrieval scope, not an identity ruling: R-2026-11-21-d does not let a tag or a name
+alone resolve a quantization to a model, so the producer does not say what a conversion copies.
+The numbers are constants at the top of the model, and changing one is a platform revision and a
+mirror resync.
+
+**An LLM suggests the category.** Each judged candidate is shown to the platform LLM with the
+map's categories, read live from `currentai.registry.categories`, and the products its publishing
+account already has on the map. It suggests one category or none, and names the account's product
+the candidate is a version of, if it is one. That is a suggestion (R-2026-11-21-c). The run spends
+at most 80,000 tokens; candidates past the cap are recorded as `not_reached`.
+
+Every row the walk reaches is written with its outcome, so the table is the batch record, and a
+parked candidate keeps its reason as `discover-candidates.md` requires:
+
+| Outcome | Meaning |
+|---|---|
+| `proposed` | a category was suggested and the candidate is not a variant: one proposal |
+| `no_category` | no category fits, including tutorials, lists, demos and software whose purpose is not AI |
+| `variant` | a version, size or edition of a product the same account already has on the map |
+| `format_conversion` | a weight-format conversion, parked without a judgment |
+| `unreadable` | the LLM's answer for it could not be read |
+| `not_reached` | the token cap was reached first |
+
+The feed is noisy. On 2026-12-09, after the dedup, its top repositories by stars were mostly
+self-hosted software from Reddit with no AI purpose, which the LLM step is there to park as
+`no_category`. How many proposals a day survive it will be known after the first runs. A run in
+which more than half of the LLM's answers cannot be read fails rather than writing a partial batch.
+
+The discovery feed and its eight inputs are contracts with read-only mirrors under
+`warehouse/models/discovery/`, because the gate follows every mirror's reads up to its sources
+(ADR-003). They are platform-owned: the repository records the revision it reviewed and
+`check_mirror_drift` says when the platform moves on.
+
+### Deploying a producer change
+
+The platform release order is fixed by the check, which refuses a release that reads an unreleased
+model: commit the producer's dataset release, run the producer once, then stage and commit the
+proposals release. Each commit is a maintainer's, or an agent's on a maintainer's authorization of
+that exact candidate (R-2026-11-21-i, `docs/operations/deploy-models.md`). Merge the repository
+pull request that resyncs the mirrors once both releases are committed.
 
 Keep it in its own dataset, apart from the history models.
 
@@ -97,7 +162,17 @@ request with `GH_FETCH_TOKEN`, as `reverify` does, so CI runs on it.
 
 ```bash
 uv run python -m build.proposals apply --kind redate --report r.json --dry-run
+```
+
+```bash
+uv run python -m build.proposals apply --kind new-candidate --report r.json --dry-run
+```
+
+```bash
 uv run python -m build.proposals apply --kind redate --from-file proposals.jsonl --report r.json
+```
+
+```bash
 uv run python -m build.proposals summarize r.json
 ```
 
@@ -112,11 +187,18 @@ stacked. A run that applies nothing closes an open pull request, with that day's
 closing comment: a re-date that today's reading did not reproduce, or whose proposal left the
 window, is not left mergeable.
 
-The run gates the result with `build.preflight --skip-tests` and `build.check_redate`, commits it,
-and generates the ADR-004 review sheet with `build.check_corpus_diff --base origin/main` against
-that commit. It pushes only if all three pass. The description carries the outcome counts, the
-applier's own reading, the review sheet, and, collapsed and labeled untrusted, what each producer
-reported. CI then runs in full on the pull request.
+The run gates the result with `build.preflight --skip-tests` and, for `redate`, `build.check_redate`,
+commits it, and generates the ADR-004 review sheet with `build.check_corpus_diff --base origin/main`
+against that commit. It pushes only if they all pass. The description carries the outcome counts,
+the applier's own reading, the review sheet, and, collapsed and labeled untrusted, what each
+producer reported. CI then runs in full on the pull request.
+
+A `new-candidate` pull request fails two tests by design: `test_the_pass_fixture_tail_rows_match_the_corpus`
+and `test_write_fixture_is_idempotent` compare `tests/fixtures/identity_edges_pass.json` with the
+registry, and a proposal pull request may not touch that fixture (ADR-004 item 3). Merge on the
+sheet if those two are the only failures; `regenerate.yml` rewrites the fixture's tail rows on
+`main` after the merge. The review sheet of a registry-only batch lists no products, because it
+tracks head products and stage moves; the rows are in the description's table.
 
 A failed scheduled run opens a sentinel issue through `report-failure.yml` and leaves an open pull
 request as it was, so read the sentinel before merging one. The bridge is not on its retry list,

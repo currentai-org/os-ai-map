@@ -616,15 +616,15 @@ dependencies:
   freshness_requirement: none of its own; as fresh as its producers (int_source_checks.openness_source_checks, daily 09:00 UTC)
   required_by:
   - build/proposals.py
-  verified_revision: 5
+  verified_revision: 6
   owner: oso
   files:
     model: warehouse/models/proposals/proposals.sql
   mirror:
     model_id: 03f0521e-c811-4a73-b084-c6b95fb759dd
-    revision: 5
-    hash: 848218bc59f859508884606cb61a92d6dd84e026533d467292254a45d9436aca
-    local_sha256: f4202942420ef0744571ced5b6c492a5340b3a10ce2ed8d79989295f95313ad7
+    revision: 6
+    hash: a3b3a4d7c8211555befea9d637ecd33b4b9fd3b5d2822ff60245272aa4786f85
+    local_sha256: f6bb285b3dfae9dd5054801bfc7b896879a852232e4dc69c7107a3ed9c1bcfb2
     synced_at: '2026-12-11'
   platform_schedule:
     cron: 30 10 * * *
@@ -682,3 +682,209 @@ dependencies:
   content_contract_sha256: bdd75f1a66681a0566027c3905422dd6fd029fb940be5706309d651c9237d1b2
   verified_at: '2026-12-11'
   owner: oso
+- table: currentai.int_candidates.new_candidates
+  purpose: new_candidate_selection_for_new_candidate_proposals
+  expected_grain: one row per (observed_on, artifact_kind, artifact_id) the day's walk reached, with its outcome
+  freshness_requirement: daily (platform dataset cron 07:30 UTC, after discovery at 05:00 and before proposals at 10:30)
+  required_by:
+  - warehouse/models/proposals/proposals.sql
+  verified_revision: 4
+  owner: oso
+  files:
+    model: warehouse/models/int_candidates/new_candidates.py
+  mirror:
+    model_id: 51bc1255-f64b-4e01-89da-0a2e1a937de1
+    revision: 4
+    hash: 8df9473900acfdb41171e618fbff90eacb9efe33ced6a02e26d4475391eff05b
+    local_sha256: d189acfffb6b73b168e45eea3c7f0bfd059736054b60e2964bd1d1afa0eca4ce
+    synced_at: '2026-12-11'
+  platform_schedule:
+    cron: 30 7 * * *
+    timezone: UTC
+    last_observed_trigger: null
+- table: currentai.discovery.discovery_feed
+  purpose: discovery_signal_for_new_candidate_selection
+  expected_grain: one row per (as_of_date, entity_type, artifact_id)
+  freshness_requirement: daily (platform dataset cron 05:00 UTC; as_of_date is the previous UTC day)
+  required_by:
+  - warehouse/models/int_candidates/new_candidates.py
+  verified_revision: 11
+  owner: oso
+  files:
+    model: warehouse/models/discovery/discovery_feed.sql
+  mirror:
+    model_id: 5b489423-f2d4-4ac9-b7f7-426eefb7c0da
+    revision: 11
+    hash: c7cb5054eb9b375ea969541b1d6f96f46992d828e3ee122f54e0086417684d95
+    local_sha256: 42afe30873d1ed98b11ac40cef1070b59fce75eff416db0f737db9e22202ee77
+    synced_at: '2026-12-11'
+  platform_schedule:
+    cron: 0 5 * * *
+    timezone: UTC
+    last_observed_trigger: SCHEDULED
+- table: currentai.discovery.linked_artifact_candidates
+  purpose: linked_artifacts_to_look_up_for_the_discovery_feed
+  expected_grain: one row per artifact linked in the last 7 days that the day's source lists did not return
+  freshness_requirement: daily (platform dataset cron 05:00 UTC; as_of_date is the previous UTC day)
+  required_by:
+  - warehouse/models/discovery/raw_linked_artifact_stats.py
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/discovery/linked_artifact_candidates.sql
+  mirror:
+    model_id: dbf4c9b6-838b-4dc5-b798-3d98a5c917a7
+    revision: 3
+    hash: dbe2541382bedd2ca753d2be47f0f4d2a38eb445b93bd4d9e6ccac48039e551a
+    local_sha256: 5855cdc58aff427aeb8786a916821bb82eb3975dee6ad9342650d7b92fe31b22
+    synced_at: '2026-12-11'
+  platform_schedule:
+    cron: 0 5 * * *
+    timezone: UTC
+    last_observed_trigger: SCHEDULED
+- table: currentai.discovery.raw_arxiv
+  purpose: discovery_feed_input_arxiv_submissions
+  expected_grain: one row per (as_of_date, arxiv_id), plus one fetch-status row per as_of_date
+  freshness_requirement: daily (platform dataset cron 05:00 UTC; as_of_date is the previous UTC day)
+  required_by:
+  - warehouse/models/discovery/discovery_feed.sql
+  - warehouse/models/discovery/linked_artifact_candidates.sql
+  verified_revision: 8
+  owner: oso
+  files:
+    model: warehouse/models/discovery/raw_arxiv.py
+  mirror:
+    model_id: de99f98a-d187-4b88-bbad-0e9437e10623
+    revision: 8
+    hash: 6599ab53556c3a4d644d7b307addb78dab093f180f3d77efd9700d7877fc4d9b
+    local_sha256: d36fecaca3b81a64e43f327526d0cb25595c68c600c83cad66b8198c061122b5
+    synced_at: '2026-12-11'
+  platform_schedule:
+    cron: 0 5 * * *
+    timezone: UTC
+    last_observed_trigger: SCHEDULED
+- table: currentai.discovery.raw_github_search
+  purpose: discovery_feed_input_github_search
+  expected_grain: one row per (as_of_date, repo_key), plus one fetch-status row per as_of_date
+  freshness_requirement: daily (platform dataset cron 05:00 UTC; as_of_date is the previous UTC day)
+  required_by:
+  - warehouse/models/discovery/discovery_feed.sql
+  - warehouse/models/discovery/linked_artifact_candidates.sql
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/discovery/raw_github_search.py
+  mirror:
+    model_id: ddda28c8-0bc4-4b5a-a8ff-62b169dfde91
+    revision: 3
+    hash: 81f94a95c2ac2fe3f06187d5f52e5e66af78c26aa9b88ee0b7c1e1213176b3db
+    local_sha256: 2de2126fff8a07c40cf00c56122ea6bc75a6bffbcd5c5f74470c7020e0e07013
+    synced_at: '2026-12-11'
+  platform_schedule:
+    cron: 0 5 * * *
+    timezone: UTC
+    last_observed_trigger: SCHEDULED
+- table: currentai.discovery.raw_hf_daily_papers
+  purpose: discovery_feed_input_hugging_face_daily_papers
+  expected_grain: one row per (as_of_date, arxiv_id), plus one fetch-status row per as_of_date
+  freshness_requirement: daily (platform dataset cron 05:00 UTC; as_of_date is the previous UTC day)
+  required_by:
+  - warehouse/models/discovery/discovery_feed.sql
+  - warehouse/models/discovery/linked_artifact_candidates.sql
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/discovery/raw_hf_daily_papers.py
+  mirror:
+    model_id: b99a334f-530b-482f-ad35-e9e7f873d925
+    revision: 3
+    hash: 5ba1bfee53a0b99f15f776c988a5b243ea9280fe71c2b68dabcc62725d94e736
+    local_sha256: 7e6e76d570240dda1cce272b6e7ca78c44da99fcb6c979a68e47c109f00585c6
+    synced_at: '2026-12-11'
+  platform_schedule:
+    cron: 0 5 * * *
+    timezone: UTC
+    last_observed_trigger: SCHEDULED
+- table: currentai.discovery.raw_hf_models
+  purpose: discovery_feed_input_hugging_face_models
+  expected_grain: one row per (as_of_date, model_id), plus one fetch-status row per as_of_date
+  freshness_requirement: daily (platform dataset cron 05:00 UTC; as_of_date is the previous UTC day)
+  required_by:
+  - warehouse/models/discovery/discovery_feed.sql
+  - warehouse/models/discovery/linked_artifact_candidates.sql
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/discovery/raw_hf_models.py
+  mirror:
+    model_id: c77ea0b0-2f6f-40eb-90f1-5ad5dea57712
+    revision: 3
+    hash: 3b8ee2b2e695c2343021175ab61d00d80ae633eb7e25cb9cd2e203e58f1d7b30
+    local_sha256: 38d716803a19c15eeefbfb5bb562d0191c4ee7c05fafc648f6a9813cef2f65b5
+    synced_at: '2026-12-11'
+  platform_schedule:
+    cron: 0 5 * * *
+    timezone: UTC
+    last_observed_trigger: SCHEDULED
+- table: currentai.discovery.raw_hn_stories
+  purpose: discovery_feed_input_hacker_news_stories
+  expected_grain: one row per (as_of_date, object_id), plus one fetch-status row per as_of_date
+  freshness_requirement: daily (platform dataset cron 05:00 UTC; as_of_date is the previous UTC day)
+  required_by:
+  - warehouse/models/discovery/discovery_feed.sql
+  - warehouse/models/discovery/linked_artifact_candidates.sql
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/discovery/raw_hn_stories.py
+  mirror:
+    model_id: 0e81a7e2-39cf-4ed7-86d5-df860971423e
+    revision: 3
+    hash: 0036d623adf455a1c335a58077fd9a776a415924787a0a804aeb86ba72c62f18
+    local_sha256: 3e13e191b30e3865a9a618a75881eaebde3311dfaed8db02c682d927f88f1f2e
+    synced_at: '2026-12-11'
+  platform_schedule:
+    cron: 0 5 * * *
+    timezone: UTC
+    last_observed_trigger: SCHEDULED
+- table: currentai.discovery.raw_linked_artifact_stats
+  purpose: discovery_feed_input_linked_artifact_stats
+  expected_grain: one row per (as_of_date, artifact_type, artifact_key), plus one fetch-status row per as_of_date
+  freshness_requirement: daily (platform dataset cron 05:00 UTC; as_of_date is the previous UTC day)
+  required_by:
+  - warehouse/models/discovery/discovery_feed.sql
+  verified_revision: 8
+  owner: oso
+  files:
+    model: warehouse/models/discovery/raw_linked_artifact_stats.py
+  mirror:
+    model_id: 3391a997-5e40-4659-9eb9-ae0f846055d5
+    revision: 8
+    hash: bfde638f839875002fa2f4f225412280800ddd6c7a54339ed7a373dcdf4c01cb
+    local_sha256: 9f0d17645cbd9d45b6449d3c26029b9be1c770c429853b47c2d78c47137a719d
+    synced_at: '2026-12-11'
+  platform_schedule:
+    cron: 0 5 * * *
+    timezone: UTC
+    last_observed_trigger: SCHEDULED
+- table: currentai.discovery.raw_reddit_mentions
+  purpose: discovery_feed_input_reddit_mentions
+  expected_grain: one row per (as_of_date, repo_key), plus one fetch-status row per as_of_date
+  freshness_requirement: daily (platform dataset cron 05:00 UTC; as_of_date is the previous UTC day)
+  required_by:
+  - warehouse/models/discovery/discovery_feed.sql
+  - warehouse/models/discovery/linked_artifact_candidates.sql
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/discovery/raw_reddit_mentions.py
+  mirror:
+    model_id: 64eee650-dcdb-4edc-91f2-275b48512cd6
+    revision: 3
+    hash: 2b8ba4af7b99ed787f60c00828f14d14b2849853f4036ac6fe052bd2842d2e23
+    local_sha256: 621fcec92daa8ca505cfb91db576e791c5e4ba84f93ebc08e19486be813ff50a
+    synced_at: '2026-12-11'
+  platform_schedule:
+    cron: 0 5 * * *
+    timezone: UTC
+    last_observed_trigger: SCHEDULED
