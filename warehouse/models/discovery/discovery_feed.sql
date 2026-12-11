@@ -2,6 +2,7 @@
 -- A snapshot of a model that runs on the OSO platform to build one of the gap map's
 -- tables. The platform is the source of truth; nothing deploys from this copy, and
 -- editing it here changes nothing. See README.md and manifest.yaml in this folder.
+-- currentai.discovery.discovery_feed
 
 -- Gap Map discovery mart: one row per artifact (repo, model or paper) per as_of_date.
 -- Full rebuild over the layer 1 raw tables (raw_*), which hold all history, so a rebuild never
