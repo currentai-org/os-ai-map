@@ -391,7 +391,8 @@ never write the field is a computation over already-recorded values, which confi
 construction — the rule under "What may never write it" below.
 
 `build/reverify.py` is the tool that qualifies. It re-fetches every establishing source, accepts
-a confirmation only on a byte-identical body, a shows-match or an SPDX comparison, and stamps the
+a confirmation only on a byte-identical body, a shows-match, an SPDX comparison or a Hugging Face
+record's access fields, and stamps the
 date only when every recorded dimension is covered and nothing drifted, went transient or was
 skipped. "Machine re-verification" below carries the terms and the axes it may do this on, and it
 is narrower than this paragraph: openness only.
@@ -593,7 +594,7 @@ non-transient and confirmed. The dimension set it demands a source for is not a 
 of the gate's rule — it calls `build.check_verification.recorded_dimensions` directly, so a
 non-evidence key like `free_text` is never treated as requiring one.
 
-A source confirms one of three ways: the body is byte-identical (same `content_sha256`); the
+A source confirms one of four ways: the body is byte-identical (same `content_sha256`); the
 source's recorded `shows` still checks out against the fresh body, after both sides are
 whitespace-normalized and the body is tried through `html.unescape` (a placeholder `shows` —
 see `check_verification.placeholder_shows` — never confirms this way); or, for a source
@@ -603,20 +604,57 @@ model-info or dataset-info endpoint, the fresh response's SPDX id normalizes (th
 recorded clause is a single license rather than a `+`-joined compound. A dataset-info
 endpoint only ever confirms this way: when its tag disagrees it abstains and the shows match
 decides, because a dataset's recorded license routinely carries what its tag summarizes away
-(a per-subset license, or a card body that contradicts its own metadata). Whichever path
+(a per-subset license, or a card body that contradicts its own metadata). A matching id
+corroborates the record. It does not prove the terms behind it unchanged, because the id is the
+publisher's metadata, not the license text. The fourth way is for a source answering `weights` or
+`availability` from a single Hugging Face model-info or dataset-info record: the record's own
+fields show that one claim holding, as set out in the next paragraph. Whichever path
 confirms it, the source is rewritten with the fetch's actual `http_status` and its NEW
 `content_sha256` — a shows match records that the page still says what the source was cited
 for; the new digest is recorded so the next re-check compares against what was actually
 read. It never derives a date, never records a transient fetch, and never touches an axis
 whose evidence changed.
 
+**Reading `weights` and `availability` from a Hub record.** A Hub record changes on every
+fetch, because it carries downloads, likes and a modification time, and what a curator quotes
+from it (`"gated": "auto"`, a shard name) is usually too short for the fragment test. The fields
+the claim rests on are structured, so `reverify._hub_access_verdict` reads them, for one claim
+at a time and never for the openness assessment around it. It confirms only when four things
+hold at once.
+
+- **The record is the repository the URL names.** A renamed or moved repository redirects to a
+  record for another id. That is a change for a person to note, so the check abstains.
+- **The repository is public and enabled.** The record must say so explicitly.
+- **The gate is one the claim allows.** `weights: open` allows any gate, because the model
+  ladders give `weights` no gated value, so a gated download is recorded as `open`. Each dataset
+  value names its own gate:
+  `public` and its synonyms mean `gated: false`, `auto` means `auto`, `manual` means `manual`,
+  `terms-acceptance` means `auto`, and `HF-gated` means either. If the component's detail or
+  the source's `shows` names a gate state (`ungated`, `gated "manual"`, `gating as auto`), the
+  record must show that state.
+- **The file list holds real weights or data.** For a model, at least one weight file that is
+  not an adapter (`adapter_*`), training state (`training_args.bin`, `optimizer.pt`), a
+  tokenizer, or a placeholder. A placeholder is a listed file under 1 KiB, or a `safetensors`
+  summary of zero parameters. For a dataset, at least one data file. Images are not counted,
+  because a card's figures are images too.
+
+The check abstains on anything incomplete, and the `shows` match then decides as before. That
+covers a failed or non-200 fetch, a body that is not a record, an `expand[]=` query (it omits
+visibility and the file list), words that name two gate states, a value the check does not read
+(`weights: closed`, `internal-only`), a listing, and a dataset with no data files in the repo,
+since its corpus may be hosted elsewhere. When the record is complete and shows the condition
+failing, the source **disagrees**: a gate the claim does not allow, a private or disabled
+repository, or a model with no weight files or only adapters. A disagreement is drift that the
+`shows` match may not rescue, because a quoted shard name can survive a new gate. The run log
+names what the record showed, and the source goes to the agent leg.
+
 A changed digest therefore does not invalidate evidence whose cited extract is still present,
 and it is never reported as an unchanged source. The run's report and the description of the
 pull request it opens count three outcomes apart: the source is **unchanged** (same digest);
 the source **changed and the claim was verified** in the fresh body, with the new digest
 recorded; and the source is **unresolved**, where the body differs and the claim could not be
-confirmed, a license endpoint reports a different license than the record, or the fetch was
-transient
+confirmed, a license endpoint reports a different license than the record, a Hub record shows
+a `weights` or `availability` claim's condition failing, or the fetch was transient
 (`build.reverify --summarize`, ruling R-2026-11-21-b).
 
 **What "the `shows` still checks out" means, and why it is not the whole sentence.** A
@@ -652,7 +690,7 @@ carry numbers that move. Capability's re-verification stays with the agent leg i
 `refresh-category`; adoption's has a mechanism of its own, which re-measures the band instead of
 re-reading the page — see "How an adoption date is earned". Byte identity is not the only
 acceptable confirmation, because evidence pages legitimately re-render on every load, so
-shows-match and SPDX comparison also confirm, on the terms above.
+shows-match, SPDX comparison and a Hub record's access fields also confirm, on the terms above.
 
 ### How an adoption date is earned
 

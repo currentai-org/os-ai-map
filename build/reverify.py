@@ -6,9 +6,11 @@ dimension on the selected axes through build.fetch_source. A dimension re-confir
 every establishing source's fresh fetch is non-transient and either (a) the body is
 byte-identical to what was recorded, (b) the source's recorded `shows` still checks out
 against the fresh body — the whole sentence occurs, or every fragment quoted inside it
-does and at least one of those is long enough to discriminate — or (c) for a GitHub
-license API / repo endpoint or a Hugging Face model-info source, the fresh SPDX id
-normalizes to the same license already recorded.
+does and at least one of those is long enough to discriminate — (c) for a GitHub
+license API / repo endpoint or a Hugging Face model-info or dataset-info source, the fresh
+SPDX id normalizes to the same license already recorded, or (d) for a `weights` or
+`availability` claim cited to a single Hugging Face record, the record's gate, visibility and
+file list show that claim holding (`_hub_access_verdict`).
 Whichever path confirms it, the source takes the new `accessed`, `http_status` and
 `content_sha256`, and once every dimension an axis records has confirmed, that axis's
 `last_verified` is stamped to today. The report keeps three outcomes apart per source: the
@@ -57,7 +59,8 @@ import yaml
 
 from build import components
 from build.check_freshness import parse_date
-from build.check_rubric import components_of, license_part, license_segments, normalize_license
+from build.check_rubric import (components_of, license_part, license_segments, normalize_license,
+                                structured_components_of)
 from build.check_verification import PLACEHOLDER_SHOWS, category_of, recorded_dimensions
 from build.fetch_source import fetch as _fetch
 from build.rubrics import load_product_types, load_shared, recipe_for, resolve_recipe_variants
@@ -110,6 +113,12 @@ def _abstain_values(root_str: str) -> dict[str, frozenset[str]]:
 #: distinction `docs/reference/evidence-and-freshness.md` opens on: drift is the source not
 #: reading as it did, a contradiction is a collected signal disagreeing with the record.
 CONFIRMS, REFUTES, ABSTAINS = "confirms", "refutes", "abstains"
+#: What a Hub record concluded about a `weights` or `availability` claim, when it is not a
+#: confirmation or an abstention: the record is complete and readable, and it shows the claim's
+#: condition failing (a different gate, a private or disabled repository, no weight files). It is
+#: kept apart from REFUTES, which names two license ids, and it is handled as drift that the
+#: `shows` match may not rescue; see `_hub_access_verdict`.
+DISAGREES = "disagrees"
 
 
 def _published_slugs(root: Path) -> list[str]:
@@ -182,6 +191,13 @@ class ProductResult:
     # says what it said, a refutation says the page says something else and names both
     # values, so a reader can act on it without refetching.
     refuted: list[tuple[str, str, str, str]] = field(default_factory=list)
+    # A `weights` or `availability` claim confirmed by the Hub record's own fields: its gate,
+    # its visibility and its file list. See `_hub_access_verdict`.
+    reconfirmed_by_record: list[tuple[str, str]] = field(default_factory=list)
+    # A Hub record that read cleanly and showed the claim's condition failing, as
+    # (axis, url, dimension, what it showed). Every entry is also in `drifted`, which is what
+    # holds the axis back and sends the source to the agent leg; this list only says why.
+    disagreed: list[tuple[str, str, str, str]] = field(default_factory=list)
     transient: list[tuple[str, str]] = field(default_factory=list)
     skipped: list[tuple[str, str]] = field(default_factory=list)
 
@@ -464,6 +480,223 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
     return REFUTES, spdx.strip()
 
 
+# ---- weights and availability, read from the Hub record the source cites -------------------
+#
+# A Hub model-info or dataset-info record changes on every fetch (downloads, likes,
+# lastModified), so the digest never matches and the `shows` match rarely can: what a curator
+# quotes from it ("gated": "auto", a shard name) is too short to discriminate. The record does
+# carry the facts a `weights` or `availability` claim rests on as fields, and they are read
+# here, one claim at a time. Approved by the maintainer on 2026-12-11 on these terms: real
+# weight files are told apart from adapters, configuration, tokenizers and placeholders;
+# unrestricted access, an automatic gate, discretionary approval, a private repository and an
+# unavailable one are told apart; an incomplete record or a failed fetch abstains; and a
+# confirmation confirms the one claim, never the openness assessment around it.
+
+#: A single model or dataset record: `/api/models/<org>/<name>` or a legacy one-segment id,
+#: optionally with a query such as `?expand[]=gated`. A listing (`/api/models?author=...`) is
+#: many artifacts and is not read; neither is a sub-resource such as `/tree/main`.
+_HF_RECORD_RE = {
+    "model": re.compile(r"^https://huggingface\.co/api/models/([^/?#]+(?:/[^/?#]+)?)/?(?:\?[^#]*)?$"),
+    "dataset": re.compile(r"^https://huggingface\.co/api/datasets/([^/?#]+(?:/[^/?#]+)?)/?(?:\?[^#]*)?$"),
+}
+
+#: The dimension each record kind can speak to, and the access states each recorded value
+#: claims. `weights: open` says the weights download. The model ladders give `weights` no gated
+#: value (`open`, `closed`, `pending`), so a gated download is recorded as `open`: any public
+#: state satisfies the value, and a gate the record itself names narrows it below. The dataset
+#: values carry the gate in the
+#: value. `yes` and `false` are open only under the keys that give them that sense: `ungated:
+#: yes` and `gated: false`. `terms-acceptance` is a click-through that grants without review,
+#: which is the Hub's `auto`. Anything not listed abstains.
+_HUB_CLAIMS: dict[str, tuple[str, dict[str, frozenset[str]]]] = {
+    "weights": ("model", {"open": frozenset({"unrestricted", "auto", "manual"})}),
+    "availability": ("dataset", {
+        **{v: frozenset({"unrestricted"}) for v in ("public", "ungated", "downloadable", "open", "yes", "false")},
+        "auto": frozenset({"auto"}),
+        "manual": frozenset({"manual"}),
+        "terms-acceptance": frozenset({"auto"}),
+        "terms-acceptance+contact-info": frozenset({"auto"}),
+        "hf-gated": frozenset({"auto", "manual"}),
+        "gated": frozenset({"auto", "manual"}),
+    }),
+}
+_KEY_BOUND_VALUES = {"yes": "ungated", "false": "gated"}
+
+#: A gate state named in the record's own words, the component's detail or the source's `shows`:
+#: `ungated`, `"gated": false`, `gated as false`, `gating as auto`, `gated "manual"`. A bare
+#: "gated" names no state and is not read.
+_GATE_WORD = r"\bgat(?:ed|ing)\W{0,5}(?:(?:is|as|set to|reported as)\W{1,5})?"
+_GATE_ASSERTIONS = {
+    "unrestricted": re.compile(r"\bungated\b|\bnot gated\b|\bwithout (?:a|any) gate\b|\bno gate\b|"
+                               + _GATE_WORD + r"false\b", re.IGNORECASE),
+    "auto": re.compile(_GATE_WORD + r"auto\b|\bauto[- ]approv", re.IGNORECASE),
+    "manual": re.compile(_GATE_WORD + r"manual\b|\bmanual(?:ly)? approv", re.IGNORECASE),
+}
+
+#: File names that hold model parameters. `.bin` and `.pt` also name training state, and a
+#: tokenizer can ship as `.bin`, so those names are excluded; `adapter_*` files are a LoRA or
+#: similar delta over another model's weights, counted apart. Orbax/TensorStore and TensorFlow
+#: checkpoints are recognized by their manifest and shard names. A file whose listed size is
+#: under 1 KiB is a placeholder or a bare LFS pointer. Sizes appear only when the cited URL asks
+#: for them; otherwise the name decides, and a `safetensors` header summary of zero parameters
+#: overrides the names.
+_WEIGHT_SUFFIXES = (".safetensors", ".bin", ".gguf", ".ggml", ".pt", ".pth", ".ckpt", ".onnx", ".onnx_data",
+                    ".h5", ".msgpack", ".nemo", ".tflite", ".pdparams", ".pdiparams", ".npz", ".mlmodel",
+                    ".keras", ".llamafile", ".ocdbt")
+_WEIGHT_NAMES = re.compile(r"^(?:_checkpoint_metadata|saved_model\.pb)$|\.data-\d{5}-of-\d{5}$", re.IGNORECASE)
+_NOT_WEIGHTS = re.compile(r"^(?:training_args|optimizer|scheduler|scaler|rng_state|trainer_state)|tokenizer",
+                          re.IGNORECASE)
+#: Files that are known not to be weights: documentation, configuration, code, tokenizers,
+#: images and sample media. A model whose file list holds no weight files *and* nothing outside
+#: this set has no weights; one with a file this set does not know (an unrecognized checkpoint
+#: format) is not judged, and abstains.
+_KNOWN_NOT_WEIGHTS = (".md", ".txt", ".json", ".jsonl", ".yaml", ".yml", ".py", ".ipynb", ".sh", ".bat", ".jinja",
+                      ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".pdf", ".rst", ".html", ".css", ".js",
+                      ".toml", ".cfg", ".ini", ".csv", ".gitattributes", ".gitignore", ".ds_store", ".tiktoken",
+                      ".wav", ".flac", ".mp3", ".mp4", ".md5", ".sig", ".lock", ".cff")
+_KNOWN_NOT_WEIGHT_NAMES = re.compile(r"^(?:license|notice|copying|readme|citation)(?:\.|$)|spiece|sentencepiece|"
+                                     r"vocab|merges|\.spm$", re.IGNORECASE)
+_ADAPTER_FILE = re.compile(r"^adapter_", re.IGNORECASE)
+_PLACEHOLDER_BYTES = 1024
+
+#: File names that hold a corpus. Images are left out, because a README's figures are images
+#: too, so an image-only dataset abstains; metadata a loader writes beside the data is left out
+#: by name. A `.py` loading script with no data files beside it fetches the corpus from
+#: somewhere the record does not show, so that abstains as well.
+_DATA_SUFFIXES = (".parquet", ".arrow", ".jsonl", ".json", ".csv", ".tsv", ".txt", ".zip", ".tar", ".gz",
+                  ".tgz", ".bz2", ".xz", ".zst", ".7z", ".h5", ".hdf5", ".npy", ".npz", ".feather", ".avro",
+                  ".orc", ".lance", ".db", ".sqlite", ".wav", ".flac", ".mp3", ".ogg", ".opus", ".mp4",
+                  ".webm", ".xml", ".pkl", ".pickle", ".warc", ".conll", ".conllu")
+_NOT_DATA = frozenset({"dataset_infos.json", "dataset_info.json", "dataset_dict.json", "state.json",
+                       "croissant.json", "config.json", "package.json", "requirements.txt", "license.txt",
+                       "notice.txt", "citation.txt", "readme.txt"})
+
+
+def _hub_access(payload: dict) -> str | None:
+    """The access state a Hub record shows: `unrestricted`, `auto`, `manual`, `private` or
+    `disabled`, or None when it does not say. `private` and `disabled` must both be present and
+    false before the gate is read, because a record fetched with `expand[]=` omits them and an
+    omitted field is not a "no"."""
+    if payload.get("disabled") is True:
+        return "disabled"
+    if payload.get("private") is True:
+        return "private"
+    if payload.get("private") is not False or payload.get("disabled") is not False:
+        return None
+    gated = payload.get("gated")
+    if gated is False:
+        return "unrestricted"
+    if gated in ("auto", "manual"):
+        return gated
+    return None
+
+
+def _hub_files(payload: dict, kind: str) -> str | None:
+    """What a record's file list holds: `weights`, `adapter` or `none` for a model; `data`,
+    `script` or `none` for a dataset. None when the record carries no complete file list, or when
+    a model's list holds no recognized weights beside a file whose kind is not known."""
+    siblings = payload.get("siblings")
+    if not isinstance(siblings, list):
+        return None
+    full = adapter = data = script = unknown = 0
+    for sibling in siblings:
+        name = sibling.get("rfilename") if isinstance(sibling, dict) else None
+        if not isinstance(name, str):
+            return None
+        base = name.rsplit("/", 1)[-1].lower()
+        size = sibling.get("size")
+        if isinstance(size, int) and size < _PLACEHOLDER_BYTES:
+            continue
+        if kind == "model":
+            if _NOT_WEIGHTS.search(base) or base.endswith(_KNOWN_NOT_WEIGHTS) or _KNOWN_NOT_WEIGHT_NAMES.search(base):
+                continue
+            if base.endswith(_WEIGHT_SUFFIXES) or _WEIGHT_NAMES.search(base):
+                if _ADAPTER_FILE.match(base):
+                    adapter += 1
+                else:
+                    full += 1
+            else:
+                unknown += 1
+        elif base.endswith(".py"):
+            script += 1
+        elif base.endswith(_DATA_SUFFIXES) and base not in _NOT_DATA:
+            data += 1
+    if kind == "model":
+        header = payload.get("safetensors")
+        if full and isinstance(header, dict) and header.get("total") == 0:
+            full = 0
+        if full:
+            return "weights"
+        if unknown:
+            return None
+        return "adapter" if adapter else "none"
+    return "data" if data else "script" if script else "none"
+
+
+def _gate_assertions(text: str) -> frozenset[str]:
+    return frozenset(state for state, pattern in _GATE_ASSERTIONS.items() if pattern.search(text))
+
+
+def _hub_access_verdict(dim: str, url: str, fetched: dict, key: str, value: object,
+                        text: str) -> tuple[str, str]:
+    """CONFIRMS, DISAGREES or ABSTAINS on one recorded `weights` or `availability` claim, from the
+    single Hub model or dataset record the source cites. `key` and `value` are the recorded
+    component; `text` is its detail and the source's `shows`, read only for a gate state they name.
+
+    CONFIRMS:  the record is the repository the URL names, it is public and enabled, its gate is
+               one the claim allows (narrowed to the one the record's own words name, if they name
+               one), and its file list holds real weights or data files.
+    DISAGREES: the record is complete and shows the condition failing: a gate the claim does not
+               allow, a private or disabled repository, or for a model, a file list with no weight
+               files or only adapters. Handled as drift, and not offered to the `shows` match,
+               which could otherwise re-date a page whose quoted shard name survives a new gate.
+    ABSTAINS:  everything else, so the `shows` match decides as it did before: a value this does
+               not read, a listing, a failed or non-200 fetch, a body that is not a record, a
+               record for another id (a renamed or moved repository is a change for a person to
+               note), a record without the fields (an `expand[]=` query omits them), words that
+               name two gate states or a gate the value does not allow, and for a dataset a file
+               list with no data files, since the corpus may be hosted elsewhere.
+
+    The second element is what the record showed, on DISAGREES only.
+    """
+    kind, claims = _HUB_CLAIMS.get(dim, (None, {}))
+    if kind is None or isinstance(value, bool) or not isinstance(value, str):
+        return ABSTAINS, ""
+    value = value.strip().lower()
+    if _KEY_BOUND_VALUES.get(value, key) != key:
+        return ABSTAINS, ""
+    expected = claims.get(value)
+    match = _HF_RECORD_RE[kind].match(url)
+    if not expected or not match or fetched.get("http_status") != 200:
+        return ABSTAINS, ""
+    body = _read_body(fetched)
+    if body is None:
+        return ABSTAINS, ""
+    try:
+        payload = json.loads(body)
+    except json.JSONDecodeError:
+        return ABSTAINS, ""
+    if not isinstance(payload, dict) or str(payload.get("id", "")).lower() != match.group(1).lower():
+        return ABSTAINS, ""
+    named = _gate_assertions(text)
+    if len(named) > 1 or not named <= expected:
+        return ABSTAINS, ""
+    expected = named or expected
+    access = _hub_access(payload)
+    if access is None:
+        return ABSTAINS, ""
+    if access not in expected:
+        return DISAGREES, f"access {access}, the claim allows {'/'.join(sorted(expected))}"
+    files = _hub_files(payload, kind)
+    if files is None:
+        return ABSTAINS, ""
+    if kind == "model" and files != "weights":
+        return DISAGREES, f"file list holds {'only adapters' if files == 'adapter' else 'no weight files'}"
+    if kind == "dataset" and files != "data":
+        return ABSTAINS, ""
+    return CONFIRMS, ""
+
+
 def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] = ("openness",),
                      fetch=_fetch, pace: float = 0.0, sleep=time.sleep,
                      body_dir: Path | None = None) -> ProductResult:
@@ -481,6 +714,17 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
             required = _openness_dimensions(root, slug, block)
             license_key = required.get("license")
         recorded_license = components_map.get(license_key, "") if license_key else ""
+        # dimension -> (recorded key, value, detail) for the claims a Hub record can speak to.
+        hub_claims: dict[str, tuple[str, object, str]] = {}
+        if axis == "openness":
+            structured = structured_components_of(block)
+            for name in _HUB_CLAIMS:
+                key = required.get(name)
+                part = structured.get(key) if key else None
+                if isinstance(part, dict):
+                    hub_claims[name] = (key, part.get("value"), str(part.get("detail") or ""))
+                elif isinstance(part, str):
+                    hub_claims[name] = (key, part, "")
 
         ok = True
         # Keyed by position, so two entries citing one URL stay two confirmations. The
@@ -507,14 +751,25 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
                     confirmed[position] = Confirmation(url, got)
                     result.unchanged.append((axis, url))
                     continue
-                verdict, found = (
-                    _spdx_verdict(url, got, recorded_license)
-                    if dim == "license"
-                    else (ABSTAINS, "")
-                )
+                if dim == "license":
+                    verdict, found = _spdx_verdict(url, got, recorded_license)
+                elif dim in hub_claims:
+                    key, value, detail = hub_claims[dim]
+                    verdict, found = _hub_access_verdict(
+                        dim, url, got, key, value, f"{detail} {src.get('shows') or ''}")
+                else:
+                    verdict, found = ABSTAINS, ""
                 if verdict == CONFIRMS:
                     confirmed[position] = Confirmation(url, got)
-                    result.reconfirmed_by_spdx.append((axis, url))
+                    (result.reconfirmed_by_spdx if dim == "license"
+                     else result.reconfirmed_by_record).append((axis, url))
+                    continue
+                if verdict == DISAGREES:
+                    # Drift the `shows` match may not rescue: the record is complete and shows
+                    # the claim's condition failing, so a surviving quote is not evidence.
+                    result.drifted.append((axis, url))
+                    result.disagreed.append((axis, url, dim, found))
+                    ok = False
                     continue
                 if verdict == REFUTES:
                     # Recorded separately and NOT offered to the shows-match: a page whose
@@ -613,7 +868,8 @@ def outcome_counts(product: dict) -> dict[str, int]:
     """
     stamped = set(product["stamped"])
     unchanged = [axis for axis, _url in product.get("unchanged", [])]
-    verified = [axis for axis, _url in product.get("reconfirmed_by_shows", []) + product.get("reconfirmed_by_spdx", [])]
+    verified = [axis for axis, _url in product.get("reconfirmed_by_shows", []) + product.get("reconfirmed_by_spdx", [])
+                + product.get("reconfirmed_by_record", [])]
     return {
         "unchanged": len(unchanged),
         "verified": len(verified),
@@ -643,8 +899,9 @@ def summary_markdown(report: dict, selection: str | None = None) -> str:
         f"{stamped} product(s) re-dated, on {total['redated_unchanged'] + total['redated_verified']} source(s):",
         "",
         f"- **{total['redated_unchanged']} unchanged.** The body returned the recorded digest.",
-        f"- **{total['redated_verified']} changed, claim verified.** The body differs. The cited extract, or the "
-        "license id on a license endpoint, was confirmed in the fresh body, and the new digest was recorded.",
+        f"- **{total['redated_verified']} changed, claim verified.** The body differs. The cited extract, the "
+        "license id on a license endpoint, or the gate and file list on a Hugging Face record, was confirmed "
+        "in the fresh body, and the new digest was recorded.",
         "",
         f"**{total['unresolved']} source(s) unresolved**, and their axes are untouched: the body differs and "
         "the claim could not be confirmed in it, or the source could not be fetched. "
@@ -705,9 +962,13 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
             "unchanged": result.unchanged,
             "reconfirmed_by_shows": result.reconfirmed_by_shows,
             "reconfirmed_by_spdx": result.reconfirmed_by_spdx,
+            "reconfirmed_by_record": result.reconfirmed_by_record,
+            "disagreed": result.disagreed,
         })
+        verified = (len(result.reconfirmed_by_shows) + len(result.reconfirmed_by_spdx)
+                    + len(result.reconfirmed_by_record))
         print(f"{slug}: stamped={result.stamped} unchanged={len(result.unchanged)} "
-              f"verified={len(result.reconfirmed_by_shows) + len(result.reconfirmed_by_spdx)} "
+              f"verified={verified} "
               f"drifted={len(result.drifted)} refuted={len(result.refuted)} "
               f"transient={len(result.transient)} skipped={len(result.skipped)}")
         # Printed per product AND counted at the end: a refutation names two licenses and is
@@ -715,6 +976,8 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
         # report nobody opens on a green run.
         for _axis, url, recorded, found in result.refuted:
             print(f"  REFUTED {slug}: records {recorded!r}, {url} now reads {found!r}")
+        for _axis, url, dim, found in result.disagreed:
+            print(f"  DISAGREES {slug}: {dim} at {url}: {found}")
     if args.report:
         args.report.write_text(json.dumps(report, indent=2))
     stamped = sum(1 for r in report["products"] if r["stamped"])
