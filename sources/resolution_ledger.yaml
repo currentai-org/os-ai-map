@@ -2971,3 +2971,73 @@ resolutions:
     model identity resolves there, as #831 ruled for comfy-org/minimax-h3. This identifies the H3 release
     only: the Qwen3-VL and SeedVR2 components, the Singularity fine-tune and the third-party LoRAs the
     bundle also carries are not MiniMax products. Repackaging does not transfer ownership.'
+- repo: dddmuc/dsh-free-search
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1151'
+  decided_on: '2026-12-11'
+  note: A plugin that adds search providers to DeepSeek Harness (deepseek-harness), per its README. It runs
+    only inside that host, so it is an extension of a head product, not a product of its own.
+- repo: michengai/dsh-skills-manager
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1151'
+  decided_on: '2026-12-11'
+  note: A DeepSeek Harness plugin that installs and manages skills, per its README. It requires that host,
+    so it is an extension of deepseek-harness, not a product of its own.
+- repo: shaobeichen/dsh-pocket
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1151'
+  decided_on: '2026-12-11'
+  note: Remote access to an existing DeepSeek Harness session, per its README. An extension of deepseek-harness,
+    not a product of its own.
+- repo: t-auto/dsh-ops
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1151'
+  decided_on: '2026-12-11'
+  note: Adds and replaces operational tools inside DeepSeek Harness, per its README. An extension of
+    deepseek-harness, not a product of its own.
+- repo: kaomei/stickman-video-director
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1151'
+  decided_on: '2026-12-11'
+  note: An agent skill that orchestrates existing generation and rendering tools into stickman videos. Authored
+    agent content, not a media generation model or tool of its own.
+- repo: othmanadi/planning-with-files
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1151'
+  decided_on: '2026-12-11'
+  note: A planning skill installed into existing coding agents, not an agent or framework itself.
+- repo: kijai/comfyui-kjnodes
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1151'
+  decided_on: '2026-12-11'
+  note: A ComfyUI node pack ("a pretty random collection of utility, model optimization and QoL nodes", per
+    its README), installed into ComfyUI's custom_nodes folder. An extension of a host application, not a
+    product of its own.
+- artifact:
+    kind: huggingface_model
+    id: huihui-ai/huihui-qwen4-35b-a3b-abliterated
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1151'
+  decided_on: '2026-12-11'
+  note: A proof-of-concept removal of refusal behavior from Qwen/Qwen4-35B-A3B (base_model on its card). A
+    modification of another vendor's model rather than a distinct model line, unlike a fine-tune with a
+    capability proposition of its own.
+- artifact:
+    kind: huggingface_model
+    id: nanbeige/nanbeige4.3-3b-dflash2
+  verdict: existing_product
+  relation: product_equivalence
+  resolves_to: nanbeige
+  decided_in: '#1151'
+  decided_on: '2026-12-11'
+  note: The draft model Nanbeige publishes to accelerate Nanbeige4.3-3B by speculative decoding (base_model
+    Nanbeige/Nanbeige4.3-3B on its card). A companion of the nanbeige product, not a product of its own.
