@@ -651,6 +651,15 @@ repository, or a model with no weight files or only adapters. A disagreement is 
 `shows` match may not rescue, because a quoted shard name can survive a new gate. The run log
 names what the record showed, and the source goes to the agent leg.
 
+One kind of model record is not read against the claim at all. A product can cite, under
+`weights`, the record of a tier it does not distribute, to show that the tier ships no weights:
+voyage-embeddings cites voyage-4-large's tokenizer-and-config repository beside voyage-4-nano's
+weights. When the source's own `shows` records the absence ("no weight file", "only a LoRA
+adapter"), the record was cited for that absence. Its file list then neither disagrees with
+`weights: open` nor confirms it, so the check abstains, and byte identity or the `shows` match
+decides. Only the source's `shows` counts here, not the component's detail, and quoting a file
+name such as `adapter_model.safetensors` is not a statement that weights are absent.
+
 A byte-identical body does not bypass this. The fields are read on an unchanged record too,
 because a record that contradicted its claim when it was recorded still contradicts it, and
 re-dating it on byte identity would re-affirm the contradiction. A license is not re-read on an
