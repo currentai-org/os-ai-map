@@ -1,0 +1,172 @@
+"""Which claims each openness source backs, as `build.reverify` checks them.
+
+`build.reverify` re-fetches a product's cited sources and confirms each recorded openness claim
+from the sources that establish it. `build.serialize_rubric` exports the same attribution to
+`registry.product_score_sources.source_claims`, so the platform freshness producer checks every
+source for exactly the claims the repo checks it for, without a copy of the recipes or the
+license alias table. Both read this module, so the two cannot drift apart.
+
+It imports only `build.check_rubric` and `build.rubrics`, which the registry publish already
+depends on. `build.reverify` itself pulls in the fetcher and the warehouse client, and importing
+it from a serializer would widen the registry workflow's trigger to all of them
+(`tests/test_registry_triggers.py`).
+"""
+
+from __future__ import annotations
+
+import functools
+from pathlib import Path
+
+import yaml
+
+from build.check_rubric import (components_of, license_part, license_segments, normalize_license,
+                                recorded_dimensions, recorded_license_aliases,
+                                structured_components_of)
+from build.rubrics import load_product_types, load_shared, recipe_for, resolve_recipe_variants
+
+#: The dimension each record kind can speak to, and the access states each recorded value
+#: claims. `weights: open` says the weights download. The model ladders give `weights` no gated
+#: value (`open`, `closed`, `pending`), so a gated download is recorded as `open`: any public
+#: state satisfies the value, and a gate the record itself names narrows it below. The dataset
+#: values carry the gate in the
+#: value. `yes` and `false` are open only under the keys that give them that sense: `ungated:
+#: yes` and `gated: false`. `terms-acceptance` is a click-through that grants without review,
+#: which is the Hub's `auto`. Anything not listed abstains.
+HUB_CLAIMS: dict[str, tuple[str, dict[str, frozenset[str]]]] = {
+    "weights": ("model", {"open": frozenset({"unrestricted", "auto", "manual"})}),
+    "availability": ("dataset", {
+        **{v: frozenset({"unrestricted"}) for v in ("public", "ungated", "downloadable", "open", "yes", "false")},
+        "auto": frozenset({"auto"}),
+        "manual": frozenset({"manual"}),
+        "terms-acceptance": frozenset({"auto"}),
+        "terms-acceptance+contact-info": frozenset({"auto"}),
+        "hf-gated": frozenset({"auto", "manual"}),
+        "gated": frozenset({"auto", "manual"}),
+    }),
+}
+
+
+@functools.lru_cache(maxsize=None)
+def recipe_context(root_str: str) -> tuple[dict[str, str], dict[str, dict], dict[str, str]]:
+    """(category slug per product, resolved recipe variants per category, product type per product).
+
+    Loaded the same way `build.check_verification.load` loads it, just parametrized on
+    `root` so tests can point it at a fixture corpus instead of the real one.
+    """
+    root = Path(root_str)
+    categories = {
+        p.stem: yaml.safe_load(p.read_text()) or {}
+        for p in sorted((root / "sources" / "categories").glob("*.yaml"))
+    }
+    shared = load_shared(root)
+    recipes: dict[str, dict] = {}
+    for slug, category in categories.items():
+        variants, errors = resolve_recipe_variants(category, shared)
+        if variants and not errors:
+            recipes[slug] = variants
+    # product slug -> its category slug, as `check_verification.category_of` builds it.
+    owner = {product: slug for slug, category in categories.items()
+             for product in (category.get("products") or [])}
+    return owner, recipes, load_product_types(root)
+
+
+def openness_dimensions(root: Path, slug: str, block: dict) -> dict[str, str]:
+    """dimension name -> recorded key, for exactly the dimensions `check_verification`'s
+    invariant gate requires an establishing source for. Not re-derived: this calls the
+    gate's own `recorded_dimensions` against the recipe governing this product."""
+    owner, recipes, product_types = recipe_context(str(root))
+    variants = recipes.get(owner.get(slug, ""), {})
+    recipe, _ = recipe_for(variants, product_types.get(slug, ""))
+    return recorded_dimensions(components_of(block), recipe or {})
+
+
+def source_dimensions(required: dict[str, str], src: dict) -> list[str]:
+    """The required dimensions one openness source establishes, in the order it lists them.
+
+    A source may name the dimension or the recorded key that answers it, the either-or
+    `plan_product` and the invariant gate accept. Shared with `plan_product` so the platform
+    export (`openness_source_claims`) attributes a source exactly as a run does."""
+    aliases = {key: name for name, key in required.items() if key != name}
+    out = []
+    for d in src.get("establishes") or []:
+        name = d if d in required else aliases.get(d)
+        if name:
+            out.append(name)
+    return out
+
+
+def openness_claims(root: Path, slug: str, block: dict
+                    ) -> tuple[dict[str, str], dict[str, tuple[str, object, str]], str]:
+    """(required, hub_claims, recorded_license) for one product's openness block.
+
+    `required` is dimension -> recorded key (`openness_dimensions`); `hub_claims` is dimension
+    -> (key, value, detail) for the claims a Hub record can speak to (`HUB_CLAIMS`); and
+    `recorded_license` is the license clause the license dimension's key records. One function,
+    read by `reverify_product` and by the export, so the two cannot disagree about a claim."""
+    required = openness_dimensions(root, slug, block)
+    license_key = required.get("license")
+    recorded_license = components_of(block).get(license_key, "") if license_key else ""
+    hub_claims: dict[str, tuple[str, object, str]] = {}
+    structured = structured_components_of(block)
+    for name in HUB_CLAIMS:
+        key = required.get(name)
+        part = structured.get(key) if key else None
+        if isinstance(part, dict):
+            hub_claims[name] = (key, part.get("value"), str(part.get("detail") or ""))
+        elif isinstance(part, str):
+            hub_claims[name] = (key, part, "")
+    return required, hub_claims, recorded_license
+
+
+def license_match(recorded_license: str) -> list[str] | None:
+    """Every lowercased license id a source may serve that `_spdx_verdict` reads as the recorded
+    license, or None when the clause is compound or empty, where it abstains.
+
+    The comparison is `normalize_license(fresh).lower() == normalize_license(recorded).lower()`,
+    and `normalize_license` only drops a scope prefix and `assumed-`, then applies the alias
+    table. So the ids that confirm are the recorded name's normal form and the alias keys that
+    map to it, and listing them lets the platform producer compare without a copy of the table.
+    """
+    if not recorded_license:
+        return None
+    segments = license_segments(recorded_license)
+    if len(segments) != 1:
+        return None
+    target = normalize_license(license_part(segments[0])["name"]).lower()
+    if not target:
+        return None
+    candidates = {target} | set(recorded_license_aliases())
+    return sorted(c for c in candidates if normalize_license(c).lower() == target)
+
+
+def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict]]:
+    """Per openness source, by position, the claims a run checks it for.
+
+    One entry per required dimension the source establishes: `check` is `hub` (a weights or
+    availability claim a single Hub record can confirm, with its key, value and detail),
+    `license` (with `license_match`), or `shows` (only the recorded `shows` can confirm it).
+    A source that establishes no required dimension gets an empty list, because a run never
+    reads it. An openness block without `last_verified` gets empty lists throughout, because a
+    run skips it. This is what `build.serialize_rubric` exports as `source_claims`, so that
+    the platform producer checks each source for the claims the repo checks it for."""
+    block = score.get("openness")
+    sources = (block or {}).get("sources") or [] if isinstance(block, dict) else []
+    if not isinstance(block, dict) or not block.get("last_verified"):
+        return [[] for _ in sources]
+    required, hub_claims, recorded = openness_claims(root, slug, block)
+    out: list[list[dict]] = []
+    for src in sources:
+        claims: list[dict] = []
+        if isinstance(src, dict):
+            for dim in dict.fromkeys(source_dimensions(required, src)):
+                if dim in hub_claims:
+                    key, value, detail = hub_claims[dim]
+                    claims.append({"dimension": dim, "check": "hub", "key": key, "value": value,
+                                   "detail": detail})
+                elif dim == "license":
+                    claims.append({"dimension": dim, "check": "license",
+                                   "license_match": license_match(recorded)})
+                else:
+                    claims.append({"dimension": dim, "check": "shows"})
+        out.append(claims)
+    return out
