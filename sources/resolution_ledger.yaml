@@ -3041,3 +3041,127 @@ resolutions:
   decided_on: '2026-12-11'
   note: The draft model Nanbeige publishes to accelerate Nanbeige4.3-3B by speculative decoding (base_model
     Nanbeige/Nanbeige4.3-3B on its card). A companion of the nanbeige product, not a product of its own.
+- repo: microsoft/power-platform-skills
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: Plugins that teach AI assistants such as GitHub Copilot and Claude Code to build on Power Platform,
+    installed through those hosts' plugin marketplaces, per its README. Authored agent content, not a
+    product of its own.
+- repo: microsoft/tokeneconomizer
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: A plugin for Claude Code, Codex, the GitHub Copilot CLI and Pi, per its README, with no runtime of
+    its own. It runs only inside those hosts.
+- repo: eh-bitcoin/true-story-video
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: An agent skill (a SKILL.md bundle installed with `npx skills add`) for any Agent Skills host, per its
+    README. Authored agent content, not a product of its own.
+- artifact:
+    kind: huggingface_model
+    id: aimlapi/deepseek-v4.1-flash-1017-uncensored
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: The card says the repository holds no weights. It is an API landing page for a refusal-removed GGUF
+    of DeepSeek V4.1 Flash, a modification of another vendor's model rather than a distinct model line.
+- artifact:
+    kind: huggingface_model
+    id: aimlapi/inkling-2-mini-uncensored
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: The card says the repository holds no weights. It is an API landing page for a refusal-removed
+    quantization of Inkling 2 Mini, a modification of another vendor's model.
+- artifact:
+    kind: huggingface_model
+    id: hauhaucs/gemma4-12b-qat-uncensored-hauhaucs-balanced
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: A Q4_K_M GGUF of google/gemma-4-12B-it with refusals removed; its card says no datasets or
+    capabilities were changed. A modification of another vendor's model.
+- artifact:
+    kind: huggingface_model
+    id: ace-music/ace-step1.5
+  verdict: existing_product
+  relation: product_equivalence
+  resolves_to: ace-step
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: ACE-Step's Hugging Face organization was renamed ACE-Music; huggingface.co/api/models/ACE-Step/Ace-Step1.5
+    redirects here, and ace-step already declares that model.
+- repo: evergreen-it-dev/folio
+  verdict: unresolved
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: Proposed for agent_memory. Its README calls it an AI wiki and shared second brain, an open-source
+    alternative to Notion and Confluence, with MCP access as one feature. Whether that is agent memory or
+    a domain application (the domain-applications boundary) is a maintainer's call.
+- repo: higangssh/homebutler
+  verdict: unresolved
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: Proposed for agent_tools_connectors. A homelab monitoring tool with CLI, web and MCP front ends;
+    MCP is one of four interfaces. Whether that makes it an agent connector or a domain application is a
+    maintainer's call.
+- artifact:
+    kind: huggingface_model
+    id: slm4all/slm4all-v1
+  verdict: unresolved
+  relation: product_equivalence
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: Proposed for base_pretrained. The card gives no training details, evals or base model; its
+    architecture and tokenizer match HuggingFaceTB/SmolLM2-135M while the weights differ. Whether it is a
+    pretrained model of its own or an undisclosed fine-tune is not established.
+- artifact:
+    kind: huggingface_model
+    id: rundiffusion/juggernaut-xl-v9
+  verdict: unresolved
+  relation: product_equivalence
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: Proposed for media_generation. A widely used fine-tune and merge brand on SDXL (base_model
+    stable-diffusion-xl-base-1.0) with no training objective or evals of its own. Whether a derivative
+    with this adoption is a product line is a maintainer's call.
+- repo: covex-code/covex-neuron
+  verdict: unresolved
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: Proposed for inference_code. A patched copy of the vLLM Neuron platform plugin (its pyproject is
+    still vllm-neuron, with a vllm.platform_plugins entry point). It runs only inside vLLM; whether an
+    engine plugin falls under the plugin boundary or resolves to vllm is a maintainer's call.
+- repo: 51bodila/all-uncensored-ai
+  verdict: unresolved
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: Proposed for inference_code. An installer that reads the hardware, installs Ollama and pulls a
+    ranked refusal-removed GGUF; Ollama does the inference. Whether a setup wrapper is a product is a
+    maintainer's call.
+- repo: deepneuron/open-recursion
+  verdict: unresolved
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: Proposed for orchestration_agents. Its README says it is a documentation and governance phase,
+    not an operational autonomous research system. No ledger boundary yet covers documentation or
+    specification repositories with no implementation.
+- repo: warpdotdev/open-factory-spec
+  verdict: unresolved
+  decided_in: '#1162'
+  decided_on: '2026-12-11'
+  note: Proposed for orchestration_agents. A v0.1 specification with JSON schemas; the only implementation
+    it names is Warp's hosted product. The registry carries some specifications as rows (AGENTS.md, Agent
+    Skills), so whether this one belongs is a maintainer's call.
