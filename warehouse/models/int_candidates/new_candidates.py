@@ -32,7 +32,8 @@ Every row the walk reaches is written with one outcome, so the table is the batc
     no_category        the LLM found no category that fits; parked with its reason
     variant            a version or variant of a product the account already has; parked
     format_conversion  a weight-format conversion; parked without a judgment
-    unreadable         the LLM's reply for it could not be read; parked
+    unreadable         no readable answer for it, after one retry in a smaller batch; the
+                       reason says what the reply was
     not_reached        the token cap was reached before it was judged
 
 currentai.proposals.proposals turns each `proposed` row into one new-candidate proposal, using the
@@ -52,7 +53,7 @@ MIN_STARS = 100
 MIN_LIKES = 10
 BATCH = 8
 MAX_TOKENS = 80000
-MAX_REPLY_TOKENS = 1600
+MAX_REPLY_TOKENS = 3000
 FEED_MAX_AGE_DAYS = 3
 USER_AGENT = "os-ai-map-discovery/1.0"
 FORMAT_CONVERSION = (
@@ -257,6 +258,93 @@ def evidence_for(row, judged):
     return signals
 
 
+def answer_items(data):
+    """The list of answers in a reply, wherever the model put it.
+
+    The economy model does not always keep to the strict schema: it has been seen to drop a
+    field, and a reply that files its answers under another key would otherwise lose the batch.
+    """
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        for key in ("items", "candidates", "results", "answers"):
+            if isinstance(data.get(key), list):
+                return data[key]
+        lists = [v for v in data.values() if isinstance(v, list)]
+        if len(lists) == 1:
+            return lists[0]
+    raise ValueError("no list of answers in the reply")
+
+
+def id_key(value):
+    """An artifact id as the LLM may echo it, reduced to owner/name in lower case."""
+    key = str(value).strip().lower()
+    for prefix in ("https://", "http://", "www.", "github.com/", "huggingface.co/"):
+        if key.startswith(prefix):
+            key = key[len(prefix):]
+    return key.strip("/")
+
+
+def judge(context, batch, category_list, slugs):
+    """One LLM call: (answers keyed by id_key or None if unreadable, tokens, why unreadable)."""
+    payload = {
+        "categories": category_list,
+        "candidates": [{
+            "artifact_id": r["artifact_id"],
+            "kind": "repository" if r["artifact_kind"] == "github" else "Hugging Face model",
+            "name": text(r.get("name")),
+            "description": text(r.get("description"))[:DESCRIPTION_CHARS],
+            "license": text(r.get("license")),
+            "feed_category": text(r.get("feed_category")),
+            "pipeline_tag": r["hf_pipeline_tag"],
+            "declared_base_models": r["hf_base_models"],
+            "publisher_products": r["publisher_products"].split(",") if r["publisher_products"] else [],
+        } for r in batch],
+    }
+    schema = {
+        "type": "object",
+        "properties": {"items": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+                "artifact_id": {"type": "string"},
+                "category_slug": {"type": "string", "enum": slugs + ["none"]},
+                "variant_of": {"type": "string"},
+                "reason": {"type": "string"},
+            },
+            "required": ["artifact_id", "category_slug", "variant_of", "reason"],
+            "additionalProperties": False,
+        }}},
+        "required": ["items"],
+        "additionalProperties": False,
+    }
+    reply = context.ai.completion(
+        model="economy",
+        messages=[
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": json.dumps(payload)},
+        ],
+        max_tokens=MAX_REPLY_TOKENS,
+        response_format={
+            "type": "json_schema",
+            "json_schema": {"name": "candidate_categories", "strict": True, "schema": schema},
+        },
+    )
+    tokens = int(reply["usage"]["total_tokens"])
+    choice = reply["choices"][0]
+    content = choice["message"]["content"]
+    try:
+        answers = {
+            id_key(item["artifact_id"]): item
+            for item in answer_items(parse_json_reply(content))
+            if isinstance(item, dict) and "artifact_id" in item
+        }
+    except (ValueError, KeyError, TypeError, AttributeError):
+        finish = choice.get("finish_reason") if isinstance(choice, dict) else None
+        return None, tokens, (f"unreadable reply ({len(batch)} candidates, finish_reason {finish}): "
+                              f"{str(content)[:160]!r}")
+    return answers, tokens, ""
+
+
 @oso.model(
     depends_on=[
         "currentai.discovery.discovery_feed",
@@ -335,72 +423,28 @@ def new_candidates(context: oso.Context) -> oso.DataFrame:
          "description": text(c["description"])[:CATEGORY_CHARS]}
         for c in categories
     ]
-    spent, unreadable_batches = 0, []
-    for start in range(0, len(to_judge), BATCH):
-        batch = to_judge[start:start + BATCH]
+    spent = 0
+    # Each batch is one LLM call. A reply that cannot be read at all is retried once as two
+    # smaller calls, and a candidate still without a readable answer is recorded with the reason.
+    queue = [(to_judge[i:i + BATCH], False) for i in range(0, len(to_judge), BATCH)]
+    while queue:
+        batch, is_retry = queue.pop(0)
         if spent >= MAX_TOKENS or not slugs:
             for r in batch:
                 r["outcome"], r["reason"] = "not_reached", "the run's token cap was reached first"
             continue
-        payload = {
-            "categories": category_list,
-            "candidates": [{
-                "artifact_id": r["artifact_id"],
-                "kind": "repository" if r["artifact_kind"] == "github" else "Hugging Face model",
-                "name": text(r.get("name")),
-                "description": text(r.get("description"))[:DESCRIPTION_CHARS],
-                "license": text(r.get("license")),
-                "feed_category": text(r.get("feed_category")),
-                "pipeline_tag": r["hf_pipeline_tag"],
-                "declared_base_models": r["hf_base_models"],
-                "publisher_products": r["publisher_products"].split(",") if r["publisher_products"] else [],
-            } for r in batch],
-        }
-        schema = {
-            "type": "object",
-            "properties": {"items": {"type": "array", "items": {
-                "type": "object",
-                "properties": {
-                    "artifact_id": {"type": "string"},
-                    "category_slug": {"type": "string", "enum": slugs + ["none"]},
-                    "variant_of": {"type": "string"},
-                    "reason": {"type": "string"},
-                },
-                "required": ["artifact_id", "category_slug", "variant_of", "reason"],
-                "additionalProperties": False,
-            }}},
-            "required": ["items"],
-            "additionalProperties": False,
-        }
-        reply = context.ai.completion(
-            model="economy",
-            messages=[
-                {"role": "system", "content": SYSTEM},
-                {"role": "user", "content": json.dumps(payload)},
-            ],
-            max_tokens=MAX_REPLY_TOKENS,
-            response_format={
-                "type": "json_schema",
-                "json_schema": {"name": "candidate_categories", "strict": True, "schema": schema},
-            },
-        )
-        tokens = int(reply["usage"]["total_tokens"])
+        answers, tokens, why = judge(context, batch, category_list, slugs)
         spent += tokens
-        content = reply["choices"][0]["message"]["content"]
-        try:
-            answers = {
-                str(item["artifact_id"]).lower(): item
-                for item in parse_json_reply(content)["items"]
-                if isinstance(item, dict) and "artifact_id" in item
-            }
-        except (ValueError, KeyError, TypeError, AttributeError):
-            answers = {}
-            unreadable_batches.append(f"{len(batch)} candidates ({tokens} tokens): {str(content)[:120]!r}")
+        if answers is None and not is_retry and len(batch) > 1:
+            half = (len(batch) + 1) // 2
+            queue[0:0] = [(batch[:half], True), (batch[half:], True)]
+            continue
         for r in batch:
             r["batch_tokens"], r["model_alias"] = tokens, "economy"
-            item = answers.get(r["artifact_id"].lower())
+            item = answers.get(id_key(r["artifact_id"])) if answers is not None else None
             if item is None or item.get("category_slug") not in slugs + ["none"]:
-                r["outcome"], r["reason"] = "unreadable", "no readable answer for this candidate"
+                r["outcome"] = "unreadable"
+                r["reason"] = (why or "the reply gave this candidate no answer with a known category")[:300]
                 continue
             category = item["category_slug"]
             products = r["publisher_products"].split(",") if r["publisher_products"] else []
@@ -422,12 +466,13 @@ def new_candidates(context: oso.Context) -> oso.DataFrame:
                 r["evidence_json"] = json.dumps(
                     evidence_for(r, {"category_slug": category, "reason": r["reason"]}))
 
-    # One unreadable batch is left for a person to see; most batches unreadable fails the run.
-    judged_batches = (len(to_judge) + BATCH - 1) // BATCH
-    if unreadable_batches and len(unreadable_batches) * 2 > judged_batches:
+    # A few unreadable answers are left for a person to see; most of them fails the run.
+    judged = [r for r in to_judge if r.get("outcome") != "not_reached"]
+    unreadable = [r for r in judged if r.get("outcome") == "unreadable"]
+    if judged and len(unreadable) * 2 > len(judged):
         raise RuntimeError(
-            f"{len(unreadable_batches)} of {judged_batches} category replies were unreadable, e.g. "
-            + "; ".join(unreadable_batches[:2]))
+            f"{len(unreadable)} of {len(judged)} candidates got no readable answer, e.g. "
+            + "; ".join(sorted({text(r.get("reason")) for r in unreadable})[:2]))
 
     out = pd.DataFrame([{**{c: r.get(c) for c in OUTPUT}, "selected_at": selected_at} for r in walked],
                        columns=OUTPUT)

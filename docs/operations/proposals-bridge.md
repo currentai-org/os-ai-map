@@ -114,13 +114,17 @@ parked candidate keeps its reason as `discover-candidates.md` requires:
 | `no_category` | no category fits, including tutorials, lists, demos and software whose purpose is not AI |
 | `variant` | a version, size or edition of a product the same account already has on the map |
 | `format_conversion` | a weight-format conversion, parked without a judgment |
-| `unreadable` | the LLM's answer for it could not be read |
+| `unreadable` | the LLM's answer for it could not be read, even after a retry; the row's `reason` keeps the reply's finish reason and opening |
 | `not_reached` | the token cap was reached first |
 
 The feed is noisy. On 2026-12-09, after the dedup, its top repositories by stars were mostly
 self-hosted software from Reddit with no AI purpose, which the LLM step is there to park as
-`no_category`. How many proposals a day survive it will be known after the first runs. A run in
-which more than half of the LLM's answers cannot be read fails rather than writing a partial batch.
+`no_category`. The first run (2026-12-11, over the 2026-12-09 pool) reached 47 candidates: 11
+`proposed`, 12 `no_category`, 1 `variant`, 7 `format_conversion` and 16 `unreadable`. The 16 were two
+whole LLM batches whose replies could not be read. Since revision 5 the producer reads the answers
+under whichever key the reply uses, matches identifiers loosely (`https://github.com/a/b` is `a/b`),
+and retries a batch whose reply cannot be read once, as two smaller calls. A run in which more than
+half of the judged candidates still cannot be read fails rather than writing a partial batch.
 
 The discovery feed and its eight inputs are contracts with read-only mirrors under
 `warehouse/models/discovery/`, because the gate follows every mirror's reads up to its sources
