@@ -75,7 +75,11 @@ recorded `shows` that still checks out (`_shows_confirms`). A product whose ever
 back `unchanged` or `verified` that day becomes one `redate` proposal. The table runs at 10:30 UTC,
 after the producer and before the bridge's 11:40 UTC read. The batch size is a one-row
 static model, `currentai.ops_source_checks.batch_settings`, that a platform agent rewrites at
-08:30 UTC to keep openness inside the 45-day window. Its
+08:30 UTC to keep openness inside the 45-day window. It started at 50 a day. On 2026-12-11 it went
+to the model's cap of 150 to pay down the overdue backlog (942 products due, a seven-day cycle
+instead of nineteen), and the agent holds the cap while any product is past 45 days. The agent
+scales down on `not_reached` rows, transient fetches on more than a fifth of a run's sources, or a
+failed run, not on the run's length: a 150-product run read every source in 77 seconds. Its
 read-only mirror is `warehouse/models/proposals/proposals.sql`, and its contract, with the revision
 the repository reviewed, is in `warehouse/dependencies.yaml`. Each producer has a contract and a
 mirror there too, and `batch_settings`, which has no code, has a column contract
@@ -87,7 +91,10 @@ the 50 products it checked qualified, and 26 of them missed by one source. That 
 oldest 50, the products the weekly re-verification had already failed to confirm: 91 of their 106
 sources carry a `shows` with no double-quoted extract, which no deterministic check can confirm on a
 changed page. Across the map, 349 products cite only sources with a quoted extract, and 416 once
-the license APIs count. The weekly
+the license APIs count. On the second day, 29 of the 200 products checked qualified, and the first
+freshness pull request (#1154) re-dated two of them. The commonest single miss was a Hugging Face
+dataset API response: its body changes every day, and the `shows` recorded for it quotes too little
+to confirm. The weekly
 re-verification, with its agent leg for drifted sources, stays the main route for freshness; the
 bridge picks up the products whose sources have not moved, sooner. Adding a producer is a platform
 revision, so it is a mirror resync in the same pull request (`docs/operations/deploy-models.md`).
@@ -145,6 +152,14 @@ The discovery feed and its eight inputs are contracts with read-only mirrors und
 `warehouse/models/discovery/`, because the gate follows every mirror's reads up to its sources
 (ADR-003). They are platform-owned: the repository records the revision it reviewed and
 `check_mirror_drift` says when the platform moves on.
+
+**From the tail to the map.** A merged `tail-batch` row is a registry row: it goes to OSO and
+stays off the public scored map until it is promoted to a full record (AGENTS.md, ADR-004). A
+scheduled agent task, "Gap map: add products from the tail", runs on weekdays at 18:31 UTC. It
+takes up to five tail rows in published categories, the bridge's own first, researches each into a
+head product through `docs/workflows/add-product.md`, and opens one `add-products/<date>` pull
+request labeled `promotion`. It opens nothing while its previous batch is still open, so batches
+never pile up; a person reviews and merges each one.
 
 ### Deploying a producer change
 
