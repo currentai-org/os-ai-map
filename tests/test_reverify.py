@@ -1229,6 +1229,27 @@ def test_source_claims_carry_the_claim_each_source_is_checked_for(tmp_path):
     assert claims[1] == [{"dimension": "source", "check": "shows"}]
 
 
+def test_a_dimension_no_digested_source_establishes_is_exported_as_unestablished(tmp_path):
+    """A run refuses a product whose required dimension no digested source establishes, and
+    the producer judges one source at a time. The export marks every digested, claim-bearing
+    source with that dimension as `unestablished`, which the producer cannot read and so
+    reports as changed."""
+    root = _score_with_sources(tmp_path, [
+        _src("https://a/LICENSE", "a" * 64, ["license"]),
+        {"url": "https://a/README", "shows": "x", "establishes": ["source"]},
+        _src("https://a/blog", "c" * 64, ["paper"]),
+    ], recipe=_SOURCE_RECIPE)
+    path = root / "sources" / "scores" / "p.yaml"
+    score = yaml.safe_load(path.read_text())
+    result = reverify.reverify_product(root, "p", date(2026, 9, 1),
+                                       fetch=lambda url, **kw: {"transient": True})
+    assert result.skipped == [("openness", "source has no digested establishing source")]
+    claims = source_claims.openness_source_claims(root, "p", score)
+    assert claims[0][-1] == {"dimension": "source", "check": "unestablished"}
+    assert claims[1] == [{"dimension": "source", "check": "shows"}]  # undigested: never judged
+    assert claims[2] == []  # establishes nothing required: never fetched
+
+
 def test_source_claims_attribute_a_source_exactly_as_a_run_plans_it(tmp_path):
     """The export and `plan_product` share `source_dimensions`, so a source the producer is
     told to check for a dimension is one a run reads for that dimension, and no other."""
