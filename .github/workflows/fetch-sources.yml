@@ -1,0 +1,81 @@
+name: fetch-sources
+
+# Fetch cited sources from a runner, for sessions that cannot reach them directly.
+#
+# A cloud agent session reaches GitHub only for the repositories attached to it: the API and
+# github.com answer 403 for every other repository, while raw.githubusercontent.com and Hugging
+# Face stay open. add-product and refresh-category need the API record of the repositories they
+# cite (archived, fork, license, stars), so a session that can reach only this repository could
+# research Hugging Face rows and nothing else (the first add-products batch, 2026-12-11, #1156).
+#
+# This runs `build.fetch_source` on the URLs given, the same call the session would have made
+# and the one the sampled re-fetch repeats, and uploads each body with its JSON line. A digest
+# taken here is a real fetch; it is not a copy of anything the dispatcher sent. The session
+# downloads the artifact, quotes `shows` from the bodies, and records the digests as usual.
+#
+# Dispatch only, so nothing runs unattended and the sentinel has nothing to watch. Read-only:
+# it writes no branch and opens nothing. Only https URLs are fetched, at most 60 per run.
+#
+#   gh api -X POST repos/currentai-org/os-ai-map/actions/workflows/fetch-sources.yml/dispatches \
+#     -f ref=main -f "inputs[urls]=<url> <url> ..." -f "inputs[label]=<batch name>"
+#
+# Then find the run by its title (it names the label), wait for it, and download the artifact
+# `fetched-sources-<label>` with `gh api .../actions/artifacts/<id>/zip > bodies.zip`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "URLs to fetch, separated by spaces or newlines (https only, at most 60)"
+        required: true
+      label:
+        description: "A short name for this batch; it names the run and the artifact"
+        required: true
+
+run-name: fetch-sources ${{ inputs.label }}
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Fetch each URL
+        # The inputs reach the shell only through the environment, never through `${{ }}`
+        # inside the script, so a URL cannot inject a command.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          URLS: ${{ inputs.urls }}
+          LABEL: ${{ inputs.label }}
+        run: |
+          mkdir -p out/bodies
+          uv run python - <<'EOF'
+          import os, re, sys
+          label = os.environ["LABEL"]
+          if not re.fullmatch(r"[A-Za-z0-9._-]{1,60}", label):
+              sys.exit(f"label must be 1-60 characters of letters, digits, '.', '_' or '-': {label!r}")
+          urls = os.environ["URLS"].split()
+          bad = [u for u in urls if not re.fullmatch(r"https://[^\s\"'`<>]+", u)]
+          if bad:
+              sys.exit(f"only https URLs are fetched: {bad}")
+          if not 1 <= len(urls) <= 60:
+              sys.exit(f"give between 1 and 60 URLs, not {len(urls)}")
+          with open("out/urls.txt", "w") as f:
+              f.write("\n".join(dict.fromkeys(urls)) + "\n")
+          EOF
+          xargs -d '\n' -a out/urls.txt uv run python -m build.fetch_source --body-dir out/bodies \
+            > out/results.jsonl
+          cat out/results.jsonl
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fetched-sources-${{ inputs.label }}
+          path: out/
+          retention-days: 3
