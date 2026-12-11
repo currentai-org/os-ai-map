@@ -1,0 +1,34 @@
+# Did every history model capture its upstream's latest sweep? (ruling R-2026-11-28-d)
+#
+# Each upstream keeps one sweep and replaces it every Sunday, so a week a history model misses is
+# lost for good once the next sweep runs, and the platform sends no notice when a scheduled model
+# run fails or reads a stale upstream. This compares each model in currentai.osaimap_history with its own
+# upstream and fails when one is behind; report-failure.yml turns the failure into an issue.
+# Sunday 10:00 catches a miss two hours after the 08:00 history run; Wednesday 10:00 is the
+# reminder, with four days left to re-run before the week is lost. See
+# build/check_history_capture.py.
+#
+# Switched on by the repository variable HISTORY_CAPTURE_CHECK=on, once currentai.osaimap_history exists.
+# Until then the job is skipped.
+name: history-capture
+on:
+  schedule:
+    - cron: "0 10 * * 0"     # Sunday 10:00 UTC
+    - cron: "0 10 * * 3"     # Wednesday 10:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: ${{ vars.HISTORY_CAPTURE_CHECK == 'on' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Compare each history model with its upstream's latest sweep
+        env:
+          OSO_API_KEY: ${{ secrets.OSO_API_KEY }}
+        run: uv run python -m build.check_history_capture
