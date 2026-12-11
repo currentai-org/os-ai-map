@@ -1131,3 +1131,59 @@ def test_an_unchanged_record_with_no_saved_body_stays_unchanged(tmp_path):
                           with_body=False)
     assert ("openness", _MODEL_URL) in result.unchanged
     assert result.stamped == ["openness"]
+
+
+# --- a record cited for its absence of weights --------------------------------------------
+
+_CONFIG_ONLY = [{"rfilename": "README.md"}, {"rfilename": "config.json"}, {"rfilename": "tokenizer.json"}]
+
+
+@pytest.mark.parametrize("shows, siblings", [
+    ("tokenizer and config only, no weight file.", _CONFIG_ONLY),
+    ("the repository holds no weights; the tier is API-only", _CONFIG_ONLY),
+    ("ships only a LoRA adapter", [{"rfilename": "adapter_config.json"}, {"rfilename": "adapter_model.safetensors"}]),
+])
+def test_a_record_cited_for_holding_no_weights_does_not_disagree(tmp_path, shows, siblings):
+    """voyage-embeddings cites voyage-4-large's record to show the API-only tiers ship no weights,
+    under `weights`, beside voyage-4-nano's record that ships them. The file list says what the
+    citation says, so it is not a contradiction of `weights: open`."""
+    payload = _fetched(tmp_path, _record(siblings=siblings))
+    verdict = reverify._hub_access_verdict("weights", _MODEL_URL, payload, "weights", "open", shows, shows=shows)
+    assert verdict == (reverify.ABSTAINS, "")
+
+
+def test_a_record_cited_for_holding_no_weights_does_not_confirm_once_weights_appear(tmp_path):
+    """The citation backs a SKU's absence, not the product's weights, so weights arriving there
+    leave the reading for a person rather than re-dating it."""
+    shows = "tokenizer and config only, no weight file."
+    payload = _fetched(tmp_path, _record())
+    verdict = reverify._hub_access_verdict("weights", _MODEL_URL, payload, "weights", "open", shows, shows=shows)
+    assert verdict == (reverify.ABSTAINS, "")
+
+
+def test_naming_an_adapter_file_is_not_an_assertion_that_weights_are_absent(tmp_path):
+    """The CoPE shape: the curator quoted "adapter_model.safetensors" while recording open weights."""
+    shows = 'lists the file "adapter_model.safetensors" among its siblings'
+    adapter = [{"rfilename": "adapter_config.json"}, {"rfilename": "adapter_model.safetensors"}]
+    payload = _fetched(tmp_path, _record(siblings=adapter))
+    verdict, found = reverify._hub_access_verdict("weights", _MODEL_URL, payload, "weights", "open", shows,
+                                                  shows=shows)
+    assert (verdict, found) == (reverify.DISAGREES, "file list holds only adapters")
+
+
+def test_an_unchanged_record_cited_for_holding_no_weights_stays_unchanged(tmp_path):
+    """Byte-identical, and showing exactly the absence its citation records: not drift."""
+    result = _hub_product(tmp_path, _record(siblings=_CONFIG_ONLY),
+                          shows="tokenizer and config only, no weight file.", digest="a" * 64)
+    assert ("openness", _MODEL_URL) in result.unchanged
+    assert result.disagreed == []
+    assert result.stamped == ["openness"]
+
+
+def test_the_absence_rule_reads_the_source_not_the_component_detail(tmp_path):
+    """A component detail that mentions another SKU's missing weights does not excuse this
+    record's: only the source's own `shows` says what this record was cited for."""
+    result = _hub_product(tmp_path, _record(siblings=_CONFIG_ONLY), shows='Hub record: "gated": false',
+                          detail="the API-only tiers ship no weights", digest="a" * 64)
+    assert result.stamped == []
+    assert [found for _a, _u, _d, found in result.disagreed] == ["file list holds no weight files"]
