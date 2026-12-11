@@ -19,8 +19,8 @@ from pathlib import Path
 
 import yaml
 
-from build.check_rubric import (components_of, license_part, license_segments, normalize_license,
-                                recorded_dimensions, recorded_license_aliases,
+from build.check_rubric import (components_of, hub_license_aliases, license_part, license_segments,
+                                normalize_license, recorded_dimensions, recorded_license_aliases,
                                 structured_components_of)
 from build.rubrics import load_product_types, load_shared, recipe_for, resolve_recipe_variants
 
@@ -118,25 +118,49 @@ def openness_claims(root: Path, slug: str, block: dict
     return required, hub_claims, recorded_license
 
 
-def license_match(recorded_license: str) -> list[str] | None:
+#: The license APIs whose served value is a Hub slug. A Hub record outside the model and dataset
+#: endpoints abstains in `build.reverify._spdx_verdict` and in the producer alike, so the prefix
+#: is enough to choose the alias group.
+HUB_API_PREFIX = "https://huggingface.co/api/"
+
+
+def canonical_license(name: str, hub: bool) -> str:
+    """One license name as the freshness check compares it, lowercased.
+
+    `normalize_license` drops a scope prefix and `assumed-` and applies the `recorded` alias
+    group. A Hub source also reads its slug through the `huggingface:` group, on both sides, as
+    `build.license_rows.canonical` does: the Hub serves `llama3.1` where the corpus records
+    `Llama-3.1-Community`, and without the group a matching license read as a refutation. The
+    group is applied after the prefix is dropped, so a prefixed slug reads as the bare one, which
+    is how the producer compares it. Case folds last; the warehouse mirrors `normalize_license`
+    by hand, so the fold stays out of it.
+    """
+    value = normalize_license(str(name).strip())
+    if hub:
+        value = normalize_license(hub_license_aliases().get(value.lower(), value))
+    return value.lower()
+
+
+def license_match(recorded_license: str, hub: bool = False) -> list[str] | None:
     """Every lowercased license id a source may serve that `_spdx_verdict` reads as the recorded
     license, or None when the clause is compound or empty, where it abstains.
 
-    The comparison is `normalize_license(fresh).lower() == normalize_license(recorded).lower()`,
-    and `normalize_license` only drops a scope prefix and `assumed-`, then applies the alias
-    table. So the ids that confirm are the recorded name's normal form and the alias keys that
-    map to it, and listing them lets the platform producer compare without a copy of the table.
+    The comparison is `canonical_license(fresh, hub) == canonical_license(recorded, hub)`, and
+    `canonical_license` only drops a scope prefix and `assumed-`, then applies the alias groups.
+    So the ids that confirm are the recorded name's normal form and the alias keys that map to it,
+    and listing them lets the platform producer compare without a copy of the tables. `hub` says
+    the source is a Hub record, whose slugs read through the `huggingface:` group.
     """
     if not recorded_license:
         return None
     segments = license_segments(recorded_license)
     if len(segments) != 1:
         return None
-    target = normalize_license(license_part(segments[0])["name"]).lower()
+    target = canonical_license(license_part(segments[0])["name"], hub)
     if not target:
         return None
-    candidates = {target} | set(recorded_license_aliases())
-    return sorted(c for c in candidates if normalize_license(c).lower() == target)
+    candidates = {target} | set(recorded_license_aliases()) | (set(hub_license_aliases()) if hub else set())
+    return sorted(c for c in candidates if canonical_license(c, hub) == target)
 
 
 def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict]]:
@@ -177,8 +201,9 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
                     claims.append({"dimension": dim, "check": "hub", "key": key, "value": value,
                                    "detail": detail})
                 elif dim == "license":
+                    hub = str(src.get("url") or "").startswith(HUB_API_PREFIX)
                     claims.append({"dimension": dim, "check": "license",
-                                   "license_match": license_match(recorded)})
+                                   "license_match": license_match(recorded, hub)})
                 else:
                     claims.append({"dimension": dim, "check": "shows"})
             if claims and src.get("content_sha256"):
