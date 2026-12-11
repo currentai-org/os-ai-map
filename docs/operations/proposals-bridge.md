@@ -67,7 +67,11 @@ The table is `currentai.proposals.proposals`, a SQL model over its producers, on
 branch per producer, each emitting the columns above. Producers are added as they are built. The
 first, since revision 5 (2026-12-10), is `currentai.int_source_checks.openness_source_checks`. It runs
 daily at 09:00 UTC and re-fetches the cited openness sources of a rotating batch of products that
-are due for re-verification, the way `build/fetch_source.py` does. A product whose every source came
+are due for re-verification, the way `build/fetch_source.py` does. A source is `unchanged` when it
+returns its recorded digest, and `verified` when its body changed but it still confirms the claim the
+way `build/reverify.py` confirms one: since revision 5, a GitHub repository or license API, or a
+Hugging Face model API, that serves the product's recorded license id (`_spdx_verdict`), else a
+recorded `shows` that still checks out (`_shows_confirms`). A product whose every source came
 back `unchanged` or `verified` that day becomes one `redate` proposal. The table runs at 10:30 UTC,
 after the producer and before the bridge's 11:40 UTC read. The batch size is a one-row
 static model, `currentai.ops_source_checks.batch_settings`, that a platform agent rewrites at
@@ -79,7 +83,11 @@ mirror there too, and `batch_settings`, which has no code, has a column contract
 
 Expect few `redate` proposals. A product qualifies only when every cited source is byte-identical
 or still shows what it was cited for, and most pages change: on the producer's first day, none of
-the 50 products it checked qualified, and 26 of them missed by one source. The weekly
+the 50 products it checked qualified, and 26 of them missed by one source. That first batch was the
+oldest 50, the products the weekly re-verification had already failed to confirm: 91 of their 106
+sources carry a `shows` with no double-quoted extract, which no deterministic check can confirm on a
+changed page. Across the map, 349 products cite only sources with a quoted extract, and 416 once
+the license APIs count. The weekly
 re-verification, with its agent leg for drifted sources, stays the main route for freshness; the
 bridge picks up the products whose sources have not moved, sooner. Adding a producer is a platform
 revision, so it is a mirror resync in the same pull request (`docs/operations/deploy-models.md`).
