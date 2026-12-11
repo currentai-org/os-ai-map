@@ -148,6 +148,16 @@ over the same pool, every reply was read: 21 `proposed` (14 repositories, 7 mode
 `no_category`, 1 `variant`, 7 `format_conversion` and none `unreadable`. A run in which more than
 half of the judged candidates still cannot be read fails rather than writing a partial batch.
 
+The first reviewed batch, #1151, dropped 9 of its 20 proposals. Eight were not products of their
+own: four plugins of one agent harness, two agent skills, a ComfyUI node pack, and a
+speculative-decoding draft model. These are the boundaries the resolution ledger records as
+`agent-skill-and-plugin-content` and `adapters-and-derivative-checkpoints`, and #1151 recorded each
+of the nine in the ledger, so the dedup now skips them. Since revision 6 (2026-12-11) the LLM is
+told to answer "none" for an add-on that runs only inside a host application (a plugin, extension,
+skill, node pack, prompt pack or configuration bundle) and for a model that only accompanies
+another (a draft model, an adapter), and to name the host or the model in the reason. Such a
+candidate is parked as `no_category` with that reason, not proposed.
+
 The discovery feed and its eight inputs are contracts with read-only mirrors under
 `warehouse/models/discovery/`, because the gate follows every mirror's reads up to its sources
 (ADR-003). They are platform-owned: the repository records the revision it reviewed and
