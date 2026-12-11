@@ -27,8 +27,13 @@ A `new-candidate` proposal names a category and the candidate's artifacts. The a
 each artifact from its registry, refuses a fork, an archived repository and anything without a
 stated license (R-2026-11-18-s), checks the map, the registry and the resolution ledger for it
 again, derives the slug, display name, type and organization from what the registry returned, and
-appends the row as text. The category is the producer's suggestion (R-2026-11-21-c); the person
-who merges approves it, and the applier checks only that the category exists.
+appends the row as text. The organization is the publishing account's declared owner in
+`sources/org_handles.yaml`. An account with no declared owner gets a new `type: unknown`
+organization, unless it already publishes a product or a registry row: then the candidate is not
+confirmed and a person decides, so a known publisher (`docling-project`, which publishes `docling`
+under `ibm`) never gets a second organization. The category is the producer's suggestion
+(R-2026-11-21-c); the person who merges approves it, and the applier checks only that the
+category exists.
 
 Each proposal ends in one of four outcomes, counted apart in the pull request: **applied**, **not
 confirmed** (the applier read the sources and could not confirm the claim), **already current**

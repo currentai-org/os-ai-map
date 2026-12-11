@@ -27,11 +27,14 @@ def _corpus(tmp_path):
         "category: orchestration_agents\nproducts:\n"
         "# A person wrote this row.\n"
         "- slug: tail-one\n  display_name: \"Tail One\"\n  type: software\n  org: acme\n"
-        "  github: \"acme/tail-one\"\n")
+        "  github: \"acme/tail-one\"\n"
+        "- slug: lone-tool\n  display_name: \"Lone Tool\"\n  type: software\n  org: lone-org\n"
+        "  github: \"lone/lone-tool\"\n")
     (root / "sources" / "registry" / "agent_memory.yaml").write_text(
         "category: agent_memory\nproducts: []\n")
     (root / "sources" / "organizations" / "acme.yaml").write_text(
-        yaml.safe_dump({"name": "acme", "display_name": "Acme", "type": "company", "products": []}))
+        yaml.safe_dump({"name": "acme", "display_name": "Acme", "type": "company",
+                        "products": ["known"]}))
     (root / "sources" / "organizations" / "taken.yaml").write_text(
         yaml.safe_dump({"name": "taken", "display_name": "Taken", "type": "company", "products": []}))
     (root / "sources" / "org_handles.yaml").write_text(
@@ -147,6 +150,11 @@ def test_a_hugging_face_model_is_primary_and_sets_the_type(tmp_path):
     ({"pypi": "only-a-package"}, (200, {"info": {"name": "only-a-package"}}), "not_confirmed",
      "package- or paper-only"),
     ({"github": "taken/thing"}, _github("taken/thing"), "not_confirmed", "not declared as its handle"),
+    # An undeclared account that already publishes something on the map is not given a new org.
+    ({"github": "known/sibling"}, _github("known/sibling"), "not_confirmed",
+     "already publishes product known (org acme)"),
+    ({"github": "LONE/serve"}, _github("lone/serve"), "not_confirmed",
+     "already publishes registry row lone-tool (org lone-org)"),
     ({"github": "b/old-name"}, _github("b/old-name"), "applied", ""),
 ])
 def test_each_refusal_is_reported_and_writes_nothing(tmp_path, artifacts, response, outcome, reason):
