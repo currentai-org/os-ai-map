@@ -34,6 +34,10 @@ each due product is checked once per cycle without the model reading its own his
 
 currentai.proposals.proposals turns a product whose every source came back unchanged or verified
 into a `redate` proposal. The applier in the repo fetches everything again and decides on its own.
+
+Revision 9 is revision 8's code unchanged, released again so that its release locks against the
+registry export that carries `source_claims`: revision 8 was staged before that column was
+published, and a release reads its upstreams' columns as they stood when it was staged.
 """
 
 import asyncio

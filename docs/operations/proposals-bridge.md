@@ -103,8 +103,13 @@ bridge picks up the products whose sources have not moved, sooner. Adding a prod
 revision, so it is a mirror resync in the same pull request (`docs/operations/deploy-models.md`).
 
 The producer and `build/reverify.py` confirm the same way since revision 8. Revisions 6 and 7 were
-uploaded on 2026-12-11 and failed the platform's checks, so they were never released. Three pieces
-keep the two in step:
+uploaded on 2026-12-11 and failed the platform's checks, so they were never released. Revision 8 was
+released on 2026-12-11 and failed on its first run: it was staged before the export's
+`source_claims` column was published, and a release reads its upstreams' columns as they stood
+when it was staged, so the column could not be resolved. Revision 9 is the same code with one
+docstring paragraph added (the platform refuses a revision whose code is unchanged), staged and
+released after the column was live. **Stage a producer revision only after every upstream column
+it reads is published.** Three pieces keep the two in step:
 
 1. **The export.** `build/serialize_rubric.py` writes `source_claims` on
    `registry.product_score_sources`: per openness source, a JSON list with one entry per required
@@ -131,6 +136,10 @@ Measured on 2026-12-11 over the 229 products revision 5 checked that day, with e
 once: a run re-dates 39 of them. Revision 8 passes the same 39, after the `unestablished` entry
 closed the one product it passed and a run refused (`berkeley-humanoid-lite`). Revision 5 passed 32:
 it missed 15 that revision 8 confirms, and it passed 7 that a run refuses.
+Revision 9's first production run, on 2026-12-11, checked 646 sources across 150 products: 296
+unchanged, 62 verified, 286 changed and 2 transient. It passed 7 products. A run over the same 150
+products, and revision 9's code run on the same bodies, pass the same 7; 583 of the 643 bodies both
+sides fetched were byte-identical.
 The applier re-fetches and decides with the repo's code either way, so a disagreement costs a
 proposal, never a wrong date.
 `created_at` is stored as `timestamp(6)`; the bridge reads it as text, so the precision does not
