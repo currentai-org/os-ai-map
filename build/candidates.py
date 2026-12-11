@@ -12,7 +12,9 @@ asks of a sweep, deterministically, and writes only what it derived itself:
   else a Hugging Face dataset, else a GitHub repository is primary. It sets the row's `type`
   (model, dataset, software), its `display_name` (the artifact's own name), its `slug` (that name
   in kebab case, or owner and name when the name alone is taken) and its `org` (the publishing
-  account, through `sources/org_handles.yaml`; R-2026-11-18-u).
+  account, through `sources/org_handles.yaml`; R-2026-11-18-u). An account that is not a declared
+  handle but already publishes a product or registry row is held for a person, so a known
+  publisher never gets a second, `type: unknown` org.
 - **A stated license is required** (R-2026-11-18-s: candidates with no stated license are not
   emitted, and licenses are not inferred). A GitHub repository whose license file GitHub could not
   identify (`NOASSERTION`) is held for a person rather than refused.
@@ -36,7 +38,8 @@ Every proposal ends in one outcome:
 
     applied          resolved, licensed, new, and appended (or would be, on a dry run)
     not_confirmed    could not be settled today: a registry did not answer, the license file is
-                     unidentified, the ledger holds it for a person, or no free slug or org
+                     unidentified, the ledger holds it for a person, no free slug, or no org
+                     (an undeclared account that already publishes a product or row)
     already_current  the map or the registry already holds it, or another proposal in this run
     rejected         fails the schema, names no known category, no stated license, a fork, an
                      archived repository, or a resolution-ledger ruling that it is not new
@@ -204,14 +207,28 @@ class Corpus:
     artifacts: dict[tuple[str, str], str] = field(default_factory=dict)
     handles: dict[tuple[str, str], str] = field(default_factory=dict)
     orgs: set[str] = field(default_factory=set)
+    #: (handle platform, folded account) -> the first product or registry row it publishes.
+    account_holders: dict[tuple[str, str], str] = field(default_factory=dict)
     categories: dict[str, str] = field(default_factory=dict)
     ledger: dict = field(default_factory=dict)
+
+
+def _account_key(kind: str, ident: str) -> tuple[str, str] | None:
+    """The (handle platform, folded account) that publishes an `owner/name` artifact."""
+    platform = HANDLE_PLATFORM.get(kind)
+    owner = ident.split("/", 1)[0] if "/" in ident else ""
+    return (platform, fold_handle(platform, owner)) if platform and owner else None
 
 
 def load_corpus(root: Path) -> Corpus:
     corpus = Corpus()
     taxonomy = yaml.safe_load((root / "sources" / "taxonomy.yaml").read_text()) or {}
     corpus.categories = category_statuses(taxonomy)
+    product_org: dict[str, str] = {}
+    for path in sorted((root / "sources" / "organizations").glob("*.yaml")):
+        for slug in (yaml.safe_load(path.read_text()) or {}).get("products") or []:
+            if isinstance(slug, str):
+                product_org.setdefault(slug, path.stem)
     for path in sorted((root / "sources" / "products").glob("*.yaml")):
         product = yaml.safe_load(path.read_text()) or {}
         corpus.slugs[path.stem] = f"product {path.stem}"
@@ -224,6 +241,11 @@ def load_corpus(root: Path) -> Corpus:
                 ident = id_from_url(kind, url) if isinstance(url, str) else None
                 if ident:
                     corpus.artifacts[(kind, fold_for_proposal(kind, ident))] = f"product {path.stem}"
+                    account = _account_key(kind, ident)
+                    if account:
+                        org = product_org.get(path.stem)
+                        corpus.account_holders.setdefault(
+                            account, f"product {path.stem}" + (f" (org {org})" if org else ""))
     for path in sorted((root / "sources" / "registry").glob("*.yaml")):
         record = yaml.safe_load(path.read_text()) or {}
         for row in record.get("products") or []:
@@ -234,6 +256,10 @@ def load_corpus(root: Path) -> Corpus:
             for kind in ARTIFACT_KINDS:
                 if isinstance(row.get(kind), str):
                     corpus.artifacts.setdefault((kind, fold_for_proposal(kind, row[kind])), where)
+                    account = _account_key(kind, row[kind])
+                    if account:
+                        corpus.account_holders.setdefault(
+                            account, f"registry row {row['slug']}" + (f" (org {row['org']})" if row.get("org") else ""))
     handles_doc = yaml.safe_load((root / "sources" / "org_handles.yaml").read_text()) or {}
     for entry in handles_doc.get("handles") or []:
         if isinstance(entry, dict) and entry.get("org"):
@@ -277,6 +303,10 @@ def _org_for(corpus: Corpus, primary: Resolution, slug: str, today: date) -> tup
     known = corpus.handles.get((platform, fold_handle(platform, primary.owner)))
     if known:
         return known, None, None, ""
+    holder = corpus.account_holders.get((platform, fold_handle(platform, primary.owner)))
+    if holder:
+        return None, None, None, (f"the {platform} account {primary.owner} already publishes {holder} "
+                                  "but is not a declared handle of any org; a person decides")
     org = kebab(primary.owner)
     if not org:
         return None, None, None, f"no org slug derives from the account {primary.owner!r}"
