@@ -482,6 +482,13 @@ _GATE_ASSERTIONS = {
     "manual": re.compile(_GATE_WORD + r"manual\b|\bmanual(?:ly)? approv", re.IGNORECASE),
 }
 
+#: A source's `shows` that records the cited model record holding no weights, or only an
+#: adapter: a SKU the product does not distribute (voyage-4-large beside voyage-4-nano), cited
+#: for that absence. Naming a file such as "adapter_model.safetensors" is not this assertion.
+_ABSENT_WEIGHTS = re.compile(
+    r"\bno (?:model )?weights?(?: files?| shards?)?\b|\bwithout (?:any )?weights\b|"
+    r"\bonly (?:an? )?(?:LoRA )?adapters?\b|\badapters? only\b", re.IGNORECASE)
+
 #: File names that hold model parameters. `.bin` and `.pt` also name training state, and a
 #: tokenizer can ship as `.bin`, so those names are excluded; `adapter_*` files are a LoRA or
 #: similar delta over another model's weights, counted apart. A file whose listed size is under
@@ -599,7 +606,7 @@ def _gate_assertions(text: str) -> frozenset[str]:
 
 
 def _hub_access_verdict(dim: str, url: str, fetched: dict, key: str, value: object,
-                        text: str) -> tuple[str, str]:
+                        text: str, shows: str = "") -> tuple[str, str]:
     """CONFIRMS, DISAGREES or ABSTAINS on one recorded `weights` or `availability` claim, from the
     single Hub model or dataset record the source cites. `key` and `value` are the recorded
     component; `text` is its detail and the source's `shows`, read only for a gate state they name.
@@ -616,7 +623,10 @@ def _hub_access_verdict(dim: str, url: str, fetched: dict, key: str, value: obje
                record for another id (a renamed or moved repository is a change for a person to
                note), a record without the fields (an `expand[]=` query omits them), words that
                name two gate states or a gate the value does not allow, and for a dataset a file
-               list with no data files, since the corpus may be hosted elsewhere.
+               list with no data files, since the corpus may be hosted elsewhere. Also a model
+               record whose source `shows` records it holding no weights or only an adapter
+               (`_ABSENT_WEIGHTS`): it was cited for that absence, so its file list neither
+               contradicts the claim nor confirms it, whichever way the list now reads.
 
     The second element is what the record showed, on DISAGREES only.
     """
@@ -638,6 +648,8 @@ def _hub_access_verdict(dim: str, url: str, fetched: dict, key: str, value: obje
     except json.JSONDecodeError:
         return ABSTAINS, ""
     if not isinstance(payload, dict) or str(payload.get("id", "")).lower() != match.group(1).lower():
+        return ABSTAINS, ""
+    if kind == "model" and _ABSENT_WEIGHTS.search(shows or ""):
         return ABSTAINS, ""
     named = _gate_assertions(text)
     if len(named) > 1 or not named <= expected:
@@ -701,7 +713,8 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
                 if dim in hub_claims:
                     key, value, detail = hub_claims[dim]
                     verdict, found = _hub_access_verdict(
-                        dim, url, got, key, value, f"{detail} {src.get('shows') or ''}")
+                        dim, url, got, key, value, f"{detail} {src.get('shows') or ''}",
+                        shows=src.get("shows") or "")
                 elif dim == "license" and not unchanged:
                     verdict, found = _spdx_verdict(url, got, recorded_license)
                 else:
