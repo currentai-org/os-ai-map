@@ -123,7 +123,9 @@ self-hosted software from Reddit with no AI purpose, which the LLM step is there
 `proposed`, 12 `no_category`, 1 `variant`, 7 `format_conversion` and 16 `unreadable`. The 16 were two
 whole LLM batches whose replies could not be read. Since revision 5 the producer reads the answers
 under whichever key the reply uses, matches identifiers loosely (`https://github.com/a/b` is `a/b`),
-and retries a batch whose reply cannot be read once, as two smaller calls. A run in which more than
+and retries a batch whose reply cannot be read once, as two smaller calls. Rerun with revision 5
+over the same pool, every reply was read: 21 `proposed` (14 repositories, 7 models), 18
+`no_category`, 1 `variant`, 7 `format_conversion` and none `unreadable`. A run in which more than
 half of the judged candidates still cannot be read fails rather than writing a partial batch.
 
 The discovery feed and its eight inputs are contracts with read-only mirrors under
