@@ -9,7 +9,11 @@ Picks a batch of products whose openness date is due inside os-ai-map's 45-day f
 re-fetches every cited openness source the way the repo's build.fetch_source does (same
 User-Agent, GitHub blob -> raw rewrite, redirects followed, transient statuses retried, the
 403 Accept-Encoding retry, bot walls treated as transient) and records the outcome against the
-digest in currentai.registry.product_score_sources.
+digest in currentai.registry.product_score_sources. A source whose body changed is confirmed
+the two ways build/reverify.py confirms one: a GitHub repository or license API, or a Hugging
+Face model API, that serves the product's recorded license id (`_spdx_verdict`), or a recorded
+`shows` that still checks out (`_shows_confirms`). A served license id that differs is a refutation
+and is not offered to the shows-match.
 
 The batch size comes from currentai.ops_source_checks.batch_settings, which the source-check
 batch agent rewrites. Products are walked oldest first in a cycle of ceil(due / batch) days, so
@@ -23,6 +27,8 @@ import asyncio
 import gzip
 import hashlib
 import html
+import json
+import re
 import time
 from collections.abc import Mapping
 from datetime import datetime, timezone
@@ -49,6 +55,11 @@ BOT_WALL_MAX_BYTES = 25000
 MIN_FRAGMENT_CHARS = 24
 SMART_DOUBLE_QUOTES = "\u201c\u201d\u201e\u201f\u2033"
 PLACEHOLDER_SHOWS = ["flagship phase-C verification source"]
+GITHUB_LICENSE_PATTERN = r"^https://api\.github\.com/repos/[^/]+/[^/]+/license/?$"
+GITHUB_REPO_PATTERN = r"^https://api\.github\.com/repos/[^/]+/[^/]+/?$"
+HF_MODEL_PATTERN = r"^https://huggingface\.co/api/models/.+$"
+LICENSE_ABSTAIN = {"github": ["", "noassertion"], "huggingface_model": ["", "other", "cc"]}
+LICENSE_ALIASES = {"gplv3": "gpl-3.0", "agplv3": "agpl-3.0"}
 HARD_MAX_BATCH = 150
 DEADLINE_SECONDS = 220
 
@@ -69,13 +80,14 @@ src AS (
   GROUP BY product_slug, source_url, source_content_sha256
 ),
 prod AS (
-  SELECT product_slug, min(openness_last_verified) AS last_verified
+  SELECT product_slug, min(openness_last_verified) AS last_verified,
+         arbitrary(openness_components) AS components
   FROM currentai.registry.product_scores
   WHERE openness_last_verified IS NOT NULL
   GROUP BY product_slug
 ),
 due AS (
-  SELECT p.product_slug, p.last_verified,
+  SELECT p.product_slug, p.last_verified, p.components,
          row_number() OVER (ORDER BY p.last_verified, p.product_slug) - 1 AS rn,
          count(*) OVER () AS n_due
   FROM prod p CROSS JOIN settings s
@@ -89,7 +101,7 @@ plan AS (
   FROM due d CROSS JOIN settings s
 )
 SELECT plan.product_slug, plan.last_verified, plan.b AS batch_size, plan.n_due,
-       src.source_url, src.source_content_sha256, src.source_shows
+       plan.components AS openness_components, src.source_url, src.source_content_sha256, src.source_shows
 FROM plan JOIN src ON src.product_slug = plan.product_slug
 WHERE plan.rn >= (plan.day_no % plan.cycle_days) * plan.b
   AND plan.rn < (plan.day_no % plan.cycle_days + 1) * plan.b
@@ -165,6 +177,86 @@ def shows_confirms(shows: str | None, body: bytes) -> bool:
     if fragments is None or not any(len(f) >= MIN_FRAGMENT_CHARS for f in fragments):
         return False
     return all(f in text for f in fragments)
+
+
+def recorded_license(components: str | None) -> str | None:
+    """The one license name the product's openness components record, read the way
+    check_rubric reads it: the `license` clause (split on `;` at paren depth zero), refused when
+    it joins licenses with `+` at depth zero, its detail cut off at the first `(` or `,`, a
+    `code`/`model`/`app` scope and an `assumed-` prefix dropped."""
+    if not components:
+        return None
+    clauses = []
+    depth = 0
+    current = ""
+    for ch in components:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        if ch == ";" and depth == 0:
+            clauses.append(current)
+            current = ""
+        else:
+            current += ch
+    clauses.append(current)
+    value = ""
+    for clause in clauses:
+        key, sep, rest = clause.partition(":")
+        if sep and key.strip() == "license":
+            value = rest.strip()
+    if not value:
+        return None
+    depth = 0
+    for ch in value:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        elif ch == "+" and depth == 0:
+            return None
+    name = re.split(r"[(,]", value, maxsplit=1)[0].strip()
+    name = re.sub(r"(?i)^(code|model|app)[ =]", "", name).strip()
+    name = re.sub(r"(?i)^assumed-", "", name).strip()
+    return name or None
+
+
+def license_verdict(source_url: str, body: bytes, recorded: str | None) -> str:
+    """reverify._spdx_verdict: "confirms", "refutes" or "abstains" on the recorded license, from
+    a GitHub repository or license API, or a Hugging Face model API. Every other URL, a compound
+    or missing recorded license, an unreadable body and a "no answer" value abstain."""
+    if not recorded:
+        return "abstains"
+    if re.match(GITHUB_LICENSE_PATTERN, source_url) or re.match(GITHUB_REPO_PATTERN, source_url):
+        source = "github"
+    elif re.match(HF_MODEL_PATTERN, source_url):
+        source = "huggingface_model"
+    else:
+        return "abstains"
+    try:
+        payload = json.loads(html.unescape(body.decode("utf-8", errors="replace")))
+    except ValueError:
+        return "abstains"
+    if not isinstance(payload, dict):
+        return "abstains"
+    spdx = None
+    if source == "github":
+        lic = payload.get("license")
+        if isinstance(lic, dict):
+            spdx = lic.get("spdx_id")
+    else:
+        card = payload.get("cardData")
+        if isinstance(card, dict):
+            spdx = card.get("license")
+        if spdx is None:
+            spdx = payload.get("license")
+    if not isinstance(spdx, str) or spdx.strip().lower() in LICENSE_ABSTAIN[source]:
+        return "abstains"
+    fresh = spdx.strip().lower()
+    want = recorded.strip().lower()
+    if LICENSE_ALIASES.get(fresh, fresh) == LICENSE_ALIASES.get(want, want):
+        return "confirms"
+    return "refutes"
 
 
 async def get_once(context: oso.AsyncContext, url: str, headers: dict[str, str]) -> tuple[oso.FetchResponse, str]:
@@ -248,6 +340,15 @@ async def check_source(context: oso.AsyncContext, token: str, started: float, ro
         out["content_sha256"] = digest
         if digest == row["source_content_sha256"]:
             out["outcome"] = "unchanged"
+            return out
+        verdict = license_verdict(str(row["source_url"]), body,
+                                  recorded_license(row.get("openness_components")))
+        if verdict == "confirms":
+            out["outcome"] = "verified"
+            out["note"] = "body changed; the license id it serves is the recorded license"
+        elif verdict == "refutes":
+            out["outcome"] = "changed"
+            out["note"] = "the license id it serves differs from the recorded license"
         elif shows_confirms(row.get("source_shows"), body):
             out["outcome"] = "verified"
             out["note"] = "body changed; the recorded shows still checks out"
