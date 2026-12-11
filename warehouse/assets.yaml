@@ -563,6 +563,9 @@ assets:
   population: gap_map
   release_path: true
   role: governed-output
+  read_by:
+    models:
+    - warehouse/models/int_candidates/new_candidates.py
   platform_model_consumers:
   - currentai.gap_map_analysis.product_scores_enriched
   consumer_checks:
@@ -838,6 +841,7 @@ assets:
     models:
     - warehouse/models/identity/artifact_nodes.sql
     - warehouse/models/identity/membership_edges.sql
+    - warehouse/models/int_candidates/new_candidates.py
     - warehouse/models/observations/product_adoption_current.sql
     - warehouse/models/signal_github/artifact_state.py
     - warehouse/models/signal_huggingface/artifact_state.py
@@ -973,6 +977,7 @@ assets:
   read_by:
     models:
     - warehouse/models/evidence/product_evidence.sql
+    - warehouse/models/int_source_checks/openness_source_checks.py
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1014,6 +1019,9 @@ assets:
   population: gap_map
   release_path: true
   role: governed-output
+  read_by:
+    models:
+    - warehouse/models/int_source_checks/openness_source_checks.py
   platform_model_consumers:
   - currentai.gap_map_analysis.product_scores_enriched
   consumer_checks:
@@ -1071,6 +1079,7 @@ assets:
     - warehouse/models/identity/candidates.sql
     - warehouse/models/identity/digest.sql
     - warehouse/models/identity/equivalence_edges.sql
+    - warehouse/models/int_candidates/new_candidates.py
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1098,6 +1107,7 @@ assets:
     - warehouse/models/identity/digest.sql
     - warehouse/models/identity/equivalence_edges.sql
     - warehouse/models/identity/membership_edges.sql
+    - warehouse/models/int_candidates/new_candidates.py
   consumer_checks:
     repository: checked
     platform_notebooks: checked

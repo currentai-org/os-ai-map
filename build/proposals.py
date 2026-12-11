@@ -8,7 +8,9 @@ repository's own tooling, and writes the report the workflow turns into the pull
 
 A proposal is a request, never the change. Nothing in a row is copied into `sources/`: the
 handler for each kind re-derives what it writes, so a wrong or stale proposal costs a fetch and
-nothing else. The one kind today is `redate`. Its handler re-reads the product's cited sources
+nothing else. There are two kinds. `new-candidate` proposes a product the map does not hold; its
+handler, `build.candidates`, resolves the artifacts against their own registries and appends an
+unscored tail row the way `docs/workflows/discover-candidates.md` does. `redate` re-reads the product's cited sources
 with `build.reverify.reverify_product` and stamps only what that independent reading confirms,
 under the same rules and refusals as the weekly re-verification (ruling R-2026-11-21-b; the
 openness-only refusal of #445 binds here too). What the producer says it saw is shown to the
@@ -28,6 +30,7 @@ Every proposal ends in exactly one outcome, and the report counts them apart:
 
 Usage:
     uv run python -m build.proposals apply --kind redate --report proposals-report.json
+    uv run python -m build.proposals apply --kind new-candidate --report proposals-report.json
     uv run python -m build.proposals apply --kind redate --from-file proposals.jsonl --dry-run
     uv run python -m build.proposals summarize proposals-report.json   # the PR body
     uv run python -m build.proposals label redate                      # the PR's one label
@@ -50,7 +53,7 @@ from pathlib import Path
 import jsonschema
 import yaml
 
-from build import reverify
+from build import candidates, reverify
 from build.check_freshness import parse_date
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,7 +65,15 @@ TABLE = "currentai.proposals.proposals"
 
 #: The ADR-004 label each kind's pull request carries. A kind with no label here cannot be
 #: applied: ADR-004 allows a bot PR exactly one label, from a closed list.
-KIND_LABELS: dict[str, str] = {"redate": "freshness"}
+KIND_LABELS: dict[str, str] = {"redate": "freshness", candidates.KIND: candidates.LABEL}
+
+#: The columns a kind reads beyond the common ones. The table adds a column for every kind that
+#: needs one, NULL in the other kinds' rows; reading a kind's own columns only means a column
+#: added for a new kind cannot break the read of an older one before the platform has it.
+KIND_COLUMNS: dict[str, tuple[str, ...]] = {
+    "redate": ("product_slug", "axis"),
+    candidates.KIND: ("category_slug", "artifacts"),
+}
 
 APPLIED, NOT_CONFIRMED, ALREADY_CURRENT, REJECTED = (
     "applied", "not_confirmed", "already_current", "rejected")
@@ -117,12 +128,23 @@ def row_to_proposal(row: dict) -> dict:
     proposal = {
         "proposal_id": row.get("proposal_id"),
         "kind": row.get("kind"),
-        "product_slug": row.get("product_slug"),
-        "axis": row.get("axis"),
         "observed_at": str(row.get("observed_at"))[:10] if _present(row.get("observed_at")) else None,
         "producer": producer,
         "evidence": evidence,
     }
+    # A kind's own fields, present only when the row carries them: the schema refuses a field
+    # of the other kind, and a NULL column in the flat table is that field's absence.
+    for key in ("product_slug", "axis", "category_slug"):
+        if _present(row.get(key)):
+            proposal[key] = row[key]
+    if _present(row.get("artifacts")):
+        artifacts = row["artifacts"]
+        if isinstance(artifacts, str):
+            try:
+                artifacts = json.loads(artifacts)
+            except json.JSONDecodeError:
+                pass
+        proposal["artifacts"] = artifacts
     if _present(row.get("created_at")):
         proposal["created_at"] = str(row["created_at"])
     return proposal
@@ -134,8 +156,9 @@ def table_query(table: str, kind: str, since_days: int) -> str:
         raise ValueError(f"not a three-part table name: {table!r}")
     if kind not in KIND_LABELS:
         raise ValueError(f"unknown proposal kind: {kind!r}")
+    own = "".join(f"{column}, " for column in KIND_COLUMNS[kind])
     return (
-        "SELECT proposal_id, kind, product_slug, axis, CAST(observed_at AS VARCHAR) AS observed_at, "
+        f"SELECT proposal_id, kind, {own}CAST(observed_at AS VARCHAR) AS observed_at, "
         "producer_model, producer_revision, evidence, CAST(created_at AS VARCHAR) AS created_at "
         f"FROM {table} WHERE kind = '{kind}' "
         f"AND created_at >= current_timestamp - INTERVAL '{int(since_days)}' DAY "
@@ -264,7 +287,13 @@ def _unconfirmed_reason(result: reverify.ProductResult) -> str:
     return ", ".join(parts) or "no recorded dimension to confirm"
 
 
-HANDLERS = {"redate": apply_redate}
+def apply_new_candidate(root: Path, proposals: list[dict], today: date, **kwargs) -> dict:
+    """Apply `new-candidate` proposals; see `build.candidates`."""
+    return candidates.apply_new_candidate(root, proposals, today, schema=load_schema(),
+                                          schema_error=schema_error, **kwargs)
+
+
+HANDLERS = {"redate": apply_redate, candidates.KIND: apply_new_candidate}
 
 
 #: Lines per collapsed list in the pull request body. GitHub refuses a body over 65,536
@@ -296,6 +325,8 @@ def _evidence_lines(proposal: dict) -> list[str]:
 def summary_markdown(report: dict) -> str:
     """The pull request body: proposals by outcome, the applier's own reading, then what the
     producers reported, labeled as untrusted."""
+    if report.get("kind") == candidates.KIND:
+        return candidates.summary_markdown(report)
     proposals = report["proposals"]
     counts = {name: sum(p["outcome"] == name for p in proposals) for name in OUTCOMES}
     producers = sorted({p["producer"] for p in proposals})

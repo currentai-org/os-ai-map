@@ -3,6 +3,10 @@
 # labeled per ADR-004. A proposal is a request: the applier re-derives every change from its own
 # fetch, so nothing a producer wrote is copied into sources/. Only a person merges.
 #
+# Two kinds: `redate` (freshness, build/proposals.py) moves a score's verified date when a re-read
+# confirms it; `new-candidate` (build/candidates.py) appends a registry row for an artifact the
+# discovery feed saw first, after resolving it against GitHub or Hugging Face itself.
+#
 # Reads currentai.proposals.proposals (contract in warehouse/dependencies.yaml). Switched on by the
 # repository variable PROPOSALS_BRIDGE=on; until then the job is skipped, so the schedule costs
 # nothing. See docs/operations/proposals-bridge.md.
@@ -25,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [redate]
+        kind: [redate, new-candidate]
     concurrency:
       group: proposals-${{ matrix.kind }}
       cancel-in-progress: false
@@ -54,10 +58,14 @@ jobs:
           retention-days: 30
       - name: Gates on the result
         # preflight runs what CI's validate workflow runs; check_redate asks every moved date for
-        # the reading behind it. A run that fails here opens no pull request.
+        # the reading behind it. A run that fails here opens no pull request. The test suite is
+        # left to the pull request's own CI, where the one failure ADR-004 item 3 expects of a
+        # new-candidate batch (the identity pass fixture's tail rows) is visible to the reviewer.
         run: |
           uv run python -m build.preflight --skip-tests
-          uv run python -m build.check_redate --base origin/main
+          if [ "${{ matrix.kind }}" = "redate" ]; then
+            uv run python -m build.check_redate --base origin/main
+          fi
       - name: Update the one rolling pull request for this kind
         env:
           GH_TOKEN: ${{ secrets.GH_FETCH_TOKEN }}

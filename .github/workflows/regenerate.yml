@@ -65,6 +65,12 @@ jobs:
         run: uv run python -m build.goldens --write
       - name: Self-check the golden
         run: uv run python -m build.goldens --check --strict
+      # The identity pass fixture's tail membership block is derived from sources/registry/*.yaml.
+      # A proposal pull request that adds registry rows may not touch it (ADR-004 item 3), so it is
+      # brought back in line here, on main, after the merge. Only the tail block is rewritten; the
+      # hand-written head rows and the other relations are left as they are.
+      - name: Regenerate the identity pass fixture's tail rows
+        run: uv run python -m build.identity_eval --write-fixture tests/fixtures/identity_edges_pass.json
       - name: Notebook structure check
         run: |
           uv run marimo check notebooks/ai-stack-map.py
@@ -84,7 +90,7 @@ jobs:
       - name: Commit regenerated artifacts
         id: commit
         run: |
-          ARTIFACTS="build/notebook_data.json notebooks/ai-stack-map.py README.md tests/goldens/corpus.json"
+          ARTIFACTS="build/notebook_data.json notebooks/ai-stack-map.py README.md tests/goldens/corpus.json tests/fixtures/identity_edges_pass.json"
           if git diff --quiet $ARTIFACTS; then
             echo "No changes to generated artifacts."
             echo "publish=ready" >> "$GITHUB_OUTPUT"
