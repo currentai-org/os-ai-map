@@ -61,9 +61,23 @@ jobs:
           git commit -m "chore(freshness): re-verify $(git diff --cached --name-only | wc -l | tr -d ' ') products, openness re-dated where the cited evidence was confirmed"
           uv run python -m build.check_corpus_diff --base origin/main --sheet review-sheet.md
           {
-            uv run python -m build.reverify --summarize reverify-report.json
-            echo
             cat review-sheet.md
+            echo
+            uv run python -m build.reverify --summarize reverify-report.json
           } > pr-body.md
+          # GitHub refuses a PR body over 65,536 characters, and a whole-corpus run's summary
+          # lists every product: the 2026-12-11 run (398 products) pushed its branch and then
+          # failed here. The full body goes to this log; the PR gets the sheet first and the
+          # summary cut at a line boundary, with a note saying so.
+          cat pr-body.md
+          uv run python - <<'EOF'
+          from pathlib import Path
+          body, cap = Path("pr-body.md").read_text(), 60000
+          if len(body) > cap:
+              cut = body.rfind("\n", 0, cap)
+              note = ("\n\n_The summary was cut here to fit GitHub's 65,536-character limit. "
+                      "The full summary is in this run's log._\n")
+              Path("pr-body.md").write_text(body[:cut] + note)
+          EOF
           git push -u origin "$BRANCH"
           gh pr create --title "chore(freshness): rolling re-verification $(date -u +%F)" --body-file pr-body.md --label freshness
