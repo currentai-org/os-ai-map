@@ -1,0 +1,211 @@
+product: xlm-roberta
+openness:
+  score: 4
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: Base, Large, XL and XXL checkpoints, ungated on Hugging Face and on fairseq's download server
+    data:
+      value: components-listed
+      detail: CC-100, about 2.5TB of filtered 2018 Common Crawl text in 100 languages, has a per-document
+        index and a rebuild script from Meta, but no license or other grant covers the corpus
+    code:
+      value: open
+      detail: cc_net builds CC-100 and fairseq's multilingual masked-LM task trains the model
+    license:
+    - name: MIT
+      detail: OSI
+  governing_release: xlm-roberta-xxl
+  confidence: medium
+  note: XLM-RoBERTa's checkpoints and the fairseq and cc_net code that built its corpus and trained it
+    are published under the MIT license. The corpus, CC-100, can be rebuilt from Common Crawl with an
+    index and script Meta published, and a rebuilt copy is downloadable, but no license or other grant
+    covers the text itself, so the training data cannot be called openly reusable.
+  raw: weights:open(Base, Large, XL and XXL checkpoints, ungated on Hugging Face and on fairseq's download
+    server);data:components-listed(CC-100, about 2.5TB of filtered 2018 Common Crawl text in 100 languages,
+    has a per-document index and a rebuild script from Meta, but no license or other grant covers the
+    corpus);code:open(cc_net builds CC-100 and fairseq's multilingual masked-LM task trains the model);license:MIT(OSI)
+  sources:
+  - url: https://huggingface.co/api/models/FacebookAI/xlm-roberta-base
+    shows: 'Model API for FacebookAI/xlm-roberta-base: `gated: false`, cardData.license `mit`, with model.safetensors
+      among the files.'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: d8f38b0e19fd7f5dc82e8bb98dabee1c0ed0a44d428f07592a60b81c769f795c
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/api/models/FacebookAI/xlm-roberta-large
+    shows: 'Model API for FacebookAI/xlm-roberta-large: `gated: false`, cardData.license `mit`, with model.safetensors
+      among the files.'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: a78edcfb967da48d1e2ed7fa657c392f5d55c212fc520b0a01e5386fa740b177
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/api/models/facebook/xlm-roberta-xl
+    shows: 'Model API for facebook/xlm-roberta-xl: `gated: false`, cardData.license `mit`, with model.safetensors
+      among the files.'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 40c7381f7391c913187b38c02f3beacec373a98f95c7b65e5ae133fcc43a2e9c
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/api/models/facebook/xlm-roberta-xxl
+    shows: 'Model API for facebook/xlm-roberta-xxl: `gated: false`, cardData.license `mit`, with pytorch_model.bin
+      among the files.'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 44ce81127750042856ec19c87d2189cf021690fee642060879bb71aa0ad29b6e
+    establishes:
+    - weights
+    - license
+  - url: https://raw.githubusercontent.com/facebookresearch/fairseq/main/LICENSE
+    shows: LICENSE body is the MIT License, Copyright (c) Facebook, Inc. and its affiliates.
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/facebookresearch/fairseq/main/examples/xlmr/README.md
+    shows: 'fairseq''s XLM-R README says XLM-R "is trained on `2.5T` of filtered CommonCrawl data in 100
+      languages" and lists xlmr.base, xlmr.large, xlmr.xl (3.5B) and xlmr.xxl (10.7B) as tar.gz downloads,
+      with "June 2021: `XLMR-XL` AND `XLMR-XXL` models released".'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 484fd59f37c0fd067e8a862f0f1e905d508b6a9c221e86b8dddbb132d98379d9
+    establishes:
+    - weights
+    - data
+  - url: https://raw.githubusercontent.com/facebookresearch/cc_net/main/README.md
+    shows: 'cc_net README, "Extract XLM-R data": the XLM-RoBERTa paper "was trained on data extracted
+      by an internal version of cc_net", and `python cc_net/tools/dl_cc_100.py --outdir data_cc100 --process
+      8` extracts it.'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 3b9abc643e55ae84fa42a6731dc34eecd9f1badcca15ed77a2f93e6ccc64498e
+    establishes:
+    - data
+    - code
+  - url: https://raw.githubusercontent.com/facebookresearch/cc_net/main/cc_net/tools/dl_cc_100.py
+    shows: dl_cc_100.py (MIT header) reads per-document metadata (url, digest, line_ids, languages) from
+      `S3_BUCKET = "https://dl.fbaipublicfiles.com/cc100"` for twelve 2018 Common Crawl snapshots and
+      rebuilds the text; a comment says index mismatches between snapshot versions "impact ~3% documents".
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: a97f66878310b96fbecb58235c98dab73c84aeea3e497bcb3360f2b29fa15e41
+    establishes:
+    - data
+    - code
+  - url: https://raw.githubusercontent.com/facebookresearch/cc_net/main/LICENSE
+    shows: LICENSE body is the MIT License, Copyright (c) Facebook, Inc. and its affiliates.
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/facebookresearch/fairseq/main/fairseq/tasks/multilingual_masked_lm.py
+    shows: fairseq registers the `multilingual_masked_lm` task, whose `--multilang-sampling-alpha` option
+      sets the "smoothing alpha for sample rations across multiple datasets".
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 022003d769efee9312426df509ff91c3d234f1d727d2a643d5bc9b4ac3e2f2a6
+    establishes:
+    - code
+  - url: https://data.statmt.org/cc-100/
+    shows: 'statmt''s CC-100 page: "This corpus is an attempt to recreate the dataset used for training
+      XLM-R", built "using the urls and paragraph indices provided by the CC-Net repository by processing
+      January-December 2018 Commoncrawl snapshots"; "No claims of intellectual property are made on the
+      work of preparation of the corpus." It names no license.'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: ec233dca6f66ce572e4d12fc70a581d7257e6f16f4002abf39eac97052a2f46d
+    establishes:
+    - data
+  - url: https://huggingface.co/datasets/statmt/cc100/raw/main/README.md
+    shows: 'Hub card for statmt/cc100: `license: unknown`; users are "bound by the" Common Crawl terms
+      of use "in respect of the content contained in the dataset".'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 20dbfec1b0a4cd8d11a4f4f4c808ef16222de79519fdb7bf127b9262d25ac2d3
+    establishes:
+    - data
+adoption:
+  level: 5
+  reach: '>10M'
+  signal_type: usage_volume
+  confidence: high
+  note: Hugging Face downloads summed across the four checkpoints, nearly all of them for Base and Large.
+  sources:
+  - url: https://huggingface.co/api/models/FacebookAI/xlm-roberta-base
+    shows: '"downloads":7696467 for FacebookAI/xlm-roberta-base, the trailing 30-day count the Hub API
+      reports.'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: d8f38b0e19fd7f5dc82e8bb98dabee1c0ed0a44d428f07592a60b81c769f795c
+  - url: https://huggingface.co/api/models/FacebookAI/xlm-roberta-large
+    shows: '"downloads":3828981 for FacebookAI/xlm-roberta-large, the trailing 30-day count the Hub API
+      reports.'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: a78edcfb967da48d1e2ed7fa657c392f5d55c212fc520b0a01e5386fa740b177
+  - url: https://huggingface.co/api/models/facebook/xlm-roberta-xl
+    shows: '"downloads":63726 for facebook/xlm-roberta-xl, the trailing 30-day count the Hub API reports.'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 40c7381f7391c913187b38c02f3beacec373a98f95c7b65e5ae133fcc43a2e9c
+  - url: https://huggingface.co/api/models/facebook/xlm-roberta-xxl
+    shows: '"downloads":3055 for facebook/xlm-roberta-xxl, the trailing 30-day count the Hub API reports.'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 44ce81127750042856ec19c87d2189cf021690fee642060879bb71aa0ad29b6e
+capability:
+  score: 1
+  basis: benchmark
+  basis_detail: XNLI, MLQA and GLUE results in the 2019 and 2021 papers and the fairseq README
+  value: 'xlmr.xxl: XNLI translate-train-all average accuracy 86.0 and MLQA average F1/EM 74.8/56.6 (fairseq
+    README), and 0.3 points above RoBERTa-Large on GLUE on average (arXiv:2105.00572); XLM-R Large set
+    the XNLI state of the art at 83.6 in 2019 (arXiv:1911.02116). A 10.7B-parameter encoder that does
+    not generate text.'
+  relative_to: comma
+  relation: one_below
+  confidence: high
+  note: XLM-RoBERTa set the state of the art on cross-lingual understanding in 2019, and its largest size
+    edges past RoBERTa on English while covering 100 languages. It is still an encoder that cannot generate
+    text, and the benchmarks used for today's language models do not apply to it. It sits a step below
+    Comma, a 7B model that only matches 2023-era peers.
+  comparison:
+    last_attested: '2026-12-11'
+    sources:
+    - url: https://huggingface.co/common-pile/comma-v0.1-2t/raw/main/README.md
+      shows: Comma v0.1-2T card still reports an 11-task average of 57.4 and says "It performs comparably
+        to budget-matched models (7 billion parameters, 2 trillion tokens) trained on unlicensed data",
+        the placement the comparison relies on.
+      accessed: '2026-12-11'
+      http_status: 200
+      content_sha256: 0cd34d6d1211c0d603e98ba2812945376584b615b08089a92d39b987f8e2ec9c
+  last_verified: '2026-12-11'
+  sources:
+  - url: https://arxiv.org/abs/1911.02116
+    shows: 'Abstract: "We train a Transformer-based masked language model on one hundred languages, using
+      more than two terabytes of filtered CommonCrawl data", outperforming mBERT by "+14.6% average accuracy
+      on XNLI, +13% average F1 score on MLQA, and +2.4% F1 score on NER".'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 7bc0e2e088fcb8d29b5958041045d7c7449d05c789d15edd92f1d25208eb9900
+  - url: https://arxiv.org/abs/2105.00572
+    shows: 'Abstract: "two larger multilingual masked language models, with 3.5B and 10.7B parameters"
+      that "outperform XLM-R by 1.8% and 2.4% average accuracy on XNLI" and outperform "the RoBERTa-Large
+      model on several English tasks of the GLUE benchmark by 0.3% on average while handling 99 more languages".'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 5ccc205acf3579b7b4c35004c9a47ee540d7c0397405971f6115fd5880222591
+  - url: https://raw.githubusercontent.com/facebookresearch/fairseq/main/examples/xlmr/README.md
+    shows: 'README results: XNLI translate-train-all average 83.6 for xlmr.large, 85.4 for xlmr.xl and
+      86.0 for xlmr.xxl; MLQA average 70.7/52.7, 73.4/55.3 and 74.8/56.6.'
+    accessed: '2026-12-11'
+    http_status: 200
+    content_sha256: 484fd59f37c0fd067e8a862f0f1e905d508b6a9c221e86b8dddbb132d98379d9
