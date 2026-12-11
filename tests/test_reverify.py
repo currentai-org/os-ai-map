@@ -1210,6 +1210,59 @@ def test_license_match_is_none_where_the_license_check_abstains(recorded):
     assert source_claims.license_match(recorded) is None
 
 
+# A Hub slug reads through the `huggingface:` alias group, as the sweep's license rows read it.
+# Measured 2026-12-11: without it, `llama2` and `llama3.1` refuted three records on two products
+# (aegis-guard, llama-guard) whose recorded license they name.
+@pytest.mark.parametrize("url,payload,recorded,expected", [
+    ("https://huggingface.co/api/models/meta-llama/Llama-Guard-3-8B", {"cardData": {"license": "llama3.1"}},
+     "Llama-3.1-Community(NOT OSI, >700M-MAU restriction)", reverify.CONFIRMS),
+    ("https://huggingface.co/api/models/meta-llama/LlamaGuard-7b", {"cardData": {"license": "llama2"}},
+     "Llama-2-Community(NOT OSI)", reverify.CONFIRMS),
+    ("https://huggingface.co/api/models/o/m", {"license": "llama3.1"}, "Llama-3.1-Community-License", reverify.CONFIRMS),
+    ("https://huggingface.co/api/datasets/o/d", {"cardData": {"license": "odc-by"}}, "ODC-By-1.0", reverify.CONFIRMS),
+    # A different license is still a refutation.
+    ("https://huggingface.co/api/models/o/m", {"cardData": {"license": "llama3.1"}}, "Llama-2-Community",
+     reverify.REFUTES),
+    # GitHub serves SPDX ids and does not read the Hub's group.
+    ("https://api.github.com/repos/o/r/license", {"license": {"spdx_id": "llama3.1"}}, "Llama-3.1-Community",
+     reverify.REFUTES),
+])
+def test_a_hub_license_slug_reads_through_the_hub_alias_group(tmp_path, url, payload, recorded, expected):
+    verdict, _found = reverify._spdx_verdict(url, _fetched(tmp_path, payload), recorded)
+    assert verdict == expected
+
+
+def test_license_match_lists_the_hub_slugs_only_for_a_hub_source():
+    assert "llama3.1" in source_claims.license_match("Llama-3.1-Community", hub=True)
+    assert "llama3.1" not in source_claims.license_match("Llama-3.1-Community")
+    assert source_claims.license_match("Apache-2.0", hub=True) == ["apache-2.0"]
+
+
+def test_the_hub_comparison_is_the_license_rows_comparison():
+    """`canonical_license(x, hub=True)` and `license_rows.canonical(x, <Hub source>)` read one
+    alias declaration two ways; over every alias key and canonical name they agree."""
+    from build import license_rows
+    from build.check_rubric import hub_license_aliases, recorded_license_aliases
+    names = (set(hub_license_aliases()) | set(hub_license_aliases().values())
+             | set(recorded_license_aliases()) | set(recorded_license_aliases().values()))
+    for name in sorted(names):
+        assert source_claims.canonical_license(name, True) == license_rows.canonical(name, license_rows.HF_MODEL)
+        assert source_claims.canonical_license(name, False) == license_rows.canonical(name, license_rows.GITHUB)
+
+
+def test_a_hub_sources_export_carries_the_hub_slugs(tmp_path):
+    root = _score_with_sources(tmp_path, [
+        _src("https://huggingface.co/api/models/o/m", "a" * 64, ["license"]),
+        _src("https://api.github.com/repos/o/r/license", "b" * 64, ["license"]),
+    ], dims=("license",))
+    path = root / "sources" / "scores" / "p.yaml"
+    score = yaml.safe_load(path.read_text())
+    score["openness"]["components"]["license"] = {"value": "Llama-3.1-Community"}
+    hub, github = source_claims.openness_source_claims(root, "p", score)
+    assert "llama3.1" in hub[0]["license_match"]
+    assert "llama3.1" not in github[0]["license_match"]
+
+
 def test_source_claims_carry_the_claim_each_source_is_checked_for(tmp_path):
     root = _score_with_sources(tmp_path, [
         _src("https://huggingface.co/api/models/o/m", "a" * 64, ["weights", "license"]),

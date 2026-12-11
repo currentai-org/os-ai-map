@@ -486,6 +486,27 @@ def recorded_license_aliases() -> dict[str, str]:
     return _RECORDED_ALIASES
 
 
+_HUB_ALIASES: dict[str, str] | None = None
+
+
+def hub_license_aliases() -> dict[str, str]:
+    """Canonical license name for a slug the Hugging Face Hub serves (`llama3.1`, `odc-by`).
+
+    Read from the `huggingface:` group of the same `aliases` block as `recorded_license_aliases`.
+    `build.license_rows.observed_aliases` reads that group for the warehouse rows; this is the
+    loader the freshness check and its export use.
+    """
+    global _HUB_ALIASES
+    if _HUB_ALIASES is None:
+        routing = yaml.safe_load((ROOT / "sources" / "signal_routing.yaml").read_text()) or {}
+        aliases = ((routing.get("dimensions") or {}).get("license") or {}).get("aliases") or {}
+        _HUB_ALIASES = {
+            str(slug).strip().lower(): str(name).strip()
+            for slug, name in (aliases.get("huggingface") or {}).items()
+        }
+    return _HUB_ALIASES
+
+
 #: The `code `/`model ` scope prefix a recorded license NAME may carry. Named rather than inlined
 #: because `normalize_license` is not its only reader: `check_contradictions` has to strip the same
 #: prefix before it can judge whether what remains is a bare license id, and a second spelling of

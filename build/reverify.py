@@ -59,11 +59,11 @@ import yaml
 
 from build import components
 from build.check_freshness import parse_date
-from build.check_rubric import license_part, license_segments, normalize_license
+from build.check_rubric import license_part, license_segments
 from build.check_verification import PLACEHOLDER_SHOWS
 from build.fetch_source import fetch as _fetch
 from build.source_claims import HUB_CLAIMS as _HUB_CLAIMS
-from build.source_claims import openness_claims, source_dimensions
+from build.source_claims import canonical_license, openness_claims, source_dimensions
 from build.source_claims import openness_dimensions as _openness_dimensions
 from build.taxonomy import category_statuses
 from build.vocabulary import axes as _axes
@@ -429,11 +429,13 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
         return ABSTAINS, ""
     recorded_name = license_part(segments[0])["name"]
     # Case folds after normalizing, as tier matching does (`check_rubric.resolve_license_parts`) and as
-    # the sweep's license leg does. `normalize_license` returns an unaliased id with its case
-    # intact, and the Hub serves `apache-2.0` where the corpus records `Apache-2.0`, so without
-    # the fold a spelling difference would be reported as a refutation. It is folded here, not
-    # inside `normalize_license`, because the warehouse mirrors that function by hand.
-    if normalize_license(spdx.strip()).lower() == normalize_license(recorded_name).lower():
+    # the sweep's license leg does: the Hub serves `apache-2.0` where the corpus records
+    # `Apache-2.0`. A Hub slug also reads through the `huggingface:` alias group, as the sweep's
+    # license rows read it (`build.license_rows.canonical`), so `llama3.1` reads as the recorded
+    # `Llama-3.1-Community` instead of refuting it; measured 2026-12-11, that was 3 false
+    # refutations on 2 products. See `source_claims.canonical_license`.
+    hub = source != "github"
+    if canonical_license(spdx, hub) == canonical_license(recorded_name, hub):
         return CONFIRMS, ""
     if source == "huggingface_dataset":
         # A dataset card's license tag can confirm the record and never refutes it. Datasets
