@@ -188,11 +188,13 @@ def _license_bodies(served):
 
 @pytest.mark.parametrize("recorded", _RECORDED)
 def test_the_license_check_matches(tmp_path, recorded):
+    # The export lists the Hub's own slugs for a Hub source only, so the list is built per URL.
     match = source_claims.license_match(recorded)
     for served in _SERVED:
         for url, payload in _license_bodies(served):
             body = json.dumps(payload).encode()
-            ours = mirror.license_verdict(url, body, match)
+            hub_match = source_claims.license_match(recorded, url.startswith(source_claims.HUB_API_PREFIX))
+            ours = mirror.license_verdict(url, body, hub_match)
             theirs = reverify._spdx_verdict(url, _fetched(tmp_path, body), recorded)
             assert ours == theirs, (url, payload)
     for body in (b"<html>no</html>", b"[]"):
