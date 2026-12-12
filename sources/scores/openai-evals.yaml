@@ -103,21 +103,42 @@ capability:
   relation: two_below
   note: OpenAI Evals pairs a registry of evals with custom-eval authoring and model-graded scoring. Its
     task coverage, backend breadth and agentic support are well behind lm-evaluation-harness.
+  comparison:
+    last_attested: '2026-12-12'
+    sources:
+    - url: https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/README.md
+      shows: The peer's README still lists "Over 60 standard academic benchmarks for LLMs, with hundreds of
+        subtasks and variants implemented", "Support for fast and memory-efficient inference with" vLLM and
+        "Support for commercial APIs including" OpenAI and TextSynth, and says it "is the backend for" the
+        Open LLM Leaderboard. That task and backend breadth is far beyond what OpenAI Evals offers.
+      accessed: '2026-12-12'
+      http_status: 200
+      content_sha256: 816875f9fddceb267a4b17474ef1b4b98e5f0961d031212bbf8bb9f0095c792d
+  last_verified: '2026-12-12'
   sources:
   - url: https://github.com/openai/evals
-    shows: framework + registry of benchmarks, custom eval authoring, model-graded grading
-    accessed: '2026-06-04'
+    shows: The repository page lists "691 Commits" on main, the README describes the eval registry and custom-eval
+      authoring, and the repository is not archived.
+    accessed: '2026-12-12'
+    http_status: 200
+    content_sha256: 5a03046482697ca683d90b508bc70df1d6f149656be86031a31045c70f99fc62
   - url: https://raw.githubusercontent.com/openai/evals/main/README.md
     shows: 'README: ''We offer an existing registry of evals to test different dimensions of OpenAI models
       and the ability to write your own custom evals''; private evals over your own data supported. No agentic-eval
       harness and no multi-backend abstraction described.'
-    accessed: '2026-08-13'
+    accessed: '2026-12-12'
     http_status: 200
     content_sha256: f0b50bd53e2fbc81be774a6bfb0cf20997aa7509bd22925ae779a87d57c7c914
   - url: https://pypi.org/pypi/evals/json
     shows: The packaged README says "We offer an existing registry of evals to test different dimensions
       of OpenAI models" and supports custom and model-graded evals plus a Completion Function Protocol for
       "prompt chains or tool-using agents".
-    accessed: '2026-09-29'
+    accessed: '2026-12-12'
     http_status: 200
     content_sha256: 37e9429dba386cd3e50f08d5e05750d500eaa4b2ea485b6c6437df6514d6430f
+  - url: https://api.github.com/repos/openai/evals
+    shows: 'The repository record shows "archived": false and "pushed_at": "2026-04-14T15:29:57Z", so nothing
+      has been pushed to the repository in eight months, which is the slowed maintenance the value records.'
+    accessed: '2026-12-12'
+    http_status: 200
+    content_sha256: 379b9b423a3fef68246ffa72923b22f7a307ef1fa06fd4b74211e8e6998d107b
