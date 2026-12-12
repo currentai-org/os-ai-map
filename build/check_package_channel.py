@@ -124,7 +124,7 @@ from urllib.parse import quote
 
 import yaml
 
-from build.fetch_source import fetch
+from build.fetch_source import body_filename, fetch
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE_DIR = ROOT / "build" / "package_channel_cache"
@@ -268,7 +268,7 @@ class Finding:
 
 
 def _cache_path(url: str) -> Path:
-    return CACHE_DIR / f"{quote(url, safe='')[:150]}.body"
+    return CACHE_DIR / body_filename(url)
 
 
 def fetch_text(url: str, retries: int = REGISTRY_RETRIES) -> tuple[int | None, str | None, bool]:
