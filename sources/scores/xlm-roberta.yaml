@@ -1,6 +1,6 @@
 product: xlm-roberta
 openness:
-  score: 4
+  score: 3
   class: open_weights
   components:
     weights:
@@ -11,21 +11,26 @@ openness:
       detail: CC-100, about 2.5TB of filtered 2018 Common Crawl text in 100 languages, has a per-document
         index and a rebuild script from Meta, but no license or other grant covers the corpus
     code:
-      value: open
-      detail: cc_net builds CC-100 and fairseq's multilingual masked-LM task trains the model
+      value: partial
+      detail: fairseq ships the model code and a multilingual masked-LM task and cc_net an extraction tool,
+        but no XLM-R pretraining recipe or configs are published, and the paper's corpus came from an internal
+        version of cc_net
     license:
     - name: MIT
       detail: OSI
   governing_release: xlm-roberta-xxl
   confidence: medium
-  note: XLM-RoBERTa's checkpoints and the fairseq and cc_net code that built its corpus and trained it
-    are published under the MIT license. The corpus, CC-100, can be rebuilt from Common Crawl with an
-    index and script Meta published, and a rebuilt copy is downloadable, but no license or other grant
-    covers the text itself, so the training data cannot be called openly reusable.
+  note: XLM-RoBERTa's checkpoints are published under the MIT license, as are fairseq, which holds its
+    model code, and cc_net, which extracts its corpus. No pretraining recipe or configuration for XLM-R
+    itself is published, and the corpus used for the paper came from an internal version of cc_net. That
+    corpus, CC-100, can be rebuilt from Common Crawl with an index and script Meta published, and a rebuilt
+    copy is downloadable, but no license or other grant covers the text itself.
   raw: weights:open(Base, Large, XL and XXL checkpoints, ungated on Hugging Face and on fairseq's download
     server);data:components-listed(CC-100, about 2.5TB of filtered 2018 Common Crawl text in 100 languages,
     has a per-document index and a rebuild script from Meta, but no license or other grant covers the
-    corpus);code:open(cc_net builds CC-100 and fairseq's multilingual masked-LM task trains the model);license:MIT(OSI)
+    corpus);code:partial(fairseq ships the model code and a multilingual masked-LM task and cc_net an extraction
+    tool, but no XLM-R pretraining recipe or configs are published, and the paper's corpus came from an internal
+    version of cc_net);license:MIT(OSI)
   sources:
   - url: https://huggingface.co/api/models/FacebookAI/xlm-roberta-base
     shows: 'Model API for FacebookAI/xlm-roberta-base: `gated: false`, cardData.license `mit`, with model.safetensors
@@ -165,28 +170,29 @@ adoption:
 capability:
   score: 1
   basis: benchmark
-  basis_detail: XNLI, MLQA and GLUE results in the 2019 and 2021 papers and the fairseq README
+  basis_detail: GLUE comparison with RoBERTa-Large in arXiv:2105.00572; XNLI and MLQA results in the 2019
+    and 2021 papers and the fairseq README
   value: 'xlmr.xxl: XNLI translate-train-all average accuracy 86.0 and MLQA average F1/EM 74.8/56.6 (fairseq
     README), and 0.3 points above RoBERTa-Large on GLUE on average (arXiv:2105.00572); XLM-R Large set
     the XNLI state of the art at 83.6 in 2019 (arXiv:1911.02116). A 10.7B-parameter encoder that does
     not generate text.'
-  relative_to: comma
-  relation: one_below
+  relative_to: roberta
+  relation: at
   confidence: high
-  note: XLM-RoBERTa set the state of the art on cross-lingual understanding in 2019, and its largest size
-    edges past RoBERTa on English while covering 100 languages. It is still an encoder that cannot generate
-    text, and the benchmarks used for today's language models do not apply to it. It sits a step below
-    Comma, a 7B model that only matches 2023-era peers.
+  note: XLM-RoBERTa set the state of the art on cross-lingual understanding in 2019. On English, its largest
+    size scores level with RoBERTa-Large on the same GLUE tasks while covering 100 languages. Like RoBERTa,
+    it is an encoder that cannot generate text, so the benchmarks used for today's language models do not
+    apply to it.
   comparison:
-    last_attested: '2026-12-11'
+    last_attested: '2026-12-12'
     sources:
-    - url: https://huggingface.co/common-pile/comma-v0.1-2t/raw/main/README.md
-      shows: Comma v0.1-2T card still reports an 11-task average of 57.4 and says "It performs comparably
-        to budget-matched models (7 billion parameters, 2 trillion tokens) trained on unlicensed data",
-        the placement the comparison relies on.
-      accessed: '2026-12-11'
+    - url: https://arxiv.org/abs/2105.00572
+      shows: 'Abstract: the 3.5B and 10.7B models "outperform the RoBERTa-Large model on several English tasks
+        of the GLUE benchmark by 0.3% on average while handling 99 more languages", the same-benchmark
+        comparison with the encoder RoBERTa scores on.'
+      accessed: '2026-12-12'
       http_status: 200
-      content_sha256: 0cd34d6d1211c0d603e98ba2812945376584b615b08089a92d39b987f8e2ec9c
+      content_sha256: 5ccc205acf3579b7b4c35004c9a47ee540d7c0397405971f6115fd5880222591
   last_verified: '2026-12-11'
   sources:
   - url: https://arxiv.org/abs/1911.02116
