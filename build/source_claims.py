@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from build.check_rubric import (components_of, hub_license_aliases, license_part, license_segments,
+from build.check_rubric import (components_of, establishes, hub_license_aliases, license_part, license_segments,
                                 normalize_license, recorded_dimensions, recorded_license_aliases,
                                 structured_components_of)
 from build.rubrics import load_product_types, load_shared, recipe_for, resolve_recipe_variants
@@ -85,14 +85,23 @@ def source_dimensions(required: dict[str, str], src: dict) -> list[str]:
 
     A source may name the dimension or the recorded key that answers it, the either-or
     `plan_product` and the invariant gate accept. Shared with `plan_product` so the platform
-    export (`openness_source_claims`) attributes a source exactly as a run does."""
-    aliases = {key: name for name, key in required.items() if key != name}
-    out = []
-    for d in src.get("establishes") or []:
-        name = d if d in required else aliases.get(d)
-        if name:
-            out.append(name)
-    return out
+    export (`openness_source_claims`) attributes a source exactly as a run does.
+
+    Two dimensions can read one recorded key: on the hardware ladders `board_design` and
+    `form_factor` both answer from `form_factor`. The invariant gate
+    (`check_verification`) counts a source naming that key as establishing each of them, so this
+    does too, and each is still checked on its own. It once mapped a key to a single dimension,
+    so a run held back a product the gate passed (19 hardware and robotics products, measured
+    2026-12-11). A dimension appears once, however many of its names the source lists.
+
+    Whether a source establishes a dimension is `check_rubric.establishes`, the predicate the
+    gate calls, so the two cannot drift apart; this adds only the order."""
+    listed = list(src.get("establishes") or [])
+
+    def first_listed(name: str) -> int:
+        return min(listed.index(n) for n in (name, required[name]) if n in listed)
+
+    return sorted((name for name, key in required.items() if establishes(src, name, key)), key=first_listed)
 
 
 def openness_claims(root: Path, slug: str, block: dict
@@ -181,7 +190,9 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
     it reports as `changed`. So the product is not proposed, as a run would not re-date it.
     Measured 2026-12-11 on the 229 products the producer checked that day, this was the one
     product the producer passed and a run refused (`berkeley-humanoid-lite`, whose
-    `board_design` reads the same recorded key as `form_factor`)."""
+    `board_design` reads the same recorded key as `form_factor`). That case is gone now that
+    `source_dimensions` maps a shared key to every dimension reading it; the marker still
+    guards a dimension that no digested source names at all."""
     block = score.get("openness")
     sources = (block or {}).get("sources") or [] if isinstance(block, dict) else []
     if not isinstance(block, dict) or not block.get("last_verified"):
