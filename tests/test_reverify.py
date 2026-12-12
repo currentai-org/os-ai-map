@@ -1322,16 +1322,41 @@ def test_a_source_naming_a_shared_key_establishes_every_dimension_that_reads_it(
 def test_source_dimensions_counts_exactly_what_the_invariant_gate_counts():
     """`check_verification` takes a dimension as established by a source naming the dimension
     or its recorded key. `source_dimensions` must agree with it on every combination, or a run
-    holds back a product the gate passes (or the reverse)."""
+    holds back a product the gate passes (or the reverse). The gate side is the real
+    `invariant`, run on a one-source product, not a copy of its rule."""
     import itertools
-    required = {"form_factor": "form_factor", "board_design": "form_factor",
-                "data": "post-training-data", "license": "license"}
+    import re
+
+    from build.check_rubric import recorded_dimensions
+    from build.check_verification import invariant
+
+    recipe = {"openness": {
+        "dimensions": {
+            "form_factor": {"values": ["open", "closed"], "reads": ["form_factor"]},
+            "board_design": {"values": ["open", "closed"], "reads": ["form_factor"]},
+            "data": {"values": ["open", "closed"], "reads": ["data", "post-training-data"]},
+        },
+        "license_tier": {"reads": ["license"], "values": {}},
+        "formula": [{"when": {}, "then": {"score": 5, "class": "open_source"}}],
+    }}
+    components = "form_factor:open;post-training-data:open;license:Apache-2.0(OSI)"
+    required = recorded_dimensions(dict(c.split(":", 1) for c in components.split(";")), recipe)
+    assert required == {"form_factor": "form_factor", "board_design": "form_factor",
+                        "data": "post-training-data", "license": "license"}
+    categories = {"hw": {"name": "hw", "products": ["p"], "scoring_recipe": recipe}}
     names = ["form_factor", "board_design", "data", "post-training-data", "license", "paper"]
     for n in range(len(names) + 1):
         for combo in itertools.combinations(names, n):
-            gate = {d for d, k in required.items() if {d, k} & set(combo)}
-            got = source_claims.source_dimensions(required, {"establishes": list(combo)})
-            assert set(got) == gate and len(got) == len(set(got)), combo
+            source = {"url": "https://a", "shows": "x", "accessed": "2026-12-01", "http_status": 200,
+                      "content_sha256": "a" * 64, "establishes": list(combo)}
+            scores = {"p": {"product": "p", "openness": {
+                "score": 5, "class": "open_source", "components": components,
+                "last_verified": "2026-12-01", "sources": [source]}}}
+            problems = invariant(scores, categories, {"hw": {"*": recipe}}, {})
+            held = set(re.findall(r"records '(\w+)'", " ".join(problems)))
+            gate = set(required) - held
+            got = source_claims.source_dimensions(required, source)
+            assert set(got) == gate and len(got) == len(set(got)), (combo, problems)
 
 
 def test_source_claims_attribute_a_source_exactly_as_a_run_plans_it(tmp_path):
