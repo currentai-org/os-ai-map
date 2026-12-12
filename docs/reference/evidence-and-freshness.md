@@ -655,9 +655,24 @@ names what the record showed, and the source goes to the agent leg.
 (`siblings`) when an `expand[]=` query names them, so a cited query lists all four
 (`&expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings`) or the source cites the
 bare record. The check never reads an omitted `private` or `disabled` as a "no": a successful fetch
-is not evidence that a repository is public. On 2026-12-12, 62 cited queries that left the fields
-out were re-cited with them. Each re-fetched record confirmed its claim, and 26 products became
-re-datable.
+is not evidence that a repository is public.
+
+Re-citing a source rewrites its `accessed` and `content_sha256`, and a later run reads a
+byte-identical body as unchanged without reading any claim on it. So a source is re-cited only
+when the new body confirms every dimension the source establishes, not only the one the re-cite
+was for: a record cited for `weights` and `license` needs its license confirmed too, by the
+license check or its `shows`. On 2026-12-12, 43 cited queries that left the fields out were
+re-cited on those terms, and 16 products became re-datable. 19 others stay on their earlier
+citation, because their new body confirmed the Hub claim but not the license (a custom or compound
+license, one card that names another license, or a dataset query the license check does not
+parse), the code or the data they are also cited for.
+
+The Hub cuts a record's `siblings` list off at 100,000 entries, sorted by path, with nothing in
+the record to say so. A list that long witnesses the files it holds and nothing about the files
+past it: a data or weight file on it confirms, and its absence proves nothing. A dataset already
+abstains when its list shows no data files. A model's cut-off list with no weight files would read
+as no weights, which the check does not yet guard against; none of the model records re-cited
+here comes near the cap (the largest lists 3,606 files).
 
 One kind of model record is not read against the claim at all. A product can cite, under
 `weights`, the record of a tier it does not distribute, to show that the tier ships no weights:
