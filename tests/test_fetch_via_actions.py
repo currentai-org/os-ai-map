@@ -35,6 +35,18 @@ def test_the_session_proxy_403_is_recognized_only_on_github_hosts():
     assert not session_blocked("https://github.com/a/b", response(PROXY_BODY, 200, ""))
 
 
+ORG_PATH_BODY = (
+    b'{"message":"This GitHub API path is not available: sessions are bound to their configured '
+    b'repositories. Use repository-scoped endpoints (repos/{owner}/{repo}/...)."}'
+)
+
+
+def test_the_org_path_refusal_is_recognized_too():
+    assert session_blocked("https://api.github.com/orgs/a/repos", response(ORG_PATH_BODY, 403, ""))
+    assert session_blocked("https://github.com/a", response(ORG_PATH_BODY, 403, ""))
+    assert not session_blocked("https://example.com/a", response(ORG_PATH_BODY, 403, ""))
+
+
 def test_a_session_proxy_403_is_not_retried():
     sleep = Mock()
     url = "https://api.github.com/repos/a/b"

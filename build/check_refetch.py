@@ -227,7 +227,12 @@ GITHUB_HOSTS = {"github.com", "raw.githubusercontent.com", "api.github.com"}
 # and no retry, header or backoff changes that answer: asking six times only spent about thirty
 # seconds per URL. `build.fetch_source` sends these URLs to the fetch-sources workflow instead,
 # which fetches them from a runner with the same call.
-SESSION_BLOCK_MARKER = b"is not enabled for this session"
+# The proxy words its refusal two ways: one for a repository not attached to the session, one
+# for a path that names no repository at all (an organization page, `/orgs/...`, search).
+SESSION_BLOCK_MARKERS = (
+    b"is not enabled for this session",
+    b"sessions are bound to their configured repositories",
+)
 
 
 def session_blocked(url: str, response) -> bool:
@@ -235,7 +240,8 @@ def session_blocked(url: str, response) -> bool:
     if response.status_code != 403 or urlparse(url).hostname not in GITHUB_HOSTS:
         return False
     content = response.content if isinstance(response.content, bytes) else b""
-    return SESSION_BLOCK_MARKER in content[:4096]
+    head = content[:4096]
+    return any(marker in head for marker in SESSION_BLOCK_MARKERS)
 
 
 def _headers(url: str, auth: bool = True) -> dict[str, str]:

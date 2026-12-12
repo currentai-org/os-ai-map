@@ -18,7 +18,8 @@ Usage:
     uv run python -m build.fetch_source --body-dir /tmp/scratch <url> [<url> ...]
 
 In a cloud session the network proxy blocks github.com and api.github.com for every repository
-not attached to the session. A URL it blocks comes back `session_blocked`, and from the command
+not attached to the session, and for paths that name no repository (an organization page,
+`/orgs/...`). A URL it blocks comes back `session_blocked`, and from the command
 line it is then fetched through the fetch-sources workflow (`--via-actions`, default `auto`; see
 build/fetch_via_actions.py). Its record carries `fetched_via`, and its body is saved in
 --body-dir like any other.
