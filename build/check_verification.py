@@ -119,7 +119,7 @@ from build.adoption_freshness import (
 )
 # `recorded_dimensions` lives in check_rubric so `build/source_claims.py` can share it
 # without importing this module's adoption dependencies; re-exported here for callers.
-from build.check_rubric import components_of, recorded_dimensions  # noqa: F401
+from build.check_rubric import components_of, establishes, recorded_dimensions  # noqa: F401
 from build.observation_snapshot import load_ledger
 from build.rubrics import load_product_types, load_shared, recipe_for, resolve_recipe_variants
 
@@ -287,13 +287,8 @@ def invariant(
             components = components_of(block)
             required = recorded_dimensions(components, recipe)
             for dimension, key in sorted(required.items()):
-                names = {dimension, key}
-                if not any(names & set(s.get("establishes") or []) for s in fresh):
-                    stale = [
-                        s.get("accessed")
-                        for s in sources
-                        if names & set(s.get("establishes") or [])
-                    ]
+                if not any(establishes(s, dimension, key) for s in fresh):
+                    stale = [s.get("accessed") for s in sources if establishes(s, dimension, key)]
                     detail = (
                         f"only established by a source last read {min(stale)}"
                         if stale

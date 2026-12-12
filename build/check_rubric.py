@@ -743,6 +743,18 @@ def recorded_dimensions(components: dict[str, str], recipe: dict) -> dict[str, s
     return found
 
 
+def establishes(source: dict, dimension: str, key: str) -> bool:
+    """Whether one openness source establishes `dimension`, recorded under `key`.
+
+    A source may name either: `finetuned_chat` answers the data question under
+    `post-training-data`, and on the hardware ladders `board_design` and `form_factor` both read
+    `form_factor`. The invariant gate (`build.check_verification`) and the re-verification
+    planner (`build.source_claims.source_dimensions`) both decide attribution here, so a run
+    cannot hold back a product the gate passes, or the reverse.
+    """
+    return bool({dimension, key} & set(source.get("establishes") or []))
+
+
 def matches(rule_when: dict, facts: dict) -> bool:
     return all(facts.get(key) == value for key, value in rule_when.items())
 
