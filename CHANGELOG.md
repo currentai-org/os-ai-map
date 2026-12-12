@@ -22,6 +22,17 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   AfriXNLI and AfriMGSM (IrokoBench), InjongoIntent, Uhura-ARC-Easy and NaijaRC, each linked to AfroBench,
   which counts once with them toward the stage (R-2026-11-18-d)
   ([#1105](https://github.com/currentai-org/os-ai-map/pull/1105)).
+- A second proposals kind, `new-candidate`: a daily platform producer picks first-seen, licensed
+  repositories and models from the discovery feed that the map does not hold, an LLM suggests a
+  category (R-2026-11-21-c), and the bridge resolves each one again before it appends a registry
+  row to a `tail-batch` pull request
+  ([#1150](https://github.com/currentai-org/os-ai-map/pull/1150)).
+- A twice-weekly check that every observation-history model holds its upstream's latest sweep, and a
+  release-tool refusal of any model in the history dataset that does not keep rows by sweep date
+  (R-2026-11-28-d, -g).
+- The proposals bridge: a daily workflow that reads platform proposals, re-derives each change with
+  the repository's own tooling, and keeps one labeled pull request per kind, starting with openness
+  re-dates (R-2026-11-21-f).
 - Kalahi, LINDSEA, SEA-IFEval and SEA-MTBench in Language-specific evaluation sets, the first suite
   members with rows of their own, each linked to SEA-HELM by `lineage.part_of` (R-2026-11-18-a)
   ([#1094](https://github.com/currentai-org/os-ai-map/pull/1094)).

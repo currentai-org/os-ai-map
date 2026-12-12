@@ -20,6 +20,14 @@ product you already know about use `add-product`; to turn a seeded roster into r
 head products use `promote-category`; to re-verify what is already published use
 `refresh-category`.
 
+**A daily sweep also runs without you.** The platform reads the discovery feed every morning,
+keeps the first-seen, licensed repositories and models the map does not hold, and the proposals
+bridge turns them into one rolling `tail-batch` pull request of registry rows
+(`docs/operations/proposals-bridge.md`, the `new-candidate` kind). It covers GitHub and Hugging
+Face models only, down a predeclared cutoff, so a manual sweep is still how papers, packages,
+datasets, hardware and anything below that cutoff reach the registry. Check that pull request
+before you sweep, so the two do not add the same row.
+
 ## Inputs you need
 
 - The categories to sweep. Read them at run time through
@@ -242,6 +250,24 @@ Every raw signal is either a duplicate (caught by one of the dedup sets in step 
 candidate; every unique candidate is either accepted (emitted as a row) or parked (recorded in
 the summary with its reason). Publish all five numbers. If either equation does not balance,
 some signal was dropped without a trace — find it before opening the PR.
+
+## Reconciling a catalog
+
+A third-party catalog, AI Singapore's ATLAS for example, is reconciled the same way each time
+(R-2026-11-18-v):
+
+- **Match the whole catalog every pass.** Resolve every Hugging Face and GitHub id through the
+  platform API first, on both sides, so a renamed repository matches on its canonical id; a shared
+  paper or shared repository is a relation, not an identity.
+- **Triage by region in separate passes.** Declare the triage cutoff before triaging, and mark what
+  falls outside it as not triaged rather than out of scope.
+- **Keep the record reproducible, not exhaustive.** The sweep record keeps the source snapshot
+  reference, a content digest for each snapshot, the triage logic and the aggregate counts by
+  status. The entry-level table keeps only what was triaged or matched; raw dumps stay out of the
+  repo.
+- **A catalog's assertions are discovery evidence.** A license or owner the catalog states can
+  place a tail row; promotion cites the publisher's own terms (R-2026-11-18-n), and a row's
+  organization is its publishing account (R-2026-11-18-u).
 
 ## Rules that hold throughout
 

@@ -2925,7 +2925,7 @@ rulings:
       Yes. Enforce forwardsOnly for history tables in code, with tests.
     status: in-force
     executor: agent
-    lands_in: []
+    lands_in: [docs/operations/deploy-models.md]
     applied_in: []
 
   - id: R-2026-11-08-t
@@ -2944,8 +2944,8 @@ rulings:
       identity. Retiring the duplicate computation keeps its own separate authorization.
     status: in-force
     executor: agent
-    lands_in: []
-    applied_in: []
+    lands_in: [docs/operations/deploy-scoring-trace.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1112']
 
   - id: R-2026-11-08-u
     date: 2026-11-08
@@ -4656,3 +4656,603 @@ rulings:
     executor: agent
     lands_in: [tests/test_depth_ladder.py, sources/categories/language_specific_eval_sets.yaml]
     applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1105']
+
+  - id: R-2026-11-18-f
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1098", language_specific_eval_sets, afrobench, R-2026-11-01-e]
+    question: >-
+      AfriSenti and AfriHate collected tweets, and MasakhaNEWS crawled broadcaster news, without
+      describing any translation. Do collected texts like these count as native items, and does native-
+      speaker validation establish more than that?
+    ruling: >-
+      Naturally occurring text is native material. Native-speaker validation establishes language
+      authenticity, but does not necessarily establish the quality of the evaluation annotations. Apply
+      this consistently to tweets, news and other collected text.
+    reasoning: >-
+      The provenance of an evaluation item is distinct from the provenance of its underlying material.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/capability.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-g
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1098", afrobench, R-2026-11-03-i, R-2026-11-02-h]
+    question: >-
+      AfriADR's items are MAFAND-MT's sentences with their diacritics removed. Are they AfroBench's own
+      items?
+    ruling: >-
+      No. Removing diacritics does not constitute an independent collection effort.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-18-h
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1098", indicxtreme, xnli]
+    question: >-
+      IndicXTREME evaluates Urdu NLI on XNLI's own Urdu items, which its Table 2 labels machine
+      translation while XNLI's paper describes professional translators. Do they read human_translated?
+    ruling: >-
+      Yes, provided there is affirmative evidence of human translation.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-18-i
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1098", indicxtreme, R-2026-11-03-b, R-2026-11-03-h]
+    question: >-
+      IndicXNLI's own release had people score a sample of 100 sentences per language. Does a sampled
+      quality check give the dataset reviewed status?
+    ruling: >-
+      No. Sampling is quality assurance, not item-level human review. Record the sampling effort without
+      extending reviewed status to the entire dataset.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/capability.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-j
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1098", afrobench, afriqa]
+    question: >-
+      AfriQA's questions are written natively but its passages and answers are English or French. Is
+      cross-lingual reading comprehension evidence for the question's language?
+    ruling: >-
+      Yes. Cross-lingual reading comprehension is a legitimate evaluation task.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/capability.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-k
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1098", sources/rubrics, masakhanews, afrisenti]
+    question: >-
+      AFL-3.0 (MasakhaNEWS) and CC BY-NC-SA 2.0 (AfriSenti) map to no tier on the dataset ladder. How do
+      they read?
+    ruling: >-
+      AFL-3.0 maps to open_data and CC BY-NC-SA 2.0 to noncommercial. Both mappings are appropriate.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-18-l
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1098", indiccopa, indicqa]
+    question: >-
+      IndicCOPA and IndicQA state CC BY 4.0 on the Hub and CC0 in the IndicBERT README, and both sit on
+      the same rung. Is the conflict held?
+    ruling: >-
+      No. Document the discrepancy even if it is immaterial to scoring.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-m
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1103", R-2026-11-17-b, seasafeguardbench]
+    question: >-
+      SEASafeguardBench's paper states terms per subset, while its Hub release carries no license and
+      needs manual approval. Does the paper settle the hold?
+    ruling: >-
+      Conditional approval: verify the terms governing the actual released artifacts, not just those
+      described in the paper.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-n
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1103", atlas-data]
+    question: >-
+      For data only ATLAS hosts, such as AI Singapore's SEALD sets, is ATLAS's license field enough
+      evidence?
+    ruling: >-
+      A catalog assertion is sufficient for discovery, not verified openness.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, docs/workflows/discover-candidates.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-o
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1098", language_specific_datasets, mafand-mt, salt, masakhapos, masakhaner, nollysenti, naamapadam]
+    question: >-
+      AfroBench and IndicXTREME carry MAFAND-MT, SALT, MasakhaPOS, MasakhaNER, NollySenti and
+      Naamapadam. Are they all corpora for language_specific_datasets?
+    ruling: >-
+      Conditional approval: distinguish training corpora from evaluation sets based on intended use and
+      published splits. Don't automatically classify them all as corpora.
+    status: in-force
+    executor: agent
+    lands_in: [sources/categories/language_specific_datasets.yaml]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-p
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1098", "#1103", benchmark_eval_data, massive, R-2026-11-11-b]
+    question: >-
+      Do MASSIVE and single-language benchmarks for languages above the line belong in
+      benchmark_eval_data as candidates?
+    ruling: >-
+      Yes, subject to the existing language and category tests.
+    status: in-force
+    executor: agent
+    lands_in: [sources/categories/benchmark_eval_data.yaml]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-q
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1103", language_specific_datasets]
+    question: >-
+      Are vision datasets (VQA, OCR, captioning) defined by an underrepresented language in
+      language_specific_datasets?
+    ruling: >-
+      Yes. Language-dependent multimodal capabilities are explicitly in scope.
+    status: in-force
+    executor: agent
+    lands_in: [sources/categories/language_specific_datasets.yaml]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-r
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1103", seacrowd]
+    question: >-
+      Should members of a hub such as SEACrowd that are also published under their own publisher get
+      tail rows?
+    ruling: >-
+      Yes, provided the independent release meets our product identity criteria.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/identity.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-s
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1103"]
+    question: >-
+      Should candidates with no stated license be emitted?
+    ruling: >-
+      No. Don't infer licenses.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-t
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1098", sea-helm, indicqa, indicsentiment]
+    question: >-
+      SEA-HELM imports IndicQA's and IndicSentiment's Tamil items. Do those rows take part_of: [sea-
+      helm]?
+    ruling: >-
+      No. Importing a dataset is not the same as that dataset being a member of the suite.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/identity.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-u
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1103"]
+    question: >-
+      Who owns a row found through a catalog: the publishing account, or the institution the catalog
+      names?
+    ruling: >-
+      Distinguish publisher from owner. Record the publishing account, but leave institutional ownership
+      unknown until verified.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/identity.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-18-v
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1103", atlas-data]
+    question: >-
+      How should future catalog reconciliations be run and recorded?
+    ruling: >-
+      Match the whole catalog each time and triage by region in separate passes; make this the standard
+      catalog reconciliation workflow. Retain the source snapshot reference, digest, triage logic and
+      aggregate reconciliation counts for reproducibility.
+    status: in-force
+    executor: agent
+    lands_in: [docs/workflows/discover-candidates.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1106']
+
+  - id: R-2026-11-21-a
+    date: 2026-11-21
+    by: ccerv1
+    venue: session
+    refs: ["#384", "#1112", atlas-data, redpajama-data-v2]
+    question: >-
+      R-2026-11-08-t asks for each remaining difference in a scoring-trace generation to be
+      reconciled or adjudicated. Do declared scoring deferrals count as adjudicated, so that a
+      generation complete apart from them counts toward Phase 7?
+    ruling: >-
+      No blanket approval. Declared deferrals remain distinct from adjudicated deferrals. They count
+      toward Phase 7 only when a ruling expressly resolves their treatment. Merely documenting a
+      deferral does not qualify it. For atlas-data and redpajama-data-v2, individual dispositions
+      are required.
+    status: in-force
+    executor: agent
+    lands_in: [docs/operations/deploy-scoring-trace.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1112']
+
+  - id: R-2026-11-21-b
+    date: 2026-11-21
+    by: ccerv1
+    venue: session
+    refs: ["#445", "#1111"]
+    question: >-
+      A cited source returns a different digest than the one recorded, and the cited extract is
+      still present in the fresh body. May the evidence be re-dated, and how is that reported?
+    ruling: >-
+      Yes, conditionally. A changed digest does not invalidate evidence whose cited extract is still
+      verifiably present. Re-date only after fetching the current source, confirming the claim and
+      recording the new digest. Report three outcomes distinctly: unchanged source, changed source
+      with verified claim, and unresolved source drift. Saying all sources returned byte-identical
+      when some digests changed is inaccurate.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/evidence-and-freshness.md]
+    applied_in: []
+
+  - id: R-2026-11-21-c
+    date: 2026-11-21
+    by: ccerv1
+    venue: session
+    refs: [ADR-004]
+    question: >-
+      May an LLM suggest the category of a newly discovered candidate?
+    ruling: >-
+      Yes. An LLM may suggest a category under ADR-004. Treat that as a proposal, not an
+      authoritative classification. Deterministic validation and human approval remain required.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-21-d
+    date: 2026-11-21
+    by: ccerv1
+    venue: session
+    refs: [ADR-004]
+    question: >-
+      May a quantization of a model the map already holds be resolved to that model by rule,
+      without a person or an LLM judging it?
+    ruling: >-
+      Conditionally. A quantization of an existing model may resolve to that model by rule when
+      provenance and model identity are established. A tag alone is insufficient; materially
+      distinct releases require separate consideration.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-21-e
+    date: 2026-11-21
+    by: ccerv1
+    venue: session
+    refs: [ADR-004]
+    question: >-
+      What may agents running on a schedule do to the map on their own authority, and in what
+      order is the automation built?
+    ruling: >-
+      Agents may discover, ingest, reconcile, classify provisionally, generate evidence packets, and
+      open PRs. They should not independently introduce methodology, override rulings, resolve
+      contested licenses, authorize published stage moves, or merge consequential changes. Keep
+      production write authority and methodological rulings firmly under human control. Implement
+      the bridge and deterministic reconciliation before the steward agent.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-21-f
+    date: 2026-11-21
+    by: ccerv1
+    venue: session
+    refs: [ADR-004]
+    question: >-
+      How do changes proposed on the platform reach sources/: a daily scheduled bridge that opens
+      pull requests, or webhooks that fire as proposals appear?
+    ruling: >-
+      Start with a daily scheduled bridge. Keep proposed source changes in PRs, with normal
+      validation and human review. Add webhooks when the scheduled path is reliable.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-21-g
+    date: 2026-11-21
+    by: ccerv1
+    venue: session
+    refs: ["#918"]
+    question: >-
+      May the observation-history models be created as production datasets with weekly schedules
+      now that versioning is on?
+    ruling: >-
+      Not yet. Build and validate history models in an isolated environment first. Approve
+      production datasets and weekly schedules only after their schemas, costs, and recovery
+      procedures are reviewed.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-21-h
+    date: 2026-11-21
+    by: ccerv1
+    venue: session
+    refs: [ADR-004]
+    question: >-
+      What may a scheduled steward agent spend?
+    ruling: >-
+      Limited pilot. Start with a provisional budget of 10 credits per run and 50 per week. Stop on
+      budget exhaustion, record actual consumption, and revise after representative runs.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-21-i
+    date: 2026-11-21
+    by: ccerv1
+    venue: session
+    refs: ["#918"]
+    question: >-
+      May an agent commit a dataset release on the platform once its check passes?
+    ruling: >-
+      Authorize narrowly. Commit only the exact reviewed candidate, after rechecking its live status
+      and blockers. Do not grant general release permissions. Fix the deployment tooling to use the
+      versioned release API and enforce the forwards-only ruling.
+    status: in-force
+    executor: agent
+    lands_in: [docs/operations/deploy-models.md]
+    applied_in: []
+
+  - id: R-2026-11-21-j
+    date: 2026-11-21
+    by: ccerv1
+    venue: session
+    refs: ["#918"]
+    question: >-
+      The automation_probe dataset holds the scratch models the platform tests ran on. Is it kept?
+    ruling: >-
+      Delete after verification. Keep it until any useful test fixtures are captured and nothing
+      depends on it, then delete it. Don't retain an unmanaged production scratch dataset
+      indefinitely.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-21-k
+    date: 2026-11-21
+    by: ccerv1
+    venue: session
+    refs: ["#918"]
+    question: >-
+      The platform cannot stage a dataset of about thirty models whole. May such a dataset be
+      migrated to versioning in parts?
+    ruling: >-
+      No. Don't use partial migration as a workaround. Bound staging-check concurrency in the
+      platform rather than simply increasing the pool, and retest after the fix.
+    status: in-force
+    executor: agent
+    lands_in: [docs/operations/deploy-models.md]
+    applied_in: []
+
+  - id: R-2026-11-28-a
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-21-g]
+    question: >-
+      Where do the observation-history models live in production?
+    ruling: >-
+      In one new production dataset, currentai.osaimap_history, holding only history models and kept
+      apart from the feeds they read.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-b
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-21-g, R-2026-11-21-j]
+    question: >-
+      What happens to the two observation dates the scratch history models hold, and when is the
+      scratch dataset retired?
+    ruling: >-
+      Export the scratch dates first, with the revision ids that wrote them, and check the export.
+      Production starts empty. Retire scratch only after production has captured its first clean
+      week and the trials in R-2026-11-28-e and R-2026-11-28-f are finished.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-c
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121"]
+    question: >-
+      When do the history models run?
+    ruling: >-
+      Weekly, every history model at Sunday 08:00 UTC. observed_date must come from the upstream's
+      sweep time, never from the job's own clock.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-d
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121"]
+    question: >-
+      How does a missed week reach a person, given that the platform sends no failure notice and a
+      week not captured before the next sweep is lost?
+    ruling: >-
+      A repository workflow runs Sunday and Wednesday at 10:00 UTC and fails when any history
+      model's latest captured date is behind its upstream's latest sweep; a successful run alone
+      does not count. A failure opens an issue through report-failure.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-e
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-21-g]
+    question: >-
+      identity_candidates_history was never released. How does it reach production?
+    ruling: >-
+      Release it in scratch, run it over two sweeps, and review it as the other history models were
+      reviewed. It is scheduled only if that review passes.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-f
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", "#352", R-2026-11-21-g]
+    question: >-
+      product_adoption_history keys on observation_id alone, so a changed value under the same id
+      overwrites the earlier one. Is it re-keyed, dropped, or checked first?
+    ruling: >-
+      Re-key it on observation id plus capture date before release, without waiting on a check of
+      how observation ids behave. It goes through the same scratch trial as identity candidates,
+      and the trial records how observation ids behave.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-11-28-g
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-08-s, OSO-8315]
+    question: >-
+      What schema changes may a history model receive, and how is it released?
+    ruling: >-
+      History models are released only through build/release_dataset.py, forwards-only. Removing
+      or retyping a column, or changing a model's kind or unique key, stays forbidden, including
+      after OSO-8315 is fixed. Any exception needs its own ruling, an explicit migration and a
+      verified export. An added column must keep existing rows and their meanings. A test enforces
+      the rule.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md, docs/operations/deploy-models.md]
+    applied_in: []
+
+  - id: R-2026-11-28-h
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-21-e, ADR-004]
+    question: >-
+      Should the step 5 claim_triage verdicts feed the proposals bridge?
+    ruling: >-
+      Not yet.
+    status: in-force
+    executor: none
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-11-28-i
+    date: 2026-11-28
+    by: ccerv1
+    venue: session
+    refs: ["#1121", R-2026-11-21-e, R-2026-11-21-h, ADR-004]
+    question: >-
+      When a source's cited quote disappears, how is it re-checked, and who has to decide?
+    ruling: >-
+      Re-checks are fed by step 4's deterministic signal that a cited quote is gone. The LLM only
+      orders the queue and annotates entries; it never decides whether a source is re-checked.
+      Agents work the queue end to end within the steward budget, re-reading the source and sending
+      any finding as a packet through the bridge, which opens a pull request. A person is asked to
+      rule only on major cases: a change to a published score, class, stage or gap; a contested
+      license; or a methodology question. It switches on when step 4 is scheduled, with no further
+      ruling. Any measurement of the LLM's ordering is reported per verdict type, with cannot-tell
+      counted explicitly.
+    reasoning: >-
+      Reduce the dependency on human rulings to major cases only.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
