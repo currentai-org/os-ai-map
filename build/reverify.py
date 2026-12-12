@@ -6,12 +6,16 @@ dimension on the selected axes through build.fetch_source. A dimension re-confir
 every establishing source's fresh fetch is non-transient and either (a) the body is
 byte-identical to what was recorded, (b) the source's recorded `shows` still checks out
 against the fresh body — the whole sentence occurs, or every fragment quoted inside it
-does and at least one of those is long enough to discriminate — or (c) for a GitHub
-license API / repo endpoint or a Hugging Face model-info source, the fresh SPDX id
-normalizes to the same license already recorded.
+does and at least one of those is long enough to discriminate — (c) for a GitHub
+license API / repo endpoint or a Hugging Face model-info or dataset-info source, the fresh
+SPDX id normalizes to the same license already recorded, or (d) for a `weights` or
+`availability` claim cited to a single Hugging Face record, the record's gate, visibility and
+file list show that claim holding (`_hub_access_verdict`).
 Whichever path confirms it, the source takes the new `accessed`, `http_status` and
 `content_sha256`, and once every dimension an axis records has confirmed, that axis's
-`last_verified` is stamped to today. Any drift, any transient result, or any dimension
+`last_verified` is stamped to today. The report keeps three outcomes apart per source: the
+body was unchanged (a), the body changed and the claim was verified in it (b, c), and
+unresolved. `--summarize REPORT` prints them as the freshness pull request's description. Any drift, any transient result, or any dimension
 with no digested establishing source leaves the axis untouched and goes in the report for
 the agent leg.
 
@@ -55,10 +59,12 @@ import yaml
 
 from build import components
 from build.check_freshness import parse_date
-from build.check_rubric import components_of, license_part, license_segments, normalize_license
-from build.check_verification import PLACEHOLDER_SHOWS, category_of, recorded_dimensions
+from build.check_rubric import license_part, license_segments
+from build.check_verification import PLACEHOLDER_SHOWS
 from build.fetch_source import fetch as _fetch
-from build.rubrics import load_product_types, load_shared, recipe_for, resolve_recipe_variants
+from build.source_claims import HUB_CLAIMS as _HUB_CLAIMS
+from build.source_claims import canonical_license, openness_claims, source_dimensions
+from build.source_claims import openness_dimensions as _openness_dimensions
 from build.taxonomy import category_statuses
 from build.vocabulary import axes as _axes
 
@@ -66,10 +72,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # api.github.com/repos/<owner>/<repo>/license and the bare repo endpoint both carry a
 # `license.spdx_id`; a Hugging Face model-info endpoint carries the license under
-# `cardData.license` or, on older records, a top-level `license`.
+# `cardData.license` or, on older records, a top-level `license`. A Hugging Face dataset-info
+# endpoint carries it under `cardData.license` too, as a string or a list. Only the dataset's
+# own endpoint qualifies: a listing or a collection is many artifacts, not one.
 _GITHUB_LICENSE_RE = re.compile(r"^https://api\.github\.com/repos/[^/]+/[^/]+/license/?$")
 _GITHUB_REPO_RE = re.compile(r"^https://api\.github\.com/repos/[^/]+/[^/]+/?$")
 _HF_MODEL_RE = re.compile(r"^https://huggingface\.co/api/models/.+$")
+_HF_DATASET_RE = re.compile(r"^https://huggingface\.co/api/datasets/[^/?#]+/[^/?#]+/?$")
 
 #: Values that mean "this source has no answer", per route source, read from
 #: `sources/signal_routing.yaml` rather than written out here. That file owns source
@@ -105,6 +114,12 @@ def _abstain_values(root_str: str) -> dict[str, frozenset[str]]:
 #: distinction `docs/reference/evidence-and-freshness.md` opens on: drift is the source not
 #: reading as it did, a contradiction is a collected signal disagreeing with the record.
 CONFIRMS, REFUTES, ABSTAINS = "confirms", "refutes", "abstains"
+#: What a Hub record concluded about a `weights` or `availability` claim, when it is not a
+#: confirmation or an abstention: the record is complete and readable, and it shows the claim's
+#: condition failing (a different gate, a private or disabled repository, no weight files). It is
+#: kept apart from REFUTES, which names two license ids, and it is handled as drift that the
+#: `shows` match may not rescue; see `_hub_access_verdict`.
+DISAGREES = "disagrees"
 
 
 def _published_slugs(root: Path) -> list[str]:
@@ -165,6 +180,10 @@ class ProductResult:
     # dimensions, and keying by URL collapsed them into a single record that `apply` then
     # wrote to whichever came first (#527).
     reconfirmed: dict[str, dict[int, Confirmation]] = field(default_factory=dict)
+    # A source whose body returned the recorded digest, as (axis, url). Kept apart from the two
+    # lists below, whose bodies changed and whose claim was confirmed in the fresh body: both
+    # re-date a source, and only one of them says the page is unchanged.
+    unchanged: list[tuple[str, str]] = field(default_factory=list)
     reconfirmed_by_shows: list[tuple[str, str]] = field(default_factory=list)
     reconfirmed_by_spdx: list[tuple[str, str]] = field(default_factory=list)
     drifted: list[tuple[str, str]] = field(default_factory=list)
@@ -173,39 +192,15 @@ class ProductResult:
     # says what it said, a refutation says the page says something else and names both
     # values, so a reader can act on it without refetching.
     refuted: list[tuple[str, str, str, str]] = field(default_factory=list)
+    # A `weights` or `availability` claim confirmed by the Hub record's own fields: its gate,
+    # its visibility and its file list. See `_hub_access_verdict`.
+    reconfirmed_by_record: list[tuple[str, str]] = field(default_factory=list)
+    # A Hub record that read cleanly and showed the claim's condition failing, as
+    # (axis, url, dimension, what it showed). Every entry is also in `drifted`, which is what
+    # holds the axis back and sends the source to the agent leg; this list only says why.
+    disagreed: list[tuple[str, str, str, str]] = field(default_factory=list)
     transient: list[tuple[str, str]] = field(default_factory=list)
     skipped: list[tuple[str, str]] = field(default_factory=list)
-
-
-@functools.lru_cache(maxsize=None)
-def _recipe_context(root_str: str) -> tuple[dict[str, str], dict[str, dict], dict[str, str]]:
-    """(category slug per product, resolved recipe variants per category, product type per product).
-
-    Loaded the same way `build.check_verification.load` loads it, just parametrized on
-    `root` so tests can point it at a fixture corpus instead of the real one.
-    """
-    root = Path(root_str)
-    categories = {
-        p.stem: yaml.safe_load(p.read_text()) or {}
-        for p in sorted((root / "sources" / "categories").glob("*.yaml"))
-    }
-    shared = load_shared(root)
-    recipes: dict[str, dict] = {}
-    for slug, category in categories.items():
-        variants, errors = resolve_recipe_variants(category, shared)
-        if variants and not errors:
-            recipes[slug] = variants
-    return category_of(categories), recipes, load_product_types(root)
-
-
-def _openness_dimensions(root: Path, slug: str, block: dict) -> dict[str, str]:
-    """dimension name -> recorded key, for exactly the dimensions `check_verification`'s
-    invariant gate requires an establishing source for. Not re-derived: this calls the
-    gate's own `recorded_dimensions` against the recipe governing this product."""
-    owner, recipes, product_types = _recipe_context(str(root))
-    variants = recipes.get(owner.get(slug, ""), {})
-    recipe, _ = recipe_for(variants, product_types.get(slug, ""))
-    return recorded_dimensions(components_of(block), recipe or {})
 
 
 def plan_product(root: Path, slug: str, score: dict, axes: tuple[str, ...]
@@ -229,15 +224,12 @@ def plan_product(root: Path, slug: str, score: dict, axes: tuple[str, ...]
         # A source may name either the dimension or the recorded key that answers it
         # (`establishes: [post-training-data]` is more precise than `[data]`) — the same
         # either-or the invariant gate itself accepts.
-        aliases = {key: name for name, key in required.items() if key != name}
         for position, src in enumerate(block.get("sources") or []):
             if not src.get("content_sha256"):
                 continue
-            targets = src.get("establishes") if axis == "openness" else [axis]
-            for d in targets or []:
-                name = d if d in dims else aliases.get(d)
-                if name:
-                    dims[name].append((position, src))
+            targets = source_dimensions(required, src) if axis == "openness" else [axis]
+            for name in targets:
+                dims[name].append((position, src))
         plan[axis] = dims
     return plan
 
@@ -363,7 +355,7 @@ def _shows_confirms(src: dict, fetched: dict) -> bool:
 
 def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, str]:
     """CONFIRMS, REFUTES or ABSTAINS on a license, from a GitHub license/repo API or an HF
-    model-info source.
+    model-info or dataset-info source.
 
     CONFIRMS: a fresh spdx id that normalizes to the recorded license.
     REFUTES:  a fresh, usable spdx id that normalizes to something else. The source is
@@ -372,7 +364,8 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
               unreadable or non-JSON body, a source URL that is not one of the recognized
               API endpoints, or a value that source declares as "no answer". Which values
               those are is SOURCE-SPECIFIC and read from `sources/signal_routing.yaml`:
-              GitHub declares `NOASSERTION`, the Hub declares `other` and bare `cc`.
+              GitHub declares `NOASSERTION`, the Hub declares `other` and bare `cc` for
+              models and datasets alike.
 
     Returns `(verdict, found)`, where `found` is the fresh spdx id the source carried and is
     `""` on anything but REFUTES. It comes back from here rather than from a second reader so
@@ -384,6 +377,8 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
     not: falling through would let a page whose `shows` string still appears confirm a
     license the same page now contradicts.
 
+    A dataset-info source confirms or abstains and never refutes; see the branch below for why.
+
     The source URL has to be one of those API endpoints, not merely the same host. A
     `github.com/<owner>/<repo>` or `huggingface.co/<org>/<model>` web page returns HTML, so
     it fails the JSON parse below and abstains -- 293 products in the corpus cite the right
@@ -394,6 +389,11 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
     tried). Both were ruled on 2026-09-25 (#691) and are implemented in `build/license_rows.py`,
     which judges such a citation from the artifact's weekly `artifact_state` row; it reports and
     does not yet date. This function deliberately does neither.
+
+    A dataset-info endpoint the score itself cites is a different case, and is read. The caller
+    asks only for the `license` dimension, so the license compared is the one the score records
+    for that dataset, from the dataset's own record: no URL is rewritten and no `data` dimension
+    is judged against it.
     """
     if not recorded_license:
         return ABSTAINS, ""
@@ -414,6 +414,14 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
         card = payload.get("cardData") if isinstance(payload, dict) else None
         spdx = (card or {}).get("license") or (payload.get("license") if isinstance(payload, dict) else None)
         source = "huggingface_model"
+    elif _HF_DATASET_RE.match(url):
+        card = payload.get("cardData") if isinstance(payload, dict) else None
+        spdx = (card or {}).get("license") if isinstance(card, dict) else None
+        # A dataset card may list its license. One entry is an answer; several are a compound
+        # the recorded single license cannot be compared with, so they abstain below.
+        if isinstance(spdx, list):
+            spdx = spdx[0] if len(spdx) == 1 else None
+        source = "huggingface_dataset"
     else:
         return ABSTAINS, ""
     abstain = _abstain_values(str(ROOT)).get(source, frozenset({""}))
@@ -421,13 +429,245 @@ def _spdx_verdict(url: str, fetched: dict, recorded_license: str) -> tuple[str, 
         return ABSTAINS, ""
     recorded_name = license_part(segments[0])["name"]
     # Case folds after normalizing, as tier matching does (`check_rubric.resolve_license_parts`) and as
-    # the sweep's license leg does. `normalize_license` returns an unaliased id with its case
-    # intact, and the Hub serves `apache-2.0` where the corpus records `Apache-2.0`, so without
-    # the fold a spelling difference would be reported as a refutation. It is folded here, not
-    # inside `normalize_license`, because the warehouse mirrors that function by hand.
-    if normalize_license(spdx.strip()).lower() == normalize_license(recorded_name).lower():
+    # the sweep's license leg does: the Hub serves `apache-2.0` where the corpus records
+    # `Apache-2.0`. A Hub slug also reads through the `huggingface:` alias group, as the sweep's
+    # license rows read it (`build.license_rows.canonical`), so `llama3.1` reads as the recorded
+    # `Llama-3.1-Community` instead of refuting it; measured 2026-12-11, that was 3 false
+    # refutations on 2 products. See `source_claims.canonical_license`.
+    hub = source != "github"
+    if canonical_license(spdx, hub) == canonical_license(recorded_name, hub):
         return CONFIRMS, ""
+    if source == "huggingface_dataset":
+        # A dataset card's license tag can confirm the record and never refutes it. Datasets
+        # record what curators found beyond the tag: a per-subset license the tag summarizes
+        # for the collection only, or a card body that contradicts its own metadata. Measured
+        # 2026-12-11 over the 124 dataset-info sources cited for a license dimension: 76
+        # confirmed and 9 disagreed, and all 9 were such a known disagreement, already
+        # written into the recorded license's qualifier. A refutation there would be a false
+        # finding, so the source abstains and the `shows` match decides, as before this route.
+        return ABSTAINS, ""
     return REFUTES, spdx.strip()
+
+
+# ---- weights and availability, read from the Hub record the source cites -------------------
+#
+# A Hub model-info or dataset-info record changes on every fetch (downloads, likes,
+# lastModified), so the digest never matches and the `shows` match rarely can: what a curator
+# quotes from it ("gated": "auto", a shard name) is too short to discriminate. The record does
+# carry the facts a `weights` or `availability` claim rests on as fields, and they are read
+# here, one claim at a time. Approved by the maintainer on 2026-12-11 on these terms: real
+# weight files are told apart from adapters, configuration, tokenizers and placeholders;
+# unrestricted access, an automatic gate, discretionary approval, a private repository and an
+# unavailable one are told apart; an incomplete record or a failed fetch abstains; and a
+# confirmation confirms the one claim, never the openness assessment around it.
+
+#: A single model or dataset record: `/api/models/<org>/<name>` or a legacy one-segment id,
+#: optionally with a query such as `?expand[]=gated`. A listing (`/api/models?author=...`) is
+#: many artifacts and is not read; neither is a sub-resource such as `/tree/main`.
+_HF_RECORD_RE = {
+    "model": re.compile(r"^https://huggingface\.co/api/models/([^/?#]+(?:/[^/?#]+)?)/?(?:\?[^#]*)?$"),
+    "dataset": re.compile(r"^https://huggingface\.co/api/datasets/([^/?#]+(?:/[^/?#]+)?)/?(?:\?[^#]*)?$"),
+}
+
+_KEY_BOUND_VALUES = {"yes": "ungated", "false": "gated"}
+
+#: A gate state named in the record's own words, the component's detail or the source's `shows`:
+#: `ungated`, `"gated": false`, `gated as false`, `gating as auto`, `gated "manual"`. A bare
+#: "gated" names no state and is not read.
+_GATE_WORD = r"\bgat(?:ed|ing)\W{0,5}(?:(?:is|as|set to|reported as)\W{1,5})?"
+_GATE_ASSERTIONS = {
+    "unrestricted": re.compile(r"\bungated\b|\bnot gated\b|\bwithout (?:a|any) gate\b|\bno gate\b|"
+                               + _GATE_WORD + r"false\b", re.IGNORECASE),
+    "auto": re.compile(_GATE_WORD + r"auto\b|\bauto[- ]approv", re.IGNORECASE),
+    "manual": re.compile(_GATE_WORD + r"manual\b|\bmanual(?:ly)? approv", re.IGNORECASE),
+}
+
+#: A source's `shows` that records the cited model record holding no weights, or only an
+#: adapter: a SKU the product does not distribute (voyage-4-large beside voyage-4-nano), cited
+#: for that absence. Naming a file such as "adapter_model.safetensors" is not this assertion.
+_ABSENT_WEIGHTS = re.compile(
+    r"\bno (?:model )?weights?(?: files?| shards?)?\b|\bwithout (?:any )?weights\b|"
+    r"\bonly (?:an? )?(?:LoRA )?adapters?\b|\badapters? only\b", re.IGNORECASE)
+
+#: File names that hold model parameters. `.bin` and `.pt` also name training state, and a
+#: tokenizer can ship as `.bin`, so those names are excluded; `adapter_*` files are a LoRA or
+#: similar delta over another model's weights, counted apart. A file whose listed size is under
+#: 1 KiB is a placeholder or a bare LFS pointer. Sizes appear only when the cited URL asks for
+#: them; otherwise the name decides, and a `safetensors` header summary of zero parameters
+#: overrides the names.
+_WEIGHT_SUFFIXES = (".safetensors", ".bin", ".gguf", ".ggml", ".pt", ".pth", ".ckpt", ".onnx", ".onnx_data",
+                    ".h5", ".msgpack", ".nemo", ".tflite", ".pdparams", ".pdiparams", ".npz", ".mlmodel",
+                    ".keras", ".llamafile")
+#: A sharded checkpoint keeps its parameters in data shards and describes them in metadata files.
+#: Only the shards count as weights: an Orbax/TensorStore `d/<hash>` file, or a TensorFlow
+#: `*.data-00000-of-00001` file. The metadata (`_CHECKPOINT_METADATA`, `_METADATA`,
+#: `manifest.ocdbt`, a TensorFlow `checkpoint`, `*.index` or `saved_model.pb`) says a checkpoint
+#: was written, not that its parameters are in the repository, so on its own it confirms nothing
+#: and asserts nothing either: a list holding metadata and no shards abstains.
+_CHECKPOINT_SHARD = re.compile(r"(?:^|/)d/[0-9a-f]{16,}$|\.data-\d{5}-of-\d{5}$", re.IGNORECASE)
+_CHECKPOINT_METADATA = re.compile(r"^(?:_checkpoint_metadata|_metadata|_sharding|manifest\.ocdbt|checkpoint|"
+                                  r"saved_model\.pb|keras_metadata\.pb|fingerprint\.pb)$|\.index$", re.IGNORECASE)
+_NOT_WEIGHTS = re.compile(r"^(?:training_args|optimizer|scheduler|scaler|rng_state|trainer_state)|tokenizer",
+                          re.IGNORECASE)
+#: Files that are known not to be weights: documentation, configuration, code, tokenizers,
+#: images and sample media. A model whose file list holds no weight files *and* nothing outside
+#: this set has no weights; one with a file this set does not know (an unrecognized checkpoint
+#: format) is not judged, and abstains.
+_KNOWN_NOT_WEIGHTS = (".md", ".txt", ".json", ".jsonl", ".yaml", ".yml", ".py", ".ipynb", ".sh", ".bat", ".jinja",
+                      ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".pdf", ".rst", ".html", ".css", ".js",
+                      ".toml", ".cfg", ".ini", ".csv", ".gitattributes", ".gitignore", ".ds_store", ".tiktoken",
+                      ".wav", ".flac", ".mp3", ".mp4", ".md5", ".sig", ".lock", ".cff")
+_KNOWN_NOT_WEIGHT_NAMES = re.compile(r"^(?:license|notice|copying|readme|citation)(?:\.|$)|spiece|sentencepiece|"
+                                     r"vocab|merges|\.spm$", re.IGNORECASE)
+_ADAPTER_FILE = re.compile(r"^adapter_", re.IGNORECASE)
+_PLACEHOLDER_BYTES = 1024
+
+#: File names that hold a corpus. Images are left out, because a README's figures are images
+#: too, so an image-only dataset abstains; metadata a loader writes beside the data is left out
+#: by name. A `.py` loading script with no data files beside it fetches the corpus from
+#: somewhere the record does not show, so that abstains as well.
+_DATA_SUFFIXES = (".parquet", ".arrow", ".jsonl", ".json", ".csv", ".tsv", ".txt", ".zip", ".tar", ".gz",
+                  ".tgz", ".bz2", ".xz", ".zst", ".7z", ".h5", ".hdf5", ".npy", ".npz", ".feather", ".avro",
+                  ".orc", ".lance", ".db", ".sqlite", ".wav", ".flac", ".mp3", ".ogg", ".opus", ".mp4",
+                  ".webm", ".xml", ".pkl", ".pickle", ".warc", ".conll", ".conllu")
+_NOT_DATA = frozenset({"dataset_infos.json", "dataset_info.json", "dataset_dict.json", "state.json",
+                       "croissant.json", "config.json", "package.json", "requirements.txt", "license.txt",
+                       "notice.txt", "citation.txt", "readme.txt"})
+
+
+def _hub_access(payload: dict) -> str | None:
+    """The access state a Hub record shows: `unrestricted`, `auto`, `manual`, `private` or
+    `disabled`, or None when it does not say. `private` and `disabled` must both be present and
+    false before the gate is read, because a record fetched with `expand[]=` omits them and an
+    omitted field is not a "no"."""
+    if payload.get("disabled") is True:
+        return "disabled"
+    if payload.get("private") is True:
+        return "private"
+    if payload.get("private") is not False or payload.get("disabled") is not False:
+        return None
+    gated = payload.get("gated")
+    if gated is False:
+        return "unrestricted"
+    if gated in ("auto", "manual"):
+        return gated
+    return None
+
+
+def _hub_files(payload: dict, kind: str) -> str | None:
+    """What a record's file list holds: `weights`, `adapter` or `none` for a model; `data`,
+    `script` or `none` for a dataset. None when the record carries no complete file list, or when
+    a model's list holds no recognized weights beside a file whose kind is not known or beside
+    checkpoint metadata without its shards."""
+    siblings = payload.get("siblings")
+    if not isinstance(siblings, list):
+        return None
+    full = adapter = data = script = unknown = metadata = 0
+    for sibling in siblings:
+        name = sibling.get("rfilename") if isinstance(sibling, dict) else None
+        if not isinstance(name, str):
+            return None
+        base = name.rsplit("/", 1)[-1].lower()
+        size = sibling.get("size")
+        if isinstance(size, int) and size < _PLACEHOLDER_BYTES:
+            continue
+        if kind == "model":
+            if _NOT_WEIGHTS.search(base) or base.endswith(_KNOWN_NOT_WEIGHTS) or _KNOWN_NOT_WEIGHT_NAMES.search(base):
+                continue
+            if _CHECKPOINT_SHARD.search(name.lower()):
+                full += 1
+            elif _CHECKPOINT_METADATA.search(base):
+                metadata += 1
+            elif base.endswith(_WEIGHT_SUFFIXES):
+                if _ADAPTER_FILE.match(base):
+                    adapter += 1
+                else:
+                    full += 1
+            else:
+                unknown += 1
+        elif base.endswith(".py"):
+            script += 1
+        elif base.endswith(_DATA_SUFFIXES) and base not in _NOT_DATA:
+            data += 1
+    if kind == "model":
+        header = payload.get("safetensors")
+        if full and isinstance(header, dict) and header.get("total") == 0:
+            full = 0
+        if full:
+            return "weights"
+        if unknown or metadata:
+            return None
+        return "adapter" if adapter else "none"
+    return "data" if data else "script" if script else "none"
+
+
+def _gate_assertions(text: str) -> frozenset[str]:
+    return frozenset(state for state, pattern in _GATE_ASSERTIONS.items() if pattern.search(text))
+
+
+def _hub_access_verdict(dim: str, url: str, fetched: dict, key: str, value: object,
+                        text: str, shows: str = "") -> tuple[str, str]:
+    """CONFIRMS, DISAGREES or ABSTAINS on one recorded `weights` or `availability` claim, from the
+    single Hub model or dataset record the source cites. `key` and `value` are the recorded
+    component; `text` is its detail and the source's `shows`, read only for a gate state they name.
+
+    CONFIRMS:  the record is the repository the URL names, it is public and enabled, its gate is
+               one the claim allows (narrowed to the one the record's own words name, if they name
+               one), and its file list holds real weights or data files.
+    DISAGREES: the record is complete and shows the condition failing: a gate the claim does not
+               allow, a private or disabled repository, or for a model, a file list with no weight
+               files or only adapters. Handled as drift, and not offered to the `shows` match,
+               which could otherwise re-date a page whose quoted shard name survives a new gate.
+    ABSTAINS:  everything else, so the `shows` match decides as it did before: a value this does
+               not read, a listing, a failed or non-200 fetch, a body that is not a record, a
+               record for another id (a renamed or moved repository is a change for a person to
+               note), a record without the fields (an `expand[]=` query omits them), words that
+               name two gate states or a gate the value does not allow, and for a dataset a file
+               list with no data files, since the corpus may be hosted elsewhere. Also a model
+               record whose source `shows` records it holding no weights or only an adapter
+               (`_ABSENT_WEIGHTS`): it was cited for that absence, so its file list neither
+               contradicts the claim nor confirms it, whichever way the list now reads.
+
+    The second element is what the record showed, on DISAGREES only.
+    """
+    kind, claims = _HUB_CLAIMS.get(dim, (None, {}))
+    if kind is None or isinstance(value, bool) or not isinstance(value, str):
+        return ABSTAINS, ""
+    value = value.strip().lower()
+    if _KEY_BOUND_VALUES.get(value, key) != key:
+        return ABSTAINS, ""
+    expected = claims.get(value)
+    match = _HF_RECORD_RE[kind].match(url)
+    if not expected or not match or fetched.get("http_status") != 200:
+        return ABSTAINS, ""
+    body = _read_body(fetched)
+    if body is None:
+        return ABSTAINS, ""
+    try:
+        payload = json.loads(body)
+    except json.JSONDecodeError:
+        return ABSTAINS, ""
+    if not isinstance(payload, dict) or str(payload.get("id", "")).lower() != match.group(1).lower():
+        return ABSTAINS, ""
+    if kind == "model" and _ABSENT_WEIGHTS.search(shows or ""):
+        return ABSTAINS, ""
+    named = _gate_assertions(text)
+    if len(named) > 1 or not named <= expected:
+        return ABSTAINS, ""
+    expected = named or expected
+    access = _hub_access(payload)
+    if access is None:
+        return ABSTAINS, ""
+    if access not in expected:
+        return DISAGREES, f"access {access}, the claim allows {'/'.join(sorted(expected))}"
+    files = _hub_files(payload, kind)
+    if files is None:
+        return ABSTAINS, ""
+    if kind == "model" and files != "weights":
+        return DISAGREES, f"file list holds {'only adapters' if files == 'adapter' else 'no weight files'}"
+    if kind == "dataset" and files != "data":
+        return ABSTAINS, ""
+    return CONFIRMS, ""
 
 
 def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] = ("openness",),
@@ -441,12 +681,12 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
     cache: dict[str, dict] = {}
     for axis, dims in plan_product(root, slug, score, axes).items():
         block = score[axis]
-        components_map = components_of(block) if axis == "openness" else {}
-        license_key = None
+        # dimension -> (recorded key, value, detail) for the claims a Hub record can speak to,
+        # and the recorded license clause: from `openness_claims`, which the export shares.
+        hub_claims: dict[str, tuple[str, object, str]] = {}
+        recorded_license = ""
         if axis == "openness":
-            required = _openness_dimensions(root, slug, block)
-            license_key = required.get("license")
-        recorded_license = components_map.get(license_key, "") if license_key else ""
+            _required, hub_claims, recorded_license = openness_claims(root, slug, block)
 
         ok = True
         # Keyed by position, so two entries citing one URL stay two confirmations. The
@@ -469,17 +709,38 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
                     result.transient.append((axis, url))
                     ok = False
                     continue
-                if got["content_sha256"] == src["content_sha256"]:
+                unchanged = got["content_sha256"] == src["content_sha256"]
+                if dim in hub_claims:
+                    key, value, detail = hub_claims[dim]
+                    verdict, found = _hub_access_verdict(
+                        dim, url, got, key, value, f"{detail} {src.get('shows') or ''}",
+                        shows=src.get("shows") or "")
+                elif dim == "license" and not unchanged:
+                    verdict, found = _spdx_verdict(url, got, recorded_license)
+                else:
+                    verdict, found = ABSTAINS, ""
+                # A byte-identical body is not a pass on a Hub record whose fields contradict the
+                # claim: the contradiction was already there when the source was recorded, and
+                # re-dating it would re-affirm it. The check runs on the unchanged body too, and a
+                # disagreement there is handled like any other below. A license is not re-read on
+                # an unchanged body: a license a classifier reports differently is swept by
+                # build/check_contradictions.py, where a person's ruling on it is recorded and
+                # honored, and this path has no access to those rulings.
+                if unchanged and verdict != DISAGREES:
                     confirmed[position] = Confirmation(url, got)
+                    result.unchanged.append((axis, url))
                     continue
-                verdict, found = (
-                    _spdx_verdict(url, got, recorded_license)
-                    if dim == "license"
-                    else (ABSTAINS, "")
-                )
                 if verdict == CONFIRMS:
                     confirmed[position] = Confirmation(url, got)
-                    result.reconfirmed_by_spdx.append((axis, url))
+                    (result.reconfirmed_by_spdx if dim == "license"
+                     else result.reconfirmed_by_record).append((axis, url))
+                    continue
+                if verdict == DISAGREES:
+                    # Drift the `shows` match may not rescue: the record is complete and shows
+                    # the claim's condition failing, so a surviving quote is not evidence.
+                    result.drifted.append((axis, url))
+                    result.disagreed.append((axis, url, dim, found))
+                    ok = False
                     continue
                 if verdict == REFUTES:
                     # Recorded separately and NOT offered to the shows-match: a page whose
@@ -567,6 +828,74 @@ def axes_refusal(axes: tuple[str, ...]) -> str | None:
     return None
 
 
+def outcome_counts(product: dict) -> dict[str, int]:
+    """One product's sources by what the re-read found, from its entry in the report.
+
+    `unchanged` and `verified` are the two ways a source confirms; `unresolved` is every source
+    that did not (drift, a refuted license, a transient fetch). `redated_unchanged` and
+    `redated_verified` count the confirmed sources on an axis that was stamped, which are the
+    ones the run rewrote. A source that confirmed on an axis another source held back was read
+    and not re-dated.
+    """
+    stamped = set(product["stamped"])
+    unchanged = [axis for axis, _url in product.get("unchanged", [])]
+    verified = [axis for axis, _url in product.get("reconfirmed_by_shows", []) + product.get("reconfirmed_by_spdx", [])
+                + product.get("reconfirmed_by_record", [])]
+    return {
+        "unchanged": len(unchanged),
+        "verified": len(verified),
+        "unresolved": len(product["drifted"]) + len(product.get("refuted", [])) + len(product["transient"]),
+        "redated_unchanged": sum(axis in stamped for axis in unchanged),
+        "redated_verified": sum(axis in stamped for axis in verified),
+    }
+
+
+def summary_markdown(report: dict, selection: str | None = None) -> str:
+    """The body of the freshness pull request: the three outcomes, counted, then every product.
+
+    `selection` names how the products were chosen, for the opening sentence; the default is
+    this module's own rule, the N oldest. `build.proposals` passes its own wording.
+    """
+    per_product = [(p, outcome_counts(p)) for p in report["products"]]
+    selection = selection or f"the {len(per_product)} oldest products"
+    total = {key: sum(counts[key] for _p, counts in per_product) for key in
+             ("unchanged", "verified", "unresolved", "redated_unchanged", "redated_verified")}
+    stamped = sum(1 for p, _counts in per_product if p["stamped"])
+    refuted = sum(len(p.get("refuted", [])) for p, _counts in per_product)
+    lines = [
+        f"Deterministic re-verification of {selection}. An openness date was "
+        "stamped only where every recorded dimension's establishing source was fetched again and still "
+        "supports the recorded claim.",
+        "",
+        f"{stamped} product(s) re-dated, on {total['redated_unchanged'] + total['redated_verified']} source(s):",
+        "",
+        f"- **{total['redated_unchanged']} unchanged.** The body returned the recorded digest.",
+        f"- **{total['redated_verified']} changed, claim verified.** The body differs. The cited extract, the "
+        "license id on a license endpoint, or the gate and file list on a Hugging Face record, was confirmed "
+        "in the fresh body, and the new digest was recorded.",
+        "",
+        f"**{total['unresolved']} source(s) unresolved**, and their axes are untouched: the body differs and "
+        "the claim could not be confirmed in it, or the source could not be fetched. "
+        + (f"{refuted} of them now read a different license than the record, named in the run log. " if refuted else "")
+        + "These need the agent leg (refresh-category, scoped to these products).",
+        "",
+        f"A further {total['unchanged'] - total['redated_unchanged']} unchanged and "
+        f"{total['verified'] - total['redated_verified']} verified source(s) sit on axes that another source "
+        "held back, so they were read and not re-dated.",
+        "",
+        "```",
+    ]
+    for product, counts in per_product:
+        lines.append(
+            f"{product['slug']:32} stamped={product['stamped']} unchanged={counts['unchanged']} "
+            f"verified={counts['verified']} drifted={len(product['drifted'])} "
+            f"refuted={len(product.get('refuted', []))} transient={len(product['transient'])} "
+            f"skipped={len(product['skipped'])}"
+        )
+    lines.append("```")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     root = root or ROOT
     p = argparse.ArgumentParser(description=__doc__)
@@ -578,7 +907,12 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     p.add_argument("--pace", type=float, default=1.0, help="seconds to sleep between fetches")
     p.add_argument("--body-dir", type=Path, default=None,
                     help="where to save fetched bodies for shows/spdx matching (default: a temp dir)")
+    p.add_argument("--summarize", type=Path, default=None, metavar="REPORT",
+                   help="print the pull-request summary of a saved --report and exit; fetches nothing")
     args = p.parse_args(argv)
+    if args.summarize:
+        print(summary_markdown(json.loads(args.summarize.read_text())), end="")
+        return 0
     today = parse_date(args.today) if args.today else date.today()
     axes = tuple(a.strip() for a in args.axes.split(",") if a.strip())
     refusal = axes_refusal(axes)
@@ -596,17 +930,25 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
             "slug": slug, "stamped": result.stamped, "drifted": result.drifted,
             "refuted": result.refuted,
             "transient": result.transient, "skipped": result.skipped,
+            "unchanged": result.unchanged,
             "reconfirmed_by_shows": result.reconfirmed_by_shows,
             "reconfirmed_by_spdx": result.reconfirmed_by_spdx,
+            "reconfirmed_by_record": result.reconfirmed_by_record,
+            "disagreed": result.disagreed,
         })
-        print(f"{slug}: stamped={result.stamped} drifted={len(result.drifted)} "
-              f"refuted={len(result.refuted)} "
+        verified = (len(result.reconfirmed_by_shows) + len(result.reconfirmed_by_spdx)
+                    + len(result.reconfirmed_by_record))
+        print(f"{slug}: stamped={result.stamped} unchanged={len(result.unchanged)} "
+              f"verified={verified} "
+              f"drifted={len(result.drifted)} refuted={len(result.refuted)} "
               f"transient={len(result.transient)} skipped={len(result.skipped)}")
         # Printed per product AND counted at the end: a refutation names two licenses and is
         # the one outcome here a person has to act on, so it does not belong only in a JSON
         # report nobody opens on a green run.
         for _axis, url, recorded, found in result.refuted:
             print(f"  REFUTED {slug}: records {recorded!r}, {url} now reads {found!r}")
+        for _axis, url, dim, found in result.disagreed:
+            print(f"  DISAGREES {slug}: {dim} at {url}: {found}")
     if args.report:
         args.report.write_text(json.dumps(report, indent=2))
     stamped = sum(1 for r in report["products"] if r["stamped"])

@@ -138,10 +138,18 @@ def fetch(
 
     if body_dir is not None and response.status_code < 400:
         body_dir.mkdir(parents=True, exist_ok=True)
-        path = body_dir / f"{quote(url, safe='')[:150]}.body"
+        path = body_dir / body_filename(url)
         path.write_bytes(response.content)
         record["body_path"] = str(path)
     return record
+
+
+def body_filename(url: str) -> str:
+    """The file a fetched body is saved under: the quoted URL, cut to a readable length, plus a
+    digest of the whole URL. The cut alone named two URLs sharing their first 150 quoted
+    characters alike, so the second fetch overwrote the first's body and a check read the wrong
+    page. Hub record URLs that differ only in their trailing `expand[]` fields are that case."""
+    return f"{quote(url, safe='')[:120]}.{hashlib.sha256(url.encode()).hexdigest()[:16]}.body"
 
 
 def main() -> int:

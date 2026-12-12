@@ -1,8 +1,11 @@
 # Deterministic rolling re-verification (Phase 0 form). Re-fetches the digested openness
-# sources of the oldest N products and stamps a date only where every recorded dimension
-# came back byte-identical. Opens one PR per run. Drift and transient results go in the
-# report attached to the PR for the agent leg; this workflow never edits an axis whose
-# evidence changed. See build/reverify.py and docs/reference/evidence-and-freshness.md.
+# sources of the oldest N products and stamps a date only where every recorded dimension's
+# source still supports the recorded claim: the body is unchanged, or it changed and the cited
+# extract or license id was confirmed in the fresh body, in which case the new digest is
+# recorded. Opens one PR per run, whose description counts the three outcomes apart
+# (unchanged, changed with the claim verified, unresolved). An axis with an unresolved source
+# is never edited; those go to the agent leg. See build/reverify.py and
+# docs/reference/evidence-and-freshness.md.
 name: reverify
 on:
   schedule:
@@ -22,10 +25,10 @@ jobs:
   reverify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
       - run: uv sync --locked
@@ -42,6 +45,9 @@ jobs:
       - name: Open the freshness PR
         env:
           GH_TOKEN: ${{ secrets.GH_FETCH_TOKEN }}
+        # The ADR-004 review sheet goes into the PR body, as the proposals bridge does. It is
+        # generated after the commit, because check_corpus_diff reads the touched products from
+        # the committed diff, and a sheet that fails stops the run before anything is pushed.
         run: |
           if [ -z "$(git status --porcelain sources/scores/)" ]; then
             echo "Nothing re-dated; no PR."
@@ -52,20 +58,26 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add sources/scores/
-          git commit -m "chore(freshness): re-verify $(git diff --cached --name-only | wc -l | tr -d ' ') products, openness re-dated where evidence was unchanged"
-          git push -u origin "$BRANCH"
+          git commit -m "chore(freshness): re-verify $(git diff --cached --name-only | wc -l | tr -d ' ') products, openness re-dated where the cited evidence was confirmed"
+          uv run python -m build.check_corpus_diff --base origin/main --sheet review-sheet.md
           {
-            echo "Deterministic re-verification of the oldest products. Openness dates were stamped only where every recorded dimension's digested source came back byte-identical."
+            cat review-sheet.md
             echo
-            echo '```'
-            uv run python - <<'PY'
-          import json
-          r = json.load(open("reverify-report.json"))
-          for p in r["products"]:
-              print(f'{p["slug"]:32} stamped={p["stamped"]} drifted={len(p["drifted"])} transient={len(p["transient"])} skipped={len(p["skipped"])}')
-          PY
-            echo '```'
-            echo
-            echo "Drifted and transient axes need the agent leg (refresh-category, scoped to these products)."
+            uv run python -m build.reverify --summarize reverify-report.json
           } > pr-body.md
+          # GitHub refuses a PR body over 65,536 characters, and a whole-corpus run's summary
+          # lists every product: the 2026-12-11 run (398 products) pushed its branch and then
+          # failed here. The full body goes to this log; the PR gets the sheet first and the
+          # summary cut at a line boundary, with a note saying so.
+          cat pr-body.md
+          uv run python - <<'EOF'
+          from pathlib import Path
+          body, cap = Path("pr-body.md").read_text(), 60000
+          if len(body) > cap:
+              cut = body.rfind("\n", 0, cap)
+              note = ("\n\n_The summary was cut here to fit GitHub's 65,536-character limit. "
+                      "The full summary is in this run's log._\n")
+              Path("pr-body.md").write_text(body[:cut] + note)
+          EOF
+          git push -u origin "$BRANCH"
           gh pr create --title "chore(freshness): rolling re-verification $(date -u +%F)" --body-file pr-body.md --label freshness

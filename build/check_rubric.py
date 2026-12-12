@@ -486,6 +486,27 @@ def recorded_license_aliases() -> dict[str, str]:
     return _RECORDED_ALIASES
 
 
+_HUB_ALIASES: dict[str, str] | None = None
+
+
+def hub_license_aliases() -> dict[str, str]:
+    """Canonical license name for a slug the Hugging Face Hub serves (`llama3.1`, `odc-by`).
+
+    Read from the `huggingface:` group of the same `aliases` block as `recorded_license_aliases`.
+    `build.license_rows.observed_aliases` reads that group for the warehouse rows; this is the
+    loader the freshness check and its export use.
+    """
+    global _HUB_ALIASES
+    if _HUB_ALIASES is None:
+        routing = yaml.safe_load((ROOT / "sources" / "signal_routing.yaml").read_text()) or {}
+        aliases = ((routing.get("dimensions") or {}).get("license") or {}).get("aliases") or {}
+        _HUB_ALIASES = {
+            str(slug).strip().lower(): str(name).strip()
+            for slug, name in (aliases.get("huggingface") or {}).items()
+        }
+    return _HUB_ALIASES
+
+
 #: The `code `/`model ` scope prefix a recorded license NAME may carry. Named rather than inlined
 #: because `normalize_license` is not its only reader: `check_contradictions` has to strip the same
 #: prefix before it can judge whether what remains is a bare license id, and a second spelling of
@@ -686,6 +707,52 @@ def dimension_read_map(recipe: dict) -> dict[str, str]:
 def license_read_keys(recipe: dict) -> list[str]:
     """Recorded keys that may carry the license the tier lookup consumes."""
     return (((recipe.get("openness") or {}).get("license_tier") or {}).get("reads")) or ["license"]
+
+
+def recorded_dimensions(components: dict[str, str], recipe: dict) -> dict[str, str]:
+    """dimension -> the recorded key that answers it, for every dimension this score RECORDS.
+
+    Two things it is deliberately not:
+
+      * not the dimensions the winning rule reads. That is `dims_relied_on` in the
+        warehouse, and it is the wrong denominator — a rule can win on license alone while
+        `data` and `code` sit unconfirmed, so counting only what the rule read would let an
+        axis claim a confirmation of dimensions nobody looked at.
+      * not every key in the components string. Those carry plenty that no ladder scores —
+        `paper`, `model_card`, `self-host` — and demanding an establishing source for
+        `model_card:open` would make the gate expensive and pointless in the same move.
+
+    So: the dimensions the recipe DECLARES, that this product actually records, plus the
+    license, which is recorded rather than derived even though the formula reads the tier.
+
+    Returns the recorded key alongside the dimension name because attribution may use
+    either. `finetuned_chat` answers the data question under `post-training-data`, and a
+    source that says `establishes: [post-training-data]` is being more precise than one
+    saying `[data]`, not less.
+    """
+    declared = ((recipe.get("openness") or {}).get("dimensions")) or {}
+    found: dict[str, str] = {}
+    for name in declared:
+        key = resolve_dimension(components, name, recipe)
+        if key is not None:
+            found[name] = key
+    for key in license_read_keys(recipe):
+        if key in components:
+            found["license"] = key
+            break
+    return found
+
+
+def establishes(source: dict, dimension: str, key: str) -> bool:
+    """Whether one openness source establishes `dimension`, recorded under `key`.
+
+    A source may name either: `finetuned_chat` answers the data question under
+    `post-training-data`, and on the hardware ladders `board_design` and `form_factor` both read
+    `form_factor`. The invariant gate (`build.check_verification`) and the re-verification
+    planner (`build.source_claims.source_dimensions`) both decide attribution here, so a run
+    cannot hold back a product the gate passes, or the reverse.
+    """
+    return bool({dimension, key} & set(source.get("establishes") or []))
 
 
 def matches(rule_when: dict, facts: dict) -> bool:
