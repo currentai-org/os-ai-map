@@ -67,11 +67,14 @@ The table is `currentai.proposals.proposals`, a SQL model over its producers, on
 branch per producer, each emitting the columns above. Producers are added as they are built. The
 first, since revision 5 (2026-12-10), is `currentai.int_source_checks.openness_source_checks`. It runs
 daily at 09:00 UTC and re-fetches the cited openness sources of a rotating batch of products that
-are due for re-verification, the way `build/fetch_source.py` does. A source is `unchanged` when it
-returns its recorded digest, and `verified` when its body changed but it still confirms the claim the
-way `build/reverify.py` confirms one: since revision 5, a GitHub repository or license API, or a
-Hugging Face model API, that serves the product's recorded license id (`_spdx_verdict`), else a
-recorded `shows` that still checks out (`_shows_confirms`). A product whose every source came
+are due for re-verification, the way `build/fetch_source.py` does. Since revision 8 it reads only
+the sources a run reads, and checks each for the claims the repo checks it for, from the
+`source_claims` column the registry exports (below). A source is `unchanged` when it returns its
+recorded digest and no Hub record on it disagrees with its claim, and `verified` when its body
+changed but every claim still confirms the way `build/reverify.py` confirms one: a Hub record's
+gate, visibility and file list for a `weights` or `availability` claim (`_hub_access_verdict`), a
+license API that serves one of the ids the export lists (`_spdx_verdict`), else a recorded `shows`
+that still checks out (`_shows_confirms`). A product whose every source came
 back `unchanged` or `verified` that day becomes one `redate` proposal. The table runs at 10:30 UTC,
 after the producer and before the bridge's 11:40 UTC read. The batch size is a one-row
 static model, `currentai.ops_source_checks.batch_settings`, that a platform agent rewrites at
@@ -98,6 +101,51 @@ to confirm. The weekly
 re-verification, with its agent leg for drifted sources, stays the main route for freshness; the
 bridge picks up the products whose sources have not moved, sooner. Adding a producer is a platform
 revision, so it is a mirror resync in the same pull request (`docs/operations/deploy-models.md`).
+
+The producer and `build/reverify.py` confirm the same way since revision 8. Revisions 6 and 7 were
+uploaded on 2026-12-11 and failed the platform's checks, so they were never released. Revision 8 was
+released on 2026-12-11 and failed on its first run: it was staged before the export's
+`source_claims` column was published, and a release reads its upstreams' columns as they stood
+when it was staged, so the column could not be resolved. Revision 9 is the same code with one
+docstring paragraph added (the platform refuses a revision whose code is unchanged), staged and
+released after the column was live. **Stage a producer revision only after every upstream column
+it reads is published.** Three pieces keep the two in step:
+
+1. **The export.** `build/serialize_rubric.py` writes `source_claims` on
+   `registry.product_score_sources`: per openness source, a JSON list with one entry per required
+   dimension it establishes, from `source_claims.openness_source_claims`. An entry's `check` is `hub`
+   (with the recorded key, value and detail), `license` (with `license_match`, the license ids the
+   repo reads as the recorded one) or `shows`. An empty list means a run never reads the source,
+   and the producer does not fetch it. A source also carries an `unestablished` entry for a
+   required dimension that no digested source establishes. A run refuses such a product, the
+   producer cannot read that check, and it reports the source `changed`. A source naming a recorded
+   key that two dimensions read (`form_factor` for `form_factor` and `board_design` on the hardware
+   ladders) establishes both, as the invariant gate counts it, and each is checked on its own. Until
+   2026-12-12 it established only one, which held back 19 hardware and robotics products that the
+   gate passed. The table is published by
+   `registry.yml` on merge to `main`, so a change to the export goes live with its pull request.
+   Exporting the resolved claims keeps the recipes and the license alias tables out of the producer.
+2. **The producer.** It ports `_hub_access_verdict` and its constants, and the dataset branch of
+   `_spdx_verdict`, and runs the Hub check on an unchanged body too, so an identical digest cannot
+   pass a record whose fields contradict its claim. A check it does not know fails closed. Its
+   top-level constants are literals, as the platform requires, so the patterns are compiled where
+   they are used.
+3. **The parity test.** `tests/test_producer_parity.py` loads the mirror and runs it and the repo's
+   functions over shared Hub records, license responses, `shows` cases and whole products, and
+   asserts the same verdicts. A change to either side fails CI until the other follows. A change to
+   the producer is a new platform revision, committed only with explicit authorization naming the
+   release candidate (R-2026-11-21-i), and a mirror resync in the same pull request.
+
+Measured on 2026-12-11 over the 229 products revision 5 checked that day, with each source fetched
+once: a run re-dates 39 of them. Revision 8 passes the same 39, after the `unestablished` entry
+closed the one product it passed and a run refused (`berkeley-humanoid-lite`). Revision 5 passed 32:
+it missed 15 that revision 8 confirms, and it passed 7 that a run refuses.
+Revision 9's first production run, on 2026-12-11, checked 646 sources across 150 products: 296
+unchanged, 62 verified, 286 changed and 2 transient. It passed 7 products. A run over the same 150
+products, and revision 9's code run on the same bodies, pass the same 7; 583 of the 643 bodies both
+sides fetched were byte-identical.
+The applier re-fetches and decides with the repo's code either way, so a disagreement costs a
+proposal, never a wrong date.
 `created_at` is stored as `timestamp(6)`; the bridge reads it as text, so the precision does not
 matter to it.
 
@@ -147,6 +195,16 @@ and retries a batch whose reply cannot be read once, as two smaller calls. Rerun
 over the same pool, every reply was read: 21 `proposed` (14 repositories, 7 models), 18
 `no_category`, 1 `variant`, 7 `format_conversion` and none `unreadable`. A run in which more than
 half of the judged candidates still cannot be read fails rather than writing a partial batch.
+
+The first reviewed batch, #1151, dropped 9 of its 20 proposals. Eight were not products of their
+own: four plugins of one agent harness, two agent skills, a ComfyUI node pack, and a
+speculative-decoding draft model. These are the boundaries the resolution ledger records as
+`agent-skill-and-plugin-content` and `adapters-and-derivative-checkpoints`, and #1151 recorded each
+of the nine in the ledger, so the dedup now skips them. Since revision 6 (2026-12-11) the LLM is
+told to answer "none" for an add-on that runs only inside a host application (a plugin, extension,
+skill, node pack, prompt pack or configuration bundle) and for a model that only accompanies
+another (a draft model, an adapter), and to name the host or the model in the reason. Such a
+candidate is parked as `no_category` with that reason, not proposed.
 
 The discovery feed and its eight inputs are contracts with read-only mirrors under
 `warehouse/models/discovery/`, because the gate follows every mirror's reads up to its sources

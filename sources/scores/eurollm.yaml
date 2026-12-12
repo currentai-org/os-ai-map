@@ -5,7 +5,7 @@ openness:
   components:
     weights:
       value: open
-      detail: Apache-2.0, BF16 safetensors, ungated
+      detail: Apache-2.0, BF16 safetensors, behind an auto-approved access form
     data:
       value: documented-not-released
       detail: EuroWeb-2512 web subset released, remaining parallel/curated/synthetic and long-context components
@@ -21,26 +21,26 @@ openness:
     - name: Apache-2.0
       detail: OSI
   confidence: high
-  note: EuroLLM ships ungated Apache-2.0 BF16 weights and publishes intermediate Megatron-Core checkpoints
-    for every pretraining phase, matching what OLMo and Apertus release. Only the EuroWeb-2512 web subset
-    of its training data is public -- the parallel, code, math, synthetic-math, book and long-context components
-    are documented but withheld -- and the only EuroLLM-specific code released is an evaluation harness,
-    not the training pipeline. That mix of open weights, partly documented data and unreleased training
-    code keeps it at open weights rather than open source.
+  note: EuroLLM ships Apache-2.0 BF16 weights behind an access form that approves every request, and publishes
+    intermediate Megatron-Core checkpoints for every pretraining phase, as OLMo and Apertus do. Only the
+    EuroWeb-2512 web subset of its training data is public -- the parallel, code, math, synthetic-math,
+    book and long-context components are documented but withheld -- and the only EuroLLM-specific code released
+    is an evaluation harness, not the training pipeline. That keeps it at open weights rather than open
+    source.
   last_verified: '2026-11-11'
-  raw: weights:open(Apache-2.0, BF16 safetensors, ungated);data:documented-not-released(EuroWeb-2512 web
-    subset released, remaining parallel/curated/synthetic and long-context components documented in the report
-    but withheld);code:closed(only deep-spin/eurollm-eval evaluation harness is EuroLLM-specific, deep-spin/Megatron-LM-pretrain
-    a generic year-stale Megatron-LM fork with no EuroLLM configs);checkpoints:open(intermediate Megatron-Core checkpoints
-    per pretraining phase, eurollm-22b/9b/1.7b-mcore-phase1/2/3);license:Apache-2.0(OSI)
+  raw: weights:open(Apache-2.0, BF16 safetensors, behind an auto-approved access form);data:documented-not-released(EuroWeb-2512
+    web subset released, remaining parallel/curated/synthetic and long-context components documented in
+    the report but withheld);code:closed(only deep-spin/eurollm-eval evaluation harness is EuroLLM-specific,
+    deep-spin/Megatron-LM-pretrain a generic year-stale Megatron-LM fork with no EuroLLM configs);checkpoints:open(intermediate
+    Megatron-Core checkpoints per pretraining phase, eurollm-22b/9b/1.7b-mcore-phase1/2/3);license:Apache-2.0(OSI)
   sources:
   - url: https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512
-    shows: '`"private":false`, `"gated":false`, `"license":"apache-2.0"`, `"architectures":["LlamaForCausalLM"]`,
-      `"safetensors":{"parameters":{"BF16":22637328384},"total":22637328384}`. Same facts as previously
-      recorded (byte drift is from `downloads`/`likes`/`lastModified` churn, not the artifact state).'
-    accessed: '2026-11-11'
+    shows: '`"private":false`, `"gated":"auto"`, `"license":"apache-2.0"`, `"architectures":["LlamaForCausalLM"]`,
+      `"safetensors":{"parameters":{"BF16":22637328384},"total":22637328384}`. The gate prompt reads "The
+      checkbox below is optional: you get access to this model whether or not you tick it."'
+    accessed: '2026-12-11'
     http_status: 200
-    content_sha256: fc3f9a15b82cd09f6f341a2755ccee8acf52c3904c718365956ff80e517ecb49
+    content_sha256: 11b10a4f9abb41e0a74d69b837af218bca3330e2c7cc785b4d1509bef2291f15
     establishes:
     - weights
     - license
