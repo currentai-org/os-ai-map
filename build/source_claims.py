@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from build.check_rubric import (components_of, hub_license_aliases, license_part, license_segments,
+from build.check_rubric import (components_of, establishes, hub_license_aliases, license_part, license_segments,
                                 normalize_license, recorded_dimensions, recorded_license_aliases,
                                 structured_components_of)
 from build.rubrics import load_product_types, load_shared, recipe_for, resolve_recipe_variants
@@ -92,13 +92,16 @@ def source_dimensions(required: dict[str, str], src: dict) -> list[str]:
     (`check_verification`) counts a source naming that key as establishing each of them, so this
     does too, and each is still checked on its own. It once mapped a key to a single dimension,
     so a run held back a product the gate passed (19 hardware and robotics products, measured
-    2026-12-11). A dimension appears once, however many of its names the source lists."""
-    out: list[str] = []
-    for d in src.get("establishes") or []:
-        for name, key in required.items():
-            if d in (name, key) and name not in out:
-                out.append(name)
-    return out
+    2026-12-11). A dimension appears once, however many of its names the source lists.
+
+    Whether a source establishes a dimension is `check_rubric.establishes`, the predicate the
+    gate calls, so the two cannot drift apart; this adds only the order."""
+    listed = list(src.get("establishes") or [])
+
+    def first_listed(name: str) -> int:
+        return min(listed.index(n) for n in (name, required[name]) if n in listed)
+
+    return sorted((name for name, key in required.items() if establishes(src, name, key)), key=first_listed)
 
 
 def openness_claims(root: Path, slug: str, block: dict
