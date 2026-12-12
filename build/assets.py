@@ -61,6 +61,7 @@ AUDIT_ROOTS = (
     "build/language_representation.py",  # checks the language classification contract
     "build/language_codes.py",  # confirms the map's language codes against the classification
     "build/proposals.py",  # applies platform proposals to sources/ through the repo's own tooling
+    "build/check_history_capture.py",  # checks each history model caught its upstream's latest sweep
 )
 
 # Explicitly declared publication workflows that read tables directly (none today). The root

@@ -157,6 +157,8 @@ holds it against the `cron:` lines it quotes.
 | `os-ai-map` schema in Neon (the site's serving layer) | a `workflow_dispatch` from `main`, which `regenerate.yml` sends after each completed regeneration | `.github/workflows/registry.yml`, no cron |
 | `observations` dataset (the adoption rollup the reconciliation reads) | Sunday 03:30 | dataset cron, timezone UTC |
 | `identity` dataset | Sunday 05:30 | dataset cron, timezone UTC |
+| `osaimap_history` dataset (the six history models; each adds its upstream's latest sweep under that sweep's date) | Sunday 08:00 | dataset cron, timezone UTC |
+| `history-capture` (fails when a history model is behind its upstream's latest sweep, R-2026-11-28-d) | Sunday and Wednesday 10:00 | `.github/workflows/history-capture.yml`, run when the repository variable `HISTORY_CAPTURE_CHECK` is `on` |
 | `evidence` dataset | Monday 03:00 | dataset cron, timezone UTC |
 | `scores` dataset | Monday 04:00 | dataset cron, timezone UTC |
 | `adoption-reconciliation` (re-measures every recorded adoption band against the week's observations: dates the agreements, queues the disagreements) | Monday 05:00 | `.github/workflows/adoption-reconciliation.yml` |
