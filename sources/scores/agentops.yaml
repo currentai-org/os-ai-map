@@ -14,20 +14,19 @@ openness:
     core-gated:
       value: ungated
       detail: app/ ships the whole platform - api, dashboard, clickhouse, opentelemetry-collector, supabase,
-        deploy, landing and compose.yaml - with no ee/ or enterprise directory, no license-key check and
-        no premium flag
+        deploy, landing and compose.yaml - with no ee/ or enterprise directory at its top level
     context:
       commercial:
         value: app.agentops.ai-SaaS-dashboard-is-the-primary-product
   confidence: medium
   note: AgentOps' application is released under the Elastic License 2.0, which forbids offering it as a
-    hosted or managed service, so the app is source-available rather than open source even though nothing
-    is withheld for a paid tier. The MIT license at the repository root covers only the separate agentops
-    SDK, not this application.
+    hosted or managed service, so the app is source-available rather than open source, even though the
+    whole app, dashboard and API included, is published for self-hosting. The MIT license at the repository
+    root covers only the separate agentops SDK, not this application.
   raw: license:Elastic-License-2.0(app/LICENSE, the AgentOps application)+MIT(OSI, root LICENSE, the agentops
     SDK);source:public(SDK + self-hostable app dir);commercial:app.agentops.ai-SaaS-dashboard-is-the-primary-product;core-gated:ungated(app/
     ships the whole platform - api, dashboard, clickhouse, opentelemetry-collector, supabase, deploy, landing
-    and compose.yaml - with no ee/ or enterprise directory, no license-key check and no premium flag)
+    and compose.yaml - with no ee/ or enterprise directory at its top level)
   last_verified: '2026-12-12'
   sources:
   - url: https://github.com/AgentOps-AI/agentops
@@ -60,8 +59,9 @@ openness:
   - url: https://api.github.com/repos/AgentOps-AI/agentops/contents/app
     shows: The app directory, listed to test whether anything is withheld. It holds LICENSE, README.md,
       SETUP_GUIDE.md, api, dashboard, clickhouse, opentelemetry-collector, deploy, e2e, graphana, handbook,
-      landing, supabase, scripts and compose.yaml, with its build and lint files. There is no ee/, no enterprise/
-      and no second license below it.
+      landing, supabase, scripts and compose.yaml, with its build and lint files. At this level there is no ee/
+      or enterprise/ directory, and app/LICENSE is the only license file. The listing is one level deep, so it
+      says nothing about the files below these directories.
     accessed: '2026-12-12'
     http_status: 200
     content_sha256: 4e46a9f594dc16ce5cc2b9e288ac22cec7d480f8e3203851105921d69270fdaf
