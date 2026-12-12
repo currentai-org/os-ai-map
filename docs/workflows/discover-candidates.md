@@ -20,6 +20,14 @@ product you already know about use `add-product`; to turn a seeded roster into r
 head products use `promote-category`; to re-verify what is already published use
 `refresh-category`.
 
+**A daily sweep also runs without you.** The platform reads the discovery feed every morning,
+keeps the first-seen, licensed repositories and models the map does not hold, and the proposals
+bridge turns them into one rolling `tail-batch` pull request of registry rows
+(`docs/operations/proposals-bridge.md`, the `new-candidate` kind). It covers GitHub and Hugging
+Face models only, down a predeclared cutoff, so a manual sweep is still how papers, packages,
+datasets, hardware and anything below that cutoff reach the registry. Check that pull request
+before you sweep, so the two do not add the same row.
+
 ## Inputs you need
 
 - The categories to sweep. Read them at run time through

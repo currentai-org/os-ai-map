@@ -6,6 +6,8 @@ and a reordering changes scores without changing any value, and the ADMISSION ru
 because a filler source that passes for evidence is worse than no source at all.
 """
 
+import json
+
 import pytest
 
 from build.serialize_rubric import (
@@ -455,6 +457,41 @@ def test_a_source_carries_its_recorded_fetch_result():
     assert by_url["https://x.test/a"]["source_content_sha256"] == "ab" * 32
     assert by_url["https://x.test/b"]["source_http_status"] == ""
     assert by_url["https://x.test/b"]["source_content_sha256"] == ""
+
+
+def test_openness_sources_carry_their_claims_as_json():
+    """The platform freshness producer checks each source for the claims `build.reverify`
+    checks it for, and reads them from this column. Openness rows carry the claims by source
+    position; other axes, and a run without `claims_for`, leave it blank."""
+    sources = _sources(
+        categories={"base": {"scoring_recipe": RECIPE, "products": ["m"]}},
+        scores={
+            "m": {
+                "openness": {
+                    "score": 3,
+                    "class": "open_weights",
+                    "components": "weights:open;data:closed",
+                    "sources": [
+                        {"url": "https://x.test/a", "shows": "Apache-2.0 in the model card", "accessed": "2026-06-04"},
+                        {"url": "https://x.test/b", "shows": "MIT in the LICENSE file", "accessed": "2026-06-04"},
+                    ],
+                },
+                "adoption": {
+                    "level": 2,
+                    "sources": [{"url": "https://x.test/c", "shows": "1,200 stars on GitHub", "accessed": "2026-06-04"}],
+                },
+            }
+        },
+    )
+    claims = [[{"dimension": "weights", "check": "shows"}], []]
+    tables, errors, _ = build_rubric(sources, POLICY, {}, claims_for=lambda slug, record: claims)
+    assert errors == []
+    by_url = {r["source_url"]: r for r in tables["product_score_sources"]}
+    assert json.loads(by_url["https://x.test/a"]["source_claims"]) == claims[0]
+    assert by_url["https://x.test/b"]["source_claims"] == "[]"
+    assert by_url["https://x.test/c"]["source_claims"] == ""
+    tables, _, _ = build_rubric(sources, POLICY, {})
+    assert {r["source_claims"] for r in tables["product_score_sources"]} == {""}
 
 
 def test_a_note_comes_out_per_axis_at_the_sources_grain():

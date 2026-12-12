@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from build import reverify
+from build import reverify, source_claims
 from build.check_verification import PLACEHOLDER_SHOWS
 
 
@@ -38,7 +38,7 @@ def test_oldest_products_ranks_by_min_axis_then_slug(tmp_path):
 
 # Minimal recipes so a dimension other than `license` (which is always required by
 # default — see `build.check_rubric.license_read_keys`) is required too, matching what
-# `build.check_verification.recorded_dimensions` reads off a category's own recipe.
+# `build.check_rubric.recorded_dimensions` reads off a category's own recipe.
 _SOURCE_RECIPE = {"openness": {"dimensions": {"source": {"reads": ["source"]}}}}
 _CORE_GATED_RECIPE = {"openness": {"dimensions": {"core-gated": {"reads": ["core-gated"]}}}}
 
@@ -340,11 +340,59 @@ def test_a_case_only_difference_confirms_rather_than_refuting(tmp_path):
     assert result.reconfirmed_by_spdx == [("openness", "https://huggingface.co/api/models/o/m")]
 
 
+def _dataset_result(tmp_path, recorded, card, url="https://huggingface.co/api/datasets/o/d"):
+    body_path = _body(tmp_path, "dataset.json", json.dumps({"cardData": card}))
+    root = _score_with_license(tmp_path, recorded, [_src(url, "a" * 64, ["license"])])
+    fake = lambda url, **kw: {"url": url, "http_status": 200, "content_sha256": "b" * 64,  # noqa: E731
+                              "body_path": str(body_path)}
+    return reverify.reverify_product(root, "p", date(2026, 12, 11), axes=("openness",), fetch=fake)
+
+
+def test_a_dataset_card_license_confirms_the_recorded_license(tmp_path):
+    result = _dataset_result(tmp_path, "ODC-BY", {"license": "odc-by"})
+    assert result.refuted == []
+    assert result.reconfirmed_by_spdx == [("openness", "https://huggingface.co/api/datasets/o/d")]
+
+
+def test_a_dataset_card_with_a_one_entry_license_list_confirms(tmp_path):
+    result = _dataset_result(tmp_path, "CC-BY-4.0", {"license": ["cc-by-4.0"]})
+    assert result.reconfirmed_by_spdx == [("openness", "https://huggingface.co/api/datasets/o/d")]
+
+
+def test_a_dataset_card_that_disagrees_abstains_and_never_refutes(tmp_path):
+    """Curators record what a dataset tag summarizes away, so a disagreement is not a finding.
+
+    Measured 2026-12-11: every one of the 9 disagreements among 124 dataset-info sources was a
+    per-subset license or a card contradicting its own metadata, already in the recorded value.
+    """
+    result = _dataset_result(tmp_path, "CC-BY-NC-SA-4.0", {"license": "cc-by-nc-4.0"})
+    assert result.refuted == []
+    assert result.reconfirmed_by_spdx == []
+
+
+def test_a_dataset_card_with_several_licenses_abstains(tmp_path):
+    result = _dataset_result(tmp_path, "CC-BY-4.0", {"license": ["cc-by-4.0", "mit"]})
+    assert result.reconfirmed_by_spdx == []
+    assert result.refuted == []
+
+
+def test_a_dataset_card_saying_other_abstains(tmp_path):
+    result = _dataset_result(tmp_path, "Apache-2.0", {"license": "other"})
+    assert result.reconfirmed_by_spdx == []
+
+
+def test_a_dataset_listing_is_not_read_as_one_dataset(tmp_path):
+    url = "https://huggingface.co/api/datasets?author=o&limit=100"
+    result = _dataset_result(tmp_path, "Apache-2.0", {"license": "apache-2.0"}, url=url)
+    assert result.reconfirmed_by_spdx == []
+
+
 def test_abstentions_are_read_per_source_from_the_routing_declaration():
     """The Hub and GitHub declare different abstentions, and the code must not flatten them."""
     values = reverify._abstain_values(str(reverify.ROOT))
     assert "cc" in values["huggingface_model"]
     assert "other" in values["huggingface_model"]
+    assert {"cc", "other"} <= values["huggingface_dataset"]
     # GitHub declares NOASSERTION only; `other` is not its escape hatch and must not be
     # borrowed from the Hub's route.
     assert "noassertion" in values["github"]
@@ -408,7 +456,7 @@ def test_a_stamped_axis_satisfies_the_invariant_gate(tmp_path):
     assert result.stamped == ["openness"]
     reverify.apply(root, "p", result, date(2026, 9, 9))
 
-    owner, recipes, product_types = reverify._recipe_context(str(root))
+    owner, recipes, product_types = source_claims.recipe_context(str(root))
     scores = {"p": yaml.safe_load((root / "sources/scores/p.yaml").read_text())}
     categories = {p.stem: yaml.safe_load(p.read_text())
                   for p in sorted((root / "sources/categories").glob("*.yaml"))}
@@ -805,3 +853,534 @@ def test_summarize_prints_a_saved_report_and_fetches_nothing(tmp_path, capsys):
                                                               unchanged=[["openness", "u1"]])]}))
     assert reverify.main(["--summarize", str(saved)], root=tmp_path) == 0
     assert "1 product(s) re-dated, on 1 source(s)" in capsys.readouterr().out
+
+
+# --- weights and availability, read from the Hub record the source cites -----------------
+
+_MODEL_URL = "https://huggingface.co/api/models/o/m"
+_DATASET_URL = "https://huggingface.co/api/datasets/o/d"
+_WEIGHTS = [{"rfilename": "config.json"}, {"rfilename": "tokenizer.json"},
+            {"rfilename": "model-00001-of-00002.safetensors"}, {"rfilename": "model-00002-of-00002.safetensors"}]
+_DATA = [{"rfilename": "README.md"}, {"rfilename": "data/train-00000-of-00001.parquet"}]
+
+
+def _record(repo="o/m", gated=False, private=False, disabled=False, siblings=_WEIGHTS, **extra):
+    record = {"id": repo, "gated": gated, "private": private, "disabled": disabled, "siblings": siblings}
+    record.update(extra)
+    return record
+
+
+def _fetched(tmp_path, payload, status=200, name="record.json"):
+    text = payload if isinstance(payload, str) else json.dumps(payload)
+    return {"http_status": status, "content_sha256": "b" * 64, "body_path": str(_body(tmp_path, name, text))}
+
+
+def _weights(tmp_path, payload, text="", value="open", url=_MODEL_URL, status=200):
+    return reverify._hub_access_verdict("weights", url, _fetched(tmp_path, payload, status), "weights", value, text)
+
+
+def _availability(tmp_path, payload, value, key="access", text="", url=_DATASET_URL):
+    return reverify._hub_access_verdict("availability", url, _fetched(tmp_path, payload), key, value, text)
+
+
+def test_ungated_weights_confirm_an_open_weights_claim_that_says_ungated(tmp_path):
+    assert _weights(tmp_path, _record(), text='Hub record: "gated": false, safetensors shards')[0] == reverify.CONFIRMS
+
+
+def test_a_gate_satisfies_open_weights_when_the_record_names_no_gate(tmp_path):
+    """The model ladders read a gate as friction, not a cap: `weights: open` holds behind one."""
+    assert _weights(tmp_path, _record(gated="manual"))[0] == reverify.CONFIRMS
+
+
+@pytest.mark.parametrize("text, gated, expected", [
+    ("weights download ungated", "manual", reverify.DISAGREES),
+    ('Hub record: gated "manual"', False, reverify.DISAGREES),
+    ("gating as auto", "auto", reverify.CONFIRMS),
+    ("gated is manual and private is false", "manual", reverify.CONFIRMS),
+])
+def test_a_gate_the_record_names_narrows_the_claim(tmp_path, text, gated, expected):
+    verdict, found = _weights(tmp_path, _record(gated=gated), text=text)
+    assert verdict == expected
+    assert (found != "") == (expected == reverify.DISAGREES)
+
+
+def test_words_naming_two_gate_states_abstain(tmp_path):
+    """`gated false ... searched for gated manual: none` names both; the record is ambiguous."""
+    text = "gated false and private false. Searched the record for gated manual: none."
+    assert _weights(tmp_path, _record(), text=text) == (reverify.ABSTAINS, "")
+
+
+@pytest.mark.parametrize("siblings, found", [
+    ([{"rfilename": "adapter_config.json"}, {"rfilename": "adapter_model.safetensors"}], "only adapters"),
+    ([{"rfilename": "config.json"}, {"rfilename": "tokenizer.model"}, {"rfilename": "training_args.bin"},
+      {"rfilename": "tokenizer.bin"}, {"rfilename": "README.md"}], "no weight files"),
+    ([{"rfilename": "model.safetensors", "size": 135}], "no weight files"),
+    ([], "no weight files"),
+])
+def test_a_file_list_without_real_weights_disagrees(tmp_path, siblings, found):
+    verdict, why = _weights(tmp_path, _record(siblings=siblings))
+    assert verdict == reverify.DISAGREES
+    assert found in why
+
+
+_ORBAX_METADATA = [{"rfilename": "README.md"}, {"rfilename": "_CHECKPOINT_METADATA"}, {"rfilename": "_METADATA"},
+                   {"rfilename": "manifest.ocdbt"}, {"rfilename": "ocdbt.process_0/manifest.ocdbt"}]
+
+
+def test_an_orbax_checkpoint_counts_as_weights_by_its_data_shards(tmp_path):
+    """The alphagenome shape: no file suffix any PyTorch format uses, and real weights."""
+    siblings = _ORBAX_METADATA + [{"rfilename": "ocdbt.process_0/d/41569d1134215cd16b582168403f7509"}]
+    assert _weights(tmp_path, _record(gated="auto", siblings=siblings), text='"gated":"auto"')[0] == reverify.CONFIRMS
+
+
+@pytest.mark.parametrize("siblings", [
+    _ORBAX_METADATA,
+    [{"rfilename": "README.md"}, {"rfilename": "checkpoint"}, {"rfilename": "model.ckpt.index"}],
+    [{"rfilename": "saved_model.pb"}, {"rfilename": "fingerprint.pb"}, {"rfilename": "variables/variables.index"}],
+])
+def test_checkpoint_metadata_alone_does_not_confirm_weights(tmp_path, siblings):
+    """Metadata says a checkpoint was written, not that its parameters are in the repository.
+    Without the data shards beside it the check neither confirms nor asserts absence."""
+    assert _weights(tmp_path, _record(siblings=siblings)) == (reverify.ABSTAINS, "")
+
+
+def test_a_tensorflow_checkpoint_counts_as_weights_by_its_data_shard(tmp_path):
+    siblings = [{"rfilename": "checkpoint"}, {"rfilename": "model.ckpt.index"},
+                {"rfilename": "model.ckpt.data-00000-of-00001"}]
+    assert _weights(tmp_path, _record(siblings=siblings))[0] == reverify.CONFIRMS
+
+
+def test_a_file_of_unknown_kind_beside_no_recognized_weights_abstains(tmp_path):
+    """No weight file is recognized, but a file of a kind the check does not know might be one,
+    so the record is not read as weightless."""
+    siblings = [{"rfilename": "README.md"}, {"rfilename": "config.json"}, {"rfilename": "model.baseline"}]
+    assert _weights(tmp_path, _record(siblings=siblings)) == (reverify.ABSTAINS, "")
+
+
+def test_a_safetensors_header_of_zero_parameters_is_a_placeholder(tmp_path):
+    payload = _record(siblings=[{"rfilename": "model.safetensors"}], safetensors={"total": 0})
+    assert _weights(tmp_path, payload)[0] == reverify.DISAGREES
+
+
+@pytest.mark.parametrize("name", ["onnx/model.onnx", "unet/diffusion_pytorch_model.safetensors",
+                                  "model-q4_k_m.gguf", "sam3.pt", "pytorch_model.bin"])
+def test_weight_formats_beyond_safetensors_count(tmp_path, name):
+    assert _weights(tmp_path, _record(siblings=[{"rfilename": name}]))[0] == reverify.CONFIRMS
+
+
+@pytest.mark.parametrize("payload, shown", [
+    (_record(private=True), "private"),
+    (_record(disabled=True), "disabled"),
+])
+def test_a_private_or_disabled_repository_disagrees(tmp_path, payload, shown):
+    verdict, found = _weights(tmp_path, payload)
+    assert verdict == reverify.DISAGREES
+    assert shown in found
+
+
+@pytest.mark.parametrize("payload, url, status", [
+    # An `expand[]=` query returns only what it names: no visibility, no file list.
+    ({"id": "o/m", "gated": False, "cardData": {}}, _MODEL_URL + "?expand[]=gated&expand[]=cardData", 200),
+    # A renamed repository redirects to a record for another id.
+    (_record(repo="new-org/m"), _MODEL_URL, 200),
+    # A record that does not say whether the file list is complete.
+    ({"id": "o/m", "gated": False, "private": False, "disabled": False}, _MODEL_URL, 200),
+    # An unknown gate value.
+    (_record(gated=True), _MODEL_URL, 200),
+    # A listing is many artifacts.
+    ([_record()], "https://huggingface.co/api/models?author=o&limit=100", 200),
+    # An error body, a failed fetch, a body that is not JSON.
+    ({"error": "Repository not found"}, _MODEL_URL, 401),
+    (_record(), _MODEL_URL, 500),
+    ("<html>bot wall</html>", _MODEL_URL, 200),
+])
+def test_an_incomplete_or_failed_observation_abstains(tmp_path, payload, url, status):
+    assert _weights(tmp_path, payload, url=url, status=status) == (reverify.ABSTAINS, "")
+
+
+@pytest.mark.parametrize("value", ["closed", "pending", "adapter-open", True])
+def test_weights_values_other_than_open_are_not_read(tmp_path, value):
+    assert _weights(tmp_path, _record(), value=value) == (reverify.ABSTAINS, "")
+
+
+@pytest.mark.parametrize("key, value, gated, expected", [
+    ("access", "public", False, reverify.CONFIRMS),
+    ("gated", "false", False, reverify.CONFIRMS),
+    ("ungated", "yes", False, reverify.CONFIRMS),
+    ("data", "downloadable", False, reverify.CONFIRMS),
+    ("access", "auto", "auto", reverify.CONFIRMS),
+    ("access", "manual", "manual", reverify.CONFIRMS),
+    ("gated", "terms-acceptance+contact-info", "auto", reverify.CONFIRMS),
+    ("access", "HF-gated", "manual", reverify.CONFIRMS),
+    ("access", "public", "auto", reverify.DISAGREES),
+    ("access", "auto", "manual", reverify.DISAGREES),
+    ("access", "manual", False, reverify.DISAGREES),
+    # `yes` means open only as `ungated: yes`, and `false` only as `gated: false`.
+    ("gated", "yes", False, reverify.ABSTAINS),
+    ("ungated", "false", False, reverify.ABSTAINS),
+    ("access", "internal-only", False, reverify.ABSTAINS),
+])
+def test_a_dataset_availability_value_names_the_access_it_claims(tmp_path, key, value, gated, expected):
+    payload = _record(repo="o/d", gated=gated, siblings=_DATA)
+    assert _availability(tmp_path, payload, value, key=key)[0] == expected
+
+
+def test_a_gate_a_dataset_record_names_narrows_a_generic_gated_value(tmp_path):
+    """`HF-gated` allows either mechanism; a `shows` that says "gating as auto" pins it."""
+    payload = _record(repo="o/d", gated="manual", siblings=_DATA)
+    assert _availability(tmp_path, payload, "HF-gated", text="reports gating as auto")[0] == reverify.DISAGREES
+
+
+@pytest.mark.parametrize("siblings", [
+    [{"rfilename": "README.md"}, {"rfilename": ".gitattributes"}],
+    [{"rfilename": "README.md"}, {"rfilename": "d.py"}],
+    [{"rfilename": "README.md"}, {"rfilename": "images/0001.png"}, {"rfilename": "dataset_infos.json"}],
+])
+def test_a_dataset_without_data_files_abstains(tmp_path, siblings):
+    """The corpus may be hosted elsewhere, behind a loading script or a link in the card."""
+    payload = _record(repo="o/d", siblings=siblings)
+    assert _availability(tmp_path, payload, "public") == (reverify.ABSTAINS, "")
+
+
+def _hub_product(tmp_path, record, shows, detail="checkpoints download from the Hub", digest="b" * 64,
+                 with_body=True):
+    recipe = {"openness": {"dimensions": {"weights": {"reads": ["weights"]}}}}
+    root = _score_with_sources(tmp_path, [_src(_MODEL_URL, "a" * 64, ["weights"], shows=shows),
+                                          _src("https://a/LICENSE", "c" * 64, ["license"])],
+                               dims=("license",), recipe=recipe)
+    path = root / "sources" / "scores" / "p.yaml"
+    data = yaml.safe_load(path.read_text())
+    data["openness"]["components"] = {"weights": {"value": "open", "detail": detail},
+                                      "license": {"value": "Apache-2.0"}}
+    sources = data["openness"].pop("sources")
+    data["openness"]["sources"] = sources
+    path.write_text(yaml.safe_dump(data, sort_keys=False, width=100))
+    body = _body(tmp_path, "record.json", json.dumps(record))
+
+    def fake(url, **kw):
+        if url == _MODEL_URL:
+            got = {"url": url, "http_status": 200, "content_sha256": digest}
+            if with_body:
+                got["body_path"] = str(body)
+            return got
+        return {"url": url, "http_status": 200, "content_sha256": "c" * 64}
+    return reverify.reverify_product(root, "p", date(2026, 12, 11), axes=("openness",), fetch=fake)
+
+
+def test_a_confirmed_hub_claim_re_dates_the_axis(tmp_path):
+    result = _hub_product(tmp_path, _record(), shows='Hub record: "gated": false')
+    assert result.stamped == ["openness"]
+    assert result.reconfirmed_by_record == [("openness", _MODEL_URL)]
+    counts = reverify.outcome_counts({
+        "stamped": result.stamped, "drifted": result.drifted, "transient": result.transient,
+        "unchanged": result.unchanged, "reconfirmed_by_record": result.reconfirmed_by_record})
+    assert (counts["verified"], counts["redated_verified"]) == (1, 1)
+
+
+def test_a_disagreeing_hub_record_is_drift_the_shows_match_cannot_rescue(tmp_path):
+    """The shard name the curator quoted is still in the body, and the repository is now
+    behind a manual gate the record says is not there. A surviving quote is not evidence."""
+    shows = 'ungated; the file list carries "model-00001-of-00002.safetensors"'
+    result = _hub_product(tmp_path, _record(gated="manual"), shows=shows)
+    assert result.stamped == []
+    assert result.reconfirmed_by_shows == []
+    assert result.drifted == [("openness", _MODEL_URL)]
+    assert [(dim, "manual" in found) for _a, _u, dim, found in result.disagreed] == [("weights", True)]
+
+
+def test_an_abstaining_hub_record_still_reaches_the_shows_match(tmp_path):
+    shows = 'the file list carries "model-00001-of-00002.safetensors"'
+    record = {"id": "o/m", "gated": False, "siblings": _WEIGHTS}  # no visibility fields
+    result = _hub_product(tmp_path, record, shows=shows)
+    assert result.reconfirmed_by_record == []
+    assert result.reconfirmed_by_shows == [("openness", _MODEL_URL)]
+    assert result.stamped == ["openness"]
+
+
+# --- an identical digest does not bypass a known structured contradiction -----------------
+
+def test_an_unchanged_record_that_contradicts_its_claim_is_not_re_dated(tmp_path):
+    """The body is byte-identical to the recorded one, and it already showed a manual gate the
+    record says is not there. Byte identity would re-affirm the contradiction, so the record's
+    fields are read on the unchanged body too, and the disagreement holds the axis back."""
+    result = _hub_product(tmp_path, _record(gated="manual"), shows='Hub record: "gated": false', digest="a" * 64)
+    assert ("openness", _MODEL_URL) not in result.unchanged
+    assert result.stamped == []
+    assert result.drifted == [("openness", _MODEL_URL)]
+    assert [dim for _a, _u, dim, _f in result.disagreed] == ["weights"]
+
+
+def test_an_unchanged_adapter_only_record_is_not_re_dated_as_open_weights(tmp_path):
+    adapter = [{"rfilename": "adapter_config.json"}, {"rfilename": "adapter_model.safetensors"}]
+    result = _hub_product(tmp_path, _record(siblings=adapter), shows="Hub record", digest="a" * 64)
+    assert result.stamped == []
+    assert [found for _a, _u, _d, found in result.disagreed] == ["file list holds only adapters"]
+
+
+def test_an_unchanged_record_that_agrees_still_confirms_as_unchanged(tmp_path):
+    result = _hub_product(tmp_path, _record(), shows='Hub record: "gated": false', digest="a" * 64)
+    assert ("openness", _MODEL_URL) in result.unchanged
+    assert result.reconfirmed_by_record == []
+    assert result.stamped == ["openness"]
+
+
+def test_an_unchanged_record_with_no_saved_body_stays_unchanged(tmp_path):
+    """Without a body there is nothing to read, so the check abstains and byte identity stands,
+    exactly as before the check existed."""
+    result = _hub_product(tmp_path, _record(gated="manual"), shows='"gated": false', digest="a" * 64,
+                          with_body=False)
+    assert ("openness", _MODEL_URL) in result.unchanged
+    assert result.stamped == ["openness"]
+
+
+# --- a record cited for its absence of weights --------------------------------------------
+
+_CONFIG_ONLY = [{"rfilename": "README.md"}, {"rfilename": "config.json"}, {"rfilename": "tokenizer.json"}]
+
+
+@pytest.mark.parametrize("shows, siblings", [
+    ("tokenizer and config only, no weight file.", _CONFIG_ONLY),
+    ("the repository holds no weights; the tier is API-only", _CONFIG_ONLY),
+    ("ships only a LoRA adapter", [{"rfilename": "adapter_config.json"}, {"rfilename": "adapter_model.safetensors"}]),
+])
+def test_a_record_cited_for_holding_no_weights_does_not_disagree(tmp_path, shows, siblings):
+    """voyage-embeddings cites voyage-4-large's record to show the API-only tiers ship no weights,
+    under `weights`, beside voyage-4-nano's record that ships them. The file list says what the
+    citation says, so it is not a contradiction of `weights: open`."""
+    payload = _fetched(tmp_path, _record(siblings=siblings))
+    verdict = reverify._hub_access_verdict("weights", _MODEL_URL, payload, "weights", "open", shows, shows=shows)
+    assert verdict == (reverify.ABSTAINS, "")
+
+
+def test_a_record_cited_for_holding_no_weights_does_not_confirm_once_weights_appear(tmp_path):
+    """The citation backs a SKU's absence, not the product's weights, so weights arriving there
+    leave the reading for a person rather than re-dating it."""
+    shows = "tokenizer and config only, no weight file."
+    payload = _fetched(tmp_path, _record())
+    verdict = reverify._hub_access_verdict("weights", _MODEL_URL, payload, "weights", "open", shows, shows=shows)
+    assert verdict == (reverify.ABSTAINS, "")
+
+
+def test_naming_an_adapter_file_is_not_an_assertion_that_weights_are_absent(tmp_path):
+    """The CoPE shape: the curator quoted "adapter_model.safetensors" while recording open weights."""
+    shows = 'lists the file "adapter_model.safetensors" among its siblings'
+    adapter = [{"rfilename": "adapter_config.json"}, {"rfilename": "adapter_model.safetensors"}]
+    payload = _fetched(tmp_path, _record(siblings=adapter))
+    verdict, found = reverify._hub_access_verdict("weights", _MODEL_URL, payload, "weights", "open", shows,
+                                                  shows=shows)
+    assert (verdict, found) == (reverify.DISAGREES, "file list holds only adapters")
+
+
+def test_an_unchanged_record_cited_for_holding_no_weights_stays_unchanged(tmp_path):
+    """Byte-identical, and showing exactly the absence its citation records: not drift."""
+    result = _hub_product(tmp_path, _record(siblings=_CONFIG_ONLY),
+                          shows="tokenizer and config only, no weight file.", digest="a" * 64)
+    assert ("openness", _MODEL_URL) in result.unchanged
+    assert result.disagreed == []
+    assert result.stamped == ["openness"]
+
+
+def test_the_absence_rule_reads_the_source_not_the_component_detail(tmp_path):
+    """A component detail that mentions another SKU's missing weights does not excuse this
+    record's: only the source's own `shows` says what this record was cited for."""
+    result = _hub_product(tmp_path, _record(siblings=_CONFIG_ONLY), shows='Hub record: "gated": false',
+                          detail="the API-only tiers ship no weights", digest="a" * 64)
+    assert result.stamped == []
+    assert [found for _a, _u, _d, found in result.disagreed] == ["file list holds no weight files"]
+
+
+# --- the claims the platform producer reads, per source --------------------------------------
+
+_WEIGHTS_RECIPE = {"openness": {"dimensions": {"weights": {"reads": ["weights"]},
+                                               "source": {"reads": ["source"]}}}}
+
+
+def test_license_match_lists_the_ids_the_license_check_reads_as_the_recorded_one():
+    match = source_claims.license_match("Apache-2.0")
+    assert "apache-2.0" in match
+    # Every id it lists must be one `normalize_license` folds onto the recorded name, so the
+    # producer can test membership without a copy of the alias table.
+    from build.check_rubric import normalize_license
+    assert all(normalize_license(m).lower() == "apache-2.0" for m in match)
+    assert match == sorted(match)
+
+
+@pytest.mark.parametrize("recorded", ["", "Apache-2.0 + Llama-3.1-Community"])
+def test_license_match_is_none_where_the_license_check_abstains(recorded):
+    assert source_claims.license_match(recorded) is None
+
+
+# A Hub slug reads through the `huggingface:` alias group, as the sweep's license rows read it.
+# Measured 2026-12-11: without it, `llama2` and `llama3.1` refuted three records on two products
+# (aegis-guard, llama-guard) whose recorded license they name.
+@pytest.mark.parametrize("url,payload,recorded,expected", [
+    ("https://huggingface.co/api/models/meta-llama/Llama-Guard-3-8B", {"cardData": {"license": "llama3.1"}},
+     "Llama-3.1-Community(NOT OSI, >700M-MAU restriction)", reverify.CONFIRMS),
+    ("https://huggingface.co/api/models/meta-llama/LlamaGuard-7b", {"cardData": {"license": "llama2"}},
+     "Llama-2-Community(NOT OSI)", reverify.CONFIRMS),
+    ("https://huggingface.co/api/models/o/m", {"license": "llama3.1"}, "Llama-3.1-Community-License", reverify.CONFIRMS),
+    ("https://huggingface.co/api/datasets/o/d", {"cardData": {"license": "odc-by"}}, "ODC-By-1.0", reverify.CONFIRMS),
+    # A different license is still a refutation.
+    ("https://huggingface.co/api/models/o/m", {"cardData": {"license": "llama3.1"}}, "Llama-2-Community",
+     reverify.REFUTES),
+    # GitHub serves SPDX ids and does not read the Hub's group.
+    ("https://api.github.com/repos/o/r/license", {"license": {"spdx_id": "llama3.1"}}, "Llama-3.1-Community",
+     reverify.REFUTES),
+])
+def test_a_hub_license_slug_reads_through_the_hub_alias_group(tmp_path, url, payload, recorded, expected):
+    verdict, _found = reverify._spdx_verdict(url, _fetched(tmp_path, payload), recorded)
+    assert verdict == expected
+
+
+def test_license_match_lists_the_hub_slugs_only_for_a_hub_source():
+    assert "llama3.1" in source_claims.license_match("Llama-3.1-Community", hub=True)
+    assert "llama3.1" not in source_claims.license_match("Llama-3.1-Community")
+    assert source_claims.license_match("Apache-2.0", hub=True) == ["apache-2.0"]
+
+
+def test_the_hub_comparison_is_the_license_rows_comparison():
+    """`canonical_license(x, hub=True)` and `license_rows.canonical(x, <Hub source>)` read one
+    alias declaration two ways; over every alias key and canonical name they agree."""
+    from build import license_rows
+    from build.check_rubric import hub_license_aliases, recorded_license_aliases
+    names = (set(hub_license_aliases()) | set(hub_license_aliases().values())
+             | set(recorded_license_aliases()) | set(recorded_license_aliases().values()))
+    for name in sorted(names):
+        assert source_claims.canonical_license(name, True) == license_rows.canonical(name, license_rows.HF_MODEL)
+        assert source_claims.canonical_license(name, False) == license_rows.canonical(name, license_rows.GITHUB)
+
+
+def test_a_hub_sources_export_carries_the_hub_slugs(tmp_path):
+    root = _score_with_sources(tmp_path, [
+        _src("https://huggingface.co/api/models/o/m", "a" * 64, ["license"]),
+        _src("https://api.github.com/repos/o/r/license", "b" * 64, ["license"]),
+    ], dims=("license",))
+    path = root / "sources" / "scores" / "p.yaml"
+    score = yaml.safe_load(path.read_text())
+    score["openness"]["components"]["license"] = {"value": "Llama-3.1-Community"}
+    hub, github = source_claims.openness_source_claims(root, "p", score)
+    assert "llama3.1" in hub[0]["license_match"]
+    assert "llama3.1" not in github[0]["license_match"]
+
+
+def test_source_claims_carry_the_claim_each_source_is_checked_for(tmp_path):
+    root = _score_with_sources(tmp_path, [
+        _src("https://huggingface.co/api/models/o/m", "a" * 64, ["weights", "license"]),
+        _src("https://o.test/README", "b" * 64, ["source"]),
+        _src("https://o.test/blog", "c" * 64, ["paper"]),
+    ], dims=("license", "weights", "source"), recipe=_WEIGHTS_RECIPE)
+    path = root / "sources" / "scores" / "p.yaml"
+    score = yaml.safe_load(path.read_text())
+    score["openness"]["components"]["license"] = {"value": "Apache-2.0"}
+    score["openness"]["components"]["weights"] = {"value": "open", "detail": "ungated safetensors"}
+    claims = source_claims.openness_source_claims(root, "p", score)
+    assert [[c["check"] for c in cs] for cs in claims] == [["hub", "license"], ["shows"], []]
+    hub, lic = claims[0]
+    assert hub == {"dimension": "weights", "check": "hub", "key": "weights", "value": "open",
+                   "detail": "ungated safetensors"}
+    assert lic["dimension"] == "license" and "apache-2.0" in lic["license_match"]
+    assert claims[1] == [{"dimension": "source", "check": "shows"}]
+
+
+def test_a_dimension_no_digested_source_establishes_is_exported_as_unestablished(tmp_path):
+    """A run refuses a product whose required dimension no digested source establishes, and
+    the producer judges one source at a time. The export marks every digested, claim-bearing
+    source with that dimension as `unestablished`, which the producer cannot read and so
+    reports as changed."""
+    root = _score_with_sources(tmp_path, [
+        _src("https://a/LICENSE", "a" * 64, ["license"]),
+        {"url": "https://a/README", "shows": "x", "establishes": ["source"]},
+        _src("https://a/blog", "c" * 64, ["paper"]),
+    ], recipe=_SOURCE_RECIPE)
+    path = root / "sources" / "scores" / "p.yaml"
+    score = yaml.safe_load(path.read_text())
+    result = reverify.reverify_product(root, "p", date(2026, 9, 1),
+                                       fetch=lambda url, **kw: {"transient": True})
+    assert result.skipped == [("openness", "source has no digested establishing source")]
+    claims = source_claims.openness_source_claims(root, "p", score)
+    assert claims[0][-1] == {"dimension": "source", "check": "unestablished"}
+    assert claims[1] == [{"dimension": "source", "check": "shows"}]  # undigested: never judged
+    assert claims[2] == []  # establishes nothing required: never fetched
+
+
+def test_a_source_naming_a_shared_key_establishes_every_dimension_that_reads_it():
+    """On the hardware ladders `board_design` and `form_factor` both answer from `form_factor`,
+    and `availability` answers from `retail`. A source naming the key establishes each dimension
+    that reads it, as the invariant gate counts it; naming one dimension establishes only that
+    one."""
+    required = {"form_factor": "form_factor", "board_design": "form_factor",
+                "retail": "retail", "availability": "retail", "license": "license"}
+    dims = source_claims.source_dimensions
+    assert dims(required, {"establishes": ["form_factor"]}) == ["form_factor", "board_design"]
+    assert dims(required, {"establishes": ["board_design"]}) == ["board_design"]
+    assert dims(required, {"establishes": ["retail", "form_factor", "retail"]}) == [
+        "retail", "availability", "form_factor", "board_design"]
+    assert dims(required, {"establishes": ["paper"]}) == []
+    assert dims(required, {}) == []
+
+
+def test_source_dimensions_counts_exactly_what_the_invariant_gate_counts():
+    """`check_verification` takes a dimension as established by a source naming the dimension
+    or its recorded key. `source_dimensions` must agree with it on every combination, or a run
+    holds back a product the gate passes (or the reverse). The gate side is the real
+    `invariant`, run on a one-source product, not a copy of its rule."""
+    import itertools
+    import re
+
+    from build.check_rubric import recorded_dimensions
+    from build.check_verification import invariant
+
+    recipe = {"openness": {
+        "dimensions": {
+            "form_factor": {"values": ["open", "closed"], "reads": ["form_factor"]},
+            "board_design": {"values": ["open", "closed"], "reads": ["form_factor"]},
+            "data": {"values": ["open", "closed"], "reads": ["data", "post-training-data"]},
+        },
+        "license_tier": {"reads": ["license"], "values": {}},
+        "formula": [{"when": {}, "then": {"score": 5, "class": "open_source"}}],
+    }}
+    components = "form_factor:open;post-training-data:open;license:Apache-2.0(OSI)"
+    required = recorded_dimensions(dict(c.split(":", 1) for c in components.split(";")), recipe)
+    assert required == {"form_factor": "form_factor", "board_design": "form_factor",
+                        "data": "post-training-data", "license": "license"}
+    categories = {"hw": {"name": "hw", "products": ["p"], "scoring_recipe": recipe}}
+    names = ["form_factor", "board_design", "data", "post-training-data", "license", "paper"]
+    for n in range(len(names) + 1):
+        for combo in itertools.combinations(names, n):
+            source = {"url": "https://a", "shows": "x", "accessed": "2026-12-01", "http_status": 200,
+                      "content_sha256": "a" * 64, "establishes": list(combo)}
+            scores = {"p": {"product": "p", "openness": {
+                "score": 5, "class": "open_source", "components": components,
+                "last_verified": "2026-12-01", "sources": [source]}}}
+            problems = invariant(scores, categories, {"hw": {"*": recipe}}, {})
+            held = set(re.findall(r"records '(\w+)'", " ".join(problems)))
+            gate = set(required) - held
+            got = source_claims.source_dimensions(required, source)
+            assert set(got) == gate and len(got) == len(set(got)), (combo, problems)
+
+
+def test_source_claims_attribute_a_source_exactly_as_a_run_plans_it(tmp_path):
+    """The export and `plan_product` share `source_dimensions`, so a source the producer is
+    told to check for a dimension is one a run reads for that dimension, and no other."""
+    root = _score_with_sources(tmp_path, [
+        _src("https://a/LICENSE", "a" * 64, ["license"]),
+        _src("https://a/README", "b" * 64, ["source", "license"]),
+        _src("https://a/notes", "c" * 64, ["unrelated"]),
+    ], recipe=_SOURCE_RECIPE)
+    score = yaml.safe_load((root / "sources" / "scores" / "p.yaml").read_text())
+    planned: dict[int, set[str]] = {}
+    for dim, entries in reverify.plan_product(root, "p", score, ("openness",))["openness"].items():
+        for position, _src_entry in entries:
+            planned.setdefault(position, set()).add(dim)
+    claims = source_claims.openness_source_claims(root, "p", score)
+    exported = {i: {c["dimension"] for c in cs} for i, cs in enumerate(claims) if cs}
+    assert exported == planned
+
+
+def test_an_unverified_openness_block_exports_no_claims(tmp_path):
+    """A run skips a block with no `last_verified`, so the producer must not re-date it."""
+    root = _score_with_sources(tmp_path, [_src("https://a/LICENSE", "a" * 64, ["license"])],
+                               recipe=_SOURCE_RECIPE)
+    score = yaml.safe_load((root / "sources" / "scores" / "p.yaml").read_text())
+    del score["openness"]["last_verified"]
+    assert source_claims.openness_source_claims(root, "p", score) == [[]]

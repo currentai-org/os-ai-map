@@ -1345,6 +1345,11 @@ def contract_fingerprint(dep: dict) -> str:
 
 _HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
+#: What a currentai.* contract may say the platform object is, when it is not a code model. A
+#: static model is an uploaded table (a CSV or an agent's write): there is no code to mirror, so
+#: the contract anchors on its typed columns, exactly as an oso.* upstream does.
+PLATFORM_KINDS = {"static_model"}
+
 
 def dependency_violations() -> list[str]:
     """assets.yaml and dependencies.yaml obey ADR-003 gates 2, 3, 4 and contract integrity.
@@ -1357,6 +1362,8 @@ def dependency_violations() -> list[str]:
     Integrity: exactly one provenance anchor, self-consistent -- a currentai.* mirror uses
       verified_revision + a mirror block whose local_sha256 matches the file; an oso.* upstream
       uses content_contract_sha256 (64 hex, recomputed from typed expected_columns) + verified_at.
+      A currentai.* STATIC model (`platform_kind: static_model`, an uploaded table with no code)
+      has nothing to mirror, so it takes the column anchor and carries no files or mirror block.
     """
     problems: list[str] = []
     deps = dependencies()
@@ -1412,21 +1419,42 @@ def dependency_violations() -> list[str]:
                 problems.append(f"{t}: dependency contract is missing {field}")
 
         # Provenance anchor: exactly one, and internally self-consistent.
+        platform_kind = d.get("platform_kind")
+        if platform_kind is not None and platform_kind not in PLATFORM_KINDS:
+            problems.append(f"{t}: platform_kind {platform_kind!r} not in {sorted(PLATFORM_KINDS)}")
+        static = platform_kind == "static_model"
         has_rev = d.get("verified_revision") is not None
         has_hash = bool(d.get("content_contract_sha256")) and bool(d.get("verified_at"))
         if has_rev == has_hash:
             problems.append(
                 f"{t}: needs exactly one provenance anchor -- verified_revision (currentai.* "
-                "mirror), OR content_contract_sha256 + verified_at (oso.* upstream)"
+                "mirror), OR content_contract_sha256 + verified_at (oso.* upstream or currentai.* "
+                "static model)"
             )
             continue
         if has_rev:
             if not str(t).startswith("currentai."):
                 problems.append(f"{t}: verified_revision anchors a currentai.* model; this is not one")
+            if static:
+                problems.append(
+                    f"{t}: a static model has no code revision to mirror; anchor it on "
+                    "content_contract_sha256 + verified_at"
+                )
             problems += _mirror_integrity(d)
         else:
-            if not str(t).startswith("oso."):
-                problems.append(f"{t}: content_contract_sha256 anchors an oso.* upstream; this is not one")
+            if static:
+                if not str(t).startswith("currentai."):
+                    problems.append(f"{t}: platform_kind static_model names a currentai.* upload; this is not one")
+                if d.get("files") or d.get("mirror"):
+                    problems.append(
+                        f"{t}: a static model has no code to mirror, so its contract claims no "
+                        "files and carries no mirror block"
+                    )
+            elif not str(t).startswith("oso."):
+                problems.append(
+                    f"{t}: content_contract_sha256 anchors an oso.* upstream or a currentai.* static "
+                    "model (platform_kind: static_model); this is neither"
+                )
             got = d.get("content_contract_sha256")
             if not (isinstance(got, str) and _HEX64_RE.match(got)):
                 problems.append(f"{t}: content_contract_sha256 must be 64 lowercase hex chars")
@@ -1436,7 +1464,7 @@ def dependency_violations() -> list[str]:
                     "table + grain + typed expected_columns (edit the contract, then the hash)"
                 )
             if not d.get("expected_columns"):
-                problems.append(f"{t}: oso.* contract needs typed expected_columns (name + type)")
+                problems.append(f"{t}: a column-anchored contract needs typed expected_columns (name + type)")
             for c in d.get("expected_columns") or []:
                 if not (isinstance(c, dict) and c.get("name") and c.get("type")):
                     problems.append(f"{t}: each expected_columns entry needs a name and a type: {c!r}")

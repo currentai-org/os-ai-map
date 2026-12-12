@@ -116,7 +116,10 @@ Gates              check_*, one module per question. Four families:
                      evidence   check_verification, check_freshness, check_refetch,
                                 check_citations, check_reconciliation (the Phase 4
                                 adoption release gate, #410; report-only in the weekly
-                                reconciliation workflow, not in preflight or CI)
+                                reconciliation workflow, not in preflight or CI),
+                                check_history_capture (each history model holds its
+                                upstream's latest sweep; the history-capture workflow,
+                                not in preflight or CI)
                      payload    check_payload, check_retirement, check_parity
                      coverage   check_routing, check_artifacts
                      prose      check_prose_diff (a prose pass moved only prose; run locally,

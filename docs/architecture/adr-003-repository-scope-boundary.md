@@ -11,7 +11,7 @@ disposition `frozen-without-producer`, recorded per asset in `warehouse/audits/e
 deployed table is retained and frozen at its last publish, its repo producer removed, and its
 consumers still resolve against it. `long_tail` is not a governed population, and the gates are what
 keep it from becoming one again. The governed inventory holds <!-- count:governed_assets -->36
-governed assets against <!-- count:dependencies -->27 dependency contracts.
+governed assets against <!-- count:dependencies -->39 dependency contracts.
 
 **Supersedes:** the scope *basis* of ADR-002 and `data-architecture.md` §11.3 (the transitive-closure
 membership rule). ADR-002's provenance test (`registry` vs `catalog`) stands; its assumption that every
@@ -105,7 +105,8 @@ Category-3 OSO inputs are recorded as **contracts**, not owned models. The schem
     - warehouse/models/observations/product_adoption_current.sql
   # Provenance anchor — exactly one of:
   verified_revision: <integer platform revision number, == the mirror block's revision>   # currentai.* mirror, OR
-  # content_contract_sha256: <hash> + verified_at: <date>   # for an oso.* upstream with no revision
+  # content_contract_sha256: <hash> + verified_at: <date>   # for an oso.* upstream with no revision,
+  #                                                         # or a currentai.* static model (platform_kind: static_model)
   owner: oso                                      # NOT this repo
 ```
 
@@ -114,9 +115,21 @@ repo keeps its read-only `mirror` **file** (claimed by the contract) and the gat
 `local_sha256`, so a silent edit is caught. An `oso.*` upstream that has no model revision instead
 records a `content_contract_sha256` — the fingerprint of the agreed schema (table + grain + TYPED
 `expected_columns`, each `{name, type, nullable}`; names alone are insufficient) — plus a `verified_at`
-date, and the gate recomputes it. A dependency entry confers **no** migration status, retirement policy,
+date, and the gate recomputes it. A `currentai.*` **static model** (an uploaded table, such as an agent's
+settings row) has no code and so no revision to mirror: its contract says `platform_kind: static_model`,
+takes the same column anchor as an `oso.*` upstream, and claims no files and no mirror block. The gate
+refuses a static model with a revision anchor, and a column anchor on any other `currentai.*` table. A
+dependency entry confers **no** migration status, retirement policy,
 or namespace-cleanup obligation; a `currentai.*` mirror the repo will retire (the openness chain, #384)
 carries a `retirement_context` recording that the repo drives the retirement without owning the model.
+
+A standalone platform dataset enters this file the day a contracted model starts reading it, and the
+contract follows the reads to their sources. The `currentai.discovery` dataset was built on
+2026-11-24 as a platform product of its own. On 2026-12-11 the bridge's `new-candidate` producer,
+`currentai.int_candidates.new_candidates`, began reading `discovery.discovery_feed`, so the feed and
+its eight inputs became contracts with mirrors under `warehouse/models/discovery/`. The dataset's
+other models, which nothing contracted reads, stay out. That makes the repository record the revision
+it reviewed. It does not make the repository own the dataset or its schedule.
 
 `owner: oso` means Carl Cervone (`@ccerv1`), an OSO maintainer, maintains the model. The OSO platform
 repository is private, so anyone else who needs a change to an `owner: oso` model opens an issue in this
