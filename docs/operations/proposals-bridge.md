@@ -118,7 +118,11 @@ it reads is published.** Three pieces keep the two in step:
    repo reads as the recorded one) or `shows`. An empty list means a run never reads the source,
    and the producer does not fetch it. A source also carries an `unestablished` entry for a
    required dimension that no digested source establishes. A run refuses such a product, the
-   producer cannot read that check, and it reports the source `changed`. The table is published by
+   producer cannot read that check, and it reports the source `changed`. A source naming a recorded
+   key that two dimensions read (`form_factor` for `form_factor` and `board_design` on the hardware
+   ladders) establishes both, as the invariant gate counts it, and each is checked on its own. Until
+   2026-12-12 it established only one, which held back 19 hardware and robotics products that the
+   gate passed. The table is published by
    `registry.yml` on merge to `main`, so a change to the export goes live with its pull request.
    Exporting the resolved claims keeps the recipes and the license alias tables out of the producer.
 2. **The producer.** It ports `_hub_access_verdict` and its constants, and the dataset branch of
