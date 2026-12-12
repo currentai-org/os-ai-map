@@ -85,13 +85,19 @@ def source_dimensions(required: dict[str, str], src: dict) -> list[str]:
 
     A source may name the dimension or the recorded key that answers it, the either-or
     `plan_product` and the invariant gate accept. Shared with `plan_product` so the platform
-    export (`openness_source_claims`) attributes a source exactly as a run does."""
-    aliases = {key: name for name, key in required.items() if key != name}
-    out = []
+    export (`openness_source_claims`) attributes a source exactly as a run does.
+
+    Two dimensions can read one recorded key: on the hardware ladders `board_design` and
+    `form_factor` both answer from `form_factor`. The invariant gate
+    (`check_verification`) counts a source naming that key as establishing each of them, so this
+    does too, and each is still checked on its own. It once mapped a key to a single dimension,
+    so a run held back a product the gate passed (19 hardware and robotics products, measured
+    2026-12-11). A dimension appears once, however many of its names the source lists."""
+    out: list[str] = []
     for d in src.get("establishes") or []:
-        name = d if d in required else aliases.get(d)
-        if name:
-            out.append(name)
+        for name, key in required.items():
+            if d in (name, key) and name not in out:
+                out.append(name)
     return out
 
 
@@ -181,7 +187,9 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
     it reports as `changed`. So the product is not proposed, as a run would not re-date it.
     Measured 2026-12-11 on the 229 products the producer checked that day, this was the one
     product the producer passed and a run refused (`berkeley-humanoid-lite`, whose
-    `board_design` reads the same recorded key as `form_factor`)."""
+    `board_design` reads the same recorded key as `form_factor`). That case is gone now that
+    `source_dimensions` maps a shared key to every dimension reading it; the marker still
+    guards a dimension that no digested source names at all."""
     block = score.get("openness")
     sources = (block or {}).get("sources") or [] if isinstance(block, dict) else []
     if not isinstance(block, dict) or not block.get("last_verified"):

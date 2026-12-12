@@ -1303,6 +1303,37 @@ def test_a_dimension_no_digested_source_establishes_is_exported_as_unestablished
     assert claims[2] == []  # establishes nothing required: never fetched
 
 
+def test_a_source_naming_a_shared_key_establishes_every_dimension_that_reads_it():
+    """On the hardware ladders `board_design` and `form_factor` both answer from `form_factor`,
+    and `availability` answers from `retail`. A source naming the key establishes each dimension
+    that reads it, as the invariant gate counts it; naming one dimension establishes only that
+    one."""
+    required = {"form_factor": "form_factor", "board_design": "form_factor",
+                "retail": "retail", "availability": "retail", "license": "license"}
+    dims = source_claims.source_dimensions
+    assert dims(required, {"establishes": ["form_factor"]}) == ["form_factor", "board_design"]
+    assert dims(required, {"establishes": ["board_design"]}) == ["board_design"]
+    assert dims(required, {"establishes": ["retail", "form_factor", "retail"]}) == [
+        "retail", "availability", "form_factor", "board_design"]
+    assert dims(required, {"establishes": ["paper"]}) == []
+    assert dims(required, {}) == []
+
+
+def test_source_dimensions_counts_exactly_what_the_invariant_gate_counts():
+    """`check_verification` takes a dimension as established by a source naming the dimension
+    or its recorded key. `source_dimensions` must agree with it on every combination, or a run
+    holds back a product the gate passes (or the reverse)."""
+    import itertools
+    required = {"form_factor": "form_factor", "board_design": "form_factor",
+                "data": "post-training-data", "license": "license"}
+    names = ["form_factor", "board_design", "data", "post-training-data", "license", "paper"]
+    for n in range(len(names) + 1):
+        for combo in itertools.combinations(names, n):
+            gate = {d for d, k in required.items() if {d, k} & set(combo)}
+            got = source_claims.source_dimensions(required, {"establishes": list(combo)})
+            assert set(got) == gate and len(got) == len(set(got)), combo
+
+
 def test_source_claims_attribute_a_source_exactly_as_a_run_plans_it(tmp_path):
     """The export and `plan_product` share `source_dimensions`, so a source the producer is
     told to check for a dimension is one a run reads for that dimension, and no other."""
