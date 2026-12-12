@@ -1,82 +1,39 @@
 product: nvidia-run-ai
 openness:
-  score: 5
-  class: open_source
+  score: 1
+  class: closed
   components:
     license:
-    - name: Apache-2.0
-      detail: OSI
+    - name: Proprietary
     source:
-      value: public
-      detail: the control plane and cluster services ship in the dsx-ai-factory/run-ai monorepo; the published
-        repo is the running product, self-host included
-    core-gated:
-      value: ungated
-      detail: a 33,569-entry recursive tree carries no ee, enterprise, commercial or proprietary path; NVIDIA's
-        own docs describe the paid tier as enterprise support and an SLA over the same software, not a withheld
-        feature set
+      value: closed
+      detail: the platform is unpublished; the separately published KAI Scheduler is a different product,
+        scored on its own record
     context:
       service:
         value: proprietary
-        detail: NVIDIA sells enterprise support and an SLA, plus a hosted control-plane service, beside
-          the published code
+        detail: NVIDIA commercial platform
   confidence: high
-  note: NVIDIA now publishes the Run:ai control plane and cluster services themselves as a public Apache-2.0
-    repository, not just the KAI Scheduler component beside it. The only things sold alongside the published
-    code are enterprise support with an SLA and a hosted control-plane service, neither of which withholds
-    a piece of the software itself.
-  raw: license:Apache-2.0(OSI);source:public(the control plane and cluster services ship in the dsx-ai-factory/run-ai
-    monorepo; the published repo is the running product, self-host included);core-gated:ungated(a 33,569-entry
-    recursive tree carries no ee, enterprise, commercial or proprietary path; NVIDIA's own docs describe
-    the paid tier as enterprise support and an SLA over the same software, not a withheld feature set);service:proprietary(NVIDIA
-    sells enterprise support and an SLA, plus a hosted control-plane service, beside the published code)
-  last_verified: '2026-12-12'
+  note: NVIDIA Run:ai is a closed commercial platform. NVIDIA separately open-sourced KAI Scheduler, described
+    as 'based on NVIDIA Run:ai,' but that is a distinct published project scored on its own, so it does
+    not lift this platform's source dimension.
+  raw: license:Proprietary;service:proprietary(NVIDIA commercial platform);source:closed(the
+    platform is unpublished; the separately published KAI Scheduler is a different
+    product, scored on its own record)
+  last_verified: '2026-09-15'
   sources:
   - url: https://www.nvidia.com/en-us/software/run-ai/
-    shows: 'NVIDIA''s Run:ai product page, rewritten: "What Is NVIDIA Run:ai? NVIDIA Run:ai is the open
-      source AI workload and GPU orchestration platform for Kubernetes," and "NVIDIA Run:ai Is Fully Open
-      Source. Organizations can deploy the integrated platform, adopt individual projects, extend NVIDIA
-      Run:ai, and contribute to its development," with an "Explore NVIDIA Run:ai on GitHub" link to the
-      dsx-ai-factory/run-ai repository.'
-    accessed: '2026-12-12'
+    shows: 'NVIDIA''s Run:ai product page: ''The enterprise platform for AI workloads
+      and GPU orchestration'', with dynamic resource allocation and GPU pooling across
+      public clouds, private clouds, hybrid environments and on-premise data centres,
+      and the note that the open-source KAI Scheduler is ''based on NVIDIA Run:ai''.
+      Establishes a closed platform with a separately published component.'
+    accessed: '2026-09-15'
     http_status: 200
-    content_sha256: afbdcb5297f1d03a029de30626caa8cd13f0d3b8bd7e4448b495515e67e4b3cb
+    content_sha256: f7e926f23072c3709cfd6fd678f62ea7f32c59e56aaf56bb7419978dbe865959
     establishes:
     - source
-  - url: https://raw.githubusercontent.com/dsx-ai-factory/run-ai/main/README.md
-    shows: 'The monorepo README: "This monorepo contains the NVIDIA Run:ai control plane and cluster services,
-      installer, CLI, MCP server, documentation, shared client packages, and the local development environment,"
-      with a local-dev.sh script that builds the control plane and cluster services from source. This is
-      the running product itself, not a client or SDK shim.'
-    accessed: '2026-12-12'
-    http_status: 200
-    content_sha256: 4c1fb3173d3c1a0b257b746b9c8dc9270840b066950ec5548e4806da82fc634b
-    establishes:
-    - source
-  - url: https://raw.githubusercontent.com/dsx-ai-factory/run-ai/main/LICENSE
-    shows: 'The repository LICENSE, read in full: unmodified Apache License 2.0 text, preceded by an NVIDIA
-      CORPORATION & AFFILIATES copyright line rather than a substituted clause.'
-    accessed: '2026-12-12'
-    http_status: 200
-    content_sha256: 693d9c129d54c1d96b69ac048b90f6252be9e4a14655b89bee9119d6f3f09438
-    establishes:
     - license
-  - url: https://raw.githubusercontent.com/dsx-ai-factory/run-ai/main/docs/README.md
-    shows: '"NVIDIA Run:ai is available as open source. The NVIDIA Run:ai Support-Entitled Release is available
-      for organizations that require NVIDIA enterprise support and an SLA" — a paid support tier on the
-      same code, not a withheld feature.'
-    accessed: '2026-12-12'
-    http_status: 200
-    content_sha256: aaabb78ef8f2e2c565ac442a95f3c9f6567713b6fa77ee2f3dad8111630f34b9
-    establishes:
-    - core-gated
-  - url: https://raw.githubusercontent.com/dsx-ai-factory/run-ai/main/GOVERNANCE.md
-    shows: '"This is an NVIDIA open-source project. The source is public and contributions are welcome."'
-    accessed: '2026-12-12'
-    http_status: 200
-    content_sha256: 82c6cb6f33d30fcdffaeb940d10972cd34f50650b683a030ea9f42512c5d153d
-    establishes:
-    - core-gated
 adoption:
   level: null
   reach: null
