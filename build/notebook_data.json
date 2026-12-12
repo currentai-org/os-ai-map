@@ -156659,7 +156659,7 @@
             "level": 5,
             "signal_type": "usage_volume",
             "confidence": "high",
-            "note": "Adoption is measured as npm downloads of `@modelcontextprotocol/sdk`, the protocol's official TypeScript SDK.",
+            "note": "The recorded measurement counts npm downloads of the v1 `@modelcontextprotocol/sdk` alone, the only package the registry declared when it was taken. The v2 `@modelcontextprotocol/server` and `@modelcontextprotocol/client` join the count at the first scheduled reconciliation after this declaration is published.",
             "reach": ">10M",
             "last_verified": "2026-11-07",
             "sources": [
@@ -170042,6 +170042,10 @@
           "tier": null,
           "maturity": null,
           "mature": false,
+          "end_of_life": {
+            "date": "2027-01-01",
+            "source": "https://developers.google.com/custom-search/v1/overview"
+          },
           "freshness": {
             "date": "2026-09-16",
             "basis": "verified",
@@ -215464,10 +215468,9 @@
           "openness": {
             "score": 5,
             "class": "open_source",
-            "components": "license:MPL-2.0(OSI);source:public(dstackai/dstack is the control plane you run);core-gated:ungated(a 2,640-entry recursive tree carries a single LICENSE.md and no path matching enterprise, ee, commercial or proprietary)",
+            "components": "license:MPL-2.0(OSI);source:public(dstackai/dstack is the control plane you run);core-gated:ungated(the 2026-09-15 tree carried a single LICENSE.md and no enterprise path; the current tree adds an example plugin built on a dstack-enterprise image, and the reading is held)",
             "confidence": "high",
-            "note": "dstack is licensed under the Mozilla Public License 2.0, read from the LICENSE.md body; MPL-2.0 sits beside Apache and MIT as an OSI license. The repository tree carries that one license file and no enterprise, ee or commercial path, and dstack's deployment guide lists the self-hosted control plane and its commercial offerings as separate products.",
-            "last_verified": "2026-09-15",
+            "note": "dstack is licensed under the Mozilla Public License 2.0, read from the LICENSE.md body; MPL-2.0 sits beside Apache and MIT as an OSI license. Whether the open build is the whole product is held. The repository now carries an example plugin built on a dstack Enterprise image that needs a login, and no public dstack page says what that edition adds.",
             "sources": [
               {
                 "url": "https://github.com/dstackai/dstack",
@@ -215529,7 +215532,7 @@
                 "parts": [
                   {
                     "value": "ungated",
-                    "detail": "a 2,640-entry recursive tree carries a single LICENSE.md and no path matching enterprise, ee, commercial or proprietary"
+                    "detail": "the 2026-09-15 tree carried a single LICENSE.md and no enterprise path; the current tree adds an example plugin built on a dstack-enterprise image, and the reading is held"
                   }
                 ]
               }
@@ -215585,8 +215588,18 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-15",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-10-15"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-10-15",
+            "unconfirmed_axes": [
+              "openness"
+            ],
+            "verification_holds": [
+              {
+                "axis": "openness",
+                "since": "2026-12-12",
+                "reason": "The core-gated reading rested on dstack's server-deployment guide naming its commercial offerings beside the open control plane, and on 2026-12-12 the guide names none. The repository now carries examples/plugins/example_plugin/enterprise.Dockerfile, which builds on ghcr.io/dstackai/dstack-enterprise, an image that needs a login, and no public dstack page says what dstack Enterprise adds. Settling it needs a primary source on whether that edition has functionality the open build lacks."
+              }
+            ]
           }
         },
         {
@@ -216577,14 +216590,14 @@
             "components": "license:Proprietary;service:proprietary(Alibaba Cloud managed service);source:closed(no implementation is published)",
             "confidence": "high",
             "note": "A managed Alibaba Cloud service. Nothing about the orchestration implementation is published and it cannot be self-hosted.",
-            "last_verified": "2026-09-15",
+            "last_verified": "2026-12-12",
             "sources": [
               {
-                "url": "https://www.alibabacloud.com/help/en/pai/user-guide/overview-of-dlc",
-                "shows": "Alibaba Cloud's own Deep Learning Containers overview, describing the managed distributed training service and its job types. Establishes a managed service with no published implementation.",
-                "accessed": "2026-09-15",
+                "url": "https://www.alibabacloud.com/help/en/pai/what-is-dlc",
+                "shows": "Alibaba Cloud's DLC overview: \"DLC (Deep Learning Containers) runs on Kubernetes and provides a ready-to-use training environment for distributed deep learning workloads\", run on compute bought as a resource quota (\"Purchase Lingjun or general-purpose compute resources with a subscription commitment\") or as public resources, and built on \"the proprietary AIMaster fault-tolerance engine\" and \"The proprietary AI training acceleration framework\". Establishes a managed service with no published implementation.",
+                "accessed": "2026-12-12",
                 "http_status": 200,
-                "content_sha256": "272e4d1458d687fc7243c7dca455c8881102a4f51b4919a3fe5c910246e9f992",
+                "content_sha256": "577813d2d943312ca9e00c9bbb4718b1290fa6f597c3a5fffd766df9057e1950",
                 "establishes": [
                   "source",
                   "license"
@@ -216667,7 +216680,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-15",
-            "basis": "verified"
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-12"
           }
         },
         {
