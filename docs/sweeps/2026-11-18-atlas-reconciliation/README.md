@@ -134,7 +134,7 @@ artifacts only; nothing is scored. The language reading is from
 | `voxvietnam` | Vietnamese (mid) | CC BY-NC 4.0, automatic gate | speaker recognition; ATLAS attributes it to HUST |
 | `vitosa` | Vietnamese (mid) | CC BY-NC-ND 4.0, automatic gate | 25 hours of speech with toxic spans |
 | `vimd` | Vietnamese (mid) | CC BY-NC-ND 4.0 | 102 hours across 63 provincial dialects |
-| `vibidlqa` | Vietnamese (mid) | Apache-2.0 | bidding-law QA, LLM-generated and expert-checked |
+| `vibidlqa` | Vietnamese (mid) | Apache-2.0, automatic gate | bidding-law QA, LLM-generated and expert-checked |
 | `kesalahan-tatabahasa-instructions` | Malay | MIT | synthetic Malay grammar-correction instructions |
 | `mixtral-factual-qa` | Malay | Apache-2.0 | QA generated from Malaysian sources |
 | `malaysian-emilia-annotated` | Malay | CC BY-NC 4.0 | 3,169 hours of Malaysian speech with Data-Speech annotations |
@@ -277,6 +277,27 @@ as `component`:
   its own paper and repository, so it is a candidate member row.
 - One tail row carries a renamed repository: `arena-hard-auto` declares `lmarena/arena-hard-auto`,
   which GitHub now serves as `Arena-OSS/arena-hard-auto`. It is corrected in #1104.
+
+## Recheck against main (2026-12-12)
+
+Before the rebase onto main, the 21 rows were checked again. The ATLAS catalogs themselves were not swept again; the
+reconciliation above still reads their 2026-11-18 state.
+
+- **Slugs and ledger.** None of the 21 slugs, and none of their artifacts, is on main as a product, a tail row, an
+  alias or a resolution-ledger entry. Neither category definition has changed since 2026-11-18.
+- **Hugging Face.** Every declared dataset id still resolves to itself (no rename or transfer), none is private or
+  disabled, and the license tags are unchanged. GigaSpeech 2, NEU-ESC, VoxVietnam and ViToSA sit behind an automatic
+  gate, as recorded.
+- **GitHub.** The six repositories, fetched through the fetch-sources workflow (run 49039551103), all exist under the
+  declared owner and name, and none is archived or a fork. BhasaAnuvaad and ThaiToxicityTweetCorpus carry no license
+  file; their rows rest on the license their publishers state elsewhere, as above.
+- **Two artifacts changed.**
+  - `vibidlqa` now declares `ntphuc149/ViBidLQA`. The `ViBidLQA_v1` card sends readers to that repository as the new
+    version: 6,298 pairs with extractive and abstractive answers, Apache-2.0, behind an automatic gate. One row covers
+    both releases.
+  - `vitosa` keeps `UIT-ViToSA/ViToSA-1.0`. ViToSA 2.0 (Apache-2.0, ICASSP 2026) relabels the same utterances and
+    ships transcripts and labels but no audio; its own card loads the audio from 1.0. The speech, which is what the
+    row is about, stays under CC BY-NC-ND 4.0 in 1.0.
 
 ## Questions for the maintainer
 
