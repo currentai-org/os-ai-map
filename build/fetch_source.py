@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 import time
@@ -201,7 +202,9 @@ def main() -> int:
 
     body_dir = Path(args.body_dir) if args.body_dir else None
     via = args.via_actions
+    unsent = None
     if via != "never" and not fetch_via_actions.can_dispatch():
+        unsent = "inside GitHub Actions" if os.environ.get("GITHUB_ACTIONS") else "no gh command"
         via = "never"
 
     if via == "always":
@@ -210,6 +213,9 @@ def main() -> int:
         records = [fetch(url, args.timeout, body_dir) for url in args.urls]
 
     blocked = [r["url"] for r in records if r.get("session_blocked")]
+    if blocked and unsent:
+        print(f"fetch_source: {len(blocked)} URL(s) blocked here were not sent to the fetch-sources "
+              f"workflow ({unsent})", file=sys.stderr)
     if blocked and via != "never":
         fetched = fetch_via_actions.fetch_via_workflow(blocked, body_dir, wait=args.actions_wait)
         records = [fetched.get(r["url"], r) if r.get("session_blocked") else r for r in records]

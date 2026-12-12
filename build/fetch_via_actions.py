@@ -42,6 +42,13 @@ DEFAULT_REPO = "currentai-org/os-ai-map"
 MAX_URLS = 60
 # The workflow's label rule, so a label made here is never refused there.
 LABEL = re.compile(r"[A-Za-z0-9._-]{1,60}")
+# The workflow's URL rule. It refuses the whole run if any one URL breaks it, so a URL that does
+# is failed here on its own rather than sent, and the rest of its batch still goes.
+WORKFLOW_URL = re.compile(r"https://[^\s\"'`<>]+")
+REFUSED_URL = "the fetch-sources workflow takes only https URLs without spaces, quotes, backticks or angle brackets"
+# A `gh api` call that fails (a 502, a dropped connection) is tried this many times in all, so one
+# bad response does not throw away a run that is still going and will upload its artifact.
+ATTEMPTS = 3
 
 Gh = Callable[[list[str]], bytes]
 
@@ -100,13 +107,31 @@ def failed(url: str, error: str) -> dict:
     }
 
 
+def _call(gh: Gh, args: list[str], sleep, delay: float) -> bytes:
+    """`gh(args)`, tried up to ATTEMPTS times; the last failure is raised."""
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            return gh(args)
+        except (RuntimeError, OSError, subprocess.SubprocessError):
+            if attempt == ATTEMPTS:
+                raise
+            sleep(delay)
+    raise AssertionError("unreachable")
+
+
 def _find_run(repo: str, label: str, gh: Gh, deadline: float, poll: float, sleep, now) -> dict | None:
     """The dispatched run, once it has completed. A dispatch returns no run id, so the run is
-    found by the title the workflow gives it, which names the label."""
+    found by the title the workflow gives it, which names the label.
+
+    A poll that fails is skipped, not fatal: the run carries on whether or not one listing of it
+    came back, so polling continues until the deadline."""
     title = f"fetch-sources {label}"
     path = f"repos/{repo}/actions/workflows/{WORKFLOW}/runs?event=workflow_dispatch&per_page=30"
     while now() < deadline:
-        runs = json.loads(gh([path]) or b"{}").get("workflow_runs", [])
+        try:
+            runs = json.loads(gh([path]) or b"{}").get("workflow_runs", [])
+        except (RuntimeError, OSError, subprocess.SubprocessError, ValueError):
+            runs = []
         run = next((r for r in runs if r.get("display_title") == title), None)
         if run and run.get("status") == "completed":
             return run
@@ -166,8 +191,13 @@ def fetch_via_workflow(
 ) -> dict[str, dict]:
     """One record per URL given, keyed by URL: the runner's record, or a `failed` one."""
     repo = repo or repository()
-    unique = list(dict.fromkeys(urls))
     out: dict[str, dict] = {}
+    unique = []
+    for url in dict.fromkeys(urls):
+        if WORKFLOW_URL.fullmatch(url):
+            unique.append(url)
+        else:
+            out[url] = failed(url, REFUSED_URL)
     for start in range(0, len(unique), MAX_URLS):
         chunk = unique[start : start + MAX_URLS]
         label = new_label()
@@ -184,14 +214,14 @@ def fetch_via_workflow(
                 raise RuntimeError(f"run {label} did not finish within {wait:.0f}s")
             if run.get("conclusion") != "success":
                 raise RuntimeError(f"run {run.get('id')} ended {run.get('conclusion')}")
-            artifacts = json.loads(gh([f"repos/{repo}/actions/runs/{run['id']}/artifacts"]))
+            artifacts = json.loads(_call(gh, [f"repos/{repo}/actions/runs/{run['id']}/artifacts"], sleep, poll))
             artifact = next(
                 (a for a in artifacts.get("artifacts", []) if a.get("name") == f"fetched-sources-{label}"),
                 None,
             )
             if artifact is None:
                 raise RuntimeError(f"run {run['id']} uploaded no artifact")
-            archive = gh([f"repos/{repo}/actions/artifacts/{artifact['id']}/zip"])
+            archive = _call(gh, [f"repos/{repo}/actions/artifacts/{artifact['id']}/zip"], sleep, poll)
             fetched = _records_from_artifact(archive, run["id"], body_dir)
         except (RuntimeError, OSError, subprocess.SubprocessError, ValueError, KeyError, zipfile.BadZipFile) as exc:
             log(f"fetch_source: the fetch-sources workflow did not deliver: {exc}")

@@ -202,3 +202,128 @@ def test_never_keeps_the_blocked_record(monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["fetch_source", "--via-actions", "never", "https://github.com/a/b"])
     assert fetch_source.main() == 0
     assert json.loads(capsys.readouterr().out)["session_blocked"] is True
+
+
+class FlakyGh(FakeGh):
+    """FakeGh whose first answer to each listed kind of call is a failure, as `gh api` gives on a 502."""
+
+    def __init__(self, archive: bytes, fail_on: tuple[str, ...]):
+        super().__init__(archive)
+        self.fail_on = set(fail_on)
+
+    def __call__(self, args: list[str]) -> bytes:
+        for kind in list(self.fail_on):
+            if kind in args[-1]:
+                self.fail_on.discard(kind)
+                self.calls.append(args)
+                raise RuntimeError(f"gh api {args[-1]}: HTTP 502")
+        return super().__call__(args)
+
+
+def test_one_failed_poll_or_download_does_not_drop_the_batch(tmp_path):
+    url = "https://api.github.com/repos/a/b"
+    body = b"{}"
+    digest = hashlib.sha256(body).hexdigest()
+    gh = FlakyGh(
+        artifact({"bodies/x.body": body},
+                 [{"url": url, "http_status": 200, "content_sha256": digest, "body_path": "out/bodies/x.body"}]),
+        fail_on=("/runs?", "/artifacts", "/zip"),
+    )
+    out = fetch_via_actions.fetch_via_workflow([url], tmp_path, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    assert out[url]["content_sha256"] == digest
+    assert not gh.fail_on
+
+
+def test_a_download_that_keeps_failing_still_fails_cleanly():
+    url = "https://github.com/a/b"
+    gh = FlakyGh(artifact({}, []), fail_on=())
+    real = gh.__call__
+
+    def always_fail_zip(args):
+        if args[-1].endswith("/zip"):
+            raise RuntimeError("gh api zip: HTTP 502")
+        return real(args)
+
+    out = fetch_via_actions.fetch_via_workflow([url], None, gh=always_fail_zip, sleep=Mock(), repo="o/r", log=Mock())
+    assert "HTTP 502" in out[url]["via_actions_error"]
+
+
+def test_a_url_the_workflow_would_refuse_is_failed_alone():
+    good = "https://github.com/a/b"
+    bad = ["http://github.com/c/d", "https://github.com/e/f'g", "https://github.com/h/<i>"]
+    gh = FakeGh(artifact({}, []))
+    out = fetch_via_actions.fetch_via_workflow([good, *bad], None, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    dispatch = next(c for c in gh.calls if c[:2] == ["-X", "POST"])
+    assert f"inputs[urls]={good}" in dispatch
+    for url in bad:
+        assert "content_sha256" not in out[url]
+        assert out[url]["via_actions_error"] == fetch_via_actions.REFUSED_URL
+    assert set(out) == {good, *bad}
+
+
+def test_only_refused_urls_dispatch_nothing():
+    gh = Mock()
+    out = fetch_via_actions.fetch_via_workflow(["http://github.com/a/b"], None, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    gh.assert_not_called()
+    assert out["http://github.com/a/b"]["via_actions_error"] == fetch_via_actions.REFUSED_URL
+
+
+def test_an_artifact_without_results_fails_every_url():
+    urls = ["https://github.com/a/b", "https://github.com/c/d"]
+    gh = FakeGh(zip_without_results())
+    out = fetch_via_actions.fetch_via_workflow(urls, None, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    assert all("content_sha256" not in r and "results.jsonl" in r["via_actions_error"] for r in out.values())
+
+
+def zip_without_results() -> bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as zf:
+        zf.writestr("bodies/x.body", b"{}")
+    return buffer.getvalue()
+
+
+def test_a_record_whose_body_is_missing_is_failed(tmp_path):
+    url = "https://api.github.com/repos/a/b"
+    gh = FakeGh(artifact({}, [{"url": url, "http_status": 200, "content_sha256": "0" * 64,
+                                "body_path": "out/bodies/missing.body"}]))
+    out = fetch_via_actions.fetch_via_workflow([url], tmp_path, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    assert "uploaded no body" in out[url]["via_actions_error"]
+
+
+def test_a_runner_side_transient_record_comes_back_as_it_is():
+    url = "https://api.github.com/repos/a/b"
+    gh = FakeGh(artifact({}, [{"url": url, "http_status": 503, "transient": True}]))
+    out = fetch_via_actions.fetch_via_workflow([url], None, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    assert out[url]["transient"] is True and out[url]["http_status"] == 503
+    assert out[url]["fetched_via"] == "fetch-sources workflow run 7"
+    assert "content_sha256" not in out[url]
+
+
+def test_without_gh_the_blocked_urls_are_reported_as_unsent(monkeypatch, capsys):
+    blocked = {"url": "https://github.com/a/b", "session_blocked": True, "transient": True}
+    monkeypatch.setattr(fetch_source, "fetch", lambda url, timeout, body_dir: blocked)
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.setattr(fetch_via_actions.shutil, "which", lambda name: None)
+    monkeypatch.setattr(fetch_via_actions, "fetch_via_workflow", Mock(side_effect=AssertionError))
+    monkeypatch.setattr(sys, "argv", ["fetch_source", "https://github.com/a/b"])
+    assert fetch_source.main() == 0
+    captured = capsys.readouterr()
+    record = json.loads(captured.out)
+    assert record["session_blocked"] is True and "via_actions_error" not in record
+    assert "were not sent to the fetch-sources workflow (no gh command)" in captured.err
+
+
+def test_always_sends_every_url_without_fetching_here(monkeypatch, capsys):
+    monkeypatch.setattr(fetch_source, "fetch", Mock(side_effect=AssertionError))
+    monkeypatch.setattr(fetch_via_actions, "can_dispatch", lambda: True)
+    sent = {}
+
+    def fake(urls, body_dir, wait):
+        sent["urls"] = urls
+        return {u: {"url": u, "http_status": 200, "content_sha256": "3" * 64} for u in urls}
+
+    monkeypatch.setattr(fetch_via_actions, "fetch_via_workflow", fake)
+    monkeypatch.setattr(sys, "argv", ["fetch_source", "--via-actions", "always", "https://example.com/x"])
+    assert fetch_source.main() == 0
+    assert sent["urls"] == ["https://example.com/x"]
+    assert json.loads(capsys.readouterr().out)["content_sha256"] == "3" * 64
