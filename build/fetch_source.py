@@ -17,6 +17,12 @@ Usage:
     uv run python -m build.fetch_source https://example.com/page
     uv run python -m build.fetch_source --body-dir /tmp/scratch <url> [<url> ...]
 
+In a cloud session the network proxy blocks github.com and api.github.com for every repository
+not attached to the session. A URL it blocks comes back `session_blocked`, and from the command
+line it is then fetched through the fetch-sources workflow (`--via-actions`, default `auto`; see
+build/fetch_via_actions.py). Its record carries `fetched_via`, and its body is saved in
+--body-dir like any other.
+
 Prints one JSON object per URL: url, http_status, content_sha256, bytes, content_type,
 final_url (after redirects), and body_path when --body-dir is given. `unauthenticated_retry:
 true` means GitHub rejected GITHUB_TOKEN and the read recorded is the anonymous one. Never
@@ -36,6 +42,7 @@ from urllib.parse import quote
 
 import requests
 
+from build import fetch_via_actions
 from build.check_refetch import (
     BACKOFF,
     bot_wall,
@@ -100,6 +107,20 @@ def fetch(
         # GitHub rejected GITHUB_TOKEN (#1048); what follows is the unauthenticated read.
         record["unauthenticated_retry"] = True
 
+    if getattr(response, "session_blocked", False) is True:
+        # This session's proxy refused a GitHub URL; the host was never asked. `main` sends
+        # these to the fetch-sources workflow. No digest, for the same reason as below.
+        record["transient"] = True
+        record["session_blocked"] = True
+        record["bytes"] = len(response.content)
+        record["note"] = (
+            "This session's network proxy blocks this GitHub URL, so GitHub was never asked. "
+            "Fetch it through the fetch-sources workflow: `build.fetch_source` does that by "
+            "default from the command line. Do NOT record this as evidence and do NOT read it "
+            "as an absence."
+        )
+        return record
+
     if response.status_code in TRANSIENT:
         # No digest, on purpose. See the docstring.
         record["transient"] = True
@@ -153,19 +174,47 @@ def body_filename(url: str) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("urls", nargs="+")
     parser.add_argument("--timeout", type=float, default=20.0)
     parser.add_argument(
         "--body-dir",
         help="write each body here, so `shows` can be quoted from what was actually served",
     )
+    parser.add_argument(
+        "--via-actions",
+        choices=("auto", "never", "always"),
+        default="auto",
+        help=(
+            "auto (default): a GitHub URL this session's proxy blocks is fetched through the "
+            "fetch-sources workflow; never: report it blocked; always: fetch every URL there"
+        ),
+    )
+    parser.add_argument(
+        "--actions-wait",
+        type=float,
+        default=900.0,
+        help="seconds to wait for each fetch-sources run (default 900)",
+    )
     args = parser.parse_args()
 
     body_dir = Path(args.body_dir) if args.body_dir else None
+    via = args.via_actions
+    if via != "never" and not fetch_via_actions.can_dispatch():
+        via = "never"
 
-    for url in args.urls:
-        print(json.dumps(fetch(url, args.timeout, body_dir)))
+    if via == "always":
+        records = [{"url": canonical(url), "session_blocked": True} for url in args.urls]
+    else:
+        records = [fetch(url, args.timeout, body_dir) for url in args.urls]
+
+    blocked = [r["url"] for r in records if r.get("session_blocked")]
+    if blocked and via != "never":
+        fetched = fetch_via_actions.fetch_via_workflow(blocked, body_dir, wait=args.actions_wait)
+        records = [fetched.get(r["url"], r) if r.get("session_blocked") else r for r in records]
+
+    for record in records:
+        print(json.dumps(record))
     return 0
 
 

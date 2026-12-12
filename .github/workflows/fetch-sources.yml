@@ -13,6 +13,10 @@ name: fetch-sources
 # taken here is a real fetch; it is not a copy of anything the dispatcher sent. The session
 # downloads the artifact, quotes `shows` from the bodies, and records the digests as usual.
 #
+# `build.fetch_source` dispatches this itself, from the command line, for each URL the session's
+# proxy blocks (see build/fetch_via_actions.py), so a session normally never runs the commands
+# below by hand.
+#
 # Dispatch only, so nothing runs unattended and the sentinel has nothing to watch. Read-only:
 # it writes no branch and opens nothing. Only https URLs are fetched, at most 60 per run.
 #

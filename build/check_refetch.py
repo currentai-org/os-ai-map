@@ -222,6 +222,22 @@ def canonical(url: str) -> str:
 GITHUB_HOSTS = {"github.com", "raw.githubusercontent.com", "api.github.com"}
 
 
+# A cloud agent session reaches GitHub only for the repositories attached to it. For every
+# other github.com and api.github.com URL its egress proxy answers 403 with a message saying so,
+# and no retry, header or backoff changes that answer: asking six times only spent about thirty
+# seconds per URL. `build.fetch_source` sends these URLs to the fetch-sources workflow instead,
+# which fetches them from a runner with the same call.
+SESSION_BLOCK_MARKER = b"is not enabled for this session"
+
+
+def session_blocked(url: str, response) -> bool:
+    """True when this session's proxy, not the host, refused a GitHub URL."""
+    if response.status_code != 403 or urlparse(url).hostname not in GITHUB_HOSTS:
+        return False
+    content = response.content if isinstance(response.content, bytes) else b""
+    return SESSION_BLOCK_MARKER in content[:4096]
+
+
 def _headers(url: str, auth: bool = True) -> dict[str, str]:
     """`User-Agent` always; `Authorization` added only for GitHub hosts, only when
     `GITHUB_TOKEN` is set, and only when `auth` is true. See the note above USER_AGENT for why
@@ -300,6 +316,11 @@ def http_get(
             auth = False
             auth_dropped = True
             continue
+        if session_blocked(url, response):
+            response.attempts = attempts  # type: ignore[attr-defined]
+            response.auth_dropped = auth_dropped  # type: ignore[attr-defined]
+            response.session_blocked = True  # type: ignore[attr-defined]
+            return response
         # The encoding retry goes BEFORE the transient backoff, not after it. A header
         # fingerprint answers 403 to every attempt, so waiting three times to ask the same
         # question costs six requests and two sleeps to learn nothing.
