@@ -73,7 +73,11 @@ workflow that clears its row, so this is the only place it happens.
 4. **Write the score.** Record the openness evidence in `openness.components` and let the
    category's `scoring_recipe` decide the `(score, class)` — do not hand-assign unless the
    category defers the product. Every non-null openness/capability value needs a `sources`
-   entry. Adoption may be left for the warehouse to band from artifacts. See
+   entry. Adoption may be left for the warehouse to band from artifacts. A Hugging Face model or
+   dataset record cited for `weights` or `availability` is the record itself
+   (`https://huggingface.co/api/models/<id>`), or an `expand[]=` query that lists `gated`,
+   `private`, `disabled` and `siblings`: a query that leaves any of them out hides what the
+   freshness check reads, and the source can then only be re-dated by its `shows`. See
    [`../reference/openness.md`](../reference/openness.md), [`../reference/adoption.md`](../reference/adoption.md),
    [`../reference/capability.md`](../reference/capability.md).
 5. **Attest the spine, if the batch places bands by comparison.** A capability band placed
