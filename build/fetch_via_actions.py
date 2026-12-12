@@ -91,8 +91,15 @@ def new_label() -> str:
     return label
 
 
-def failed(url: str, error: str) -> dict:
-    """The record for a URL the workflow could not fetch: blocked here, unfetched there."""
+def failed(url: str, error: str, refused: bool = False) -> dict:
+    """The record for a URL the workflow could not fetch: blocked here, unfetched there.
+
+    `refused` marks a URL the workflow would turn away, which is never sent, so a retry will not
+    fetch it either."""
+    retry = (
+        "The workflow refuses this URL, so a retry will not fetch it; cite it in a form the "
+        "workflow takes." if refused else "Retry later."
+    )
     return {
         "url": url,
         "http_status": None,
@@ -101,7 +108,7 @@ def failed(url: str, error: str) -> dict:
         "via_actions_error": error,
         "note": (
             "This session's proxy blocks this GitHub URL and the fetch-sources workflow did not "
-            f"fetch it either ({error}). Retry later. Do NOT record this as evidence and do NOT "
+            f"fetch it either ({error}). {retry} Do NOT record this as evidence and do NOT "
             "read it as an absence."
         ),
     }
@@ -119,24 +126,31 @@ def _call(gh: Gh, args: list[str], sleep, delay: float) -> bytes:
     raise AssertionError("unreachable")
 
 
-def _find_run(repo: str, label: str, gh: Gh, deadline: float, poll: float, sleep, now) -> dict | None:
-    """The dispatched run, once it has completed. A dispatch returns no run id, so the run is
-    found by the title the workflow gives it, which names the label.
+def _find_run(
+    repo: str, label: str, gh: Gh, deadline: float, poll: float, sleep, now
+) -> tuple[dict | None, str | None]:
+    """The dispatched run once it has completed, or None at the deadline, with the error of the
+    last poll if that poll failed. A dispatch returns no run id, so the run is found by the
+    title the workflow gives it, which names the label.
 
     A poll that fails is skipped, not fatal: the run carries on whether or not one listing of it
-    came back, so polling continues until the deadline."""
+    came back, so polling continues until the deadline. Its error is kept, so a cause that never
+    clears (a rate limit, an expired token) is named in the timeout rather than hidden by it."""
     title = f"fetch-sources {label}"
     path = f"repos/{repo}/actions/workflows/{WORKFLOW}/runs?event=workflow_dispatch&per_page=30"
+    last_error = None
     while now() < deadline:
         try:
             runs = json.loads(gh([path]) or b"{}").get("workflow_runs", [])
-        except (RuntimeError, OSError, subprocess.SubprocessError, ValueError):
+            last_error = None
+        except (RuntimeError, OSError, subprocess.SubprocessError, ValueError) as exc:
             runs = []
+            last_error = str(exc)
         run = next((r for r in runs if r.get("display_title") == title), None)
         if run and run.get("status") == "completed":
-            return run
+            return run, None
         sleep(poll)
-    return None
+    return None, last_error
 
 
 def _records_from_artifact(
@@ -197,7 +211,7 @@ def fetch_via_workflow(
         if WORKFLOW_URL.fullmatch(url):
             unique.append(url)
         else:
-            out[url] = failed(url, REFUSED_URL)
+            out[url] = failed(url, REFUSED_URL, refused=True)
     for start in range(0, len(unique), MAX_URLS):
         chunk = unique[start : start + MAX_URLS]
         label = new_label()
@@ -209,9 +223,10 @@ def fetch_via_workflow(
                 "-f", f"inputs[urls]={' '.join(chunk)}",
                 "-f", f"inputs[label]={label}",
             ])
-            run = _find_run(repo, label, gh, now() + wait, poll, sleep, now)
+            run, poll_error = _find_run(repo, label, gh, now() + wait, poll, sleep, now)
             if run is None:
-                raise RuntimeError(f"run {label} did not finish within {wait:.0f}s")
+                cause = f"; the last poll failed: {poll_error}" if poll_error else ""
+                raise RuntimeError(f"run {label} did not finish within {wait:.0f}s{cause}")
             if run.get("conclusion") != "success":
                 raise RuntimeError(f"run {run.get('id')} ended {run.get('conclusion')}")
             artifacts = json.loads(_call(gh, [f"repos/{repo}/actions/runs/{run['id']}/artifacts"], sleep, poll))

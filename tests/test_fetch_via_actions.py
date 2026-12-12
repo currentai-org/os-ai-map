@@ -11,6 +11,7 @@ import io
 import json
 import sys
 import zipfile
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 from build import fetch_source, fetch_via_actions
@@ -171,6 +172,20 @@ def test_labels_pass_the_workflows_own_rule():
     assert fetch_via_actions.LABEL.fullmatch(fetch_via_actions.new_label())
 
 
+WORKFLOW_FILE = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "fetch-sources.yml"
+
+
+def test_the_module_copies_the_workflows_own_rules():
+    """The label rule, the URL rule, the URL limit and the run and artifact names are copies of
+    the workflow's. Changing one side without the other fails here, not on a live dispatch."""
+    text = WORKFLOW_FILE.read_text()
+    assert f're.fullmatch(r"{fetch_via_actions.LABEL.pattern}", label)' in text
+    assert f're.fullmatch(r"{fetch_via_actions.WORKFLOW_URL.pattern}", u)' in text
+    assert f"1 <= len(urls) <= {fetch_via_actions.MAX_URLS}" in text
+    assert "run-name: fetch-sources ${{ inputs.label }}" in text
+    assert "name: fetched-sources-${{ inputs.label }}" in text
+
+
 def test_inside_github_actions_nothing_is_dispatched(monkeypatch):
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     assert not fetch_via_actions.can_dispatch()
@@ -244,8 +259,54 @@ def test_a_download_that_keeps_failing_still_fails_cleanly():
             raise RuntimeError("gh api zip: HTTP 502")
         return real(args)
 
-    out = fetch_via_actions.fetch_via_workflow([url], None, gh=always_fail_zip, sleep=Mock(), repo="o/r", log=Mock())
+    zips = []
+
+    def counted(args):
+        if args[-1].endswith("/zip"):
+            zips.append(args)
+        return always_fail_zip(args)
+
+    out = fetch_via_actions.fetch_via_workflow([url], None, gh=counted, sleep=Mock(), repo="o/r", log=Mock())
     assert "HTTP 502" in out[url]["via_actions_error"]
+    # Three tries in all: enough to ride out one bad response, few enough that a download that
+    # is really gone costs two short waits, not ten.
+    assert len(zips) == 3
+
+
+def test_a_poll_that_keeps_failing_is_named_in_the_timeout():
+    def gh(args):
+        if args[:2] == ["-X", "POST"]:
+            return b""
+        raise RuntimeError("gh api runs: HTTP 403: API rate limit exceeded")
+
+    clock = iter(range(0, 10_000, 100))
+    out = fetch_via_actions.fetch_via_workflow(
+        ["https://github.com/a/b"], None, wait=300, gh=gh, sleep=Mock(), now=lambda: next(clock),
+        repo="o/r", log=Mock(),
+    )
+    error = out["https://github.com/a/b"]["via_actions_error"]
+    assert "did not finish" in error
+    assert "the last poll failed" in error and "rate limit" in error
+
+
+def test_a_poll_error_that_cleared_is_not_blamed_for_the_timeout():
+    polls = iter([RuntimeError("HTTP 502")] + [json.dumps({"workflow_runs": []}).encode()] * 100)
+
+    def gh(args):
+        if args[:2] == ["-X", "POST"]:
+            return b""
+        answer = next(polls)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    clock = iter(range(0, 10_000, 100))
+    out = fetch_via_actions.fetch_via_workflow(
+        ["https://github.com/a/b"], None, wait=300, gh=gh, sleep=Mock(), now=lambda: next(clock),
+        repo="o/r", log=Mock(),
+    )
+    error = out["https://github.com/a/b"]["via_actions_error"]
+    assert "did not finish" in error and "last poll failed" not in error
 
 
 def test_a_url_the_workflow_would_refuse_is_failed_alone():
@@ -258,6 +319,7 @@ def test_a_url_the_workflow_would_refuse_is_failed_alone():
     for url in bad:
         assert "content_sha256" not in out[url]
         assert out[url]["via_actions_error"] == fetch_via_actions.REFUSED_URL
+        assert "Retry later" not in out[url]["note"] and "a retry will not fetch it" in out[url]["note"]
     assert set(out) == {good, *bad}
 
 
