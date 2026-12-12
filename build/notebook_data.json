@@ -214804,7 +214804,7 @@
             "basis": "verified",
             "latest_axis_confirmation": "2026-12-06"
           },
-          "version_note": "Originated at Run:ai and was published by NVIDIA; the repository now lives in its own kai-scheduler organization rather than under NVIDIA, and the github.com/NVIDIA/KAI-Scheduler path redirects there. Scored as its own product, separately from the closed NVIDIA Run:ai platform."
+          "version_note": "Originated at Run:ai and was published by NVIDIA; the repository now lives in its own kai-scheduler organization rather than under NVIDIA, and the github.com/NVIDIA/KAI-Scheduler path redirects there. NVIDIA Run:ai bundles it as its scheduler; it is scored here as its own product."
         },
         {
           "slug": "openpai",
@@ -216228,35 +216228,115 @@
           "org_slug": "nvidia",
           "org": "NVIDIA",
           "type": "software",
-          "description": "Enterprise platform for AI workloads and GPU orchestration. It pools GPU capacity across public clouds, private clouds, hybrid environments and on-premise data centres, allocates it dynamically including fractionally, and places AI workloads against quotas set per team.",
+          "description": "AI workload and GPU orchestration platform for Kubernetes. It pools GPU capacity across clusters, allocates it dynamically and in fractions, places workloads against quotas set per project and node pool, and schedules multi-node jobs as one group. NVIDIA publishes the control plane, cluster services, installer and CLI in one Apache-2.0 repository, and sells a supported release and a hosted control plane alongside it.",
           "openness": {
-            "score": 1,
-            "class": "closed",
-            "components": "license:Proprietary;service:proprietary(NVIDIA commercial platform);source:closed(the platform is unpublished; the separately published KAI Scheduler is a different product, scored on its own record)",
+            "score": 5,
+            "class": "open_source",
+            "components": "license:Apache-2.0(OSI);source:public(the control plane, cluster services, installer and CLI ship in the dsx-ai-factory/run-ai repository, and the published charts and images install from it without an NVIDIA login);core-gated:ungated(the default install, with every control-plane service and every cluster component it runs, comes from the published source and installs without an NGC key; the Support-Entitled Release is the same platform with NVIDIA support, and its only functional addition in the chart is an optional call-home telemetry service);service:proprietary(NVIDIA sells the Support-Entitled Release (support and an SLA) and a hosted control plane beside the published code);optional-component:telemetry-service(closed call-home service, not in the repository; deployed only on a Support-Entitled Release, from NVIDIA's authenticated registry);build-from-source:inference-endpoint-controller(opt-in controller for Gateway API inference endpoints, off by default; its source and Dockerfile are in the repository, but NVIDIA publishes no open image for it at 3.0.28, so it is built from source)",
             "confidence": "high",
-            "note": "NVIDIA Run:ai is a closed commercial platform. NVIDIA separately open-sourced KAI Scheduler, described as 'based on NVIDIA Run:ai,' but that is a distinct published project scored on its own, so it does not lift this platform's source dimension.",
-            "last_verified": "2026-09-15",
+            "note": "NVIDIA publishes the Run:ai control plane, cluster services, installer and CLI as one Apache-2.0 repository, and the default install comes entirely from it, with no NVIDIA login. The paid Support-Entitled Release adds NVIDIA support, an SLA and a call-home telemetry service rather than unlocking any part of that install. One opt-in controller, for inference endpoints, has no published open image and has to be built from source.",
+            "last_verified": "2026-12-12",
             "sources": [
               {
                 "url": "https://www.nvidia.com/en-us/software/run-ai/",
-                "shows": "NVIDIA's Run:ai product page: 'The enterprise platform for AI workloads and GPU orchestration', with dynamic resource allocation and GPU pooling across public clouds, private clouds, hybrid environments and on-premise data centres, and the note that the open-source KAI Scheduler is 'based on NVIDIA Run:ai'. Establishes a closed platform with a separately published component.",
-                "accessed": "2026-09-15",
+                "shows": "NVIDIA's Run:ai product page: \"NVIDIA Run:ai is the open source AI workload and GPU orchestration platform for Kubernetes,\" and \"NVIDIA Run:ai Is Fully Open Source,\" with a link to the dsx-ai-factory/run-ai repository on GitHub.",
+                "accessed": "2026-12-12",
                 "http_status": 200,
-                "content_sha256": "f7e926f23072c3709cfd6fd678f62ea7f32c59e56aaf56bb7419978dbe865959",
+                "content_sha256": "696306bb3eaedd9b90467d957d39d9540f3a1a24f989928b1d401a66d176bd68",
                 "establishes": [
-                  "source",
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/dsx-ai-factory/run-ai/37b77df7067bbd94db7e055002ff3a2af6d1df19/README.md",
+                "shows": "The repository README: \"This monorepo contains the NVIDIA Run:ai control plane and cluster services, installer, CLI, MCP server, documentation, shared client packages, and the local development environment,\" with released images published to nvcr.io/nvidia/runai-oss and Helm charts to helm.ngc.nvidia.com/nvidia/runai-oss.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "4c1fb3173d3c1a0b257b746b9c8dc9270840b066950ec5548e4806da82fc634b",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/dsx-ai-factory/run-ai",
+                "shows": "GitHub's record for the repository: public, not a fork, not archived, license detected as Apache-2.0.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "571c4e48f27f18b91253e41c05d61e041b1df3ad4af8df3f1d3baa74c3e0995b",
+                "establishes": [
                   "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/dsx-ai-factory/run-ai/37b77df7067bbd94db7e055002ff3a2af6d1df19/LICENSE",
+                "shows": "The repository LICENSE: the Apache License 2.0 text under an NVIDIA CORPORATION & AFFILIATES copyright line, with no added clause.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "693d9c129d54c1d96b69ac048b90f6252be9e4a14655b89bee9119d6f3f09438",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/dsx-ai-factory/run-ai/37b77df7067bbd94db7e055002ff3a2af6d1df19/docs/installation-and-configuration/overview.md",
+                "shows": "The installation overview: \"NVIDIA Run:ai is an open source platform, with the NVIDIA Run:ai Support-Entitled Release available as a supported version of the same platform.\" Its table lists Open Source as \"Full platform functionality, community-supported,\" needing no NGC API key, and the Support-Entitled Release as needing one.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "871930a0237108ffee9c94e4110b8e29f84b529f9b697d66b38be277aae9fc42",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/dsx-ai-factory/run-ai/37b77df7067bbd94db7e055002ff3a2af6d1df19/control-plane/control-plane-chart/README.md",
+                "shows": "The control-plane Helm chart README: the supportEntitled value marks a Support-Entitled Release and gates the runai-telemetry (call-home) subchart and its customer-ID secrets. It is the only chart setting tied to the paid release.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "45dcde1a432a7d62783fb86f6fd36f3718b81e5ff5ff77c33bb2f08691de8776",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/dsx-ai-factory/run-ai/37b77df7067bbd94db7e055002ff3a2af6d1df19/docs/getting-started/product-support-policy.md",
+                "shows": "The support policy names what NVIDIA sells: support tiers and a version lifecycle for the Support-entitled self-hosted offering, under NVIDIA's Software License Agreement and product terms, and a SaaS control plane under the NVIDIA Cloud Agreement.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "e2830af0161a6c798225d8b354f65d2161b96a7ab9c2832bc1f5143e2dc62282",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/dsx-ai-factory/run-ai/git/trees/37b77df7067bbd94db7e055002ff3a2af6d1df19?recursive=1",
+                "shows": "The repository's full file tree at commit 37b77df7067b (not truncated): 33,569 files, none under an ee, enterprise, commercial or proprietary path.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "c6580bf621f84bb387b48d5fdc55b3a9230faf9ee0cc42ed173ee6964e0545de",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/dsx-ai-factory/run-ai/37b77df7067bbd94db7e055002ff3a2af6d1df19/runai-cluster/cluster/inference-endpoint-controller/README.md",
+                "shows": "The inference endpoint controller's README: \"The controller is opt-in (`enabled: false` by default)\", because the Gateway API and Gateway API Inference Extension CRDs it needs are not installed by the chart. Its source and Dockerfile are in the repository.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "bab3c77598b464d23d7eaf147306081290017b68f82033f715f8364174a24bfe",
+                "establishes": [
+                  "core-gated"
                 ]
               }
             ],
-            "bucket": "closed",
+            "bucket": "open",
             "components_parts": [
               {
                 "key": "license",
                 "context": false,
                 "parts": [
                   {
-                    "value": "Proprietary"
+                    "value": "Apache-2.0",
+                    "detail": "OSI"
                   }
                 ]
               },
@@ -216265,8 +216345,18 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "closed",
-                    "detail": "the platform is unpublished; the separately published KAI Scheduler is a different product, scored on its own record"
+                    "value": "public",
+                    "detail": "the control plane, cluster services, installer and CLI ship in the dsx-ai-factory/run-ai repository, and the published charts and images install from it without an NVIDIA login"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "the default install, with every control-plane service and every cluster component it runs, comes from the published source and installs without an NGC key; the Support-Entitled Release is the same platform with NVIDIA support, and its only functional addition in the chart is an optional call-home telemetry service"
                   }
                 ]
               },
@@ -216276,26 +216366,52 @@
                 "parts": [
                   {
                     "value": "proprietary",
-                    "detail": "NVIDIA commercial platform"
+                    "detail": "NVIDIA sells the Support-Entitled Release (support and an SLA) and a hosted control plane beside the published code"
+                  }
+                ]
+              },
+              {
+                "key": "optional-component",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "telemetry-service",
+                    "detail": "closed call-home service, not in the repository; deployed only on a Support-Entitled Release, from NVIDIA's authenticated registry"
+                  }
+                ]
+              },
+              {
+                "key": "build-from-source",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "inference-endpoint-controller",
+                    "detail": "opt-in controller for Gateway API inference endpoints, off by default; its source and Dockerfile are in the repository, but NVIDIA publishes no open image for it at 3.0.28, so it is built from source"
                   }
                 ]
               }
             ]
           },
           "adoption": {
-            "level": null,
-            "reach": null,
-            "signal_type": "unknown",
+            "level": 1,
+            "reach": "<1K stars",
+            "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "No usage figure is published for this service specifically, and it publishes no countable artifact - no package, repository or registry entry - so no level is assigned rather than one being inferred from the parent platform.",
-            "last_verified": "2026-09-15",
+            "note": "NVIDIA Run:ai ships as container images and Helm charts on NVIDIA's registry rather than through a package registry, and NVIDIA publishes no deployment count, so stars on its GitHub repository are the only countable signal. A star is not a use, so this shows attention rather than usage.",
             "sources": [
               {
-                "url": "https://www.nvidia.com/en-us/software/run-ai/",
-                "shows": "The NVIDIA Run:ai product page, read for a usage disclosure; it publishes percentage efficiency claims but no count of clusters, GPUs or customers.",
-                "accessed": "2026-09-15",
+                "url": "https://api.github.com/repos/dsx-ai-factory/run-ai",
+                "shows": "GitHub's record for dsx-ai-factory/run-ai: stargazers_count 808, forks_count 156, public, not a fork, not archived, created 2026-08-25.",
+                "accessed": "2026-12-12",
                 "http_status": 200,
-                "content_sha256": "f7e926f23072c3709cfd6fd678f62ea7f32c59e56aaf56bb7419978dbe865959"
+                "content_sha256": "571c4e48f27f18b91253e41c05d61e041b1df3ad4af8df3f1d3baa74c3e0995b"
+              },
+              {
+                "url": "https://www.nvidia.com/en-us/software/run-ai/",
+                "shows": "NVIDIA's Run:ai product page, read for a usage disclosure; it gives no count of clusters, GPUs, customers or deployments.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "696306bb3eaedd9b90467d957d39d9540f3a1a24f989928b1d401a66d176bd68"
               }
             ]
           },
@@ -216323,16 +216439,27 @@
               }
             ]
           },
-          "overall_score": null,
-          "overall_basis": null,
+          "overall_score": 2.6,
+          "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": null,
+          "maturity": 2.6,
           "mature": false,
           "freshness": {
             "date": "2026-09-15",
-            "basis": "verified"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-12",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-12",
+                "reason": "The initial level was set on 2026-12-12 from a hand-read GitHub star count for the newly declared dsx-ai-factory/run-ai repository, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
-          "version_note": "NVIDIA describes the open KAI Scheduler as 'based on NVIDIA Run:ai'; KAI now lives in its own GitHub organization and is scored separately on this map, so the open component is not credited to this record. The product page is dynamic and returned a different digest on two fetches an hour apart, so a re-fetch will read as drift."
+          "version_note": "The repository sits under NVIDIA's dsx-ai-factory GitHub organization rather than the main NVIDIA account. Its scheduler, KAI Scheduler, is published from its own organization and has its own entry on this map. The product page is dynamic and returned a different digest on fetches an hour apart, so a re-fetch will read as drift."
         },
         {
           "slug": "ibm-spectrum-lsf",
