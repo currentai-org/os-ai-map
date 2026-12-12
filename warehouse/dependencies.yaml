@@ -132,10 +132,12 @@ dependencies:
   required_by:
   - build/check_artifacts.py
   - build/check_channel_authority.py
+  - build/check_history_capture.py
   - build/snapshot_counters.py
   - warehouse/models/evidence/product_evidence.sql
   - warehouse/models/identity/artifact_identity_edges.sql
   - warehouse/models/observations/product_adoption_current.sql
+  - warehouse/models/osaimap_history/github_artifact_state.sql
   verified_revision: 13
   owner: oso
   files:
@@ -156,8 +158,10 @@ dependencies:
   expected_grain: one row per (product_slug, artifact_kind, artifact_id) at one fetched_at
   freshness_requirement: <= 8 days (weekly platform refresh)
   required_by:
+  - build/check_history_capture.py
   - warehouse/models/evidence/product_evidence.sql
   - warehouse/models/observations/product_adoption_current.sql
+  - warehouse/models/osaimap_history/huggingface_artifact_state.sql
   verified_revision: 5
   owner: oso
   files:
@@ -368,7 +372,9 @@ dependencies:
   expected_grain: one row per Hub model repo (hf_id) with downloads_30d >= 1000 at fetch time
   freshness_requirement: <= 8 days (weekly platform refresh)
   required_by:
+  - build/check_history_capture.py
   - warehouse/models/identity/artifact_nodes.sql
+  - warehouse/models/osaimap_history/hfhub_model_universe.sql
   verified_revision: 5
   owner: oso
   files:
@@ -388,7 +394,9 @@ dependencies:
   expected_grain: one row per model
   freshness_requirement: <= 8 days (weekly platform refresh)
   required_by:
+  - build/check_history_capture.py
   - warehouse/models/identity/candidates.sql
+  - warehouse/models/osaimap_history/openrouter_models.sql
   verified_revision: 4
   owner: oso
   files:
@@ -408,7 +416,9 @@ dependencies:
   expected_grain: one row per tracked GitHub repo (repo)
   freshness_requirement: <= 8 days (weekly platform refresh)
   required_by:
+  - build/check_history_capture.py
   - warehouse/models/identity/artifact_nodes.sql
+  - warehouse/models/osaimap_history/goodailist_repo_catalog.sql
   verified_revision: 3
   owner: oso
   files:
@@ -491,8 +501,10 @@ dependencies:
   expected_grain: one row per (product_slug, artifact_kind, package)
   freshness_requirement: <= 8 days (weekly platform refresh)
   required_by:
+  - build/check_history_capture.py
   - build/snapshot_counters.py
   - warehouse/models/observations/product_adoption_current.sql
+  - warehouse/models/osaimap_history/packages_package_metadata.sql
   - warehouse/models/signal_packages/downloads.sql
   verified_revision: 4
   owner: oso
@@ -888,3 +900,123 @@ dependencies:
     cron: 0 5 * * *
     timezone: UTC
     last_observed_trigger: SCHEDULED
+- table: currentai.osaimap_history.github_artifact_state
+  purpose: osaimap_history_github_artifact_state
+  expected_grain: one row per (product_slug, repo, observed_date)
+  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  required_by:
+  - build/check_history_capture.py
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/osaimap_history/github_artifact_state.sql
+  mirror:
+    model_id: 2f18d9e0-5d9d-488e-bd3b-441835dadac9
+    revision: 3
+    hash: 6b1483c264dbbc49d19d0576e395e41b46d7aabbc4a99d6756905866ba2e3a8d
+    local_sha256: a9329c960ab42c5a994306d741d405528e6c05240a307aa2db90ed8d38031b72
+    synced_at: '2026-12-12'
+  platform_schedule:
+    cron: 0 8 * * 0
+    timezone: UTC
+    last_observed_trigger: null
+- table: currentai.osaimap_history.packages_package_metadata
+  purpose: osaimap_history_package_metadata
+  expected_grain: one row per (product_slug, artifact_kind, package, observed_date)
+  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  required_by:
+  - build/check_history_capture.py
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/osaimap_history/packages_package_metadata.sql
+  mirror:
+    model_id: 4f5d8644-cda5-4092-91cd-332fae7b7fb6
+    revision: 3
+    hash: 0134d500abaa0aef31f5b2ed8beaef13750acec024687eeb46b657fbf6859d8a
+    local_sha256: f422f895aa81cbc4a5007f792639e8729913ad2a923e201596f6af803dc1cc67
+    synced_at: '2026-12-12'
+  platform_schedule:
+    cron: 0 8 * * 0
+    timezone: UTC
+    last_observed_trigger: null
+- table: currentai.osaimap_history.huggingface_artifact_state
+  purpose: osaimap_history_huggingface_artifact_state
+  expected_grain: one row per (product_slug, artifact_kind, artifact_id, observed_date)
+  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  required_by:
+  - build/check_history_capture.py
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/osaimap_history/huggingface_artifact_state.sql
+  mirror:
+    model_id: 80ac55bd-9d89-4b07-aaaf-ccb20f555285
+    revision: 3
+    hash: 802def66ff42d1f8e877de8b47d8bdf2366636beaca1013721955096a11bebb5
+    local_sha256: 23c039ef6bef8c2703417e0134b8ff80e88b8d5ab048fb07a0906a8bcd184ddc
+    synced_at: '2026-12-12'
+  platform_schedule:
+    cron: 0 8 * * 0
+    timezone: UTC
+    last_observed_trigger: null
+- table: currentai.osaimap_history.goodailist_repo_catalog
+  purpose: osaimap_history_goodailist_catalog
+  expected_grain: one row per (repo, observed_date)
+  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  required_by:
+  - build/check_history_capture.py
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/osaimap_history/goodailist_repo_catalog.sql
+  mirror:
+    model_id: 21196c05-56c2-494f-b589-4c754d87d858
+    revision: 3
+    hash: 3f83418e76cebf60169c3ee7c093c2a885fce8363f1d071b50e829fd34bd2cda
+    local_sha256: b0c3f3bd2dcc647d9f3412eae4311ebf706ed786e65e8bb59f1a0b4a849de920
+    synced_at: '2026-12-12'
+  platform_schedule:
+    cron: 0 8 * * 0
+    timezone: UTC
+    last_observed_trigger: null
+- table: currentai.osaimap_history.openrouter_models
+  purpose: osaimap_history_openrouter_models
+  expected_grain: one row per (model_id, observed_date)
+  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  required_by:
+  - build/check_history_capture.py
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/osaimap_history/openrouter_models.sql
+  mirror:
+    model_id: 85883fc9-152e-4def-8e15-e40102541bd5
+    revision: 3
+    hash: f034c9db89b55be1bf8ecc1ad491bbb22f4f53453f360e0a29a39a452476aec6
+    local_sha256: 5200b21abb01cef6255a6b587e495ee2c49f92525f864b3735f7b5a4eddb03be
+    synced_at: '2026-12-12'
+  platform_schedule:
+    cron: 0 8 * * 0
+    timezone: UTC
+    last_observed_trigger: null
+- table: currentai.osaimap_history.hfhub_model_universe
+  purpose: osaimap_history_hfhub_model_universe
+  expected_grain: one row per (hf_id, observed_date)
+  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  required_by:
+  - build/check_history_capture.py
+  verified_revision: 3
+  owner: oso
+  files:
+    model: warehouse/models/osaimap_history/hfhub_model_universe.sql
+  mirror:
+    model_id: 37af3a32-212e-4231-a5b6-64be8b57c265
+    revision: 3
+    hash: bbc6cc95d46352bb95b390786c215185a11d95ea450c04aa2af7fb8a0ccfb03f
+    local_sha256: bf6601d5dad24b0781e20ee3b2f199326334e2aa6729c8ef8596fbd7cfcf68d0
+    synced_at: '2026-12-12'
+  platform_schedule:
+    cron: 0 8 * * 0
+    timezone: UTC
+    last_observed_trigger: null
