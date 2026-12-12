@@ -63,6 +63,22 @@ def test_body_written_is_the_body_hashed(tmp_path):
     assert hashlib.sha256(written).hexdigest() == record["content_sha256"]
 
 
+def test_two_urls_sharing_a_long_prefix_keep_their_own_bodies(tmp_path):
+    """Hub record URLs that differ only in trailing `expand[]` fields share well over 150 quoted
+    characters. Named by that prefix alone, the second body overwrote the first, and a check of
+    the first source read the second page."""
+    base = "https://huggingface.co/api/models/org/name?" + "&".join(
+        f"expand[]={k}" for k in ("downloads", "likes", "cardData", "gated", "lastModified", "createdAt"))
+    first, second = base, base + "&expand[]=private&expand[]=disabled&expand[]=siblings"
+    with patch("build.fetch_source.requests.get", return_value=response(b"first", url=first)):
+        a = fetch(first, body_dir=tmp_path)
+    with patch("build.fetch_source.requests.get", return_value=response(b"second", url=second)):
+        b = fetch(second, body_dir=tmp_path)
+    assert a["body_path"] != b["body_path"]
+    assert open(a["body_path"], "rb").read() == b"first"
+    assert open(b["body_path"], "rb").read() == b"second"
+
+
 def test_a_dead_host_is_a_record_not_a_crash():
     import requests
 

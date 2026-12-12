@@ -121,7 +121,8 @@ assets:
     'openness' on every row today. Joins to registry.product_openness_evidence (recorded evidence)
     and registry.product_score_sources (source document) on their natural keys rather than
     republishing them.
-  refresh: 'static model, reloaded by a maintainer; built by the repo-side release builder
+  refresh: 'static model holding one generation per publish, appended by scoring-trace.yml or a
+    maintainer and never replaced in place; built by the repo-side release builder
     (build/axis_scoring_trace.py) over the recorded sources/scores, resolved rubrics and the
     published roster (build_payload), stamped with the run-time declaration_version_id. The
     candidate CSV is written to build/evaluation/axis_facts.csv (git-ignored) and publishing to OSO
@@ -161,7 +162,8 @@ assets:
     dual-run agreement with the recorded score made queryable (true on every scored row today). Not
     a second copy of the recorded score in registry.product_scores — it is the recomputed result
     from build/check_rubric, carried beside the recorded value so the two can be compared.
-  refresh: 'static model, reloaded by a maintainer; built by the repo-side release builder
+  refresh: 'static model holding one generation per publish, appended by scoring-trace.yml or a
+    maintainer and never replaced in place; built by the repo-side release builder
     (build/axis_scoring_trace.py) over the recorded sources/scores, resolved rubrics and the
     published roster, stamped with the run-time declaration_version_id. The candidate CSV is written
     to build/evaluation/axis_results.csv (git-ignored) and publishing to OSO is a maintainer step,
@@ -199,7 +201,8 @@ assets:
     the same first-match-wins primitive walk_formula projects — so this is not a second scorer.
     outcome is fired | skipped | fell_through_tier | blocked_on_tier; rule_conditions join back to
     axis_facts by dimension name, which is the result -> matched rule -> normalized fact chain.
-  refresh: 'static model, reloaded by a maintainer; built by the repo-side release builder
+  refresh: 'static model holding one generation per publish, appended by scoring-trace.yml or a
+    maintainer and never replaced in place; built by the repo-side release builder
     (build/axis_scoring_trace.py) over the recorded sources/scores, resolved rubrics and the
     published roster, stamped with the run-time declaration_version_id. The candidate CSV is written
     to build/evaluation/axis_rule_matches.csv (git-ignored) and publishing to OSO is a maintainer
@@ -315,7 +318,7 @@ assets:
     bytes are complete and final. NOT a deletion target. Nothing in the repo, no platform notebook
     and no deployed platform model reads it, and that is by construction: a baseline is read when
     there is history to compare against it, and the append-only history table
-    (observations.product_adoption, Phase 2B) is blocked on #352. It is a PRE-POSITIONED immutable
+    (osaimap_history.product_adoption, R-2026-11-28-f) waits on its scratch trial. It is a PRE-POSITIONED immutable
     anchor, like observations.product_adoption_current (whose own no-reviewed-consumer finding is
     tracked in #348) — the only surviving copy of the first observations state, unrecoverable once
     product_adoption_current next refreshes. It carries no retirement_reason because the derived
@@ -351,6 +354,7 @@ assets:
   read_by:
     build:
     - build/adoption_measurements.py
+    - build/check_history_capture.py
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -559,6 +563,9 @@ assets:
   population: gap_map
   release_path: true
   role: governed-output
+  read_by:
+    models:
+    - warehouse/models/int_candidates/new_candidates.py
   platform_model_consumers:
   - currentai.gap_map_analysis.product_scores_enriched
   consumer_checks:
@@ -834,6 +841,7 @@ assets:
     models:
     - warehouse/models/identity/artifact_nodes.sql
     - warehouse/models/identity/membership_edges.sql
+    - warehouse/models/int_candidates/new_candidates.py
     - warehouse/models/observations/product_adoption_current.sql
     - warehouse/models/signal_github/artifact_state.py
     - warehouse/models/signal_huggingface/artifact_state.py
@@ -969,6 +977,7 @@ assets:
   read_by:
     models:
     - warehouse/models/evidence/product_evidence.sql
+    - warehouse/models/int_source_checks/openness_source_checks.py
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1010,6 +1019,9 @@ assets:
   population: gap_map
   release_path: true
   role: governed-output
+  read_by:
+    models:
+    - warehouse/models/int_source_checks/openness_source_checks.py
   platform_model_consumers:
   - currentai.gap_map_analysis.product_scores_enriched
   consumer_checks:
@@ -1067,6 +1079,7 @@ assets:
     - warehouse/models/identity/candidates.sql
     - warehouse/models/identity/digest.sql
     - warehouse/models/identity/equivalence_edges.sql
+    - warehouse/models/int_candidates/new_candidates.py
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1094,6 +1107,7 @@ assets:
     - warehouse/models/identity/digest.sql
     - warehouse/models/identity/equivalence_edges.sql
     - warehouse/models/identity/membership_edges.sql
+    - warehouse/models/int_candidates/new_candidates.py
   consumer_checks:
     repository: checked
     platform_notebooks: checked

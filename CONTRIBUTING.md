@@ -53,6 +53,10 @@ Open an issue instead — there are structured forms for **suggest a product**, 
 error**, and **propose a category**. A maintainer (or an agent) turns accepted suggestions into
 PRs.
 
+A suggested product needs evidence that people beyond its maintainers use it, and it has to fit
+one category. You may suggest a project you maintain: say so in the form, and suggest one project
+at a time. A batch of self-nominated projects is closed together, without a review of each.
+
 ## For agent-assisted editing
 
 If you use a coding agent, the repo ships skills that mirror these workflows: `add-product`,

@@ -1,0 +1,304 @@
+# The proposals bridge
+
+Maintainer runbook. Platform producers (models, rules and, later, agents) cannot write to this
+repository. They write rows to a proposals table, and `.github/workflows/proposals.yml` applies
+them daily with `build/proposals.py`, gates the result, and keeps one rolling pull request per
+kind of proposal (ruling R-2026-11-21-f). The rules it serves are ADR-004 (machines propose, only
+a person merges, one label per bot pull request) and R-2026-11-21-e (agents may open pull
+requests, never merge or set methodology).
+
+## What a proposal is
+
+A proposal is a request, never the change. The applier for each kind re-derives what it writes
+with the repository's own tooling, so nothing in a row is copied into `sources/`. A wrong or stale
+proposal costs a fetch and nothing else, and a producer needs no write authority over the corpus.
+
+| Kind | Handler | What it writes | Label |
+|---|---|---|---|
+| `redate` | `build.reverify.reverify_product` on the named product and axis | `last_verified`, and each confirmed source's `accessed`, `http_status` and `content_sha256` | `freshness` |
+| `new-candidate` | `build.candidates.apply_new_candidate`, which resolves each named artifact against GitHub or Hugging Face itself | one row in `sources/registry/<category>.yaml`, and an organization file and handle when the publishing account is new | `tail-batch` |
+
+A `redate` proposal is limited to openness by the same refusal the weekly re-verification applies,
+and an axis is stamped only where the applier's own fetch confirms every recorded dimension
+(`docs/reference/evidence-and-freshness.md`, ruling R-2026-11-21-b). The producer's `evidence`
+field is shown to the reviewer, labeled untrusted, and decides nothing.
+
+A `new-candidate` proposal names a category and the candidate's artifacts. The applier fetches
+each artifact from its registry, refuses a fork, an archived repository and anything without a
+stated license (R-2026-11-18-s), checks the map, the registry and the resolution ledger for it
+again, derives the slug, display name, type and organization from what the registry returned, and
+appends the row as text. The organization is the publishing account's declared owner in
+`sources/org_handles.yaml`. An account with no declared owner gets a new `type: unknown`
+organization, unless it already publishes a product or a registry row: then the candidate is not
+confirmed and a person decides, so a known publisher (`docling-project`, which publishes `docling`
+under `ibm`) never gets a second organization. The category is the producer's suggestion
+(R-2026-11-21-c); the person who merges approves it, and the applier checks only that the
+category exists.
+
+Each proposal ends in one of four outcomes, counted apart in the pull request: **applied**, **not
+confirmed** (the applier read the sources and could not confirm the claim), **already current**
+(the axis was verified on or after the proposal's `observed_at`, or the artifact is already on the
+map or the registry), and **rejected** (the row fails the schema, names no known product or
+category, or asks for something the kind may not touch).
+
+State is derived, never stored. A proposal whose axis is already current applies nothing, so the
+same row read on consecutive days, or after its pull request merged, is harmless.
+
+## The table
+
+One table holds every kind. The row shape is `docs/schemas/proposal.schema.json`; the table stores
+two of its fields flat, because nested columns are awkward to write from a SQL model:
+
+| Column | Type | Notes |
+|---|---|---|
+| `proposal_id` | varchar | Stable and unique. Derive it from what was observed, e.g. `redate:<slug>:<axis>:<observed_at>`, so a re-run of the producer adds nothing new |
+| `kind` | varchar | A kind from the schema's enum |
+| `product_slug` | varchar | `redate` only; NULL for `new-candidate` |
+| `axis` | varchar | `redate` only; NULL for `new-candidate` |
+| `category_slug` | varchar | `new-candidate` only; NULL for `redate` |
+| `artifacts` | varchar | `new-candidate` only: a JSON object keyed by artifact kind (`github`, `huggingface_model`, `arxiv`, ...); NULL for `redate` |
+| `observed_at` | date | The day the producer made the observation |
+| `producer_model` | varchar | The model or rule that wrote the row |
+| `producer_revision` | varchar, nullable | Its revision, so a reviewer can trace a bad row to the code that wrote it |
+| `evidence` | varchar | JSON array. `redate`: `{url, outcome, content_sha256?}`, `outcome` one of `unchanged`, `verified`. `new-candidate`: `{url, source, summary, metrics?}`, what the producer saw |
+| `created_at` | timestamp | The bridge reads rows created in the last seven days |
+
+The table is `currentai.proposals.proposals`, a SQL model over its producers, one `UNION ALL`
+branch per producer, each emitting the columns above. Producers are added as they are built. The
+first, since revision 5 (2026-12-10), is `currentai.int_source_checks.openness_source_checks`. It runs
+daily at 09:00 UTC and re-fetches the cited openness sources of a rotating batch of products that
+are due for re-verification, the way `build/fetch_source.py` does. Since revision 8 it reads only
+the sources a run reads, and checks each for the claims the repo checks it for, from the
+`source_claims` column the registry exports (below). A source is `unchanged` when it returns its
+recorded digest and no Hub record on it disagrees with its claim, and `verified` when its body
+changed but every claim still confirms the way `build/reverify.py` confirms one: a Hub record's
+gate, visibility and file list for a `weights` or `availability` claim (`_hub_access_verdict`), a
+license API that serves one of the ids the export lists (`_spdx_verdict`), else a recorded `shows`
+that still checks out (`_shows_confirms`). A product whose every source came
+back `unchanged` or `verified` that day becomes one `redate` proposal. The table runs at 10:30 UTC,
+after the producer and before the bridge's 11:40 UTC read. The batch size is a one-row
+static model, `currentai.ops_source_checks.batch_settings`, that a platform agent rewrites at
+08:30 UTC to keep openness inside the 45-day window. It started at 50 a day. On 2026-12-11 it went
+to the model's cap of 150 to pay down the overdue backlog (942 products due, a seven-day cycle
+instead of nineteen), and the agent holds the cap while any product is past 45 days. The agent
+scales down on `not_reached` rows, transient fetches on more than a fifth of a run's sources, or a
+failed run, not on the run's length: a 150-product run read every source in 77 seconds. Its
+read-only mirror is `warehouse/models/proposals/proposals.sql`, and its contract, with the revision
+the repository reviewed, is in `warehouse/dependencies.yaml`. Each producer has a contract and a
+mirror there too, and `batch_settings`, which has no code, has a column contract
+(`platform_kind: static_model`).
+
+Expect few `redate` proposals. A product qualifies only when every cited source is byte-identical
+or still shows what it was cited for, and most pages change: on the producer's first day, none of
+the 50 products it checked qualified, and 26 of them missed by one source. That first batch was the
+oldest 50, the products the weekly re-verification had already failed to confirm: 91 of their 106
+sources carry a `shows` with no double-quoted extract, which no deterministic check can confirm on a
+changed page. Across the map, 349 products cite only sources with a quoted extract, and 416 once
+the license APIs count. On the second day, 29 of the 200 products checked qualified, and the first
+freshness pull request (#1154) re-dated two of them. The commonest single miss was a Hugging Face
+dataset API response: its body changes every day, and the `shows` recorded for it quotes too little
+to confirm. The weekly
+re-verification, with its agent leg for drifted sources, stays the main route for freshness; the
+bridge picks up the products whose sources have not moved, sooner. Adding a producer is a platform
+revision, so it is a mirror resync in the same pull request (`docs/operations/deploy-models.md`).
+
+The producer and `build/reverify.py` confirm the same way since revision 8. Revisions 6 and 7 were
+uploaded on 2026-12-11 and failed the platform's checks, so they were never released. Revision 8 was
+released on 2026-12-11 and failed on its first run: it was staged before the export's
+`source_claims` column was published, and a release reads its upstreams' columns as they stood
+when it was staged, so the column could not be resolved. Revision 9 is the same code with one
+docstring paragraph added (the platform refuses a revision whose code is unchanged), staged and
+released after the column was live. **Stage a producer revision only after every upstream column
+it reads is published.** Three pieces keep the two in step:
+
+1. **The export.** `build/serialize_rubric.py` writes `source_claims` on
+   `registry.product_score_sources`: per openness source, a JSON list with one entry per required
+   dimension it establishes, from `source_claims.openness_source_claims`. An entry's `check` is `hub`
+   (with the recorded key, value and detail), `license` (with `license_match`, the license ids the
+   repo reads as the recorded one) or `shows`. An empty list means a run never reads the source,
+   and the producer does not fetch it. A source also carries an `unestablished` entry for a
+   required dimension that no digested source establishes. A run refuses such a product, the
+   producer cannot read that check, and it reports the source `changed`. A source naming a recorded
+   key that two dimensions read (`form_factor` for `form_factor` and `board_design` on the hardware
+   ladders) establishes both, as the invariant gate counts it, and each is checked on its own. Until
+   2026-12-12 it established only one, which held back 19 hardware and robotics products that the
+   gate passed. The table is published by
+   `registry.yml` on merge to `main`, so a change to the export goes live with its pull request.
+   Exporting the resolved claims keeps the recipes and the license alias tables out of the producer.
+2. **The producer.** It ports `_hub_access_verdict` and its constants, and the dataset branch of
+   `_spdx_verdict`, and runs the Hub check on an unchanged body too, so an identical digest cannot
+   pass a record whose fields contradict its claim. A check it does not know fails closed. Its
+   top-level constants are literals, as the platform requires, so the patterns are compiled where
+   they are used.
+3. **The parity test.** `tests/test_producer_parity.py` loads the mirror and runs it and the repo's
+   functions over shared Hub records, license responses, `shows` cases and whole products, and
+   asserts the same verdicts. A change to either side fails CI until the other follows. A change to
+   the producer is a new platform revision, committed only with explicit authorization naming the
+   release candidate (R-2026-11-21-i), and a mirror resync in the same pull request.
+
+Measured on 2026-12-11 over the 229 products revision 5 checked that day, with each source fetched
+once: a run re-dates 39 of them. Revision 8 passes the same 39, after the `unestablished` entry
+closed the one product it passed and a run refused (`berkeley-humanoid-lite`). Revision 5 passed 32:
+it missed 15 that revision 8 confirms, and it passed 7 that a run refuses.
+Revision 9's first production run, on 2026-12-11, checked 646 sources across 150 products: 296
+unchanged, 62 verified, 286 changed and 2 transient. It passed 7 products. A run over the same 150
+products, and revision 9's code run on the same bodies, pass the same 7; 583 of the 643 bodies both
+sides fetched were byte-identical.
+The applier re-fetches and decides with the repo's code either way, so a disagreement costs a
+proposal, never a wrong date.
+`created_at` is stored as `timestamp(6)`; the bridge reads it as text, so the precision does not
+matter to it.
+
+### The new-candidate producer
+
+The second producer, since revision 6, is `currentai.int_candidates.new_candidates`. It runs daily
+at 07:30 UTC, after the discovery feed (`currentai.discovery.discovery_feed`, 05:00 UTC), and
+reads that feed's newest day. It keeps the repositories and Hugging Face models the feed saw for
+the first time that day, that state a license, and that the map does not hold: no product
+artifact, registry row or resolution-ledger ruling names them or the repository or model the feed
+links them to. That is the dedup `docs/workflows/discover-candidates.md` runs before a sweep.
+
+**Retrieval cutoff, predeclared.** Each kind is walked in descending order of its own traction
+signal: up to 30 repositories with at least 100 stars, and up to 10 models with at least 10 likes.
+A model whose repository name marks a weight-format conversion (GGUF, GPTQ, AWQ, EXL2, MLX, ONNX,
+FP8, NVFP4, INT4, INT8 and the like) is parked as `format_conversion` and does not take a slot.
+That is a retrieval scope, not an identity ruling: R-2026-11-21-d does not let a tag or a name
+alone resolve a quantization to a model, so the producer does not say what a conversion copies.
+The numbers are constants at the top of the model, and changing one is a platform revision and a
+mirror resync.
+
+**An LLM suggests the category.** Each judged candidate is shown to the platform LLM with the
+map's categories, read live from `currentai.registry.categories`, and the products its publishing
+account already has on the map. It suggests one category or none, and names the account's product
+the candidate is a version of, if it is one. That is a suggestion (R-2026-11-21-c). The run spends
+at most 80,000 tokens; candidates past the cap are recorded as `not_reached`.
+
+Every row the walk reaches is written with its outcome, so the table is the batch record, and a
+parked candidate keeps its reason as `discover-candidates.md` requires:
+
+| Outcome | Meaning |
+|---|---|
+| `proposed` | a category was suggested and the candidate is not a variant: one proposal |
+| `no_category` | no category fits, including tutorials, lists, demos and software whose purpose is not AI |
+| `variant` | a version, size or edition of a product the same account already has on the map |
+| `format_conversion` | a weight-format conversion, parked without a judgment |
+| `unreadable` | the LLM's answer for it could not be read, even after a retry; the row's `reason` keeps the reply's finish reason and opening |
+| `not_reached` | the token cap was reached first |
+
+The feed is noisy. On 2026-12-09, after the dedup, its top repositories by stars were mostly
+self-hosted software from Reddit with no AI purpose, which the LLM step is there to park as
+`no_category`. The first run (2026-12-11, over the 2026-12-09 pool) reached 47 candidates: 11
+`proposed`, 12 `no_category`, 1 `variant`, 7 `format_conversion` and 16 `unreadable`. The 16 were two
+whole LLM batches whose replies could not be read. Since revision 5 the producer reads the answers
+under whichever key the reply uses, matches identifiers loosely (`https://github.com/a/b` is `a/b`),
+and retries a batch whose reply cannot be read once, as two smaller calls. Rerun with revision 5
+over the same pool, every reply was read: 21 `proposed` (14 repositories, 7 models), 18
+`no_category`, 1 `variant`, 7 `format_conversion` and none `unreadable`. A run in which more than
+half of the judged candidates still cannot be read fails rather than writing a partial batch.
+
+The first reviewed batch, #1151, dropped 9 of its 20 proposals. Eight were not products of their
+own: four plugins of one agent harness, two agent skills, a ComfyUI node pack, and a
+speculative-decoding draft model. These are the boundaries the resolution ledger records as
+`agent-skill-and-plugin-content` and `adapters-and-derivative-checkpoints`, and #1151 recorded each
+of the nine in the ledger, so the dedup now skips them. Since revision 6 (2026-12-11) the LLM is
+told to answer "none" for an add-on that runs only inside a host application (a plugin, extension,
+skill, node pack, prompt pack or configuration bundle) and for a model that only accompanies
+another (a draft model, an adapter), and to name the host or the model in the reason. Such a
+candidate is parked as `no_category` with that reason, not proposed.
+
+The discovery feed and its eight inputs are contracts with read-only mirrors under
+`warehouse/models/discovery/`, because the gate follows every mirror's reads up to its sources
+(ADR-003). They are platform-owned: the repository records the revision it reviewed and
+`check_mirror_drift` says when the platform moves on.
+
+**From the tail to the map.** A merged `tail-batch` row is a registry row: it goes to OSO and
+stays off the public scored map until it is promoted to a full record (AGENTS.md, ADR-004). A
+scheduled agent task, "Gap map: add products from the tail", runs on weekdays at 18:31 UTC. It
+takes up to five tail rows in published categories, the bridge's own first, researches each into a
+head product through `docs/workflows/add-product.md`, and opens one `add-products/<date>` pull
+request labeled `promotion`. It opens nothing while its previous batch is still open, so batches
+never pile up; a person reviews and merges each one.
+
+### Deploying a producer change
+
+The platform release order is fixed by the check, which refuses a release that reads an unreleased
+model: commit the producer's dataset release, run the producer once, then stage and commit the
+proposals release. Each commit is a maintainer's, or an agent's on a maintainer's authorization of
+that exact candidate (R-2026-11-21-i, `docs/operations/deploy-models.md`). Merge the repository
+pull request that resyncs the mirrors once both releases are committed.
+
+Keep it in its own dataset, apart from the history models.
+
+**Schedule it after its producers.** A FULL model is materialized when it runs and does not refresh
+when its inputs change, so the table shows its producers only as of its own last run. While it has
+no producers it needs no schedule. The pull request that adds the first producer also gives this
+model a cron that fires after that producer's, and each later producer moves it after its own if
+needed.
+
+**Keep it FULL, never incremental.** History belongs in the producers, which keep their
+observations; a proposal is a conclusion recomputed from them. Rebuilt in full, the table drops a
+bad producer's rows on the next run after that producer is fixed or disabled, where an incremental
+model would keep them until someone deleted them by hand. The bridge needs no memory here: it reads
+a seven-day window and derives what was already applied from `sources/`.
+
+## Switching it on
+
+1. Set the repository variable `PROPOSALS_BRIDGE` to `on`. The workflow is skipped otherwise, so
+   the daily schedule costs nothing until then, and setting it back to anything else stops it.
+2. Dispatch the workflow once by hand and confirm it exits cleanly with nothing to apply.
+
+The workflow needs no new credential. It reads the table with `OSO_API_KEY` and opens the pull
+request with `GH_FETCH_TOKEN`, as `reverify` does, so CI runs on it.
+
+## Running it by hand
+
+```bash
+uv run python -m build.proposals apply --kind redate --report r.json --dry-run
+```
+
+```bash
+uv run python -m build.proposals apply --kind new-candidate --report r.json --dry-run
+```
+
+```bash
+uv run python -m build.proposals apply --kind redate --from-file proposals.jsonl --report r.json
+```
+
+```bash
+uv run python -m build.proposals summarize r.json
+```
+
+`--from-file` reads JSON Lines in the schema's nested shape, which is how to test a producer's
+output before it is wired into the table.
+
+## The pull request
+
+One branch per kind, `proposals/<kind>`, rebuilt from `main` on every run and force-pushed, so the
+open pull request always holds that day's reading and an unmerged one is replaced rather than
+stacked. A run that applies nothing closes an open pull request, with that day's report as the
+closing comment: a re-date that today's reading did not reproduce, or whose proposal left the
+window, is not left mergeable.
+
+The run gates the result with `build.preflight --skip-tests` and, for `redate`, `build.check_redate`,
+commits it, and generates the ADR-004 review sheet with `build.check_corpus_diff --base origin/main`
+against that commit. It pushes only if they all pass. The description carries the outcome counts,
+the applier's own reading, the review sheet, and, collapsed and labeled untrusted, what each
+producer reported. CI then runs in full on the pull request.
+
+A `new-candidate` pull request fails two tests by design: `test_the_pass_fixture_tail_rows_match_the_corpus`
+and `test_write_fixture_is_idempotent` compare `tests/fixtures/identity_edges_pass.json` with the
+registry, and a proposal pull request may not touch that fixture (ADR-004 item 3). Merge on the
+sheet if those two are the only failures; `regenerate.yml` rewrites the fixture's tail rows on
+`main` after the merge. The review sheet of a registry-only batch lists no products, because it
+tracks head products and stage moves; the rows are in the description's table.
+
+A failed scheduled run opens a sentinel issue through `report-failure.yml` and leaves an open pull
+request as it was, so read the sentinel before merging one. The bridge is not on its retry list,
+because it pushes and opens pull requests.
+
+## Adding a kind
+
+A kind needs four things in one pull request: the value in the schema's `kind` enum, a handler in
+`build.proposals.HANDLERS` that re-derives its change with existing repository tooling, an ADR-004
+label in `KIND_LABELS`, and the kind in the workflow's matrix. `tests/test_proposals.py` fails when
+the enum, the handlers and the labels disagree.

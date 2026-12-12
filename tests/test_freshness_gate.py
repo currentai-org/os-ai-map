@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import yaml
@@ -177,8 +178,11 @@ def test_a_held_axis_does_not_exempt_itself_from_the_window(tmp_path):
         )
     )
 
-    # A clock far enough ahead that the commit-date fallback is unambiguously stale.
-    assert main(["--max-age-days", "30", "--today", "2027-01-01"], root=root) == 1
+    # A clock far enough ahead that the commit-date fallback is unambiguously stale. It is
+    # relative to the real date because the fixture's commit is made now: a fixed date stops
+    # being "ahead" once the calendar comes within the window of it.
+    later = (datetime.now(UTC).date() + timedelta(days=365)).isoformat()
+    assert main(["--max-age-days", "30", "--today", later], root=root) == 1
 
 
 def test_an_axis_with_no_date_at_all_fails_the_gate(tmp_path, capsys):
