@@ -18,10 +18,12 @@ proposal costs a fetch and nothing else, and a producer needs no write authority
 | `redate` | `build.reverify.reverify_product` on the named product and axis | `last_verified`, and each confirmed source's `accessed`, `http_status` and `content_sha256` | `freshness` |
 | `new-candidate` | `build.candidates.apply_new_candidate`, which resolves each named artifact against GitHub or Hugging Face itself | one row in `sources/registry/<category>.yaml`, and an organization file and handle when the publishing account is new | `tail-batch` |
 
-A `redate` proposal is limited to openness by the same refusal the weekly re-verification applies,
-and an axis is stamped only where the applier's own fetch confirms every recorded dimension
-(`docs/reference/evidence-and-freshness.md`, ruling R-2026-11-21-b). The producer's `evidence`
-field is shown to the reviewer, labeled untrusted, and decides nothing.
+A `redate` proposal is limited by the same refusal the weekly re-verification applies: openness,
+and capability only inside its machine lane, where a proposal dates a dependent only against a peer
+already confirmed that day ("Three lanes for a capability date"). An axis is stamped only where the
+applier's own fetch confirms every recorded dimension (`docs/reference/evidence-and-freshness.md`,
+ruling R-2026-11-21-b). The producer's `evidence` field is shown to the reviewer, labeled
+untrusted, and decides nothing.
 
 A `new-candidate` proposal names a category and the candidate's artifacts. The applier fetches
 each artifact from its registry, refuses a fork, an archived repository and anything without a

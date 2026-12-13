@@ -25,14 +25,23 @@ like `free_text`), so this module imports and reuses it rather than keeping a se
 that could drift from the gate.
 
 What it never does: derive a date from `accessed`, record a transient fetch as evidence,
-touch an axis whose evidence changed, write an adoption date by any route at all, or write
+touch an axis whose evidence changed, write an adoption date by any route at all, change a
+score, band, value, basis or relation, write a capability `comparison` by any route, or write
 YAML by any route other than build.components. Ruled on #445 (2026-09): a byte-identical
-re-fetch confirms an openness dimension; adoption and capability sources carry numbers that
-move, so they are excluded (--axes openness, and the refusal binds the write as well as the
-flag). Adoption's date is earned instead by build.adoption_freshness, from the observation a
-route re-measured the band from. Ruled again 2026-09-03 (#445 follow-up): shows-match and
-SPDX comparison are also acceptable confirmations, since byte identity is the wrong test
-for evidence pages that legitimately re-render on every load. See
+re-fetch confirms an openness dimension; adoption sources carry numbers that move, so adoption
+is excluded, and the refusal binds the write as well as the flag. Adoption's date is earned
+instead by build.adoption_freshness, from the observation a route re-measured the band from.
+Ruled again 2026-09-03 (#445 follow-up): shows-match and SPDX comparison are also acceptable
+confirmations, since byte identity is the wrong test for evidence pages that legitimately
+re-render on every load.
+
+Capability is re-dated only inside a narrow machine lane (R-2026-12-13-a,
+`capability_abstention`): a `feature_matrix` or `training_value` band whose every cited source
+confirms, whose peer is already confirmed today or is re-dated earlier in the same run, and
+whose comparison, if it records one, was attested today by the agent lane. A benchmark or
+computed band, a comparison to re-attest, and anything else the lane does not cover abstains
+and goes in the report for the agent lane. `reverify_batch` puts peers ahead of the products
+placed against them, so one run can date a chain from its root. See
 docs/reference/evidence-and-freshness.md.
 
 Shows-match tests the quoted fragments as well as the whole sentence, because `shows` is
@@ -44,6 +53,7 @@ the 25 oldest products: 72 sources drifted, 0 were skipped, 0 carried a placehol
 from __future__ import annotations
 
 import argparse
+import copy
 import functools
 import html
 import json
@@ -51,6 +61,7 @@ import re
 import sys
 import tempfile
 import time
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -672,12 +683,27 @@ def _hub_access_verdict(dim: str, url: str, fetched: dict, key: str, value: obje
 
 def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] = ("openness",),
                      fetch=_fetch, pace: float = 0.0, sleep=time.sleep,
-                     body_dir: Path | None = None) -> ProductResult:
+                     body_dir: Path | None = None,
+                     peer_dates: Mapping[str, date] | None = None) -> ProductResult:
+    """Re-read one product's sources on `axes` and say which axes they confirm.
+
+    `peer_dates` names the capability axes re-dated earlier in the same run, with the date they
+    took, so a dependent placed against one of them can be dated in the same run;
+    `reverify_batch` passes it. Without it a peer counts only by the date its file records.
+    """
     refusal = axes_refusal(tuple(axes))
     if refusal:
         raise ValueError(refusal)
     score = _score(root, slug)
     result = ProductResult(slug=slug)
+    block = score.get("capability")
+    if "capability" in axes and isinstance(block, dict) and block.get("last_verified"):
+        # Checked before anything is fetched: an axis the lane does not cover costs no request,
+        # and it is reported as an abstention rather than as drift, because nothing was read.
+        abstains = capability_abstention(root, block, today, peer_dates)
+        if abstains:
+            result.skipped.append(("capability", abstains))
+            axes = tuple(a for a in axes if a != "capability")
     cache: dict[str, dict] = {}
     for axis, dims in plan_product(root, slug, score, axes).items():
         block = score[axis]
@@ -774,7 +800,15 @@ def apply(root: Path, slug: str, result: ProductResult, today: date) -> None:
     if result.stamped and stamped_refusal:
         raise ValueError(stamped_refusal)
     path = root / "sources" / "scores" / f"{slug}.yaml"
-    text = path.read_text()
+    original = path.read_text()
+    text = original
+    if "capability" in result.stamped:
+        # The lane's conditions are read again from the file about to be written. The peer's
+        # date comes from its own file here, which a run writing in dependency order has
+        # already updated.
+        abstains = capability_abstention(root, yaml.safe_load(original).get("capability") or {}, today)
+        if abstains:
+            raise ValueError(f"{slug}: the capability machine lane abstains: {abstains}")
     for axis in result.stamped:
         for position, confirmation in sorted(result.reconfirmed[axis].items()):
             # The URL comes from the confirmation, not from a re-read of the file, so
@@ -786,20 +820,183 @@ def apply(root: Path, slug: str, result: ProductResult, today: date) -> None:
                 "content_sha256": confirmation.fetched["content_sha256"],
             }, index=position)
         text = components.put_field(text, today.isoformat(), axis=axis, key="last_verified", before="sources")
-    if text != path.read_text():
+    if _without_redating(yaml.safe_load(text), result.stamped) != \
+            _without_redating(yaml.safe_load(original), result.stamped):
+        raise ValueError(f"{slug}: re-dating would change more than a date and a fetch record; "
+                         f"refusing to write")
+    if text != original:
         path.write_text(text)
 
 
-#: The only axis a machine may re-date HERE, ruled 2026-09 (#445). Adoption and capability cite
-#: numbers that move. An unchanged body there does not establish that the figure is still
-#: current — it only shows the page has not been rewritten — so re-dating on it would claim a
-#: confirmation nobody made.
+#: What re-dating writes on a source: the fetch it rests on. Nothing else on the source, and
+#: nothing on a `comparison`, which sits outside the axis's own `sources`.
+_FETCH_RECORD = ("accessed", "http_status", "content_sha256")
+
+
+def _without_redating(doc: dict, axes: list[str]) -> dict:
+    """`doc` less what re-dating `axes` may write: each axis's `last_verified` and the fetch
+    record on each of its own sources. Before and after must then compare equal, so a write that
+    moved a score, a band, a value, a basis, a relation or a comparison is refused where it is
+    made. `components.set_source` already guards the one entry it edits; this guards the file."""
+    out = copy.deepcopy(doc)
+    for axis in axes:
+        block = out.get(axis)
+        if not isinstance(block, dict):
+            continue
+        block.pop("last_verified", None)
+        for source in block.get("sources") or []:
+            if isinstance(source, dict):
+                for key in _FETCH_RECORD:
+                    source.pop(key, None)
+    return out
+
+
+#: The axes a machine may re-date HERE. Openness by the #445 ruling; capability inside the narrow
+#: lane of R-2026-12-13-a, whose conditions `capability_abstention` holds. Adoption cites numbers
+#: that move: an unchanged body there does not establish that the figure is still current — it
+#: only shows the page has not been rewritten — so re-dating on it would claim a confirmation
+#: nobody made.
 #:
 #: Adoption has its own date-earning path in `build/adoption_freshness.py`, and it is not this
 #: one: it re-measures the band from a warehouse observation and writes the observation's date,
 #: never a fetch of the cited page. Two tools may not write one field on two different grounds,
 #: so this refuses adoption at the flag, in `reverify_product` and again in `apply`.
-MACHINE_REDATABLE_AXES = ("openness",)
+MACHINE_REDATABLE_AXES = ("openness", "capability")
+
+#: The capability instruments the machine lane re-dates. A `feature_matrix` band rests on what a
+#: product's own pages say it does, and a `training_value` band on what a paper or card says a
+#: dataset improved, so a page that still says it is still the evidence. A `benchmark` band rests
+#: on a published figure: a self-reported number confirms forever while the field moves past it,
+#: and a leaderboard's figure moves under its URL. An `evaluation_depth` band is computed from
+#: per-language counts, and `n/a` records no band. Those stay with the agent lane. The subset is a
+#: decision, not a copy of the schema's enum; `tests/test_reverify.py` holds it inside that enum.
+MACHINE_REDATABLE_CAPABILITY_BASES = ("feature_matrix", "training_value")
+
+
+def capability_abstention(root: Path, block: dict, today: date,
+                          peer_dates: Mapping[str, date] | None = None) -> str | None:
+    """Why the machine lane leaves this capability axis to the agent lane, or None.
+
+    None means the lane may re-date the axis to `today` if every source it cites confirms; that
+    part is the re-read's, not this check's. In order:
+
+    - the basis is one the lane covers (`MACHINE_REDATABLE_CAPABILITY_BASES`);
+    - the axis carries no `language_coverage`, whose counts are dated by its sources' `accessed`
+      and would be re-dated with them;
+    - it cites at least one source, and every source is digested, because the lane re-dates only
+      when EVERY source confirms, and an undigested source has nothing to compare against;
+    - a recorded `comparison` was attested on or after `today`. The gate refuses an axis dated
+      later than its attestation, and a machine never writes `last_attested`: re-attesting a
+      spacing needs a real read of the peer and a judgment that no third product sits between
+      them, which is the agent lane's;
+    - otherwise a recorded `relative_to` peer is confirmed on or after `today`, by its own file
+      or because the same run re-dated it (`peer_dates`). That is `check_capability`'s
+      transitive-freshness rule, so a re-dated dependent never turns the gate red.
+    """
+    basis = block.get("basis")
+    if basis not in MACHINE_REDATABLE_CAPABILITY_BASES:
+        return f"basis {basis!r} is re-verified by the agent lane"
+    if block.get("language_coverage"):
+        return "carries a language_coverage record, whose counts the agent lane re-reads"
+    sources = [s for s in block.get("sources") or [] if isinstance(s, dict)]
+    if not sources:
+        return "cites no source"
+    undigested = sum(1 for s in sources if not s.get("content_sha256"))
+    if undigested:
+        return f"cites {undigested} undigested source(s), and every cited source must confirm"
+    peer = block.get("relative_to")
+    comparison = block.get("comparison")
+    if comparison:
+        attested = parse_date(comparison.get("last_attested")) if isinstance(comparison, dict) else None
+        if attested is None or attested < today:
+            return (f"its comparison against {peer} was attested {attested}; a machine never writes "
+                    f"last_attested, so the agent lane re-attests it first")
+        return None
+    if peer:
+        confirmed = (peer_dates or {}).get(peer)
+        if confirmed is None:
+            path = root / "sources" / "scores" / f"{peer}.yaml"
+            peer_block = (yaml.safe_load(path.read_text()) or {}).get("capability") if path.exists() else None
+            confirmed = parse_date((peer_block or {}).get("last_verified"))
+        if confirmed is None or confirmed < today:
+            return (f"its peer {peer} was last confirmed {confirmed}; a dependent is re-dated only "
+                    f"after its peer")
+    return None
+
+
+def dependency_order(root: Path, slugs: list[str]) -> list[str]:
+    """`slugs` with each capability peer moved ahead of the products placed against it.
+
+    Otherwise the given order is kept. A peer outside `slugs` is not pulled in: its dependents
+    then rest on the date its file records. `check_capability` refuses a cycle, and a cycle met
+    here anyway is walked once and left where it stands, so this always terminates.
+    """
+    chosen = set(slugs)
+    ordered: list[str] = []
+    placed: set[str] = set()
+
+    def visit(slug: str, trail: tuple[str, ...]) -> None:
+        if slug in placed or slug in trail:
+            return
+        path = root / "sources" / "scores" / f"{slug}.yaml"
+        peer = (((yaml.safe_load(path.read_text()) or {}).get("capability") or {}).get("relative_to")
+                if path.exists() else None)
+        if peer in chosen:
+            visit(peer, trail + (slug,))
+        placed.add(slug)
+        ordered.append(slug)
+
+    for slug in slugs:
+        visit(slug, ())
+    return ordered
+
+
+def reverify_batch(root: Path, slugs: list[str], today: date, axes: tuple[str, ...],
+                   fetch=_fetch, pace: float = 0.0, sleep=time.sleep,
+                   body_dir: Path | None = None, dry_run: bool = False, log=print) -> dict:
+    """Re-verify `slugs` on `axes` in one run and return the report `main` writes.
+
+    With capability among the axes the products run in `dependency_order`, and each capability
+    axis this run re-dates is passed on as a peer date, so a chain is dated from its root in one
+    run, dry or not. Each product is written as soon as it is read unless `dry_run`.
+    """
+    refusal = axes_refusal(tuple(axes))
+    if refusal:
+        raise ValueError(refusal)
+    order = dependency_order(root, slugs) if "capability" in axes else list(slugs)
+    peer_dates: dict[str, date] = {}
+    report = {"today": today.isoformat(), "axes": list(axes), "products": []}
+    for slug in order:
+        result = reverify_product(root, slug, today, axes=axes, fetch=fetch, pace=pace,
+                                  sleep=sleep, body_dir=body_dir, peer_dates=peer_dates)
+        if not dry_run:
+            apply(root, slug, result, today)
+        if "capability" in result.stamped:
+            peer_dates[slug] = today
+        report["products"].append({
+            "slug": slug, "stamped": result.stamped, "drifted": result.drifted,
+            "refuted": result.refuted,
+            "transient": result.transient, "skipped": result.skipped,
+            "unchanged": result.unchanged,
+            "reconfirmed_by_shows": result.reconfirmed_by_shows,
+            "reconfirmed_by_spdx": result.reconfirmed_by_spdx,
+            "reconfirmed_by_record": result.reconfirmed_by_record,
+            "disagreed": result.disagreed,
+        })
+        verified = (len(result.reconfirmed_by_shows) + len(result.reconfirmed_by_spdx)
+                    + len(result.reconfirmed_by_record))
+        log(f"{slug}: stamped={result.stamped} unchanged={len(result.unchanged)} "
+            f"verified={verified} "
+            f"drifted={len(result.drifted)} refuted={len(result.refuted)} "
+            f"transient={len(result.transient)} skipped={len(result.skipped)}")
+        # Printed per product AND counted at the end: a refutation names two licenses and is
+        # the one outcome here a person has to act on, so it does not belong only in a JSON
+        # report nobody opens on a green run.
+        for _axis, url, recorded, found in result.refuted:
+            log(f"  REFUTED {slug}: records {recorded!r}, {url} now reads {found!r}")
+        for _axis, url, dim, found in result.disagreed:
+            log(f"  DISAGREES {slug}: {dim} at {url}: {found}")
+    return report
 
 
 def axes_refusal(axes: tuple[str, ...]) -> str | None:
@@ -809,22 +1006,22 @@ def axes_refusal(axes: tuple[str, ...]) -> str | None:
     `--axes capability` would have re-dated capability against the ruling, and `--axes opennes`
     would have planned nothing at all and reported a clean run over zero dimensions. A limit
     that lives only in prose and in how a workflow happens to invoke the tool is not a limit.
+    Capability is allowed here and narrowed per axis by `capability_abstention`.
     """
     if not axes:
         return "--axes is empty; pass at least one axis"
     unknown = [a for a in axes if a not in _axes()]
     if unknown:
         return (f"--axes names {', '.join(sorted(unknown))}, which is not an axis. Known axes: "
-                f"{', '.join(_axes())}, of which only {', '.join(MACHINE_REDATABLE_AXES)} may be "
-                f"machine re-dated (#445).")
+                f"{', '.join(_axes())}, of which only {' and '.join(MACHINE_REDATABLE_AXES)} may be "
+                f"machine re-dated (#445, R-2026-12-13-a).")
     refused = [a for a in axes if a not in MACHINE_REDATABLE_AXES]
     if refused:
         return (f"--axes names {', '.join(sorted(refused))}. Machine re-dating is limited to "
-                f"{', '.join(MACHINE_REDATABLE_AXES)} by the #445 ruling: adoption and capability "
-                f"cite numbers that move, and an unchanged body does not establish that such a "
-                f"figure is still current. Adoption earns its date by re-measurement in "
-                f"build/adoption_freshness.py; re-verify capability through the agent leg "
-                f"(refresh-category).")
+                f"{' and '.join(MACHINE_REDATABLE_AXES)} (#445, R-2026-12-13-a): adoption cites "
+                f"numbers that move, and an unchanged body does not establish that such a figure "
+                f"is still current. Adoption earns its date by re-measurement in "
+                f"build/adoption_freshness.py.")
     return None
 
 
@@ -850,6 +1047,17 @@ def outcome_counts(product: dict) -> dict[str, int]:
     }
 
 
+def abstention_kind(reason: str) -> str:
+    """The class of a `capability_abstention` reason, for counting: the reason's own opening
+    words name it, so the count cannot disagree with the message."""
+    for opening, kind in (("basis", "by basis"), ("carries a language_coverage", "language coverage"),
+                          ("cites", "by sources"), ("its comparison", "comparison to re-attest"),
+                          ("its peer", "peer not yet confirmed")):
+        if reason.startswith(opening):
+            return kind
+    return "other"
+
+
 def summary_markdown(report: dict, selection: str | None = None) -> str:
     """The body of the freshness pull request: the three outcomes, counted, then every product.
 
@@ -862,10 +1070,17 @@ def summary_markdown(report: dict, selection: str | None = None) -> str:
              ("unchanged", "verified", "unresolved", "redated_unchanged", "redated_verified")}
     stamped = sum(1 for p, _counts in per_product if p["stamped"])
     refuted = sum(len(p.get("refuted", [])) for p, _counts in per_product)
+    abstained: dict[str, int] = {}
+    for p, _counts in per_product:
+        for axis, reason in p.get("skipped", []):
+            kind = abstention_kind(reason) if axis == "capability" else "other"
+            if kind != "other":
+                abstained[kind] = abstained.get(kind, 0) + 1
     lines = [
-        f"Deterministic re-verification of {selection}. An openness date was "
-        "stamped only where every recorded dimension's establishing source was fetched again and still "
-        "supports the recorded claim.",
+        f"Deterministic re-verification of {selection}. An axis was re-dated only where every "
+        "source behind it was fetched again and still supports the recorded claim, and a capability "
+        "axis only inside the machine lane (docs/reference/evidence-and-freshness.md). No score, band, "
+        "value, basis, relation or comparison was written.",
         "",
         f"{stamped} product(s) re-dated, on {total['redated_unchanged'] + total['redated_verified']} source(s):",
         "",
@@ -883,6 +1098,14 @@ def summary_markdown(report: dict, selection: str | None = None) -> str:
         f"{total['verified'] - total['redated_verified']} verified source(s) sit on axes that another source "
         "held back, so they were read and not re-dated.",
         "",
+    ]
+    if abstained:
+        lines += [
+            f"**{sum(abstained.values())} capability axis(es) left to the agent lane** before anything was "
+            "fetched: " + ", ".join(f"{n} {kind}" for kind, n in sorted(abstained.items())) + ".",
+            "",
+        ]
+    lines += [
         "```",
     ]
     for product, counts in per_product:
@@ -900,7 +1123,9 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     root = root or ROOT
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--limit", type=int, default=150)
-    p.add_argument("--axes", default="openness", help="comma-separated; default openness (see #445)")
+    p.add_argument("--axes", default="openness",
+                   help="comma-separated; default openness. capability is re-dated only inside "
+                        "the machine lane (see capability_abstention)")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--report", type=Path, default=None)
     p.add_argument("--today", default=None)
@@ -921,34 +1146,9 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
         return 2
     body_dir = args.body_dir or Path(tempfile.mkdtemp(prefix="os-ai-map-reverify-"))
 
-    report = {"today": today.isoformat(), "axes": axes, "products": []}
-    for _oldest, slug in oldest_products(root, args.limit):
-        result = reverify_product(root, slug, today, axes=axes, pace=args.pace, body_dir=body_dir)
-        if not args.dry_run:
-            apply(root, slug, result, today)
-        report["products"].append({
-            "slug": slug, "stamped": result.stamped, "drifted": result.drifted,
-            "refuted": result.refuted,
-            "transient": result.transient, "skipped": result.skipped,
-            "unchanged": result.unchanged,
-            "reconfirmed_by_shows": result.reconfirmed_by_shows,
-            "reconfirmed_by_spdx": result.reconfirmed_by_spdx,
-            "reconfirmed_by_record": result.reconfirmed_by_record,
-            "disagreed": result.disagreed,
-        })
-        verified = (len(result.reconfirmed_by_shows) + len(result.reconfirmed_by_spdx)
-                    + len(result.reconfirmed_by_record))
-        print(f"{slug}: stamped={result.stamped} unchanged={len(result.unchanged)} "
-              f"verified={verified} "
-              f"drifted={len(result.drifted)} refuted={len(result.refuted)} "
-              f"transient={len(result.transient)} skipped={len(result.skipped)}")
-        # Printed per product AND counted at the end: a refutation names two licenses and is
-        # the one outcome here a person has to act on, so it does not belong only in a JSON
-        # report nobody opens on a green run.
-        for _axis, url, recorded, found in result.refuted:
-            print(f"  REFUTED {slug}: records {recorded!r}, {url} now reads {found!r}")
-        for _axis, url, dim, found in result.disagreed:
-            print(f"  DISAGREES {slug}: {dim} at {url}: {found}")
+    slugs = [slug for _oldest, slug in oldest_products(root, args.limit)]
+    report = reverify_batch(root, slugs, today, axes, pace=args.pace, body_dir=body_dir,
+                            dry_run=args.dry_run)
     if args.report:
         args.report.write_text(json.dumps(report, indent=2))
     stamped = sum(1 for r in report["products"] if r["stamped"])

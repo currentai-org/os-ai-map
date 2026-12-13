@@ -13,8 +13,9 @@ handler, `build.candidates`, resolves the artifacts against their own registries
 unscored tail row the way `docs/workflows/discover-candidates.md` does. `redate` re-reads the product's cited sources
 with `build.reverify.reverify_product` and stamps only what that independent reading confirms,
 under the same rules and refusals as the weekly re-verification (ruling R-2026-11-21-b; the
-openness-only refusal of #445 binds here too). What the producer says it saw is shown to the
-reviewer and decides nothing.
+refusal of #445 and the capability machine lane of R-2026-12-13-a bind here too, and a single
+proposal can date a capability axis only against a peer already confirmed that day). What the
+producer says it saw is shown to the reviewer and decides nothing.
 
 State is derived, never stored. A `redate` proposal whose axis already carries a
 `last_verified` on or after the proposal's `observed_at` is current and is skipped, so the same

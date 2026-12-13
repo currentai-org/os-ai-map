@@ -699,13 +699,15 @@ def test_fragments_are_matched_after_the_same_whitespace_collapse(tmp_path):
 # ---------------------------------------------------------------------------
 
 
-def test_a_non_openness_axis_is_refused():
-    """#445 limits machine re-dating to openness, and until now that limit lived only in prose
-    and in how the workflow happened to invoke the tool. `--axes capability` would have re-dated
-    capability against the ruling."""
-    msg = reverify.axes_refusal(("capability",))
-    assert msg and "limited to openness" in msg and "#445" in msg
+def test_adoption_is_refused_and_capability_is_allowed_into_its_lane():
+    """#445 limits machine re-dating to openness, and until it was enforced that limit lived only
+    in prose and in how the workflow happened to invoke the tool. R-2026-12-13-a admits capability
+    at the flag; which capability axes may be dated is `capability_abstention`'s, per axis."""
+    msg = reverify.axes_refusal(("adoption",))
+    assert msg and "limited to openness and capability" in msg and "#445" in msg
     assert reverify.axes_refusal(("openness", "adoption"))
+    assert reverify.axes_refusal(("capability",)) is None
+    assert reverify.axes_refusal(("openness", "capability")) is None
 
 
 def test_an_axis_that_is_not_an_axis_is_refused():
@@ -724,16 +726,16 @@ def test_openness_alone_is_allowed():
 
 
 def test_main_exits_two_on_a_refused_axis(capsys):
-    assert reverify.main(["--axes", "capability", "--dry-run", "--limit", "1"]) == 2
-    assert "limited to openness" in capsys.readouterr().err
+    assert reverify.main(["--axes", "adoption", "--dry-run", "--limit", "1"]) == 2
+    assert "limited to openness and capability" in capsys.readouterr().err
 
 def test_reverify_product_refuses_a_policy_breaking_axis(tmp_path):
     """The CLI guard protects main() only. A library caller reaching reverify_product directly
-    would otherwise obtain a stamped capability result and hand it to apply()."""
+    would otherwise obtain a stamped adoption result and hand it to apply()."""
     import pytest
 
-    with pytest.raises(ValueError, match="limited to openness"):
-        reverify.reverify_product(tmp_path, "anything", date(2026, 9, 12), axes=("capability",))
+    with pytest.raises(ValueError, match="limited to openness and capability"):
+        reverify.reverify_product(tmp_path, "anything", date(2026, 9, 12), axes=("adoption",))
 
 
 def test_apply_refuses_to_write_a_date_for_a_policy_breaking_axis(tmp_path):
@@ -742,8 +744,8 @@ def test_apply_refuses_to_write_a_date_for_a_policy_breaking_axis(tmp_path):
     import pytest
 
     result = reverify.ProductResult(slug="p")
-    result.stamped = ["capability"]
-    with pytest.raises(ValueError, match="limited to openness"):
+    result.stamped = ["adoption"]
+    with pytest.raises(ValueError, match="limited to openness and capability"):
         reverify.apply(tmp_path, "p", result, date(2026, 9, 12))
 
 
@@ -757,10 +759,10 @@ def test_apply_writes_nothing_and_raises_nothing_for_an_empty_result(tmp_path):
 
 
 def test_the_unknown_axis_message_says_which_axis_may_be_re_dated():
-    """Listing the known axes without saying only openness is permitted invites a second
-    rejected attempt."""
+    """Listing the known axes without saying which may be re-dated invites a second rejected
+    attempt."""
     msg = reverify.axes_refusal(("opennes",))
-    assert "only openness" in msg
+    assert "only openness and capability" in msg
 
 
 
@@ -1384,3 +1386,263 @@ def test_an_unverified_openness_block_exports_no_claims(tmp_path):
     score = yaml.safe_load((root / "sources" / "scores" / "p.yaml").read_text())
     del score["openness"]["last_verified"]
     assert source_claims.openness_source_claims(root, "p", score) == [[]]
+
+
+# ---------------------------------------------------------------------------
+# The capability machine lane (R-2026-12-13-a): which axes it dates, in what order, and what it
+# never writes. docs/reference/evidence-and-freshness.md, "Three lanes for a capability date".
+# ---------------------------------------------------------------------------
+
+_LANE_DAY = date(2026, 12, 13)
+
+
+def _cap_src(url, digest="a" * 64, shows="the README lists the feature"):
+    return {"url": url, "shows": shows, "accessed": "2026-09-01", "http_status": 200,
+            "content_sha256": digest}
+
+
+def _capability_corpus(tmp_path, blocks):
+    """One category whose products carry the given capability blocks over a dated base."""
+    root = _corpus(tmp_path, {slug: ("2026-09-01", "2026-09-01", "2026-09-01") for slug in blocks})
+    for slug, block in blocks.items():
+        path = root / "sources" / "scores" / f"{slug}.yaml"
+        data = yaml.safe_load(path.read_text())
+        capability = {"score": 3, "basis": "feature_matrix",
+                      "value": f"{slug} does the documented things", "confidence": "medium",
+                      "note": f"{slug} sits where its peers put it.", "last_verified": "2026-09-01"}
+        capability.update(block)
+        capability.setdefault("sources", [_cap_src(f"https://{slug}/README")])
+        # `sources` ahead of `comparison`, as the corpus orders them.
+        if "comparison" in capability:
+            capability["comparison"] = capability.pop("comparison")
+        data["capability"] = capability
+        path.write_text(yaml.safe_dump(data, sort_keys=False, width=100))
+    return root
+
+
+def _unchanged(url, **kw):
+    return {"url": url, "http_status": 200, "content_sha256": "a" * 64}
+
+
+def _no_fetch(url, **kw):
+    raise AssertionError(f"the lane abstains before fetching, and fetched {url}")
+
+
+def _capability(root, slug):
+    return yaml.safe_load((root / "sources" / "scores" / f"{slug}.yaml").read_text())["capability"]
+
+
+@pytest.mark.parametrize("basis", ["feature_matrix", "training_value"])
+def test_the_lane_re_dates_a_root_whose_every_source_confirms(tmp_path, basis):
+    root = _capability_corpus(tmp_path, {"p": {"basis": basis, "sources": [
+        _cap_src("https://p/README"), _cap_src("https://p/docs")]}})
+    before = _capability(root, "p")
+    result = reverify.reverify_product(root, "p", _LANE_DAY, axes=("capability",), fetch=_unchanged)
+    assert result.stamped == ["capability"] and result.skipped == []
+    reverify.apply(root, "p", result, _LANE_DAY)
+    after = _capability(root, "p")
+    assert after["last_verified"] == "2026-12-13"
+    assert [s["accessed"] for s in after["sources"]] == ["2026-12-13", "2026-12-13"]
+    for key in ("score", "basis", "value", "note", "confidence"):
+        assert after[key] == before[key], key
+
+
+@pytest.mark.parametrize("basis", ["benchmark", "evaluation_depth", "n/a"])
+def test_a_basis_outside_the_lane_abstains_before_anything_is_fetched(tmp_path, basis):
+    """A self-reported figure confirms forever while the field moves past it, and a leaderboard's
+    figure moves under its URL; a computed band rests on counts. The agent lane reads those."""
+    root = _capability_corpus(tmp_path, {"p": {"basis": basis}})
+    result = reverify.reverify_product(root, "p", _LANE_DAY, axes=("capability",), fetch=_no_fetch)
+    assert result.stamped == []
+    [(axis, reason)] = result.skipped
+    assert axis == "capability" and reason.startswith("basis")
+    assert reverify.abstention_kind(reason) == "by basis"
+
+
+@pytest.mark.parametrize("sources, opening", [
+    ([_cap_src("https://p/README"), {"url": "https://p/old", "shows": "x", "accessed": "2026-09-01"}],
+     "cites 1 undigested"),
+    ([], "cites no source"),
+])
+def test_every_cited_source_must_be_digested(tmp_path, sources, opening):
+    """The openness planner ignores an undigested source; this lane needs EVERY source to
+    confirm, and an undigested one has nothing to compare against, so the axis abstains."""
+    root = _capability_corpus(tmp_path, {"p": {"sources": sources}})
+    result = reverify.reverify_product(root, "p", _LANE_DAY, axes=("capability",), fetch=_no_fetch)
+    assert result.stamped == [] and result.skipped[0][1].startswith(opening)
+
+
+def test_a_language_coverage_record_keeps_the_axis_in_the_agent_lane(tmp_path):
+    root = _capability_corpus(tmp_path, {"p": {"language_coverage": [{"language": "hau"}]}})
+    result = reverify.reverify_product(root, "p", _LANE_DAY, axes=("capability",), fetch=_no_fetch)
+    assert result.stamped == [] and "language_coverage" in result.skipped[0][1]
+
+
+def test_one_drifted_source_leaves_the_capability_axis_alone(tmp_path):
+    root = _capability_corpus(tmp_path, {"p": {"sources": [
+        _cap_src("https://p/README"), _cap_src("https://p/docs", digest="b" * 64)]}})
+    before = (root / "sources" / "scores" / "p.yaml").read_text()
+    result = reverify.reverify_product(root, "p", _LANE_DAY, axes=("capability",), fetch=_unchanged)
+    assert result.stamped == [] and result.drifted == [("capability", "https://p/docs")]
+    reverify.apply(root, "p", result, _LANE_DAY)
+    assert (root / "sources" / "scores" / "p.yaml").read_text() == before
+
+
+def test_a_changed_body_that_still_carries_the_quote_confirms(tmp_path):
+    shows = 'The README lists "self-healing test execution across runs" among its features.'
+    root = _capability_corpus(tmp_path, {"p": {"sources": [_cap_src("https://p/README", shows=shows)]}})
+    body = _body(tmp_path, "readme.md", "## Features\n- self-healing test execution\n  across runs\n")
+    fake = lambda url, **kw: {"url": url, "http_status": 200, "content_sha256": "c" * 64,  # noqa: E731
+                              "body_path": str(body)}
+    result = reverify.reverify_product(root, "p", _LANE_DAY, axes=("capability",), fetch=fake)
+    assert result.stamped == ["capability"]
+    assert result.reconfirmed_by_shows == [("capability", "https://p/README")]
+    reverify.apply(root, "p", result, _LANE_DAY)
+    assert _capability(root, "p")["sources"][0]["content_sha256"] == "c" * 64
+
+
+def test_a_dependent_waits_for_its_peer(tmp_path):
+    """`check_capability`'s transitive-freshness rule: a dependent is dated no later than the
+    peer its band is placed against."""
+    root = _capability_corpus(tmp_path, {
+        "anchor": {"score": 4},
+        "dep": {"relative_to": "anchor", "relation": "one_below"},
+    })
+    result = reverify.reverify_product(root, "dep", _LANE_DAY, axes=("capability",), fetch=_no_fetch)
+    assert result.stamped == []
+    assert reverify.abstention_kind(result.skipped[0][1]) == "peer not yet confirmed"
+    # Re-dated earlier in the same run, or already confirmed today, the peer no longer holds it.
+    ran = reverify.reverify_product(root, "dep", _LANE_DAY, axes=("capability",), fetch=_unchanged,
+                                    peer_dates={"anchor": _LANE_DAY})
+    assert ran.stamped == ["capability"]
+
+
+def test_a_comparison_is_never_attested_by_a_machine(tmp_path):
+    """The lane never writes `last_attested`, so an attested edge is dated only once the agent
+    lane has re-attested it on or after the run's date; until then the gate would refuse the
+    date, and the axis abstains without a fetch."""
+    comparison = {"last_attested": "2026-09-01", "sources": [_cap_src("https://anchor/README")]}
+    root = _capability_corpus(tmp_path, {
+        "anchor": {"score": 4},
+        "dep": {"relative_to": "anchor", "relation": "one_below", "comparison": comparison},
+    })
+    result = reverify.reverify_product(root, "dep", _LANE_DAY, axes=("capability",), fetch=_no_fetch,
+                                       peer_dates={"anchor": _LANE_DAY})
+    assert result.stamped == []
+    assert reverify.abstention_kind(result.skipped[0][1]) == "comparison to re-attest"
+
+
+def test_an_edge_the_agent_attested_today_is_dated_and_its_comparison_left_untouched(tmp_path):
+    comparison = {"last_attested": "2026-12-13", "sources": [
+        {**_cap_src("https://anchor/README"), "accessed": "2026-12-13"}]}
+    root = _capability_corpus(tmp_path, {
+        "anchor": {"score": 4},
+        "dep": {"relative_to": "anchor", "relation": "one_below", "comparison": comparison},
+    })
+    before = _capability(root, "dep")
+    result = reverify.reverify_product(root, "dep", _LANE_DAY, axes=("capability",), fetch=_unchanged)
+    assert result.stamped == ["capability"]
+    reverify.apply(root, "dep", result, _LANE_DAY)
+    after = _capability(root, "dep")
+    assert after["comparison"] == before["comparison"]
+    assert after["relative_to"] == "anchor" and after["relation"] == "one_below"
+
+
+def _gate(root):
+    """`check_capability.check` over a fixture corpus, as the workflow runs it after a batch."""
+    from build import check_capability
+
+    scores = {p.stem: yaml.safe_load(p.read_text()) for p in (root / "sources" / "scores").glob("*.yaml")}
+    owner = {slug: "cat" for slug in scores}
+    return check_capability.check(scores, owner)
+
+
+def test_a_batch_dates_a_chain_from_its_root_in_one_run(tmp_path):
+    """Handed dependents first, the batch reorders so each peer is dated before the products
+    placed against it, and every link of the chain is dated in the one run. The gate the
+    workflow runs afterwards stays green."""
+    root = _capability_corpus(tmp_path, {
+        "root-p": {"score": 5},
+        "mid": {"score": 4, "relative_to": "root-p", "relation": "one_below"},
+        "leaf": {"score": 3, "relative_to": "mid", "relation": "one_below"},
+    })
+    assert _gate(root) == []
+    files = {p.name: p.read_text() for p in (root / "sources" / "scores").glob("*.yaml")}
+    dry = reverify.reverify_batch(root, ["leaf", "mid", "root-p"], _LANE_DAY, ("capability",),
+                                  fetch=_unchanged, dry_run=True, log=lambda *_: None)
+    assert [p["slug"] for p in dry["products"]] == ["root-p", "mid", "leaf"]
+    assert all(p["stamped"] == ["capability"] for p in dry["products"])
+    assert {p.name: p.read_text() for p in (root / "sources" / "scores").glob("*.yaml")} == files
+
+    reverify.reverify_batch(root, ["leaf", "mid", "root-p"], _LANE_DAY, ("capability",),
+                            fetch=_unchanged, log=lambda *_: None)
+    assert {_capability(root, s)["last_verified"] for s in ("root-p", "mid", "leaf")} == {"2026-12-13"}
+    assert _gate(root) == []
+
+
+def test_a_peer_that_does_not_confirm_holds_back_every_product_below_it(tmp_path):
+    root = _capability_corpus(tmp_path, {
+        "root-p": {"score": 5, "sources": [_cap_src("https://root-p/README", digest="b" * 64)]},
+        "mid": {"score": 4, "relative_to": "root-p", "relation": "one_below"},
+        "leaf": {"score": 3, "relative_to": "mid", "relation": "one_below"},
+    })
+    report = reverify.reverify_batch(root, ["leaf", "mid", "root-p"], _LANE_DAY, ("capability",),
+                                     fetch=_unchanged, log=lambda *_: None)
+    by_slug = {p["slug"]: p for p in report["products"]}
+    assert by_slug["root-p"]["drifted"] and not by_slug["root-p"]["stamped"]
+    for slug in ("mid", "leaf"):
+        assert not by_slug[slug]["stamped"]
+        assert reverify.abstention_kind(by_slug[slug]["skipped"][0][1]) == "peer not yet confirmed"
+    assert _gate(root) == []
+    summary = reverify.summary_markdown(report)
+    assert "2 capability axis(es) left to the agent lane" in summary
+    assert "2 peer not yet confirmed" in summary
+
+
+def test_dependency_order_terminates_on_a_cycle_and_keeps_outsiders_in_place(tmp_path):
+    root = _capability_corpus(tmp_path, {
+        "a": {"relative_to": "b", "relation": "at"},
+        "b": {"relative_to": "a", "relation": "at"},
+        "c": {"relative_to": "outside", "relation": "at"},
+    })
+    order = reverify.dependency_order(root, ["c", "a", "b"])
+    assert sorted(order) == ["a", "b", "c"] and order[0] == "c"
+
+
+def test_apply_checks_the_lane_again_where_it_writes(tmp_path):
+    """A result assembled by another route cannot date a benchmark band, because `apply`
+    reads the lane's conditions off the file it is about to write."""
+    root = _capability_corpus(tmp_path, {"p": {"basis": "benchmark"}})
+    before = (root / "sources" / "scores" / "p.yaml").read_text()
+    result = reverify.ProductResult(slug="p", stamped=["capability"], reconfirmed={"capability": {
+        0: reverify.Confirmation("https://p/README", _unchanged("https://p/README"))}})
+    with pytest.raises(ValueError, match="machine lane abstains"):
+        reverify.apply(root, "p", result, _LANE_DAY)
+    assert (root / "sources" / "scores" / "p.yaml").read_text() == before
+
+
+def test_apply_refuses_a_write_that_moves_anything_but_a_date_and_a_fetch_record(tmp_path, monkeypatch):
+    """Re-dating never changes a value, band, basis, relation or comparison. `apply` compares the
+    whole file before and after, less the date and the fetch records, and refuses otherwise."""
+    root = _capability_corpus(tmp_path, {"p": {}})
+    before = (root / "sources" / "scores" / "p.yaml").read_text()
+    result = reverify.reverify_product(root, "p", _LANE_DAY, axes=("capability",), fetch=_unchanged)
+    real = reverify.components.put_field
+
+    def also_moves_the_band(text, value, **kw):
+        return real(text, value, **kw).replace("  score: 3\n", "  score: 4\n")
+
+    monkeypatch.setattr(reverify.components, "put_field", also_moves_the_band)
+    with pytest.raises(ValueError, match="more than a date and a fetch record"):
+        reverify.apply(root, "p", result, _LANE_DAY)
+    assert (root / "sources" / "scores" / "p.yaml").read_text() == before
+
+
+def test_the_lane_bases_are_a_decision_inside_the_schema_enum():
+    """The bases are a chosen subset, not a copy of the enum: they must stay inside it, and the
+    instruments whose figures move or are computed must stay outside them."""
+    schema = json.loads((Path(reverify.ROOT) / "docs" / "schemas" / "score.schema.json").read_text())
+    enum = set(schema["properties"]["capability"]["properties"]["basis"]["enum"])
+    lane = set(reverify.MACHINE_REDATABLE_CAPABILITY_BASES)
+    assert lane < enum
+    assert not lane & {"benchmark", "evaluation_depth", "n/a"}

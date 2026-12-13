@@ -395,7 +395,8 @@ a confirmation only on a byte-identical body, a shows-match, an SPDX comparison 
 record's access fields, and stamps the
 date only when every recorded dimension is covered and nothing drifted, went transient or was
 skipped. "Machine re-verification" below carries the terms and the axes it may do this on, and it
-is narrower than this paragraph: openness only.
+is narrower than this paragraph: openness, and capability only inside the lane "Three lanes for a
+capability date" sets out.
 
 `build/adoption_freshness.py` is the second, and it qualifies on the same test read against a
 different kind of axis. It confirms nothing by computing over the file: the band it compares
@@ -726,10 +727,11 @@ and otherwise drifts to the agent leg, where a person can read both the sentence
 
 A new verification date records a successful re-evaluation on that date, not a claim that the
 fact was established or the source changed then. A byte-identical re-fetch confirms an openness
-dimension; adoption and capability are excluded from re-dating by re-fetch because their sources
-carry numbers that move. Capability's re-verification stays with the agent leg in
-`refresh-category`; adoption's has a mechanism of its own, which re-measures the band instead of
-re-reading the page — see "How an adoption date is earned". Byte identity is not the only
+dimension; adoption is excluded from re-dating by re-fetch because its sources carry numbers that
+move, and has a mechanism of its own, which re-measures the band instead of re-reading the page —
+see "How an adoption date is earned". Capability is re-dated by re-fetch only inside a narrow
+machine lane that leaves benchmark figures and comparisons to the agent leg — see "Three lanes for
+a capability date". Byte identity is not the only
 acceptable confirmation, because evidence pages legitimately re-render on every load, so
 shows-match, SPDX comparison and a Hub record's access fields also confirm, on the terms above.
 
@@ -1096,14 +1098,15 @@ reproduces from a live body is proof the fetch was real — SHA-256 preimages ar
 those bytes could only have come from that body. Where **every** source an axis cites reproduces,
 that is a defensible basis for re-dating that axis's own `last_verified`, and it is now built:
 `build/reverify.py` does exactly this. The permission is narrower than the principle, on purpose:
-machine re-dating is limited to **openness**, because adoption and capability cite numbers that
-move — there, unchanged bytes would confirm a figure that has gone stale rather than a fact that
-has stayed put. The tool enforces that limit rather than describing it. `--axes` refuses any axis
-but openness, and refuses a name that is not an axis at all, since a name matching no axis plans
-nothing and reports a clean run over zero dimensions. The check binds to the write as well as to
-the flag:
-`reverify_product` refuses a policy-breaking axis, and `apply`, the function that actually
-writes the field, refuses a result stamped for one however it was assembled. It is
+machine re-dating covers **openness**, and capability only inside the machine lane below, because
+adoption and benchmark bands cite numbers that move — there, unchanged bytes would confirm a
+figure that has gone stale rather than a fact that has stayed put. The tool enforces that limit
+rather than describing it. `--axes` refuses adoption, and refuses a name that is not an axis at
+all, since a name matching no axis plans nothing and reports a clean run over zero dimensions. The
+check binds to the write as well as to the flag:
+`reverify_product` refuses a policy-breaking axis and abstains on a capability axis outside the
+lane, and `apply`, the function that actually writes the field, refuses a result stamped for
+either however it was assembled. It is
 never a basis for dating a comparison. Not when the peer's sources reproduce, not
 when both products' sources reproduce, because the thing that falsifies a spacing is a third
 product that neither one cites. An attestation written on the strength of unchanged bytes is the
@@ -1128,6 +1131,83 @@ re-fetch's job. Nor does it try to turn `capability.value` into structured compo
 is mostly prose, on the same measure that stopped `edge_hardware`'s ladder, and four different
 instruments share the one field name, so there is no shared ladder at the end of that work the
 way openness has four.
+
+### Three lanes for a capability date
+
+Refreshing the evidence a band already rests on and changing the band are different acts, and
+only the second needs a person's judgment. A capability date reaches a score file by one of three
+lanes, and each lane may do less than the one after it (proposed as R-2026-12-13-a).
+
+**The machine lane.** `build/reverify.py` re-dates `capability.last_verified` with the same
+confirmations it uses for openness (an unchanged digest, a `shows` match, the structured checks)
+and only when every one of these holds. `reverify.capability_abstention` checks the first four
+before anything is fetched.
+
+- **The band is a feature or training-value judgment.** Its `basis` is `feature_matrix` or
+  `training_value` (`reverify.MACHINE_REDATABLE_CAPABILITY_BASES`). A `feature_matrix` source is
+  cited for a capability the page states, such as a supported backend or a parallelism mode, and a
+  quote of it that is still on the page is evidence the capability is still there. A `benchmark`
+  band quotes a figure, and a figure can survive on a page that puts a better model above it,
+  which is the same concern that keeps adoption out of machine re-dating. An `evaluation_depth` band is computed from a
+  `language_coverage` record whose counts need a read. Both abstain, as does `n/a`, and so does
+  any axis that carries a `language_coverage` record, whatever its basis.
+- **Every source the axis cites is digested.** An undigested source, or an axis that cites
+  none, abstains, because the lane earns the date from every citation or from none.
+- **A comparison was attested today.** A machine never writes `comparison.last_attested`, by
+  this lane or any other, for the reason given above: unchanged bytes on both products say
+  nothing about a third product landing between them. An axis whose comparison was not attested
+  on the run's date abstains. One the agent lane attested today may be dated, and its
+  `comparison` block is left exactly as it was.
+- **Otherwise, the peer is current.** With no comparison, the `relative_to` peer's own
+  `capability.last_verified` must already be the run's date, or the peer must be re-dated
+  earlier in the same run. `reverify.reverify_batch` puts peers ahead of the products placed
+  against them, so one run can date a chain from its root, and a peer that abstains or drifts
+  holds back everything placed against it. With the conditions above, this is what
+  `build/check_capability.py`'s transitive-freshness and attestation rules check, so a lane write
+  leaves that gate green.
+- **Every cited source confirms**, on the terms of "Machine re-verification". One drifted,
+  transient or skipped source leaves the whole axis undated and its file untouched.
+- **Nothing but dates and fetch records changes.** `apply` re-checks the lane before it writes,
+  and refuses a write that would change anything besides the axis's `last_verified` and its own
+  sources' `accessed`, `http_status` and `content_sha256`: never `score`, `value`, `basis`, a note,
+  `relative_to`, `relation` or the `comparison` block.
+
+A lane date claims that the capabilities the band was placed on still read as described, against
+a peer whose own evidence was confirmed the same day. It does not claim the spacing was
+re-judged; that is what an attestation is for. An axis the lane abstains on is listed in the run's
+report, and in the description of the pull request the weekly run opens, by reason, and drifts to
+the agent lane. A root re-dated by the lane also puts every attested edge placed against it on
+`check_capability`'s stale-attestation report, which is the agent lane's worklist.
+
+**The agent lane.** The daily agent re-verification routine re-reads what the machine lane leaves:
+benchmark and computed bands, axes whose sources drifted, and comparisons on the stale-attestation
+report. It re-reads every cited source and, for a comparison, the peer, and it takes roots first:
+a root the machine lane could not date holds back every band placed against it, and once the root
+is dated the next machine run can date them. Where the band still holds it may re-cite the
+sources, re-date the axis and attest the comparison. Where it does not, the change is a score
+change and goes to the human lane. The routine's prompt needs this addition, which this document
+states and does not apply:
+
+> **Capability.** For a capability axis the weekly re-verification report left to the agent lane,
+> a `benchmark` or `evaluation_depth` band past its 45 days, or a comparison that
+> `uv run python -m build.check_capability` lists as attested before its root was re-read, re-read
+> every cited source in full, and for a comparison the peer's current capability evidence too.
+> Start with the axes the most other bands are placed against (`relative_to`). If the band still
+> holds (the figure the `value` quotes is still the published one, and a comparison's peer still
+> sits where `relation` says), re-cite the sources with fresh `accessed`, `http_status` and
+> `content_sha256` and set `capability.last_verified` to today; for a comparison, also set
+> `last_attested` to today and cite the peer evidence you read under `comparison.sources`, with
+> the same three fields. Put only these re-datings in a pull request labeled `freshness`. If the
+> band does not hold, do not re-date it: open a separate pull request labeled `re-band` that
+> changes only that capability's `score`, `value`, `basis`, `relative_to` or `relation`, quotes
+> what the source says today, and asks for review. Never combine a re-dating and a score change in
+> one pull request, and never change a score to make a gate pass.
+
+**The human lane.** Any change to a capability `score`, `value`, `basis`, `relative_to` or
+`relation`, and any stage or gap-set move, is a score change, and a person reviews it: it arrives
+in a `re-band` pull request (ADR-004) or a category refresh, and a stage or gap-set move also needs
+the `stage-move` label, applied by a human. Re-dating alone never asks for that judgment. It is
+merged on the review sheet like any other `freshness` pull request.
 
 ## The verification sweep's bookkeeping
 
@@ -1242,7 +1322,7 @@ URL that never resolved as cited, or a dimension claim with no source behind it 
 | axis | can a fetch earn the date? |
 |---|---|
 | adoption | **Yes** — the band IS a measurement, so a route that re-measures it re-derives the score. "How an adoption date is earned" has the mechanism |
-| capability | **Yes where a benchmark row exists**; feature and internal-eval judgments need a read |
+| capability | **Yes where a benchmark row exists**, once a route re-measures it the way adoption's does; until then a re-read in the machine lane dates a feature or training-value band whose sources and peer confirm ("Three lanes for a capability date"), and benchmark, internal-eval and comparison judgments need a read |
 | openness | **Never fully** — see above |
 
 What decides it per axis is whether every source the axis cites sits on a host a fetcher already
