@@ -3252,3 +3252,58 @@ resolutions:
   decided_on: '2026-12-13'
   note: The code for roblox/mpeg-diffusion, which its Hub card links; it trains and runs the same derivative
     Wan2.1 checkpoint, excluded with it above.
+- repo: comfy-org/comfy-kitchen
+  verdict: existing_product
+  resolves_to: comfyui
+  decided_in: '#1198'
+  decided_on: '2026-12-13'
+  note: Comfy-Org's kernel library for diffusion inference with multiple compute backends (README), which
+    ComfyUI's requirements pin. A component of the comfyui product line rather than a product of its own;
+    maintainer guidance (2026-12-13) is to keep it folded in unless it shows meaningful independent use as an
+    inference engine.
+- repo: hejingzhouai/geminidock
+  verdict: excluded_boundary
+  boundary: gui-and-device-automation
+  decided_in: '#1198'
+  decided_on: '2026-12-13'
+  note: 'Turns the closed macOS Gemini app into a background CLI and MCP subagent by driving it through the
+    Accessibility API (AXUIElement), per its README. GUI automation of another vendor''s app, as #1177 ruled
+    for diygod/pinky.'
+- repo: unitreerobotics/unitree_robotskills
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1198'
+  decided_on: '2026-12-13'
+  note: 'Unitree''s official library of agent skills for its robots, to plug into an existing agent (README).
+    Authored agent content, as #1162 ruled for microsoft/power-platform-skills.'
+- artifact:
+    kind: huggingface_model
+    id: blearyhope/qwen4-35b-a3b-genjutsu
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1198'
+  decided_on: '2026-12-13'
+  note: 'Holds no weights, only three PNG images and a card: the images steer a 100% frozen
+    Qwen/Qwen4-35B-A3B with zero weight edits (tags jailbreak, poc). A prompt-level modification of another
+    vendor''s model, not a model line.'
+- artifact:
+    kind: huggingface_model
+    id: hauhaucs/qwen4-35b-a3b-uncensored-hauhaucs-balanced-rc1
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1198'
+  decided_on: '2026-12-13'
+  note: 'An uncensored Q4_K_P GGUF quantized from Qwen/Qwen4-35B-A3B (tags uncensored, base_model quantized),
+    behind manual approval. A modification of another vendor''s model, as #1162 ruled for a refusal-removed
+    Gemma 4 GGUF.'
+- repo: roandejager/hillock
+  verdict: unresolved
+  decided_in: '#1198'
+  decided_on: '2026-12-13'
+  note: 'Proposed for agent_memory. A local neuro-symbolic memory engine that extracts facts from documents the
+    user ingests and answers from them, pitched as a replacement for local RAG (README). Is a fact store built
+    from ingested documents agent memory, which decides what to keep from its own sessions, or a RAG framework
+    (rag-frameworks-and-vector-search)? Maintainer guidance (2026-12-13): classify it as RAG unless it shows
+    persistent agent memory across interactions.'

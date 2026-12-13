@@ -119,9 +119,12 @@ it reads is published.** Three pieces keep the two in step:
    `registry.product_score_sources`: per openness source, a JSON list with one entry per required
    dimension it establishes, from `source_claims.openness_source_claims`. An entry's `check` is `hub`
    (with the recorded key, value and detail), `license` (with `license_match`, the license ids the
-   repo reads as the recorded one) or `shows`. An empty list means a run never reads the source,
-   and the producer does not fetch it. A source also carries an `unestablished` entry for a
-   required dimension that no digested source establishes. A run refuses such a product, the
+   repo reads as the recorded one), `github` (a `source` claim on a GitHub repository record
+   whose `shows` paraphrases only record fields, beside another source for `source`, with its
+   `repo`; the producer does not port that check yet and reports the source `changed`) or
+   `shows`. An empty list means a run never reads the source, and the producer does not fetch it.
+   A source also carries an `unestablished` entry for a required dimension that no digested source
+   establishes. A run refuses such a product, the
    producer cannot read that check, and it reports the source `changed`. A source naming a recorded
    key that two dimensions read (`form_factor` for `form_factor` and `board_design` on the hardware
    ladders) establishes both, as the invariant gate counts it, and each is checked on its own. Until

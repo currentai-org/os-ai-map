@@ -22,6 +22,13 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   linked to IndicXTREME by `lineage.part_of` (R-2026-11-18-e). The category's capability gap no longer
   fires, because IndicQA, open and at band 4, is now its best fully open product
   ([#1101](https://github.com/currentai-org/os-ai-map/pull/1101)).
+- A GitHub repository record cited for `source` re-confirms from the record's own fields (public,
+  enabled, not archived, not a fork, and every fact its `shows` states) instead of a `shows` match
+  its daily-changing body never carries, when its `shows` paraphrases only record fields and another
+  source with content also establishes `source`. It never confirms the repository is the whole
+  product; every other record is read as before, and the platform producer reads the new `github`
+  check as changed until a later revision ports it
+  ([#1196](https://github.com/currentai-org/os-ai-map/pull/1196)).
 - A machine lane for capability dates: the weekly re-verification re-dates a `feature_matrix` or
   `training_value` band when every cited source confirms and its peer is current, in dependency
   order, and never writes a score, band, relation or comparison; benchmark bands, comparisons and
@@ -83,6 +90,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Fixed
 
+- The re-verification summary counted claim checks as sources: a source cited for three claims
+  counted three times, so #1197 read "32 source(s)" for 32 checks on 17 sources. It now says
+  claim checks and gives the number of distinct sources beside them
+  ([#1200](https://github.com/currentai-org/os-ai-map/pull/1200)).
 - SEA-HELM's capability rose from 2 to 3: its coverage record now includes the Khmer, Lao, Burmese and
   other tests the suite has published since its v1.2 release, which back its FLORES items
   ([#1091](https://github.com/currentai-org/os-ai-map/pull/1091)).
