@@ -5,6 +5,8 @@ A full pass of AI Singapore's ATLAS catalogs against the map, following the part
 product in the language categories; `atlas-data` is the row for the platform itself. Every entry
 ATLAS publicly lists is in `entries.csv` beside this file, one row per entry, with its link, owner,
 license and access as ATLAS states them, the artifacts it names, how it was matched, and its status.
+The entries ATLAS added between then and 2026-12-13 are in `entries-2026-12-13.csv`, in the same
+columns; see "Refreshed sweep (2026-12-13)".
 
 No scoring rule changed and no head product was added. The pull request that carries this record
 adds 21 rows to the `language_specific_datasets` tail.
@@ -121,7 +123,7 @@ artifacts only; nothing is scored. The language reading is from
 
 | Row | Languages (class) | License on the artifact | Note |
 |---|---|---|---|
-| `gigaspeech-2` | Thai, Vietnamese (mid); Indonesian (high) | Apache-2.0, automatic gate | about 30,000 raw and 22,000 refined hours of ASR speech |
+| `gigaspeech-2` | Thai, Vietnamese (mid); Indonesian (high) | Apache-2.0 tag; the gate's terms allow the audio only for non-commercial research and education | about 30,000 raw and 22,000 refined hours of ASR speech |
 | `thai-ser` | Thai (mid) | CC BY-SA 4.0 | speech emotion, 41 hours; also a SEACrowd hub member |
 | `thai-dialect-corpus` | Thai (mid) | MIT (repository) | 840 hours of read speech, three regional dialects; ATLAS attributes it to Chulalongkorn University |
 | `thainer-v2` | Thai (mid) | CC BY 3.0 | named-entity corpus |
@@ -132,7 +134,7 @@ artifacts only; nothing is scored. The language reading is from
 | `vietmed` | Vietnamese (mid) | MIT | medical ASR, 16 labeled and 2,200 unlabeled hours |
 | `neu-esc` | Vietnamese (mid) | Apache-2.0, automatic gate | 32,966 labeled forum comments |
 | `voxvietnam` | Vietnamese (mid) | CC BY-NC 4.0, automatic gate | speaker recognition; ATLAS attributes it to HUST |
-| `vitosa` | Vietnamese (mid) | CC BY-NC-ND 4.0, automatic gate | 25 hours of speech with toxic spans |
+| `vitosa` | Vietnamese (mid) | CC BY-NC-ND 4.0; the gate's terms also forbid redistribution | 25 hours of speech with toxic spans |
 | `vimd` | Vietnamese (mid) | CC BY-NC-ND 4.0 | 102 hours across 63 provincial dialects |
 | `vibidlqa` | Vietnamese (mid) | Apache-2.0, automatic gate | bidding-law QA, LLM-generated and expert-checked |
 | `kesalahan-tatabahasa-instructions` | Malay | MIT | synthetic Malay grammar-correction instructions |
@@ -280,8 +282,8 @@ as `component`:
 
 ## Recheck against main (2026-12-12)
 
-Before the rebase onto main, the 21 rows were checked again. The ATLAS catalogs themselves were not swept again; the
-reconciliation above still reads their 2026-11-18 state.
+Before the rebase onto main, the 21 rows were checked again. The sections above read the catalogs' 2026-11-18 state;
+the catalogs were swept again on 2026-12-13, in the next section.
 
 - **Slugs and ledger.** None of the 21 slugs, and none of their artifacts, is on main as a product, a tail row, an
   alias or a resolution-ledger entry. Neither category definition has changed since 2026-11-18.
@@ -295,9 +297,96 @@ reconciliation above still reads their 2026-11-18 state.
   - `vibidlqa` now declares `ntphuc149/ViBidLQA`. The `ViBidLQA_v1` card sends readers to that repository as the new
     version: 6,298 pairs with extractive and abstractive answers, Apache-2.0, behind an automatic gate. One row covers
     both releases.
-  - `vitosa` keeps `UIT-ViToSA/ViToSA-1.0`. ViToSA 2.0 (Apache-2.0, ICASSP 2026) relabels the same utterances and
-    ships transcripts and labels but no audio; its own card loads the audio from 1.0. The speech, which is what the
-    row is about, stays under CC BY-NC-ND 4.0 in 1.0.
+  - `vitosa` keeps `UIT-ViToSA/ViToSA-1.0`. ViToSA 2.0 (ICASSP 2026) relabels the same utterances and ships
+    transcripts and labels but no audio; its own card loads the audio from 1.0. 2.0 is tagged Apache-2.0, but its
+    access agreement allows use "only for non-commercial research and educational purposes" and forbids
+    redistributing the raw data. The speech, which is what the row is about, stays under CC BY-NC-ND 4.0 in 1.0,
+    whose access agreement adds the same two terms.
+
+## Refreshed sweep (2026-12-13)
+
+Both catalogs were read again on 2026-12-13 from the same public JSON, with the same match method and
+the same cutoff. Nothing ATLAS listed on 2026-11-18 is gone, and none of the new entries changes this
+PR: no row is added, removed or re-licensed. The new entries are in `entries-2026-12-13.csv`.
+
+| Catalog | 2026-11-18 | 2026-12-13 | New | Gone |
+|---|---|---|---|---|
+| ATLAS-Data (`metadata.total`) | 458 | 480 | 22 (ids 533 to 554) | 0 |
+| ATLAS-Eval (snapshot `2026-12-08-r59-complete-s2`, publication 52) | 2,595 | 3,147 | 552 | 0 |
+
+ATLAS-Data's ids now run to 554, so 74 ids are still not public, the same 74 as before. ATLAS-Eval's
+own `gone.json` lists 466 removed ids, all removed on 2026-11-10 or 2026-11-13, before the first sweep;
+none was in it. All 552 new ATLAS-Eval detail files were read and each matches the snapshot manifest's
+digest.
+
+**The cutoff, applied again.** The rule is the one above: at least half of an entry's non-English
+target languages are Southeast Asian. Re-run on today's language data, it still selects exactly the
+97 entries the first sweep triaged. It puts 16 new ATLAS-Eval entries inside the cutoff. A looser rule
+(any Southeast Asian language) would add three more, CPM-Bench, RabakBench and VN-MSASar; they are
+`not_triaged`, with that noted on their rows.
+
+| Status | ATLAS-Data | ATLAS-Eval |
+|---|---|---|
+| `on_map` | 7 | 4 |
+| `component` | 5 | 0 |
+| `eval_candidate_needs_ruling` | 1 | 9 |
+| `fails_language_test` | 3 | 4 |
+| `out_of_scope` | 3 | 0 |
+| `held` | 2 | 2 |
+| `parked` | 1 | 1 |
+| `not_triaged` | 0 | 532 |
+| **Total** | **22** | **552** |
+
+```
+raw_signals       42 = duplicate_signals 16 + unique_candidates 26
+unique_candidates 26 = accepted 0 + parked 26
+```
+
+The raw signals are the 22 ATLAS-Data entries, the 4 matched ATLAS-Eval entries and the 16 inside the
+cutoff.
+
+**ATLAS-Data.**
+
+- On the map: SEA-PILE v1 and v2 (`sea-pile`), SEA-Instruct-2602 and its 28,000-row sample
+  (`sea-instruct`), WangchanLION-Curated and WangchanLION-Web (`mangosteen`, which declares both), and
+  WaxalNLP (`waxal`).
+- Components: four SEA-HELM task and judge sets (`seahelm-audio`, the Kalahi and MT-Bench judge sets,
+  NLU-Belebele-MCQA) and LINDSEA's syntax judge set. They are suite members, not separate rows.
+- Needs the evaluation-set ruling: SEA-NLI (AI Singapore; natural language inference in seven Southeast
+  Asian languages plus Tamil and English; MIT; manual gate).
+- Failing the language test, because they are English only: SEA-VQA, MERaLiON's Singapore English speech
+  corpus and CRAFT-Singapore-Instruction.
+- Held, with no license tag and a manual gate, as in the first sweep: SEASafeguardBench and
+  SEA-Safeguard-Train-Cultural-v3, now listed by ATLAS-Data as well as ATLAS-Eval.
+- Out of scope: the Aya Dataset and WMT24++, both global, and AfriMTE-WMT2024, which evaluates
+  translation metrics rather than models.
+- Parked: AfriScience-MT, parallel scientific text in six African languages under Apache-2.0. It is a
+  `language_specific_datasets` candidate, left for its own batch rather than added to a reviewed PR.
+
+**ATLAS-Eval.**
+
+- On the map, matched by artifact: garak, PyRIT and COMPL-AI, and compar:IA (`compar-ia`). ATLAS gives
+  compar:IA's repository as `betagouv/languia`, the old name of the declared `betagouv/ComparIA`: the GitHub
+  API redirects one to the other. The vote dataset it names is declared on `compar-ia-datasets`.
+- Needs the evaluation-set ruling, each passing the language test: Benchmark Nusantara (Indonesian and
+  Javanese), IndoBias (Indonesian, Javanese, Sundanese and Makasar), DNCASR-vi, PTIT-CourseQA, RegRAG-VN,
+  ViAdminShift, ViNL2Vis-FaithBench, VN-HSGExam and Vietnamese Public-Administration Procedural QA. Six of
+  the nine state a license only on their Zenodo record.
+- Failing the language test, because they are Indonesian only: cell-lookup-bench, ReconRAG, StrokeID-NER
+  and UNTAD-QA.
+- Held on license: MyFinSQL (the card mixes MIT, CC BY 4.0 and Bank Negara Malaysia's terms of use) and
+  ViOSCE (a custom license with a WHO ICD-11 exception, behind an automatic gate).
+- Parked: OpenViVE, visual entailment over images, under question 3 below.
+- `bloom` looks like a name match and is not one: ATLAS's is an evaluation framework, the map's is
+  BigScience's BLOOM model.
+
+**Limits.** GitHub repositories on the new ATLAS-Eval entries were matched on their raw owner and name
+only, because the session's proxy blocks the GitHub API for repositories outside this one; a renamed
+repository among the 363 new entries that carry one would be missed. The one that looked renamed,
+compar:IA's, was resolved through the fetch-sources workflow. Of their 146 Hugging Face dataset
+ids, 144 resolved, one was renamed (no map match either way), and two answered 401, which the Hub gives
+signed-out for a missing or private repository. 39 of 364 recorded ATLAS-Eval entries sampled now show a
+different organization name; those rows were not re-recorded.
 
 ## Questions for the maintainer
 
@@ -395,3 +484,63 @@ Read with `uv run python -m build.fetch_source` on 2026-11-18.
 | https://arxiv.org/abs/2506.01615 | 200 | `c6575fc7c66983d29bf20651b97f9a0085bb6a34485d6b5c5705ab779d8b70f9` |
 | https://atlas-eval-prod-public-704744419115.s3.ap-southeast-1.amazonaws.com/public/blobs/guest/tables/resources.0630e5a48dbac719.json | 200 | `0630e5a48dbac719067d88e497e904e4423df0154eddde0beca4ec6e84aa00c2` |
 | https://www.atlas-data.ai/privacy-policy | 200 | `85b73852f06b2d591deff7e4933f7242c98ca0ef65173f368f83e04412f3f306` |
+
+### Read on 2026-12-13
+
+With `uv run python -m build.fetch_source`. The GitHub repository records came through the fetch-sources
+workflow, run 49045633201, and compar:IA's in a second run the same night.
+
+The 21 rows' artifacts, and the three ATLAS-Data records behind BhasaAnuvaad and ViToSA. The ViToSA 2.0 card
+answers 401 signed-out, because it sits behind an access agreement. The gate terms quoted for ViToSA 1.0 and 2.0
+and for GigaSpeech 2 come from each dataset's API record above, which carries the agreement as
+`cardData.extra_gated_prompt`.
+
+| URL | Status | SHA-256 |
+|---|---|---|
+| https://huggingface.co/api/datasets/UIT-ViToSA/ViToSA-1.0 | 200 | `3fe596057aeb438635704976fb80e044285f63d44a649c4108c94da8a9b42650` |
+| https://huggingface.co/api/datasets/UIT-ViToSA/ViToSA-2.0 | 200 | `2dbb668f46e998ecdcbe65364747ae23933b96064b591884674a3cce235626d1` |
+| https://huggingface.co/datasets/UIT-ViToSA/ViToSA-2.0/raw/main/README.md | 401 | `a03de0ae8d83b270c9205c34a35f5755c0f29213c4b647817f651f8f922b464c` |
+| https://huggingface.co/api/datasets/airesearch/thai-ser | 200 | `b0f12c91d4e017fb790b2658d22c28784fce3929f819f4045b090c4ecc73c193` |
+| https://api.github.com/repos/SLSCU/thai-dialect-corpus | 200 | `10d88ea0702e3cb0ba64bf8b92c0062895ae5d251bbe034fbe076d8f719ef5c7` |
+| https://huggingface.co/api/datasets/hung20gg/NEU-ESC | 200 | `6307bd9e1b90053cf21658f869389a52f405749e4be9226a54d2d0b0c1ed9b0d` |
+| https://huggingface.co/api/datasets/hustep-lab/VoxVietnam-Dataset | 200 | `e3f2d4722174f848b76c315829089e8a4c7c1a4fef8b17cc754a059c98048cd3` |
+| https://huggingface.co/api/datasets/josephimperial/CebuaNER | 200 | `f7e06e658e56480f152fa4cfa852ecd8adeb9a47ee0b840750f445087a216111` |
+| https://huggingface.co/api/datasets/leduckhai/VietMed | 200 | `fe4a1468872fe36a6b8dd3e5dd77e65ca6f5b372cf988932bea8b0a7d16b74f1` |
+| https://huggingface.co/api/datasets/ljvmiranda921/tlunified-ner | 200 | `3e8f355b4a90b8d0642ecf7d1aa9161256f4efe9b28ebc2d70f8c102a687befa` |
+| https://huggingface.co/api/datasets/mesolitica/Malaysian-Emilia-annotated | 200 | `3f1fb54d2d2bd7ec089c882e3b085c039a8ecfb7b8d5fe37ced867bd2060b8f6` |
+| https://huggingface.co/api/datasets/mesolitica/kesalahan-tatabahasa-instructions | 200 | `a3e9f3a536e27c8a7657e1a5fd342c49c25cc489b658ea91ee13b69a856d4cc2` |
+| https://huggingface.co/api/datasets/mesolitica/mixtral-factual-QA | 200 | `23477fbb4c6bdb5381c65a802a9297c1537553b06ed24d29af30844ac7277680` |
+| https://huggingface.co/api/datasets/nguyendv02/ViMD_Dataset | 200 | `a8631c575ab35365e06db217081541763c579a36913aa9ab9e123180303ac50c` |
+| https://huggingface.co/api/datasets/ntphuc149/ViBidLQA | 200 | `de81191b6d5353feea1f5b5a28a92053e009212a551218c0a567b5057870c425` |
+| https://huggingface.co/api/datasets/ntphuc149/ViBidLQA_v1 | 200 | `b2fbb2a98d487585da6be1ab8600f5ec9d78ea7a2fed048684f2978712258590` |
+| https://huggingface.co/datasets/ntphuc149/ViBidLQA_v1/raw/main/README.md | 200 | `5f9c191b296f3987a858e8143895fce5adfc56d3415be4965cbf1171a8cdcded` |
+| https://api.github.com/repos/ntphuc149/ViLQA | 200 | `f86cd3030fd35435594b91e4f6ae17628d344a5dea8c93be8b4a278574a1f2e6` |
+| https://huggingface.co/api/datasets/pythainlp/thainer-corpus-v2 | 200 | `e647294e5ae1e5cd72fbd11ace9a188a550310a116da2a47a2f54eac693624f1` |
+| https://huggingface.co/api/datasets/pythainlp/wisesight_sentiment | 200 | `e0f0a210cc460ca8a53560c2d3c29fbc825e067508eae770c0e2aa813009a348` |
+| https://api.github.com/repos/PyThaiNLP/wisesight-sentiment | 200 | `ed335137d1a78a8c28b98019d2dc0f0cde03a6b12028fe2144dd25493e6aa019` |
+| https://huggingface.co/api/datasets/speechcolab/gigaspeech2 | 200 | `8824bc8e580b21020f8c81dab3916213f2226bf1f194b1a57f78236391118ea4` |
+| https://api.github.com/repos/SpeechColab/GigaSpeech2 | 200 | `5c5151489ba03d51f8b8b8fb44c62bcfc7bd10c28827c18c90d589bfe1ff99e7` |
+| https://huggingface.co/api/datasets/tmu-nlp/thai_toxicity_tweet | 200 | `167abeb0b3ae14d344e197aa684caa6cc73fb6d75a84de7f0253ae6901ffbf14` |
+| https://api.github.com/repos/tmu-nlp/ThaiToxicityTweetCorpus | 200 | `41c326bbbcbec2b0550dd2777f020e53d0a317b3b19fcd4e7096886793c8e074` |
+| https://api.github.com/repos/AI4Bharat/BhasaAnuvaad | 200 | `68f3c4520b1e5f4f754fe297be06046b613e5c8f52c4eaee45f0243420988465` |
+| https://api.github.com/repos/betagouv/languia (redirects to `repositories/810918226`, `betagouv/ComparIA`) | 200 | `f9a14cf3ff105e06521997a6063efe24935a6738884a3736ad106b0a13d3a560` |
+| https://www.atlas-data.ai/api/datasets/438 | 200 | `2c027b64b430ca11ce3f43b65b9eb051dec76b31e6241b4482e35012e1027517` |
+| https://www.atlas-data.ai/api/datasets/439 | 200 | `846d8199ddc5a5200ba2eebbc3426d8d5aa126961c33c1ab9698553e36924203` |
+| https://www.atlas-data.ai/api/datasets/440 | 200 | `bc74edff367ab4b5c3df031d0735bb9b525166d185fc81053c8eb6e97b7adefc` |
+
+The catalogs:
+
+| URL | Status | SHA-256 |
+|---|---|---|
+| https://www.atlas-data.ai/api/datasets/paginated?page=1&limit=100&sort=alphabetical | 200 | `9bd53640910045c38e9164a1d9fad14728853f1bdb078509c4e7387c53412c19` |
+| https://www.atlas-data.ai/api/datasets/paginated?page=2&limit=100&sort=alphabetical | 200 | `4a74cca635a784ef7f1de7781e59ee94c5c02732c2343e85e5b1a7134b3574c0` |
+| https://www.atlas-data.ai/api/datasets/paginated?page=3&limit=100&sort=alphabetical | 200 | `fd4ef56d6334b6922e87c6e200abb33bb4c2b83c0d51b5e15c8c3e4aaa8d0e90` |
+| https://www.atlas-data.ai/api/datasets/paginated?page=4&limit=100&sort=alphabetical | 200 | `47f17bacea39bf908d6179440a04474c82d33ea3373891c8c3baf6a64f8e7ed3` |
+| https://www.atlas-data.ai/api/datasets/paginated?page=5&limit=100&sort=alphabetical | 200 | `651b0e970135cfd34737d9fcb1c6ec2b9c040f650a50e4fa80182b86cbe26ffa` |
+| https://atlas-eval-prod-public-704744419115.s3.ap-southeast-1.amazonaws.com/public/current.json | 200 | `1401e2d0bb304d585f79a00037eff2124fe22ea61012064e833bc50d4e028862` |
+| https://atlas-eval-prod-public-704744419115.s3.ap-southeast-1.amazonaws.com/public/blobs/guest/tables/resources.83a7a0944c6bb792.json | 200 | `83a7a0944c6bb792f92cb828245a6f3404c97e1dadd72243a6bbf1e5a4599861` |
+| https://atlas-eval-prod-public-704744419115.s3.ap-southeast-1.amazonaws.com/public/2026-12-08-r59-complete-s2/52/guest/manifest.json | 200 | `a7e43c291bd4c7c25ef3315829aa65eb75eb486863159df458246f5970b3d141` |
+
+Each new ATLAS-Data entry's Croissant record (`https://www.atlas-data.ai/api/datasets/<id>/croissant`, ids
+533 to 554) answered 200, and the 552 new ATLAS-Eval detail files each match the manifest above. Their
+digests are kept with the sweep's working files, not here.
