@@ -66,6 +66,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- OpenConnector moved from 5/open_source to 2/source_available: its current release, v1.11.0, ships
+  under the OpenConnector License, a modified Apache-2.0 that requires a commercial license from OOMOL
+  to offer it as a hosted connector service, and the software ladder now places that license in
+  `competition_restricted`; releases through v1.9.4 stay Apache-2.0 (R-2026-12-13-b).
 - AfroBench's capability moved from 1 to unresolved (between 1 and 3): its coverage record now
   includes the MAFAND-MT, AfriQA and further Belebele splits its task configurations run, and
   MAFAND-MT's professional translation is recorded for its diacritics task, leaving five of 64
