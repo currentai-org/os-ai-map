@@ -24,6 +24,11 @@ line it is then fetched through the fetch-sources workflow (`--via-actions`, def
 build/fetch_via_actions.py). Its record carries `fetched_via`, and its body is saved in
 --body-dir like any other.
 
+Whatever goes to the workflow, its URL, body and digest included, is uploaded as an artifact that
+anyone who can read this repository's Actions can download for 3 days. Send it public evidence
+only: `--via-actions always` sends every URL given, so never use it on a URL that carries a
+credential or that only a credential can read. See the header of .github/workflows/fetch-sources.yml.
+
 Prints one JSON object per URL: url, http_status, content_sha256, bytes, content_type,
 final_url (after redirects), and body_path when --body-dir is given. `unauthenticated_retry:
 true` means GitHub rejected GITHUB_TOKEN and the read recorded is the anonymous one. Never
@@ -189,7 +194,8 @@ def main() -> int:
         default="auto",
         help=(
             "auto (default): a GitHub URL this session's proxy blocks is fetched through the "
-            "fetch-sources workflow; never: report it blocked; always: fetch every URL there"
+            "fetch-sources workflow; never: report it blocked; always: fetch every URL there. "
+            "What the workflow fetches is published as a run artifact, so send it public URLs only"
         ),
     )
     parser.add_argument(

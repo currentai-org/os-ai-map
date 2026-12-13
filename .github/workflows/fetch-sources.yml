@@ -20,6 +20,20 @@ name: fetch-sources
 # Dispatch only, so nothing runs unattended and the sentinel has nothing to watch. Read-only:
 # it writes no branch and opens nothing. Only https URLs are fetched, at most 60 per run.
 #
+# What it may be given: public evidence, the pages and records an editor cites. Everything a run
+# fetches is uploaded as an artifact, with its URL and digest, for 3 days, and anyone who can
+# read this repository's Actions can download it; this repository is public, so that is anyone
+# signed in to GitHub. So never send a URL that carries a credential (a signed link, a token in
+# the query string) or that only a credential can read. A URL with a user name or password before
+# the host is refused outright, here and in build/fetch_via_actions.py.
+#
+# The token: the job's own GITHUB_TOKEN, `contents: read` on this repository and nothing else,
+# so it reads nothing a public reader cannot. `build.fetch_source` sends it only to github.com,
+# api.github.com and raw.githubusercontent.com, to get the API's signed-in rate limit, and
+# requests drops it on any redirect to another host (pinned in tests/test_fetch_via_actions.py).
+# A record that claims a digest must come with the body it was taken from, or the session
+# refuses it.
+#
 #   gh api -X POST repos/currentai-org/os-ai-map/actions/workflows/fetch-sources.yml/dispatches \
 #     -f ref=main -f "inputs[urls]=<url> <url> ..." -f "inputs[label]=<batch name>"
 #
@@ -67,9 +81,9 @@ jobs:
           if not re.fullmatch(r"[A-Za-z0-9._-]{1,60}", label):
               sys.exit(f"label must be 1-60 characters of letters, digits, '.', '_' or '-': {label!r}")
           urls = os.environ["URLS"].split()
-          bad = [u for u in urls if not re.fullmatch(r"https://[^\s\"'`<>]+", u)]
+          bad = [u for u in urls if not re.fullmatch(r"https://[^\s\"'`<>/?#@]+(?:[/?#][^\s\"'`<>]*)?", u)]
           if bad:
-              sys.exit(f"only https URLs are fetched: {bad}")
+              sys.exit(f"only https URLs without a user name or password are fetched: {bad}")
           if not 1 <= len(urls) <= 60:
               sys.exit(f"give between 1 and 60 URLs, not {len(urls)}")
           with open("out/urls.txt", "w") as f:

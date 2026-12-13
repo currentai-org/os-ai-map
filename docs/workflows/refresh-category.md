@@ -53,7 +53,8 @@ the exact failure this apparatus exists to prevent.
 4. **Research, then audit, then apply.** Research each product against primary sources (fetch
    only through `build.fetch_source` so the digest is one the weekly re-fetch can confirm; in a
    cloud session it fetches the GitHub URLs the session's proxy blocks through the fetch-sources
-   workflow, so pass a product's URLs in one call). Audit
+   workflow, so pass a product's URLs in one call; what the workflow fetches is published as a run
+   artifact for 3 days, so it takes public evidence only, never a URL that carries a credential). Audit
    the packets adversarially — assume a rubber stamp; re-fetch every digest, grep every `shows`
    against the saved body, check the invariant per dimension. Apply deterministically with
    `build.components`, never by hand — the YAML does not round-trip. A disputed axis is **not

@@ -323,6 +323,22 @@ def test_a_url_the_workflow_would_refuse_is_failed_alone():
     assert set(out) == {good, *bad}
 
 
+def test_a_url_with_a_user_name_or_password_is_never_sent():
+    # The workflow would send it as a credential and upload what came back where anyone who can
+    # read the repository's Actions can download it; it is refused here and there alike.
+    good = "https://www.npmjs.com/package/@modelcontextprotocol/sdk"
+    bad = ["https://user:secret@github.com/a/b", "https://token@api.github.com/repos/a/b"]
+    for url in bad:
+        assert not fetch_via_actions.WORKFLOW_URL.fullmatch(url)
+    assert fetch_via_actions.WORKFLOW_URL.fullmatch(good)
+    gh = FakeGh(artifact({}, [{"url": good, "http_status": 404}]))
+    out = fetch_via_actions.fetch_via_workflow([*bad, good], None, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    dispatch = next(c for c in gh.calls if c[:2] == ["-X", "POST"])
+    assert f"inputs[urls]={good}" in dispatch
+    for url in bad:
+        assert "user name or password" in out[url]["via_actions_error"]
+
+
 def test_only_refused_urls_dispatch_nothing():
     gh = Mock()
     out = fetch_via_actions.fetch_via_workflow(["http://github.com/a/b"], None, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
@@ -350,6 +366,52 @@ def test_a_record_whose_body_is_missing_is_failed(tmp_path):
                                 "body_path": "out/bodies/missing.body"}]))
     out = fetch_via_actions.fetch_via_workflow([url], tmp_path, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
     assert "uploaded no body" in out[url]["via_actions_error"]
+
+
+def test_a_success_with_a_digest_but_no_body_is_failed(tmp_path):
+    # Every record the runner keeps is checked against the body it was hashed from; one that
+    # names no body at all is not let through on the runner's word.
+    url = "https://api.github.com/repos/a/b"
+    gh = FakeGh(artifact({}, [{"url": url, "http_status": 200, "content_sha256": "0" * 64}]))
+    out = fetch_via_actions.fetch_via_workflow([url], tmp_path, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    assert "content_sha256" not in out[url]
+    assert "uploaded no body" in out[url]["via_actions_error"]
+    assert out[url]["transient"] is True
+    assert not list(tmp_path.iterdir())
+
+
+def test_a_status_without_one_is_failed_too():
+    url = "https://api.github.com/repos/a/b"
+    gh = FakeGh(artifact({}, [{"url": url, "content_sha256": "0" * 64}]))
+    out = fetch_via_actions.fetch_via_workflow([url], None, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    assert "content_sha256" not in out[url]
+    assert "uploaded no body" in out[url]["via_actions_error"]
+
+
+def test_an_error_status_keeps_its_status_but_not_its_unchecked_digest():
+    # fetch_source saves no body for a 4xx or 5xx, so the runner cannot upload one. The status is
+    # the finding (a 404 is how a dead citation shows up) and stays; the error page's digest
+    # cannot be checked here, so it does not come back.
+    url = "https://api.github.com/repos/a/gone"
+    gh = FakeGh(artifact({}, [{"url": url, "http_status": 404, "content_sha256": "0" * 64}]))
+    out = fetch_via_actions.fetch_via_workflow([url], None, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    assert out[url]["http_status"] == 404
+    assert "content_sha256" not in out[url]
+    assert "via_actions_error" not in out[url]
+
+
+def test_the_token_does_not_follow_a_redirect_off_its_host():
+    # check_refetch sends GITHUB_TOKEN only to GITHUB_HOSTS and lets requests follow redirects.
+    # requests drops Authorization when a redirect changes the host; pin that, so an upgrade that
+    # changed it would fail here rather than send the token to whatever host GitHub redirects to.
+    import requests
+
+    strip = requests.Session().should_strip_auth
+    assert strip("https://api.github.com/repos/a/b", "https://example.com/x")
+    assert strip("https://github.com/a/b/archive/main.zip", "https://codeload.github.com/a/b/zip/main")
+    assert strip("https://github.com/a/b", "https://raw.githubusercontent.com/a/b/main/README.md")
+    assert strip("https://api.github.com/repos/a/b", "http://api.github.com/repos/a/b")
+    assert not strip("https://api.github.com/repos/a/b", "https://api.github.com/repositories/1")
 
 
 def test_a_runner_side_transient_record_comes_back_as_it_is():

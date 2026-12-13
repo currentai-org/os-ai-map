@@ -44,8 +44,11 @@ MAX_URLS = 60
 LABEL = re.compile(r"[A-Za-z0-9._-]{1,60}")
 # The workflow's URL rule. It refuses the whole run if any one URL breaks it, so a URL that does
 # is failed here on its own rather than sent, and the rest of its batch still goes.
-WORKFLOW_URL = re.compile(r"https://[^\s\"'`<>]+")
-REFUSED_URL = "the fetch-sources workflow takes only https URLs without spaces, quotes, backticks or angle brackets"
+WORKFLOW_URL = re.compile(r"https://[^\s\"'`<>/?#@]+(?:[/?#][^\s\"'`<>]*)?")
+REFUSED_URL = (
+    "the fetch-sources workflow takes only https URLs without spaces, quotes, backticks, angle "
+    "brackets or a user name or password before the host"
+)
 # A `gh api` call that fails (a 502, a dropped connection) is tried this many times in all, so one
 # bad response does not throw away a run that is still going and will upload its artifact.
 ATTEMPTS = 3
@@ -175,6 +178,17 @@ def _records_from_artifact(
                 continue
             record["fetched_via"] = f"fetch-sources workflow run {run_id}"
             remote = record.pop("body_path", None)
+            if remote is None and record.get("content_sha256") is not None:
+                # A digest is only taken with the body it was computed from. The runner writes a
+                # body for every response under 400, so a success without one is not accepted on
+                # the runner's word. An error status has no body by design: its status is the
+                # finding, and the digest of its error page, which nothing here can check, is
+                # dropped rather than passed on.
+                status = record.get("http_status")
+                if not isinstance(status, int) or status < 400:
+                    out[url] = failed(url, f"run {run_id} uploaded no body for it")
+                    continue
+                record.pop("content_sha256")
             if remote is not None:
                 member = remote.removeprefix("out/")
                 if member not in names:
