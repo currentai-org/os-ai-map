@@ -131,21 +131,37 @@ graph LR
   currentai__language_representation__measurements[currentai.language_representation.measurements]:::dep --> currentai__language_representation__classification_src[currentai.language_representation.classification_src]:::dep
   currentai__language_representation__measurements_src[currentai.language_representation.measurements_src]:::dep --> currentai__language_representation__measurements[currentai.language_representation.measurements]:::dep
   currentai__ops_source_checks__batch_settings[currentai.ops_source_checks.batch_settings]:::dep --> currentai__int_source_checks__openness_source_checks[currentai.int_source_checks.openness_source_checks]:::dep
+  currentai__osaimap_history__github_artifact_state[currentai.osaimap_history.github_artifact_state]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
+  currentai__osaimap_history__goodailist_repo_catalog[currentai.osaimap_history.goodailist_repo_catalog]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
+  currentai__osaimap_history__hfhub_model_universe[currentai.osaimap_history.hfhub_model_universe]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
+  currentai__osaimap_history__huggingface_artifact_state[currentai.osaimap_history.huggingface_artifact_state]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
+  currentai__osaimap_history__openrouter_models[currentai.osaimap_history.openrouter_models]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
+  currentai__osaimap_history__packages_package_metadata[currentai.osaimap_history.packages_package_metadata]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
   currentai__proposals__proposals[currentai.proposals.proposals]:::dep --> build/proposals__py[build/proposals.py]:::audit
   currentai__scores__openness_computed[currentai.scores.openness_computed]:::dep --> build/apply_scores__py[build/apply_scores.py]:::audit
   currentai__scores__openness_computed[currentai.scores.openness_computed]:::dep --> build/check_parity__py[build/check_parity.py]:::audit
   currentai__scores__openness_facts[currentai.scores.openness_facts]:::dep --> currentai__scores__openness_computed[currentai.scores.openness_computed]:::dep
   currentai__signal_github__artifact_state[currentai.signal_github.artifact_state]:::dep --> build/check_artifacts__py[build/check_artifacts.py]:::audit
   currentai__signal_github__artifact_state[currentai.signal_github.artifact_state]:::dep --> build/check_channel_authority__py[build/check_channel_authority.py]:::audit
+  currentai__signal_github__artifact_state[currentai.signal_github.artifact_state]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
   currentai__signal_github__artifact_state[currentai.signal_github.artifact_state]:::dep --> build/snapshot_counters__py[build/snapshot_counters.py]:::audit
   currentai__signal_github__artifact_state[currentai.signal_github.artifact_state]:::dep --> currentai__evidence__product_evidence[currentai.evidence.product_evidence]:::dep
   currentai__signal_github__artifact_state[currentai.signal_github.artifact_state]:::dep --> currentai__identity__artifact_identity_edges[currentai.identity.artifact_identity_edges]:::dep
   currentai__signal_github__artifact_state[currentai.signal_github.artifact_state]:::dep --> currentai__observations__product_adoption_current[currentai.observations.product_adoption_current]
+  currentai__signal_github__artifact_state[currentai.signal_github.artifact_state]:::dep --> currentai__osaimap_history__github_artifact_state[currentai.osaimap_history.github_artifact_state]:::dep
+  currentai__signal_goodailist__repo_catalog[currentai.signal_goodailist.repo_catalog]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
   currentai__signal_goodailist__repo_catalog[currentai.signal_goodailist.repo_catalog]:::dep --> currentai__identity__artifact_nodes[currentai.identity.artifact_nodes]:::dep
+  currentai__signal_goodailist__repo_catalog[currentai.signal_goodailist.repo_catalog]:::dep --> currentai__osaimap_history__goodailist_repo_catalog[currentai.osaimap_history.goodailist_repo_catalog]:::dep
+  currentai__signal_hfhub__model_universe[currentai.signal_hfhub.model_universe]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
   currentai__signal_hfhub__model_universe[currentai.signal_hfhub.model_universe]:::dep --> currentai__identity__artifact_nodes[currentai.identity.artifact_nodes]:::dep
+  currentai__signal_hfhub__model_universe[currentai.signal_hfhub.model_universe]:::dep --> currentai__osaimap_history__hfhub_model_universe[currentai.osaimap_history.hfhub_model_universe]:::dep
+  currentai__signal_huggingface__artifact_state[currentai.signal_huggingface.artifact_state]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
   currentai__signal_huggingface__artifact_state[currentai.signal_huggingface.artifact_state]:::dep --> currentai__evidence__product_evidence[currentai.evidence.product_evidence]:::dep
   currentai__signal_huggingface__artifact_state[currentai.signal_huggingface.artifact_state]:::dep --> currentai__observations__product_adoption_current[currentai.observations.product_adoption_current]
+  currentai__signal_huggingface__artifact_state[currentai.signal_huggingface.artifact_state]:::dep --> currentai__osaimap_history__huggingface_artifact_state[currentai.osaimap_history.huggingface_artifact_state]:::dep
+  currentai__signal_openrouter__models[currentai.signal_openrouter.models]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
   currentai__signal_openrouter__models[currentai.signal_openrouter.models]:::dep --> currentai__identity__candidates[currentai.identity.candidates]:::dep
+  currentai__signal_openrouter__models[currentai.signal_openrouter.models]:::dep --> currentai__osaimap_history__openrouter_models[currentai.osaimap_history.openrouter_models]:::dep
   currentai__signal_packages__downloads[currentai.signal_packages.downloads]:::dep --> build/check_artifacts__py[build/check_artifacts.py]:::audit
   currentai__signal_packages__downloads[currentai.signal_packages.downloads]:::dep --> build/check_channel_authority__py[build/check_channel_authority.py]:::audit
   currentai__signal_packages__downloads[currentai.signal_packages.downloads]:::dep --> currentai__observations__product_adoption_current[currentai.observations.product_adoption_current]
@@ -153,8 +169,10 @@ graph LR
   currentai__signal_packages__downloads_daily[currentai.signal_packages.downloads_daily]:::dep --> currentai__signal_packages__downloads_registry[currentai.signal_packages.downloads_registry]:::dep
   currentai__signal_packages__downloads_pypi[currentai.signal_packages.downloads_pypi]:::dep --> currentai__signal_packages__downloads[currentai.signal_packages.downloads]:::dep
   currentai__signal_packages__downloads_registry[currentai.signal_packages.downloads_registry]:::dep --> currentai__signal_packages__downloads[currentai.signal_packages.downloads]:::dep
+  currentai__signal_packages__package_metadata[currentai.signal_packages.package_metadata]:::dep --> build/check_history_capture__py[build/check_history_capture.py]:::audit
   currentai__signal_packages__package_metadata[currentai.signal_packages.package_metadata]:::dep --> build/snapshot_counters__py[build/snapshot_counters.py]:::audit
   currentai__signal_packages__package_metadata[currentai.signal_packages.package_metadata]:::dep --> currentai__observations__product_adoption_current[currentai.observations.product_adoption_current]
+  currentai__signal_packages__package_metadata[currentai.signal_packages.package_metadata]:::dep --> currentai__osaimap_history__packages_package_metadata[currentai.osaimap_history.packages_package_metadata]:::dep
   currentai__signal_packages__package_metadata[currentai.signal_packages.package_metadata]:::dep --> currentai__signal_packages__downloads[currentai.signal_packages.downloads]:::dep
   currentai__signal_semanticscholar__paper_citations[currentai.signal_semanticscholar.paper_citations]:::dep --> currentai__observations__product_adoption_current[currentai.observations.product_adoption_current]
   oso__pypi_downloads__daily_downloads_by_package[oso.pypi_downloads.daily_downloads_by_package]:::dep --> currentai__signal_packages__downloads_pypi[currentai.signal_packages.downloads_pypi]:::dep

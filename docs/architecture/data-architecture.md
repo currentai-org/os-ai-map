@@ -45,7 +45,7 @@ No warehouse model or agent may silently replace an accepted assessment in `sour
 - Capability is recorded and mirrored but not recomputed.
 - `currentai.catalog` and the other peripheral OSO pipelines are out of scope (ADR-003): they model the OSO organization, not the Gap Map's data system, so they were externalized — frozen under platform ownership and removed from this repo's inventory and publisher.
 - External measurements generally expose current state rather than a durable observation history.
-- OSO supports incremental models, and the production design for observation history is ruled (R-2026-11-28-a to -g, §4.6), but `currentai.osaimap_history` does not exist yet: the history models still run in a scratch dataset. Until it does, the current normalized state stays a preserved timestamped snapshot rather than being mislabeled as an append-only history.
+- Observation history is in `currentai.osaimap_history` (§4.6, R-2026-11-28-a to -g): six incremental models, created empty, each add their upstream feed's weekly sweep under that sweep's date. The two history models still in trial (`identity_candidates`, `product_adoption`) run in a scratch dataset. Until `product_adoption` passes its trial, the current normalized adoption state stays a preserved timestamped snapshot rather than being mislabeled as an append-only history.
 - Platform model source is mirrored read-only under `warehouse/models/<dataset>/`; those mirrors are **dependency contracts in `warehouse/dependencies.yaml`**, each carrying a `mirror:` block, with no exception — `mirror_ownership_violations` compares the file's `PLATFORM MIRROR (read-only)` banner against both manifests and fails either way round. The platform remains authoritative for the deployed models; a mirror binds provenance, not ownership.
 - Dataset scheduling, model throttles, GitHub Actions schedules, and manual operations coexist. A configured cron is not treated as proof that a scheduled run fired; `last_observed_trigger` in `assets.yaml` records what actually did, and `build/assets.py` derives which schedules remain unobserved.
 - Some tracked assets have no reviewed in-repo consumer. The set is derived, not listed here: `build/assets.py::no_reviewed_consumers()`.
@@ -101,12 +101,12 @@ Measurements do not belong in either namespace. They belong in source-specific s
 
 Append-only observation history is the target contract. A new collection run should append a new observation rather than overwrite the prior one.
 
-**Current state:** OSO supports incremental models (by unique key and by time range). The production history dataset is designed (§4.6) and not yet created; the history models still run in a scratch dataset. Until `currentai.osaimap_history` exists, do not pretend that a full-refresh model is append-only, and do not build a brittle simulation from an ever-growing list of hardcoded snapshots. The interim implementation must:
+**Current state:** OSO supports incremental models (by unique key and by time range). The production history dataset `currentai.osaimap_history` (§4.6) holds the six feed histories; the adoption history, `osaimap_history.product_adoption`, is still in its scratch trial (R-2026-11-28-f). Until it is scheduled, do not pretend that a full-refresh model is append-only, and do not build a brittle simulation from an ever-growing list of hardcoded snapshots. The interim implementation must:
 
 1. publish a normalized full-refresh current-state model;
 2. preserve the current data as the first immutable, UTC-timestamped baseline snapshot;
 3. carry stable observation IDs and the time fields required by the eventual history table;
-4. move to the incremental history model in `currentai.osaimap_history` (§4.6) once it exists.
+4. move to the incremental history model `osaimap_history.product_adoption` (§4.6) once its trial passes.
 
 The baseline snapshot is the seed for the future incremental table. Later full-refresh executions must not overwrite or relabel that baseline.
 
@@ -1157,7 +1157,8 @@ touched.
 named for its upstream's dataset, without `signal_`, and table, as in
 `osaimap_history.github_artifact_state`. The adoption history keeps the name the architecture already gave
 it, `osaimap_history.product_adoption` (11.1a rule 4). The list of models, with each one's upstream and
-sweep column, is `HISTORY_MODELS` in `build/check_history_capture.py`.
+sweep column, is `HISTORY_MODELS` in `build/check_history_capture.py`; a model in trial joins it, with its
+dependency contract, when its production table is created.
 
 **Schedule.** Every history model runs weekly, Sunday 08:00 UTC, after the last upstream sweep
 (R-2026-11-28-c). A failed run can be repeated at any time before the upstream's next sweep.
@@ -1237,7 +1238,7 @@ external API/source
 
 Signal refresh does not write accepted scores. It may open a review PR containing explicit proposed changes after all packet-binding and evidence requirements pass.
 
-Until `currentai.osaimap_history` (§4.6) exists, the historical append step is skipped after the immutable baseline is captured. The full-refresh current-state model and reconciliation still run.
+Until `osaimap_history.product_adoption` (§4.6) passes its trial and is scheduled, the historical append step is skipped after the immutable baseline is captured. The full-refresh current-state model and reconciliation still run.
 
 ### 5.3 Evidence and freshness DAG
 
@@ -1425,7 +1426,7 @@ Migration rules:
 
 ## 11. Asset registry and repository layout
 
-<!-- count:tracked_warehouse_files -->49 files are tracked under `warehouse/`, and the mirror
+<!-- count:tracked_warehouse_files -->55 files are tracked under `warehouse/`, and the mirror
 layout of 11.1 is in place. Alongside the models sit the audit receipts —
 `warehouse/audits/platform_models.json` (the deployed-model audit) and
 `warehouse/audits/source_runs.json` (the `source_runs` attestation, §4.3) — the frozen adoption
