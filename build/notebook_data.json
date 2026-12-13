@@ -140708,10 +140708,10 @@
               },
               {
                 "url": "https://docs.github.com/en/copilot/get-started/plans",
-                "shows": "Plans page: \"All plans include Copilot CLI and Copilot app.\"",
-                "accessed": "2026-09-29",
+                "shows": "Plans page: \"All plans include Copilot CLI and the Copilot app.\"",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "a392e22190b2f49d9f1e55ad22c8ef5fbbe6a9090f09d21f3d729d56a66a5751"
+                "content_sha256": "7ac8a4043c4905647e9d3a8a1a2689794430bc57352819bda755dd3dfb2c7076"
               }
             ]
           },
@@ -148287,8 +148287,27 @@
                 "content_sha256": "a4814618275d943fbc681e37525df776bb1869d59005b1c37c1c66fd5b057e55",
                 "establishes": [
                   "source",
-                  "license",
                   "self-host"
+                ]
+              },
+              {
+                "url": "https://docs.github.com/en/copilot/get-started/plans",
+                "shows": "GitHub Docs' Copilot plans page: \"GitHub offers a variety of plans for Copilot\", from free tiers to paid plans such as \"Subscribe to Copilot Pro\" and \"Subscribe to Copilot Business\", in a table that \"compares pricing, usage allowances, agents, and models\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "7ac8a4043c4905647e9d3a8a1a2689794430bc57352819bda755dd3dfb2c7076",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+                "shows": "GitHub's terms for additional products: Copilot Business and Enterprise bought from GitHub are governed by the \"GitHub Generative AI Services Terms\", purchases through Microsoft by \"Microsoft's Product Terms\", and \"all other GitHub Copilot users\" by \"Section J (AI Features) of the GitHub Terms of Service\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "18182da6b2a6b7844e147c7a0432310b5253f97537e7a35c2a22dddbfad16112",
+                "establishes": [
+                  "license"
                 ]
               }
             ],
@@ -148397,7 +148416,7 @@
               {
                 "axis": "openness",
                 "since": "2026-09-29",
-                "reason": "The reading of the open extension is made, and the record stays closed under R-2026-12-13-h. VS Code's MIT Copilot extension still carries the Local agent harness, but that harness is deprecated, hidden unless experimental settings turn it on, and due for removal in February 2027. Agent sessions default to the Copilot harness, which runs on the Copilot SDK, the engine behind the proprietary Copilot CLI, and cloud sessions run the Copilot runtime. What still blocks a date is the citation: the only cited source for closed source, the proprietary license and no self-hosting is github.com/features/copilot, and re-read on 2026-12-13 through the fetch-sources workflow it says nothing about any of them. Settling it needs a first-party source that establishes the source, license and self-hosting reading."
+                "reason": "Source is closed under R-2026-12-13-h: the Local agent harness in VS Code's MIT Copilot extension is deprecated, hidden unless experimental settings turn it on, and due to be removed by February 2027, while agent sessions default to the Copilot harness, which runs on the engine behind the proprietary Copilot CLI, and cloud sessions run the Copilot runtime. GitHub's Copilot plans page and its terms for additional products settle the license. What blocks a date is that no cited source establishes the source or self-hosting reading. The only one cited for them, github.com/features/copilot, says nothing about Copilot's source, and the nearest it comes to self-hosting is \"run models locally with Ollama and Foundry Local\", which does not say whether the agent then runs without the Copilot service. Settling it needs a first-party source for each."
               }
             ]
           },
@@ -161240,7 +161259,7 @@
             "basis": "feature_matrix",
             "value": "a catalogue spanning more than 1,500 applications, with per-end-user OAuth, API keys and tokens stored and refreshed by the platform, and a hosted MCP endpoint per session",
             "confidence": "medium",
-            "note": "Composio supports many different systems, manages every credential itself rather than leaving that to the caller, and hosts execution end to end. What earns the top score is not the size of its catalogue but that the platform, not the caller, carries the credentials.",
+            "note": "Composio supports many different systems, manages every credential itself rather than leaving that to the caller, and hosts execution end to end. A connector that holds the credentials or hosts the calls for a single service does less; Composio does both, across a catalog of many services.",
             "last_verified": "2026-09-17",
             "sources": [
               {
