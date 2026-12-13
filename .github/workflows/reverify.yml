@@ -1,11 +1,14 @@
 # Deterministic rolling re-verification (Phase 0 form). Re-fetches the digested openness
-# sources of the oldest N products and stamps a date only where every recorded dimension's
+# sources of the oldest N products, and the capability sources of axes inside the capability
+# machine lane (R-2026-12-13-a), and stamps a date only where every recorded dimension's
 # source still supports the recorded claim: the body is unchanged, or it changed and the cited
 # extract or license id was confirmed in the fresh body, in which case the new digest is
 # recorded. Opens one PR per run, whose description counts the three outcomes apart
 # (unchanged, changed with the claim verified, unresolved). An axis with an unresolved source
-# is never edited; those go to the agent leg. See build/reverify.py and
-# docs/reference/evidence-and-freshness.md.
+# is never edited; those go to the agent leg, as does every capability axis the lane abstains
+# on; the run's job summary and its kept report list each of those with the reason. No score,
+# band or comparison is written. See build/reverify.py and
+# docs/reference/evidence-and-freshness.md ("Three lanes for a capability date").
 name: reverify
 on:
   schedule:
@@ -36,7 +39,24 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          uv run python -m build.reverify --limit "${{ inputs.limit || 150 }}" --report reverify-report.json --pace 1
+          uv run python -m build.reverify --limit "${{ inputs.limit || 150 }}" --axes openness,capability --report reverify-report.json --pace 1
+      # The agent lane's handoff (R-2026-12-13-a): every capability axis this run left behind,
+      # with the reason, goes to the job summary and the whole report is kept as an artifact, so
+      # a run that re-dates nothing and opens no PR still leaves the list behind.
+      - name: Summarize the run
+        if: always()
+        run: |
+          if [ -f reverify-report.json ]; then
+            uv run python -m build.reverify --summarize reverify-report.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Keep the run's report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reverify-report
+          path: reverify-report.json
+          if-no-files-found: ignore
+          retention-days: 90
       - name: Gates on the result
         run: |
           uv run python -m build.validate
@@ -58,7 +78,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add sources/scores/
-          git commit -m "chore(freshness): re-verify $(git diff --cached --name-only | wc -l | tr -d ' ') products, openness re-dated where the cited evidence was confirmed"
+          git commit -m "chore(freshness): re-verify $(git diff --cached --name-only | wc -l | tr -d ' ') products, openness and capability re-dated where the cited evidence was confirmed"
           uv run python -m build.check_corpus_diff --base origin/main --sheet review-sheet.md
           {
             cat review-sheet.md

@@ -22,6 +22,12 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   linked to IndicXTREME by `lineage.part_of` (R-2026-11-18-e). The category's capability gap no longer
   fires, because IndicQA, open and at band 4, is now its best fully open product
   ([#1101](https://github.com/currentai-org/os-ai-map/pull/1101)).
+- A machine lane for capability dates: the weekly re-verification re-dates a `feature_matrix` or
+  `training_value` band when every cited source confirms and its peer is current, in dependency
+  order, and never writes a score, band, relation or comparison; benchmark bands, comparisons and
+  every axis the lane leaves stay with the agent lane, which `build.reverify --capability-worklist`
+  lists, and score changes with a person (R-2026-12-13-a)
+  ([#1192](https://github.com/currentai-org/os-ai-map/pull/1192)).
 - Rows for six evaluation sets AfroBench runs and their publishers also release on their own: AfriMMLU,
   AfriXNLI and AfriMGSM (IrokoBench), InjongoIntent, Uhura-ARC-Easy and NaijaRC, each linked to AfroBench,
   which counts once with them toward the stage (R-2026-11-18-d)

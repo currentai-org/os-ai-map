@@ -100,7 +100,7 @@ answerable and a sentence never did:
    into a ranking of the whole map.
 3. **Transitive freshness.** A dated band cannot be fresher than the band it derives from. If
    Megatron-LM's capability was last confirmed in June and `trl` claims today, `trl` is
-   claiming to have re-derived a comparison against a fact nobody re-read. This is the openness
+   claiming a confirmation that rests on a fact nobody re-read. This is the openness
    invariant applied to a different dependency: a date is only as good as the least recently
    confirmed thing underneath it. Unless the edge carries an attestation of its own — see
    below.
@@ -292,9 +292,10 @@ It also ages like evidence. A dataset that adds languages or a test split change
 its identity stays put, so the record needs a dated read behind it. On the axis it has one: an entry
 cites its sources through `capability.sources`, and **the record's evidence is dated by the
 `accessed` date of each source it cites**, with that source's `http_status` and `content_sha256`
-beside it. **`capability.last_verified` dates the band, not the coverage record**: it says the score
-and its comparison were re-derived on that date ([`evidence-and-freshness.md`](evidence-and-freshness.md)),
-and a pass that fills or re-reads the record without re-deriving the band leaves it alone. A product
+beside it. **`capability.last_verified` dates the band, not the coverage record**: it says the evidence
+the band was placed on, and its peer's, were confirmed on that date
+([`evidence-and-freshness.md`](evidence-and-freshness.md)), and a pass that fills or re-reads the
+record without re-confirming the band leaves it alone. A product
 record carries no `accessed` date and no freshness gate reads it.
 
 ### The fields
