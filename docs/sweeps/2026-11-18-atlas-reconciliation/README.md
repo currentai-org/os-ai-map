@@ -490,7 +490,7 @@ Read with `uv run python -m build.fetch_source` on 2026-11-18.
 With `uv run python -m build.fetch_source`. The GitHub repository records came through the fetch-sources
 workflow, run 49045633201, and compar:IA's in a second run the same night.
 
-The 21 rows' artifacts, and the three ATLAS-Data records behind BhasaAnuvaad and ViToSA. The ViToSA 2.0 card
+The 21 rows' artifacts, and the ATLAS-Data records of the three SEALD rows. The ViToSA 2.0 card
 answers 401 signed-out, because it sits behind an access agreement. The gate terms quoted for ViToSA 1.0 and 2.0
 and for GigaSpeech 2 come from each dataset's API record above, which carries the agreement as
 `cardData.extra_gated_prompt`.
@@ -527,6 +527,9 @@ and for GigaSpeech 2 come from each dataset's API record above, which carries th
 | https://www.atlas-data.ai/api/datasets/438 | 200 | `2c027b64b430ca11ce3f43b65b9eb051dec76b31e6241b4482e35012e1027517` |
 | https://www.atlas-data.ai/api/datasets/439 | 200 | `846d8199ddc5a5200ba2eebbc3426d8d5aa126961c33c1ab9698553e36924203` |
 | https://www.atlas-data.ai/api/datasets/440 | 200 | `bc74edff367ab4b5c3df031d0735bb9b525166d185fc81053c8eb6e97b7adefc` |
+| https://www.atlas-data.ai/en/datasets/438 | 200 | `ab45d8d54b9d5d9832145a4a27202db949dd5f5da2d6bbab19953aedb5e1e0dc` |
+| https://www.atlas-data.ai/en/datasets/439 | 200 | `029371cc99118aafb2dcda04bae6ffb0f005126582f1e607e7c454d3a85b958c` |
+| https://www.atlas-data.ai/en/datasets/440 | 200 | `e85efe9b375d46c6cb9c2a2207e324f5dade34f7dfb038152540f22461a25a39` |
 
 The catalogs:
 
@@ -539,8 +542,11 @@ The catalogs:
 | https://www.atlas-data.ai/api/datasets/paginated?page=5&limit=100&sort=alphabetical | 200 | `651b0e970135cfd34737d9fcb1c6ec2b9c040f650a50e4fa80182b86cbe26ffa` |
 | https://atlas-eval-prod-public-704744419115.s3.ap-southeast-1.amazonaws.com/public/current.json | 200 | `1401e2d0bb304d585f79a00037eff2124fe22ea61012064e833bc50d4e028862` |
 | https://atlas-eval-prod-public-704744419115.s3.ap-southeast-1.amazonaws.com/public/blobs/guest/tables/resources.83a7a0944c6bb792.json | 200 | `83a7a0944c6bb792f92cb828245a6f3404c97e1dadd72243a6bbf1e5a4599861` |
-| https://atlas-eval-prod-public-704744419115.s3.ap-southeast-1.amazonaws.com/public/2026-12-08-r59-complete-s2/52/guest/manifest.json | 200 | `a7e43c291bd4c7c25ef3315829aa65eb75eb486863159df458246f5970b3d141` |
+| https://atlas-eval-prod-public-704744419115.s3.ap-southeast-1.amazonaws.com/public/2026-12-08-r59-complete-s2/52/guest/manifest.json | 200 | `709591a9e8f03640931bf1499a7431c948b72f9205444ce9fe029c56ffa5f1a2` |
 
 Each new ATLAS-Data entry's Croissant record (`https://www.atlas-data.ai/api/datasets/<id>/croissant`, ids
 533 to 554) answered 200, and the 552 new ATLAS-Eval detail files each match the manifest above. Their
 digests are kept with the sweep's working files, not here.
+
+The catalog pages are live listings, so their digests drift as ATLAS edits entries: a few hours later pages 4
+and 5 already hashed differently while listing the same ids. The record digests above are the stable ones.
