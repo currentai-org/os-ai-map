@@ -8,13 +8,17 @@ byte-identical to what was recorded, (b) the source's recorded `shows` still che
 against the fresh body — the whole sentence occurs, or every fragment quoted inside it
 does and at least one of those is long enough to discriminate — (c) for a GitHub
 license API / repo endpoint or a Hugging Face model-info or dataset-info source, the fresh
-SPDX id normalizes to the same license already recorded, or (d) for a `weights` or
+SPDX id normalizes to the same license already recorded, (d) for a `weights` or
 `availability` claim cited to a single Hugging Face record, the record's gate, visibility and
-file list show that claim holding (`_hub_access_verdict`).
+file list show that claim holding (`_hub_access_verdict`), or (e) for a `source` claim cited to
+a bare GitHub repository record beside another digested source that establishes `source`, the
+record shows the repository it names still public, enabled, not archived and not a fork
+(`_github_record_verdict`). That confirms the record's own facts and never that the repository
+is the whole product, so a record that is the only source for `source` is not read this way.
 Whichever path confirms it, the source takes the new `accessed`, `http_status` and
 `content_sha256`, and once every dimension an axis records has confirmed, that axis's
 `last_verified` is stamped to today. The report keeps three outcomes apart per source: the
-body was unchanged (a), the body changed and the claim was verified in it (b, c), and
+body was unchanged (a), the body changed and the claim was verified in it (b-e), and
 unresolved. `--summarize REPORT` prints them as the freshness pull request's description. Any drift, any transient result, or any dimension
 with no digested establishing source leaves the axis untouched and goes in the report for
 the agent leg.
@@ -73,6 +77,8 @@ from build.check_freshness import held_axes, parse_date
 from build.check_rubric import license_part, license_segments
 from build.check_verification import PLACEHOLDER_SHOWS
 from build.fetch_source import fetch as _fetch
+from build.source_claims import GITHUB_RECORD_DIMENSION, github_record_positions, github_repo
+from build.source_claims import GITHUB_REPO_RE as _GITHUB_REPO_RE
 from build.source_claims import HUB_CLAIMS as _HUB_CLAIMS
 from build.source_claims import canonical_license, openness_claims, source_dimensions
 from build.source_claims import openness_dimensions as _openness_dimensions
@@ -85,9 +91,10 @@ ROOT = Path(__file__).resolve().parents[1]
 # `license.spdx_id`; a Hugging Face model-info endpoint carries the license under
 # `cardData.license` or, on older records, a top-level `license`. A Hugging Face dataset-info
 # endpoint carries it under `cardData.license` too, as a string or a list. Only the dataset's
-# own endpoint qualifies: a listing or a collection is many artifacts, not one.
+# own endpoint qualifies: a listing or a collection is many artifacts, not one. The bare repo
+# endpoint's pattern, `_GITHUB_REPO_RE`, is `source_claims.GITHUB_REPO_RE`, imported above,
+# because the export decides from it which `source` claims `_github_record_verdict` reads.
 _GITHUB_LICENSE_RE = re.compile(r"^https://api\.github\.com/repos/[^/]+/[^/]+/license/?$")
-_GITHUB_REPO_RE = re.compile(r"^https://api\.github\.com/repos/[^/]+/[^/]+/?$")
 _HF_MODEL_RE = re.compile(r"^https://huggingface\.co/api/models/.+$")
 _HF_DATASET_RE = re.compile(r"^https://huggingface\.co/api/datasets/[^/?#]+/[^/?#]+/?$")
 
@@ -125,11 +132,12 @@ def _abstain_values(root_str: str) -> dict[str, frozenset[str]]:
 #: distinction `docs/reference/evidence-and-freshness.md` opens on: drift is the source not
 #: reading as it did, a contradiction is a collected signal disagreeing with the record.
 CONFIRMS, REFUTES, ABSTAINS = "confirms", "refutes", "abstains"
-#: What a Hub record concluded about a `weights` or `availability` claim, when it is not a
-#: confirmation or an abstention: the record is complete and readable, and it shows the claim's
-#: condition failing (a different gate, a private or disabled repository, no weight files). It is
-#: kept apart from REFUTES, which names two license ids, and it is handled as drift that the
-#: `shows` match may not rescue; see `_hub_access_verdict`.
+#: What a Hub record concluded about a `weights` or `availability` claim, or a GitHub repository
+#: record about a `source` claim, when it is not a confirmation or an abstention: the record is
+#: complete and readable, and it shows the claim's condition failing (a different gate, a private,
+#: disabled or archived repository, a fork, no weight files). It is kept apart from REFUTES, which
+#: names two license ids, and it is handled as drift that the `shows` match may not rescue; see
+#: `_hub_access_verdict` and `_github_record_verdict`.
 DISAGREES = "disagrees"
 
 
@@ -204,9 +212,11 @@ class ProductResult:
     # values, so a reader can act on it without refetching.
     refuted: list[tuple[str, str, str, str]] = field(default_factory=list)
     # A `weights` or `availability` claim confirmed by the Hub record's own fields: its gate,
-    # its visibility and its file list. See `_hub_access_verdict`.
+    # its visibility and its file list (`_hub_access_verdict`). It holds GitHub repository
+    # records too: a `source` claim confirmed by the record's own state, beside another source
+    # for `source` (`_github_record_verdict`).
     reconfirmed_by_record: list[tuple[str, str]] = field(default_factory=list)
-    # A Hub record that read cleanly and showed the claim's condition failing, as
+    # A Hub or GitHub record that read cleanly and showed the claim's condition failing, as
     # (axis, url, dimension, what it showed). Every entry is also in `drifted`, which is what
     # holds the axis back and sends the source to the agent leg; this list only says why.
     disagreed: list[tuple[str, str, str, str]] = field(default_factory=list)
@@ -702,6 +712,86 @@ def _hub_access_verdict(dim: str, url: str, fetched: dict, key: str, value: obje
     return CONFIRMS, ""
 
 
+# ---- a `source` claim, read from the GitHub repository record the source cites --------------
+#
+# A repository record (`api.github.com/repos/<owner>/<repo>`) changes every day, because it
+# carries stars, forks and `pushed_at`, and what a curator records from it is a paraphrase
+# ("private false, archived false, fork false") that never occurs in the JSON. Those facts are
+# fields, and they are read here for the record's own state only. The software ladder's
+# `source.machine_signal` sets the limit: repo presence "establishes that a repo exists but never
+# that it is the whole product". So the export reads a record this way only beside another
+# digested source that establishes `source` (`source_claims.github_record_positions`), and a
+# confirmation says the repository is still there and open, nothing about what it holds.
+
+#: The record's state fields, each of which must be present as a boolean. A record that omits
+#: one is incomplete, and an omitted field is not a "no".
+_GITHUB_RECORD_FLAGS = ("private", "archived", "fork", "disabled")
+
+#: A `shows` that records the repository in one of the states the check disagrees on:
+#: `archived true`, `"fork": true`, `private: true`, "is a fork", "a fork of", "forked from",
+#: "was archived", "archived by the owner", "Public archive", `visibility: internal`. The source
+#: was then cited for that state, which this check does not read, so it abstains. A negation
+#: ("not archived", "not a fork", "unarchived", "archived false", "2,556 forks") is not one.
+_GITHUB_STATE_ASSERTION = re.compile(
+    r"\b(?:private|archived|fork|disabled)\W{0,4}true\b"
+    r"|\b(?:is|was|been) (?:now )?(?:an? )?(?:private|archived|fork|disabled)\b"
+    r"|\b(?:a fork of|forked from|archived by|public archive)\b"
+    r"|\bvisibility\W{0,4}(?:private|internal)\b",
+    re.IGNORECASE)
+
+
+def _github_record_verdict(url: str, fetched: dict, shows: str = "") -> tuple[str, str]:
+    """CONFIRMS, DISAGREES or ABSTAINS on a `source` claim, from the bare GitHub repository record
+    the source cites, read for the record's own state and nothing else.
+
+    CONFIRMS:  the record is the repository the URL names, and it is complete and shows that
+               repository public (`private` false, `visibility` public), enabled, not archived and
+               not a fork. That is the whole of what it confirms: never that the repository holds
+               the whole product, which is why only a record beside another source for `source`
+               is read this way.
+    DISAGREES: the record is complete and shows `private`, `disabled`, `archived` or `fork` true,
+               or a visibility other than public. Handled as drift, and not offered to the `shows`
+               match.
+    ABSTAINS:  everything else, so byte identity and the `shows` match decide as before: a URL
+               that is not a bare repository record, a failed or non-200 fetch, a body that is not
+               a JSON object, a record whose `full_name` is another repository (a renamed or
+               transferred repository is a change for a person to note), a record missing any of
+               the four state fields as booleans or `visibility`, and a source whose `shows`
+               records one of the states above (`_GITHUB_STATE_ASSERTION`), since it was cited
+               for that state.
+
+    The second element is what the record showed, on DISAGREES only.
+    """
+    repo = github_repo(url)
+    if repo is None or fetched.get("http_status") != 200:
+        return ABSTAINS, ""
+    if _GITHUB_STATE_ASSERTION.search(shows or ""):
+        return ABSTAINS, ""
+    body = _read_body(fetched)
+    if body is None:
+        return ABSTAINS, ""
+    try:
+        payload = json.loads(body)
+    except json.JSONDecodeError:
+        return ABSTAINS, ""
+    if not isinstance(payload, dict):
+        return ABSTAINS, ""
+    full_name = payload.get("full_name")
+    if not isinstance(full_name, str) or full_name.lower() != repo.lower():
+        return ABSTAINS, ""
+    flags = {name: payload.get(name) for name in _GITHUB_RECORD_FLAGS}
+    visibility = payload.get("visibility")
+    if not all(isinstance(v, bool) for v in flags.values()) or not isinstance(visibility, str) \
+            or not visibility.strip():
+        return ABSTAINS, ""
+    shown = [f"{name} true" for name, value in flags.items() if value]
+    if visibility.strip().lower() != "public":
+        shown.append(f"visibility {visibility.strip()}")
+    if shown:
+        return DISAGREES, ", ".join(shown)
+    return CONFIRMS, ""
+
+
 def _status_ok(fetched: dict) -> bool:
     """The fetch was answered with a 2xx status."""
     try:
@@ -737,11 +827,15 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
     for axis, dims in plan_product(root, slug, score, axes).items():
         block = score[axis]
         # dimension -> (recorded key, value, detail) for the claims a Hub record can speak to,
-        # and the recorded license clause: from `openness_claims`, which the export shares.
+        # and the recorded license clause: from `openness_claims`, which the export shares. The
+        # positions of the GitHub repository records whose `source` claim is read from the
+        # record's own state come from `github_record_positions`, which the export shares too.
         hub_claims: dict[str, tuple[str, object, str]] = {}
+        github_records: dict[int, str] = {}
         recorded_license = ""
         if axis == "openness":
-            _required, hub_claims, recorded_license = openness_claims(root, slug, block)
+            required, hub_claims, recorded_license = openness_claims(root, slug, block)
+            github_records = github_record_positions(required, block.get("sources") or [])
 
         ok = True
         # Keyed by position, so two entries citing one URL stay two confirmations. The
@@ -776,17 +870,19 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
                     verdict, found = _hub_access_verdict(
                         dim, url, got, key, value, f"{detail} {src.get('shows') or ''}",
                         shows=src.get("shows") or "")
+                elif dim == GITHUB_RECORD_DIMENSION and position in github_records:
+                    verdict, found = _github_record_verdict(url, got, src.get("shows") or "")
                 elif dim == "license" and not unchanged:
                     verdict, found = _spdx_verdict(url, got, recorded_license)
                 else:
                     verdict, found = ABSTAINS, ""
-                # A byte-identical body is not a pass on a Hub record whose fields contradict the
-                # claim: the contradiction was already there when the source was recorded, and
-                # re-dating it would re-affirm it. The check runs on the unchanged body too, and a
-                # disagreement there is handled like any other below. A license is not re-read on
-                # an unchanged body: a license a classifier reports differently is swept by
-                # build/check_contradictions.py, where a person's ruling on it is recorded and
-                # honored, and this path has no access to those rulings.
+                # A byte-identical body is not a pass on a Hub or GitHub record whose fields
+                # contradict the claim: the contradiction was already there when the source was
+                # recorded, and re-dating it would re-affirm it. The check runs on the unchanged
+                # body too, and a disagreement there is handled like any other below. A license is
+                # not re-read on an unchanged body: a license a classifier reports differently is
+                # swept by build/check_contradictions.py, where a person's ruling on it is recorded
+                # and honored, and this path has no access to those rulings.
                 if unchanged and verdict != DISAGREES:
                     confirmed[position] = Confirmation(url, got)
                     result.unchanged.append((axis, url))
@@ -1203,6 +1299,10 @@ def summary_markdown(report: dict, selection: str | None = None) -> str:
              ("unchanged", "verified", "unresolved", "redated_unchanged", "redated_verified")}
     stamped = sum(1 for p, _counts in per_product if p["stamped"])
     refuted = sum(len(p.get("refuted", [])) for p, _counts in per_product)
+    # The re-dated sources confirmed by a Hub or GitHub record's own fields, one part of
+    # `redated_verified`, named apart so a reader can see how many dates rest on a record's state.
+    by_record = sum(axis in p["stamped"] for p, _counts in per_product
+                    for axis, _url in p.get("reconfirmed_by_record", []))
     abstained: dict[str, int] = {}
     for p, _counts in per_product:
         for axis, reason in p.get("skipped", []):
@@ -1219,8 +1319,11 @@ def summary_markdown(report: dict, selection: str | None = None) -> str:
         "",
         f"- **{total['redated_unchanged']} unchanged.** The body returned the recorded digest.",
         f"- **{total['redated_verified']} changed, claim verified.** The body differs. The cited extract, the "
-        "license id on a license endpoint, or the gate and file list on a Hugging Face record, was confirmed "
-        "in the fresh body, and the new digest was recorded.",
+        "license id on a license endpoint, the gate and file list on a Hugging Face record, or the state of a "
+        "GitHub repository record cited beside another source for `source`, was confirmed in the fresh body, "
+        "and the new digest was recorded."
+        + (f" {by_record} of them confirmed by a record's own fields (Hugging Face or GitHub)." if by_record
+           else ""),
         "",
         f"**{total['unresolved']} source(s) unresolved**, and their axes are untouched: the body differs and "
         "the claim could not be confirmed in it, or the source could not be fetched. "

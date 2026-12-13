@@ -15,6 +15,7 @@ it from a serializer would widen the registry workflow's trigger to all of them
 from __future__ import annotations
 
 import functools
+import re
 from pathlib import Path
 
 import yaml
@@ -44,6 +45,20 @@ HUB_CLAIMS: dict[str, tuple[str, dict[str, frozenset[str]]]] = {
         "gated": frozenset({"auto", "manual"}),
     }),
 }
+
+
+#: The bare repository record, `https://api.github.com/repos/<owner>/<repo>`, with the
+#: `<owner>/<repo>` it names captured: one repository, not its `/license` sub-resource or any
+#: other path under it. `build.reverify` reads a license and the record's own state from a URL
+#: this matches, and the export below decides which `source` claims that state check reads, so
+#: both use this one definition and cannot disagree about which URL is a repository record.
+GITHUB_REPO_RE = re.compile(r"^https://api\.github\.com/repos/([^/]+/[^/]+)/?$")
+
+#: The one dimension a GitHub repository record's own state is read for. The software ladder's
+#: `source.machine_signal` says repo presence "establishes that a repo exists but never that it
+#: is the whole product", so the record is read for this claim only beside another source that
+#: establishes it (`github_record_positions`).
+GITHUB_RECORD_DIMENSION = "source"
 
 
 @functools.lru_cache(maxsize=None)
@@ -102,6 +117,37 @@ def source_dimensions(required: dict[str, str], src: dict) -> list[str]:
         return min(listed.index(n) for n in (name, required[name]) if n in listed)
 
     return sorted((name for name, key in required.items() if establishes(src, name, key)), key=first_listed)
+
+
+def github_repo(url: object) -> str | None:
+    """`<owner>/<repo>` exactly as the URL spells it, when the URL is a bare GitHub repository
+    record (`GITHUB_REPO_RE`), else None."""
+    match = GITHUB_REPO_RE.match(str(url or ""))
+    return match.group(1) if match else None
+
+
+def github_record_positions(required: dict[str, str], sources: list) -> dict[int, str]:
+    """Source position -> `<owner>/<repo>`, for each GitHub repository record whose `source`
+    claim the record's own state may confirm.
+
+    A repository record establishes that a public repository exists, not that it holds the whole
+    product, so it never confirms `source` on its own. It is read for that claim only when at least
+    one other digested source that is not itself a repository record also establishes `source`;
+    otherwise every repository record keeps the `shows` check. Whether a source establishes the
+    dimension is `source_dimensions`, as everywhere else here. Read by `reverify_product` and by
+    the export alike, so a run and the producer are told the same thing about each source."""
+    if GITHUB_RECORD_DIMENSION not in required:
+        return {}
+
+    def establishes_source(src: object) -> bool:
+        return isinstance(src, dict) and GITHUB_RECORD_DIMENSION in source_dimensions(required, src)
+
+    beside = any(establishes_source(src) and src.get("content_sha256") and github_repo(src.get("url")) is None
+                 for src in sources)
+    if not beside:
+        return {}
+    return {position: repo for position, src in enumerate(sources)
+            if establishes_source(src) and (repo := github_repo(src.get("url"))) is not None}
 
 
 def openness_claims(root: Path, slug: str, block: dict
@@ -177,7 +223,11 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
 
     One entry per required dimension the source establishes: `check` is `hub` (a weights or
     availability claim a single Hub record can confirm, with its key, value and detail),
-    `license` (with `license_match`), or `shows` (only the recorded `shows` can confirm it).
+    `license` (with `license_match`), `github` (a `source` claim on a bare GitHub repository
+    record that another digested source also establishes, with the record's `repo` as
+    `<owner>/<repo>`; see `github_record_positions`), or `shows` (only the recorded `shows` can
+    confirm it). A repository record that is the only source establishing `source` keeps `shows`
+    for it, and its other claims are exported as on any other source.
     A source that establishes no required dimension gets an empty list, because a run never
     reads it. An openness block without `last_verified` gets empty lists throughout, because a
     run skips it. This is what `build.serialize_rubric` exports as `source_claims`, so that
@@ -202,8 +252,9 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
                    for dim in source_dimensions(required, src)}
     unestablished = [{"dimension": dim, "check": "unestablished"}
                      for dim in required if dim not in established]
+    github = github_record_positions(required, sources)
     out: list[list[dict]] = []
-    for src in sources:
+    for position, src in enumerate(sources):
         claims: list[dict] = []
         if isinstance(src, dict):
             for dim in dict.fromkeys(source_dimensions(required, src)):
@@ -211,6 +262,8 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
                     key, value, detail = hub_claims[dim]
                     claims.append({"dimension": dim, "check": "hub", "key": key, "value": value,
                                    "detail": detail})
+                elif dim == GITHUB_RECORD_DIMENSION and position in github:
+                    claims.append({"dimension": dim, "check": "github", "repo": github[position]})
                 elif dim == "license":
                     hub = str(src.get("url") or "").startswith(HUB_API_PREFIX)
                     claims.append({"dimension": dim, "check": "license",
