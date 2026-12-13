@@ -18,6 +18,9 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- `build.fetch_source` fetches the GitHub URLs a cloud session's proxy blocks through the
+  fetch-sources workflow, so the agent leg of re-verification can confirm github.com and
+  api.github.com sources. It also stops retrying that proxy's 403, which no retry changes.
 - A second proposals kind, `new-candidate`: a daily platform producer picks first-seen, licensed
   repositories and models from the discovery feed that the map does not hold, an LLM suggests a
   category (R-2026-11-21-c), and the bridge resolves each one again before it appends a registry
