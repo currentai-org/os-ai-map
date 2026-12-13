@@ -1066,7 +1066,7 @@ products that record a comparison rather than blocking on the ones that do not.
 
 **A dated band cannot be fresher than the band it derives from.** If `trl` claims a
 confirmation today while Megatron-LM's capability was last confirmed in June, `trl` is claiming
-to have re-derived a comparison against a fact nobody re-read. This is the openness invariant's
+a confirmation that rests on a fact nobody re-read. This is the openness invariant's
 insight applied to a different dependency: a date is worth no more than the least recently
 confirmed thing underneath it.
 
@@ -1195,11 +1195,14 @@ abstention before the fetch or because a source did not confirm, goes to the age
 reason. The weekly run writes that list into the description of the pull request it opens, into
 its job summary, and into the report it keeps as an artifact for 90 days, so a run that re-dates
 nothing still leaves it. The proposals bridge writes each skipped axis's reason into its outcome
-table. The agent lane does not depend on any of these: `uv run python -m build.reverify
---capability-worklist` lists the same queue from the corpus with nothing fetched, every dated
-capability axis past its window with the reason the lane leaves it, plus every comparison on
-`check_capability`'s stale-attestation report, the axes the most other bands are placed against
-first. A root re-dated by the lane puts every attested edge placed against it on that report.
+table. The agent lane's own queue comes from the corpus, with nothing fetched:
+`uv run python -m build.reverify --capability-worklist` lists every published product's capability
+axis past its window with the reason the lane leaves it, plus every comparison on
+`check_capability`'s stale-attestation report. The axes the most other bands are placed against
+come first, and every listed peer comes ahead of the products placed against it. An axis a run
+left that is still inside its window joins the queue when it ages past it; until then its date
+stands, since nothing changed it. A root re-dated by the lane puts every attested edge placed
+against it on the stale-attestation report.
 
 **The agent lane.** A routine of its own, apart from the daily openness re-verification routine,
 whose rule against touching capability stands. It re-reads what the machine lane leaves:
@@ -1216,7 +1219,9 @@ routine applies:
 > `uv run python -m build.reverify --capability-worklist` and take up to 20 axes from the top of
 > its list, which puts the axes the most other bands are placed against first. Leave alone any
 > product whose score file another open pull request changes. For each axis, re-read every cited
-> source in full, and for a comparison the peer's current capability evidence too. If the band
+> source in full, and for a comparison the peer's current capability evidence too. Date a
+> dependent only after its peer is dated, on main or earlier in the same pull request; otherwise
+> leave it for a later run. If the band
 > still holds (the figure the `value` quotes is still the published one, the capabilities it
 > names are still described, and a comparison's peer still sits where `relation` says), re-cite
 > the sources with fresh `accessed`, `http_status` and `content_sha256` and set
@@ -1228,7 +1233,9 @@ routine applies:
 > that changes only that capability's `score`, `value`, `basis`, `relative_to` or `relation`,
 > quotes what the source says today, and asks for review. Never combine a re-dating and a score
 > change in one pull request, never re-date a held axis, and never change a score to make a gate
-> pass. Run `uv run python -m build.preflight` before pushing.
+> pass. If the evidence is ambiguous, or a source cannot be fetched (a rate limit or a 403 is not
+> a finding), change nothing on that axis and list it in the pull request under "Needs a ruling"
+> or "Transient". Run `uv run python -m build.preflight` before pushing.
 
 **The human lane.** Any change to a capability `score`, `value`, `basis`, `relative_to` or
 `relation`, and any stage or gap-set move, is a score change, and a person reviews it: it arrives

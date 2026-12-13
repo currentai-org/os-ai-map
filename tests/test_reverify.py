@@ -1746,3 +1746,16 @@ def test_the_bridge_names_the_lane_rule_an_axis_was_skipped_for(tmp_path):
     report = proposals.apply_redate(root, batch, _LANE_DAY, fetch=_no_fetch)
     [outcome] = report["proposals"]
     assert "skipped: basis 'benchmark'" in outcome["reason"]
+
+
+def test_the_worklist_puts_a_stale_peer_ahead_of_a_more_cited_dependent(tmp_path):
+    """Ranking by dependents alone would list `mid` (two placed against it) before `root` (one),
+    and an agent dating `mid` first would fail check_capability's transitive-freshness rule."""
+    root = _capability_corpus(tmp_path, {
+        "root": {},
+        "mid": {"relative_to": "root", "relation": "one_below"},
+        "leaf1": {"relative_to": "mid", "relation": "one_below"},
+        "leaf2": {"relative_to": "mid", "relation": "one_below"},
+    })
+    order = [r["slug"] for r in reverify.capability_worklist(root, _LANE_DAY)]
+    assert order.index("root") < order.index("mid") < order.index("leaf1")

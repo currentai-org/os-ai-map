@@ -69,7 +69,7 @@ from pathlib import Path
 import yaml
 
 from build import components
-from build.check_freshness import parse_date
+from build.check_freshness import held_axes, parse_date
 from build.check_rubric import license_part, license_segments
 from build.check_verification import PLACEHOLDER_SHOWS
 from build.fetch_source import fetch as _fetch
@@ -909,20 +909,19 @@ MACHINE_REDATABLE_AXES = ("openness", "capability")
 MACHINE_REDATABLE_CAPABILITY_BASES = ("feature_matrix", "training_value")
 
 
-def _held_axes(root: Path) -> dict[str, frozenset[str]]:
-    """slug -> the axes parked in `sources/verification_queue.yaml`, re-read when the file changes."""
-    path = root / "sources" / "verification_queue.yaml"
+def _held_axes(root: Path) -> frozenset[tuple[str, str]]:
+    """(slug, axis) for every axis parked in `sources/verification_queue.yaml`, from
+    `check_freshness.held_axes`, read again only when the file changes."""
     try:
-        stamp = path.stat().st_mtime_ns
+        stamp = (root / "sources" / "verification_queue.yaml").stat().st_mtime_ns
     except OSError:
-        return {}
-    return _held_axes_at(str(path), stamp)
+        return frozenset()
+    return _held_axes_at(str(root), stamp)
 
 
 @functools.lru_cache(maxsize=8)
-def _held_axes_at(path: str, _stamp: int) -> dict[str, frozenset[str]]:
-    held = (yaml.safe_load(Path(path).read_text()) or {}).get("held") or {}
-    return {slug: frozenset(axes or {}) for slug, axes in held.items()}
+def _held_axes_at(root: str, _stamp: int) -> frozenset[tuple[str, str]]:
+    return frozenset(held_axes(Path(root)))
 
 
 def capability_abstention(root: Path, block: dict, today: date,
@@ -949,7 +948,7 @@ def capability_abstention(root: Path, block: dict, today: date,
       or because the same run re-dated it (`peer_dates`). That is `check_capability`'s
       transitive-freshness rule, so a re-dated dependent never turns the gate red.
     """
-    if slug and "capability" in _held_axes(root).get(slug, ()):
+    if slug and (slug, "capability") in _held_axes(root):
         return "is held in sources/verification_queue.yaml, and a hold is settled by a read"
     basis = block.get("basis")
     if basis not in MACHINE_REDATABLE_CAPABILITY_BASES:
@@ -1145,11 +1144,12 @@ def capability_left(report: dict) -> list[tuple[str, str]]:
 def capability_worklist(root: Path, today: date, max_age_days: int = 45) -> list[dict]:
     """The agent lane's queue, read from the corpus with nothing fetched.
 
-    Every dated capability axis older than `max_age_days`, with the reason the machine lane leaves
-    it (None when the lane would re-read it, so a stale axis inside the lane is one whose sources
-    did not confirm on its last run, or one no run has reached), and every comparison its root has
-    outrun (`check_capability.stale_attestations`). Ordered by how many other bands are placed
-    against the axis, then oldest first: dating a root unblocks everything placed against it. A
+    Every published product's dated capability axis older than `max_age_days`, with the reason the
+    machine lane leaves it (a stale axis inside the lane is one whose sources did not confirm on its
+    last run, or one no run has reached), and every comparison its root has outrun
+    (`check_capability.stale_attestations`). Ordered by how many other bands are placed against
+    the axis, then oldest first, and then each listed peer is moved ahead of the products placed
+    against it (`dependency_order`), so a dependent never comes before the root it waits on. A
     held axis has no date and is not listed; it is settled by the read its hold names.
     """
     from build.check_capability import stale_attestations
@@ -1163,8 +1163,11 @@ def capability_worklist(root: Path, today: date, max_age_days: int = 45) -> list
             dependents[peer] = dependents.get(peer, 0) + 1
     outrun = {dependent: (root_slug, attested) for dependent, root_slug, attested, _root_date
               in stale_attestations(scores)}
+    published = set(_published_slugs(root))
     rows = []
     for slug, doc in scores.items():
+        if slug not in published:
+            continue
         block = doc.get("capability")
         if not isinstance(block, dict):
             continue
@@ -1184,7 +1187,8 @@ def capability_worklist(root: Path, today: date, max_age_days: int = 45) -> list
         rows.append({"slug": slug, "basis": block.get("basis"), "last_verified": verified,
                      "dependents": dependents.get(slug, 0), "reason": "; ".join(reasons)})
     rows.sort(key=lambda r: (-r["dependents"], r["last_verified"] or date.min, r["slug"]))
-    return rows
+    by_slug = {r["slug"]: r for r in rows}
+    return [by_slug[slug] for slug in dependency_order(root, [r["slug"] for r in rows])]
 
 
 def summary_markdown(report: dict, selection: str | None = None) -> str:

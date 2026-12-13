@@ -40,7 +40,7 @@ graph grows enough to hide one.
 
 **Transitive freshness.** A confirmation of a derived band cannot be more recent than the
 confirmation of the band it derives from. If Megatron-LM's capability was last confirmed in
-June and `trl` claims today, `trl` is claiming to have re-derived a comparison against a fact
+June and `trl` claims today, `trl` is claiming a confirmation that rests on a fact
 nobody re-read. This is the structural analogue of the openness invariant, which is why it is
 worth the trouble: it is the same insight, that a date is only as good as the least recently
 confirmed thing underneath it. A dependent's date says its own evidence and its peer's were
@@ -190,7 +190,7 @@ def check(scores: dict, owner: dict) -> list[str]:
         elif anchor_date < claimed:
             problems.append(
                 f"{slug}:capability: claims last_verified {claimed}, but {target} was last "
-                f"confirmed {anchor_date}. The comparison was not re-derived"
+                f"confirmed {anchor_date}. The band claims a confirmation its peer has not had"
             )
 
     for cycle in comparison_cycles(scores):
