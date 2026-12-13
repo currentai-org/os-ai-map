@@ -216,9 +216,10 @@ def github_record_positions(required: dict[str, str], sources: list) -> dict[int
     `shows` is a paraphrase of the record's own fields (`github_record_facts`), and when at least
     one other digested source also establishes `source` that is neither a repository record nor a
     repository's github.com root page (`_repo_surface`). A `shows` that names a repository names
-    the one the URL does. Every other repository record keeps the `shows` check. Whether a source establishes the dimension is
-    `source_dimensions`, as everywhere else here. Read by `reverify_product` and by the export
-    alike, so a run and the producer are told the same thing about each source."""
+    the one the URL does. Every other repository record keeps the `shows` check. Whether a source
+    establishes the dimension is `source_dimensions`, as everywhere else here. Read by
+    `reverify_product` and by the export alike, so a run and the producer are told the same thing
+    about each source."""
     if GITHUB_RECORD_DIMENSION not in required:
         return {}
 

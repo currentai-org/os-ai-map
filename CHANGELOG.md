@@ -86,6 +86,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Fixed
 
+- The re-verification summary counted claim checks as sources: a source cited for three claims
+  counted three times, so #1197 read "32 source(s)" for 32 checks on 17 sources. It now says
+  claim checks and gives the number of distinct sources beside them
+  ([#1200](https://github.com/currentai-org/os-ai-map/pull/1200)).
 - SEA-HELM's capability rose from 2 to 3: its coverage record now includes the Khmer, Lao, Burmese and
   other tests the suite has published since its v1.2 release, which back its FLORES items
   ([#1091](https://github.com/currentai-org/os-ai-map/pull/1091)).
