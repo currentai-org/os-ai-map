@@ -760,27 +760,28 @@ whose code only calls, wraps or installs the product, or only tracks its issues,
 `closed`. The machine signal follows from this: a repository's presence on GitHub never settles
 `source`, because it cannot say what the code implements.
 
-One earlier ruling reads the other way. R-2026-10-08-w scored `claude-agent-sdk`
-`source_available` by name, because the closed binary its wrapper runs is the product's core (see
-"A closed binary the product depends on" below). Under the `closed` text above, a wrapper alone
-does not qualify. Until the maintainer decides whether R-2026-12-13-c replaces that clause, both
-stand, and `claude-agent-sdk` keeps its recorded `partial`.
-
 The two definitions are written from opposite ends. `partial` asks for *substantive*
 functionality and `closed` for none of the *core* functionality, so a product that publishes
 code for a peripheral feature and nothing of its core is decided by reading what that code
 does. The regression check run with the ruling,
 [`docs/sweeps/2026-12-13-source-definitions-regression.md`](../sweeps/2026-12-13-source-definitions-regression.md),
-read every `partial` and `closed` record on the software ladder against these definitions. It
-lists the records they place differently from their recorded value, the records where they
-conflict with an earlier ruling, and three questions they leave open: whether a project the
-vendor releases separately counts as source of a hosted product that runs it, whether an
-end-user app or extension that runs on the user's machine is substantive, and whether code the
-vendor still presents as the product's implementation but has stopped maintaining counts. Earlier
-rulings already settle some records: R-2026-11-12-i keeps `arcade` closed, and R-2026-11-08-l
-rules that an archived server release does not make `daytona-sandbox` source-available. The
-remaining readings are the maintainer's, and until they are made the records keep their recorded
-values.
+read every `partial` and `closed` record on the software ladder against these definitions. The
+maintainer then decided the three questions it left open:
+
+- **A project the vendor releases separately does not count** toward the product that runs it
+  (R-2026-12-13-f). Using LoRAX does not make `predibase` partial, and Flyte does not make
+  `union` partial. The project is assessed as its own product, as R-2026-11-12-i already held for
+  `arcade`.
+- **An app or extension on the user's machine counts when it does substantive work there**,
+  such as running the agent, and not when it is a thin interface to a remote service
+  (R-2026-12-13-g).
+  The VS Code Copilot extension runs agent mode locally, so `github-copilot-ide` and
+  `github-copilot` are `partial`. An app that shows a hosted service in a web view is a client.
+- **Code the vendor no longer maintains counts only with credible evidence that it still
+  implements the current product** (R-2026-12-13-h). R-2026-11-08-l already rules out an archived
+  server release, which keeps `daytona-sandbox` closed. A superseded client counts for nothing
+  either: `amazon-q-developer` is `closed`, because its open CLI gets only security fixes and AWS
+  offers the closed Kiro CLI in its place (R-2026-12-13-e).
 
 ### A closed binary the product depends on: core, default build, or optional
 
@@ -790,9 +791,11 @@ use and nothing more. Recording it as a `license` part does not work, because a 
 over public source matches no rung on the software ladder. So it is read through `source` and
 `core_gated` instead, by what the closed piece does for the product:
 
-- **The closed piece is the product's core function → `source: partial`, 2/`source_available`.**
-  The published code is an interface to something you cannot read. `claude-agent-sdk` is the case:
-  its MIT Python wrapper cannot run without the bundled Claude Code binary, which is the agent.
+- **The closed piece is the product's core function → `source: closed`, 1/`closed`.** A wrapper
+  around a closed agent or engine publishes an interface to something you cannot read, and none of
+  the work. `claude-agent-sdk` is the case: its MIT Python wrapper cannot run without the bundled
+  Claude Code binary, which is the agent (R-2026-12-13-d, replacing the first clause of
+  R-2026-10-08-w).
 - **The default build requires a closed component, beside an open core → `core-gated: gated`,
   4/`open_core`.** The product's own code is open and does the work, but the install a user
   actually gets does not come from open source alone. `flashinfer` and `sglang` list NVIDIA's

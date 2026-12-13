@@ -1,38 +1,67 @@
 product: huggingface-hub-platform
 openness:
-  score: 1
-  class: closed
+  score: 2
+  class: source_available
   components:
     license:
     - name: proprietary
       detail: hosted service; server source not published
     source:
-      value: closed
-      detail: hosted service; hub-docs publishes documentation only
+      value: partial
+      detail: the dataset viewer's backend is published under Apache-2.0, and the Hub's server and web frontend,
+        the viewer's frontend included, are not
+    context:
+      dataset-viewer:
+        value: Apache-2.0
+        detail: huggingface/dataset-viewer, the backend that serves the dataset viewer and its public API
+          for every dataset on the Hub
   confidence: high
-  note: The Hub is a service Hugging Face operates, and its server code is not published; the repository named
-    after it holds documentation. The open libraries that talk to it are separate products and do not make
-    the platform itself self-hostable.
-  raw: license:proprietary(hosted service; server source not published);source:closed(hosted service; hub-docs
-    publishes documentation only)
-  last_verified: '2026-09-27'
+  note: The Hub is a service Hugging Face operates, and most of its code, the server and the web frontend
+    among it, is not published. The backend behind the dataset viewer and its public API is open source
+    under Apache-2.0, so one real part of the Hub is public. The open libraries that talk to the Hub are
+    separate products and do not count toward it.
+  raw: license:proprietary(hosted service; server source not published);source:partial(the dataset viewer's
+    backend is published under Apache-2.0, and the Hub's server and web frontend, the viewer's frontend
+    included, are not);dataset-viewer:Apache-2.0(huggingface/dataset-viewer, the backend that serves the
+    dataset viewer and its public API for every dataset on the Hub)
+  last_verified: '2026-12-13'
   sources:
   - url: https://huggingface.co/terms-of-service
     shows: The terms list the "Open-Source Libraries" (Transformers, Datasets, Tokenizers) separately from
       the "Hugging Face public Hub" and "Hugging Face private Hub", both services operated by Hugging Face,
       Inc.
-    accessed: '2026-09-27'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: b7d0516a2afd1afaec00ffb7e8c1bc774f24a881dba6510e00f59032467bfe70
+    content_sha256: e73ecb1316ef5fce00141cbdd0f4ed533ec739638b597bc3f69a4f7090a86ccd
     establishes:
     - license
     - source
   - url: https://raw.githubusercontent.com/huggingface/hub-docs/HEAD/README.md
     shows: '"This repository regroups documentation and information that is hosted on the Hugging Face website."
       The public repository is the Hub''s documentation, not its server.'
-    accessed: '2026-09-27'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: 9df305c16d03bd1eb2a87591ebe66d42f913835dbfae72245c320e08c4726bb8
+  - url: https://raw.githubusercontent.com/huggingface/dataset-viewer/main/README.md
+    shows: '"This repository is the backend that provides the dataset viewer with pre-computed data through
+      an API, for all the datasets on the Hub. The frontend viewer component is not part of this repository
+      and is not open-source, as the rest of the Hub."'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 5bfa98facbc7785a6f5788290b881501f4e3221b0006c1e76f03d7000aaa79bf
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/huggingface/dataset-viewer/main/LICENSE
+    shows: The dataset-viewer LICENSE is the Apache License, Version 2.0.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  - url: https://api.github.com/repos/huggingface/dataset-viewer
+    shows: 'Repository metadata: "Backend that powers the dataset viewer on Hugging Face dataset pages through
+      a public API.", license Apache-2.0, not archived, pushed the day it was read.'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 0d31cd1c362d52881989a6272f9892e81566d9080f6c25db3eae918dce149efa
 adoption:
   level: 5
   reach: mass-market

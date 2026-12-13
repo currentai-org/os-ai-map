@@ -461,10 +461,11 @@ rulings:
       A closed piece that is the product's core function makes it source_available, as with the
       Claude Agent SDK. A closed component the default build requires makes it open_core. An
       optional closed dependency does not gate.
-    status: in-force
+    status: replaced
     executor: agent
     lands_in: [docs/reference/openness.md]
     applied_in: ['https://github.com/currentai-org/os-ai-map/pull/866']
+    replaced_by: R-2026-12-13-d
 
   - id: R-2026-10-08-x
     date: 2026-10-08
@@ -551,10 +552,11 @@ rulings:
     ruling: >-
       Retire Azure AI Model Inference. Re-read Meta AI on Muse Spark. Record Amazon Q
       Developer's CLI as an open part.
-    status: in-force
+    status: replaced
     executor: agent
     lands_in: []
     applied_in: ['https://github.com/currentai-org/os-ai-map/pull/866']
+    replaced_by: R-2026-12-13-e
 
   - id: R-2026-10-08-zd
     date: 2026-10-08
@@ -5350,3 +5352,100 @@ rulings:
       - sources/scores/reducto.yaml
       - docs/sweeps/2026-12-13-source-definitions-regression.md
     applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1205"]
+
+  - id: R-2026-12-13-d
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [claude-agent-sdk, R-2026-10-08-w, R-2026-12-13-c, "#1205"]
+    question: >-
+      Does a closed binary dependency gate an otherwise open product? R-2026-10-08-w answered that a
+      closed piece that is the product's core function makes it source_available, naming the Claude
+      Agent SDK, an MIT Python wrapper that runs the closed Claude Code binary it bundles. Under
+      R-2026-12-13-c's definitions that wrapper is an API wrapper alone, which reads as closed.
+    ruling: >-
+      Override the earlier partial-source ruling; classify as closed because the SDK wraps the
+      proprietary agent. This replaces the first clause of R-2026-10-08-w. Its other two clauses
+      stand: A closed component the default build requires makes it open_core. An optional closed
+      dependency does not gate.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, sources/scores/claude-agent-sdk.yaml]
+    applied_in: []
+
+  - id: R-2026-12-13-e
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [amazon-q-developer, azure-ai-model-inference, meta-ai, R-2026-10-08-zc, R-2026-12-13-c,
+      "#1205"]
+    question: >-
+      R-2026-10-08-zc recorded Amazon Q Developer's MIT and Apache-2.0 CLI as an open part, which kept
+      the product at 2/source_available. That CLI now receives only critical security fixes, and AWS
+      offers the closed-source Kiro CLI in its place. Does the old CLI still count toward the current
+      product's source?
+    ruling: >-
+      Classify the current product as closed; the superseded open CLI no longer governs. This
+      replaces R-2026-10-08-zc's Amazon Q Developer clause. Its other two clauses stand: Retire Azure
+      AI Model Inference. Re-read Meta AI on Muse Spark.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, sources/scores/amazon-q-developer.yaml]
+    applied_in: []
+
+  - id: R-2026-12-13-f
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [predibase, zep, union, confident-ai, aws-lambda, google-cloud-run, cloudflare-sandboxes,
+      anyscale-fine-tuning, google-cloud-tpu-inference, deepseek-chat, braintrust, R-2026-11-12-i,
+      R-2026-12-13-c, "#1205"]
+    question: >-
+      Does a project the vendor releases separately, under its own name and often scored as its own
+      product, count toward a hosted product's `source` when the hosted product runs on it? Examples
+      are Predibase on LoRAX, Zep on Graphiti, Union on Flyte and AWS Lambda on Firecracker.
+      R-2026-11-12-i is the precedent: Arcade's arcade-mcp does not raise the platform's score.
+    ruling: >-
+      Do not count them toward the hosting product's openness merely because that product uses
+      them. Predibase moves to 1/closed, and the other records the question listed stay closed.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, docs/sweeps/2026-12-13-source-definitions-regression.md]
+    applied_in: []
+
+  - id: R-2026-12-13-g
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [github-copilot-ide, github-copilot, lumo, amazon-q-developer, R-2026-12-13-c, "#1205"]
+    question: >-
+      Is an end-user app or editor extension that runs on the user's machine substantive source of
+      the product? R-2026-12-13-c names client SDKs, API wrappers and deployment tooling, and such an
+      app is none of those. Some do part of the product's work locally, as Copilot's agent mode
+      plans, edits files and runs commands inside VS Code. Others present a remote service, as a web
+      view of a hosted assistant does.
+    ruling: >-
+      Count substantive functionality, such as local agent execution, but not thin remote-service
+      interfaces.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, docs/sweeps/2026-12-13-source-definitions-regression.md]
+    applied_in: []
+
+  - id: R-2026-12-13-h
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [chatbot-arena, credo-ai, braintrust, amazon-q-developer, R-2026-11-08-l, R-2026-12-13-c,
+      "#1205"]
+    question: >-
+      Does code the vendor still presents as the product's implementation, but no longer maintains,
+      count toward `source`? R-2026-11-08-l already rules out an archived server release. The open
+      cases are narrower: FastChat for Chatbot Arena, Credo AI's Lens, Braintrust's deprecated AI
+      proxy, and the Amazon Q Developer CLI.
+    ruling: >-
+      Count it only with credible evidence that it still implements the current product.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, docs/sweeps/2026-12-13-source-definitions-regression.md]
+    applied_in: []

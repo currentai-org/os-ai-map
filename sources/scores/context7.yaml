@@ -1,33 +1,33 @@
 product: context7
 openness:
-  score: 2
-  class: source_available
+  score: 1
+  class: closed
   components:
     license:
     - name: MIT
       detail: OSI, over the published MCP server, CLI and SDK
     source:
-      value: partial
-      detail: the API backend, parsing engine and crawling engine are private and not in the repository
+      value: closed
+      detail: the API backend, parsing engine and crawling engine are private, and the repository holds
+        the MCP server, CLI and SDK clients
     core-gated:
       value: gated
       detail: the index the product exists to serve is produced by components that are not published
   confidence: high
-  note: 'Context7''s MIT license covers only the client: the MCP server, CLI and SDK. The API backend, parsing
-    engine and crawling engine that build and serve the documentation index are private and reachable only
-    through a hosted endpoint with an API key, so an open license over the client does not make the engine
-    open source.'
-  raw: license:MIT(OSI, over the published MCP server, CLI and SDK);source:partial(the API backend, parsing
-    engine and crawling engine are private and not in the repository);core-gated:gated(the index the product
-    exists to serve is produced by components that are not published)
-  last_verified: '2026-12-12'
+  note: 'Context7''s MIT license covers only its clients: the MCP server, CLI and SDK. The API backend,
+    parsing engine and crawling engine that build and serve the documentation index are private and reached
+    only through a hosted endpoint with an API key, so none of the engine''s source is published.'
+  raw: license:MIT(OSI, over the published MCP server, CLI and SDK);source:closed(the API backend, parsing
+    engine and crawling engine are private, and the repository holds the MCP server, CLI and SDK clients);core-gated:gated(the
+    index the product exists to serve is produced by components that are not published)
+  last_verified: '2026-12-13'
   sources:
   - url: https://raw.githubusercontent.com/upstash/context7/master/README.md
     shows: 'README, numbered note: ''This repository hosts the MCP server''s source code. The supporting components
       - API backend, parsing engine, and crawling engine - are private and not part of this repository.'' Setup
       instructions point at the hosted server URL https://mcp.context7.com/mcp with an API key passed as a
       bearer token.'
-    accessed: '2026-12-12'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: a23306f5d9a04eb8588b619071a418d901f27549ace077ecbb28f21161a46912
     establishes:
@@ -35,7 +35,7 @@ openness:
     - core-gated
   - url: https://raw.githubusercontent.com/upstash/context7/master/LICENSE
     shows: LICENSE body is the MIT License text, covering what this repository publishes.
-    accessed: '2026-12-12'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: 85cfb556dc2b22b55d2565674fcdaac82f3f2f6b7a928d27003132721bb6736c
     establishes:
@@ -47,7 +47,6 @@ openness:
     content_sha256: 19d1dfbc49dea83147944b1352261dbdcda01c089dab2ab9a6cb0e70e9bb0777
     establishes:
     - license
-    - source
 adoption:
   level: 4
   reach: 1M-10M

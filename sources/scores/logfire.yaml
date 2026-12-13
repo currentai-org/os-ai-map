@@ -1,36 +1,36 @@
 product: logfire
 openness:
-  score: 2
-  class: source_available
+  score: 1
+  class: closed
   components:
     license:
     - name: MIT
       detail: covers the Python/TypeScript/Rust SDKs and documentation in this repository only
     source:
-      value: partial
-      detail: the SDK is published; the server application that records and displays the data (the actual
-        Logfire platform) is not in this repository or any public one
+      value: closed
+      detail: the server application and UI that record and display the data are closed source, and only
+        the SDKs and the deployment chart are published
     context:
       backend:
         value: commercial
         detail: hosted Logfire Cloud platform, with self-host offered only under a purchased enterprise
           license
   confidence: high
-  note: Logfire's SDK is a genuine, standalone MIT package that exports OpenTelemetry data to any compatible
-    backend, but the platform that records and displays it, the UI and server, is closed source, and self-hosting
-    it requires a purchased enterprise license.
-  raw: license:MIT(covers the Python/TypeScript/Rust SDKs and documentation in this repository only);source:partial(the
-    SDK is published; the server application that records and displays the data (the actual Logfire platform)
-    is not in this repository or any public one);backend:commercial(hosted Logfire Cloud platform, with
-    self-host offered only under a purchased enterprise license)
-  last_verified: '2026-12-11'
+  note: Logfire's SDKs are standalone MIT packages that export OpenTelemetry data to any compatible backend.
+    The platform that records and displays the data, its UI and server, is closed source. Self-hosting it
+    means an Enterprise plan and access to private container images, deployed with a public Helm chart.
+  raw: license:MIT(covers the Python/TypeScript/Rust SDKs and documentation in this repository only);source:closed(the
+    server application and UI that record and display the data are closed source, and only the SDKs and
+    the deployment chart are published);backend:commercial(hosted Logfire Cloud platform, with self-host
+    offered only under a purchased enterprise license)
+  last_verified: '2026-12-13'
   sources:
   - url: https://raw.githubusercontent.com/pydantic/logfire/main/README.md
     shows: '"This repo contains the Python SDK for `logfire` and documentation; the server application for
       recording and displaying data is closed source." Under "Logfire Open-Source and Closed-Source Boundaries"
       the SDKs "are open source", while "The Logfire platform (the UI and backend) is closed source. You
       can self-host it by purchasing an" enterprise license.'
-    accessed: '2026-12-11'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: 9f0117dfc61e8f0eca232ef63d19ab9a497fdc2f74f77018361d9f60aee36fdb
     establishes:
@@ -39,11 +39,20 @@ openness:
   - url: https://raw.githubusercontent.com/pydantic/logfire/main/LICENSE
     shows: MIT License text, Copyright Pydantic Services inc., covering the contents of this repository
       (the SDK and docs).
-    accessed: '2026-12-11'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: 035507b8a1e787a16c7f138f092557a30a8ee9cc9cef6e84d11546ee3b9a45cd
     establishes:
     - license
+  - url: https://pydantic.dev/docs/logfire/deploy/self-hosted-deployment/overview/
+    shows: The self-hosting overview says "Self-hosted Logfire is included in the Enterprise plan" and tells
+      readers to "Contact sales@pydantic.dev for access to the private container images and commercial terms."
+      What is public is the Helm chart that deploys those images.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 9f8a2fc740b7ec1bd07477a374fc1a4df201f6a0366d408b975d3a6aa6334f2f
+    establishes:
+    - source
 adoption:
   level: 3
   signal_type: reported_traction

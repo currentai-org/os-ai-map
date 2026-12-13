@@ -1,11 +1,12 @@
 product: patronus-evaluation-platform
 openness:
-  score: 2
-  class: source_available
+  score: 1
+  class: closed
   components:
     source:
-      value: partial
-      detail: patronus-py is a client wiring to the hosted API, not the engine
+      value: closed
+      detail: patronus-py is a client of the hosted API, and the evaluation engine and evaluators are not
+        published
     free_text:
     - eval engine + proprietary evaluators not self-hostable
     context:
@@ -16,13 +17,13 @@ openness:
         value: open
         detail: patronus-py public on GitHub, v0.1.25, but only 7 stars and wires to the hosted API
   confidence: medium
-  note: 'The open-source SDK is a thin client to a closed hosted evaluation backend: the scoring engine
-    and the managed Lynx and Glider evaluators are proprietary, not self-hostable, and the SDK repo carries
-    no license text. Rather than an open core withholding a paid tier, this is an open periphery around
-    a runtime that never ships, keeping the source partial rather than closed.'
-  raw: platform:closed(hosted SaaS; remote Judge/Lynx/Glider evaluators run on Patronus infrastructure);source:partial(patronus-py
-    is a client wiring to the hosted API, not the engine);client-SDKs:open(patronus-py public on GitHub,
-    v0.1.25, but only 7 stars and wires to the hosted API);eval engine + proprietary evaluators not self-hostable
+  note: Patronus's Python SDK is a client for its hosted evaluation service. The scoring engine and the
+    managed Lynx and GLIDER evaluators are not published and were never self-hostable, so the SDK, which
+    needs an API key for the hosted service, is the only public code.
+  raw: platform:closed(hosted SaaS; remote Judge/Lynx/Glider evaluators run on Patronus infrastructure);source:closed(patronus-py
+    is a client of the hosted API, and the evaluation engine and evaluators are not published);client-SDKs:open(patronus-py
+    public on GitHub, v0.1.25, but only 7 stars and wires to the hosted API);eval engine + proprietary evaluators
+    not self-hostable
   sources:
   - url: https://github.com/patronus-ai/patronus-py
     shows: Python SDK whose remote evaluators 'run remotely on Patronus infrastructure'; v0.1.25 Jan 2026;
@@ -33,29 +34,24 @@ openness:
       access to cloud service'
     accessed: '2026-06-04'
   - url: https://raw.githubusercontent.com/patronus-ai/patronus-py/main/README.md
-    shows: 'SDK README''s own example carries the comment ''# This evaluator runs remotely on Patronus
-      infrastructure.'' - the published code wires to the hosted engine rather than being it.'
+    shows: SDK README's own example carries the comment '# This evaluator runs remotely on Patronus infrastructure.'
+      - the published code wires to the hosted engine rather than being it.
     accessed: '2026-08-13'
     http_status: 200
     content_sha256: 636a0ea4f152a29c35f5b00282d27f714a16239a7d2452e33136f9ba97f5d254
-    establishes:
-    - source
   - url: https://api.github.com/repos/patronus-ai/patronus-py
-    shows: stargazers_count = 8, pushed_at 2026-01-09, and the repo's `license` field is null - GitHub
-      detects no license file on the SDK at all.
+    shows: stargazers_count = 8, pushed_at 2026-01-09, and the repo's `license` field is null - GitHub detects
+      no license file on the SDK at all.
     accessed: '2026-08-13'
     http_status: 200
     content_sha256: 4d6878b7a74e8c2501ca2c48d3ab4ea05b883f23053bb4b2197f0fd4465e5eff
-    establishes:
-    - source
   - url: https://docs.patronus.ai/docs
-    shows: An end-to-end hosted system for evaluating, monitoring and improving performance, with Lynx and
-      Glider as in-house evaluators, experiments, real-time production monitoring and Python/TypeScript
-      SDKs into the cloud service. No self-hostable or open-source evaluation engine is offered anywhere
-      in it.
-    accessed: '2026-08-13'
+    shows: The docs site now reads "This documentation is retired" and says "Its evaluation API, SDKs, evaluators,
+      Lynx, GLIDER and Percival are all retired." Of the SDK it says "The Patronus SDK needs an API key,
+      and new users cannot sign up." No evaluation engine or evaluator source is offered.
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 757070b285359722c692ea3a97d1b9447e0603af24f72cbe73d131587e65e13e
+    content_sha256: 0a5ac84c34c6a3730c4165865edb51120ada9cb5405b94640d2fd43b5d79dc71
     establishes:
     - source
 adoption:
