@@ -47,7 +47,7 @@
       "ui_api": "Chat UIs and API gateways in front of models.",
       "orchestration_agents": "Frameworks and agents that plan and execute tasks.",
       "agent_protocols": "The specification layer agents talk over, and the software that implements it: the protocols themselves, the SDKs that speak them in each language, the tooling that exercises them, and the registry that lists what is out there.",
-      "agent_tools_connectors": "Adapters that put a system an agent does not own within its reach: servers exposing one product's operations, catalogues spanning many, and the browser-control layer.",
+      "agent_tools_connectors": "Adapters that put a system an agent does not own within its reach: servers exposing one product's operations, catalogs spanning many, and the browser-control layer.",
       "agent_authorization": "Software and standards that determine who an agent may act as, what authority it may exercise, and what resources and actions it may access or delegate.",
       "search_retrieval": "Services and engines that retrieve information from a live external surface on behalf of a model or agent: web search APIs, crawling and scraping platforms, metasearch engines, and hosted retrieval endpoints.",
       "agent_memory": "Software that gives an agent persistent memory across sessions, deciding what to store, consolidate, update and forget about facts, episodes and users, and serving it back as context.",
@@ -140505,16 +140505,31 @@
             "note": "GitHub Copilot is a subscription service, and the models and hosted services behind it are closed. Its VS Code extension, which implements inline suggestions, next edit suggestions, inline chat and chat, is published under MIT inside the VS Code repository. Agent sessions default to a harness built on the engine behind the proprietary Copilot CLI, and the extension's older Local harness is deprecated and hidden unless experimental settings turn it on.",
             "sources": [
               {
-                "url": "https://github.com/features/copilot",
-                "shows": "proprietary GitHub Copilot product page; closed source",
-                "accessed": "2026-08-13",
+                "url": "https://docs.github.com/en/copilot/get-started/plans",
+                "shows": "GitHub Docs' Copilot plans page: \"GitHub offers a variety of plans for Copilot\", from free tiers to paid plans such as \"Subscribe to Copilot Pro\" and \"Subscribe to Copilot Business\", and \"Copilot is not currently available for GitHub Enterprise Server.\"",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "2796fa1095dc0e17404be76e4c6bf08b503374e5de28b7a16c4231cc24b37da7",
+                "content_sha256": "7ac8a4043c4905647e9d3a8a1a2689794430bc57352819bda755dd3dfb2c7076",
                 "establishes": [
-                  "license",
-                  "source",
-                  "self-host"
+                  "license"
                 ]
+              },
+              {
+                "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+                "shows": "GitHub's terms for additional products: Copilot Business and Enterprise bought from GitHub are governed by the \"GitHub Generative AI Services Terms\", purchases through Microsoft by \"Microsoft's Product Terms\", and \"all other GitHub Copilot users\" by \"Section J (AI Features) of the GitHub Terms of Service\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "18182da6b2a6b7844e147c7a0432310b5253f97537e7a35c2a22dddbfad16112",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://docs.github.com/en/enterprise-server@3.23/copilot/copilot-on-ghes/about-copilot-on-ghes",
+                "shows": "GitHub Docs: \"Copilot features, such as Copilot Chat, are integrated into these platforms\", GitHub.com and GHE.com, and not into GitHub Enterprise Server. But \"you can configure Copilot CLI to work with GitHub Enterprise Server in disconnected or air-gapped environments, without connecting to GitHub's cloud platforms or requiring a Copilot license\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "c5f0a35358ba016e64d0fe7b1010b347d4d06f77575aa9e6d2bc97ac6de07992"
               },
               {
                 "url": "https://code.visualstudio.com/blogs/2025/06/30/openSourceAIEditorFirstMilestone",
@@ -140573,7 +140588,7 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/microsoft/vscode/main/extensions/copilot/package.json",
-                "shows": "The extension manifest, \"displayName\": \"GitHub Copilot\", declares the setting github.copilot.enable, \"Enable or disable auto triggering of Copilot completions\", and github.copilot.nextEditSuggestions.enabled. Its license field reads \"SEE LICENSE IN LICENSE.txt\".",
+                "shows": "The extension manifest, \"displayName\": \"GitHub Copilot\", declares \"chatParticipants\", among them \"github.copilot.default\" for the chat \"panel\" and \"github.copilot.editingSessionEditor\" for inline chat in the \"editor\". A setting reads \"Enable or disable auto triggering of Copilot completions\", and its license field reads \"SEE LICENSE IN LICENSE.txt\".",
                 "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "880b3c5c14d16b0017c18ef56bbb893720ca027e8c620aed7976994dd6ebd8b2"
@@ -140707,7 +140722,7 @@
               {
                 "axis": "openness",
                 "since": "2026-09-29",
-                "reason": "The reading of the open extension is made: the MIT VS Code extension implements inline suggestions, next edit suggestions, inline chat and chat, so source is partial under R-2026-12-13-g. Its older Local agent harness is deprecated and hidden unless experimental settings turn it on, and agent sessions default to the Copilot harness, which runs on the engine behind the proprietary Copilot CLI. What still blocks a date is the license and self-hosting reading. Its only source, github.com/features/copilot, is cited from 2026-08-13 with establishes [license, source, self-host] and a shows line that reads \"closed source\", and re-read on 2026-12-13 through the fetch-sources workflow the page says nothing about a source release, the license or self-hosting. Settling it needs a first-party statement of Copilot's license terms and that no self-hosted build exists, and the product-page citation corrected."
+                "reason": "Source is partial under R-2026-12-13-g: the MIT VS Code extension implements inline suggestions, next edit suggestions, inline chat and chat. Its older Local agent harness is deprecated and hidden unless experimental settings turn it on, and agent sessions default to the Copilot harness, which runs on the engine behind the proprietary Copilot CLI. GitHub's terms name the agreements that govern Copilot, which settles the license. What blocks a date is self-hosting, which no cited source establishes. Two questions decide it: whether this record covers Copilot CLI, which GitHub documents running against GitHub Enterprise Server in air-gapped environments with a model provider the administrator configures and no Copilot license, while Copilot Chat is not integrated into GitHub Enterprise Server; and whether the MIT extension can run against a user-run model through VS Code's bring-your-own-key or language-model support, without GitHub sign-in or the Copilot service."
               }
             ]
           }
@@ -141288,7 +141303,7 @@
             "class": "source_available",
             "components": "source:partial(Lumo Desktop's local tool runtime, with file, shell and MCP connectors, is published under GPLv3, and the backend, routing and model serving are not);clients:open(GPLv3 - web in ProtonMail/WebClients, desktop, iOS and Android in ProtonLumo);service:closed(backend, routing, model-serving not public);license:GPLv3(clients)",
             "confidence": "high",
-            "note": "Lumo Desktop, published under GPLv3, wraps Proton's hosted web app and runs the assistant's tools on the user's machine: it reads and edits local files, runs shell commands and calls MCP servers, each behind an approval gate. The backend, routing and model serving that answer prompts are not published, although Proton markets Lumo's code as fully open source.",
+            "note": "Lumo Desktop, published under GPLv3, wraps Proton's hosted web app and runs the assistant's tools on the user's machine: it reads and edits local files, runs shell commands and calls MCP servers, with an approval setting for each tool. The backend, routing and model serving that answer prompts are not published, although Proton markets Lumo's code as fully open source.",
             "last_verified": "2026-12-13",
             "sources": [
               {
@@ -141328,7 +141343,7 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/ProtonLumo/lumo-desktop/HEAD/README.md",
-                "shows": "Lumo Desktop \"wraps the Lumo web app in a native Tauri shell\" and lets Lumo \"read and edit local files, run shell commands, and use\" Proton Mail and \"any MCP server\". Its Rust core holds the \"tool registry, connectors, keychain, approval gate\". The filesystem connector can \"Search, read, write and edit within user-granted roots\", and bash provides \"Shell execution\".",
+                "shows": "Lumo Desktop wraps the Lumo web app in a native Tauri shell. Its connectors \"let Lumo read and edit local files, run shell commands, and use Proton Mail, Luminance, and any\" MCP server, and under Approvals \"every tool is set to auto-approve, ask, or disabled\". Its Rust core holds the \"tool registry, connectors, keychain, approval gate\".",
                 "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "5cfc3e8b0c346fa581b15620ed4a2e8bb68ceab1dad80335b4a581f846ef3cce",
@@ -161250,7 +161265,7 @@
             "score": 2,
             "class": "source_available",
             "governing_release": "open-connector-1.11.0",
-            "components": "license:OpenConnector-License(Apache-2.0 plus a bar on offering it to third parties as a hosted connector service without a commercial license from OOMOL, not OSI-approved, v1.11.0, the portions contributed under Apache-2.0 stay Apache-2.0 but do not lift the bar on the product as distributed);source:public(the gateway, its catalog and its credential handling);self-host:yes(docker compose, Helm, Fly.io or a single binary, commercial use included);core-gated:ungated(nothing withheld from the published tree, the restriction is in the license rather than the build);service:optional(the vendor also runs a hosted tier);prior-release:Apache-2.0(releases up to and including v1.9.4 stay under the unmodified license, which does not govern the current release)",
+            "components": "license:OpenConnector-License(Apache-2.0 plus a bar on offering it to third parties as a hosted connector service without a commercial license from OOMOL, not OSI-approved, v1.11.0, the parts contributed under Apache-2.0 keep that license, but the release as a whole still carries the bar);source:public(the gateway, its catalog and its credential handling);self-host:yes(docker compose, Helm, Fly.io or a single binary, commercial use included);core-gated:ungated(nothing withheld from the published tree, the restriction is in the license rather than the build);service:optional(the vendor also runs a hosted tier);prior-release:Apache-2.0(releases up to and including v1.9.4 stay under the unmodified license, which does not govern the current release)",
             "confidence": "high",
             "note": "The current release ships under the OpenConnector License, Apache-2.0 with one added condition. Anyone may use, modify and self-host the gateway, commercially and inside their own products, but offering it to third parties as a hosted connector service requires a commercial license from OOMOL. Because that use is reserved to the vendor, the code is published and readable without being free to run for every purpose. Releases up to and including v1.9.4 remain under the unmodified Apache-2.0.",
             "last_verified": "2026-12-13",
@@ -161267,7 +161282,7 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/oomol-lab/open-connector/v1.11.0/NOTICE.md",
-                "shows": "The notice: \"OpenConnector versions released after v1.9.4 are licensed under the OpenConnector License\", with \"additional conditions, except where otherwise noted\", and \"Portions of this repository were contributed under the Apache License 2.0. Those portions remain subject to that license\".",
+                "shows": "The notice: \"OpenConnector versions released after v1.9.4 are licensed under the OpenConnector License, a modified version of the Apache License 2.0 with additional conditions, except where otherwise noted.\" It adds: \"Portions of this repository were contributed under the Apache License 2.0. Those portions remain subject to that license, whose full text is in\" LICENSE-APACHE-2.0.txt.",
                 "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "8a60ea6dbb0457d4c6da41a6115ec6d8e303727bb24b4cbaa88d0a9bca6d6bea",
@@ -161331,7 +161346,7 @@
                 "parts": [
                   {
                     "value": "OpenConnector-License",
-                    "detail": "Apache-2.0 plus a bar on offering it to third parties as a hosted connector service without a commercial license from OOMOL, not OSI-approved, v1.11.0, the portions contributed under Apache-2.0 stay Apache-2.0 but do not lift the bar on the product as distributed"
+                    "detail": "Apache-2.0 plus a bar on offering it to third parties as a hosted connector service without a commercial license from OOMOL, not OSI-approved, v1.11.0, the parts contributed under Apache-2.0 keep that license, but the release as a whole still carries the bar"
                   }
                 ]
               },
@@ -161433,7 +161448,7 @@
             "basis": "verified",
             "latest_axis_confirmation": "2026-12-13"
           },
-          "version_note": "The repository description and the README body give different provider counts, and the README badges read a live catalog, so neither number is pinned here."
+          "version_note": "The catalog size is given as a lower bound rather than a current count, because the provider catalog is served live."
         },
         {
           "slug": "klavis",
