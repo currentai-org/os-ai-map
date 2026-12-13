@@ -122,8 +122,9 @@ it reads is published.** Three pieces keep the two in step:
    repo reads as the recorded one), `github` (a `source` claim on a GitHub repository record
    whose `shows` paraphrases only record fields, beside another source for `source`, with its
    `repo`; the producer does not port that check yet and reports the source `changed`) or
-   `shows`. An empty list means a run never reads the source, and the producer does not fetch it. A source also carries an `unestablished` entry for a
-   required dimension that no digested source establishes. A run refuses such a product, the
+   `shows`. An empty list means a run never reads the source, and the producer does not fetch it.
+   A source also carries an `unestablished` entry for a required dimension that no digested source
+   establishes. A run refuses such a product, the
    producer cannot read that check, and it reports the source `changed`. A source naming a recorded
    key that two dimensions read (`form_factor` for `form_factor` and `board_design` on the hardware
    ladders) establishes both, as the invariant gate counts it, and each is checked on its own. Until

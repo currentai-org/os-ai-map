@@ -1213,12 +1213,14 @@ def axes_refusal(axes: tuple[str, ...]) -> str | None:
 
 
 def outcome_counts(product: dict) -> dict[str, int]:
-    """One product's sources by what the re-read found, from its entry in the report.
+    """One product's claim checks by what the re-read found, from its entry in the report.
 
-    `unchanged` and `verified` are the two ways a source confirms; `unresolved` is every source
+    Each count is of claim checks: one per claim a source is cited for, so a source that backs
+    three claims counts three times (`redated_sources` counts it once, for re-dated checks).
+    `unchanged` and `verified` are the two ways a check confirms; `unresolved` is every check
     that did not (drift, a refuted license, a transient fetch). `redated_unchanged` and
-    `redated_verified` count the confirmed sources on an axis that was stamped, which are the
-    ones the run rewrote. A source that confirmed on an axis another source held back was read
+    `redated_verified` count the confirmed checks on an axis that was stamped, which are the
+    ones the run rewrote. A check that confirmed on an axis another source held back was read
     and not re-dated.
     """
     stamped = set(product["stamped"])
@@ -1232,6 +1234,14 @@ def outcome_counts(product: dict) -> dict[str, int]:
         "redated_unchanged": sum(axis in stamped for axis in unchanged),
         "redated_verified": sum(axis in stamped for axis in verified),
     }
+
+
+def redated_sources(product: dict) -> set[str]:
+    """The distinct source URLs behind one product's re-dated checks: what `outcome_counts`
+    counts once per claim, counted once per source."""
+    stamped = set(product["stamped"])
+    return {url for key in ("unchanged", "reconfirmed_by_shows", "reconfirmed_by_spdx", "reconfirmed_by_record")
+            for axis, url, *_rest in product.get(key, []) if axis in stamped}
 
 
 def abstention_kind(reason: str) -> str:
@@ -1332,8 +1342,10 @@ def summary_markdown(report: dict, selection: str | None = None) -> str:
     total = {key: sum(counts[key] for _p, counts in per_product) for key in
              ("unchanged", "verified", "unresolved", "redated_unchanged", "redated_verified")}
     stamped = sum(1 for p, _counts in per_product if p["stamped"])
+    # Distinct across the run: a page two products cite is one source.
+    distinct = len(set().union(*(redated_sources(p) for p, _counts in per_product)))
     refuted = sum(len(p.get("refuted", [])) for p, _counts in per_product)
-    # The re-dated sources confirmed by a Hub or GitHub record's own fields, one part of
+    # The re-dated checks confirmed by a Hub or GitHub record's own fields, one part of
     # `redated_verified`, named apart so a reader can see how many dates rest on a record's state.
     by_record = sum(axis in p["stamped"] for p, _counts in per_product
                     for axis, _url in p.get("reconfirmed_by_record", []))
@@ -1349,7 +1361,8 @@ def summary_markdown(report: dict, selection: str | None = None) -> str:
         "axis only inside the machine lane (docs/reference/evidence-and-freshness.md). No score, band, "
         "value, basis, relation or comparison was written.",
         "",
-        f"{stamped} product(s) re-dated, on {total['redated_unchanged'] + total['redated_verified']} source(s):",
+        f"{stamped} product(s) re-dated, on {total['redated_unchanged'] + total['redated_verified']} claim "
+        f"check(s) across {distinct} source(s). A source is checked once for each claim it is cited for:",
         "",
         f"- **{total['redated_unchanged']} unchanged.** The body returned the recorded digest.",
         f"- **{total['redated_verified']} changed, claim verified.** The body differs. The cited extract, the "
@@ -1359,13 +1372,13 @@ def summary_markdown(report: dict, selection: str | None = None) -> str:
         + (f" {by_record} of them confirmed by a record's own fields (Hugging Face or GitHub)." if by_record
            else ""),
         "",
-        f"**{total['unresolved']} source(s) unresolved**, and their axes are untouched: the body differs and "
+        f"**{total['unresolved']} check(s) unresolved**, and their axes are untouched: the body differs and "
         "the claim could not be confirmed in it, or the source could not be fetched. "
         + (f"{refuted} of them now read a different license than the record, named in the run log. " if refuted else "")
         + "These need the agent leg (refresh-category, scoped to these products).",
         "",
         f"A further {total['unchanged'] - total['redated_unchanged']} unchanged and "
-        f"{total['verified'] - total['redated_verified']} verified source(s) sit on axes that another source "
+        f"{total['verified'] - total['redated_verified']} verified check(s) sit on axes that another source "
         "held back, so they were read and not re-dated.",
         "",
     ]

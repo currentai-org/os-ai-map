@@ -834,6 +834,31 @@ def test_outcome_counts_separate_what_was_re_dated_from_what_was_only_read():
         "unchanged": 1, "verified": 1, "unresolved": 3, "redated_unchanged": 0, "redated_verified": 0}
 
 
+def test_the_summary_counts_claim_checks_apart_from_distinct_sources():
+    # One source cited for three claims on one stamped axis, and a second source for one claim:
+    # four checks, two sources. The #1197 body read "32 source(s)" for 32 checks on 17 sources.
+    report = {"products": [_report_product(
+        slug="a", stamped=["openness"],
+        unchanged=[["openness", "u1"], ["openness", "u1"], ["openness", "u1"]],
+        reconfirmed_by_shows=[["openness", "u2"]])]}
+    text = reverify.summary_markdown(report)
+    assert "1 product(s) re-dated, on 4 claim check(s) across 2 source(s)" in text
+    assert reverify.redated_sources(report["products"][0]) == {"u1", "u2"}
+
+
+def test_a_page_two_products_cite_is_one_source():
+    report = {"products": [
+        _report_product(slug="a", stamped=["openness"], unchanged=[["openness", "shared"]]),
+        _report_product(slug="b", stamped=["openness"], unchanged=[["openness", "shared"], ["openness", "u2"]]),
+    ]}
+    assert "2 product(s) re-dated, on 3 claim check(s) across 2 source(s)" in reverify.summary_markdown(report)
+
+
+def test_a_source_confirmed_on_a_held_axis_is_not_a_re_dated_source():
+    held = _report_product(slug="a", unchanged=[["openness", "u1"]])
+    assert reverify.redated_sources(held) == set()
+
+
 def test_the_summary_never_calls_a_changed_source_unchanged():
     report = {"products": [
         _report_product(slug="a", stamped=["openness"], unchanged=[["openness", "u1"]],
@@ -841,10 +866,10 @@ def test_the_summary_never_calls_a_changed_source_unchanged():
         _report_product(slug="b", drifted=[["openness", "u3"]], unchanged=[["openness", "u4"]]),
     ]}
     text = reverify.summary_markdown(report)
-    assert "1 product(s) re-dated, on 2 source(s)" in text
+    assert "1 product(s) re-dated, on 2 claim check(s) across 2 source(s)" in text
     assert "**1 unchanged.**" in text and "**1 changed, claim verified.**" in text
-    assert "**1 source(s) unresolved**" in text
-    assert "A further 1 unchanged and 0 verified source(s)" in text
+    assert "**1 check(s) unresolved**" in text
+    assert "A further 1 unchanged and 0 verified check(s)" in text
     assert "byte-identical" not in text
     assert "a" + " " * 31 + " stamped=['openness'] unchanged=1 verified=1 drifted=0" in text
 
@@ -854,7 +879,7 @@ def test_summarize_prints_a_saved_report_and_fetches_nothing(tmp_path, capsys):
     saved.write_text(json.dumps({"products": [_report_product(slug="a", stamped=["openness"],
                                                               unchanged=[["openness", "u1"]])]}))
     assert reverify.main(["--summarize", str(saved)], root=tmp_path) == 0
-    assert "1 product(s) re-dated, on 1 source(s)" in capsys.readouterr().out
+    assert "1 product(s) re-dated, on 1 claim check(s) across 1 source(s)" in capsys.readouterr().out
 
 
 # --- weights and availability, read from the Hub record the source cites -----------------
