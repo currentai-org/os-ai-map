@@ -20,20 +20,26 @@ openness:
     and ungated all the same.
   raw: license:Apache-2.0(OSI);source:public(GitHub);execution harness + leaderboard public;core-gated:ungated(no
     paid tier or license key, harness runs locally with --execution local)
+  last_verified: '2026-12-12'
   sources:
   - url: https://github.com/bigcode-project/bigcodebench
-    shows: Apache-2.0 license, public harness, 1140 tasks
-    accessed: '2026-06-04'
+    shows: The banner reads "This repository was archived by the owner on Jul 20, 2026. It is now read-only."
+      Repo metadata "isArchived":true with "license":{"spdxId":"Apache-2.0","name":"Apache License 2.0"},
+      and the README announces "a new benchmark for code generation with 1140 software-engineering-oriented
+      programming tasks".
+    accessed: '2026-12-12'
     establishes:
     - license
     - source
+    http_status: 200
+    content_sha256: 97e34cd0373eb0323395f91ee801847d064d0b9a6e1ca909ff70854d9a21fd81
   - url: https://raw.githubusercontent.com/bigcode-project/bigcodebench/main/README.md
     shows: README's evaluation command declares `--execution [e2b|gradio|local]`, so the harness runs end
       to end on the reader's own machine; the default `gradio` backend is a public Hugging Face evaluator
       Space the README tells you to clone for speed, and `e2b` is an optional third-party sandbox. Nothing
       in the README offers a paid tier, a commercial edition, or a license key, and the repo root carries
       no enterprise directory.
-    accessed: '2026-09-22'
+    accessed: '2026-12-12'
     http_status: 200
     content_sha256: 4aa8cbfa3111e92db886583d554a3c9e8f14561d47261d6441c069835e3bdc28
     establishes:
@@ -41,16 +47,23 @@ openness:
   - url: https://api.github.com/repos/bigcode-project/bigcodebench/license
     shows: GitHub's license endpoint reports spdx_id Apache-2.0 for bigcode-project/bigcodebench and returns
       the Apache-2.0 text as the LICENSE body.
-    accessed: '2026-09-22'
+    accessed: '2026-12-12'
     http_status: 200
     content_sha256: 3ba3f912356b99d0ec10ae73ccbea48484efd7c182db1f9feda26d0a56ffdf45
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/bigcode-project/bigcodebench/main/LICENSE
+    shows: The LICENSE file on main is the "Apache License" text, "Version 2.0, January 2004".
+    accessed: '2026-12-12'
+    http_status: 200
+    content_sha256: a858540b8dfd0c74db6953edaae85bde0b671643a7e2fb04a065f4dfd25fc28c
     establishes:
     - license
   - url: https://raw.githubusercontent.com/bigcode-project/bigcodebench/main/README.md
     shows: The evaluation command still declares `--execution [e2b|gradio|local]`, so the harness runs end
       to end on the reader's own machine, and nothing in the README offers a paid tier, a commercial edition
       or a license key.
-    accessed: '2026-09-22'
+    accessed: '2026-12-12'
     http_status: 200
     content_sha256: 4aa8cbfa3111e92db886583d554a3c9e8f14561d47261d6441c069835e3bdc28
     establishes:
