@@ -308,6 +308,14 @@ def token_host(url: str) -> str | None:
 # queue entry rather than a failure, and drift on a challenge-protected host is expected
 # anyway. Recording which mode produced a digest would close it properly, and that is a schema
 # change on every source rather than a fix belonging to this one.
+# Requests refuses these before it connects, so retrying them only waits.
+NEVER_FETCHABLE = (
+    requests.exceptions.InvalidURL,
+    requests.exceptions.MissingSchema,
+    requests.exceptions.InvalidSchema,
+)
+
+
 def _encoding_retry_headers(url: str, auth: bool = True) -> dict[str, str]:
     return {**_headers(url, auth), "Accept-Encoding": "gzip"}
 
@@ -342,6 +350,8 @@ def http_get(
         headers = _headers(url, auth)
         try:
             response = requests.get(url, timeout=timeout, headers=headers, allow_redirects=True)
+        except NEVER_FETCHABLE:
+            raise  # no wait makes a malformed URL valid
         except requests.RequestException:
             if attempts <= retries:
                 sleep(backoff * attempts)

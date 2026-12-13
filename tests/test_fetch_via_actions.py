@@ -460,9 +460,28 @@ def test_a_url_python_cannot_parse_fails_on_its_own_and_gets_no_token(monkeypatc
     monkeypatch.setenv("GITHUB_TOKEN", "tok")
     url = "https://[github.com]/a"
     assert token_host(url) is None and "Authorization" not in _headers(url)
-    record = fetch_source.fetch(url, 5, None)
+    waits = []
+    record = fetch_source.fetch(url, 5, None, sleep=waits.append)
     assert record["http_status"] is None and record["transient"] is True
     assert "Invalid" in record["error"]
+    assert waits == []  # a URL requests refuses is not retried
+
+
+def test_a_redirect_to_an_unparseable_url_fails_that_fetch_only(monkeypatch):
+    import requests
+
+    from build import fetch_source
+
+    def redirect_to_garbage(adapter, request, **kwargs):
+        resp = requests.Response()
+        resp.request, resp.url, resp.status_code = request, request.url, 302
+        resp.headers["Location"] = "https://[bad/x"
+        resp.raw, resp._content = io.BytesIO(b""), b""
+        return resp
+
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", redirect_to_garbage)
+    record = fetch_source.fetch("https://example.com/a", 5, None, sleep=lambda s: None)
+    assert record["http_status"] is None and "Error" in record["error"]
 
 
 def test_the_token_goes_only_where_both_parsers_agree_on_a_github_host(monkeypatch):
