@@ -67,13 +67,19 @@ workflow that clears its row, so this is the only place it happens.
    and github.com answer 403 for every other repository, while raw.githubusercontent.com and
    Hugging Face stay open. Do not skip a GitHub-hosted product for that, and do not stand a raw
    file in for the API record, which is the only place archived, fork and license status come
-   from. Dispatch `.github/workflows/fetch-sources.yml` with the URLs, download its artifact,
-   and quote and record from those bodies and their JSON lines. The workflow file shows the
-   commands.
+   from. `build.fetch_source` handles it: run from the command line, it sends each URL the
+   session's proxy blocks to `.github/workflows/fetch-sources.yml`, waits for the run, and
+   prints the runner's record with the body saved in `--body-dir`, marked `fetched_via`. Pass
+   all of a product's GitHub URLs in one call, so they share one run.
 4. **Write the score.** Record the openness evidence in `openness.components` and let the
    category's `scoring_recipe` decide the `(score, class)` — do not hand-assign unless the
    category defers the product. Every non-null openness/capability value needs a `sources`
-   entry. Adoption may be left for the warehouse to band from artifacts. See
+   entry. Adoption may be left for the warehouse to band from artifacts. A Hugging Face model or
+   dataset record cited for `weights` or `availability` is the record itself
+   (`https://huggingface.co/api/models/<id>` or `https://huggingface.co/api/datasets/<id>`), or an
+   `expand[]=` query on it that lists `gated`,
+   `private`, `disabled` and `siblings`: a query that leaves any of them out hides what the
+   freshness check reads, and the source can then only be re-dated by its `shows`. See
    [`../reference/openness.md`](../reference/openness.md), [`../reference/adoption.md`](../reference/adoption.md),
    [`../reference/capability.md`](../reference/capability.md).
 5. **Attest the spine, if the batch places bands by comparison.** A capability band placed
