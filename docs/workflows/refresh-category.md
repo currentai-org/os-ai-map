@@ -128,8 +128,9 @@ Each is a defect this project shipped, not a precaution against one.
    `via_actions_error`, that field says why the fetch-sources workflow did not fetch it: either
    the run sent did not deliver it, or the URL is one the workflow refuses (not https, or with a
    space, quote, backtick or angle bracket) and was never sent. If it carries no
-   `via_actions_error`, it was never sent: the run used `--via-actions never`, or had no `gh`
-   command, which `build.fetch_source` reports on stderr.
+   `via_actions_error`, it was never sent: the run used `--via-actions never`, had no `gh`
+   command, or ran inside GitHub Actions, the last two of which `build.fetch_source` reports on
+   stderr.
 4. **A plain YAML scalar cannot contain `": "`.** Write ` - ` or single-quote the whole scalar.
    This cost four parse failures in one day.
 

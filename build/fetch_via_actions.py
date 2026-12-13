@@ -95,7 +95,8 @@ def failed(url: str, error: str, refused: bool = False) -> dict:
     """The record for a URL the workflow could not fetch: blocked here, unfetched there.
 
     `refused` marks a URL the workflow would turn away, which is never sent, so a retry will not
-    fetch it either."""
+    fetch it either. It stays `transient` all the same: here, as in `fetch_source`, the flag means
+    the record says nothing about whether the fact exists, never that it is absent."""
     retry = (
         "The workflow refuses this URL, so a retry will not fetch it; cite it in a form the "
         "workflow takes." if refused else "Retry later."
