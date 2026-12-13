@@ -117620,16 +117620,16 @@
           "type": "software",
           "description": "Predibase is a managed platform for fine-tuning and serving language models, offering supervised fine-tuning, reinforcement fine-tuning with GRPO, and continued pretraining. It deploys as SaaS or inside a customer's own VPC and serves models through LoRAX, the multi-LoRA inference engine its founders publish alongside Ludwig, a declarative ML framework. Rubrik acquired Predibase in June 2025 and runs it within its AI Agent Operations platform.",
           "openness": {
-            "score": 2,
-            "class": "source_available",
-            "components": "core-platform:closed(proprietary post-training stack + turbo serving);source:partial(LoRAX and Ludwig are adjacent OSS; the fine-tuning platform does not ship);OSS-components:LoRAX(open source multi-LoRA serving)+Ludwig(open source);runs-on:Predibase-SaaS-or-customer-VPC;license:Proprietary(managed) with Apache-licensed LoRAX/Ludwig adjuncts",
+            "score": 1,
+            "class": "closed",
+            "components": "core-platform:closed(proprietary post-training stack + turbo serving);source:closed(the fine-tuning platform is not published, and LoRAX and Ludwig are separately released projects);OSS-components:LoRAX(open source multi-LoRA serving)+Ludwig(open source);runs-on:Predibase-SaaS-or-customer-VPC;license:Proprietary(managed) with Apache-licensed LoRAX/Ludwig adjuncts",
             "confidence": "high",
-            "note": "Predibase's founders still maintain LoRAX, the open-source multi-LoRA serving stack, and Ludwig, but the fine-tuning and reinforcement-fine-tuning platform itself is proprietary managed SaaS running on Predibase's cloud or inside a customer VPC. That makes it source-available rather than open source: public repositories exist at the serving edge, but the training runtime does not ship.",
+            "note": "Predibase's fine-tuning and reinforcement fine-tuning platform is proprietary managed SaaS that runs in Predibase's cloud or inside a customer VPC, and none of its source is published. Its founders also built LoRAX, an open-source multi-LoRA serving stack, and Ludwig, but those are released as separate projects, and the platform's own code stays private.",
             "sources": [
               {
                 "url": "https://pypi.org/pypi/predibase/json",
                 "shows": "The JSON API's info object records license: null, classifiers: [], summary: null, and home_page: null for the predibase package (version 2025.10.3) on PyPI — no license or project metadata is declared for the published client library.",
-                "accessed": "2026-09-23",
+                "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "59ba77191fa40bc9732a986a8a93a6bc3b10004fdb3905b05a06b45f8857b57c",
                 "establishes": [
@@ -117643,16 +117643,15 @@
                 "http_status": 200,
                 "content_sha256": "cab2382bf03e9ff95f6a89bcf8b47f504ab9fb0b7a977fc15f61a46e220b970f",
                 "establishes": [
-                  "source",
                   "license"
                 ]
               },
               {
                 "url": "https://web.archive.org/web/20260107043258/https://docs.predibase.com/",
-                "shows": "The \"Additional Capabilities\" list states \"SaaS or VPC deployment options: Deploy in our cloud or yours\" and \"UI and SDK: Deploy, fine-tune, and prompt via our UI or Python SDK\" — access is through a hosted UI/SDK and a deployment-location choice, not a self-hostable code drop of the platform itself.",
-                "accessed": "2026-09-23",
+                "shows": "The archived docs home says Predibase was \"Built by the creators of popular open-source frameworks such as LoRAX & Ludwig\" and lists \"SaaS or VPC deployment options: Deploy in our cloud or yours\" and \"UI and SDK: Deploy, fine-tune, and prompt via our UI or Python SDK\". Access is through a hosted UI and SDK and a choice of deployment location, not a published platform.",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "5ba1a92a35b451df455fcb664ad0f591a4a019a571f40a45329a1139e1931ba8",
+                "content_sha256": "924b19622da78c1482e43a2423ed43b67a37b9ef68df95712a4d284dbcc85972",
                 "establishes": [
                   "source"
                 ]
@@ -117662,21 +117661,28 @@
                 "shows": "The repository title reads \"Multi-LoRA inference server that scales to 1000s of fine-tuned LLMs\"; the repo metadata records \"license\":{\"spdxId\":\"Apache-2.0\",\"name\":\"Apache License 2.0\"} and \"archived\":false. The serving engine that plugs into Predibase is public, OSI-licensed, and actively maintained, in contrast to the managed fine-tuning/training platform itself, which ships no equivalent repository.",
                 "accessed": "2026-08-09",
                 "http_status": 200,
-                "content_sha256": "5996255122e52caecf69a9588af17afcd5deded3d4b42cdc656a87d82c09ac8c",
+                "content_sha256": "5996255122e52caecf69a9588af17afcd5deded3d4b42cdc656a87d82c09ac8c"
+              },
+              {
+                "url": "https://api.github.com/orgs/predibase/repos?per_page=100",
+                "shows": "The predibase organization lists 18 public repositories: forks such as langchain, litellm, punica and seldon-core, plus a distillation playbook and two benchmark repositories. None of them holds the fine-tuning platform.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "18439096b69a4a7edb6bef8f90b13981ba29e47212e3e4c6eab9def0c1ceeb0b",
                 "establishes": [
                   "source"
                 ]
               }
             ],
-            "bucket": "open-ish",
+            "bucket": "closed",
             "components_parts": [
               {
                 "key": "source",
                 "context": false,
                 "parts": [
                   {
-                    "value": "partial",
-                    "detail": "LoRAX and Ludwig are adjacent OSS; the fine-tuning platform does not ship"
+                    "value": "closed",
+                    "detail": "the fine-tuning platform is not published, and LoRAX and Ludwig are separately released projects"
                   }
                 ]
               },
@@ -117783,7 +117789,7 @@
               {
                 "axis": "openness",
                 "since": "2026-11-16",
-                "reason": "The archived docs capture (web.archive.org, 2026-01-07) reset the connection on every attempt and docs.predibase.com returns 403, so the SaaS-or-VPC and closed-platform dimensions (core-platform, runs-on) have no source fetched today. Fetching that capture or another primary Predibase deployment page would settle it; the PyPI JSON, sdist and LoRAX LICENSE fetched fine and showed nothing contradicting the recorded values."
+                "reason": "The archived docs capture (web.archive.org, 2026-01-07) was fetched on 2026-12-13 and confirms the SaaS-or-VPC deployment and the closed platform, and the predibase organization's repository listing holds no platform source. What still blocks a date is LoRAX. The license detail, the OSS-components context and the note describe it as a live Apache-2.0 project, but api.github.com/repos/predibase/lorax and github.com/predibase/lorax answer 404, its raw LICENSE and README answer 404, and it is not in the organization's listing. Those statements are corrected first, and then the axis can be dated."
               }
             ]
           },
@@ -134169,11 +134175,11 @@
           "type": "software",
           "description": "Managed evaluation platform built around in-house judge models: Lynx for hallucination detection, GLIDER for explainable rubric judging and Percival for analyzing agent execution traces. It runs experiments for A/B testing, real-time production monitoring with tracing and alerts, and red-teaming, reached through Python and TypeScript SDKs.",
           "openness": {
-            "score": 2,
-            "class": "source_available",
-            "components": "platform:closed(hosted SaaS; remote Judge/Lynx/Glider evaluators run on Patronus infrastructure);source:partial(patronus-py is a client wiring to the hosted API, not the engine);client-SDKs:open(patronus-py public on GitHub, v0.1.25, but only 7 stars and wires to the hosted API);eval engine + proprietary evaluators not self-hostable",
+            "score": 1,
+            "class": "closed",
+            "components": "platform:closed(hosted SaaS; remote Judge/Lynx/Glider evaluators run on Patronus infrastructure);source:closed(the evaluation engine and evaluator service were never published, and the Lynx and GLIDER weights are separately released models, not the platform's source);client-SDKs:retired(the patronus-py SDK needed an API key for the hosted service, and its repository is not among the organization's public repositories);eval engine + proprietary evaluators not self-hostable",
             "confidence": "medium",
-            "note": "The open-source SDK is a thin client to a closed hosted evaluation backend: the scoring engine and the managed Lynx and Glider evaluators are proprietary, not self-hostable, and the SDK repo carries no license text. Rather than an open core withholding a paid tier, this is an open periphery around a runtime that never ships, keeping the source partial rather than closed.",
+            "note": "Patronus's hosted evaluation platform is retired, along with its evaluation API, SDKs and managed evaluators, and its scoring engine and evaluator service were never published. Patronus released the Lynx and GLIDER judge models separately, as open weights under a non-commercial license, and model weights are not the platform's source.",
             "sources": [
               {
                 "url": "https://github.com/patronus-ai/patronus-py",
@@ -134190,41 +134196,59 @@
                 "shows": "SDK README's own example carries the comment '# This evaluator runs remotely on Patronus infrastructure.' - the published code wires to the hosted engine rather than being it.",
                 "accessed": "2026-08-13",
                 "http_status": 200,
-                "content_sha256": "636a0ea4f152a29c35f5b00282d27f714a16239a7d2452e33136f9ba97f5d254",
-                "establishes": [
-                  "source"
-                ]
+                "content_sha256": "636a0ea4f152a29c35f5b00282d27f714a16239a7d2452e33136f9ba97f5d254"
               },
               {
                 "url": "https://api.github.com/repos/patronus-ai/patronus-py",
                 "shows": "stargazers_count = 8, pushed_at 2026-01-09, and the repo's `license` field is null - GitHub detects no license file on the SDK at all.",
                 "accessed": "2026-08-13",
                 "http_status": 200,
-                "content_sha256": "4d6878b7a74e8c2501ca2c48d3ab4ea05b883f23053bb4b2197f0fd4465e5eff",
+                "content_sha256": "4d6878b7a74e8c2501ca2c48d3ab4ea05b883f23053bb4b2197f0fd4465e5eff"
+              },
+              {
+                "url": "https://docs.patronus.ai/docs",
+                "shows": "The docs home reads \"The LLM evaluation platform documented on this site is retired and no longer offered. Its evaluation API, SDKs, evaluators, Lynx, GLIDER and Percival are all retired.\" It lists Lynx as \"An open-source model for detecting hallucinations in retrieval-augmented generation\" whose \"paper stays public\", and says \"The Patronus SDK needs an API key, and new users cannot sign up.\" No evaluation engine or evaluator source is offered.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "0a5ac84c34c6a3730c4165865edb51120ada9cb5405b94640d2fd43b5d79dc71",
                 "establishes": [
                   "source"
                 ]
               },
               {
-                "url": "https://docs.patronus.ai/docs",
-                "shows": "An end-to-end hosted system for evaluating, monitoring and improving performance, with Lynx and Glider as in-house evaluators, experiments, real-time production monitoring and Python/TypeScript SDKs into the cloud service. No self-hostable or open-source evaluation engine is offered anywhere in it.",
-                "accessed": "2026-08-13",
+                "url": "https://api.github.com/orgs/patronus-ai/repos?per_page=100",
+                "shows": "The patronus-ai organization lists 11 public repositories, among them Lynx-hallucination-detection, glider (\"the evaluation code and test sets for the GLIDER model\"), financebench and trail-benchmark. patronus-py is not among them, and none holds the evaluation engine or the evaluator service.",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "757070b285359722c692ea3a97d1b9447e0603af24f72cbe73d131587e65e13e",
+                "content_sha256": "35d3003b916c1ea5a7ee2ea3931c2f3e49a2d268d600f4dd6ab17b298ad2a49c",
                 "establishes": [
                   "source"
                 ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/PatronusAI/Llama-3-Patronus-Lynx-8B-Instruct",
+                "shows": "Hugging Face model metadata for PatronusAI/Llama-3-Patronus-Lynx-8B-Instruct: \"private\": false, \"gated\": false, license cc-by-nc-4.0. The Lynx weights are a separately released model.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "da16a4e9dd98d51dfe39a4eeff7c97338a99339f5199a216938777bc33bf8a87"
+              },
+              {
+                "url": "https://huggingface.co/api/models/PatronusAI/glider",
+                "shows": "Hugging Face model metadata for PatronusAI/glider: \"private\": false, \"gated\": false, license cc-by-nc-4.0. The GLIDER weights are a separately released model.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "e5601f4e5423c91590f9736e269871fb6ff89aaf02bc8080ba0878cbf089b8e7"
               }
             ],
-            "bucket": "open-ish",
+            "bucket": "closed",
             "components_parts": [
               {
                 "key": "source",
                 "context": false,
                 "parts": [
                   {
-                    "value": "partial",
-                    "detail": "patronus-py is a client wiring to the hosted API, not the engine"
+                    "value": "closed",
+                    "detail": "the evaluation engine and evaluator service were never published, and the Lynx and GLIDER weights are separately released models, not the platform's source"
                   }
                 ]
               },
@@ -134243,8 +134267,8 @@
                 "context": true,
                 "parts": [
                   {
-                    "value": "open",
-                    "detail": "patronus-py public on GitHub, v0.1.25, but only 7 stars and wires to the hosted API"
+                    "value": "retired",
+                    "detail": "the patronus-py SDK needed an API key for the hosted service, and its repository is not among the organization's public repositories"
                   }
                 ]
               },
@@ -134328,7 +134352,7 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-11-16",
+            "date": "2026-12-13",
             "basis": "commit",
             "unconfirmed_axes": [
               "adoption",
@@ -134349,7 +134373,7 @@
               {
                 "axis": "openness",
                 "since": "2026-09-29",
-                "reason": "docs.patronus.ai answers 401 and raw.githubusercontent.com returns 404 for patronus-py, so neither the repository license nor the platform's deployment terms can be read. PyPI lists the SDK as MIT and the pricing page lists an Enterprise on-prem / dedicated VPC option, either of which may change the recorded reading. Settled by a fetchable patronus-py LICENSE and README and a first-party deployment page."
+                "reason": "docs.patronus.ai answers 200 and says the evaluation platform is retired, with its evaluation API, SDKs and evaluators. patronus-py is not among the patronus-ai organization's public repositories, and the Lynx and GLIDER weights are separately released models. The source reading is settled as closed. The axis waits on the retirement: the record still describes a live hosted platform in its components and description, so the retirement is recorded first and the axis is dated with it."
               }
             ]
           }
@@ -140474,11 +140498,11 @@
           "type": "software",
           "description": "AI pair-programmer built into VS Code, JetBrains, Neovim and Visual Studio, offering inline completion, chat, agent mode and code review against OpenAI, Anthropic and Google model backends. It is distributed through GitHub with enterprise administration, and now also fronts a desktop app, a CLI and third-party agents reached over MCP.",
           "openness": {
-            "score": 1,
-            "class": "closed",
+            "score": 2,
+            "class": "source_available",
             "confidence": "high",
-            "components": "source:closed;self-host:none;license:proprietary(subscription SaaS)",
-            "note": "Proprietary, closed-source subscription product with no self-hosting. The closed counterpart to the open coding assistants in this category.",
+            "components": "source:partial(the VS Code extension, which implements inline suggestions, next edit suggestions, inline chat and chat, is published under MIT, and the models and hosted services behind it are not);self-host:none;license:proprietary(subscription SaaS);vscode-extension:MIT(the VS Code Copilot extension, with inline suggestions, next edit suggestions and chat, published in microsoft/vscode under extensions/copilot)",
+            "note": "GitHub Copilot is a subscription service, and the models and hosted services behind it are closed. Its VS Code extension, which implements inline suggestions, next edit suggestions, inline chat and chat, is published under MIT inside the VS Code repository. Agent sessions default to a harness built on the engine behind the proprietary Copilot CLI, and the extension's older Local harness is deprecated and hidden unless experimental settings turn it on.",
             "sources": [
               {
                 "url": "https://github.com/features/copilot",
@@ -140491,16 +140515,79 @@
                   "source",
                   "self-host"
                 ]
+              },
+              {
+                "url": "https://code.visualstudio.com/blogs/2025/06/30/openSourceAIEditorFirstMilestone",
+                "shows": "The VS Code team's post: \"the GitHub Copilot Chat extension is now open source on GitHub under the MIT license\", inviting readers to \"learn how agent mode is implemented, what context is sent to LLMs, and how we engineer our prompts.\"",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "8466410956924184f254bb09889562de75644c9094e3b02abb0335b142617103",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://code.visualstudio.com/docs/agents/run/agent-harnesses.md",
+                "shows": "VS Code's harness guide says \"The Local harness is deprecated and will be removed by\" February 2027 and is \"Available only while you migrate to the Copilot harness\". For an unmanaged editor, \"the following experimental settings make Local visible and turn off automatic Copilot preference\". The Copilot harness \"uses the Microsoft Copilot SDK\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "4acbab4c83d17182fd1126822c3e12b43fd2d66059418458c1f869528abb561e"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/microsoft/vscode/main/extensions/copilot/README.md",
+                "shows": "The extension's README, inside the VS Code repository: \"You can also leverage inline suggestions for quick coding assistance and inline chat for precise, focused edits directly in the editor.\" Of next edit suggestions it says \"Copilot predicts your next logical change, and you can accept suggestions with the Tab key.\"",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "22ca16e0ad05ca2adb7cba68db341db0d32266c475274a10133565200b2da764"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/microsoft/vscode/main/extensions/copilot/LICENSE.txt",
+                "shows": "The Copilot extension's LICENSE.txt in the VS Code repository is the MIT License, the same text as the archived vscode-copilot-chat repository's.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "8f3b85643422256a936daede0159c60fe5d140ace61a4fbb7de8b912e1274260"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/github/copilot-cli/main/LICENSE.md",
+                "shows": "The \"GitHub Copilot CLI License\" grants a license \"to install and run copies\" and lets others redistribute the software only \"in unmodified form\". The repository holds no source.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "c694e2d9b3f3bb40704ca9bdc823dc90269999ab4c013dfd8a52c407046074b4"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/github/copilot-sdk/main/README.md",
+                "shows": "The Copilot SDK README: \"The Microsoft Copilot SDK exposes the same engine behind Copilot CLI: a production-tested agent runtime you can invoke programmatically.\" Its SDKs \"include platform runtime artifacts\" or download them.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "6078f988c374e630058c977fea9c2f3f5211b18f415dd570c72bddce757023e5"
+              },
+              {
+                "url": "https://code.visualstudio.com/blogs/2025/11/04/openSourceAIEditorSecondMilestone",
+                "shows": "The VS Code team's post: \"inline suggestions are now open source\", served \"from Copilot Chat\", and \"the GitHub Copilot extension will be deprecated by early 2026\". Copilot had been split between \"the GitHub Copilot extension (for ghost text suggestions) and the GitHub Copilot Chat extension (for chat and next edit suggestions)\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "9d13d746b66a5c98b8c566edb1c478f5c80d2df022eea94afc2114843ef6a806",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/microsoft/vscode/main/extensions/copilot/package.json",
+                "shows": "The extension manifest, \"displayName\": \"GitHub Copilot\", declares the setting github.copilot.enable, \"Enable or disable auto triggering of Copilot completions\", and github.copilot.nextEditSuggestions.enabled. Its license field reads \"SEE LICENSE IN LICENSE.txt\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "880b3c5c14d16b0017c18ef56bbb893720ca027e8c620aed7976994dd6ebd8b2"
               }
             ],
-            "bucket": "closed",
+            "bucket": "open-ish",
             "components_parts": [
               {
                 "key": "source",
                 "context": false,
                 "parts": [
                   {
-                    "value": "closed"
+                    "value": "partial",
+                    "detail": "the VS Code extension, which implements inline suggestions, next edit suggestions, inline chat and chat, is published under MIT, and the models and hosted services behind it are not"
                   }
                 ]
               },
@@ -140520,6 +140607,16 @@
                   {
                     "value": "proprietary",
                     "detail": "subscription SaaS"
+                  }
+                ]
+              },
+              {
+                "key": "vscode-extension",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "MIT",
+                    "detail": "the VS Code Copilot extension, with inline suggestions, next edit suggestions and chat, published in microsoft/vscode under extensions/copilot"
                   }
                 ]
               }
@@ -140610,7 +140707,7 @@
               {
                 "axis": "openness",
                 "since": "2026-09-29",
-                "reason": "github.com/features/copilot returned 403 after 6 attempts and is the only page that establishes closed source and no self-host; the terms page fetched instead names only the governing agreements. Settle by re-fetching the Copilot product page or a GitHub page that states no source release or self-hosted build exists. Re-fetched 2026-12-12 through the fetch-sources workflow, the product page lists pricing plans but states nothing about a source release or self-hosting, so it still does not settle the axis; the MIT-licensed Copilot Chat extension noted on github-copilot bears on this product's source component too."
+                "reason": "The reading of the open extension is made: the MIT VS Code extension implements inline suggestions, next edit suggestions, inline chat and chat, so source is partial under R-2026-12-13-g. Its older Local agent harness is deprecated and hidden unless experimental settings turn it on, and agent sessions default to the Copilot harness, which runs on the engine behind the proprietary Copilot CLI. What still blocks a date is the license and self-hosting reading. Its only source, github.com/features/copilot, is cited from 2026-08-13 with establishes [license, source, self-host] and a shows line that reads \"closed source\", and re-read on 2026-12-13 through the fetch-sources workflow the page says nothing about a source release, the license or self-hosting. Settling it needs a first-party statement of Copilot's license terms and that no self-hosted build exists, and the product-page citation corrected."
               }
             ]
           }
@@ -141189,26 +141286,25 @@
           "openness": {
             "score": 2,
             "class": "source_available",
-            "components": "source:partial(GPLv3 clients only; backend, routing and model-serving are not published);clients:open(GPLv3 - web in ProtonMail/WebClients, iOS/Android in ProtonLumo);service:closed(backend, routing, model-serving not public);license:GPLv3(clients)",
+            "components": "source:partial(Lumo Desktop's local tool runtime, with file, shell and MCP connectors, is published under GPLv3, and the backend, routing and model serving are not);clients:open(GPLv3 - web in ProtonMail/WebClients, desktop, iOS and Android in ProtonLumo);service:closed(backend, routing, model-serving not public);license:GPLv3(clients)",
             "confidence": "high",
-            "note": "Proton publishes the Lumo clients under GPLv3, but the backend, routing and model-serving layer that does the actual work is closed, even though Proton markets Lumo as \"fully open source.\" The iOS client is a thin SwiftUI shell around a web view pointing at Proton's hosted service, and the European Open Source AI Index reaches the same conclusion independently: only the clients are open.",
-            "last_verified": "2026-09-29",
+            "note": "Lumo Desktop, published under GPLv3, wraps Proton's hosted web app and runs the assistant's tools on the user's machine: it reads and edits local files, runs shell commands and calls MCP servers, each behind an approval gate. The backend, routing and model serving that answer prompts are not published, although Proton markets Lumo's code as fully open source.",
+            "last_verified": "2026-12-13",
             "sources": [
               {
                 "url": "https://github.com/ProtonLumo/ios-lumo",
-                "shows": "iOS client source under GPLv3",
-                "accessed": "2026-08-13",
+                "shows": "iOS client under GPL-3.0, described as \"our SwiftUI-based iOS application that provides a web-based interface for Lumo services\", built around a WKWebView wrapper.",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "4242413b80de9342fe27611809a28982c9a038a5d6e708e2e05676dd92721f4c",
+                "content_sha256": "d4f093005ad0640a4303969d86b4aa0e6f88ce55791a0c3a6d5a290ba12b576f",
                 "establishes": [
-                  "license",
-                  "source"
+                  "license"
                 ]
               },
               {
                 "url": "https://isitreallyfoss.com/projects/lumo/",
                 "shows": "Independent review page (last reviewed 2026-04-13) stating \"GPLv3 licenses.\" and \"Source for the service itself, including where it directly interacts with large-language-models, could not be found in our review.\"",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "01893f16b43017f895f854e2babf1ee0538fb432cfd2cee11e0a65c1930e9ff6",
                 "establishes": [
@@ -141219,19 +141315,43 @@
               {
                 "url": "https://proton.me/blog/lumo-1-1",
                 "shows": "Proton announcement that the web client is \"already open source\" and \"today we are also releasing the\" mobile app code, so the clients are public.",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "567356824dfb7916a0378cc6e7656acf6ef90d4bfad9f26838bab4b1d5dc0aff",
+                "content_sha256": "e71c93e2ad4d57e2e01a897da5d248ecc8654fedd3a0054c9bf26e24cce7855e"
+              },
+              {
+                "url": "https://proton.me/lumo",
+                "shows": "Proton's Lumo page claiming \"Lumo’s code is fully open source, so anyone can verify that it’s private and secure\" in its marketing copy.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "ca9d385eb02bdb79e54eb44a92f7ec8dd2454ce9a7461f6e62f1ed9b4bd753b0"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ProtonLumo/lumo-desktop/HEAD/README.md",
+                "shows": "Lumo Desktop \"wraps the Lumo web app in a native Tauri shell\" and lets Lumo \"read and edit local files, run shell commands, and use\" Proton Mail and \"any MCP server\". Its Rust core holds the \"tool registry, connectors, keychain, approval gate\". The filesystem connector can \"Search, read, write and edit within user-granted roots\", and bash provides \"Shell execution\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "5cfc3e8b0c346fa581b15620ed4a2e8bb68ceab1dad80335b4a581f846ef3cce",
                 "establishes": [
                   "source"
                 ]
               },
               {
-                "url": "https://proton.me/lumo",
-                "shows": "Proton's Lumo page claiming \"Lumo’s code is fully open source, so anyone can verify that it’s private and secure\" in its marketing copy.",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/ProtonLumo/lumo-desktop/HEAD/LICENSE",
+                "shows": "The LICENSE file of ProtonLumo/lumo-desktop is the \"GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007\".",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "1dcd2fc25fd3660e88fc38671991aea61d45cacc6d634108e2c660625e654741"
+                "content_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/orgs/ProtonLumo/repos?per_page=100",
+                "shows": "The ProtonLumo organization lists android-lumo, ios-lumo, lumo-desktop, lumo-code and homebrew-tap. lumo-desktop is GPL-3.0, described as \"The Lumo Desktop codebase\", and was last pushed on 2026-12-11.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "fc619a1b9a4ffd2e78bfed386e40ab5d5799e0ddd9c3ff29e7601b73d13688ec"
               }
             ],
             "bucket": "open-ish",
@@ -141242,7 +141362,7 @@
                 "parts": [
                   {
                     "value": "partial",
-                    "detail": "GPLv3 clients only; backend, routing and model-serving are not published"
+                    "detail": "Lumo Desktop's local tool runtime, with file, shell and MCP connectors, is published under GPLv3, and the backend, routing and model serving are not"
                   }
                 ]
               },
@@ -141262,7 +141382,7 @@
                 "parts": [
                   {
                     "value": "open",
-                    "detail": "GPLv3 - web in ProtonMail/WebClients, iOS/Android in ProtonLumo"
+                    "detail": "GPLv3 - web in ProtonMail/WebClients, desktop, iOS and Android in ProtonLumo"
                   }
                 ]
               },
@@ -141341,7 +141461,7 @@
           "freshness": {
             "date": "2026-09-29",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-10-08"
+            "latest_axis_confirmation": "2026-12-13"
           }
         },
         {
@@ -144078,19 +144198,19 @@
           "type": "software",
           "description": "LM Studio is a desktop application for discovering, downloading and running large language models locally on macOS, Windows and Linux. It provides a chat interface, a Hugging Face model browser, an OpenAI-compatible local server, an MCP client, and llama.cpp and Apple MLX runtimes. The same core ships as llmster, a headless daemon for servers and continuous integration, alongside TypeScript and Python SDKs and the lms command-line tool. Element Labs builds it.",
           "openness": {
-            "score": 1,
-            "class": "closed",
-            "components": "license:Proprietary;source:closed;app:proprietary-freeware(ToS forbids modify/reverse-engineer/redistribute);sdk+cli:MIT(public);core-engine:closed",
+            "score": 2,
+            "class": "source_available",
+            "components": "license:Proprietary;source:partial(the MLX engine the Mac app bundles is published under MIT, and the desktop app and the rest of its runtime are not);app:proprietary-freeware(ToS forbids modify/reverse-engineer/redistribute);sdk+cli:MIT(public);mlx-engine:MIT(LM Studio's Apple MLX inference engine, bundled with the Mac app since version 0.3.4)",
             "confidence": "high",
-            "note": "Core app/engine is closed proprietary freeware; only peripheral CLI/SDKs are open.",
-            "last_verified": "2026-12-11",
+            "note": "LM Studio's desktop app is closed freeware whose terms forbid modifying or reverse engineering it. Its MLX engine, which runs models on Apple Silicon Macs and ships bundled with the app, is published under MIT, as are the lms command-line tool and the TypeScript and Python SDKs, so part of what the product runs is open.",
+            "last_verified": "2026-12-13",
             "sources": [
               {
                 "url": "https://lmstudio.ai/app-terms",
                 "shows": "Terms of use for the desktop app. Among the things the licensee may not do: \"modify, adapt, alter, translate, or create derivative works from the Software\" and \"reverse engineer, decompile, disassemble, or otherwise attempt to derive the source code for the Software\".",
-                "accessed": "2026-12-11",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "b99c56bb7006de3a027567ec0a7047be97a71e3b9b3b6269462d7aad085cc9d4",
+                "content_sha256": "e41f99556bdaa4414dba1e795af25c07fe2d866e162d03a8f66c4c62079a1bd3",
                 "establishes": [
                   "license",
                   "source"
@@ -144102,9 +144222,33 @@
                 "accessed": "2026-09-29",
                 "http_status": 200,
                 "content_sha256": "4aa6e95b14545aad6027d5788163e0809a71badf8c237572db0611f346279f74"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lmstudio-ai/mlx-engine/main/README.md",
+                "shows": "The mlx-engine README calls it the \"MLX engine for LM Studio\" and says \"LM Studio 0.3.4 and newer for Mac ships pre-bundled with mlx-engine.\" Its python3.11 requirement is \"the python version bundled within the LM Studio MLX runtime\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "2841512b499935d87d062d0be6cf3bc575a9c7d50a32eb5a576045759831c5cf"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/lmstudio-ai/mlx-engine/main/LICENSE",
+                "shows": "The mlx-engine LICENSE is the \"MIT License\" with \"Copyright (c) 2024 LM Studio\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "caf8c6e6782bf9b8aef656590c0a05d9b1c11c268adb660af43cb3132a907554"
+              },
+              {
+                "url": "https://api.github.com/orgs/lmstudio-ai/repos?per_page=100",
+                "shows": "The lmstudio-ai organization lists 12 public repositories, among them mlx-engine (\"LM Studio Apple MLX engine\", MIT), lms (the CLI), lmstudio-js and lmstudio-python (the SDKs), a bug tracker and the docs. None of them holds the desktop app.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "0dbf989544d7ebff5cfdd806f7b84de8eb6e911a1908e2dcac00353ec435cf08",
+                "establishes": [
+                  "source"
+                ]
               }
             ],
-            "bucket": "closed",
+            "bucket": "open-ish",
             "components_parts": [
               {
                 "key": "license",
@@ -144120,7 +144264,8 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "closed"
+                    "value": "partial",
+                    "detail": "the MLX engine the Mac app bundles is published under MIT, and the desktop app and the rest of its runtime are not"
                   }
                 ]
               },
@@ -144145,11 +144290,12 @@
                 ]
               },
               {
-                "key": "core-engine",
+                "key": "mlx-engine",
                 "context": true,
                 "parts": [
                   {
-                    "value": "closed"
+                    "value": "MIT",
+                    "detail": "LM Studio's Apple MLX inference engine, bundled with the Mac app since version 0.3.4"
                   }
                 ]
               }
@@ -144216,7 +144362,7 @@
           "freshness": {
             "date": "2026-09-29",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-12-11",
+            "latest_axis_confirmation": "2026-12-13",
             "unconfirmed_axes": [
               "adoption"
             ],
@@ -147972,19 +148118,19 @@
           "type": "software",
           "description": "Amazon Q Developer is an AWS coding assistant with an agent mode that implements features, fixes bugs, writes tests and transforms code across a codebase. It is delivered as a managed service through IDE plugins, a command-line client and the AWS console, with a free tier and a paid Pro tier.",
           "openness": {
-            "score": 2,
-            "class": "source_available",
-            "components": "source:partial(the Amazon Q Developer CLI is public and receives only critical security fixes; the IDE plugins and the service are closed);license:proprietary(AWS managed service)+MIT(Amazon Q Developer CLI, dual-licensed with Apache-2.0);self-host:no",
+            "score": 1,
+            "class": "closed",
+            "components": "source:closed(the service and its IDE plugins are closed, and the open Amazon Q Developer CLI has been superseded by the closed-source Kiro CLI);license:proprietary(AWS managed service);self-host:no;prior-cli:MIT and Apache-2.0(the Amazon Q Developer CLI stays public but receives only critical security fixes and has been superseded by the closed-source Kiro CLI, so its license does not govern)",
             "confidence": "high",
-            "note": "Amazon Q Developer is an AWS managed service delivered through IDE plugins and the console, with no source or self-hosted build for the service. Its command-line client is published under MIT and Apache-2.0, but AWS now gives it only critical security fixes and points users to the closed-source Kiro CLI. An open client in front of a closed service makes the product source-available rather than closed.",
-            "last_verified": "2026-12-11",
+            "note": "Amazon Q Developer is an AWS managed service delivered through IDE plugins and the console, with no published source and no self-hosted build. Its older command-line client is still on GitHub under MIT and Apache-2.0, but it receives only critical security fixes and AWS has replaced it with the closed-source Kiro CLI, so that client no longer describes the product.",
+            "last_verified": "2026-12-13",
             "sources": [
               {
                 "url": "https://aws.amazon.com/q/developer/",
-                "shows": "AWS product page: \"Amazon Q Developer is available for use in your code editor. Download a plugin or extension below\" and a paid tier beside the \"Amazon Q Developer Free Tier\"; no source and no self-host path for the service.",
-                "accessed": "2026-12-11",
+                "shows": "AWS product page: \"Amazon Q Developer is available for use in your code editor. Download a plugin or extension below\" and get started on the \"Amazon Q Developer Free Tier\". An end-of-support notice says \"On April 30, 2027, AWS will discontinue support for Amazon Q Developer IDE plugins.\" No source and no self-host path for the service.",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "d5c4f3fcdd661adc43e4683bed82250a4a28e4593832b371bb114d40b473ba43",
+                "content_sha256": "25cba64a5501be42068e0c1ea3758d14a298b53cfb74f2a7ea355d66d5767c08",
                 "establishes": [
                   "source",
                   "license",
@@ -147994,34 +148140,27 @@
               {
                 "url": "https://raw.githubusercontent.com/aws/amazon-q-developer-cli/main/README.md",
                 "shows": "CLI README: \"This open source project is no longer being actively maintained and will only receive critical security fixes.\" It names \"Kiro CLI\" as \"a closed-source product\", and says \"This repo is dual licensed under MIT and Apache 2.0 licenses.\"",
-                "accessed": "2026-12-11",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "c7ea66adfb406877d512ad4c9a63c887f77e38239e9b29675fef64df40475b08",
-                "establishes": [
-                  "source",
-                  "license"
-                ]
+                "content_sha256": "c7ea66adfb406877d512ad4c9a63c887f77e38239e9b29675fef64df40475b08"
               },
               {
                 "url": "https://raw.githubusercontent.com/aws/amazon-q-developer-cli/main/LICENSE.MIT",
                 "shows": "The CLI's MIT license: \"MIT License\" and \"Copyright (c) 2024 Amazon.com, Inc. or its affiliates.\"",
-                "accessed": "2026-12-11",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "2b96c4c28ee2d49ba1b87f0bf8b2a92b098ef2b1ff8fe69e5f5426a9c14daaaa",
-                "establishes": [
-                  "license"
-                ]
+                "content_sha256": "2b96c4c28ee2d49ba1b87f0bf8b2a92b098ef2b1ff8fe69e5f5426a9c14daaaa"
               }
             ],
-            "bucket": "open-ish",
+            "bucket": "closed",
             "components_parts": [
               {
                 "key": "source",
                 "context": false,
                 "parts": [
                   {
-                    "value": "partial",
-                    "detail": "the Amazon Q Developer CLI is public and receives only critical security fixes; the IDE plugins and the service are closed"
+                    "value": "closed",
+                    "detail": "the service and its IDE plugins are closed, and the open Amazon Q Developer CLI has been superseded by the closed-source Kiro CLI"
                   }
                 ]
               },
@@ -148032,10 +148171,6 @@
                   {
                     "value": "proprietary",
                     "detail": "AWS managed service"
-                  },
-                  {
-                    "value": "MIT",
-                    "detail": "Amazon Q Developer CLI, dual-licensed with Apache-2.0"
                   }
                 ]
               },
@@ -148045,6 +148180,16 @@
                 "parts": [
                   {
                     "value": "no"
+                  }
+                ]
+              },
+              {
+                "key": "prior-cli",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "MIT and Apache-2.0",
+                    "detail": "the Amazon Q Developer CLI stays public but receives only critical security fixes and has been superseded by the closed-source Kiro CLI, so its license does not govern"
                   }
                 ]
               }
@@ -148093,7 +148238,7 @@
           "freshness": {
             "date": "2026-09-29",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-13"
           }
         },
         {
@@ -148228,7 +148373,7 @@
               {
                 "axis": "openness",
                 "since": "2026-09-29",
-                "reason": "github.com/features/copilot, the only page that established closed source and no self-hosting, was re-read on 2026-12-12 through the fetch-sources workflow. It lists pricing plans but says nothing about a source release or self-hosting, and the terms page names only the governing agreements. The MIT-licensed Copilot Chat extension, noted on github-copilot, bears on this product's source component too. Settling it needs a first-party statement on the source and self-hosting, and a reading of whether the open extension changes the source component."
+                "reason": "The reading of the open extension is made, and the record stays closed under R-2026-12-13-h. VS Code's MIT Copilot extension still carries the Local agent harness, but that harness is deprecated, hidden unless experimental settings turn it on, and due for removal in February 2027. Agent sessions default to the Copilot harness, which runs on the Copilot SDK, the engine behind the proprietary Copilot CLI, and cloud sessions run the Copilot runtime. What still blocks a date is the citation: the only cited source for closed source, the proprietary license and no self-hosting is github.com/features/copilot, and re-read on 2026-12-13 through the fetch-sources workflow it says nothing about any of them. Settling it needs a first-party source that establishes the source, license and self-hosting reading."
               }
             ]
           },
@@ -154708,17 +154853,17 @@
           "type": "software",
           "description": "Python library that puts Claude Code's agent loop inside an application. It starts the Claude Code command-line binary as a subprocess and exposes its built-in file, shell and search tools, permission controls, sessions, hooks and subagents through Python calls, with custom tools written as Python functions served as in-process MCP servers. Anthropic publishes the wrapper and bundles the Claude Code binary in each platform wheel.",
           "openness": {
-            "score": 2,
-            "class": "source_available",
-            "components": "license:MIT(Python SDK wrapper)+Proprietary(bundled Claude Code CLI, all rights reserved under Anthropic's Commercial Terms of Service);source:partial(the Python wrapper is public; the Claude Code binary that runs the agent loop is bundled in every platform wheel and its source is not published)",
+            "score": 1,
+            "class": "closed",
+            "components": "license:MIT(Python SDK wrapper)+Proprietary(bundled Claude Code CLI, all rights reserved under Anthropic's Commercial Terms of Service);source:closed(the Python wrapper is public, but the Claude Code binary that runs the agent loop is bundled in every platform wheel and its source is not published)",
             "confidence": "high",
-            "note": "The Python wrapper is MIT licensed, but it cannot run without the Claude Code binary it bundles, and that binary is closed and licensed under Anthropic's Commercial Terms of Service. Anthropic's documentation says those terms govern use of the SDK as a whole, so the open part is the interface to the agent rather than the agent.",
-            "last_verified": "2026-10-07",
+            "note": "The Python SDK is MIT licensed, but it is a wrapper around the Claude Code binary it bundles, and that binary, which runs the agent, is closed and licensed under Anthropic's Commercial Terms of Service. Anthropic's documentation says those terms govern use of the SDK as a whole. The open part is the interface to the agent, and no source of the agent itself is published.",
+            "last_verified": "2026-12-13",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/anthropics/claude-agent-sdk-python/main/LICENSE",
                 "shows": "The repository LICENSE is the MIT text: \"MIT License\" and \"Copyright (c) 2025 Anthropic, PBC\".",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "cebdde8a8fb9ee59e5eaaed19578bf8085aa7047562259c31f38f225c26f6812",
                 "establishes": [
@@ -154728,7 +154873,7 @@
               {
                 "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md",
                 "shows": "The Claude Code LICENSE.md is a bare notice: \"© Anthropic PBC. All rights reserved. Use is subject to Anthropic's [Commercial Terms of Service]\".",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "728158fd1037143fad6907e8fa34804177e598b7326519503fe83cafdef849e6",
                 "establishes": [
@@ -154738,9 +154883,9 @@
               {
                 "url": "https://code.claude.com/docs/en/agent-sdk/overview",
                 "shows": "The overview describes the Agent SDK as \"A library that runs the Claude Code binary\" and says \"Use of the Claude Agent SDK is governed by Anthropic's Commercial Terms of Service\", except where a component's own LICENSE file says otherwise.",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "302fee790082d8a34acedc3041f61e993c161bfaca51d85545c3c62243d3d81b",
+                "content_sha256": "618afb9ff00b7548e34f186c9b8ef891ad3a17062c554b767df5cc9baa72192a",
                 "establishes": [
                   "license",
                   "source"
@@ -154749,45 +154894,36 @@
               {
                 "url": "https://raw.githubusercontent.com/anthropics/claude-agent-sdk-python/main/README.md",
                 "shows": "The README says \"The Claude Code CLI is automatically bundled with the package - no separate installation required! The SDK will use the bundled CLI by default.\"",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "c38a933bf8fef26316ea38635989b254e69a26d21d80b96bf5731cba4e88bcc6",
-                "establishes": [
-                  "source"
-                ]
+                "content_sha256": "bcfd3fc77289f9cb17db7842a21ff2f0d93004a1b510b4666d4680150579a0a4"
               },
               {
                 "url": "https://raw.githubusercontent.com/anthropics/claude-agent-sdk-python/main/scripts/download_cli.py",
                 "shows": "The wheel build script's docstring reads \"Download Claude Code CLI binary for bundling in wheel\", fetched \"using the official install script and place it in the package directory.\"",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "1163d627cafb9468df492e34c47ca67152a1317da7cd55b04ee0b85ca5bee4f4",
-                "establishes": [
-                  "source"
-                ]
+                "content_sha256": "cb54bbf75473ce44efc2e5fed80b64aded5d394df3a9774393e18415dfd500ae"
               },
               {
                 "url": "https://raw.githubusercontent.com/anthropics/claude-agent-sdk-python/main/src/claude_agent_sdk/_internal/transport/subprocess_cli.py",
                 "shows": "The transport looks for the bundled CLI, then a claude binary on PATH, and otherwise raises CLINotFoundError: \"Claude Code not found.\"",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "23c0b35acfcff5426255f1f17433e66fc7f8f6d5b8f339e93e085233c569e11c",
-                "establishes": [
-                  "source"
-                ]
+                "content_sha256": "7a96602db207c080796c86c0f5764aa363867aedb5e392810809db33d5c94444"
               },
               {
                 "url": "https://pypi.org/pypi/claude-agent-sdk/json",
-                "shows": "claude-agent-sdk 0.2.164 ships five platform wheels of roughly 97 to 110 MB each beside a 365 KB sdist, the size difference being the bundled Claude Code binary.",
-                "accessed": "2026-10-07",
+                "shows": "claude-agent-sdk 0.2.193 ships five platform wheels of roughly 141 to 151 MB each beside a 432 KB sdist, the size difference being the bundled Claude Code binary.",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "00a3c16b3ebec81fb7997c4b393ee398c714eb1ad0bfd0eb12684d8d1354875f",
+                "content_sha256": "46ad95ea66523f9c511e08c30257a5c0238e3aa78d46f97bb347579336229e06",
                 "establishes": [
                   "source"
                 ]
               }
             ],
-            "bucket": "open-ish",
+            "bucket": "closed",
             "components_parts": [
               {
                 "key": "license",
@@ -154808,8 +154944,8 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "partial",
-                    "detail": "the Python wrapper is public; the Claude Code binary that runs the agent loop is bundled in every platform wheel and its source is not published"
+                    "value": "closed",
+                    "detail": "the Python wrapper is public, but the Claude Code binary that runs the agent loop is bundled in every platform wheel and its source is not published"
                   }
                 ]
               }
@@ -154878,7 +155014,7 @@
           "freshness": {
             "date": "2026-10-07",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-04"
+            "latest_axis_confirmation": "2026-12-13"
           }
         },
         {
@@ -161733,16 +161869,16 @@
           "type": "software",
           "description": "Managed authentication and tool-calling for agents: Pipedream runs the OAuth flow, stores and refreshes the tokens, and injects them per user on every request across roughly 3,000 APIs and 10,000 prebuilt tools.",
           "openness": {
-            "score": 1,
-            "class": "closed",
-            "components": "license:Proprietary(API-only);source:closed(no self-hostable runtime; tool definitions are published, the platform is not);managed:cloud SaaS with API keys, hosted runtime, per-user credential storage, usage-based pricing",
+            "score": 2,
+            "class": "source_available",
+            "components": "license:Proprietary(API-only);source:partial(the integration components, the actions and triggers Connect serves as tools, are published, and the managed runtime, credential store and proxy are not);managed:cloud SaaS with API keys, hosted runtime, per-user credential storage, usage-based pricing;repository-license:Pipedream Source Available License 1.0(covers the published repository and bars any commercial use, including a competing hosted service)",
             "confidence": "high",
-            "note": "Closed platform. The tool definitions are on GitHub - \"All on GitHub - extend any tool or write your own\" - and the runtime, the credential vault and the proxy that make it a product are not.",
+            "note": "Pipedream publishes the code of the actions and triggers that Connect serves as tools, under its own source-available license that bars commercial use. The managed runtime that runs them, the credential vault and the proxy are not published, so only part of what makes it a product is public.",
             "last_verified": "2026-12-13",
             "sources": [
               {
                 "url": "https://pipedream.com/connect",
-                "shows": "The product page: \"Requests run in Pipedream's managed runtime - no OAuth apps to register, nothing to host or scale\", with the MCP endpoint at https://remote.mcp.pipedream.net. No self-hosting option is offered.",
+                "shows": "The product page: \"Every integration ships with tools from Pipedream's public registry: actions that write to APIs, and triggers that stream events to your app\", \"All on GitHub — extend any tool or write your own\", and \"Requests run in Pipedream's managed runtime — no OAuth apps to register, nothing to host or scale\". No self-hosting option is offered.",
                 "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "838faefb330e25c1e096fb20a24492d91467d7a01ae143f440f0b6312efe392b",
@@ -161751,9 +161887,26 @@
                   "source",
                   "core-gated"
                 ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/PipedreamHQ/pipedream/master/README.md",
+                "shows": "The repository README lists \"The code for all pre-built integration components\" among its contents and says \"You can find the code for all pre-built actions in the components directory\". The runtime that executes them is not in it.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "0f45acae13c2d06b064b51cf35232d39c05af0bb72276ae6b94e0a2f8a58af4d",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/PipedreamHQ/pipedream/master/LICENSE",
+                "shows": "The repository license is the \"Pipedream Source Available License Version 1.0\", whose \"Excluded Purpose\" is \"any commercial use of the software including, but not limited to, making available any software-as-a-service\" that competes with Pipedream.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "11b1eba041be5616d871e055d220282b9b0263b05bad10a0198bb043cef3cd9e"
               }
             ],
-            "bucket": "closed",
+            "bucket": "open-ish",
             "components_parts": [
               {
                 "key": "license",
@@ -161770,8 +161923,8 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "closed",
-                    "detail": "no self-hostable runtime; tool definitions are published, the platform is not"
+                    "value": "partial",
+                    "detail": "the integration components, the actions and triggers Connect serves as tools, are published, and the managed runtime, credential store and proxy are not"
                   }
                 ]
               },
@@ -161783,6 +161936,16 @@
                     "value": "cloud SaaS with API keys",
                     "detail": "hosted runtime, per-user credential storage, usage-based pricing",
                     "raw": "cloud SaaS with API keys, hosted runtime, per-user credential storage, usage-based pricing"
+                  }
+                ]
+              },
+              {
+                "key": "repository-license",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "Pipedream Source Available License 1.0",
+                    "detail": "covers the published repository and bars any commercial use, including a competing hosted service"
                   }
                 ]
               }
@@ -171106,17 +171269,17 @@
           "type": "software",
           "description": "Documentation retrieval service that supplies agents and coding assistants with current, version-correct library documentation and code examples, addressed over a hosted MCP endpoint or a CLI. The MCP server, CLI and SDK are published; the API backend, parsing engine and crawling engine that produce the index are not.",
           "openness": {
-            "score": 2,
-            "class": "source_available",
-            "components": "license:MIT(OSI, over the published MCP server, CLI and SDK);source:partial(the API backend, parsing engine and crawling engine are private and not in the repository);core-gated:gated(the index the product exists to serve is produced by components that are not published)",
+            "score": 1,
+            "class": "closed",
+            "components": "license:MIT(OSI, over the published MCP server, CLI and SDK);source:closed(the API backend, parsing engine and crawling engine are private, and the repository holds the MCP server, CLI and SDK clients);core-gated:gated(the index the product exists to serve is produced by components that are not published)",
             "confidence": "high",
-            "note": "Context7's MIT license covers only the client: the MCP server, CLI and SDK. The API backend, parsing engine and crawling engine that build and serve the documentation index are private and reachable only through a hosted endpoint with an API key, so an open license over the client does not make the engine open source.",
-            "last_verified": "2026-12-12",
+            "note": "Context7's MIT license covers only its clients: the MCP server, CLI and SDK. The API backend, parsing engine and crawling engine that build and serve the documentation index are private and reached only through a hosted endpoint with an API key, so none of the engine's source is published.",
+            "last_verified": "2026-12-13",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/upstash/context7/master/README.md",
                 "shows": "README, numbered note: 'This repository hosts the MCP server's source code. The supporting components - API backend, parsing engine, and crawling engine - are private and not part of this repository.' Setup instructions point at the hosted server URL https://mcp.context7.com/mcp with an API key passed as a bearer token.",
-                "accessed": "2026-12-12",
+                "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "a23306f5d9a04eb8588b619071a418d901f27549ace077ecbb28f21161a46912",
                 "establishes": [
@@ -171127,7 +171290,7 @@
               {
                 "url": "https://raw.githubusercontent.com/upstash/context7/master/LICENSE",
                 "shows": "LICENSE body is the MIT License text, covering what this repository publishes.",
-                "accessed": "2026-12-12",
+                "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "85cfb556dc2b22b55d2565674fcdaac82f3f2f6b7a928d27003132721bb6736c",
                 "establishes": [
@@ -171141,12 +171304,11 @@
                 "http_status": 200,
                 "content_sha256": "19d1dfbc49dea83147944b1352261dbdcda01c089dab2ab9a6cb0e70e9bb0777",
                 "establishes": [
-                  "license",
-                  "source"
+                  "license"
                 ]
               }
             ],
-            "bucket": "open-ish",
+            "bucket": "closed",
             "components_parts": [
               {
                 "key": "license",
@@ -171163,8 +171325,8 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "partial",
-                    "detail": "the API backend, parsing engine and crawling engine are private and not in the repository"
+                    "value": "closed",
+                    "detail": "the API backend, parsing engine and crawling engine are private, and the repository holds the MCP server, CLI and SDK clients"
                   }
                 ]
               },
@@ -171225,7 +171387,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-12"
+            "latest_axis_confirmation": "2026-12-13"
           }
         },
         {
@@ -188429,17 +188591,17 @@
           "type": "software",
           "description": "AI and application observability platform from the Pydantic team, built on OpenTelemetry, providing agent and LLM tracing, prompt management with versioning and rollout, live evaluations, datasets and experiments, and SQL querying over recorded traces, metrics and logs. The Python, TypeScript and Rust SDKs are open source and can export to any OpenTelemetry-compatible backend; the Logfire platform itself - the UI and the server that records and displays the data - is closed source, with self-hosting available only under a purchased enterprise license.",
           "openness": {
-            "score": 2,
-            "class": "source_available",
-            "components": "license:MIT(covers the Python/TypeScript/Rust SDKs and documentation in this repository only);source:partial(the SDK is published; the server application that records and displays the data (the actual Logfire platform) is not in this repository or any public one);backend:commercial(hosted Logfire Cloud platform, with self-host offered only under a purchased enterprise license)",
+            "score": 1,
+            "class": "closed",
+            "components": "license:MIT(covers the Python/TypeScript/Rust SDKs and documentation in this repository only);source:closed(the server application and UI that record and display the data are closed source, and only the SDKs and the deployment chart are published);backend:commercial(hosted Logfire Cloud platform, with self-host offered only under a purchased enterprise license)",
             "confidence": "high",
-            "note": "Logfire's SDK is a genuine, standalone MIT package that exports OpenTelemetry data to any compatible backend, but the platform that records and displays it, the UI and server, is closed source, and self-hosting it requires a purchased enterprise license.",
-            "last_verified": "2026-12-11",
+            "note": "Logfire's SDKs are standalone MIT packages that export OpenTelemetry data to any compatible backend. The platform that records and displays the data, its UI and server, is closed source. Self-hosting it means an Enterprise plan and access to private container images, deployed with a public Helm chart.",
+            "last_verified": "2026-12-13",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/pydantic/logfire/main/README.md",
                 "shows": "\"This repo contains the Python SDK for `logfire` and documentation; the server application for recording and displaying data is closed source.\" Under \"Logfire Open-Source and Closed-Source Boundaries\" the SDKs \"are open source\", while \"The Logfire platform (the UI and backend) is closed source. You can self-host it by purchasing an\" enterprise license.",
-                "accessed": "2026-12-11",
+                "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "9f0117dfc61e8f0eca232ef63d19ab9a497fdc2f74f77018361d9f60aee36fdb",
                 "establishes": [
@@ -188450,15 +188612,25 @@
               {
                 "url": "https://raw.githubusercontent.com/pydantic/logfire/main/LICENSE",
                 "shows": "MIT License text, Copyright Pydantic Services inc., covering the contents of this repository (the SDK and docs).",
-                "accessed": "2026-12-11",
+                "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "035507b8a1e787a16c7f138f092557a30a8ee9cc9cef6e84d11546ee3b9a45cd",
                 "establishes": [
                   "license"
                 ]
+              },
+              {
+                "url": "https://pydantic.dev/docs/logfire/deploy/self-hosted-deployment/overview/",
+                "shows": "The self-hosting overview says \"Self-hosted Logfire is included in the Enterprise plan\" and tells readers to \"Contact sales@pydantic.dev for access to the private container images and commercial terms.\" What is public is the Helm chart that deploys those images.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "9f8a2fc740b7ec1bd07477a374fc1a4df201f6a0366d408b975d3a6aa6334f2f",
+                "establishes": [
+                  "source"
+                ]
               }
             ],
-            "bucket": "open-ish",
+            "bucket": "closed",
             "components_parts": [
               {
                 "key": "license",
@@ -188475,8 +188647,8 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "partial",
-                    "detail": "the SDK is published; the server application that records and displays the data (the actual Logfire platform) is not in this repository or any public one"
+                    "value": "closed",
+                    "detail": "the server application and UI that record and display the data are closed source, and only the SDKs and the deployment chart are published"
                   }
                 ]
               },
@@ -188568,7 +188740,7 @@
           "freshness": {
             "date": "2026-10-07",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-12-11",
+            "latest_axis_confirmation": "2026-12-13",
             "unconfirmed_axes": [
               "adoption"
             ],
@@ -222310,39 +222482,33 @@
           "type": "software",
           "description": "Boots a full Node.js dev environment inside the browser tab as WebAssembly, running native npm, pnpm and yarn with a filesystem, terminal and dev server and no remote VM. StackBlitz builds and hosts it, and distributes the client as the `@webcontainer/api` npm package. SvelteKit, Astro, Scrimba, egghead.io and Xata embed it for in-browser coding experiences.",
           "openness": {
-            "score": 2,
-            "class": "source_available",
-            "components": "source:partial;public-repo:webcontainer-core is MIT but issue-tracker only (no runtime source);actual-runtime:proprietary(StackBlitz);license-terms:Proprietary, free for prototypes and proofs of concept, commercial license required for for-profit production use;distribution:@webcontainer/api npm (proprietary binary)",
+            "score": 1,
+            "class": "closed",
+            "components": "source:closed(the WebContainer runtime is not published, webcontainer-core is an issue tracker and @webcontainer/api a client that loads the runtime from StackBlitz);public-repo:webcontainer-core is MIT but issue-tracker only (no runtime source);actual-runtime:proprietary(StackBlitz);license-terms:Proprietary, free for prototypes and proofs of concept, commercial license required for for-profit production use;distribution:@webcontainer/api npm (proprietary binary)",
             "confidence": "high",
-            "note": "WebContainers' MIT-licensed public repository is only an issue tracker; the runtime itself has no public source and is licensed separately by StackBlitz. Production use in a commercial, for-profit setting requires a paid license, while prototypes and proofs of concept do not, keeping the product source-available rather than open despite the MIT label on the repository people find first.",
-            "last_verified": "2026-09-29",
+            "note": "The WebContainers runtime, the in-browser engine StackBlitz licenses, has no published source. The MIT-licensed webcontainer-core repository is an issue tracker, and the @webcontainer/api package is a client that loads the runtime from StackBlitz. StackBlitz's terms bar reverse engineering, and production use in a commercial, for-profit setting needs a paid license, while prototypes and proofs of concept do not.",
+            "last_verified": "2026-12-13",
             "sources": [
               {
                 "url": "https://github.com/stackblitz/webcontainer-core",
                 "shows": "MIT repo is a central hub for issues/bug reports, not the runtime implementation",
                 "accessed": "2026-08-13",
                 "http_status": 200,
-                "content_sha256": "ce5ff93731e216464b087350af07f7dd155ce5e4b8ae9188f88dedc7d5c14518",
-                "establishes": [
-                  "source"
-                ]
+                "content_sha256": "ce5ff93731e216464b087350af07f7dd155ce5e4b8ae9188f88dedc7d5c14518"
               },
               {
                 "url": "https://registry.npmjs.org/@webcontainer/api",
-                "shows": "@webcontainer/api is the published client package for the runtime, pointing back at stackblitz/webcontainer-core; the package manifest carries MIT while the runtime it calls is a StackBlitz-hosted service",
-                "accessed": "2026-08-13",
+                "shows": "The registry entry describes @webcontainer/api as the \"WebContainer Public API\", licensed \"MIT\", with its repository at stackblitz/webcontainer-core. It is the client package, not the runtime.",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "d14b05851da03cc3ae27e09ec5143439740b9debb99d09233e1f903faf9fd366",
-                "establishes": [
-                  "source"
-                ]
+                "content_sha256": "f4dda03fe59e19e6a6d40c12ff2deffa50275eb6d4e7d20048f9344408704e43"
               },
               {
                 "url": "https://webcontainers.io/enterprise",
                 "shows": "The commercial usage page says \"Licensing is required for\" production usage of the API in a commercial, for-profit setting, and \"Prototypes or POCs do not require a commercial license\".",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "40ef1df1874e3ea160f0facfcfca4e2179de739cbd7ac86efdfa00f6779b1d6d",
+                "content_sha256": "7aecf91ac1955106360014cd4d2f79918b8023f3cf105fd4a84405265a05c762",
                 "establishes": [
                   "license-terms"
                 ]
@@ -222350,29 +222516,38 @@
               {
                 "url": "https://raw.githubusercontent.com/stackblitz/webcontainer-core/main/README.md",
                 "shows": "The webcontainer-core README says the repository \"serves as a central hub for the GitHub issues and bug reports related to WebContainers\" and sends readers to webcontainers.io for documentation; it contains no runtime source or build instructions.",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "5d98ddd1c43360de3c745865ab9a1e39573d40439da026db1d8d9de8d90a3859",
-                "establishes": [
-                  "source"
-                ]
+                "content_sha256": "5d98ddd1c43360de3c745865ab9a1e39573d40439da026db1d8d9de8d90a3859"
               },
               {
                 "url": "https://raw.githubusercontent.com/stackblitz/webcontainer-core/main/LICENSE",
                 "shows": "The webcontainer-core LICENSE file is the \"MIT License\" with \"Copyright (c) 2021 StackBlitz\", covering only the issue-tracker repository.",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "ee305ecd38f422dc1738637ca15a40e875b7f68e0abcc28cff7fe36f337bebcf"
+              },
+              {
+                "url": "https://stackblitz.com/terms-of-service",
+                "shows": "StackBlitz's terms list \"the WebContainer API\" among its Services and say \"Use of the WebContainer API is subject to the license tiers, session limits, and other usage limits stated in the developer documentation\". Users may not \"reverse engineer, decompile, disassemble, or otherwise attempt to discover the source code\" of the Services.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "4b668a18eb31587c6ba158005ba07e622b781ef98c067f867eb3626141ef80e1",
+                "establishes": [
+                  "source",
+                  "license-terms"
+                ]
               }
             ],
-            "bucket": "open-ish",
+            "bucket": "closed",
             "components_parts": [
               {
                 "key": "source",
                 "context": false,
                 "parts": [
                   {
-                    "value": "partial"
+                    "value": "closed",
+                    "detail": "the WebContainer runtime is not published, webcontainer-core is an issue tracker and @webcontainer/api a client that loads the runtime from StackBlitz"
                   }
                 ]
               },
@@ -222483,7 +222658,7 @@
           "freshness": {
             "date": "2026-09-29",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-10-08"
+            "latest_axis_confirmation": "2026-12-13"
           }
         },
         {
@@ -230613,19 +230788,19 @@
           "type": "software",
           "description": "Hosted platform at huggingface.co where any account holder publishes models, datasets and Spaces apps as Git repositories, versioned with commits, branches and tags. Full-text search indexes model and dataset cards, and an HTTP API with a published OpenAPI specification lets other tools list, create and download repositories by name. Hugging Face runs it with free public hosting and paid Team and Enterprise plans for private collaboration.",
           "openness": {
-            "score": 1,
-            "class": "closed",
-            "components": "license:proprietary(hosted service; server source not published);source:closed(hosted service; hub-docs publishes documentation only)",
+            "score": 2,
+            "class": "source_available",
+            "components": "license:proprietary(hosted service; server source not published);source:partial(the dataset viewer's backend is published under Apache-2.0, and the Hub's server and web frontend, the viewer's frontend included, are not);dataset-viewer:Apache-2.0(huggingface/dataset-viewer, the backend that serves the dataset viewer and its public API for every dataset on the Hub)",
             "confidence": "high",
-            "note": "The Hub is a service Hugging Face operates, and its server code is not published; the repository named after it holds documentation. The open libraries that talk to it are separate products and do not make the platform itself self-hostable.",
-            "last_verified": "2026-09-27",
+            "note": "The Hub is a service Hugging Face operates, and most of its code, the server and the web frontend among it, is not published. The backend behind the dataset viewer and its public API is open source under Apache-2.0, so one real part of the Hub is public. The open libraries that talk to the Hub are separate products and do not count toward it.",
+            "last_verified": "2026-12-13",
             "sources": [
               {
                 "url": "https://huggingface.co/terms-of-service",
                 "shows": "The terms list the \"Open-Source Libraries\" (Transformers, Datasets, Tokenizers) separately from the \"Hugging Face public Hub\" and \"Hugging Face private Hub\", both services operated by Hugging Face, Inc.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "b7d0516a2afd1afaec00ffb7e8c1bc774f24a881dba6510e00f59032467bfe70",
+                "content_sha256": "e73ecb1316ef5fce00141cbdd0f4ed533ec739638b597bc3f69a4f7090a86ccd",
                 "establishes": [
                   "license",
                   "source"
@@ -230634,12 +230809,36 @@
               {
                 "url": "https://raw.githubusercontent.com/huggingface/hub-docs/HEAD/README.md",
                 "shows": "\"This repository regroups documentation and information that is hosted on the Hugging Face website.\" The public repository is the Hub's documentation, not its server.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-13",
                 "http_status": 200,
                 "content_sha256": "9df305c16d03bd1eb2a87591ebe66d42f913835dbfae72245c320e08c4726bb8"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/huggingface/dataset-viewer/main/README.md",
+                "shows": "\"This repository is the backend that provides the dataset viewer with pre-computed data through an API, for all the datasets on the Hub. The frontend viewer component is not part of this repository and is not open-source, as the rest of the Hub.\"",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "5bfa98facbc7785a6f5788290b881501f4e3221b0006c1e76f03d7000aaa79bf",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/huggingface/dataset-viewer/main/LICENSE",
+                "shows": "The dataset-viewer LICENSE is the Apache License, Version 2.0.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+              },
+              {
+                "url": "https://api.github.com/repos/huggingface/dataset-viewer",
+                "shows": "Repository metadata: \"Backend that powers the dataset viewer on Hugging Face dataset pages through a public API.\", license Apache-2.0, not archived, pushed the day it was read.",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "0d31cd1c362d52881989a6272f9892e81566d9080f6c25db3eae918dce149efa"
               }
             ],
-            "bucket": "closed",
+            "bucket": "open-ish",
             "components_parts": [
               {
                 "key": "license",
@@ -230656,8 +230855,18 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "closed",
-                    "detail": "hosted service; hub-docs publishes documentation only"
+                    "value": "partial",
+                    "detail": "the dataset viewer's backend is published under Apache-2.0, and the Hub's server and web frontend, the viewer's frontend included, are not"
+                  }
+                ]
+              },
+              {
+                "key": "dataset-viewer",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "huggingface/dataset-viewer, the backend that serves the dataset viewer and its public API for every dataset on the Hub"
                   }
                 ]
               }
@@ -230740,7 +230949,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-27",
-            "basis": "verified"
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-13"
           },
           "version_note": "Scored as the hosted Hub. The huggingface_hub Python client is a separate entry in ML frameworks, and Spaces, the app-hosting surface, is a separate entry in deployment."
         },
