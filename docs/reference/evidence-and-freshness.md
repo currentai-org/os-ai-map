@@ -703,14 +703,14 @@ but never that it is the whole product". So a record is read this way only for `
 when two things hold (`source_claims.github_record_positions`):
 
 - **Its `shows` is a paraphrase of record fields and nothing else** (`source_claims.github_record_facts`):
-  every clause states the repository's name, visibility, state, license id, default branch,
-  language, homepage, star or fork count, size or last push. A `shows` with a quoted fragment (a
-  description is evidence about the content, which only the `shows` match can test), a sentence
-  about what the repository holds or what was left out of it, or a state recorded closed ("archived
-  true", "a fork of") keeps the `shows` match, exactly as before.
+  every clause states the repository's name (the one the URL names), visibility, state, license id,
+  default branch, language, homepage, star or fork count, size or last push. A `shows` with a
+  quoted fragment (a description is evidence about the content, which only the `shows` match can
+  test), a sentence about what the repository holds or what was left out of it, or a state recorded
+  closed ("archived true", "a fork of") keeps the `shows` match, exactly as before.
 - **Another digested source with content also establishes `source`.** A second repository record,
-  with its host spelled in any case, and the same repository's github.com root page show only that
-  a repository exists, so neither counts. A README, a file tree or another repository's page does.
+  with its host spelled in any case, and a repository's github.com root page show only that a
+  repository exists, so neither counts. A README, a file tree or a file in another repository does.
 
 A re-dated source keeps its `shows`, so the record must still show **every fact that `shows`
 states**: a star count, a last-push date or a license id that differs from the record abstains, and

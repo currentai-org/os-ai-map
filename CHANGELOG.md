@@ -23,7 +23,7 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   its daily-changing body never carries, when its `shows` paraphrases only record fields and another
   source with content also establishes `source`. It never confirms the repository is the whole
   product; every other record is read as before, and the platform producer reads the new `github`
-  check as changed until a later revision ports it.
+  check as changed until a later revision ports it
   ([#1196](https://github.com/currentai-org/os-ai-map/pull/1196)).
 - A machine lane for capability dates: the weekly re-verification re-dates a `feature_matrix` or
   `training_value` band when every cited source confirms and its peer is current, in dependency

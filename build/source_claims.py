@@ -128,17 +128,17 @@ def github_record_facts(shows: object) -> tuple[tuple[str, object], ...] | None:
     return tuple(facts)
 
 
-def _repo_surface(url: object, repo: str) -> bool:
-    """The URL is a bare repository record on GitHub's API, for any repository and with the host
-    spelled in any case, or the github.com root page of `repo` itself. Either shows only that a
-    repository exists, so neither can be the other source a record needs beside it."""
+def _repo_surface(url: object) -> bool:
+    """The URL is a bare repository record on GitHub's API or a repository's github.com root page,
+    for any repository and with the host spelled in any case or with a port. Either shows only that
+    a repository exists, so neither can be the other source a record needs beside it."""
     parts = urlsplit(str(url or ""))
-    host = parts.netloc.lower()
+    host = (parts.hostname or "").lower()
     path = parts.path.rstrip("/")
     if host == "api.github.com":
         return re.fullmatch(r"/repos/[^/]+/[^/]+", path) is not None
     if host in ("github.com", "www.github.com"):
-        return path.lower().removesuffix(".git") == "/" + repo.lower()
+        return re.fullmatch(r"/[^/]+/[^/]+", path) is not None
     return False
 
 
@@ -214,9 +214,9 @@ def github_record_positions(required: dict[str, str], sources: list) -> dict[int
     A repository record establishes that a public repository exists, not that it holds the whole
     product, so it never confirms `source` on its own. It is read for that claim only when its
     `shows` is a paraphrase of the record's own fields (`github_record_facts`), and when at least
-    one other digested source also establishes `source` that is neither a repository record nor
-    the github.com root page of the same repository (`_repo_surface`). Every other repository
-    record keeps the `shows` check. Whether a source establishes the dimension is
+    one other digested source also establishes `source` that is neither a repository record nor a
+    repository's github.com root page (`_repo_surface`). A `shows` that names a repository names
+    the one the URL does. Every other repository record keeps the `shows` check. Whether a source establishes the dimension is
     `source_dimensions`, as everywhere else here. Read by `reverify_product` and by the export
     alike, so a run and the producer are told the same thing about each source."""
     if GITHUB_RECORD_DIMENSION not in required:
@@ -229,10 +229,12 @@ def github_record_positions(required: dict[str, str], sources: list) -> dict[int
     for position, src in enumerate(sources):
         if not establishes_source(src) or (repo := github_repo(src.get("url"))) is None:
             continue
-        if github_record_facts(src.get("shows")) is None:
+        facts = github_record_facts(src.get("shows"))
+        if facts is None or any(name == "full_name" and str(value).lower() != repo.lower()
+                                for name, value in facts):
             continue
         if any(other != position and establishes_source(companion) and companion.get("content_sha256")
-               and not _repo_surface(companion.get("url"), repo)
+               and not _repo_surface(companion.get("url"))
                for other, companion in enumerate(sources)):
             positions[position] = repo
     return positions

@@ -1466,15 +1466,17 @@ def test_only_the_bare_repo_endpoint_is_a_repo_record(tmp_path, url):
 
 @pytest.mark.parametrize("companion", ["https://github.com/o/r", "https://github.com/O/R/", "https://github.com/o/r.git",
                                        "https://www.github.com/o/r", "https://API.github.com/repos/o/r",
-                                       "https://api.github.com/repos/other/repo"])
+                                       "https://api.github.com:443/repos/o/r", "https://api.github.com/repos/other/repo",
+                                       "https://github.com/o/r-sdk"])
 def test_a_repo_surface_is_not_the_source_a_record_needs_beside_it(tmp_path, companion):
-    """The same repository's root page, or any bare record however its host is spelled, shows only
-    that a repository exists, which is what the record already shows."""
+    """A repository's root page, or any bare record however its host is spelled, shows only that a
+    repository exists, which is what the record already shows."""
     claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=_REPO_SHOWS), _src(companion, "b" * 64, ["source"])])
     assert claims[0] == [{"dimension": "source", "check": "shows"}]
 
 
-@pytest.mark.parametrize("companion", ["https://github.com/o/r-sdk", "https://github.com/o/r/blob/main/README.md",
+@pytest.mark.parametrize("companion", ["https://github.com/o/r-sdk/blob/main/README.md",
+                                       "https://github.com/o/r/blob/main/README.md",
                                        "https://api.github.com/repos/o/r/git/trees/main?recursive=1",
                                        "https://raw.githubusercontent.com/o/r/main/README.md"])
 def test_a_page_with_content_or_another_repository_is_a_source_beside_the_record(tmp_path, companion):
@@ -1504,6 +1506,18 @@ def test_a_shows_that_is_not_a_paraphrase_of_record_fields_keeps_the_shows_check
     # And the verdict, if it were ever asked, abstains whichever way the record reads.
     assert _github(tmp_path, _repo_record(), shows=shows) == (reverify.ABSTAINS, "")
     assert _github(tmp_path, _repo_record(archived=True), shows=shows) == (reverify.ABSTAINS, "")
+
+
+@pytest.mark.parametrize("shows", ["Repository public, SDK/client", "Repo metadata for o/other - archived false"])
+def test_a_shows_naming_another_repository_keeps_the_shows_check(tmp_path, shows):
+    assert source_claims.github_record_facts(shows) is not None
+    claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=shows),
+                                    _src(_README_URL, "b" * 64, ["source"])])
+    assert claims[0] == [{"dimension": "source", "check": "shows"}]
+    # The name compares without case.
+    upper = _claims_for(tmp_path / "upper", [_src(_REPO_URL, "a" * 64, ["source"], shows="Repo metadata for O/R"),
+                                             _src(_README_URL, "b" * 64, ["source"])])
+    assert upper[0] == [{"dimension": "source", "check": "github", "repo": "o/r"}]
 
 
 def test_reverify_and_the_export_share_one_repo_endpoint_pattern():
