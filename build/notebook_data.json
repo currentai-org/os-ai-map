@@ -148281,14 +148281,10 @@
             "sources": [
               {
                 "url": "https://github.com/features/copilot",
-                "shows": "GitHub Copilot sold as a hosted proprietary product with agent mode and task assignment to agents, natively built into GitHub; no source distribution and no self-host option",
-                "accessed": "2026-08-13",
+                "shows": "GitHub's Copilot page, under \"Add cloud or local models\": \"Connect supported cloud model providers with your own API key, or run models locally with Ollama and Foundry Local\".",
+                "accessed": "2026-12-13",
                 "http_status": 200,
-                "content_sha256": "a4814618275d943fbc681e37525df776bb1869d59005b1c37c1c66fd5b057e55",
-                "establishes": [
-                  "source",
-                  "self-host"
-                ]
+                "content_sha256": "e48da17596623c05314e31236672feb0c1a7e8ddecbac3e598ee665964cbf8b8"
               },
               {
                 "url": "https://docs.github.com/en/copilot/get-started/plans",
@@ -148309,6 +148305,37 @@
                 "establishes": [
                   "license"
                 ]
+              },
+              {
+                "url": "https://code.visualstudio.com/docs/agents/run/agent-harnesses.md",
+                "shows": "VS Code's harness guide: \"Start with the Copilot harness\", which \"uses the Microsoft Copilot SDK\"; \"The Local harness is deprecated and will be removed by\" February 2027; and new Cloud sessions use \"a managed environment running the Copilot runtime\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "4acbab4c83d17182fd1126822c3e12b43fd2d66059418458c1f869528abb561e",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/github/copilot-sdk/main/README.md",
+                "shows": "The Copilot SDK README: \"The Microsoft Copilot SDK exposes the same engine behind Copilot CLI: a production-tested agent runtime you can invoke programmatically.\" It adds: \"With BYOK, you can use the SDK without GitHub authentication by configuring your own API keys from supported LLM providers.\"",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "6078f988c374e630058c977fea9c2f3f5211b18f415dd570c72bddce757023e5"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/github/copilot-cli/main/LICENSE.md",
+                "shows": "The \"GitHub Copilot CLI License\" grants a license \"to install and run copies of the GitHub Copilot CLI\", allows redistribution only if \"The Software is distributed only in unmodified form\", and grants no right to \"Modify, adapt, translate, or create derivative works of the Software\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "c694e2d9b3f3bb40704ca9bdc823dc90269999ab4c013dfd8a52c407046074b4"
+              },
+              {
+                "url": "https://docs.github.com/en/enterprise-server@3.23/copilot/copilot-on-ghes/about-copilot-on-ghes",
+                "shows": "GitHub Docs: \"Copilot features, such as Copilot Chat, are integrated into these platforms\", GitHub.com and GHE.com, and not into GitHub Enterprise Server. But \"you can configure Copilot CLI to work with GitHub Enterprise Server in disconnected or air-gapped environments, without connecting to GitHub's cloud platforms or requiring a Copilot license\".",
+                "accessed": "2026-12-13",
+                "http_status": 200,
+                "content_sha256": "c5f0a35358ba016e64d0fe7b1010b347d4d06f77575aa9e6d2bc97ac6de07992"
               }
             ],
             "bucket": "closed",
@@ -148416,7 +148443,7 @@
               {
                 "axis": "openness",
                 "since": "2026-09-29",
-                "reason": "Source is closed under R-2026-12-13-h: the Local agent harness in VS Code's MIT Copilot extension is deprecated, hidden unless experimental settings turn it on, and due to be removed by February 2027, while agent sessions default to the Copilot harness, which runs on the engine behind the proprietary Copilot CLI, and cloud sessions run the Copilot runtime. GitHub's Copilot plans page and its terms for additional products settle the license. What blocks a date is that no cited source establishes the source or self-hosting reading. The only one cited for them, github.com/features/copilot, says nothing about Copilot's source, and the nearest it comes to self-hosting is \"run models locally with Ollama and Foundry Local\", which does not say whether the agent then runs without the Copilot service. Settling it needs a first-party source for each."
+                "reason": "Cited first-party sources settle both the closed source, under R-2026-12-13-h, and the proprietary license. What blocks a date is self-hosting, which no cited source establishes. GitHub documents that Copilot CLI, whose engine runs Copilot's agent sessions, can be configured to work with GitHub Enterprise Server in disconnected or air-gapped environments, without connecting to GitHub's cloud platforms or requiring a Copilot license, once an administrator configures a model provider for the instance. The Copilot SDK, which runs the same engine, can also be used without GitHub authentication with the user's own API keys for supported model providers. Whether either makes this product self-hostable is the open question."
               }
             ]
           },
@@ -161259,7 +161286,7 @@
             "basis": "feature_matrix",
             "value": "a catalogue spanning more than 1,500 applications, with per-end-user OAuth, API keys and tokens stored and refreshed by the platform, and a hosted MCP endpoint per session",
             "confidence": "medium",
-            "note": "Composio supports many different systems, manages every credential itself rather than leaving that to the caller, and hosts execution end to end. A connector that holds the credentials or hosts the calls for a single service does less; Composio does both, across a catalog of many services.",
+            "note": "Composio supports many different systems, manages every credential itself rather than leaving that to the caller, and hosts execution end to end. A connector that does either for a single service does less.",
             "last_verified": "2026-09-17",
             "sources": [
               {
