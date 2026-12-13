@@ -777,11 +777,11 @@ maintainer then decided the three questions it left open:
   (R-2026-12-13-g).
   The VS Code Copilot extension runs agent mode locally, so `github-copilot-ide` and
   `github-copilot` are `partial`. An app that shows a hosted service in a web view is a client.
-- **Code the vendor no longer maintains counts only with credible evidence that it still
-  implements the current product** (R-2026-12-13-h). R-2026-11-08-l already rules out an archived
-  server release, which keeps `daytona-sandbox` closed. A superseded client counts for nothing
-  either: `amazon-q-developer` is `closed`, because its open CLI gets only security fixes and AWS
-  offers the closed Kiro CLI in its place (R-2026-12-13-e).
+- **Unmaintained code counts only with credible evidence that it still implements the current
+  product** (R-2026-12-13-h). R-2026-11-08-l already rules out an archived server release, which
+  keeps `daytona-sandbox` closed. An open client the vendor has replaced with a closed one counts
+  for nothing either: `amazon-q-developer` is `closed`, because its open CLI gets only security
+  fixes and AWS offers the closed Kiro CLI in its place (R-2026-12-13-e).
 
 ### A closed binary the product depends on: core, default build, or optional
 
