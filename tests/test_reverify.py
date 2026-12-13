@@ -846,6 +846,14 @@ def test_the_summary_counts_claim_checks_apart_from_distinct_sources():
     assert reverify.redated_sources(report["products"][0]) == {"u1", "u2"}
 
 
+def test_a_page_two_products_cite_is_one_source():
+    report = {"products": [
+        _report_product(slug="a", stamped=["openness"], unchanged=[["openness", "shared"]]),
+        _report_product(slug="b", stamped=["openness"], unchanged=[["openness", "shared"], ["openness", "u2"]]),
+    ]}
+    assert "2 product(s) re-dated, on 3 claim check(s) across 2 source(s)" in reverify.summary_markdown(report)
+
+
 def test_a_source_confirmed_on_a_held_axis_is_not_a_re_dated_source():
     held = _report_product(slug="a", unchanged=[["openness", "u1"]])
     assert reverify.redated_sources(held) == set()

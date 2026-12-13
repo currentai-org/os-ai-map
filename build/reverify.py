@@ -1216,9 +1216,9 @@ def outcome_counts(product: dict) -> dict[str, int]:
     """One product's claim checks by what the re-read found, from its entry in the report.
 
     Each count is of claim checks: one per claim a source is cited for, so a source that backs
-    three claims counts three times (`distinct_sources` counts it once). `unchanged` and
-    `verified` are the two ways a check confirms; `unresolved` is every check that did not
-    (drift, a refuted license, a transient fetch). `redated_unchanged` and
+    three claims counts three times (`redated_sources` counts it once, for re-dated checks).
+    `unchanged` and `verified` are the two ways a check confirms; `unresolved` is every check
+    that did not (drift, a refuted license, a transient fetch). `redated_unchanged` and
     `redated_verified` count the confirmed checks on an axis that was stamped, which are the
     ones the run rewrote. A check that confirmed on an axis another source held back was read
     and not re-dated.
@@ -1342,9 +1342,10 @@ def summary_markdown(report: dict, selection: str | None = None) -> str:
     total = {key: sum(counts[key] for _p, counts in per_product) for key in
              ("unchanged", "verified", "unresolved", "redated_unchanged", "redated_verified")}
     stamped = sum(1 for p, _counts in per_product if p["stamped"])
-    distinct = sum(len(redated_sources(p)) for p, _counts in per_product)
+    # Distinct across the run: a page two products cite is one source.
+    distinct = len(set().union(*(redated_sources(p) for p, _counts in per_product)))
     refuted = sum(len(p.get("refuted", [])) for p, _counts in per_product)
-    # The re-dated sources confirmed by a Hub or GitHub record's own fields, one part of
+    # The re-dated checks confirmed by a Hub or GitHub record's own fields, one part of
     # `redated_verified`, named apart so a reader can see how many dates rest on a record's state.
     by_record = sum(axis in p["stamped"] for p, _counts in per_product
                     for axis, _url in p.get("reconfirmed_by_record", []))
