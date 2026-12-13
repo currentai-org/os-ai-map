@@ -12,7 +12,8 @@ and `closed` source mean"):
 The maintainer made a corpus-wide check against the new text a condition of merging. This is that
 check. **No score changed with it.** The only score record edited alongside the ruling is
 `reducto`, whose self-hosting claim was wrong. It stays at 1/`closed`. Every move, conflict and
-question listed below waits on the maintainer.
+question listed below waits on the maintainer. The maintainer's decisions, and the moves made on
+them, are under "Maintainer decisions, 2026-12-13" at the end.
 
 ## Scope and method
 
@@ -101,7 +102,7 @@ earlier ruling gave it until the maintainer decides.
 |---|---|---|---|
 | R-2026-10-08-w | "A closed piece that is the product's core function makes it source_available, as with the Claude Agent SDK." | `claude-agent-sdk` | **Conflict.** The maintainer settled this record by name as `partial`, 2/`source_available`. Under the new `closed` text it is an MIT Python wrapper around the bundled, closed Claude Code binary, which is the agent: an API wrapper alone, which would make it `closed`. The maintainer decides whether R-2026-12-13-c replaces the ruling's first clause. `docs/reference/openness.md` keeps that clause as written. |
 | R-2026-11-12-i | Arcade's `arcade-mcp` "would be assessed as its own product; it does not raise the platform's score", and "A published SDK or framework is not the source of a managed authentication and execution service." | `arcade` | Answers question A for `arcade`, which stays `closed`. It is also the existing precedent for question A as a whole, and it points to "no". |
-| R-2026-11-08-l | "Open SDKs and an archived server release do not make the current service source-available." | `daytona-sandbox` | `daytona-sandbox` stays `closed`. Archived and superseded releases are ruled out, which narrows question C. |
+| R-2026-11-08-l | "Open SDKs and an archived server release do not make the current service source-available." | `daytona-sandbox` | `daytona-sandbox` stays `closed`. The ruling rules out "an archived server release", which narrows question C. |
 | R-2026-10-08-zc | "Record Amazon Q Developer's CLI as an open part." | `amazon-q-developer` | **Conflict.** The record stays `partial`. AWS no longer maintains the CLI, so a "no" to question C would point to `closed`, against this ruling. The maintainer decides. |
 
 ### Questions for the maintainer
@@ -170,7 +171,7 @@ developing.
   Braintrust's AI proxy, and Braintrust's documentation says "The AI proxy is open source". The
   same page marks the proxy deprecated: it "will no longer be regularly maintained", and hosted
   requests to `api.braintrust.dev/v1/proxy` "now route to the gateway", whose source is not among
-  Braintrust's public repositories. Braintrust still runs the standalone proxy at
+  Braintrust's public repositories (both pages of the organization's listing were read). Braintrust still runs the standalone proxy at
   `braintrustproxy.com/v1`, the only endpoint for temporary credentials. The proxy is a feature
   beside the product's core, so this row also depends on reading 2. If it counts, `braintrust`
   moves to `partial` whatever the answer to A.
@@ -464,7 +465,9 @@ All fetched 2026-12-13. `api.github.com` bodies came through the Actions route.
 | `https://raw.githubusercontent.com/huggingface/dataset-viewer/main/README.md` | 200 | `5bfa98facbc7785a6f5788290b881501f4e3221b0006c1e76f03d7000aaa79bf` | `huggingface-hub-platform`: the backend for every dataset page; the rest of the Hub is not open source |
 | `https://api.github.com/search/repositories?q=org:huggingface+inference&per_page=100` | 200 | `5b0d9b8dde7825684ebbf0364eb2c90d8348ae133fffc3a48611af89e756999a` | `hugging-face-inference-providers`: no published router |
 | `https://raw.githubusercontent.com/huggingface/responses.js/main/README.md` | 200 | `e0d9c7aa0f2175bbd3d8daf1ee9c06bad6e8b02ec17ca62da7bdb2021c1d70c7` | `hugging-face-inference-providers`: a translation-layer server, not claimed as the router |
-| `https://api.github.com/orgs/braintrustdata/repos?per_page=100` | 200 | `c93f37c807da20861e5556c4900202bd40e8636dd20a65953965493f2388ed8f` | `braintrust`: no gateway repository |
+| `https://api.github.com/orgs/braintrustdata/repos?per_page=100` | 200 | `c93f37c807da20861e5556c4900202bd40e8636dd20a65953965493f2388ed8f` | `braintrust`: page 1 of the listing, 100 repositories, no gateway repository (`gateway-demo` runs evals through the hosted gateway) |
+| `https://api.github.com/orgs/braintrustdata/repos?per_page=100&page=2` | 200 | `4a813233a794b7763a5c279ef4a2f1637e64a6b4de0917d21c67bd4bc96a0ee8` | `braintrust`: page 2, the last 11 repositories (plugins, CI actions, an eval library), no gateway repository |
+| `https://raw.githubusercontent.com/braintrustdata/gateway-demo/main/README.md` | 200 | `bef0a5a5a6df17400aca7bf7510a9b0bb2417e309db75f7e9911e7dda779f9db` | `braintrust`: `gateway-demo` is a "Small demo that runs Braintrust evals against multiple models through the Braintrust Gateway", a client |
 | `https://api.github.com/repos/braintrustdata/braintrust-proxy` | 200 | `b7a90c93cda707bc348c65f94dd3297b435897b01e2289f1204ef949b734bfb2` | `braintrust`: the proxy, MIT |
 | `https://raw.githubusercontent.com/braintrustdata/braintrust-proxy/main/README.md` | 200 | `bca4914df0782ff6e471820d733f5ff524aa9f4384a4ec2b01a7f9f85b19120a` | `braintrust`: "the underlying implementation" |
 | `https://docs.braintrust.dev/deploy/ai-proxy` | 200 | `6abde34f0f001b56e8ed3e8f224153da0e9a70f2f1860d0a221662a93bd03da5` | `braintrust`: the proxy is deprecated and hosted traffic routes to the gateway |
@@ -491,3 +494,72 @@ All fetched 2026-12-13. `api.github.com` bodies came through the Actions route.
 | `https://api.github.com/repos/reductoai/jean-wiki/contents/` | 200 | `271d9e0adcbb081662fca6f4c7efcc07ee6bc9fbf611cce8c70bf4d7e5e001d2` | `reducto`: a wiki |
 | `https://api.github.com/repos/reductoai/eotrs/contents/` | 200 | `cecb6d6533fc7526ac67d313a0717fbad9ed1c5ec4b80c15049a5cd32378d32a` | `reducto`: an EOT font library port |
 | `https://api.github.com/repos/reductoai/rd-tablebench/contents/` | 200 | `cff47004058f59ae44db38999d9f5788d8c59e74ff88fdec464bd1905b063f40` | `reducto`: a table-parsing benchmark |
+
+## Maintainer decisions, 2026-12-13
+
+The maintainer decided both conflicts and all three questions in a session on 2026-12-13, and
+approved applying the resulting moves subject to fresh product-level verification and review, with
+any category-stage move escalated. The rulings are in `docs/rulings/log.yaml`, and
+`docs/reference/openness.md` states the rules.
+
+| Ruling | Decides | In the maintainer's words |
+|---|---|---|
+| R-2026-12-13-d | `claude-agent-sdk`. Replaces R-2026-10-08-w, whose other two clauses it restates. | "Override the earlier partial-source ruling; classify as closed because the SDK wraps the proprietary agent." |
+| R-2026-12-13-e | `amazon-q-developer`. Replaces R-2026-10-08-zc, whose Azure and Meta AI clauses it restates. | "Classify the current product as closed; the superseded open CLI no longer governs." |
+| R-2026-12-13-f | Question A | "Do not count them toward the hosting product's openness merely because that product uses them." |
+| R-2026-12-13-g | Question B | "Count substantive functionality, such as local agent execution, but not thin remote-service interfaces." |
+| R-2026-12-13-h | Question C | "Count it only with credible evidence that it still implements the current product." |
+
+Each move below was re-read against the product's own sources, fetched on 2026-12-13. The score
+records carry those sources and their digests.
+
+| Product | Category | Move | Decided by |
+|---|---|---|---|
+| `webcontainers` | deployment | 2/source_available → 1/closed | R-2026-12-13-c |
+| `patronus-evaluation-platform` | evaluation_code | 2/source_available → 1/closed | R-2026-12-13-c |
+| `context7` | search_retrieval | 2/source_available → 1/closed | R-2026-12-13-c |
+| `logfire` | telemetry_observability | 2/source_available → 1/closed | R-2026-12-13-c |
+| `claude-agent-sdk` | orchestration_agents | 2/source_available → 1/closed | R-2026-12-13-d |
+| `amazon-q-developer` | orchestration_agents | 2/source_available → 1/closed | R-2026-12-13-e |
+| `predibase` | finetuning_code | 2/source_available → 1/closed | R-2026-12-13-f |
+| `pipedream` | agent_tools_connectors | 1/closed → 2/source_available | R-2026-12-13-c |
+| `lm-studio` | ui_api | 1/closed → 2/source_available | R-2026-12-13-c |
+| `huggingface-hub-platform` | model_hubs | 1/closed → 2/source_available | R-2026-12-13-c |
+| `github-copilot-ide` | ui_api | 1/closed → 2/source_available | R-2026-12-13-g |
+| `github-copilot` | orchestration_agents | 1/closed → 2/source_available | R-2026-12-13-g |
+
+No category's stage or gap set moved. The `amazon-q-developer` note listed under "Found and not
+changed" is rewritten with its move.
+
+**Not moved: `lumo`.** Question B listed it as a thin interface, from the record's reading of the
+iOS app. The fresh read found more. `lumo-desktop` (GPL-3.0, last pushed 2026-12-11) "gives it
+access to your computer and your tools": its connectors "let Lumo read and edit local files, run
+shell commands, and use Proton Mail, Luminance, and any MCP server", through a Rust core that holds
+the "tool registry, connectors, keychain, approval gate". The chat itself is the web app, loaded
+remotely. Running tools on the user's machine is more than a thin remote-service interface, so
+R-2026-12-13-g does not plainly make Lumo closed, and the record stays 2/source_available until the
+maintainer reads it.
+
+Left for a later pass:
+
+- **The Copilot pair may not stay `partial`.** VS Code's harness guide says the open Local harness
+  "is deprecated and will be removed by" February 2027, and the Copilot harness that replaces it
+  "uses the Microsoft Copilot SDK". That SDK's README says it "exposes the same engine behind
+  Copilot CLI", whose license allows only unmodified use, and its runtime ships as platform
+  artifacts the SDKs bundle or download. This read did not find that runtime's source. The same
+  guide calls the Local harness "VS Code's built-in proprietary agent harness", though its code is
+  in the MIT extension. Both records are held in `sources/verification_queue.yaml` and stay
+  undated.
+- **`chatbot-arena` (question C).** FastChat's README still says the Arena is powered by it, but it
+  has had no release since February 2024 and the record's own note says it is not the pipeline
+  that runs the platform today. Under R-2026-12-13-h that points to `closed`. It was not among the
+  approved moves and needs its own product-level read.
+- **`braintrust` (question C).** The AI proxy is deprecated, but its repository was pushed on
+  2026-12-13 and Braintrust still serves temporary credentials from the standalone proxy. It stays
+  `closed` until someone reads whether that is credible evidence the proxy still implements the
+  product.
+- **`patronus-evaluation-platform` has been retired.** docs.patronus.ai now reads "This
+  documentation is retired" and says the evaluation API, SDKs and evaluators "are all retired".
+  Retiring the record is a separate change.
+- **Amazon Q Developer's IDE plugins lose support on April 30, 2027**, by AWS's own notice on the
+  product page.
