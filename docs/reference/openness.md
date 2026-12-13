@@ -726,6 +726,52 @@ The cases it has settled:
   landmark model is a manual, optional download. **habitat** stays on MIT, because its CC
   BY-NC-SA task datasets are optional downloads with a CC BY 4.0 substitute in ReplicaCAD.
 
+### What `partial` and `closed` source mean
+
+Ruling R-2026-12-13-c defines two of the software ladder's three `source` values in
+`sources/rubrics/software.yaml`. The third, `public`, means the running product builds from the
+published repo.
+
+- **`partial`:** source implementing some substantive functionality of the evaluated product is
+  published, but the complete implementation is not.
+- **`closed`:** no source implementing the evaluated product's core functionality is published.
+  Client SDKs, API wrappers and deployment tooling alone do not qualify.
+
+Two kinds of product show where the line falls:
+
+- **API vendors that publish only client SDKs.** `linkup`, `tavily-search-api`, `reducto` and
+  most of the hosted search, document-conversion and evaluation APIs publish client libraries at
+  most. A client calls the product and implements none of it, so these are `closed`, 1/`closed`.
+  A repository's existence is not enough for `partial`.
+- **Closed software installed in the customer's cloud.** Northflank (`northflank-sandboxes`)
+  runs inside a customer VPC or on premises, LangSmith (`langsmith`) sells bring-your-own-cloud
+  and self-hosted deployments, and Linkup Enterprise is deployed in a customer's own cloud.
+  `reducto` is the same shape: Enterprise customers install it in their own cloud or on premises
+  from a Helm chart in Reducto's registry, which needs a login, and no source of the parsing
+  engine is published. All of them are `closed`. Whether a product can be self-hosted does not
+  decide `source`, because a deployment of closed software publishes nothing.
+
+So the question is what the published code does, not whether a repository exists or where the
+product runs. Published code that implements part of what the product does, such as a core
+library, a server component or an on-device runtime, makes a product `partial` even where the
+rest stays closed. `memori`, the example in the formula's `because`, publishes the core that
+stores and recalls memories, while the engine that extracts them runs only as Memori's hosted
+service. A repository whose code only calls, wraps or installs the product, or only tracks its
+issues, leaves it `closed`. The machine signal follows from this: a repository's presence on
+GitHub never settles `source`, because it cannot say what the code implements.
+
+The two definitions are written from opposite ends. `partial` asks for *substantive*
+functionality and `closed` for none of the *core* functionality, so a product that publishes
+code for a peripheral feature and nothing of its core is decided by reading what that code
+does. The regression check run with the ruling,
+[`docs/sweeps/2026-12-13-source-definitions-regression.md`](../sweeps/2026-12-13-source-definitions-regression.md),
+read every `partial` and `closed` record on the software ladder against these definitions. It
+lists the records they place differently from their recorded value, and three questions they
+leave open: whether a project the vendor releases separately counts as source of a hosted
+product that runs it, whether a complete end-user app is a client, and whether code the vendor
+has stopped developing counts. Those readings are the maintainer's, and until they are made the
+records keep their recorded values.
+
 ### A closed binary the product depends on: core, default build, or optional
 
 The rule above is about a published part whose license restricts it. A closed part is a different
@@ -734,9 +780,13 @@ use and nothing more. Recording it as a `license` part does not work, because a 
 over public source matches no rung on the software ladder. So it is read through `source` and
 `core_gated` instead, by what the closed piece does for the product:
 
-- **The closed piece is the product's core function → `source: partial`, 2/`source_available`.**
-  The published code is an interface to something you cannot read. `claude-agent-sdk` is the case:
-  its MIT Python wrapper cannot run without the bundled Claude Code binary, which is the agent.
+- **The closed piece is the product's core function → `source` is read by what the published code
+  implements.** Published code that does some of the product's substantive work beside the
+  closed core is `partial`, 2/`source_available`. Code that is only an interface to something you
+  cannot read is an API wrapper, which R-2026-12-13-c leaves `closed` (see "What `partial` and
+  `closed` source mean" above). `claude-agent-sdk` is that shape: its MIT Python wrapper cannot run
+  without the bundled Claude Code binary, which is the agent. Its record reads `partial` and is
+  listed in the 2026-12-13 regression check for the maintainer's decision.
 - **The default build requires a closed component, beside an open core → `core-gated: gated`,
   4/`open_core`.** The product's own code is open and does the work, but the install a user
   actually gets does not come from open source alone. `flashinfer` and `sglang` list NVIDIA's

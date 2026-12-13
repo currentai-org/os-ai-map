@@ -1,0 +1,366 @@
+# Software `source` definitions: corpus regression check, 2026-12-13
+
+Ruling R-2026-12-13-c rewrote two of the software ladder's `source` definitions
+(`sources/rubrics/software.yaml`; the reasoning is in `docs/reference/openness.md`, "What `partial`
+and `closed` source mean"):
+
+- **`partial`:** source implementing some substantive functionality of the evaluated product is
+  published, but the complete implementation is not.
+- **`closed`:** no source implementing the evaluated product's core functionality is published.
+  Client SDKs, API wrappers and deployment tooling alone do not qualify.
+
+The maintainer made a corpus-wide check against the new text a condition of merging. This is that
+check. **No score changed with it.** The only score record edited alongside the ruling is
+`reducto`, whose self-hosting claim was wrong. It stays at 1/`closed`. Every move listed below
+waits on the maintainer.
+
+## Scope and method
+
+Every category that scores software extends the shared ladder through
+`scoring_recipe: {extends: software}`, and no other recipe reads `source` with these values. That
+covers 799 products: 628 `public`, 25 `partial`, 145 `closed` and one unanswered (`atlas-data`,
+which a separate rung scores). Every `partial` record sits at 2/`source_available` and every
+`closed` record at 1/`closed`, so a move is always 2 → 1 or 1 → 2.
+
+Each `partial` and `closed` record was read in full: components and their details, the note, and
+the sources. Where the record left open what the published code does, the primary source was
+fetched on 2026-12-13 with `build.fetch_source`, through the Actions route for `api.github.com`. Those
+checks are listed under "Evidence fetched" with their digests. Six closed records were also checked
+for open components the record does not mention. That turned up three moves (`lm-studio`,
+`github-copilot-ide` and its agent-mode sibling `github-copilot`), so a reading from records alone
+can miss a published component.
+
+Three readings were applied throughout:
+
+1. **A client is anything that only calls, wraps, installs or tracks the product.** An SDK, a CLI
+   over the API, an MCP server in front of the hosted API, a Helm chart or Terraform installer, an
+   issue tracker or a cookbook leaves a product `closed`. Code that does part of the product's work
+   (a core library, a server component, an on-device runtime, a gateway, or an evaluation harness
+   the record treats as one of the product's components, like `vals-ai`'s Valkyrie) is
+   substantive. A project the record treats as separate from the product is question A.
+2. **`partial` and `closed` are read as one line.** `partial` asks for *substantive* functionality
+   and `closed` for none of the *core*. A product publishing code for a peripheral feature and
+   nothing of its core would fall between them. No record read here turned on that gap, so no row
+   below depends on it.
+3. **A third party's project never counts.** A sandbox built on Firecracker, Kata Containers or
+   gVisor that its vendor did not write publishes nothing of its own.
+
+## Summary
+
+| | records | unchanged | would move | open question |
+|---|---:|---:|---:|---:|
+| `partial`, 2/`source_available` | 25 | 17 | 7 to `closed` | 1 (A) |
+| `closed`, 1/`closed` | 145 | 131 | 4 to `partial` | 10 (A) |
+| **total** | **170** | **148** | **11** | **11** |
+
+### Would move under the new text
+
+| Product | Category | Recorded | Would move to | Why |
+|---|---|---|---|---|
+| `webcontainers` | deployment | partial, 2 | closed, 1 | The public repository is an issue tracker and the npm package is a client that loads StackBlitz's runtime. The runtime is not published. |
+| `patronus-evaluation-platform` | evaluation_code | partial, 2 | closed, 1 | `patronus-py` is the SDK for tracing, remote evaluators and experiment tracking against the hosted API. The record calls it "a client wiring to the hosted API, not the engine". Same shape as `braintrust` and `promptlayer`, both closed. |
+| `claude-agent-sdk` | orchestration_agents | partial, 2 | closed, 1 | An MIT Python wrapper around the bundled, closed Claude Code binary, which is the agent. An API wrapper alone. `docs/reference/openness.md` had settled it as `partial`, and this PR amends that bullet to point at the new definition. |
+| `apify` | search_retrieval | partial, 2 | closed, 1 | Crawlee is a scraping library users write Actors with, which the record calls "an adjacent library rather than the platform core". The platform does not run it as its engine, and the Actor runtime is not published. |
+| `context7` | search_retrieval | partial, 2 | closed, 1 | The MIT MCP server, CLI and SDK are clients. The API backend, parsing engine and crawling engine are private. |
+| `logfire` | telemetry_observability | partial, 2 | closed, 1 | The MIT SDK sends OpenTelemetry data to the platform, and the platform's server and UI are closed. Same shape as `datadog-llm-observability`, `braintrust` and `promptlayer`, all closed. |
+| `lumo` | ui_api | partial, 2 | closed, 1 | The record's own reading: the published code is the GPLv3 web and mobile clients, and the backend, routing and model serving "that does the actual work" are closed. See question B: an end-user app is a client, but not a client SDK. |
+| `pipedream` | agent_tools_connectors | closed, 1 | partial, 2 | The record says "tool definitions are published, the platform is not". The PipedreamHQ/pipedream README says the repo contains "The code for all pre-built integration components", which is the code behind the tools Connect serves. The hosted runtime and credential store stay closed. |
+| `lm-studio` | ui_api | closed, 1 | partial, 2 | The record says only "peripheral CLI/SDKs are open". The lmstudio-ai org also publishes `mlx-engine` (MIT, "LM Studio Apple MLX engine"), one of the two runtimes LM Studio's own description names. The app and its llama.cpp integration stay closed. |
+| `github-copilot-ide` | ui_api | closed, 1 | partial, 2 | Not in the record. The Copilot Chat extension for VS Code, with chat, inline chat and agent mode, is published under MIT (microsoft/vscode-copilot-chat, now merged into microsoft/vscode). The models, the Copilot service and the other IDE clients are closed. |
+| `github-copilot` | orchestration_agents | closed, 1 | partial, 2 | Same evidence. The record scores agent mode, and the published extension runs agent mode in VS Code ("GitHub Copilot agents handle complete coding tasks end-to-end"). The cloud coding agent that runs assigned tasks in the background is not published. |
+
+### Questions for the maintainer
+
+**A. Does a project the vendor releases separately count when the hosted product runs it?** The
+ruling asks about source "of the evaluated product". In eleven records the vendor publishes a
+project the record treats as separate from the evaluated product (released under its own name,
+and often scored as its own product on the map), while the record or the product's description
+says the evaluated product runs on it. If such a component counts, these
+move. If it does not, they stay as they are. Third-party projects are excluded either way (reading
+3).
+
+| Product | Category | Recorded | If it counts | The vendor's project, and the evidence that the product runs it |
+|---|---|---|---|---|
+| `predibase` | finetuning_code | partial, 2 | stays partial | LoRAX, which the product description says the platform "serves models through". Ludwig is also the founders'. If it does not count, it moves to closed. |
+| `zep` | agent_memory | closed, 1 | partial, 2 | Graphiti, scored as its own product. Its README says "Graphiti is the graph construction framework inside Zep". |
+| `arcade` | agent_tools_connectors | closed, 1 | partial, 2 | `arcade-mcp`. Its README says it "powers the 7,500+ prebuilt tools across 81 MCP servers" at Arcade. The Engine that runs OAuth and the token vault is closed. |
+| `union` | ml_orchestration | closed, 1 | partial, 2 | Flyte. The product description: "Commercial AI runtime built on Flyte". |
+| `confident-ai` | telemetry_observability | closed, 1 | partial, 2 | DeepEval, which the platform's evaluations are layered on. Scored as its own product. |
+| `aws-lambda` | deployment | closed, 1 | partial, 2 | Firecracker, which the record calls "the microVM substrate underneath it". |
+| `google-cloud-run` | deployment | closed, 1 | partial, 2 | gVisor, "one of its isolation layers". |
+| `cloudflare-sandboxes` | deployment | closed, 1 | partial, 2 | workerd, the open Workers runtime. The record cites its README: workerd "is not a hardened sandbox", and the managed service adds layers around it. The `@cloudflare/sandbox` npm package is a client and does not count. |
+| `anyscale-fine-tuning` | finetuning_code | closed, 1 | partial, 2 | Ray Train. LLaMA-Factory and SkyRL, which the record also names, are third-party. |
+| `google-cloud-tpu-inference` | inference_code | closed, 1 | partial, 2 | JetStream, which the record calls "the open serving frontend". The record scopes the product to the closed Pathways runtime, which is a reason to read this one as unchanged even if the answer is yes. |
+| `deepseek-chat` | ui_api | closed, 1 | partial, 2 | FlashMLA, DeepEP and the other Open Infra releases, "humble building blocks of our online service: documented, deployed, and battle-tested in production" (open-infra-index README). The chat application itself is not published. |
+
+**B. Is an end-user app a client?** The `closed` text names client SDKs, API wrappers and
+deployment tooling. A complete client application is none of those, yet it can sit in front of a
+closed service in the same way. `lumo` is the case: Proton publishes the full GPLv3 web and mobile
+apps, and the record says the work is done by the closed backend. The table lists it as moving to
+`closed` on the record's own reading. If a full client app is substantive for a chat product, it
+stays `partial`. `amazon-q-developer`'s CLI is read the other way (unchanged), because its crates
+include the agent that runs tools on the user's machine, not only calls to AWS.
+
+**C. Does a superseded implementation count?** Three records publish code that once ran the
+product. The reading applied here, which keeps all three where they are, is that it counts while
+the vendor still presents it as the product's implementation:
+
+- `chatbot-arena` stays `partial`. FastChat's README still says "Currently, Chatbot Arena is
+  powered by FastChat", though the record notes it is stale against the hosted platform.
+- `daytona-sandbox` stays `closed`. Daytona moved core development to a private codebase, and the
+  AGPL v0.190.0 server survives only at its tag.
+- `credo-ai` stays `closed`. Credo AI's Lens assessment framework carries "This project is no
+  longer maintained", although its README still says the Credo AI app does "AI assessment (via
+  Lens)".
+
+If superseded code counts regardless, `daytona-sandbox` and `credo-ai` move to `partial`. If it
+never counts, `chatbot-arena` moves to `closed`.
+
+## Every `partial` record (25)
+
+| Product | Category | Recorded | What is published | Verdict | Evidence |
+|---|---|---|---|---|---|
+| `memori` | agent_memory | partial, 2/source_available | Apache-2.0 SDKs and the core that stores memories in the developer's database and recalls them. Extraction runs only on Memori's service. | unchanged | record: source detail, note |
+| `validmind-library` | assurance_evidence | partial, 2/source_available | The test library (AGPL-3.0 or commercial), which runs the validation tests. The documentation platform it logs to is closed. | unchanged | record: source detail, note |
+| `tensorrt` | compilers | partial, 2/source_available | The ONNX parser, plugins, bindings and samples (Apache-2.0). The optimizing builder ships as a binary. | unchanged | record: note |
+| `registry-of-open-data-on-aws` | data_hubs | partial, 2/source_available | The registry's entries and schema as YAML, with the scripts and build spec around them (Apache-2.0). The website build and hosting are not published. | unchanged (the catalog is the registry's substance) | record; repo root listing and README fetched |
+| `the-cancer-imaging-archive` | data_hubs | partial, 2/source_available | NBIA, the image archive software (BSD-3-Clause), deployable by anyone. The WordPress collection manager is not published. | unchanged | record: source detail, note |
+| `webcontainers` | deployment | partial, 2/source_available | An MIT repository that is only an issue tracker, and a client package. The runtime is licensed separately by StackBlitz. | **would move to closed, 1** | record: note |
+| `artificial-analysis-intelligence-index` | evaluation_code | partial, 2/source_available | Stirrup (MIT), a harness that runs several of the Index's evaluations. The Index pipeline is not published. | unchanged | record: source detail, note |
+| `chatbot-arena` | evaluation_code | partial, 2/source_available | FastChat (Apache-2.0), the arena's original implementation, without a release since February 2024. | unchanged (question C) | record: source detail, note |
+| `epoch-ai-benchmarks` | evaluation_code | partial, 2/source_available | MIT and Apache evaluation components. No end-to-end harness, and FrontierMath stays private. | unchanged | record: source detail, note |
+| `patronus-evaluation-platform` | evaluation_code | partial, 2/source_available | `patronus-py`, the SDK for tracing, remote evaluators and experiments against the hosted API. | **would move to closed, 1** | record; PyPI metadata fetched |
+| `vals-ai` | evaluation_code | partial, 2/source_available | Valkyrie (AGPL-3.0), its agentic-benchmark harness, and its model library (MIT). Test sets private. | unchanged | record: note |
+| `federated-compute-platform` | federated_learning | partial, 2/source_available | The device side of the platform and its protocol definitions (Apache-2.0). The production server is not published. | unchanged ("client" here is the on-device runtime, half the platform) | record: source detail, note |
+| `predibase` | finetuning_code | partial, 2/source_available | LoRAX and Ludwig, maintained by the founders. The fine-tuning platform is closed. | open (question A) | record; product description |
+| `aws-neuron` | inference_code | partial, 2/source_available | The kernel driver, the NKI kernel library, vLLM for Neuron and samples. Runtime and Compiler closed. | unchanged | record: source detail, note |
+| `public-ai-inference-utility` | inference_code | partial, 2/source_available | The MIT developer portal and gateway, which handles sign-up, keys, billing, rate limits and forwarding. Model serving is not published. | unchanged (server-side service code, not a client) | record: source detail, note |
+| `amazon-q-developer` | orchestration_agents | partial, 2/source_available | The Q Developer CLI (MIT and Apache-2.0), whose crates include `agent` and `chat-cli`. Maintenance only. IDE plugins and service closed. | unchanged (question B) | record; crates listing and README fetched |
+| `claude-agent-sdk` | orchestration_agents | partial, 2/source_available | An MIT Python wrapper. The bundled Claude Code binary that runs the agent is closed. | **would move to closed, 1** | record: source detail, note |
+| `apify` | search_retrieval | partial, 2/source_available | Crawlee (Apache-2.0), a scraping library for writing Actors. The platform and Actor runtime are closed. | **would move to closed, 1** | record: note |
+| `context7` | search_retrieval | partial, 2/source_available | The MIT MCP server, CLI and SDK. API backend, parsing and crawling engines private. | **would move to closed, 1** | record: source detail, note |
+| `logfire` | telemetry_observability | partial, 2/source_available | The MIT SDK that exports OpenTelemetry data. Platform server and UI closed. | **would move to closed, 1** | record: source detail, note |
+| `weave` | telemetry_observability | partial, 2/source_available | The Apache-2.0 SDK and a ClickHouse-backed trace-server library. The HTTP service is in W&B's closed core. | unchanged | record: source detail, note |
+| `confer` | ui_api | partial, 2/source_available | The inference proxy and the confidential VM image (no license declared). The client app is private. | unchanged (server-side parts of the service) | record: source detail, note |
+| `lumo` | ui_api | partial, 2/source_available | GPLv3 web, iOS and Android clients. Backend, routing and model serving closed. | **would move to closed, 1** (question B) | record: source detail, note |
+| `privatemode` | ui_api | partial, 2/source_available | Its trusted computing base, including the attestation agent and proxy, under an audit-only license with MIT subdirectories. | unchanged | record: source detail, note |
+| `tinfoil` | ui_api | partial, 2/source_available | The chat app, model router and confidential VM image (AGPL-3.0), and the client SDKs (Apache-2.0). Billing and accounts closed. | unchanged | record: source detail, note |
+
+## Every `closed` record (145)
+
+"Nothing" means the record finds no published source at all. Every row not marked otherwise is
+unchanged, and its evidence is the record's `source` detail and note.
+
+| Product | Category | Recorded | What is published | Verdict |
+|---|---|---|---|---|
+| `aembit-iam-for-agentic-ai` | agent_authorization | closed, 1 | Nothing. The gateway ships as a closed VM. | unchanged |
+| `amazon-bedrock-agentcore-identity` | agent_authorization | closed, 1 | The AgentCore SDK (Apache-2.0), a client. | unchanged |
+| `auth0-for-ai-agents` | agent_authorization | closed, 1 | The Auth0 AI SDKs and framework integrations, clients. | unchanged |
+| `microsoft-entra-agent-id` | agent_authorization | closed, 1 | Microsoft.Identity.Web libraries, clients of Entra ID. | unchanged |
+| `amazon-bedrock-agentcore-memory` | agent_memory | closed, 1 | The AgentCore SDK, a client. | unchanged |
+| `supermemory` | agent_memory | closed, 1 | An MCP server, plugins, framework wrappers and SDKs. The engine is built from a private codebase. | unchanged |
+| `vertex-ai-agent-engine-memory-bank` | agent_memory | closed, 1 | ADK and SDK clients. | unchanged |
+| `zep` | agent_memory | closed, 1 | SDKs and examples, and Graphiti, "the graph construction framework inside Zep". | open (question A) |
+| `arcade` | agent_tools_connectors | closed, 1 | `arcade-mcp`, which "powers the 7,500+ prebuilt tools" on Arcade. The Engine is closed. | open (question A) |
+| `browserbase` | agent_tools_connectors | closed, 1 | Stagehand, an automation SDK users run against Browserbase's browsers. | unchanged |
+| `composio` | agent_tools_connectors | closed, 1 | SDKs, a CLI and provider adapters, clients. Helm self-hosting is an Enterprise arrangement. | unchanged |
+| `pipedream` | agent_tools_connectors | closed, 1 | The code for every prebuilt integration component. The runtime is closed. | **would move to partial, 2** |
+| `zapier-mcp` | agent_tools_connectors | closed, 1 | Nothing. One hosted endpoint. | unchanged |
+| `credo-ai` | assurance_evidence | closed, 1 | Nothing current. The Lens framework is deprecated. | unchanged (question C) |
+| `ibm-watsonx-governance` | assurance_evidence | closed, 1 | Nothing. | unchanged |
+| `amazon-rekognition` | classic_ml_cv | closed, 1 | Nothing. | unchanged |
+| `google-cloud-vision` | classic_ml_cv | closed, 1 | Nothing. | unchanged |
+| `aihub-korea` | data_hubs | closed, 1 | `aihubshell`, a download client. | unchanged |
+| `figshare` | data_hubs | closed, 1 | Nothing. | unchanged |
+| `google-dataset-search` | data_hubs | closed, 1 | Nothing. | unchanged |
+| `kaggle-datasets` | data_hubs | closed, 1 | The CLI and `kagglehub`, clients. | unchanged |
+| `uci-ml-repository` | data_hubs | closed, 1 | `ucimlrepo`, a client, and an issue tracker. | unchanged |
+| `datology-ai` | dataset_processing_tools | closed, 1 | Nothing. VPC deployment only. | unchanged |
+| `snorkel-flow` | dataset_processing_tools | closed, 1 | Nothing. Installed from a licensed distribution. | unchanged |
+| `aws-lambda` | deployment | closed, 1 | Firecracker, "the microVM substrate underneath it". | open (question A) |
+| `cloudflare-sandboxes` | deployment | closed, 1 | The Sandbox SDK (Apache-2.0), a client, and workerd. | open (question A) |
+| `daytona-sandbox` | deployment | closed, 1 | SDKs and CLI clients. The AGPL server survives only at its last public tag. | unchanged (question C) |
+| `fly-sprites` | deployment | closed, 1 | Client SDKs. Firecracker is AWS's, not Fly's. | unchanged |
+| `google-cloud-run` | deployment | closed, 1 | gVisor, "one of its isolation layers". | open (question A) |
+| `modal-sandboxes` | deployment | closed, 1 | Client SDKs. gVisor is Google's, not Modal's. | unchanged |
+| `northflank-sandboxes` | deployment | closed, 1 | Nothing. Customer-VPC and on-premises deployment of closed software. Kata Containers and gVisor are third-party. | unchanged |
+| `openai-code-interpreter` | deployment | closed, 1 | Nothing. | unchanged |
+| `replit-agent-code-execution-api` | deployment | closed, 1 | An archived client. `omegajail` is third-party. | unchanged |
+| `spaces` | deployment | closed, 1 | Gradio, an app SDK that runs anywhere. The Spaces host is not published. | unchanged |
+| `vercel-sandbox` | deployment | closed, 1 | The SDK and CLI, clients. | unchanged |
+| `adobe-pdf-extract` | document_conversion | closed, 1 | Nothing. | unchanged |
+| `azure-document-intelligence` | document_conversion | closed, 1 | Nothing. Licensed containers run the closed service on customer hardware. | unchanged (note needs a fix, see below) |
+| `google-document-ai` | document_conversion | closed, 1 | Nothing. | unchanged |
+| `llama-parse` | document_conversion | closed, 1 | API clients. | unchanged |
+| `mathpix` | document_conversion | closed, 1 | Nothing. | unchanged |
+| `mistral-ocr` | document_conversion | closed, 1 | Nothing. | unchanged |
+| `reducto` | document_conversion | closed, 1 | SDKs, deployment tooling (Terraform installers that pull a private Helm chart), cookbooks and benchmarks. | unchanged; record corrected in this PR |
+| `textract` | document_conversion | closed, 1 | Nothing. | unchanged |
+| `amazon-bedrock-evaluations` | evaluation_code | closed, 1 | Nothing. AWS's `fmeval` library makes no claim that Bedrock runs it. | unchanged |
+| `openai-evals-api-dashboard` | evaluation_code | closed, 1 | Nothing of the service. `openai/evals` is a separate product. | unchanged |
+| `scale-evaluation` | evaluation_code | closed, 1 | Nothing. VPC deployment of closed software. | unchanged |
+| `vertex-ai-gen-ai-evaluation-service` | evaluation_code | closed, 1 | Nothing. | unchanged |
+| `apheris-networks` | federated_learning | closed, 1 | Nothing. Helm chart and images need Apheris-issued credentials. | unchanged |
+| `rhino-fcp` | federated_learning | closed, 1 | Nothing. | unchanged |
+| `amazon-bedrock-custom-models-fine-tuning` | finetuning_code | closed, 1 | Nothing. | unchanged |
+| `anyscale-fine-tuning` | finetuning_code | closed, 1 | Ray Train, which the platform runs. LLaMA-Factory and SkyRL are third-party. | open (question A) |
+| `azure-openai-fine-tuning` | finetuning_code | closed, 1 | Nothing. | unchanged |
+| `fireworks-fine-tuning` | finetuning_code | closed, 1 | `reward-kit`, not confirmed as part of the product. | unchanged |
+| `lamini` | finetuning_code | closed, 1 | A thin API client. | unchanged |
+| `mistral-fine-tuning-api` | finetuning_code | closed, 1 | Nothing of the API. `mistral-finetune` is a separate self-hosting product. | unchanged |
+| `mosaic-ai-model-training` | finetuning_code | closed, 1 | Nothing. | unchanged |
+| `openai-fine-tuning-api` | finetuning_code | closed, 1 | Nothing. | unchanged |
+| `snowflake-cortex-fine-tuning` | finetuning_code | closed, 1 | Nothing. | unchanged |
+| `tinker` | finetuning_code | closed, 1 | An example cookbook. | unchanged |
+| `together-fine-tuning` | finetuning_code | closed, 1 | Nothing. | unchanged |
+| `vertex-ai-tuning` | finetuning_code | closed, 1 | Nothing. | unchanged |
+| `apple-core-ml-runtime` | inference_code | closed, 1 | Nothing. | unchanged |
+| `cerebras-inference` | inference_code | closed, 1 | Nothing. | unchanged |
+| `fireworks-inference` | inference_code | closed, 1 | Nothing. | unchanged |
+| `google-cloud-tpu-inference` | inference_code | closed, 1 | JetStream, "the open serving frontend". The Pathways runtime is closed. | open (question A, lean unchanged) |
+| `groq-inference` | inference_code | closed, 1 | Client SDKs, eval tools and demos. | unchanged |
+| `hugging-face-inference-providers` | inference_code | closed, 1 | Client libraries. | unchanged |
+| `mistral-studio` | inference_code | closed, 1 | Nothing. Self-hosted deployments are commercial. | unchanged |
+| `qualcomm-ai-engine-direct` | inference_code | closed, 1 | `qai-appbuilder`, an API layer over the closed runtime. | unchanged |
+| `sambanova-cloud` | inference_code | closed, 1 | Nothing. | unchanged |
+| `together-inference-engine` | inference_code | closed, 1 | Research code (FlashAttention, ThunderKittens), which the record does not tie to the engine. | unchanged |
+| `azure-machine-learning-pipelines` | ml_orchestration | closed, 1 | The `azure-ai-ml` SDK, a client. | unchanged |
+| `ibm-spectrum-lsf` | ml_orchestration | closed, 1 | API wrappers and integrations. | unchanged |
+| `pai-dlc` | ml_orchestration | closed, 1 | Nothing. | unchanged |
+| `sagemaker-pipelines` | ml_orchestration | closed, 1 | The SageMaker Python SDK, a client. | unchanged |
+| `union` | ml_orchestration | closed, 1 | Flyte, which the product is "built on". | open (question A) |
+| `vertex-ai-pipelines` | ml_orchestration | closed, 1 | The KFP and TFX authoring SDKs. Execution is closed. | unchanged |
+| `azure-ai-foundry-models` | model_hubs | closed, 1 | Nothing. | unchanged |
+| `huggingface-hub-platform` | model_hubs | closed, 1 | Documentation only. | unchanged |
+| `kaggle-models` | model_hubs | closed, 1 | The CLI and `kagglehub`, clients. | unchanged |
+| `modelscope` | model_hubs | closed, 1 | Client libraries. | unchanged |
+| `nvidia-ngc-catalog` | model_hubs | closed, 1 | Nothing. | unchanged |
+| `ollama-library` | model_hubs | closed, 1 | Nothing of the registry service. The runner is a separate product. | unchanged |
+| `sagemaker-jumpstart` | model_hubs | closed, 1 | Nothing. | unchanged |
+| `vertex-ai-model-garden` | model_hubs | closed, 1 | Nothing. | unchanged |
+| `antigravity` | orchestration_agents | closed, 1 | Nothing. | unchanged |
+| `claude-code` | orchestration_agents | closed, 1 | Plugins, examples and scripts. No runtime source. | unchanged |
+| `cursor` | orchestration_agents | closed, 1 | Nothing. | unchanged |
+| `devin` | orchestration_agents | closed, 1 | Nothing. | unchanged |
+| `github-copilot` | orchestration_agents | closed, 1 | Not in the record: the VS Code extension that runs agent mode (MIT). | **would move to partial, 2** |
+| `lovable` | orchestration_agents | closed, 1 | Nothing of the platform. GPT Engineer is a separate legacy project. | unchanged |
+| `replit-agent` | orchestration_agents | closed, 1 | Nothing. | unchanged |
+| `v0` | orchestration_agents | closed, 1 | Nothing. | unchanged |
+| `windsurf` | orchestration_agents | closed, 1 | Nothing. | unchanged |
+| `azure-content-safety` | safeguards | closed, 1 | Nothing. Containers are licensed deployments of the closed service. | unchanged |
+| `bedrock-guardrails` | safeguards | closed, 1 | Nothing. | unchanged |
+| `lakera-guard` | safeguards | closed, 1 | Nothing. A licensed self-hosted container. | unchanged |
+| `openai-moderation` | safeguards | closed, 1 | Nothing. | unchanged |
+| `perspective-api` | safeguards | closed, 1 | Nothing. | unchanged |
+| `azure-grounding-bing` | search_retrieval | closed, 1 | Nothing. | unchanged |
+| `brave-search-api` | search_retrieval | closed, 1 | An MCP client wrapper. | unchanged |
+| `exa-search-api` | search_retrieval | closed, 1 | Client SDKs. | unchanged |
+| `google-grounding-api` | search_retrieval | closed, 1 | Nothing. | unchanged |
+| `google-programmable-search` | search_retrieval | closed, 1 | Nothing. | unchanged |
+| `kagi-search-api` | search_retrieval | closed, 1 | Generated API wrappers and an MCP server. | unchanged |
+| `linkup` | search_retrieval | closed, 1 | Clients and plugins. Separately, Apache-2.0 SPARSEUP embedding models (see below). | unchanged |
+| `openai-web-search` | search_retrieval | closed, 1 | Nothing. | unchanged |
+| `parallel-search` | search_retrieval | closed, 1 | MIT client SDKs. | unchanged |
+| `perplexity-sonar-api` | search_retrieval | closed, 1 | Nothing. | unchanged |
+| `serpapi` | search_retrieval | closed, 1 | MIT client SDKs. | unchanged |
+| `serper` | search_retrieval | closed, 1 | Nothing. | unchanged |
+| `tavily-search-api` | search_retrieval | closed, 1 | Thin client SDKs. | unchanged |
+| `you-com-search-api` | search_retrieval | closed, 1 | Clients, MCP servers and eval harnesses. | unchanged |
+| `algolia-ai-search` | storage | closed, 1 | Client and UI libraries (InstantSearch). | unchanged |
+| `pinecone` | storage | closed, 1 | Nothing. BYOC runs the closed data plane in the customer's account. | unchanged |
+| `arize` | telemetry_observability | closed, 1 | Nothing of AX. Phoenix is a separate product. | unchanged |
+| `azure-ai-foundry-observability` | telemetry_observability | closed, 1 | Nothing. | unchanged |
+| `braintrust` | telemetry_observability | closed, 1 | Client SDKs. Hybrid deployment is Enterprise-only. | unchanged |
+| `confident-ai` | telemetry_observability | closed, 1 | DeepEval, which the platform is layered on. | open (question A) |
+| `datadog-llm-observability` | telemetry_observability | closed, 1 | The `ddtrace` client library. | unchanged |
+| `dynatrace-ai-observability` | telemetry_observability | closed, 1 | Nothing. | unchanged |
+| `galileo` | telemetry_observability | closed, 1 | Separate tools and benchmarks, not the product. | unchanged |
+| `langsmith` | telemetry_observability | closed, 1 | Nothing of LangSmith. BYOC and self-hosting are licensed deployments of closed software. | unchanged |
+| `new-relic-ai-monitoring` | telemetry_observability | closed, 1 | Nothing. | unchanged |
+| `promptlayer` | telemetry_observability | closed, 1 | An Apache-2.0 client library. | unchanged |
+| `ragaai-catalyst` | telemetry_observability | closed, 1 | A client SDK that needs platform-issued keys. | unchanged |
+| `vertex-ai-model-observability` | telemetry_observability | closed, 1 | Nothing. | unchanged |
+| `character-ai` | ui_api | closed, 1 | Nothing. | unchanged |
+| `chatgpt` | ui_api | closed, 1 | Nothing. | unchanged |
+| `claude-ai` | ui_api | closed, 1 | Nothing. | unchanged |
+| `deepseek-chat` | ui_api | closed, 1 | Model weights and the inference building blocks of DeepSeek's online service. Not the chat app. | open (question A) |
+| `doubao` | ui_api | closed, 1 | Nothing. | unchanged |
+| `duck-ai` | ui_api | closed, 1 | Nothing. | unchanged |
+| `gemini` | ui_api | closed, 1 | Nothing. | unchanged |
+| `github-copilot-ide` | ui_api | closed, 1 | Not in the record: the Copilot Chat extension for VS Code (MIT). | **would move to partial, 2** |
+| `glean-assistant` | ui_api | closed, 1 | Nothing. | unchanged |
+| `glean-workplace-search-ai` | ui_api | closed, 1 | Nothing. | unchanged |
+| `grok-app` | ui_api | closed, 1 | Nothing. | unchanged |
+| `le-chat` | ui_api | closed, 1 | Nothing of Le Chat. Models and the Vibe CLI are separate. | unchanged |
+| `lm-studio` | ui_api | closed, 1 | The CLI and SDKs, and `mlx-engine`, one of its two runtimes. | **would move to partial, 2** |
+| `meta-ai` | ui_api | closed, 1 | Nothing. | unchanged |
+| `microsoft-copilot` | ui_api | closed, 1 | Nothing. | unchanged |
+| `openrouter` | ui_api | closed, 1 | An SDK. | unchanged |
+| `perplexity` | ui_api | closed, 1 | Nothing. | unchanged |
+| `poe` | ui_api | closed, 1 | Nothing. | unchanged |
+
+## Linkup's SPARSEUP models
+
+Linkup publishes three sparse embedding models on Hugging Face under Apache-2.0:
+`Linkup-Platform/linkup-sparseup-embed-v1` (created 2026-09-16), `-v2` (2026-11-18) and
+`-v2-pretrain` (2026-11-19), all ungated. The Enterprise page's banner calls SPARSEUP v2
+"Linkup's powerful open-source sparse embedding model". None of the three model cards says the
+models power Linkup's production search, index or ranking. They describe research releases (the v2
+card: "State-of-the-art English Sparse Retrieval Model by Linkup Research") with BEIR results, and the
+banner makes no production claim either. Model weights are also not source that implements a
+search service. **Verdict: unchanged.** The models could be candidates for the map in their own
+right, which is outside this check.
+
+## Found and not changed
+
+- **`azure-document-intelligence`'s note is wrong in the way Reducto's was.** It says the service
+  cannot be self-hosted, but Microsoft documents containers that "enable you to run the Document
+  Intelligence service in your own environment". The score is unaffected, since the containers run
+  closed software under a connected license.
+- **Many `closed` notes still argue from self-hosting.** Notes on `together-fine-tuning`,
+  `together-inference-engine`, `sambanova-cloud`, `apple-core-ml-runtime` and others give "no
+  self-hostable implementation" as the reason. Where they are true they still support the score,
+  but they argue from the old definition. Rewording them belongs to `clean-corpus-prose`.
+- **`patronus-evaluation-platform` cites a README that no longer resolves.** The record's
+  `patronus-py` README URL returns 404 on `main`. The PyPI metadata carries the same description.
+- **A Reducto public repository contains an API key.** One of the `reductoai` repositories, a
+  workshop demo, publishes what its README calls a temporary API key. It is not cited, quoted or
+  reproduced anywhere in this PR.
+
+## Evidence fetched
+
+All fetched 2026-12-13. `api.github.com` bodies came through the Actions route.
+
+| URL | Status | content_sha256 | What it settled |
+|---|---|---|---|
+| `https://api.github.com/orgs/reductoai/repos?per_page=100` | 200 | `fcbdc63a4868d143f1f334deae1285c236c317e038d85b570ffab8493fdc484b` | `reducto`: 33 repositories, none the parsing engine |
+| `https://raw.githubusercontent.com/reductoai/reducto-onprem-infra/main/README.md` | 200 | `b9aea3bbdbdc84adae34cd89ddd8539385b413b610bb79044c5f80a435febed8` | `reducto`: Terraform installer pulling a Helm chart from a registry that needs a login |
+| `https://raw.githubusercontent.com/reductoai/reducto-onprem-azure/main/README.md` | 200 | `f0fee27f8f9337a43bfe7a6ce35684c966e04bc3c619adee43e798708da7826d` | `reducto`: the same on Azure |
+| `https://raw.githubusercontent.com/reductoai/reducto-onprem-gcp/main/README.md` | 200 | `ba08af3f452e5f7c9f9cb7d16aa88c7e3d8fb869ed20eb8bf0a12299e6df4309` | `reducto`: the same on Google Cloud |
+| `https://docs.reducto.ai/enterprise/enterprise-readiness/index.md` | 200 | `94fb3be04526d9da56cf0a3913e6e6a998db8cf0a5429ea6e68d4bae61dcb70a` | `reducto`: VPC and on-premises deployment for Enterprise customers |
+| `https://docs.reducto.ai/onprem/enterprise_deployment_options` | 200 | `90227c2675a8b0f012a0efbd88b6ffdeac9a7b797cc8228cd01f01e65a14912c` | `reducto`: on-premises documentation is restricted to deployed customers |
+| `https://reducto.ai/pricing` | 200 | `1e770581eba75364a88e9a2de6b8497ad9f4b39088b0f5423b15a3e4b09e617f` | `reducto`: paid service, Enterprise plan with on-premises deployment |
+| `https://raw.githubusercontent.com/PipedreamHQ/pipedream/master/README.md` | 200 | `0f45acae13c2d06b064b51cf35232d39c05af0bb72276ae6b94e0a2f8a58af4d` | `pipedream` |
+| `https://api.github.com/orgs/lmstudio-ai/repos?per_page=100` | 200 | `6002b94e6207687dd213c9ea96e3572cf25521369ba8256237e072fc63bc7fea` | `lm-studio` |
+| `https://raw.githubusercontent.com/microsoft/vscode-copilot-chat/main/README.md` | 200 | `c33813a0bb4e7ad1f109c2956d90687d73376c938ecb98b187d5346682fa8601` | `github-copilot`, `github-copilot-ide` |
+| `https://raw.githubusercontent.com/getzep/graphiti/main/README.md` | 200 | `c6d93e6dc509113f07deafd10eb03bf4ea7aa61075c7cdb67a41054b82bcde71` | `zep` |
+| `https://raw.githubusercontent.com/ArcadeAI/arcade-mcp/main/README.md` | 200 | `ebc9d7584538ed6c8877a86fc476229ebce73eb396de76d8bd45df179b6bfa01` | `arcade` |
+| `https://raw.githubusercontent.com/deepseek-ai/open-infra-index/main/README.md` | 200 | `24b66fde3db4377519a6315e187776ea714f00a2d96d1506a81251ecc2bfd76c` | `deepseek-chat` |
+| `https://raw.githubusercontent.com/credo-ai/credoai_lens/main/README.md` | 200 | `7b1f38e542c3dde65b26c95a7beff16e63136bf7b26283d02bb4de8295677b6f` | `credo-ai` |
+| `https://raw.githubusercontent.com/aws/fmeval/main/README.md` | 200 | `01896f7e7d31332efdcabe3ac54042660b76e52939bef85998c13413a48d830b` | `amazon-bedrock-evaluations` |
+| `https://pypi.org/pypi/patronus/json` | 200 | `ed2b43e63073a715c472581ad33eab54068f57d71eefb7890ffe84ba3bf8d5d3` | `patronus-evaluation-platform` |
+| `https://api.github.com/repos/aws/amazon-q-developer-cli/contents/crates` | 200 | `622532ca260eced428f95a93b2b26843ae2c77655d20b3df9d7bdf0427cdd139` | `amazon-q-developer` |
+| `https://raw.githubusercontent.com/aws/amazon-q-developer-cli/main/README.md` | 200 | `c7ea66adfb406877d512ad4c9a63c887f77e38239e9b29675fef64df40475b08` | `amazon-q-developer` |
+| `https://api.github.com/repos/awslabs/open-data-registry/contents/` | 200 | `165dac45bcc00cc4d22d6ded0b8f849168f05edff09001138c3c6b9d907f7ee0` | `registry-of-open-data-on-aws` |
+| `https://raw.githubusercontent.com/awslabs/open-data-registry/main/README.md` | 200 | `6c3d3888cf6f3fdb10182292206e7dbaf8b8876d6e0f88f79d1994019c77abf7` | `registry-of-open-data-on-aws` |
+| `https://api.github.com/repos/cloudflare/sandbox-sdk/contents/packages` | 200 | `92ff727c484836d9741b9ff1833ace87e2c30ebaff8c5e1a52e2f2703c68618d` | `cloudflare-sandboxes` |
+| `https://data.jsdelivr.com/v1/packages/npm/@cloudflare/sandbox@1.0.3?structure=flat` | 200 | `cb456f40fdd112d93710a98094f85853446c7cb5f64682950131ffc94a5af9e2` | `cloudflare-sandboxes`: the npm package is client-side helpers |
+| `https://cdn.jsdelivr.net/npm/@cloudflare/sandbox@1.0.3/README.md` | 200 | `37eeff1e170348ea8e9718182af88b2cb1c37bb0583bdd4144e02cd1c762c225` | `cloudflare-sandboxes` |
+| `https://huggingface.co/api/models/Linkup-Platform/linkup-sparseup-embed-v1` | 200 | `269a6f9fe4ba561ec8753f851151cb3463639525cbdd6cbd4c59dbe095734009` | `linkup` |
+| `https://huggingface.co/api/models/Linkup-Platform/linkup-sparseup-embed-v2` | 200 | `265592e4060067884464190c7a47a258a03d4759ee83616f483a88a78ddec89c` | `linkup` |
+| `https://huggingface.co/api/models/Linkup-Platform/linkup-sparseup-embed-v2-pretrain` | 200 | `ddedcbefb6c7bf9a0c85ae71cf2bf82d637e068a1766ccfe1ec21dcd9c8da22d` | `linkup` |
+| `https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v1/raw/main/README.md` | 200 | `88fdf044d5540038ec15183ddf6e8b7cbccab6147c95c9ae0b3654d6d4799b80` | `linkup` |
+| `https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v2/raw/main/README.md` | 200 | `36bf9b12cb6485d632c198d66c26124249a63236a564c14025af3e19d1820a9d` | `linkup` |
+| `https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v2-pretrain/raw/main/README.md` | 200 | `cd900c3258b0ff7ff506b1b7a960843bd8196f67b3d84120bb100bf57f141a9b` | `linkup` |
+| `https://www.linkup.so/product/enterprise` | 200 | `7876f9f71bda3304d39df59b32daea0e3126e0b7774444936232438b168824e9` | `linkup`: the SPARSEUP banner |
+| `https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/containers/install-run` | 200 | `85ad0182858d260eefcaebc97c7bc0cd723cdee1666a1c878dae519af3aa9f22` | `azure-document-intelligence` |

@@ -7,16 +7,27 @@ openness:
     - name: Proprietary
     source:
       value: closed
-      detail: no implementation is published
+      detail: no source of the document-parsing engine is published, and the public reductoai repositories
+        hold SDKs, deployment tooling, cookbooks and benchmarks
     context:
       service:
         value: proprietary
         detail: Reducto commercial API
+      deployment:
+        value: Reducto cloud by default
+        detail: Enterprise customers can run it in their own cloud or on premises, installed with Terraform
+          that pulls Reducto's Helm chart from Reducto's registry after a login
   confidence: high
-  note: Reducto is a proprietary, commercial API with no implementation published, so it cannot be self-hosted.
-    Publishing the source is what a higher openness score would require.
-  raw: license:Proprietary;service:proprietary(Reducto commercial API);source:closed(no implementation is published)
-  last_verified: '2026-09-16'
+  note: 'Reducto sells its document parsing as a hosted API, and Enterprise customers can also run it in
+    their own cloud or on premises from a Helm chart in Reducto''s private registry. That installs proprietary
+    software: no source of the parsing engine is published, and Reducto''s public repositories hold its
+    SDKs, deployment scripts, cookbooks and benchmarks.'
+  raw: license:Proprietary;source:closed(no source of the document-parsing engine is published, and the
+    public reductoai repositories hold SDKs, deployment tooling, cookbooks and benchmarks);service:proprietary(Reducto
+    commercial API);deployment:Reducto cloud by default(Enterprise customers can run it in their own cloud
+    or on premises, installed with Terraform that pulls Reducto's Helm chart from Reducto's registry after
+    a login)
+  last_verified: '2026-12-13'
   sources:
   - url: https://reducto.ai
     shows: Reducto's homepage, describing document parsing into layout-aware structure and LLM-ready chunks
@@ -27,6 +38,41 @@ openness:
     establishes:
     - source
     - license
+  - url: https://docs.reducto.ai/enterprise/enterprise-readiness/index.md
+    shows: Reducto's Enterprise Readiness page says "VPC and on-premise deployments are available exclusively
+      for Enterprise customers." Its "Full VPC" option is "Entirely hosted in your cloud environment (AWS,
+      GCP, or Azure)", and the page mentions "hybrid and air-gapped deployment options".
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 94fb3be04526d9da56cf0a3913e6e6a998db8cf0a5429ea6e68d4bae61dcb70a
+  - url: https://reducto.ai/pricing
+    shows: Reducto's pricing page sells parsing by the page ("r-1 Parse from $10/1,000 pages") and lists
+      an Enterprise plan with "Custom pricing for enterprise needs including on-premises deployment options",
+      with "VPC and On-Prem Deployments" among its features. Establishes a paid commercial service.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 1e770581eba75364a88e9a2de6b8497ad9f4b39088b0f5423b15a3e4b09e617f
+    establishes:
+    - license
+  - url: https://api.github.com/orgs/reductoai/repos?per_page=100
+    shows: 'The reductoai organization lists 33 public repositories: SDKs ("reducto-python-sdk", "reducto-node-sdk",
+      "reducto-go-sdk"), deployment tooling ("Reducto installation on EKS along with required dependencies",
+      "Deploy Reducto on Azure Kubernetes Service", "Deploy Reducto on Google Kubernetes Engine"), cookbooks
+      ("Examples for Reducto models and APIs"), parser benchmarks and forks of third-party projects. None
+      of them holds the document-parsing engine.'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: fcbdc63a4868d143f1f334deae1285c236c317e038d85b570ffab8493fdc484b
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/reductoai/reducto-onprem-infra/main/README.md
+    shows: The reducto-onprem-infra README says "Install Reducto on EKS using Terraform." Its Helm release
+      pulls the chart from "oci://registry.reducto.ai/reducto-api/reducto" after "helm registry login registry.reducto.ai",
+      and its Terraform variables include a "Password for Helm Registry for Reducto Helm Chart". The repository
+      holds the installer, not the parsing engine.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: b9aea3bbdbdc84adae34cd89ddd8539385b413b610bb79044c5f80a435febed8
 adoption:
   level: null
   reach: null
