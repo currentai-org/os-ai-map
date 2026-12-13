@@ -53,6 +53,7 @@ import requests
 from build import fetch_via_actions
 from build.check_refetch import (
     BACKOFF,
+    NEVER_FETCHABLE,
     bot_wall,
     RETRIES,
     TRANSIENT,
@@ -102,13 +103,14 @@ def fetch(
 
     try:
         response = http_get(url, timeout=timeout, retries=retries, backoff=backoff, sleep=sleep)
-    except (requests.RequestException, ValueError) as exc:
-        # ValueError: requests raises it, not a RequestException, for a redirect to a URL it
-        # cannot parse. It is one failed fetch, not a crash that loses the whole batch.
+    except requests.RequestException as exc:
+        # http_get raises a redirect to an unparseable URL as InvalidURL, so it lands here as
+        # one failed fetch rather than a crash that loses the whole batch. A URL requests
+        # refuses is sent once, not retried.
         record["http_status"] = None
         record["transient"] = True
         record["error"] = f"{type(exc).__name__}: {exc}"
-        record["attempts"] = retries + 1
+        record["attempts"] = 1 if isinstance(exc, NEVER_FETCHABLE) else retries + 1
         return record
 
     attempts = getattr(response, "attempts", 1)
