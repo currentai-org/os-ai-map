@@ -122595,22 +122595,23 @@
             "components": "license:Apache-2.0(OSI)+MIT(OSI, for llama.cpp/whisper.cpp deltas);source:public(mozilla-ai/llamafile);no-feature-gated-core;core-gated:ungated",
             "confidence": "high",
             "note": "llamafile is licensed under Apache-2.0, with MIT covering its llama.cpp and whisper.cpp deltas. The source is public and the core carries no proprietary tier.",
+            "last_verified": "2026-12-12",
             "sources": [
               {
                 "url": "https://github.com/mozilla-ai/llamafile",
-                "shows": "repo metadata: \"isPrivate\":false,\"isArchived\":false,\"visibilityLabel\":\"Public\"; License badge in README reads Apache 2.0; no pricing/paid-tier link anywhere on the repo page or in the documentation links listed",
-                "accessed": "2026-08-09",
+                "shows": "Repo metadata \"isPrivate\":false,\"isArchived\":false,\"visibilityLabel\":\"Public\". The README's Licensing section reads \"While the llamafile project is Apache 2.0-licensed, our changes to llama.cpp and whisper.cpp are licensed under MIT\". The top-level tree has no enterprise directory, and the page links no pricing or paid tier beyond GitHub's own navigation.",
+                "accessed": "2026-12-12",
                 "establishes": [
                   "source",
                   "core-gated"
                 ],
                 "http_status": 200,
-                "content_sha256": "0f01b14ccda6ad5dc2d691287e1e2133f65d6895dd3dc8e1c6c9064c44c4e978"
+                "content_sha256": "175f678c896c10526010fb01104542f88e22500938103ed084c1256217b46222"
               },
               {
                 "url": "https://raw.githubusercontent.com/mozilla-ai/llamafile/main/LICENSE",
                 "shows": "The Apache 2.0 License / Copyright 2023 Mozilla Foundation / Licensed under the Apache License, Version 2.0",
-                "accessed": "2026-08-09",
+                "accessed": "2026-12-12",
                 "establishes": [
                   "license"
                 ],
@@ -122620,7 +122621,7 @@
               {
                 "url": "https://raw.githubusercontent.com/mozilla-ai/llamafile/main/README.md",
                 "shows": "While the llamafile project is Apache 2.0-licensed, our changes to llama.cpp and whisper.cpp are licensed under MIT (just like the projects themselves) so as to remain compatible and upstreamable in the future",
-                "accessed": "2026-08-09",
+                "accessed": "2026-12-12",
                 "establishes": [
                   "license"
                 ],
@@ -122737,18 +122738,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "partial",
-            "latest_axis_confirmation": "2026-12-06",
-            "unconfirmed_axes": [
-              "openness"
-            ],
-            "verification_holds": [
-              {
-                "axis": "openness",
-                "since": "2026-09-29",
-                "reason": "The 'source' (public) and 'core-gated' (ungated) dimensions rest only on the undated github.com repo-page entry (403 via proxy, accessed 2026-08-09). A fresh dated fetch of the repo page, or a maintainer decision to accept the warehouse artifact_state (2026-09-28) for those two dimensions, would settle it. License component is freshly established (LICENSE and README, 2026-09-29); no value moves and openness last_verified must not advance past 2026-08-09."
-              }
-            ]
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-12"
           }
         },
         {
@@ -124043,21 +124034,17 @@
             "sources": [
               {
                 "url": "https://github.com/qualcomm/qai-appbuilder",
-                "shows": "The wrapper under its current name: BSD 3-Clause, and \"Some libraries from the Qualcomm® AI Runtime SDK are required to use QAI AppBuilder\" - an open wrapper over a proprietary SDK that must be downloaded separately from Qualcomm's Software Center.",
-                "accessed": "2026-08-13",
-                "establishes": [
-                  "source",
-                  "license"
-                ],
+                "shows": "The wrapper under its current name. Its About line reads \"It encapsulates the Qualcomm® AI Runtime SDK APIs into a set of simplified interfaces for running models on the NPU/HTP\", and the README badge reads \"License: BSD 3-Clause\". It shows the wrapper's license, not the SDK's.",
+                "accessed": "2026-12-12",
                 "http_status": 200,
-                "content_sha256": "d4fdac732158fc8b3bebed36fd79d55b20bb0e2b4c41f54b65bb354ec881a6fc"
+                "content_sha256": "4f855b5ffcfcf853ec6a083644b7c1f68b8500bdc157f5287aef0ab873dd1d41"
               },
               {
                 "url": "https://github.com/quic/ai-engine-direct-helper",
-                "shows": "the former name, kept because the openness note turns on the move; redirects to qualcomm/qai-appbuilder",
-                "accessed": "2026-08-09",
+                "shows": "The former name, kept because the openness note turns on the move. It redirects to github.com/qualcomm/qai-appbuilder.",
+                "accessed": "2026-12-12",
                 "http_status": 200,
-                "content_sha256": "e0a3c0d0547d1ba10c0733b575a5253a5bd6a55661f72fd36f68e84a4d72ea46"
+                "content_sha256": "5acb04d5bf059bab826b15c4aac6a65e12746fb6ef89ecda25d7164709998abd"
               },
               {
                 "url": "https://softwarecenter.qualcomm.com/api/download/software/sdks/Qualcomm_AI_Runtime_Community/All/2.50.0.260828/v2.50.0.260828.zip",
@@ -124075,6 +124062,13 @@
                 "accessed": "2026-11-08",
                 "http_status": 200,
                 "content_sha256": "ad4ceef60cb965b0a99507bd04842109430010daee63532f833ca99b3d9ed7d9"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/qualcomm/qai-appbuilder/main/docs/user_guide.md",
+                "shows": "Under \"Qualcomm® AI Runtime SDK\", the user guide says \"from v2.0.0, we don't need to prepare the below libraries since we've included these libraries into QAI AppBuilder extension(*.whl)\", and otherwise points to a \"QAIRT Runtime\" archive of the dependency libraries or to installing the SDK itself, so the wrapper still runs on the SDK's binary libraries.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "d480c53b66973e29d61dddb4c994161568d7a65997381c9190fce43ca656fca5"
               }
             ],
             "bucket": "closed",
@@ -124182,7 +124176,7 @@
               {
                 "axis": "openness",
                 "since": "2026-11-08",
-                "reason": "The license question is settled: the SDK's own license, LICENSE.pdf inside the public QAIRT 2.50 zip, was read 2026-11-08 under R-2026-11-08-n and is a proprietary AI Stack License (object-code distribution only, no reverse engineering). The axis is not dated only because the repository pages that also establish it, github.com/qualcomm/qai-appbuilder and github.com/quic/ai-engine-direct-helper, returned 403 to every fetch from this environment. Re-reading them dates the axis and releases this hold; dating it with the zip source also needs a DIGEST_EXEMPT entry in build/check_verification.py, since that source has no whole-body digest."
+                "reason": "The SDK's proprietary AI Stack License rests on LICENSE.pdf inside the public QAIRT 2.50 zip, read 2026-11-08 under R-2026-11-08-n (object-code distribution only, no reverse engineering). The repository pages were re-read on 2026-12-12 through the fetch-sources workflow, but they show only the wrapper's BSD 3-Clause license and that it wraps the SDK, not the SDK's own terms, and the user guide says v2.0.0 wheels bundle the SDK libraries. Dating the axis needs LICENSE.pdf re-read, with a DIGEST_EXEMPT entry in build/check_verification.py since that source has no whole-body digest, or a fresh first-party statement of the SDK's terms. The same zip's file listing, with the runtime shipped as prebuilt libraries, is what establishes `source: closed`; the wrapper pages establish nothing about the SDK."
               }
             ]
           },
@@ -129995,20 +129989,23 @@
             "components": "license:Apache-2.0(OSI);source:public(GitHub);execution harness + leaderboard public;core-gated:ungated(no paid tier or license key, harness runs locally with --execution local)",
             "confidence": "high",
             "note": "Apache-2.0 and fully public, and Apache-2.0 is an OSI license, so this is open source. The repo is archived and read-only, which freezes the source rather than withdrawing it, so it counts as public and ungated all the same.",
+            "last_verified": "2026-12-12",
             "sources": [
               {
                 "url": "https://github.com/bigcode-project/bigcodebench",
-                "shows": "Apache-2.0 license, public harness, 1140 tasks",
-                "accessed": "2026-06-04",
+                "shows": "The banner reads \"This repository was archived by the owner on Jul 20, 2026. It is now read-only.\" Repo metadata \"isArchived\":true with \"license\":{\"spdxId\":\"Apache-2.0\",\"name\":\"Apache License 2.0\"}, and the README announces \"a new benchmark for code generation with 1140 software-engineering-oriented programming tasks\".",
+                "accessed": "2026-12-12",
                 "establishes": [
                   "license",
                   "source"
-                ]
+                ],
+                "http_status": 200,
+                "content_sha256": "97e34cd0373eb0323395f91ee801847d064d0b9a6e1ca909ff70854d9a21fd81"
               },
               {
                 "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/main/README.md",
                 "shows": "README's evaluation command declares `--execution [e2b|gradio|local]`, so the harness runs end to end on the reader's own machine; the default `gradio` backend is a public Hugging Face evaluator Space the README tells you to clone for speed, and `e2b` is an optional third-party sandbox. Nothing in the README offers a paid tier, a commercial edition, or a license key, and the repo root carries no enterprise directory.",
-                "accessed": "2026-09-22",
+                "accessed": "2026-12-12",
                 "http_status": 200,
                 "content_sha256": "4aa8cbfa3111e92db886583d554a3c9e8f14561d47261d6441c069835e3bdc28",
                 "establishes": [
@@ -130018,7 +130015,7 @@
               {
                 "url": "https://api.github.com/repos/bigcode-project/bigcodebench/license",
                 "shows": "GitHub's license endpoint reports spdx_id Apache-2.0 for bigcode-project/bigcodebench and returns the Apache-2.0 text as the LICENSE body.",
-                "accessed": "2026-09-22",
+                "accessed": "2026-12-12",
                 "http_status": 200,
                 "content_sha256": "3ba3f912356b99d0ec10ae73ccbea48484efd7c182db1f9feda26d0a56ffdf45",
                 "establishes": [
@@ -130026,9 +130023,19 @@
                 ]
               },
               {
+                "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/main/LICENSE",
+                "shows": "The LICENSE file on main is the \"Apache License\" text, \"Version 2.0, January 2004\".",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "a858540b8dfd0c74db6953edaae85bde0b671643a7e2fb04a065f4dfd25fc28c",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
                 "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/main/README.md",
                 "shows": "The evaluation command still declares `--execution [e2b|gradio|local]`, so the harness runs end to end on the reader's own machine, and nothing in the README offers a paid tier, a commercial edition or a license key.",
-                "accessed": "2026-09-22",
+                "accessed": "2026-12-12",
                 "http_status": 200,
                 "content_sha256": "4aa8cbfa3111e92db886583d554a3c9e8f14561d47261d6441c069835e3bdc28",
                 "establishes": [
@@ -130147,24 +130154,19 @@
           "freshness": {
             "date": "2026-12-06",
             "basis": "partial",
+            "latest_axis_confirmation": "2026-12-12",
             "unconfirmed_axes": [
-              "capability",
-              "openness"
+              "capability"
             ],
             "verification_holds": [
               {
                 "axis": "capability",
                 "since": "2026-11-16",
                 "reason": "Its comparison peer opencompass could not be re-confirmed in this pass, so this capability axis cannot be dated after it."
-              },
-              {
-                "axis": "openness",
-                "since": "2026-11-16",
-                "reason": "The evidence audit did not pass this axis: Hashes, refetch digests, dates and quotes check out, and license (Apache-2.0 LICENSE + PyPI classifier), source and core-gated are established. But the published note and product comments assert the repo is 'archived and read-only'; the packet itself says github.com and api.github.com returned 403 and the statement was not re-verified (I re-tried both: 403 after 6 attempts; README and PyPI bodies contain no 'archiv' text). A date means everything in the score was confirmed, so this axis must not be dated this pass; leave it held/undated until a reachable source shows the archived flag, or a maintainer drops the claim from the note."
               }
             ]
           },
-          "version_note": "The harness repository was archived read-only in January 2026. The benchmark's dataset is listed separately on the map; this record is the runnable harness."
+          "version_note": "The harness repository took its last commit in January 2026 and was archived read-only on 2026-07-20. The benchmark's dataset is listed separately on the map; this record is the runnable harness."
         },
         {
           "slug": "opencompass",
@@ -130338,7 +130340,7 @@
               {
                 "axis": "adoption",
                 "since": "2026-10-08",
-                "reason": "The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares the repository not_primary_channel, so the axis is dated by re-reading its traction source. The banded quantity names the GitHub star count (7,299), and api.github.com returned 403 to the 2026-10-08 re-read, so that figure could not be confirmed. Settling it needs the star count re-read beside the README, and then the date."
+                "reason": "The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares the repository not_primary_channel, so the axis is dated by re-reading its traction source. The banded quantity names the GitHub star count, re-read on 2026-12-12 through the fetch-sources workflow at 7,692 (7,299 recorded). But the README now documents `pip install -U opencompass` as its first install path and building from source as the alternative, which undercuts the note's reason for not banding on PyPI downloads. Whether to band on the package is a routing decision to make before the axis is dated."
               },
               {
                 "axis": "capability",
@@ -130842,25 +130844,54 @@
             "relative_to": "lm-evaluation-harness",
             "relation": "two_below",
             "note": "OpenAI Evals pairs a registry of evals with custom-eval authoring and model-graded scoring. Its task coverage, backend breadth and agentic support are well behind lm-evaluation-harness.",
+            "comparison": {
+              "last_attested": "2026-12-12",
+              "sources": [
+                {
+                  "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/README.md",
+                  "shows": "The peer's README still lists \"Over 60 standard academic benchmarks for LLMs, with hundreds of subtasks and variants implemented\", \"Support for fast and memory-efficient inference with\" vLLM and \"Support for commercial APIs including\" OpenAI and TextSynth, and says it \"is the backend for\" the Open LLM Leaderboard. That task and backend breadth is far beyond what OpenAI Evals offers.",
+                  "accessed": "2026-12-12",
+                  "http_status": 200,
+                  "content_sha256": "816875f9fddceb267a4b17474ef1b4b98e5f0961d031212bbf8bb9f0095c792d"
+                }
+              ]
+            },
+            "last_verified": "2026-12-12",
             "sources": [
               {
                 "url": "https://github.com/openai/evals",
-                "shows": "framework + registry of benchmarks, custom eval authoring, model-graded grading",
-                "accessed": "2026-06-04"
+                "shows": "The repository page lists \"691 Commits\" on main, the README describes the eval registry and custom-eval authoring, and the repository is not archived.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "5a03046482697ca683d90b508bc70df1d6f149656be86031a31045c70f99fc62"
               },
               {
                 "url": "https://raw.githubusercontent.com/openai/evals/main/README.md",
                 "shows": "README: 'We offer an existing registry of evals to test different dimensions of OpenAI models and the ability to write your own custom evals'; private evals over your own data supported. No agentic-eval harness and no multi-backend abstraction described.",
-                "accessed": "2026-08-13",
+                "accessed": "2026-12-12",
                 "http_status": 200,
                 "content_sha256": "f0b50bd53e2fbc81be774a6bfb0cf20997aa7509bd22925ae779a87d57c7c914"
               },
               {
                 "url": "https://pypi.org/pypi/evals/json",
                 "shows": "The packaged README says \"We offer an existing registry of evals to test different dimensions of OpenAI models\" and supports custom and model-graded evals plus a Completion Function Protocol for \"prompt chains or tool-using agents\".",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-12",
                 "http_status": 200,
                 "content_sha256": "37e9429dba386cd3e50f08d5e05750d500eaa4b2ea485b6c6437df6514d6430f"
+              },
+              {
+                "url": "https://api.github.com/repos/openai/evals",
+                "shows": "The repository record shows \"archived\": false and \"pushed_at\": \"2026-04-14T15:29:57Z\", so nothing has been pushed to the repository in eight months, which is the slowed maintenance the value records.",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "379b9b423a3fef68246ffa72923b22f7a307ef1fa06fd4b74211e8e6998d107b"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/openai/evals/main/docs/eval-templates.md",
+                "shows": "The eval-templates doc lists the match graders \"basic/match.py:Match\", \"basic/includes.py:Includes\" and \"basic/fuzzy_match.py:FuzzyMatch\", an exact one, \"basic/json_match.py:JsonMatch\", that matches when the answer \"is identical to at least one answer from\" the references, and describes \"The model-graded eval template\".",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "27f73a9e7da563cd4c6aa63d749745facbb981f44f3947db301c80472d85497e"
               }
             ]
           },
@@ -130871,18 +130902,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-12-06",
-            "basis": "partial",
-            "latest_axis_confirmation": "2026-12-11",
-            "unconfirmed_axes": [
-              "capability"
-            ],
-            "verification_holds": [
-              {
-                "axis": "capability",
-                "since": "2026-11-16",
-                "reason": "The feature-matrix facts re-read cleanly today, but the recorded value also says maintenance has slowed, and the GitHub repo page and API both returned 403 so push activity could not be re-derived. A fetch of the repo state (pushed_at, commits) would settle it, and the two_below edge to lm-evaluation-harness stands unless that or the peer's own re-read contradicts it."
-              }
-            ]
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-12"
           }
         },
         {
@@ -133121,52 +133142,46 @@
           "openness": {
             "score": 2,
             "class": "source_available",
-            "components": "dashboard:public(free to browse);eval-code:partial-open(several org repos MIT/Apache - SWE-bench docker registry, eci-public, MirrorCode-data);benchmark-data:mixed(FrontierMath gated/private to prevent contamination; some public);no-unified-OSI-harness-product;source:partial(public dashboard and MIT component repos, but no end-to-end harness published and the FrontierMath problems are unpublished)",
+            "components": "dashboard:public(free to browse);eval-code:partial-open(several org repos MIT/Apache - SWE-bench docker registry, eci-public, MirrorCode);benchmark-data:mixed(FrontierMath gated/private to prevent contamination; some public);no-unified-OSI-harness-product;source:partial(public dashboard and MIT component repos, but no end-to-end harness published and the FrontierMath problems are unpublished)",
             "confidence": "medium",
             "note": "Epoch publishes its results dashboard openly and releases some evaluation components under MIT and Apache licenses. But FrontierMath, its headline benchmark, is deliberately private, and no single OSI-licensed harness runs the whole pipeline, which puts it closer to source-available than to fully open source.",
             "sources": [
               {
                 "url": "https://github.com/epoch-research",
-                "shows": "public org repos incl SWE-bench docker registry, eci-public (MIT), MirrorCode-data; mostly MIT/Apache-2.0",
-                "accessed": "2026-06-04",
+                "shows": "The organization page lists 43 repositories, among them epoch-inspect-kit-public (\"Inspect code shared between Epoch evals. Read-only public mirror of epoch-inspect-kit.\") and chess-puzzles-mirror (\"snapshot extracted from internal benchmarks repo\"): public mirrors of code and data that Epoch keeps internally.",
+                "accessed": "2026-12-12",
                 "establishes": [
                   "source"
-                ]
+                ],
+                "http_status": 200,
+                "content_sha256": "7549dccd42d0a4168f043c85d00122bd162b49f57ef97f5bed04225e2639a538"
               },
               {
                 "url": "https://epoch.ai/benchmarks",
-                "shows": "The hub describes itself as \"Explore trends in AI capabilities across time, by benchmark, or by model.\" and its FAQ says \"We publish task definitions for\" several of the benchmarks it runs itself, including GPQA Diamond and Mock AIME 2024-2025.",
-                "accessed": "2026-09-29",
+                "shows": "The hub describes itself as \"Explore trends in AI capabilities across time, by benchmark, or by model.\" and its FAQ says \"We publish task definitions for\" five of the benchmarks it runs itself, among them GPQA Diamond, Mock AIME 2024-2025, FrontierMath and SWE-bench Verified.",
+                "accessed": "2026-12-12",
                 "http_status": 200,
-                "content_sha256": "212ba724f746b3fc135907e73fa870917e6c21eb21f2fb7a63fc5c8e4786e0da",
+                "content_sha256": "80834ca9f00bc6ec9c9b24e9632e5be86369cca290a7707abc034e8e545c5a62",
                 "establishes": [
                   "source"
                 ]
               },
               {
                 "url": "https://epoch.ai/frontiermath",
-                "shows": "Epoch describes FrontierMath Tiers 1-4 as 'a benchmark of several hundred unpublished, highly challenging mathematics problems'. The problems are held back by design, so the benchmark behind the public dashboard cannot be run by a reader.",
-                "accessed": "2026-08-11",
+                "shows": "Epoch describes FrontierMath Tiers 1-4 as \"A benchmark of several hundred unpublished, highly challenging mathematics problems\". The problems are held back by design, so the benchmark behind the public dashboard cannot be run by a reader.",
+                "accessed": "2026-12-12",
                 "establishes": [
                   "source"
-                ]
+                ],
+                "http_status": 200,
+                "content_sha256": "39dad9d8bac7da850b47f02af37b906db5f70a92e8ca71dc99b85c5bf21cce4e"
               },
               {
-                "url": "https://api.github.com/orgs/epoch-research/repos",
-                "shows": "33 public repos in the epoch-research org. Licensed eval components include SWE-bench and SWE-bench-c7d4d9d4 (MIT), eci-public (MIT), MirrorCode (MIT), benchmark-stitching (MIT), epochutils (MIT), ftm (MIT) and timelines-direct-approach (Apache-2.0); MirrorCode-data and many others carry no license at all. There is no single end-to-end harness repo among them.",
-                "accessed": "2026-08-13",
+                "url": "https://api.github.com/orgs/epoch-research/repos?per_page=100",
+                "shows": "All 43 repositories in one page: 17 MIT (among them SWE-bench, MirrorCode, eci-public, benchmark-stitching and epoch-inspect-kit-public), 3 Apache-2.0, 3 with a license GitHub cannot identify, and 20 with none, MirrorCode-data and chess-puzzles-mirror among them.",
+                "accessed": "2026-12-12",
                 "http_status": 200,
-                "content_sha256": "04d116304264a51ecde5660e26f718f424101ec7fc25551d77f9fcbd4df7d19f",
-                "establishes": [
-                  "source"
-                ]
-              },
-              {
-                "url": "https://epoch.ai/frontiermath",
-                "shows": "Epoch describes FrontierMath Tiers 1-4 as \"A benchmark of several hundred unpublished, highly challenging mathematics problems\", so the headline benchmark behind the dashboard cannot be run by a reader.",
-                "accessed": "2026-09-29",
-                "http_status": 200,
-                "content_sha256": "fbeca8fe6f21a930f5f25f35af6bb311375834775e7849c517103ce6f3fed971",
+                "content_sha256": "60a9ba182628e7d43401f6c3b117333ca02108632197ff91ee6551bd374433b0",
                 "establishes": [
                   "source"
                 ]
@@ -133200,7 +133215,7 @@
                 "parts": [
                   {
                     "value": "partial-open",
-                    "detail": "several org repos MIT/Apache - SWE-bench docker registry, eci-public, MirrorCode-data"
+                    "detail": "several org repos MIT/Apache - SWE-bench docker registry, eci-public, MirrorCode"
                   }
                 ]
               },
@@ -133274,7 +133289,7 @@
           "maturity": 3.5,
           "mature": false,
           "freshness": {
-            "date": "2026-11-16",
+            "date": "2026-12-12",
             "basis": "commit",
             "unconfirmed_axes": [
               "adoption",
@@ -133295,7 +133310,7 @@
               {
                 "axis": "openness",
                 "since": "2026-11-16",
-                "reason": "github.com/epoch-research and api.github.com/orgs/epoch-research/repos both returned HTTP 403 after 6 attempts, so the org repo inventory behind 'no end-to-end harness published' and the licensed-versus-unlicensed split could not be re-read today. Re-fetch the org repo list (or each repo tree) when GitHub answers to settle it; the fetched epoch.ai pages and three raw MIT LICENSE files raise no contradiction."
+                "reason": "The organization inventory was re-read on 2026-12-12 through the fetch-sources workflow: 43 repositories, 17 MIT and 3 Apache-2.0. That reading weakens the claim that no end-to-end harness is published. Epoch says it runs its evaluations on the open Inspect framework, epoch-inspect-kit-public (MIT) is \"Inspect code shared between Epoch evals\", and the benchmarks FAQ says Epoch publishes task definitions for GPQA Diamond, MATH Level 5, Mock AIME 2024-2025, FrontierMath and SWE-bench Verified that are \"extremely close to the code we used to run the evaluations\". Source may still be partial, since FrontierMath's problems are private and runs are not pinned to the published revisions, but that needs a re-read of the published task definitions, recorded in a source, before the axis is dated."
               }
             ]
           }
@@ -135730,13 +135745,14 @@
             "components": "license:MIT(OSI);source:public;no-feature-gated-core;implements OpenAI + Anthropic API surfaces; 23 pluggable inference providers;core-gated:ungated",
             "confidence": "high",
             "note": "Fully open: MIT-licensed with the full source public, and nothing in the core is withheld. The project homepage calls OGX Apache 2.0 licensed, but the repository's LICENSE file and its package metadata both say MIT, and the LICENSE file is what governs.",
+            "last_verified": "2026-12-12",
             "sources": [
               {
                 "url": "https://github.com/ogx-ai/ogx",
-                "shows": "MIT license; v1.0.2 (May 13 2026); ~8.4k stars; agentic API server composing inference providers + vector stores + tools",
-                "accessed": "2026-08-13",
+                "shows": "Repo metadata \"isPrivate\":false,\"isArchived\":false and \"license\":{\"spdxId\":\"MIT\",\"name\":\"MIT License\"}. The README calls OGX an \"Open-source agentic API server for building AI applications. OpenAI-compatible. Any model, any infrastructure.\" and says to \"connect with any OpenAI, Anthropic, or Google GenAI client\". The top-level tree (src, client-sdks, containers, docs, tests) has no enterprise directory, and nothing on the page names a paid tier or a license key.",
+                "accessed": "2026-12-12",
                 "http_status": 200,
-                "content_sha256": "de5ccf9111c512af57e35cf2ea36eba5654a9bfd774638f9a409611448d6535b",
+                "content_sha256": "f73e5a6f18711c9b1f1b44e7271949dd4868c83ae980d8851f2a0d695a41bb33",
                 "establishes": [
                   "license",
                   "source",
@@ -135745,10 +135761,10 @@
               },
               {
                 "url": "https://ogx-ai.github.io/blog/from-llama-stack-to-ogx",
-                "shows": "renamed from Llama Stack; model-agnostic, multi-SDK, routes to inference backends rather than serving weights itself",
-                "accessed": "2026-08-13",
+                "shows": "The post \"From Llama Stack to OGX: A New Name, A Sharper Mission\" explains \"why we renamed\" and says \"The project supports 23 inference providers. You can run GPT-4, Claude, Gemini, Mistral, or any model you want behind OGX.\"",
+                "accessed": "2026-12-12",
                 "http_status": 200,
-                "content_sha256": "af49c5ef04b44dae891b2ac66d7a92805045bebe4c9c9c27499e5afe3505d39c",
+                "content_sha256": "d0028e34a5270fa0231844103e370221013377e444d7ec910d11db0d72b857a1",
                 "establishes": [
                   "source"
                 ]
@@ -135756,7 +135772,7 @@
               {
                 "url": "https://raw.githubusercontent.com/ogx-ai/ogx/main/LICENSE",
                 "shows": "\"MIT License\" and \"Copyright (c) The OGX Contributors\", followed by the standard MIT grant, \"Permission is hereby granted, free of charge\".",
-                "accessed": "2026-11-08",
+                "accessed": "2026-12-12",
                 "http_status": 200,
                 "content_sha256": "9d14df00e94ae382991088334d22674be86da75921525512a6d472a484bca0e1",
                 "establishes": [
@@ -135766,9 +135782,9 @@
               {
                 "url": "https://raw.githubusercontent.com/ogx-ai/ogx/main/pyproject.toml",
                 "shows": "The package metadata declares license = { \"text\" = \"MIT\" } and the classifier \"License :: OSI Approved :: MIT License\".",
-                "accessed": "2026-11-08",
+                "accessed": "2026-12-12",
                 "http_status": 200,
-                "content_sha256": "50a41ddba4ebbb0d26216d3f9ec98ced9fc397969c259d8725d7beb2cdc25a29",
+                "content_sha256": "089f2cc204d36f93247d96f7fab292329418cea2b592a7db7d7c479b4866498b",
                 "establishes": [
                   "license"
                 ]
@@ -135895,18 +135911,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "partial",
-            "latest_axis_confirmation": "2026-12-06",
-            "unconfirmed_axes": [
-              "openness"
-            ],
-            "verification_holds": [
-              {
-                "axis": "openness",
-                "since": "2026-11-08",
-                "reason": "The license question is settled: the repository LICENSE file and pyproject.toml, read 2026-11-08, both say MIT, and the LICENSE file governs over the homepage's \"Apache 2.0 licensed\". The axis is not dated only because the repository page github.com/ogx-ai/ogx, which also establishes this axis, returned 403 to every fetch from this environment. Re-reading that page dates the axis and releases this hold."
-              }
-            ]
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-12"
           },
           "version_note": "The rebrand carried continuous commit history across the rename, so this is the same project rather than a fork."
         },
@@ -137715,7 +137721,7 @@
               {
                 "axis": "adoption",
                 "since": "2026-09-29",
-                "reason": "No fresh source carries a countable adoption figure: the docs, blog and FAQ pages state no usage numbers, and the star count (4,772) exists only as an uncited warehouse cross-check because api.github.com returned 403. A fetched api.github.com/repos/thunderbird/thunderbolt response (stargazers_count, forks_count) or release-asset download counts would settle it."
+                "reason": "The star count was the missing figure, and api.github.com/repos/thunderbird/thunderbolt, read on 2026-12-12 through the fetch-sources workflow, gives 4,837, inside the 1K-10K band that matches level 2. The docs, blog and FAQ pages still state no usage numbers. But neither the Register article nor the README now says the project is in active development and mid-security-audit, as the note does, so the note needs a source or a rewrite before the date."
               }
             ]
           },
@@ -138756,7 +138762,7 @@
               {
                 "axis": "openness",
                 "since": "2026-09-29",
-                "reason": "github.com/features/copilot returned 403 after 6 attempts and is the only page that establishes closed source and no self-host; the terms page fetched instead names only the governing agreements. Settle by re-fetching the Copilot product page or a GitHub page that states no source release or self-hosted build exists."
+                "reason": "github.com/features/copilot returned 403 after 6 attempts and is the only page that establishes closed source and no self-host; the terms page fetched instead names only the governing agreements. Settle by re-fetching the Copilot product page or a GitHub page that states no source release or self-hosted build exists. Re-fetched 2026-12-12 through the fetch-sources workflow, the product page lists pricing plans but states nothing about a source release or self-hosting, so it still does not settle the axis; the MIT-licensed Copilot Chat extension noted on github-copilot bears on this product's source component too."
               }
             ]
           }
@@ -146374,7 +146380,7 @@
               {
                 "axis": "openness",
                 "since": "2026-09-29",
-                "reason": "github.com/features/copilot, the page establishing the hosted-only, proprietary reading, returned HTTP 403 from this pass. The Copilot Chat extension (microsoft/vscode-copilot-chat) is MIT-licensed while the service and the Copilot CLI are proprietary, so whether the open client changes the source component is an update-product decision to make alongside a readable vendor page."
+                "reason": "github.com/features/copilot, the only page that established closed source and no self-hosting, was re-read on 2026-12-12 through the fetch-sources workflow. It lists pricing plans but says nothing about a source release or self-hosting, and the terms page names only the governing agreements. The MIT-licensed Copilot Chat extension, noted on github-copilot, bears on this product's source component too. Settling it needs a first-party statement on the source and self-hosting, and a reading of whether the open extension changes the source component."
               }
             ]
           },
@@ -182863,19 +182869,22 @@
           "openness": {
             "score": 2,
             "class": "source_available",
-            "components": "license:Elastic-License-2.0(app/LICENSE, the AgentOps application)+MIT(OSI, root LICENSE, the agentops SDK);source:public(SDK + self-hostable app dir);commercial:app.agentops.ai-SaaS-dashboard-is-the-primary-product;core-gated:ungated(app/ ships the whole platform - api, dashboard, clickhouse, opentelemetry-collector, supabase, deploy, landing and compose.yaml - with no ee/ or enterprise directory, no license-key check and no premium flag)",
+            "components": "license:Elastic-License-2.0(app/LICENSE, the AgentOps application)+MIT(OSI, root LICENSE, the agentops SDK);source:public(SDK + self-hostable app dir);commercial:app.agentops.ai-SaaS-dashboard-is-the-primary-product;core-gated:ungated(app/ ships the whole platform - api, dashboard, clickhouse, opentelemetry-collector, supabase, deploy, landing and compose.yaml - with no ee/ or enterprise directory at its top level)",
             "confidence": "medium",
-            "note": "AgentOps' application is released under the Elastic License 2.0, which forbids offering it as a hosted or managed service, so the app is source-available rather than open source even though nothing is withheld for a paid tier. The MIT license at the repository root covers only the separate agentops SDK, not this application.",
+            "note": "AgentOps' application is released under the Elastic License 2.0, which forbids offering it as a hosted or managed service, so the app is source-available rather than open source, even though the whole app, dashboard and API included, is published for self-hosting. The MIT license at the repository root covers only the separate agentops SDK, not this application.",
+            "last_verified": "2026-12-12",
             "sources": [
               {
                 "url": "https://github.com/AgentOps-AI/agentops",
-                "shows": "MIT-licensed SDK; complementary SaaS dashboard at app.agentops.ai; self-host option",
-                "accessed": "2026-06-04"
+                "shows": "Repo metadata \"isPrivate\":false,\"isArchived\":false, and GitHub labels the repository \"MIT license\" from the root LICENSE. The README's \"Open Source\" section says \"The AgentOps app is open source under the MIT license. Explore the code in our app directory\", which app/LICENSE contradicts, and its \"Self-Host\" section reads \"Want to run AgentOps on your own cloud? You're covered\".",
+                "accessed": "2026-12-12",
+                "http_status": 200,
+                "content_sha256": "b58521c097fd4885d121dc77d84110885194cf0ccd40d170db28e762ccadb9ed"
               },
               {
                 "url": "https://raw.githubusercontent.com/AgentOps-AI/agentops/main/app/LICENSE",
                 "shows": "Elastic License 2.0, verbatim: \"You may not provide the software to third parties as a hosted or managed service\". Added in the \"AgentOps OSS release (#1190)\" commit of 2025-08-09, so the app was published under it.",
-                "accessed": "2026-08-12",
+                "accessed": "2026-12-12",
                 "http_status": 200,
                 "content_sha256": "a8f8f19b2ff2d9ebbc8eb8fb4c490399c6acbe027d81cfda7f2aec109fb983d0",
                 "establishes": [
@@ -182885,7 +182894,7 @@
               {
                 "url": "https://raw.githubusercontent.com/AgentOps-AI/agentops/main/LICENSE",
                 "shows": "The root LICENSE, which is plain MIT with no carve-out clause of any kind - unlike langfuse, agenta or litellm, it does not name a directory it excludes. It therefore governs the repository root, where the agentops Python SDK lives, and says nothing about app/, which carries its own LICENSE. GitHub's license endpoint reports MIT for the repo on the strength of this file.",
-                "accessed": "2026-08-12",
+                "accessed": "2026-12-12",
                 "http_status": 200,
                 "content_sha256": "cd65bda1266925500c05493e89638258193b73b213617d81514f9f7979a32985",
                 "establishes": [
@@ -182894,10 +182903,10 @@
               },
               {
                 "url": "https://api.github.com/repos/AgentOps-AI/agentops/contents/app",
-                "shows": "The app directory, listed to test whether anything is withheld. It holds LICENSE, README.md, SETUP_GUIDE.md, api, dashboard, clickhouse, opentelemetry-collector, deploy, e2e, graphana, landing, supabase, scripts and compose.yaml. There is no ee/, no enterprise/ and no second license below it. The published tree is the running platform, so on the core_gated question nothing is held back.",
-                "accessed": "2026-08-12",
+                "shows": "The app directory, listed to test whether anything is withheld. It holds LICENSE, README.md, SETUP_GUIDE.md, api, dashboard, clickhouse, opentelemetry-collector, deploy, e2e, graphana, handbook, landing, supabase, scripts and compose.yaml, with its build and lint files. At this level there is no ee/ or enterprise/ directory, and app/LICENSE is the only license file. The listing is one level deep, so it says nothing about the files below these directories.",
+                "accessed": "2026-12-12",
                 "http_status": 200,
-                "content_sha256": "023d3c45814e0b6066fc58537cf4412036621952d27b06c610e116a8e1ab39c5",
+                "content_sha256": "4e46a9f594dc16ce5cc2b9e288ac22cec7d480f8e3203851105921d69270fdaf",
                 "establishes": [
                   "core-gated",
                   "source"
@@ -182906,7 +182915,7 @@
               {
                 "url": "https://raw.githubusercontent.com/AgentOps-AI/agentops/main/README.md",
                 "shows": "The vendor's own claims, recorded including the one the LICENSE contradicts. Under \"Open Source\": \"The AgentOps app is open source under the MIT license. Explore the code in our app directory.\" Under \"Self-Hosting\": \"Looking to run the full AgentOps app (Dashboard + API backend) on your machine? Follow the setup guide in app/README.md\", and the feature table lists \"Self-Host: Want to run AgentOps on your own cloud? You're covered\". The self-host claim checks out against app/; the MIT claim does not check out against app/LICENSE.",
-                "accessed": "2026-08-12",
+                "accessed": "2026-12-12",
                 "http_status": 200,
                 "content_sha256": "6cf775117207bfda15954e839da8a8cd64fa7f95325db682c2512ffad1d90c41",
                 "establishes": [
@@ -182947,7 +182956,7 @@
                 "parts": [
                   {
                     "value": "ungated",
-                    "detail": "app/ ships the whole platform - api, dashboard, clickhouse, opentelemetry-collector, supabase, deploy, landing and compose.yaml - with no ee/ or enterprise directory, no license-key check and no premium flag"
+                    "detail": "app/ ships the whole platform - api, dashboard, clickhouse, opentelemetry-collector, supabase, deploy, landing and compose.yaml - with no ee/ or enterprise directory at its top level"
                   }
                 ]
               },
@@ -183033,18 +183042,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-24",
-            "basis": "partial",
-            "latest_axis_confirmation": "2026-09-29",
-            "unconfirmed_axes": [
-              "openness"
-            ],
-            "verification_holds": [
-              {
-                "axis": "openness",
-                "since": "2026-09-29",
-                "reason": "The core-gated reading (no enterprise directory or license-key check in app/) rests on a repository tree listing that cannot be re-fetched: the GitHub API returns 403 through this environment's proxy. Settling it needs a fetchable raw file or listing of the app/ tree."
-              }
-            ]
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-12"
           }
         },
         {
@@ -221437,7 +221436,7 @@
               {
                 "axis": "adoption",
                 "since": "2026-10-08",
-                "reason": "The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares the repository not_primary_channel, so the axis is dated by re-reading its traction source. The 2026-10-08 re-read confirmed the Cloud Security Alliance launch post still names no adopter, but the banded quantity names the GitHub star count (948), and api.github.com returned 403. Settling it needs the star count re-read, and then the date."
+                "reason": "The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares the repository not_primary_channel, so the axis is dated by re-reading its traction source. The Cloud Security Alliance launch post still names no adopter, and the banded quantity's GitHub star count was re-read on 2026-12-12 through the fetch-sources workflow at 956 (948 recorded; last push still 2026-01-08). Neither cited source carries the $5M seed round in the banded quantity or the CONFSEC consumer in the note, so those need a source, or the note and quantity a rewrite, before the date."
               }
             ]
           },
@@ -233300,7 +233299,7 @@
               {
                 "axis": "adoption",
                 "since": "2026-10-08",
-                "reason": "The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares the repository not_primary_channel, so the axis is dated by re-reading its traction source. The only cited source, the google-coral organization listing on api.github.com, returned 403 on 2026-10-08. Settling it needs that listing re-read, or a fetchable page carrying the Coral Dev Board's traction, and then the date."
+                "reason": "The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares the repository not_primary_channel, so the axis is dated by re-reading its traction source. That source, the google-coral organization listing, was re-read on 2026-12-12 through the fetch-sources workflow: 35 of its 40 repositories are now archived, the whole Edge TPU stack among them. Coral's product page (coral.ai/products/, now developers.google.com/coral) links a \"Coralboard\" section, so the note's claim that the page no longer names any board needs a re-read, and the band a look against the archived stack, before the date."
               },
               {
                 "axis": "capability",
@@ -244234,7 +244233,7 @@
     }
   },
   "n_total": 1332,
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "version": "0.6.0",
   "released": "2026-11-12",
   "contract": 2,
