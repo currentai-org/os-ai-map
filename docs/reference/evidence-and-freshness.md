@@ -1034,8 +1034,9 @@ Two impossible pairs are worth spelling out, because each sits between two rungs
 hand-entered value slips across.
 
 - **`2 / open_core`.** `open_core` in this ladder means an OSI core with functionality withheld
-  for a paid tier. Published source for part of a product whose engine stays closed is
-  `source: partial`, which reaches `2 / source_available`, so here it is the class that moves.
+  for a paid tier. Published source that implements some substantive functionality of the
+  product, where the complete implementation is not published, is `source: partial`
+  (R-2026-12-13-c), which reaches `2 / source_available`, so here it is the class that moves.
 - **`4 / open_source`.** The two top rungs differ in one component, `core-gated`. Whether the
   record settles at `4 / open_core` or `5 / open_source` depends on what the vendor's pricing
   page supports, and either value may be the one that moves.

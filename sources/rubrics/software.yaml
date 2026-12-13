@@ -177,15 +177,15 @@ openness:
   - when: {source: closed}
     then: {score: 1, class: closed}
     because: >-
-      No source implementing the product's core function is published, so nothing about the
-      license can help. Published client SDKs, API wrappers or deployment tooling do not change
+      No source implementing the product's core functionality is published, so nothing about
+      the license can help. Published client SDKs, API wrappers or deployment tooling do not change
       that, and neither does a deployment of the closed software in the customer's own cloud.
   - when: {source: partial}
     then: {score: 2, class: source_available}
     because: >-
-      Part of the product's implementation is published, not all of it. Readable in part,
-      not runnable as a whole - `memori` publishes the core that stores and recalls memories,
-      but the engine that extracts them runs only as Memori's hosted service.
+      Source for some of the product's substantive functionality is published, not all of it.
+      Readable in part, not runnable as a whole - `memori` publishes the core that stores and
+      recalls memories, but not the engine that extracts them.
   - when: {license_tier: competition_restricted, source: public}
     then: {score: 2, class: source_available}
     because: >-
