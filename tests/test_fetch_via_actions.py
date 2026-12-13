@@ -444,6 +444,68 @@ def test_the_workflow_keeps_error_bodies_and_logs_no_records():
     assert "cat out/results.jsonl" not in text
 
 
+def test_the_workflow_reads_its_urls_from_the_event_not_the_step_environment():
+    # GitHub prints a step's `env:` at the top of its log, so a URL passed there is in the
+    # public log before any rule can refuse it.
+    text = WORKFLOW_FILE.read_text()
+    assert "URLS: ${{ inputs.urls }}" not in text
+    assert 'os.environ["GITHUB_EVENT_PATH"]' in text
+    assert "inputs.urls" not in text.split("jobs:", 1)[1]
+
+
+def test_a_url_python_cannot_parse_fails_on_its_own_and_gets_no_token(monkeypatch):
+    from build import fetch_source
+    from build.check_refetch import _headers, token_host
+
+    monkeypatch.setenv("GITHUB_TOKEN", "tok")
+    url = "https://[github.com]/a"
+    assert token_host(url) is None and "Authorization" not in _headers(url)
+    waits = []
+    record = fetch_source.fetch(url, 5, None, sleep=waits.append)
+    assert record["http_status"] is None and record["transient"] is True
+    assert record["error"].startswith("InvalidURL")
+    assert waits == [] and record["attempts"] == 1  # a URL requests refuses is sent once
+
+
+def test_a_redirect_to_an_unparseable_url_fails_that_fetch_only(monkeypatch):
+    import requests
+
+    from build import fetch_source
+
+    def redirect_to_garbage(adapter, request, **kwargs):
+        resp = requests.Response()
+        resp.request, resp.url, resp.status_code = request, request.url, 302
+        resp.headers["Location"] = "https://[bad/x"
+        resp.raw, resp._content = io.BytesIO(b""), b""
+        return resp
+
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", redirect_to_garbage)
+    record = fetch_source.fetch("https://example.com/a", 5, None, sleep=lambda s: None)
+    assert record["http_status"] is None and record["attempts"] == 1
+    assert record["error"].startswith("InvalidURL: ValueError")
+
+
+def test_the_weekly_refetch_reads_a_redirect_to_an_unparseable_url_as_unreachable(monkeypatch):
+    # check_refetch's own callers of http_get catch only RequestException, so the ValueError
+    # requests lets out here used to crash refetch.yml rather than mark one source.
+    import requests
+
+    from build import check_refetch
+
+    def redirect_to_garbage(adapter, request, **kwargs):
+        resp = requests.Response()
+        resp.request, resp.url, resp.status_code = request, request.url, 302
+        resp.headers["Location"] = "https://[bad/x"
+        resp.raw, resp._content = io.BytesIO(b""), b""
+        return resp
+
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", redirect_to_garbage)
+    source = check_refetch.Source(product="p", axis="openness", url="https://example.com/a",
+                                  digest="0" * 64, status=200, accessed=None)
+    outcome, detail = check_refetch.refetch(source, 5, sleep=lambda s: None)
+    assert outcome == "unreachable" and detail.startswith("InvalidURL")
+
+
 def test_the_token_goes_only_where_both_parsers_agree_on_a_github_host(monkeypatch):
     from build.check_refetch import _headers, token_host
 

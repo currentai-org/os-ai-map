@@ -22,6 +22,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   linked to IndicXTREME by `lineage.part_of` (R-2026-11-18-e). The category's capability gap no longer
   fires, because IndicQA, open and at band 4, is now its best fully open product
   ([#1101](https://github.com/currentai-org/os-ai-map/pull/1101)).
+- Rows for six evaluation sets AfroBench runs and their publishers also release on their own: AfriMMLU,
+  AfriXNLI and AfriMGSM (IrokoBench), InjongoIntent, Uhura-ARC-Easy and NaijaRC, each linked to AfroBench,
+  which counts once with them toward the stage (R-2026-11-18-d)
+  ([#1105](https://github.com/currentai-org/os-ai-map/pull/1105)).
 - `build.fetch_source` fetches the GitHub URLs a cloud session's proxy blocks through the
   fetch-sources workflow, so the agent leg of re-verification can confirm github.com and
   api.github.com sources. It also stops retrying that proxy's 403, which no retry changes.
@@ -84,10 +88,13 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Security
 
-- The fetch-sources workflow refuses a URL with a user name or password before the host and logs
-  counts rather than records; a session refuses any runner digest that comes without the body it
-  was taken from, and `GITHUB_TOKEN` goes to a GitHub host only when both URL parsers agree on it
-  ([#1188](https://github.com/currentai-org/os-ai-map/pull/1188)).
+- The fetch-sources workflow stopped printing its URLs in the step header, and a URL Python
+  cannot parse, or a redirect to one, failed on its own instead of crashing the whole batch
+  ([#1190](https://github.com/currentai-org/os-ai-map/pull/1190)).
+- The fetch-sources workflow refused a URL with a user name or password before the host and
+  logged counts rather than records; a session refused any runner digest that came without the
+  body it was taken from, and `GITHUB_TOKEN` went to a GitHub host only when both URL parsers
+  agreed on it ([#1188](https://github.com/currentai-org/os-ai-map/pull/1188)).
 
 ## [0.6.0] - 2026-11-12
 
