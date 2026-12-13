@@ -80,8 +80,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Security
 
-- The fetch-sources workflow refuses a URL with a user name or password before the host, and a
-  session refuses a runner record that claims a digest without the body it was taken from.
+- The fetch-sources workflow refuses a URL with a user name or password before the host and logs
+  counts rather than records; a session refuses any runner digest that comes without the body it
+  was taken from, and `GITHUB_TOKEN` goes to a GitHub host only when both URL parsers agree on it
+  ([#1188](https://github.com/currentai-org/os-ai-map/pull/1188)).
 
 ## [0.6.0] - 2026-11-12
 

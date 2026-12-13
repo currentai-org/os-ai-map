@@ -194,7 +194,7 @@ def test_inside_github_actions_nothing_is_dispatched(monkeypatch):
 def test_the_cli_replaces_only_the_blocked_records(monkeypatch, capsys):
     blocked = {"url": "https://github.com/a/b", "session_blocked": True, "transient": True}
     plain = {"url": "https://example.com/x", "http_status": 200, "content_sha256": "1" * 64}
-    monkeypatch.setattr(fetch_source, "fetch", lambda url, timeout, body_dir: blocked if "github" in url else plain)
+    monkeypatch.setattr(fetch_source, "fetch", lambda url, timeout, body_dir, **kw: blocked if "github" in url else plain)
     monkeypatch.setattr(fetch_via_actions, "can_dispatch", lambda: True)
     sent = {}
 
@@ -212,7 +212,7 @@ def test_the_cli_replaces_only_the_blocked_records(monkeypatch, capsys):
 
 def test_never_keeps_the_blocked_record(monkeypatch, capsys):
     blocked = {"url": "https://github.com/a/b", "session_blocked": True, "transient": True}
-    monkeypatch.setattr(fetch_source, "fetch", lambda url, timeout, body_dir: blocked)
+    monkeypatch.setattr(fetch_source, "fetch", lambda url, timeout, body_dir, **kw: blocked)
     monkeypatch.setattr(fetch_via_actions, "fetch_via_workflow", Mock(side_effect=AssertionError))
     monkeypatch.setattr(sys, "argv", ["fetch_source", "--via-actions", "never", "https://github.com/a/b"])
     assert fetch_source.main() == 0
@@ -388,16 +388,133 @@ def test_a_status_without_one_is_failed_too():
     assert "uploaded no body" in out[url]["via_actions_error"]
 
 
-def test_an_error_status_keeps_its_status_but_not_its_unchecked_digest():
-    # fetch_source saves no body for a 4xx or 5xx, so the runner cannot upload one. The status is
-    # the finding (a 404 is how a dead citation shows up) and stays; the error page's digest
-    # cannot be checked here, so it does not come back.
-    url = "https://api.github.com/repos/a/gone"
+def test_an_error_status_comes_back_with_its_checked_digest_but_no_saved_body(tmp_path):
+    # A 404 is evidence (a missing LICENSE, a removed page), and check_verification wants its
+    # digest. The workflow keeps error bodies, so the digest is checked against the bytes like
+    # any other; the body itself is not saved, as fetch_source saves none for an error page.
+    url = "https://api.github.com/repos/a/gone/license"
+    body = b'{"message":"Not Found","status":"404"}'
+    digest = hashlib.sha256(body).hexdigest()
+    gh = FakeGh(artifact({"bodies/x.body": body},
+                         [{"url": url, "http_status": 404, "content_sha256": digest, "body_path": "out/bodies/x.body"}]))
+    out = fetch_via_actions.fetch_via_workflow([url], tmp_path, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    assert out[url]["http_status"] == 404
+    assert out[url]["content_sha256"] == digest
+    assert "body_path" not in out[url] and "via_actions_error" not in out[url]
+    assert not list(tmp_path.iterdir())
+
+
+def test_an_error_status_without_its_body_is_failed():
+    url = "https://api.github.com/repos/a/gone/license"
     gh = FakeGh(artifact({}, [{"url": url, "http_status": 404, "content_sha256": "0" * 64}]))
     out = fetch_via_actions.fetch_via_workflow([url], None, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
-    assert out[url]["http_status"] == 404
     assert "content_sha256" not in out[url]
-    assert "via_actions_error" not in out[url]
+    assert "uploaded no body" in out[url]["via_actions_error"]
+
+
+def test_a_malformed_line_or_body_path_fails_that_url_and_nothing_raises():
+    good, odd = "https://api.github.com/repos/a/b", "https://api.github.com/repos/c/d"
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as zf:
+        zf.writestr("results.jsonl", "\n".join([
+            json.dumps(["not", "an", "object"]),
+            json.dumps({"url": odd, "http_status": 200, "content_sha256": "0" * 64, "body_path": 7}),
+            json.dumps({"url": good, "http_status": 503, "transient": True}),
+        ]) + "\n")
+    gh = FakeGh(buffer.getvalue())
+    out = fetch_via_actions.fetch_via_workflow([good, odd], None, gh=gh, sleep=Mock(), repo="o/r", log=Mock())
+    assert "uploaded no body" in out[odd]["via_actions_error"]
+    assert out[good]["transient"] is True and "via_actions_error" not in out[good]
+
+
+def test_fetch_source_keeps_an_error_body_only_when_asked(tmp_path, monkeypatch):
+    url = "https://api.github.com/repos/a/gone/license"
+    page = response(b'{"message":"Not Found"}', 404, url)
+    monkeypatch.setattr(fetch_source, "http_get", lambda *a, **k: page)
+    plain = fetch(url, body_dir=tmp_path / "plain")
+    kept = fetch(url, body_dir=tmp_path / "kept", keep_error_bodies=True)
+    assert "body_path" not in plain and not (tmp_path / "plain").exists()
+    assert Path(kept["body_path"]).read_bytes() == b'{"message":"Not Found"}'
+    assert kept["content_sha256"] == plain["content_sha256"]
+
+
+def test_the_workflow_keeps_error_bodies_and_logs_no_records():
+    text = WORKFLOW_FILE.read_text()
+    assert "--keep-error-bodies" in text
+    assert "cat out/results.jsonl" not in text
+
+
+def test_the_token_goes_only_where_both_parsers_agree_on_a_github_host(monkeypatch):
+    from build.check_refetch import _headers, token_host
+
+    monkeypatch.setenv("GITHUB_TOKEN", "tok")
+    for url in ["https://api.github.com/repos/a/b", "https://github.com/a/b",
+                "https://raw.githubusercontent.com/a/b/main/README.md"]:
+        assert token_host(url) and _headers(url)["Authorization"] == "Bearer tok"
+    # urlparse reads github.com in the first; urllib3, which requests connects through,
+    # connects to evil.example. User-info of any kind gets no token either.
+    for url in ["https://evil.example\\@github.com/x", "https://github.com\\@evil.example/x",
+                "https://user:pw@github.com/a/b", "https://tok@api.github.com/repos/a/b",
+                "https://example.com/a", "https://github.com.evil.example/a"]:
+        assert token_host(url) is None and "Authorization" not in _headers(url)
+
+
+class _Wire:
+    """Stands in for the network under requests, recording what each request carried."""
+
+    def __init__(self, answers):
+        self.answers = answers  # (predicate on the prepared request, status, location or None)
+        self.seen = []
+
+    def send(self, adapter, request, **kwargs):
+        import requests
+
+        self.seen.append((request.url, request.headers.get("Authorization"),
+                          request.headers.get("Accept-Encoding")))
+        status, location = next((st, loc) for pred, st, loc in self.answers if pred(request))
+        resp = requests.Response()
+        resp.request, resp.url, resp.status_code = request, request.url, status
+        resp.raw, resp._content = io.BytesIO(b""), b"page"
+        if location:
+            resp.headers["Location"] = location
+        return resp
+
+
+def test_http_get_drops_the_token_when_github_redirects_off_its_host(monkeypatch):
+    # requests drops Authorization when a redirect changes the host. Exercised end to end
+    # through http_get, so a change in requests or in how http_get follows redirects fails here.
+    import requests
+
+    monkeypatch.setenv("GITHUB_TOKEN", "tok")
+    wire = _Wire([(lambda r: "api.github.com" in r.url, 302, "https://example.com/elsewhere"),
+                  (lambda r: True, 200, None)])
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", lambda self, req, **kw: wire.send(self, req, **kw))
+    assert http_get("https://api.github.com/repos/a/b", sleep=Mock()).status_code == 200
+    assert wire.seen[0][:2] == ("https://api.github.com/repos/a/b", "Bearer tok")
+    assert wire.seen[1][:2] == ("https://example.com/elsewhere", None)
+
+
+def test_the_encoding_retry_drops_the_token_on_a_redirect_too(monkeypatch):
+    import requests
+
+    monkeypatch.setenv("GITHUB_TOKEN", "tok")
+    wire = _Wire([(lambda r: "api.github.com" in r.url and r.headers.get("Accept-Encoding") != "gzip", 403, None),
+                  (lambda r: "api.github.com" in r.url, 302, "https://example.com/elsewhere"),
+                  (lambda r: True, 200, None)])
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", lambda self, req, **kw: wire.send(self, req, **kw))
+    assert http_get("https://api.github.com/repos/a/b", sleep=Mock()).status_code == 200
+    assert [w[1] for w in wire.seen] == ["Bearer tok", "Bearer tok", None]
+    assert wire.seen[1][2] == "gzip" and wire.seen[2][0] == "https://example.com/elsewhere"
+
+
+def test_http_get_sends_no_token_to_a_backslash_authority(monkeypatch):
+    import requests
+
+    monkeypatch.setenv("GITHUB_TOKEN", "tok")
+    wire = _Wire([(lambda r: True, 200, None)])
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", lambda self, req, **kw: wire.send(self, req, **kw))
+    http_get("https://evil.example\\@github.com/x", sleep=Mock())
+    assert all(auth is None for _url, auth, _enc in wire.seen)
 
 
 def test_the_token_does_not_follow_a_redirect_off_its_host():
@@ -425,7 +542,7 @@ def test_a_runner_side_transient_record_comes_back_as_it_is():
 
 def test_without_gh_the_blocked_urls_are_reported_as_unsent(monkeypatch, capsys):
     blocked = {"url": "https://github.com/a/b", "session_blocked": True, "transient": True}
-    monkeypatch.setattr(fetch_source, "fetch", lambda url, timeout, body_dir: blocked)
+    monkeypatch.setattr(fetch_source, "fetch", lambda url, timeout, body_dir, **kw: blocked)
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     monkeypatch.setattr(fetch_via_actions.shutil, "which", lambda name: None)
     monkeypatch.setattr(fetch_via_actions, "fetch_via_workflow", Mock(side_effect=AssertionError))

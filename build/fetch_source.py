@@ -24,10 +24,11 @@ line it is then fetched through the fetch-sources workflow (`--via-actions`, def
 build/fetch_via_actions.py). Its record carries `fetched_via`, and its body is saved in
 --body-dir like any other.
 
-Whatever goes to the workflow, its URL, body and digest included, is uploaded as an artifact that
-anyone who can read this repository's Actions can download for 3 days. Send it public evidence
-only: `--via-actions always` sends every URL given, so never use it on a URL that carries a
-credential or that only a credential can read. See the header of .github/workflows/fetch-sources.yml.
+Whatever goes to the workflow can be seen by anyone who can read this repository's Actions: its
+URL, as the run's input, for as long as the run is kept (90 days by default), and its body and
+record as an artifact for 3 days. Send it public evidence only: `--via-actions always` sends every
+URL given, so never use it on a URL that carries a credential or that only a credential can read.
+See the header of .github/workflows/fetch-sources.yml.
 
 Prints one JSON object per URL: url, http_status, content_sha256, bytes, content_type,
 final_url (after redirects), and body_path when --body-dir is given. `unauthenticated_retry:
@@ -80,6 +81,7 @@ def fetch(
     retries: int = RETRIES,
     backoff: float = BACKOFF,
     sleep=time.sleep,
+    keep_error_bodies: bool = False,
 ) -> dict:
     """Fetch one URL and return what the score file needs to record about it.
 
@@ -164,7 +166,10 @@ def fetch(
     if response.url != url:
         record["redirected"] = True
 
-    if body_dir is not None and response.status_code < 400:
+    # An error page is not saved by default: nothing is quoted from it, and its status is the
+    # finding. The fetch-sources workflow keeps it all the same, so the session that dispatched
+    # the run can check a 404's digest against the bytes it was taken from before recording it.
+    if body_dir is not None and (response.status_code < 400 or keep_error_bodies):
         body_dir.mkdir(parents=True, exist_ok=True)
         path = body_dir / body_filename(url)
         path.write_bytes(response.content)
@@ -189,13 +194,19 @@ def main() -> int:
         help="write each body here, so `shows` can be quoted from what was actually served",
     )
     parser.add_argument(
+        "--keep-error-bodies",
+        action="store_true",
+        help="also save the body of a 4xx or 5xx response (the fetch-sources workflow passes this)",
+    )
+    parser.add_argument(
         "--via-actions",
         choices=("auto", "never", "always"),
         default="auto",
         help=(
             "auto (default): a GitHub URL this session's proxy blocks is fetched through the "
             "fetch-sources workflow; never: report it blocked; always: fetch every URL there. "
-            "What the workflow fetches is published as a run artifact, so send it public URLs only"
+            "Anyone who can read this repository's Actions sees what the workflow was sent and "
+            "fetched, so send it public URLs only"
         ),
     )
     parser.add_argument(
@@ -216,7 +227,8 @@ def main() -> int:
     if via == "always":
         records = [{"url": canonical(url), "session_blocked": True} for url in args.urls]
     else:
-        records = [fetch(url, args.timeout, body_dir) for url in args.urls]
+        records = [fetch(url, args.timeout, body_dir, keep_error_bodies=args.keep_error_bodies)
+                   for url in args.urls]
 
     blocked = [r["url"] for r in records if r.get("session_blocked")]
     if blocked and unsent:

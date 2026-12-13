@@ -173,36 +173,39 @@ def _records_from_artifact(
             if not line.strip():
                 continue
             record = json.loads(line)
+            if not isinstance(record, dict):
+                continue
             url = record.get("url")
             if not isinstance(url, str):
                 continue
             record["fetched_via"] = f"fetch-sources workflow run {run_id}"
             remote = record.pop("body_path", None)
-            if remote is None and record.get("content_sha256") is not None:
-                # A digest is only taken with the body it was computed from. The runner writes a
-                # body for every response under 400, so a success without one is not accepted on
-                # the runner's word. An error status has no body by design: its status is the
-                # finding, and the digest of its error page, which nothing here can check, is
-                # dropped rather than passed on.
-                status = record.get("http_status")
-                if not isinstance(status, int) or status < 400:
+            if remote is None:
+                # A digest is only taken with the body it was computed from. The workflow runs
+                # fetch_source with --keep-error-bodies, so every digest it records, a 404's
+                # included, comes with its body; one that does not is not taken on the runner's
+                # word. A record with no digest (transient, bot wall) passes as it is.
+                if record.get("content_sha256") is not None:
                     out[url] = failed(url, f"run {run_id} uploaded no body for it")
-                    continue
-                record.pop("content_sha256")
-            if remote is not None:
-                member = remote.removeprefix("out/")
-                if member not in names:
-                    out[url] = failed(url, f"run {run_id} uploaded no body for it")
-                    continue
-                body = zf.read(member)
-                if hashlib.sha256(body).hexdigest() != record.get("content_sha256"):
-                    out[url] = failed(url, f"run {run_id} uploaded a body that does not match its digest")
-                    continue
-                if body_dir is not None:
-                    body_dir.mkdir(parents=True, exist_ok=True)
-                    path = body_dir / body_filename(url)
-                    path.write_bytes(body)
-                    record["body_path"] = str(path)
+                else:
+                    out[url] = record
+                continue
+            member = remote.removeprefix("out/") if isinstance(remote, str) else None
+            if member not in names:
+                out[url] = failed(url, f"run {run_id} uploaded no body for it")
+                continue
+            body = zf.read(member)
+            if hashlib.sha256(body).hexdigest() != record.get("content_sha256"):
+                out[url] = failed(url, f"run {run_id} uploaded a body that does not match its digest")
+                continue
+            # Saved locally on the same terms as fetch_source saves its own: an error page's
+            # status is the finding and nothing is quoted from it, so it is checked, not kept.
+            status = record.get("http_status")
+            if body_dir is not None and isinstance(status, int) and status < 400:
+                body_dir.mkdir(parents=True, exist_ok=True)
+                path = body_dir / body_filename(url)
+                path.write_bytes(body)
+                record["body_path"] = str(path)
             out[url] = record
     return out
 
