@@ -1120,7 +1120,8 @@ mode back.
 With that recorded, a capability `last_verified` means: **the evidence the band was placed on
 still reads as described, and the peer it is placed against was confirmed at least as recently,
 or the comparison was attested on its own date under the split below.** That is the whole claim,
-whichever lane wrote the date (R-2026-12-13-a). It does not say the spacing was re-judged. A
+whichever lane wrote the date: it is what the machine lane's conditions under R-2026-12-13-a
+check, and no lane's date claims more. It does not say the spacing was re-judged. A
 spacing is dated only by an attestation, `comparison.last_attested`, which takes a read of the
 peer, or by a person placing the band again. A machine-lane date on an axis with no `comparison`
 block re-dates the inputs the placement was made from, both products' evidence, and not the
@@ -1220,8 +1221,10 @@ routine applies:
 > its list, which puts the axes the most other bands are placed against first. Leave alone any
 > product whose score file another open pull request changes. For each axis, re-read every cited
 > source in full, and for a comparison the peer's current capability evidence too. Date a
-> dependent only after its peer is dated, on main or earlier in the same pull request; otherwise
-> leave it for a later run. If the band
+> dependent only when its peer was confirmed at least as recently, which the gate checks: either
+> the peer's capability date is today, on main or earlier in the same pull request, or the
+> dependent records a comparison and you attest it today from your read of the peer. A peer dated
+> on main before today is not enough; leave that dependent for a later run. If the band
 > still holds (the figure the `value` quotes is still the published one, the capabilities it
 > names are still described, and a comparison's peer still sits where `relation` says), re-cite
 > the sources with fresh `accessed`, `http_status` and `content_sha256` and set

@@ -45,7 +45,7 @@ nobody re-read. This is the structural analogue of the openness invariant, which
 worth the trouble: it is the same insight, that a date is only as good as the least recently
 confirmed thing underneath it. A dependent's date says its own evidence and its peer's were
 confirmed; it does not say the spacing between them was re-judged, which only an attestation
-dates (R-2026-12-13-a, docs/reference/evidence-and-freshness.md).
+dates (docs/reference/evidence-and-freshness.md).
 
 **An attested edge dates itself.** The rule above binds the dependent's *whole-axis* date to the
 root's *whole-axis* date, and those are two different claims about two different products. As the
