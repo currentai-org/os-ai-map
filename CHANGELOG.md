@@ -73,7 +73,7 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   are separately released projects). To 2/source_available: `pipedream`, `lm-studio`,
   `huggingface-hub-platform`, `github-copilot-ide` and `github-copilot` (the VS Code extension runs
   agent mode locally). R-2026-10-08-w and R-2026-10-08-zc are replaced, and no category's stage or
-  gaps moved.
+  gaps moved ([#1207](https://github.com/currentai-org/os-ai-map/pull/1207)).
 - OpenConnector moved from 5/open_source to 2/source_available: its current release, v1.11.0, ships
   under the OpenConnector License, a modified Apache-2.0 that requires a commercial license from OOMOL
   to offer it as a hosted connector service, and the software ladder now places that license in

@@ -499,8 +499,9 @@ All fetched 2026-12-13. `api.github.com` bodies came through the Actions route.
 
 The maintainer decided both conflicts and all three questions in a session on 2026-12-13, and
 approved applying the resulting moves subject to fresh product-level verification and review, with
-any category-stage move escalated. The rulings are in `docs/rulings/log.yaml`, and
-`docs/reference/openness.md` states the rules.
+any category-stage move escalated. The rulings are in `docs/rulings/log.yaml`,
+`docs/reference/openness.md` states the rules, and
+[#1207](https://github.com/currentai-org/os-ai-map/pull/1207) applied the moves.
 
 | Ruling | Decides | In the maintainer's words |
 |---|---|---|
