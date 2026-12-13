@@ -463,8 +463,8 @@ def test_a_url_python_cannot_parse_fails_on_its_own_and_gets_no_token(monkeypatc
     waits = []
     record = fetch_source.fetch(url, 5, None, sleep=waits.append)
     assert record["http_status"] is None and record["transient"] is True
-    assert "Invalid" in record["error"]
-    assert waits == []  # a URL requests refuses is not retried
+    assert record["error"].startswith("InvalidURL")
+    assert waits == [] and record["attempts"] == 1  # a URL requests refuses is sent once
 
 
 def test_a_redirect_to_an_unparseable_url_fails_that_fetch_only(monkeypatch):
@@ -481,7 +481,29 @@ def test_a_redirect_to_an_unparseable_url_fails_that_fetch_only(monkeypatch):
 
     monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", redirect_to_garbage)
     record = fetch_source.fetch("https://example.com/a", 5, None, sleep=lambda s: None)
-    assert record["http_status"] is None and "Error" in record["error"]
+    assert record["http_status"] is None and record["attempts"] == 1
+    assert record["error"].startswith("InvalidURL: ValueError")
+
+
+def test_the_weekly_refetch_reads_a_redirect_to_an_unparseable_url_as_unreachable(monkeypatch):
+    # check_refetch's own callers of http_get catch only RequestException, so the ValueError
+    # requests lets out here used to crash refetch.yml rather than mark one source.
+    import requests
+
+    from build import check_refetch
+
+    def redirect_to_garbage(adapter, request, **kwargs):
+        resp = requests.Response()
+        resp.request, resp.url, resp.status_code = request, request.url, 302
+        resp.headers["Location"] = "https://[bad/x"
+        resp.raw, resp._content = io.BytesIO(b""), b""
+        return resp
+
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", redirect_to_garbage)
+    source = check_refetch.Source(product="p", axis="openness", url="https://example.com/a",
+                                  digest="0" * 64, status=200, accessed=None)
+    outcome, detail = check_refetch.refetch(source, 5, sleep=lambda s: None)
+    assert outcome == "unreachable" and detail.startswith("InvalidURL")
 
 
 def test_the_token_goes_only_where_both_parsers_agree_on_a_github_host(monkeypatch):
