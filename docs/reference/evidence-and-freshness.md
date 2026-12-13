@@ -642,14 +642,35 @@ hold at once.
   because a card's figures are images too.
 
 The check abstains on anything incomplete, and the `shows` match then decides as before. That
-covers a failed or non-200 fetch, a body that is not a record, an `expand[]=` query (it omits
-visibility and the file list), words that name two gate states, a value the check does not read
+covers a failed or non-200 fetch, a body that is not a record, an `expand[]=` query that omits
+visibility or the file list, words that name two gate states, a value the check does not read
 (`weights: closed`, `internal-only`), a listing, and a dataset with no data files in the repo,
 since its corpus may be hosted elsewhere. When the record is complete and shows the condition
 failing, the source **disagrees**: a gate the claim does not allow, a private or disabled
 repository, or a model with no weight files or only adapters. A disagreement is drift that the
 `shows` match may not rescue, because a quoted shard name can survive a new gate. The run log
 names what the record showed, and the source goes to the agent leg.
+
+**The canonical request.** The Hub returns `private`, `disabled`, `gated` and the file list
+(`siblings`) when an `expand[]=` query names them, so a cited query lists all four
+(`&expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings`) or the source cites the
+bare record. The check never reads an omitted `private` or `disabled` as a "no": a successful fetch
+is not evidence that a repository is public.
+
+Re-citing a source rewrites its `accessed` and `content_sha256`, and a later run reads a
+byte-identical body as unchanged without reading any claim on it. So a source is re-cited only
+when the new body confirms every dimension the source establishes, not only the one the re-cite
+was for: a record cited for `weights` and `license` needs its license confirmed too, by the
+license check or its `shows`. A source whose new body confirms the Hub claim but not everything
+else it is cited for (a custom or compound license, a card that names another license, a dataset
+query the license check does not parse, or the code or data it also backs) stays on its earlier
+citation.
+
+The Hub cuts a record's `siblings` list off at 100,000 entries, sorted by path, with nothing in
+the record to say so. A list that long witnesses the files it holds and nothing about the files
+past it: a data or weight file on it confirms, and its absence proves nothing. A dataset already
+abstains when its list shows no data files. A model's cut-off list with no weight files would read
+as no weights, which the check does not yet guard against.
 
 One kind of model record is not read against the claim at all. A product can cite, under
 `weights`, the record of a tier it does not distribute, to show that the tier ships no weights:
