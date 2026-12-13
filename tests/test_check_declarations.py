@@ -182,12 +182,20 @@ def test_the_real_corpus_holds_at_its_known_count():
     Lowered to 12 on 2026-12-12: qualcomm-ai-engine-direct's qai-appbuilder page shows the BSD
     3-Clause wrapper, not the SDK, so it no longer establishes the SDK's `source`; the QAIRT
     zip's file listing does. The wrapper page stays as provenance, the kaggle-models shape.
+
+    Lowered to 11 on 2026-12-13 by the source moves under R-2026-12-13-c to -h. amazon-q-developer,
+    patronus-evaluation-platform and predibase moved to closed, and the repositories they cited (a
+    superseded CLI, a client SDK, and LoRAX, a separately released project) no longer establish
+    `source`. huggingface-hub-platform and pipedream moved to partial and now cite the part of the
+    service each publishes, huggingface/dataset-viewer and PipedreamHQ/pipedream. Both follow
+    the-cancer-imaging-archive: declaring either would read a component's stars as the service's
+    adoption.
     """
     findings = undeclared_citations(ROOT)
-    assert len(findings) == 12, [f[0] for f in findings]
+    assert len(findings) == 11, [f[0] for f in findings]
     assert {f[0] for f in findings} == {
-        "amazon-q-developer", "apify", "artificial-analysis-intelligence-index", "aws-neuron",
-        "chatbot-arena", "cloudflare-sandboxes",
-        "google-cloud-run", "patronus-evaluation-platform", "predibase",
+        "apify", "artificial-analysis-intelligence-index", "aws-neuron",
+        "chatbot-arena", "cloudflare-sandboxes", "google-cloud-run",
+        "huggingface-hub-platform", "pipedream",
         "the-cancer-imaging-archive", "vals-ai",
     }

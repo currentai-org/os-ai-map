@@ -5,40 +5,41 @@ openness:
   components:
     source:
       value: partial
-      detail: GPLv3 clients only; backend, routing and model-serving are not published
+      detail: Lumo Desktop's local tool runtime, with file, shell and MCP connectors, is published under
+        GPLv3, and the backend, routing and model serving are not
     license:
     - name: GPLv3
       detail: clients
     context:
       clients:
         value: open
-        detail: GPLv3 - web in ProtonMail/WebClients, iOS/Android in ProtonLumo
+        detail: GPLv3 - web in ProtonMail/WebClients, desktop, iOS and Android in ProtonLumo
       service:
         value: closed
         detail: backend, routing, model-serving not public
   confidence: high
-  note: 'Proton publishes the Lumo clients under GPLv3, but the backend, routing and model-serving layer
-    that does the actual work is closed, even though Proton markets Lumo as "fully open source." The iOS
-    client is a thin SwiftUI shell around a web view pointing at Proton''s hosted service, and the European
-    Open Source AI Index reaches the same conclusion independently: only the clients are open.'
-  raw: source:partial(GPLv3 clients only; backend, routing and model-serving are not published);clients:open(GPLv3
-    - web in ProtonMail/WebClients, iOS/Android in ProtonLumo);service:closed(backend, routing, model-serving
-    not public);license:GPLv3(clients)
-  last_verified: '2026-09-29'
+  note: 'Lumo Desktop, published under GPLv3, wraps Proton''s hosted web app and runs the assistant''s tools
+    on the user''s machine: it reads and edits local files, runs shell commands and calls MCP servers, each
+    behind an approval gate. The backend, routing and model serving that answer prompts are not published,
+    although Proton markets Lumo''s code as fully open source.'
+  raw: source:partial(Lumo Desktop's local tool runtime, with file, shell and MCP connectors, is published
+    under GPLv3, and the backend, routing and model serving are not);clients:open(GPLv3 - web in ProtonMail/WebClients,
+    desktop, iOS and Android in ProtonLumo);service:closed(backend, routing, model-serving not public);license:GPLv3(clients)
+  last_verified: '2026-12-13'
   sources:
   - url: https://github.com/ProtonLumo/ios-lumo
-    shows: iOS client source under GPLv3
-    accessed: '2026-08-13'
+    shows: iOS client under GPL-3.0, described as "our SwiftUI-based iOS application that provides a web-based
+      interface for Lumo services", built around a WKWebView wrapper.
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 4242413b80de9342fe27611809a28982c9a038a5d6e708e2e05676dd92721f4c
+    content_sha256: d4f093005ad0640a4303969d86b4aa0e6f88ce55791a0c3a6d5a290ba12b576f
     establishes:
     - license
-    - source
   - url: https://isitreallyfoss.com/projects/lumo/
     shows: Independent review page (last reviewed 2026-04-13) stating "GPLv3 licenses." and "Source for
       the service itself, including where it directly interacts with large-language-models, could not be
       found in our review."
-    accessed: '2026-09-29'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: 01893f16b43017f895f854e2babf1ee0538fb432cfd2cee11e0a65c1930e9ff6
     establishes:
@@ -47,17 +48,39 @@ openness:
   - url: https://proton.me/blog/lumo-1-1
     shows: Proton announcement that the web client is "already open source" and "today we are also releasing
       the" mobile app code, so the clients are public.
-    accessed: '2026-09-29'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 567356824dfb7916a0378cc6e7656acf6ef90d4bfad9f26838bab4b1d5dc0aff
-    establishes:
-    - source
+    content_sha256: e71c93e2ad4d57e2e01a897da5d248ecc8654fedd3a0054c9bf26e24cce7855e
   - url: https://proton.me/lumo
     shows: Proton's Lumo page claiming "Lumo’s code is fully open source, so anyone can verify that it’s
       private and secure" in its marketing copy.
-    accessed: '2026-09-29'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 1dcd2fc25fd3660e88fc38671991aea61d45cacc6d634108e2c660625e654741
+    content_sha256: ca9d385eb02bdb79e54eb44a92f7ec8dd2454ce9a7461f6e62f1ed9b4bd753b0
+  - url: https://raw.githubusercontent.com/ProtonLumo/lumo-desktop/HEAD/README.md
+    shows: Lumo Desktop "wraps the Lumo web app in a native Tauri shell" and lets Lumo "read and edit local
+      files, run shell commands, and use" Proton Mail and "any MCP server". Its Rust core holds the "tool
+      registry, connectors, keychain, approval gate". The filesystem connector can "Search, read, write
+      and edit within user-granted roots", and bash provides "Shell execution".
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 5cfc3e8b0c346fa581b15620ed4a2e8bb68ceab1dad80335b4a581f846ef3cce
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/ProtonLumo/lumo-desktop/HEAD/LICENSE
+    shows: The LICENSE file of ProtonLumo/lumo-desktop is the "GNU GENERAL PUBLIC LICENSE Version 3, 29
+      June 2007".
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+    establishes:
+    - license
+  - url: https://api.github.com/orgs/ProtonLumo/repos?per_page=100
+    shows: The ProtonLumo organization lists android-lumo, ios-lumo, lumo-desktop, lumo-code and homebrew-tap.
+      lumo-desktop is GPL-3.0, described as "The Lumo Desktop codebase", and was last pushed on 2026-12-11.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: fc619a1b9a4ffd2e78bfed386e40ab5d5799e0ddd9c3ff29e7601b73d13688ec
 adoption:
   level: 3
   signal_type: reported_traction
