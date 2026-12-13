@@ -595,7 +595,7 @@ non-transient and confirmed. The dimension set it demands a source for is not a 
 of the gate's rule — it calls `build.check_verification.recorded_dimensions` directly, so a
 non-evidence key like `free_text` is never treated as requiring one.
 
-A source confirms one of four ways: the body is byte-identical (same `content_sha256`); the
+A source confirms one of five ways: the body is byte-identical (same `content_sha256`); the
 source's recorded `shows` still checks out against the fresh body, after both sides are
 whitespace-normalized and the body is tried through `html.unescape` (a placeholder `shows` —
 see `check_verification.placeholder_shows` — never confirms this way); or, for a source
@@ -609,7 +609,9 @@ decides, because a dataset's recorded license routinely carries what its tag sum
 corroborates the record. It does not prove the terms behind it unchanged, because the id is the
 publisher's metadata, not the license text. The fourth way is for a source answering `weights` or
 `availability` from a single Hugging Face model-info or dataset-info record: the record's own
-fields show that one claim holding, as set out in the next paragraph. Whichever path
+fields show that one claim holding, as set out in the next paragraph. The fifth is for a `source`
+claim cited to a bare GitHub repository record beside another source for `source`, read from the
+record's own state, as set out in "Reading a GitHub repository record". Whichever path
 confirms it, the source is rewritten with the fetch's actual `http_status` and its NEW
 `content_sha256` — a shows match records that the page still says what the source was cited
 for; the new digest is recorded so the next re-check compares against what was actually
@@ -690,13 +692,41 @@ unchanged body. A license that a classifier reports differently is swept by
 `sources/contradictions_settled.yaml` and honors it. The re-verification path cannot see those
 rulings.
 
+**Reading a GitHub repository record.** A repository record
+(`https://api.github.com/repos/<owner>/<repo>`) also changes every day, with stars and `pushed_at`,
+and what a curator records from it for `source` is usually a paraphrase ("private false, archived
+false, fork false") that never occurs in the JSON. `reverify._github_record_verdict` reads those
+facts from the record's fields. It confirms only that the repository the URL names is still public,
+enabled, not archived and not a fork. It never confirms that the repository is the whole product:
+the software ladder's `source.machine_signal` says repo presence "establishes that a repo exists
+but never that it is the whole product". So a record is read this way only for `source`, and only
+when at least one other digested source that is not itself a repository record also establishes
+`source` (`source_claims.github_record_positions`). A record that is the only source for `source`
+keeps the `shows` match, and its other claims, such as a license, are checked as on any other source.
+
+A complete record showing `private`, `disabled`, `archived` or `fork` true, or a visibility other
+than public, **disagrees**: drift that the `shows` match may not rescue, listed with what the record
+showed. Like the Hub check, it runs on a byte-identical body too. It abstains, and byte identity or
+the `shows` match decides, on a failed or non-200 fetch, a body that is not a JSON object, a
+`full_name` other than the URL's `<owner>/<repo>` (compared without case; a renamed or transferred
+repository is a change for a person to note), a record missing `visibility` or any of the four state
+fields as a boolean (an omitted field is not a "no"), and a source whose `shows` records one of those
+states ("archived true", "is a fork"), since it was cited for that state.
+
+The export marks such a claim `check: github` with the record's `repo`, so the platform producer is
+told which claims a run reads this way. The producer revision this repository mirrors does not port
+the check: it reads `github` as a check it does not know and reports the source `changed`, so it
+proposes no product that rests on one until a later producer revision ports it. The weekly run still
+re-dates such a product, so the gap delays a date and never writes a wrong one.
+
 A changed digest therefore does not invalidate evidence whose cited extract is still present,
 and it is never reported as an unchanged source. The run's report and the description of the
 pull request it opens count three outcomes apart: the source is **unchanged** (same digest);
 the source **changed and the claim was verified** in the fresh body, with the new digest
 recorded; and the source is **unresolved**, where the body differs and the claim could not be
 confirmed, a license endpoint reports a different license than the record, a Hub record shows
-a `weights` or `availability` claim's condition failing, or the fetch was transient
+a `weights` or `availability` claim's condition failing, a GitHub repository record shows the
+repository private, disabled, archived or a fork, or the fetch was transient
 (`build.reverify --summarize`, ruling R-2026-11-21-b).
 
 **What "the `shows` still checks out" means, and why it is not the whole sentence.** A
@@ -733,7 +763,8 @@ see "How an adoption date is earned". Capability is re-dated by re-fetch only in
 machine lane that leaves benchmark figures and comparisons to the agent leg — see "Three lanes for
 a capability date". Byte identity is not the only
 acceptable confirmation, because evidence pages legitimately re-render on every load, so
-shows-match, SPDX comparison and a Hub record's access fields also confirm, on the terms above.
+shows-match, SPDX comparison, a Hub record's access fields and a GitHub repository record's state
+also confirm, on the terms above.
 
 ### How an adoption date is earned
 
