@@ -11,10 +11,12 @@ license API / repo endpoint or a Hugging Face model-info or dataset-info source,
 SPDX id normalizes to the same license already recorded, (d) for a `weights` or
 `availability` claim cited to a single Hugging Face record, the record's gate, visibility and
 file list show that claim holding (`_hub_access_verdict`), or (e) for a `source` claim cited to
-a bare GitHub repository record beside another digested source that establishes `source`, the
-record shows the repository it names still public, enabled, not archived and not a fork
+a bare GitHub repository record whose `shows` paraphrases only the record's own fields, beside
+another digested source that establishes `source`, the record shows the repository it names still
+public, enabled, not archived and not a fork, and still shows every fact the `shows` states
 (`_github_record_verdict`). That confirms the record's own facts and never that the repository
-is the whole product, so a record that is the only source for `source` is not read this way.
+is the whole product, so a record that is the only source for `source`, or whose `shows` says
+anything about what the repository holds, is not read this way.
 Whichever path confirms it, the source takes the new `accessed`, `http_status` and
 `content_sha256`, and once every dimension an axis records has confirmed, that axis's
 `last_verified` is stamped to today. The report keeps three outcomes apart per source: the
@@ -77,7 +79,7 @@ from build.check_freshness import held_axes, parse_date
 from build.check_rubric import license_part, license_segments
 from build.check_verification import PLACEHOLDER_SHOWS
 from build.fetch_source import fetch as _fetch
-from build.source_claims import GITHUB_RECORD_DIMENSION, github_record_positions, github_repo
+from build.source_claims import GITHUB_RECORD_DIMENSION, github_record_facts, github_record_positions, github_repo
 from build.source_claims import GITHUB_REPO_RE as _GITHUB_REPO_RE
 from build.source_claims import HUB_CLAIMS as _HUB_CLAIMS
 from build.source_claims import canonical_license, openness_claims, source_dimensions
@@ -720,54 +722,84 @@ def _hub_access_verdict(dim: str, url: str, fetched: dict, key: str, value: obje
 # fields, and they are read here for the record's own state only. The software ladder's
 # `source.machine_signal` sets the limit: repo presence "establishes that a repo exists but never
 # that it is the whole product". So the export reads a record this way only beside another
-# digested source that establishes `source` (`source_claims.github_record_positions`), and a
-# confirmation says the repository is still there and open, nothing about what it holds.
+# digested source that establishes `source`, and only when the `shows` is a paraphrase of record
+# fields and nothing else (`source_claims.github_record_positions`, `github_record_facts`). Every
+# fact that `shows` states is checked against the fetched record, so a re-dated source never
+# carries a stale statement, and a confirmation says the repository is still there and open,
+# nothing about what it holds.
 
 #: The record's state fields, each of which must be present as a boolean. A record that omits
 #: one is incomplete, and an omitted field is not a "no".
 _GITHUB_RECORD_FLAGS = ("private", "archived", "fork", "disabled")
 
-#: A `shows` that records the repository in one of the states the check disagrees on:
-#: `archived true`, `"fork": true`, `private: true`, "is a fork", "a fork of", "forked from",
-#: "was archived", "archived by the owner", "Public archive", `visibility: internal`. The source
-#: was then cited for that state, which this check does not read, so it abstains. A negation
-#: ("not archived", "not a fork", "unarchived", "archived false", "2,556 forks") is not one.
-_GITHUB_STATE_ASSERTION = re.compile(
-    r"\b(?:private|archived|fork|disabled)\W{0,4}true\b"
-    r"|\b(?:is|was|been) (?:now )?(?:an? )?(?:private|archived|fork|disabled)\b"
-    r"|\b(?:a fork of|forked from|archived by|public archive)\b"
-    r"|\bvisibility\W{0,4}(?:private|internal)\b",
-    re.IGNORECASE)
+
+def _github_fact_holds(payload: dict, field: str, value: object) -> bool:
+    """The record shows `field` with the value a `shows` stated (`github_record_facts`). Names and
+    the license id compare without case, a homepage without its scheme, `www.` or trailing slash,
+    `pushed_at` by its date, and counts exactly: a count the record no longer shows is a statement
+    the re-dated source would carry falsely."""
+    have = payload.get(field)
+    if field == "license":
+        have = (have or {}).get("spdx_id") if isinstance(have, dict) else None
+        return isinstance(have, str) and have.lower() == str(value).lower()
+    if field in ("full_name", "visibility", "language"):
+        return isinstance(have, str) and have.lower() == str(value).lower()
+    if field == "homepage":
+        def bare(url: object) -> str:
+            return re.sub(r"^(?:https?://)?(?:www\.)?", "", str(url or "").strip().lower()).rstrip("/")
+        return isinstance(have, str) and bool(have.strip()) and bare(have) == bare(value)
+    if field == "pushed_at":
+        return isinstance(have, str) and have[:10] == value
+    if isinstance(value, bool):
+        return have is value
+    if isinstance(value, int):
+        return isinstance(have, int) and not isinstance(have, bool) and have == value
+    return have == value
+
+
+def _read_raw_body(fetched: dict) -> str | None:
+    """The saved body as fetched, without the HTML unescaping `_read_body` applies for page text:
+    a JSON record is parsed from its own bytes, so an `&quot;` in a description stays text."""
+    body_path = fetched.get("body_path")
+    if not body_path:
+        return None
+    try:
+        return Path(body_path).read_bytes().decode("utf-8", errors="replace")
+    except OSError:
+        return None
 
 
 def _github_record_verdict(url: str, fetched: dict, shows: str = "") -> tuple[str, str]:
     """CONFIRMS, DISAGREES or ABSTAINS on a `source` claim, from the bare GitHub repository record
-    the source cites, read for the record's own state and nothing else.
+    the source cites, read for the record's own fields and nothing else.
 
-    CONFIRMS:  the record is the repository the URL names, and it is complete and shows that
+    CONFIRMS:  the record is the repository the URL names, it is complete and shows that
                repository public (`private` false, `visibility` public), enabled, not archived and
-               not a fork. That is the whole of what it confirms: never that the repository holds
-               the whole product, which is why only a record beside another source for `source`
-               is read this way.
+               not a fork, and it still shows every fact the `shows` states (`github_record_facts`,
+               `_github_fact_holds`). That is the whole of what it confirms: never that the
+               repository holds the whole product, which is why only a record beside another source
+               for `source` is read this way, and only one whose `shows` states nothing else.
     DISAGREES: the record is complete and shows `private`, `disabled`, `archived` or `fork` true,
                or a visibility other than public. Handled as drift, and not offered to the `shows`
                match.
     ABSTAINS:  everything else, so byte identity and the `shows` match decide as before: a URL
-               that is not a bare repository record, a failed or non-200 fetch, a body that is not
-               a JSON object, a record whose `full_name` is another repository (a renamed or
-               transferred repository is a change for a person to note), a record missing any of
-               the four state fields as booleans or `visibility`, and a source whose `shows`
-               records one of the states above (`_GITHUB_STATE_ASSERTION`), since it was cited
-               for that state.
+               that is not a bare repository record, a `shows` that is not a paraphrase of record
+               fields (a quoted description, a sentence about what the repository holds, a state
+               recorded closed), a failed or non-200 fetch, a body that is not a JSON object, a
+               record whose `full_name` is another repository (a renamed or transferred repository
+               is a change for a person to note), a record missing any of the four state fields as
+               booleans or `visibility`, and a record that no longer shows a fact the `shows`
+               states, such as a star count or a license id.
 
     The second element is what the record showed, on DISAGREES only.
     """
     repo = github_repo(url)
     if repo is None or fetched.get("http_status") != 200:
         return ABSTAINS, ""
-    if _GITHUB_STATE_ASSERTION.search(shows or ""):
+    facts = github_record_facts(shows)
+    if facts is None:
         return ABSTAINS, ""
-    body = _read_body(fetched)
+    body = _read_raw_body(fetched)
     if body is None:
         return ABSTAINS, ""
     try:
@@ -789,6 +821,8 @@ def _github_record_verdict(url: str, fetched: dict, shows: str = "") -> tuple[st
         shown.append(f"visibility {visibility.strip()}")
     if shown:
         return DISAGREES, ", ".join(shown)
+    if not all(_github_fact_holds(payload, name, value) for name, value in facts):
+        return ABSTAINS, ""
     return CONFIRMS, ""
 
 

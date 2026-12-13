@@ -700,18 +700,32 @@ facts from the record's fields. It confirms only that the repository the URL nam
 enabled, not archived and not a fork. It never confirms that the repository is the whole product:
 the software ladder's `source.machine_signal` says repo presence "establishes that a repo exists
 but never that it is the whole product". So a record is read this way only for `source`, and only
-when at least one other digested source that is not itself a repository record also establishes
-`source` (`source_claims.github_record_positions`). A record that is the only source for `source`
-keeps the `shows` match, and its other claims, such as a license, are checked as on any other source.
+when two things hold (`source_claims.github_record_positions`):
+
+- **Its `shows` is a paraphrase of record fields and nothing else** (`source_claims.github_record_facts`):
+  every clause states the repository's name, visibility, state, license id, default branch,
+  language, homepage, star or fork count, size or last push. A `shows` with a quoted fragment (a
+  description is evidence about the content, which only the `shows` match can test), a sentence
+  about what the repository holds or what was left out of it, or a state recorded closed ("archived
+  true", "a fork of") keeps the `shows` match, exactly as before.
+- **Another digested source with content also establishes `source`.** A second repository record,
+  with its host spelled in any case, and the same repository's github.com root page show only that
+  a repository exists, so neither counts. A README, a file tree or another repository's page does.
+
+A re-dated source keeps its `shows`, so the record must still show **every fact that `shows`
+states**: a star count, a last-push date or a license id that differs from the record abstains, and
+the agent leg reads the source. In practice a `shows` that records a moving figure will rarely be
+confirmed this way; dropping the figure, which `source` never rests on, lets the record carry it.
 
 A complete record showing `private`, `disabled`, `archived` or `fork` true, or a visibility other
 than public, **disagrees**: drift that the `shows` match may not rescue, listed with what the record
 showed. Like the Hub check, it runs on a byte-identical body too. It abstains, and byte identity or
-the `shows` match decides, on a failed or non-200 fetch, a body that is not a JSON object, a
-`full_name` other than the URL's `<owner>/<repo>` (compared without case; a renamed or transferred
-repository is a change for a person to note), a record missing `visibility` or any of the four state
-fields as a boolean (an omitted field is not a "no"), and a source whose `shows` records one of those
-states ("archived true", "is a fork"), since it was cited for that state.
+the `shows` match decides, on a failed or non-200 fetch, a body that is not a JSON object (parsed
+from its own bytes, without the HTML unescaping a page gets), a `full_name` other than the URL's
+`<owner>/<repo>` (compared without case; a renamed or transferred repository is a change for a
+person to note), a record missing `visibility` or any of the four state fields as a boolean (an
+omitted field is not a "no"), and a stated fact that differs from the record. The record confirms
+only its own position: a product is re-dated only when every source for every claim confirms.
 
 The export marks such a claim `check: github` with the record's `repo`, so the platform producer is
 told which claims a run reads this way. The producer revision this repository mirrors does not port

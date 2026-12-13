@@ -1395,7 +1395,7 @@ def test_an_unverified_openness_block_exports_no_claims(tmp_path):
 # says repo presence never establishes that a repo is the whole product.
 
 _REPO_URL = "https://api.github.com/repos/o/r"
-_REPO_SHOWS = "Repo metadata for o/r's canonical repository - private false, archived false, fork false."
+_REPO_SHOWS = "Repo metadata for p's canonical repository - private false, archived false, fork false."
 _README_URL = "https://o.test/README"
 #: Passed for a field to leave it out of the record entirely.
 _DROP = object()
@@ -1426,9 +1426,9 @@ def _claims_for(tmp_path, sources):
 
 
 def test_a_repo_record_beside_another_source_for_source_exports_the_github_check(tmp_path):
-    beside = _claims_for(tmp_path / "beside", [_src(_REPO_URL, "a" * 64, ["license", "source"]),
+    beside = _claims_for(tmp_path / "beside", [_src(_REPO_URL, "a" * 64, ["license", "source"], shows=_REPO_SHOWS),
                                                _src(_README_URL, "b" * 64, ["source"])])
-    alone = _claims_for(tmp_path / "alone", [_src(_REPO_URL, "a" * 64, ["license", "source"])])
+    alone = _claims_for(tmp_path / "alone", [_src(_REPO_URL, "a" * 64, ["license", "source"], shows=_REPO_SHOWS)])
     assert beside[0][1] == {"dimension": "source", "check": "github", "repo": "o/r"}
     assert beside[1] == [{"dimension": "source", "check": "shows"}]
     assert alone[0][1] == {"dimension": "source", "check": "shows"}
@@ -1438,29 +1438,72 @@ def test_a_repo_record_beside_another_source_for_source_exports_the_github_check
 
 
 def test_a_repo_record_beside_only_another_repo_record_keeps_the_shows_check(tmp_path):
-    claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"]),
-                                    _src("https://api.github.com/repos/o/r-sdk", "b" * 64, ["source"])])
+    claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=_REPO_SHOWS),
+                                    _src("https://api.github.com/repos/o/r-sdk", "b" * 64, ["source"], shows=_REPO_SHOWS)])
     assert claims[:2] == [[{"dimension": "source", "check": "shows"}]] * 2
 
 
 def test_the_source_beside_a_repo_record_must_be_digested(tmp_path):
-    claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"]),
+    claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=_REPO_SHOWS),
                                     {"url": _README_URL, "shows": "x", "establishes": ["source"]}])
     assert claims[0] == [{"dimension": "source", "check": "shows"}]
 
 
 def test_the_exported_repo_is_owner_and_repo_as_the_url_spells_them(tmp_path):
     url = "https://api.github.com/repos/Org-Name/Repo.Name/"
-    claims = _claims_for(tmp_path, [_src(url, "a" * 64, ["source"]), _src(_README_URL, "b" * 64, ["source"])])
+    claims = _claims_for(tmp_path, [_src(url, "a" * 64, ["source"], shows=_REPO_SHOWS), _src(_README_URL, "b" * 64, ["source"])])
     assert claims[0] == [{"dimension": "source", "check": "github", "repo": "Org-Name/Repo.Name"}]
 
 
 @pytest.mark.parametrize("url", ["https://api.github.com/repos/o/r/license", "https://github.com/o/r",
-                                 "https://api.github.com/repos/o/r/contents/README.md"])
+                                 "https://api.github.com/repos/o/r/contents/README.md",
+                                 "https://API.github.com/repos/o/r"])
 def test_only_the_bare_repo_endpoint_is_a_repo_record(tmp_path, url):
     assert source_claims.github_repo(url) is None
-    claims = _claims_for(tmp_path, [_src(url, "a" * 64, ["source"]), _src(_README_URL, "b" * 64, ["source"])])
+    claims = _claims_for(tmp_path, [_src(url, "a" * 64, ["source"], shows=_REPO_SHOWS), _src(_README_URL, "b" * 64, ["source"])])
     assert claims[0] == [{"dimension": "source", "check": "shows"}]
+
+
+@pytest.mark.parametrize("companion", ["https://github.com/o/r", "https://github.com/O/R/", "https://github.com/o/r.git",
+                                       "https://www.github.com/o/r", "https://API.github.com/repos/o/r",
+                                       "https://api.github.com/repos/other/repo"])
+def test_a_repo_surface_is_not_the_source_a_record_needs_beside_it(tmp_path, companion):
+    """The same repository's root page, or any bare record however its host is spelled, shows only
+    that a repository exists, which is what the record already shows."""
+    claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=_REPO_SHOWS), _src(companion, "b" * 64, ["source"])])
+    assert claims[0] == [{"dimension": "source", "check": "shows"}]
+
+
+@pytest.mark.parametrize("companion", ["https://github.com/o/r-sdk", "https://github.com/o/r/blob/main/README.md",
+                                       "https://api.github.com/repos/o/r/git/trees/main?recursive=1",
+                                       "https://raw.githubusercontent.com/o/r/main/README.md"])
+def test_a_page_with_content_or_another_repository_is_a_source_beside_the_record(tmp_path, companion):
+    claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=_REPO_SHOWS), _src(companion, "b" * 64, ["source"])])
+    assert claims[0] == [{"dimension": "source", "check": "github", "repo": "o/r"}]
+
+
+@pytest.mark.parametrize("shows", [
+    # A quoted description is evidence about the content, which only the `shows` match can test.
+    'Repository metadata: spdx_id Apache-2.0, not archived, described as "the open source tool-calling platform"',
+    "Repo metadata - public (private false), not archived, described as an all-in-one sandbox",
+    # Sentences about what the repository holds, which no record field shows.
+    "Repository root. The published tree is the whole gateway and proxy, so the source dimension is public.",
+    "Repo metadata: license spdx_id AGPL-3.0, not archived. One license across the tree - the carve-out is an "
+    "engine that is absent from it.",
+    "Repo metadata for the spec repo. It holds the specification and the documentation.",
+    "Repository metadata - public, not archived, pushed to the same day.",
+    # Code spans, and states recorded closed: the source was cited for that state.
+    "`private: false`, `archived: false`", "Repo metadata - archived true, fork false", "private: true",
+    "the repository is a fork of o/upstream", "is archived", "visibility: internal", "",
+])
+def test_a_shows_that_is_not_a_paraphrase_of_record_fields_keeps_the_shows_check(tmp_path, shows):
+    assert source_claims.github_record_facts(shows) is None
+    claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=shows),
+                                    _src(_README_URL, "b" * 64, ["source"])])
+    assert claims[0] == [{"dimension": "source", "check": "shows"}]
+    # And the verdict, if it were ever asked, abstains whichever way the record reads.
+    assert _github(tmp_path, _repo_record(), shows=shows) == (reverify.ABSTAINS, "")
+    assert _github(tmp_path, _repo_record(archived=True), shows=shows) == (reverify.ABSTAINS, "")
 
 
 def test_reverify_and_the_export_share_one_repo_endpoint_pattern():
@@ -1501,33 +1544,58 @@ def test_an_incomplete_or_unreadable_record_abstains(tmp_path, payload, url, sta
     assert _github(tmp_path, payload, url=url, status=status) == (reverify.ABSTAINS, "")
 
 
-@pytest.mark.parametrize("shows", [
-    "Repo metadata - archived true, fork false", '`"archived": true`', "`fork: true` with parent o/upstream",
-    "private: true", "the repository is a fork of o/upstream", "is archived", "was archived by the owner",
-    'repo page carries the label "Public archive"', "visibility: internal", "forked from o/upstream",
+@pytest.mark.parametrize("shows, overrides", [
+    (_REPO_SHOWS, {}),
+    ("Repository public and unarchived", {}),
+    ("Repo metadata", {}),
+    ("Repo metadata - license spdx_id Apache-2.0, private false, archived false, default branch main - for O/R.",
+     {"default_branch": "main"}),
+    ("Repository metadata - full_name o/r, language Rust, license spdx_id apache-2.0, public and not archived, "
+     "4,264 stars, 241 forks, last push 2026-12-12", {"language": "Rust", "forks_count": 241}),
+    ("Repo metadata: language Python, size 779,592 KB, homepage o.dev.", {"language": "Python", "size": 779592,
+                                                                         "homepage": "https://www.o.dev/"}),
+    ("license: MIT; archived: false; fork: false.", {"license": {"spdx_id": "MIT"}}),
 ])
-def test_a_shows_that_records_the_state_abstains(tmp_path, shows):
-    """The source was cited for the state, so the check does not read it, whichever way the
-    record reads: it neither confirms a record that left the state nor disagrees with one in it."""
-    assert reverify._GITHUB_STATE_ASSERTION.search(shows)
-    assert _github(tmp_path, _repo_record(), shows=shows) == (reverify.ABSTAINS, "")
-    assert _github(tmp_path, _repo_record(archived=True, fork=True), shows=shows) == (reverify.ABSTAINS, "")
+def test_a_shows_that_paraphrases_record_fields_confirms_when_the_record_bears_it_out(tmp_path, shows, overrides):
+    assert source_claims.github_record_facts(shows) is not None
+    assert _github(tmp_path, _repo_record(**overrides), shows=shows) == (reverify.CONFIRMS, "")
 
 
-@pytest.mark.parametrize("shows", [
-    _REPO_SHOWS, "Repository metadata: spdx_id MIT, 15,930 stars, not archived, not a fork",
-    "Repository public and unarchived", "`private: false`, `archived: false`, license `Apache-2.0`",
-    "language Rust, public and not archived, 3,644 stars, 241 forks", "license: MIT; archived: false; fork: false.",
-    "GitHub's record for the repository: public, not a fork, not archived", "",
+@pytest.mark.parametrize("shows, overrides", [
+    ("Repo metadata - 4,000 stars, not archived", {}),  # the count moved
+    ("Repo metadata - 4,264 stars, 241 forks", {"forks_count": 250}),
+    ("Repo metadata - license spdx_id MIT, not archived", {}),
+    ("Repo metadata - license spdx_id Apache-2.0", {"license": None}),
+    ("Repo metadata - default branch main", {"default_branch": "master"}),
+    ("Repo metadata - default branch main", {"default_branch": _DROP}),
+    ("Repo metadata - language Go", {"language": "Rust"}),
+    ("Repo metadata - pushed 2026-09-01", {}),
+    ("Repo metadata - homepage o.dev", {"homepage": "https://other.dev"}),
+    ("Repo metadata - homepage o.dev", {"homepage": None}),
+    ("Repo metadata - size 10 KB", {"size": True}),
+    ("Repo metadata for o/other - archived false", {}),
 ])
-def test_a_shows_that_records_the_repository_open_is_not_a_state_assertion(tmp_path, shows):
-    assert not reverify._GITHUB_STATE_ASSERTION.search(shows)
-    assert _github(tmp_path, _repo_record(), shows=shows)[0] == reverify.CONFIRMS
+def test_a_stated_fact_the_record_no_longer_shows_abstains(tmp_path, shows, overrides):
+    """A re-dated source keeps its `shows`, so a fact it states that the fetched record no longer
+    bears out would be carried under today's date. It abstains, and the agent leg reads it."""
+    assert _github(tmp_path, _repo_record(**overrides), shows=shows) == (reverify.ABSTAINS, "")
+
+
+def test_a_closed_state_disagrees_before_stated_facts_are_compared(tmp_path):
+    assert _github(tmp_path, _repo_record(archived=True), shows="Repo metadata - 1 stars") == \
+        (reverify.DISAGREES, "archived true")
+
+
+def test_the_record_is_parsed_from_its_own_bytes(tmp_path):
+    """An escaped quote in a description stays text: HTML unescaping would break the JSON."""
+    body = json.dumps(_repo_record(description="say &quot;hi&quot;"))
+    assert _github(tmp_path, body) == (reverify.CONFIRMS, "")
 
 
 def _github_product(tmp_path, record, readme_establishes=("source",), repo_establishes=("license", "source"),
-                    shows=_REPO_SHOWS, digest="c" * 64):
-    """A product whose README is unchanged and whose repository record returns `record`."""
+                    shows=_REPO_SHOWS, digest="c" * 64, readme_body=None):
+    """A product whose repository record returns `record`, and whose README is unchanged, or when
+    `readme_body` is given, changed to that body."""
     root = _score_with_sources(tmp_path, [
         _src(_README_URL, "b" * 64, list(readme_establishes)),
         _src(_REPO_URL, "a" * 64, list(repo_establishes), shows=shows),
@@ -1540,9 +1608,13 @@ def _github_product(tmp_path, record, readme_establishes=("source",), repo_estab
     path.write_text(yaml.safe_dump(data, sort_keys=False, width=100))
     body = _body(tmp_path, "repo.json", json.dumps(record))
 
+    readme = _body(tmp_path, "readme.txt", readme_body) if readme_body is not None else None
+
     def fake(url, **kw):
         if url == _REPO_URL:
             return {"url": url, "http_status": 200, "content_sha256": digest, "body_path": str(body)}
+        if readme is not None:
+            return {"url": url, "http_status": 200, "content_sha256": "d" * 64, "body_path": str(readme)}
         return {"url": url, "http_status": 200, "content_sha256": "b" * 64}
     return root, reverify.reverify_product(root, "p", date(2026, 12, 13), axes=("openness",), fetch=fake)
 
@@ -1560,13 +1632,8 @@ def test_a_public_repo_record_beside_an_unchanged_readme_re_dates_openness(tmp_p
     assert after["sources"][1]["content_sha256"] == "c" * 64 and after["sources"][1]["accessed"] == "2026-12-13"
 
 
-def test_an_archived_repo_record_is_drift_the_shows_match_cannot_rescue(tmp_path):
-    """The description the curator quoted is still in the body, and the record says the repository
-    is archived. A surviving quote is not evidence."""
-    shows = 'Repo metadata, described as "A protocol for connecting any editor to any agent"'
-    record = _repo_record(archived=True)
-    assert reverify._shows_confirms({"shows": shows}, _fetched(tmp_path, record, name="probe.json"))
-    _root, result = _github_product(tmp_path, record, shows=shows)
+def test_an_archived_repo_record_is_drift(tmp_path):
+    _root, result = _github_product(tmp_path, _repo_record(archived=True))
     assert result.stamped == []
     assert result.reconfirmed_by_shows == [] and result.reconfirmed_by_record == []
     assert ("openness", _REPO_URL) in result.drifted
@@ -1581,12 +1648,34 @@ def test_an_unchanged_archived_repo_record_is_not_re_dated(tmp_path):
     assert [dim for _a, _u, dim, _f in result.disagreed] == ["source"]
 
 
-def test_an_abstaining_repo_record_still_reaches_the_shows_match(tmp_path):
-    shows = 'Repo metadata, described as "A protocol for connecting any editor to any agent"'
-    _root, result = _github_product(tmp_path, _repo_record(visibility=_DROP), shows=shows)
-    assert result.reconfirmed_by_record == []
-    assert ("openness", _REPO_URL) in result.reconfirmed_by_shows
-    assert result.stamped == ["openness"]
+def test_an_abstaining_repo_record_falls_back_to_the_shows_match(tmp_path):
+    """An incomplete record neither confirms nor disagrees, and a paraphrase never occurs in the
+    JSON, so the source drifts to the agent leg."""
+    _root, result = _github_product(tmp_path, _repo_record(visibility=_DROP))
+    assert result.reconfirmed_by_record == [] and result.disagreed == []
+    assert result.drifted == [("openness", _REPO_URL)]
+    assert result.stamped == []
+
+
+def test_a_record_with_a_quoted_description_is_not_read_for_its_state(tmp_path):
+    """The record still shows the repository public, and the quoted description has changed. The
+    record check does not read this source, so the changed quote drifts as it always has."""
+    shows = 'Repo metadata, not archived, described as "the open source tool-calling platform for agents"'
+    record = _repo_record(description="DEPRECATED: the platform is now closed source")
+    assert source_claims.github_record_facts(shows) is None
+    _root, result = _github_product(tmp_path, record, shows=shows)
+    assert result.reconfirmed_by_record == [] and result.reconfirmed_by_shows == []
+    assert result.drifted == [("openness", _REPO_URL)]
+    assert result.stamped == []
+
+
+def test_a_confirmed_record_does_not_carry_a_drifted_companion(tmp_path):
+    """The record confirms only its own position. The README beside it changed and no longer shows
+    what it was cited for, so the axis is not dated."""
+    _root, result = _github_product(tmp_path, _repo_record(), readme_body="This project has moved.")
+    assert result.reconfirmed_by_record == [("openness", _REPO_URL)]
+    assert ("openness", _README_URL) in result.drifted
+    assert result.stamped == []
 
 
 def test_a_repo_record_alone_for_source_does_not_re_date_on_changed_bytes(tmp_path):

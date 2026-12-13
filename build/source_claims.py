@@ -17,6 +17,7 @@ from __future__ import annotations
 import functools
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -59,6 +60,86 @@ GITHUB_REPO_RE = re.compile(r"^https://api\.github\.com/repos/([^/]+/[^/]+)/?$")
 #: is the whole product", so the record is read for this claim only beside another source that
 #: establishes it (`github_record_positions`).
 GITHUB_RECORD_DIMENSION = "source"
+
+#: Where a `shows` splits into clauses: a comma, semicolon or colon followed by a space, a spaced
+#: dash, "and", parentheses, and a sentence-ending period. A comma inside a number (`4,891`) or a
+#: period inside a name (`mistral.rs`, `gvisor.dev`) has no space after it and does not split. A
+#: colon after a field name (`license: MIT`) is joined to its value first (`_FIELD_COLON`).
+_SHOWS_CLAUSE_SPLIT = re.compile(r"[,;:]\s+|\s+-\s+|\s+and\s+|\s*[()]\s*|\.(?:\s+|$)")
+_FIELD_COLON = re.compile(r"\b(private|archived|fork|disabled|visibility|license|spdx_id|default[ _]branch|language|"
+                          r"homepage|size|pushed_at|pushed|full_name):\s+", re.IGNORECASE)
+
+_REPO_NAME = r"(?P<repo>[\w.-]+/[\w.-]+)"
+_RECORD = r"(?:repo|repository)(?: metadata| record)?"
+
+#: Each clause a `shows` may be made of, with the record facts it states as (field, value). A
+#: clause that names the record without stating a fact states none. State fields appear only in
+#: their open form, so a `shows` that records a repository private, archived or a fork never
+#: parses, and the source keeps the `shows` match it was cited under.
+_SHOWS_CLAUSES: tuple[tuple[re.Pattern, object], ...] = tuple(
+    (re.compile(pattern, re.IGNORECASE), facts) for pattern, facts in (
+        (_RECORD, lambda m: ()),
+        (rf"(?:{_RECORD} )?for [\w.-]+'s canonical repository", lambda m: ()),
+        (rf"(?:{_RECORD} )?(?:for |full_name:? )?{_REPO_NAME}", lambda m: (("full_name", m["repo"]),)),
+        (rf"(?:{_RECORD} )?(?:is )?public", lambda m: (("visibility", "public"), ("private", False))),
+        (r"visibility:? public", lambda m: (("visibility", "public"),)),
+        (r"(?P<field>private|archived|fork|disabled):? false", lambda m: ((m["field"].lower(), False),)),
+        (r"not private", lambda m: (("private", False),)),
+        (r"not archived|unarchived", lambda m: (("archived", False),)),
+        (r"not a fork", lambda m: (("fork", False),)),
+        (r"not disabled", lambda m: (("disabled", False),)),
+        (r"(?:license(?: spdx_id)?|spdx_id):? (?P<v>[\w.+-]+)", lambda m: (("license", m["v"]),)),
+        (r"default[ _]branch:? (?P<v>[\w./-]+)", lambda m: (("default_branch", m["v"]),)),
+        (r"language:? (?P<v>[\w#+.-]+)", lambda m: (("language", m["v"]),)),
+        (r"homepage:? (?P<v>\S+)", lambda m: (("homepage", m["v"]),)),
+        (r"(?P<v>\d[\d,]*) (?:stars|stargazers)", lambda m: (("stargazers_count", int(m["v"].replace(",", ""))),)),
+        (r"(?P<v>\d[\d,]*) forks", lambda m: (("forks_count", int(m["v"].replace(",", ""))),)),
+        (r"size:? (?P<v>\d[\d,]*) ?KB", lambda m: (("size", int(m["v"].replace(",", ""))),)),
+        (r"(?:last )?(?:pushed_at|pushed|push)(?: on| at)?:? (?P<v>\d{4}-\d{2}-\d{2})",
+         lambda m: (("pushed_at", m["v"]),)),
+    ))
+
+
+def github_record_facts(shows: object) -> tuple[tuple[str, object], ...] | None:
+    """The record facts a `shows` states, as (field, value) pairs, when the whole `shows` is a
+    paraphrase of a GitHub repository record's own fields; else None.
+
+    Only such a `shows` may be confirmed from the record: `reverify._github_record_verdict` checks
+    every fact it states against the fetched record, so a re-dated source never carries a
+    statement the record no longer bears out. A `shows` with any double-quoted fragment (a quoted
+    description is evidence about the content, which only the `shows` match can test), any clause
+    that is not about a record field (what the repository holds, what was carved out of it), or a
+    state recorded in its closed form, is None, and the source keeps the `shows` match."""
+    text = str(shows or "").strip()
+    if not text or any(mark in text for mark in '"\u201c\u201d\u201e\u201f`'):
+        return None
+    facts: list[tuple[str, object]] = []
+    for clause in _SHOWS_CLAUSE_SPLIT.split(_FIELD_COLON.sub(r"\1 ", text)):
+        clause = clause.strip()
+        if not clause:
+            continue
+        for pattern, read in _SHOWS_CLAUSES:
+            match = pattern.fullmatch(clause)
+            if match:
+                facts.extend(read(match))
+                break
+        else:
+            return None
+    return tuple(facts)
+
+
+def _repo_surface(url: object, repo: str) -> bool:
+    """The URL is a bare repository record on GitHub's API, for any repository and with the host
+    spelled in any case, or the github.com root page of `repo` itself. Either shows only that a
+    repository exists, so neither can be the other source a record needs beside it."""
+    parts = urlsplit(str(url or ""))
+    host = parts.netloc.lower()
+    path = parts.path.rstrip("/")
+    if host == "api.github.com":
+        return re.fullmatch(r"/repos/[^/]+/[^/]+", path) is not None
+    if host in ("github.com", "www.github.com"):
+        return path.lower().removesuffix(".git") == "/" + repo.lower()
+    return False
 
 
 @functools.lru_cache(maxsize=None)
@@ -128,26 +209,33 @@ def github_repo(url: object) -> str | None:
 
 def github_record_positions(required: dict[str, str], sources: list) -> dict[int, str]:
     """Source position -> `<owner>/<repo>`, for each GitHub repository record whose `source`
-    claim the record's own state may confirm.
+    claim the record's own fields may confirm.
 
     A repository record establishes that a public repository exists, not that it holds the whole
-    product, so it never confirms `source` on its own. It is read for that claim only when at least
-    one other digested source that is not itself a repository record also establishes `source`;
-    otherwise every repository record keeps the `shows` check. Whether a source establishes the
-    dimension is `source_dimensions`, as everywhere else here. Read by `reverify_product` and by
-    the export alike, so a run and the producer are told the same thing about each source."""
+    product, so it never confirms `source` on its own. It is read for that claim only when its
+    `shows` is a paraphrase of the record's own fields (`github_record_facts`), and when at least
+    one other digested source also establishes `source` that is neither a repository record nor
+    the github.com root page of the same repository (`_repo_surface`). Every other repository
+    record keeps the `shows` check. Whether a source establishes the dimension is
+    `source_dimensions`, as everywhere else here. Read by `reverify_product` and by the export
+    alike, so a run and the producer are told the same thing about each source."""
     if GITHUB_RECORD_DIMENSION not in required:
         return {}
 
     def establishes_source(src: object) -> bool:
         return isinstance(src, dict) and GITHUB_RECORD_DIMENSION in source_dimensions(required, src)
 
-    beside = any(establishes_source(src) and src.get("content_sha256") and github_repo(src.get("url")) is None
-                 for src in sources)
-    if not beside:
-        return {}
-    return {position: repo for position, src in enumerate(sources)
-            if establishes_source(src) and (repo := github_repo(src.get("url"))) is not None}
+    positions: dict[int, str] = {}
+    for position, src in enumerate(sources):
+        if not establishes_source(src) or (repo := github_repo(src.get("url"))) is None:
+            continue
+        if github_record_facts(src.get("shows")) is None:
+            continue
+        if any(other != position and establishes_source(companion) and companion.get("content_sha256")
+               and not _repo_surface(companion.get("url"), repo)
+               for other, companion in enumerate(sources)):
+            positions[position] = repo
+    return positions
 
 
 def openness_claims(root: Path, slug: str, block: dict
@@ -224,10 +312,10 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
     One entry per required dimension the source establishes: `check` is `hub` (a weights or
     availability claim a single Hub record can confirm, with its key, value and detail),
     `license` (with `license_match`), `github` (a `source` claim on a bare GitHub repository
-    record that another digested source also establishes, with the record's `repo` as
-    `<owner>/<repo>`; see `github_record_positions`), or `shows` (only the recorded `shows` can
-    confirm it). A repository record that is the only source establishing `source` keeps `shows`
-    for it, and its other claims are exported as on any other source.
+    record whose `shows` paraphrases only the record's own fields, beside another digested source
+    for `source`, with the record's `repo` as `<owner>/<repo>`; see `github_record_positions`),
+    or `shows` (only the recorded `shows` can confirm it). Any other repository record keeps
+    `shows` for `source`, and its other claims are exported as on any other source.
     A source that establishes no required dimension gets an empty list, because a run never
     reads it. An openness block without `last_verified` gets empty lists throughout, because a
     run skips it. This is what `build.serialize_rubric` exports as `source_claims`, so that
