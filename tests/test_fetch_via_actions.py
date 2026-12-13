@@ -444,6 +444,27 @@ def test_the_workflow_keeps_error_bodies_and_logs_no_records():
     assert "cat out/results.jsonl" not in text
 
 
+def test_the_workflow_reads_its_urls_from_the_event_not_the_step_environment():
+    # GitHub prints a step's `env:` at the top of its log, so a URL passed there is in the
+    # public log before any rule can refuse it.
+    text = WORKFLOW_FILE.read_text()
+    assert "URLS: ${{ inputs.urls }}" not in text
+    assert 'os.environ["GITHUB_EVENT_PATH"]' in text
+    assert "inputs.urls" not in text.split("jobs:", 1)[1]
+
+
+def test_a_url_python_cannot_parse_fails_on_its_own_and_gets_no_token(monkeypatch):
+    from build import fetch_source
+    from build.check_refetch import _headers, token_host
+
+    monkeypatch.setenv("GITHUB_TOKEN", "tok")
+    url = "https://[github.com]/a"
+    assert token_host(url) is None and "Authorization" not in _headers(url)
+    record = fetch_source.fetch(url, 5, None)
+    assert record["http_status"] is None and record["transient"] is True
+    assert "Invalid" in record["error"]
+
+
 def test_the_token_goes_only_where_both_parsers_agree_on_a_github_host(monkeypatch):
     from build.check_refetch import _headers, token_host
 
