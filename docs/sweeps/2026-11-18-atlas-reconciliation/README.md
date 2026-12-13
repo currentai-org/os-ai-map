@@ -548,5 +548,8 @@ Each new ATLAS-Data entry's Croissant record (`https://www.atlas-data.ai/api/dat
 533 to 554) answered 200, and the 552 new ATLAS-Eval detail files each match the manifest above. Their
 digests are kept with the sweep's working files, not here.
 
-The catalog pages are live listings, so their digests drift as ATLAS edits entries: a few hours later pages 4
-and 5 already hashed differently while listing the same ids. The record digests above are the stable ones.
+Two kinds of digest here will not re-fetch. The catalog pages are live listings, so their digests drift as ATLAS
+edits entries: a few hours later pages 4 and 5 already hashed differently while listing the same ids. The ATLAS
+homepages (`/en/datasets/438` to `440`, in this table and the 2026-11-18 one) carry Cloudflare per-request
+tokens and a server timestamp, so their digests change on every fetch while the page itself stays the same. The
+SEALD rows' reproducible digests are their API records (`/api/datasets/438` to `440`).
