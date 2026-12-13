@@ -102,7 +102,9 @@ def fetch(
 
     try:
         response = http_get(url, timeout=timeout, retries=retries, backoff=backoff, sleep=sleep)
-    except requests.RequestException as exc:
+    except (requests.RequestException, ValueError) as exc:
+        # ValueError: requests raises it, not a RequestException, for a redirect to a URL it
+        # cannot parse. It is one failed fetch, not a crash that loses the whole batch.
         record["http_status"] = None
         record["transient"] = True
         record["error"] = f"{type(exc).__name__}: {exc}"

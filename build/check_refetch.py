@@ -267,12 +267,17 @@ def token_host(url: str) -> str | None:
     alone sent the token there. Both have to name the same GitHub host, and an authority with
     user-info or a backslash in it gets no token at all: no evidence URL needs either.
     Redirects are requests' to police, and it drops `Authorization` on any change of host
-    (tests/test_fetch_via_actions.py exercises that through `http_get`).
+    (tests/test_fetch_via_actions.py exercises that through `http_get`). A URL `urlparse`
+    cannot read (`https://[github.com]/a`) gets no token rather than an exception, so requests
+    refuses it as one failed fetch instead of a crash that loses the whole batch.
     """
-    parsed = urlparse(url)
+    try:
+        parsed = urlparse(url)
+        host = parsed.hostname
+    except ValueError:
+        return None
     if "@" in parsed.netloc or "\\" in parsed.netloc:
         return None
-    host = parsed.hostname
     if host not in GITHUB_HOSTS:
         return None
     try:
@@ -303,6 +308,14 @@ def token_host(url: str) -> str | None:
 # queue entry rather than a failure, and drift on a challenge-protected host is expected
 # anyway. Recording which mode produced a digest would close it properly, and that is a schema
 # change on every source rather than a fix belonging to this one.
+# Requests refuses these before it connects, so retrying them only waits.
+NEVER_FETCHABLE = (
+    requests.exceptions.InvalidURL,
+    requests.exceptions.MissingSchema,
+    requests.exceptions.InvalidSchema,
+)
+
+
 def _encoding_retry_headers(url: str, auth: bool = True) -> dict[str, str]:
     return {**_headers(url, auth), "Accept-Encoding": "gzip"}
 
@@ -337,6 +350,8 @@ def http_get(
         headers = _headers(url, auth)
         try:
             response = requests.get(url, timeout=timeout, headers=headers, allow_redirects=True)
+        except NEVER_FETCHABLE:
+            raise  # no wait makes a malformed URL valid
         except requests.RequestException:
             if attempts <= retries:
                 sleep(backoff * attempts)

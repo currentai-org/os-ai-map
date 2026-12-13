@@ -80,10 +80,13 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Security
 
-- The fetch-sources workflow refuses a URL with a user name or password before the host and logs
-  counts rather than records; a session refuses any runner digest that comes without the body it
-  was taken from, and `GITHUB_TOKEN` goes to a GitHub host only when both URL parsers agree on it
-  ([#1188](https://github.com/currentai-org/os-ai-map/pull/1188)).
+- The fetch-sources workflow stopped printing its URLs in the step header, and a URL Python
+  cannot parse, or a redirect to one, failed on its own instead of crashing the whole batch
+  ([#1190](https://github.com/currentai-org/os-ai-map/pull/1190)).
+- The fetch-sources workflow refused a URL with a user name or password before the host and
+  logged counts rather than records; a session refused any runner digest that came without the
+  body it was taken from, and `GITHUB_TOKEN` went to a GitHub host only when both URL parsers
+  agreed on it ([#1188](https://github.com/currentai-org/os-ai-map/pull/1188)).
 
 ## [0.6.0] - 2026-11-12
 
