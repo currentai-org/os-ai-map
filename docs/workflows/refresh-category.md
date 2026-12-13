@@ -51,7 +51,11 @@ the exact failure this apparatus exists to prevent.
    openness dimensions per product from the repo's own helpers; the warehouse signal rows for the
    whole category in one query. Respect `signal_routing.yaml`'s `never` routes.
 4. **Research, then audit, then apply.** Research each product against primary sources (fetch
-   only through `build.fetch_source` so the digest is one the weekly re-fetch can confirm). Audit
+   only through `build.fetch_source` so the digest is one the weekly re-fetch can confirm; in a
+   cloud session it fetches the GitHub URLs the session's proxy blocks through the fetch-sources
+   workflow, so pass a product's URLs in one call; anyone who can read the repository's Actions sees
+   each run's URLs while the run is kept and its bodies for 3 days, so it takes public evidence
+   only, never a URL that carries a credential). Audit
    the packets adversarially — assume a rubber stamp; re-fetch every digest, grep every `shows`
    against the saved body, check the invariant per dimension. Apply deterministically with
    `build.components`, never by hand — the YAML does not round-trip. A disputed axis is **not
@@ -121,7 +125,14 @@ Each is a defect this project shipped, not a precaution against one.
 2. **`accessed`, `http_status` and `content_sha256` travel together** on the same source. A
    fresh `accessed` with nothing under it fails `check_verification`.
 3. **An unreachable host says nothing about whether the fact is true.** A 403/429/dead URL means
-   the axis stays undated and the host is reported. It never means the value is wrong.
+   the axis stays undated and the host is reported. It never means the value is wrong. A record
+   marked `session_blocked` is this session's proxy, not the host. If it carries
+   `via_actions_error`, that field says why the fetch-sources workflow did not fetch it: either
+   the run sent did not deliver it, or the URL is one the workflow refuses (not https, or with a
+   space, quote, backtick or angle bracket) and was never sent. If it carries no
+   `via_actions_error`, it was never sent: the run used `--via-actions never`, had no `gh`
+   command, or ran inside GitHub Actions, the last two of which `build.fetch_source` reports on
+   stderr.
 4. **A plain YAML scalar cannot contain `": "`.** Write ` - ` or single-quote the whole scalar.
    This cost four parse failures in one day.
 

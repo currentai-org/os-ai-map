@@ -18,12 +18,6 @@ held:
         releases this hold.
       since: '2026-10-19'
       settled_by: scheduled_reconciliation
-  agentops:
-    openness:
-      because: 'The core-gated reading (no enterprise directory or license-key check in app/) rests on a
-        repository tree listing that cannot be re-fetched: the GitHub API returns 403 through this environment''s
-        proxy. Settling it needs a fetchable raw file or listing of the app/ tree.'
-      since: '2026-09-29'
   airi:
     capability:
       because: The README lists Memory as an unchecked roadmap item (only in-browser database support is ticked).
@@ -329,6 +323,14 @@ held:
         reconciliation that measures level 4. That run''s re-dating PR dates the axis and releases this hold.'
       since: '2026-10-07'
       settled_by: scheduled_reconciliation
+  dstack:
+    openness:
+      because: The core-gated reading rested on dstack's server-deployment guide naming its commercial offerings
+        beside the open control plane, and on 2026-12-12 the guide names none. The repository now carries
+        examples/plugins/example_plugin/enterprise.Dockerfile, which builds on ghcr.io/dstackai/dstack-enterprise,
+        an image that needs a login, and no public dstack page says what dstack Enterprise adds. Settling it needs
+        a primary source on whether that edition has functionality the open build lacks.
+      since: '2026-12-12'
   duck-ai:
     openness:
       because: The DuckDuckGo open-source project list was never read, so no source can show whether a Duck.ai
@@ -358,10 +360,15 @@ held:
         benchmark data, or warehouse metrics, then confirm or re-band level 3.
       since: '2026-09-29'
     openness:
-      because: github.com/epoch-research and api.github.com/orgs/epoch-research/repos both returned HTTP 403 after
-        6 attempts, so the org repo inventory behind 'no end-to-end harness published' and the licensed-versus-unlicensed
-        split could not be re-read today. Re-fetch the org repo list (or each repo tree) when GitHub answers to settle
-        it; the fetched epoch.ai pages and three raw MIT LICENSE files raise no contradiction.
+      because: >-
+        The organization inventory was re-read on 2026-12-12 through the fetch-sources workflow: 43
+        repositories, 17 MIT and 3 Apache-2.0. That reading weakens the claim that no end-to-end harness is
+        published. Epoch says it runs its evaluations on the open Inspect framework, epoch-inspect-kit-public
+        (MIT) is "Inspect code shared between Epoch evals", and the benchmarks FAQ says Epoch publishes task
+        definitions for GPQA Diamond, MATH Level 5, Mock AIME 2024-2025, FrontierMath and SWE-bench Verified
+        that are "extremely close to the code we used to run the evaluations". Source may still be partial,
+        since FrontierMath's problems are private and runs are not pinned to the published revisions, but that
+        needs a re-read of the published task definitions, recorded in a source, before the axis is dated.
       since: '2026-11-16'
     capability:
       because: 'capability.value restates tracked-benchmark and model counts that have changed (86/401 recorded, 99/428
@@ -453,17 +460,22 @@ held:
   github-copilot:
     openness:
       because: >-
-        github.com/features/copilot, the page establishing the hosted-only, proprietary reading, returned
-        HTTP 403 from this pass. The Copilot Chat extension (microsoft/vscode-copilot-chat) is MIT-licensed
-        while the service and the Copilot CLI are proprietary, so whether the open client changes
-        the source component is an update-product decision to make alongside a readable vendor page.
+        github.com/features/copilot, the only page that established closed source and no self-hosting, was
+        re-read on 2026-12-12 through the fetch-sources workflow. It lists pricing plans but says nothing about
+        a source release or self-hosting, and the terms page names only the governing agreements. The
+        MIT-licensed Copilot Chat extension, noted on github-copilot, bears on this product's source component
+        too. Settling it needs a first-party statement on the source and self-hosting, and a reading of whether
+        the open extension changes the source component.
       since: '2026-09-29'
   github-copilot-ide:
     openness:
       because: github.com/features/copilot returned 403 after 6 attempts and is the only page that establishes
         closed source and no self-host; the terms page fetched instead names only the governing agreements.
         Settle by re-fetching the Copilot product page or a GitHub page that states no source release or
-        self-hosted build exists.
+        self-hosted build exists. Re-fetched 2026-12-12 through the fetch-sources workflow, the product page
+        lists pricing plans but states nothing about a source release or self-hosting, so it still does not
+        settle the axis; the MIT-licensed Copilot Chat extension noted on github-copilot bears on this
+        product's source component too.
       since: '2026-09-29'
   google-cloud-run:
     adoption:
@@ -474,11 +486,14 @@ held:
       since: '2026-09-29'
   google-coral-dev-board:
     adoption:
-      because: 'The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares
-        the repository not_primary_channel, so the axis is dated by re-reading its traction source. The only cited
-        source, the google-coral organization listing on api.github.com, returned 403 on 2026-10-08. Settling it
-        needs that listing re-read, or a fetchable page carrying the Coral Dev Board''s traction, and then the
-        date.'
+      because: >-
+        The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares the
+        repository not_primary_channel, so the axis is dated by re-reading its traction source. That source, the
+        google-coral organization listing, was re-read on 2026-12-12 through the fetch-sources workflow: 35 of
+        its 40 repositories are now archived, the whole Edge TPU stack among them. Coral's product page
+        (coral.ai/products/, now developers.google.com/coral) links a "Coralboard" section, so the note's claim
+        that the page no longer names any board needs a re-read, and the band a look against the archived stack,
+        before the date.
       since: '2026-10-08'
     capability:
       because: 'The recorded value (''4 TOPS (2 TOPS/W); int8-quantized models; TensorFlow Lite only'')
@@ -821,15 +836,6 @@ held:
         the framework's own breadth at the recorded band. It needs a re-read of the framework documentation
         to settle.
       since: '2026-09-29'
-  llamafile:
-    openness:
-      because: >-
-        The 'source' (public) and 'core-gated' (ungated) dimensions rest only on the undated github.com
-        repo-page entry (403 via proxy, accessed 2026-08-09). A fresh dated fetch of the repo page, or a
-        maintainer decision to accept the warehouse artifact_state (2026-09-28) for those two
-        dimensions, would settle it. License component is freshly established (LICENSE and README,
-        2026-09-29); no value moves and openness last_verified must not advance past 2026-08-09.
-      since: '2026-09-29'
   lm-studio:
     adoption:
       because: 'No countable usage figure exists to re-measure the recorded reported-traction level: the
@@ -1122,15 +1128,6 @@ held:
         a first-party statement about it. The toolchain, blobs and retail components are re-established
         but do not cover the whole record.
       since: '2026-09-29'
-  ogx:
-    openness:
-      because: >-
-        The license question is settled: the repository LICENSE file and pyproject.toml, read
-        2026-11-08, both say MIT, and the LICENSE file governs over the homepage's "Apache 2.0
-        licensed". The axis is not dated only because the repository page github.com/ogx-ai/ogx, which
-        also establishes this axis, returned 403 to every fetch from this environment. Re-reading that
-        page dates the axis and releases this hold.
-      since: '2026-11-08'
   ollama:
     adoption:
       because: Not a re-band. The record bands on a download count no bridged route reads, so the reconciliation
@@ -1205,11 +1202,13 @@ held:
       since: '2026-11-13'
   opencompass:
     adoption:
-      because: 'The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares
-        the repository not_primary_channel, so the axis is dated by re-reading its traction source. The banded
-        quantity names the GitHub star count (7,299), and api.github.com returned 403 to the 2026-10-08 re-read,
-        so that figure could not be confirmed. Settling it needs the star count re-read beside the README, and
-        then the date.'
+      because: >-
+        The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares the
+        repository not_primary_channel, so the axis is dated by re-reading its traction source. The banded
+        quantity names the GitHub star count, re-read on 2026-12-12 through the fetch-sources workflow at 7,692
+        (7,299 recorded). But the README now documents `pip install -U opencompass` as its first install path
+        and building from source as the alternative, which undercuts the note's reason for not banding on PyPI
+        downloads. Whether to band on the package is a routing decision to make before the axis is dated.
       since: '2026-10-08'
     capability:
       because: 'The evidence audit did not pass this axis: sha256/accessed(2026-11-16)/http_status(200) all consistent,
@@ -1245,11 +1244,13 @@ held:
       since: '2026-09-29'
   openpcc:
     adoption:
-      because: 'The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares
-        the repository not_primary_channel, so the axis is dated by re-reading its traction source. The 2026-10-08
-        re-read confirmed the Cloud Security Alliance launch post still names no adopter, but the banded quantity
-        names the GitHub star count (948), and api.github.com returned 403. Settling it needs the star count re-read,
-        and then the date.'
+      because: >-
+        The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares the
+        repository not_primary_channel, so the axis is dated by re-reading its traction source. The Cloud
+        Security Alliance launch post still names no adopter, and the banded quantity's GitHub star count was
+        re-read on 2026-12-12 through the fetch-sources workflow at 956 (948 recorded; last push still
+        2026-01-08). Neither cited source carries the $5M seed round in the banded quantity or the CONFSEC
+        consumer in the note, so those need a source, or the note and quantity a rewrite, before the date.
       since: '2026-10-08'
   orange-pi-5:
     capability:
@@ -1389,13 +1390,14 @@ held:
   qualcomm-ai-engine-direct:
     openness:
       because: >-
-        The license question is settled: the SDK's own license, LICENSE.pdf inside the public QAIRT
-        2.50 zip, was read 2026-11-08 under R-2026-11-08-n and is a proprietary AI Stack License
-        (object-code distribution only, no reverse engineering). The axis is not dated only because the
-        repository pages that also establish it, github.com/qualcomm/qai-appbuilder and
-        github.com/quic/ai-engine-direct-helper, returned 403 to every fetch from this environment.
-        Re-reading them dates the axis and releases this hold; dating it with the zip source also needs
-        a DIGEST_EXEMPT entry in build/check_verification.py, since that source has no whole-body digest.
+        The SDK's proprietary AI Stack License rests on LICENSE.pdf inside the public QAIRT 2.50 zip, read
+        2026-11-08 under R-2026-11-08-n (object-code distribution only, no reverse engineering). The repository
+        pages were re-read on 2026-12-12 through the fetch-sources workflow, but they show only the wrapper's
+        BSD 3-Clause license and that it wraps the SDK, not the SDK's own terms, and the user guide says v2.0.0
+        wheels bundle the SDK libraries. Dating the axis needs LICENSE.pdf re-read, with a DIGEST_EXEMPT entry
+        in build/check_verification.py since that source has no whole-body digest, or a fresh first-party
+        statement of the SDK's terms. The same zip's file listing, with the runtime shipped as prebuilt libraries,
+        is what establishes `source: closed`; the wrapper pages establish nothing about the SDK.
       since: '2026-11-08'
   qualcomm-dragonwing-rb3-gen-2:
     adoption:
@@ -1672,10 +1674,12 @@ held:
       settled_by: scheduled_reconciliation
   thunderbolt:
     adoption:
-      because: 'No fresh source carries a countable adoption figure: the docs, blog and FAQ pages state
-        no usage numbers, and the star count (4,772) exists only as an uncited warehouse cross-check because
-        api.github.com returned 403. A fetched api.github.com/repos/thunderbird/thunderbolt response (stargazers_count,
-        forks_count) or release-asset download counts would settle it.'
+      because: >-
+        The star count was the missing figure, and api.github.com/repos/thunderbird/thunderbolt, read on
+        2026-12-12 through the fetch-sources workflow, gives 4,837, inside the 1K-10K band that matches level 2.
+        The docs, blog and FAQ pages still state no usage numbers. But neither the Register article nor the
+        README now says the project is in active development and mid-security-audit, as the note does, so the
+        note needs a source or a rewrite before the date.
       since: '2026-09-29'
   ti-am67a:
     openness:
@@ -1883,15 +1887,6 @@ held:
         standardized params + internal dataset copies but not externally reproducible''. Score 4 appears still supported.'
       since: '2026-11-16'
   bigcodebench:
-    openness:
-      because: 'The evidence audit did not pass this axis: Hashes, refetch digests, dates and quotes check out, and
-        license (Apache-2.0 LICENSE + PyPI classifier), source and core-gated are established. But the published note
-        and product comments assert the repo is ''archived and read-only''; the packet itself says github.com and
-        api.github.com returned 403 and the statement was not re-verified (I re-tried both: 403 after 6 attempts;
-        README and PyPI bodies contain no ''archiv'' text). A date means everything in the score was confirmed, so
-        this axis must not be dated this pass; leave it held/undated until a reachable source shows the archived flag,
-        or a maintainer drops the claim from the note.'
-      since: '2026-11-16'
     capability:
       because: Its comparison peer opencompass could not be re-confirmed in this pass, so this capability axis cannot
         be dated after it.
@@ -1931,13 +1926,6 @@ held:
         backend/README.md, docs pages) names lighteval, and the Space''s backend declares no eval dependency. A person
         should decide whether the backend value becomes lm-eval-harness only, or cite a source tying lighteval to
         the leaderboard.'
-      since: '2026-11-16'
-  openai-evals:
-    capability:
-      because: The feature-matrix facts re-read cleanly today, but the recorded value also says maintenance has slowed,
-        and the GitHub repo page and API both returned 403 so push activity could not be re-derived. A fetch of the
-        repo state (pushed_at, commits) would settle it, and the two_below edge to lm-evaluation-harness stands unless
-        that or the peer's own re-read contradicts it.
       since: '2026-11-16'
   openai-evals-api-dashboard:
     capability:

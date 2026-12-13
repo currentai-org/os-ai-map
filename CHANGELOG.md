@@ -22,6 +22,9 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   linked to IndicXTREME by `lineage.part_of` (R-2026-11-18-e). The category's capability gap no longer
   fires, because IndicQA, open and at band 4, is now its best fully open product
   ([#1101](https://github.com/currentai-org/os-ai-map/pull/1101)).
+- `build.fetch_source` fetches the GitHub URLs a cloud session's proxy blocks through the
+  fetch-sources workflow, so the agent leg of re-verification can confirm github.com and
+  api.github.com sources. It also stops retrying that proxy's 403, which no retry changes.
 - A second proposals kind, `new-candidate`: a daily platform producer picks first-seen, licensed
   repositories and models from the discovery feed that the map does not hold, an LLM suggests a
   category (R-2026-11-21-c), and the bridge resolves each one again before it appends a registry
@@ -78,6 +81,13 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   `gemini-3-1-pro-preview`, `grok-4-20-heavy`) are now aliases on `claude-sonnet`, `claude-haiku`,
   `gemini-pro` and `grok`, so every retired slug in the dataset's `product_history` resolves to a
   current product ([#1071](https://github.com/currentai-org/os-ai-map/pull/1071)).
+
+### Security
+
+- The fetch-sources workflow refuses a URL with a user name or password before the host and logs
+  counts rather than records; a session refuses any runner digest that comes without the body it
+  was taken from, and `GITHUB_TOKEN` goes to a GitHub host only when both URL parsers agree on it
+  ([#1188](https://github.com/currentai-org/os-ai-map/pull/1188)).
 
 ## [0.6.0] - 2026-11-12
 

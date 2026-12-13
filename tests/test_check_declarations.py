@@ -178,12 +178,16 @@ def test_the_real_corpus_holds_at_its_known_count():
     published; the github.com page returns 403 to the fetcher, so the citation moved to the
     repository's raw files, which this check counts. The same shape: declaring the harness would read
     its stars as the index's adoption.
+
+    Lowered to 12 on 2026-12-12: qualcomm-ai-engine-direct's qai-appbuilder page shows the BSD
+    3-Clause wrapper, not the SDK, so it no longer establishes the SDK's `source`; the QAIRT
+    zip's file listing does. The wrapper page stays as provenance, the kaggle-models shape.
     """
     findings = undeclared_citations(ROOT)
-    assert len(findings) == 13, [f[0] for f in findings]
+    assert len(findings) == 12, [f[0] for f in findings]
     assert {f[0] for f in findings} == {
         "amazon-q-developer", "apify", "artificial-analysis-intelligence-index", "aws-neuron",
         "chatbot-arena", "cloudflare-sandboxes",
-        "google-cloud-run", "patronus-evaluation-platform", "predibase", "qualcomm-ai-engine-direct",
+        "google-cloud-run", "patronus-evaluation-platform", "predibase",
         "the-cancer-imaging-archive", "vals-ai",
     }
