@@ -89,6 +89,8 @@ from urllib.parse import urlparse
 
 import requests
 import yaml
+from urllib3.exceptions import LocationParseError
+from urllib3.util import parse_url
 
 from build.vocabulary import axes, parse_date, parse_timestamp
 
@@ -251,9 +253,33 @@ def _headers(url: str, auth: bool = True) -> dict[str, str]:
     """
     headers = {"User-Agent": USER_AGENT}
     token = os.environ.get("GITHUB_TOKEN")
-    if auth and token and urlparse(url).hostname in GITHUB_HOSTS:
+    if auth and token and token_host(url):
         headers["Authorization"] = f"Bearer {token}"
     return headers
+
+
+def token_host(url: str) -> str | None:
+    """The GitHub host `url` will actually be sent to, if the token may go there; else None.
+
+    `urlparse` and urllib3, which requests connects through, can disagree about the host.
+    Given `https://evil.example\\@github.com/x`, `urlparse` reads github.com while urllib3
+    ends the host at the backslash and connects to evil.example, so a check on `urlparse`
+    alone sent the token there. Both have to name the same GitHub host, and an authority with
+    user-info or a backslash in it gets no token at all: no evidence URL needs either.
+    Redirects are requests' to police, and it drops `Authorization` on any change of host
+    (tests/test_fetch_via_actions.py exercises that through `http_get`).
+    """
+    parsed = urlparse(url)
+    if "@" in parsed.netloc or "\\" in parsed.netloc:
+        return None
+    host = parsed.hostname
+    if host not in GITHUB_HOSTS:
+        return None
+    try:
+        sent_to = (parse_url(url).host or "").lower()
+    except LocationParseError:
+        return None
+    return host if sent_to == host else None
 
 
 # Some hosts fingerprint urllib3's default `Accept-Encoding: gzip, deflate` and answer 403

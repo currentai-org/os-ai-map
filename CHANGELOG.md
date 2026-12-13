@@ -78,6 +78,13 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   `gemini-pro` and `grok`, so every retired slug in the dataset's `product_history` resolves to a
   current product ([#1071](https://github.com/currentai-org/os-ai-map/pull/1071)).
 
+### Security
+
+- The fetch-sources workflow refuses a URL with a user name or password before the host and logs
+  counts rather than records; a session refuses any runner digest that comes without the body it
+  was taken from, and `GITHUB_TOKEN` goes to a GitHub host only when both URL parsers agree on it
+  ([#1188](https://github.com/currentai-org/os-ai-map/pull/1188)).
+
 ## [0.6.0] - 2026-11-12
 
 ### Added
