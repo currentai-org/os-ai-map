@@ -1646,3 +1646,103 @@ def test_the_lane_bases_are_a_decision_inside_the_schema_enum():
     lane = set(reverify.MACHINE_REDATABLE_CAPABILITY_BASES)
     assert lane < enum
     assert not lane & {"benchmark", "evaluation_depth", "n/a"}
+
+
+def test_a_held_capability_axis_abstains_by_name(tmp_path):
+    """A held axis carries no date, so the planner never reaches it; the lane names the hold as
+    well, so holds stay binding even if that invariant slips (R-2026-12-13-a)."""
+    root = _capability_corpus(tmp_path, {"p": {}})
+    (root / "sources" / "verification_queue.yaml").write_text(yaml.safe_dump({"version": 1, "held": {
+        "p": {"capability": {"because": "a read is owed", "since": "2026-12-01"}}}}))
+    result = reverify.reverify_product(root, "p", _LANE_DAY, axes=("capability",), fetch=_no_fetch)
+    assert result.stamped == []
+    [(axis, reason)] = result.skipped
+    assert axis == "capability" and reverify.abstention_kind(reason) == "held"
+
+
+def test_a_page_chrome_quote_cannot_earn_a_capability_date(tmp_path):
+    """The Hub prints "Models trained or fine-tuned on" above the model list of most dataset pages;
+    a quote of it alone says nothing about the page. Naming the dataset after it does."""
+    body = _body(tmp_path, "card.html", "<h2>Models trained or fine-tuned on ai4bharat/sangraha</h2>")
+    fake = lambda url, **kw: {"url": url, "http_status": 200, "content_sha256": "c" * 64,  # noqa: E731
+                              "body_path": str(body)}
+    chrome = 'The card lists "Models trained or fine-tuned on" the corpus.'
+    root = _capability_corpus(tmp_path / "a", {"p": {"sources": [_cap_src("https://p/card", shows=chrome)]}})
+    result = reverify.reverify_product(root, "p", _LANE_DAY, axes=("capability",), fetch=fake)
+    assert result.stamped == [] and result.drifted == [("capability", "https://p/card")]
+    named = 'The card reads "Models trained or fine-tuned on ai4bharat/sangraha".'
+    root = _capability_corpus(tmp_path / "b", {"p": {"sources": [_cap_src("https://p/card", shows=named)]}})
+    assert reverify.reverify_product(root, "p", _LANE_DAY, axes=("capability",), fetch=fake).stamped == [
+        "capability"]
+
+
+def test_an_unchanged_error_page_does_not_confirm_a_capability_source(tmp_path):
+    root = _capability_corpus(tmp_path, {"p": {}})
+    gone = lambda url, **kw: {"url": url, "http_status": 404, "content_sha256": "a" * 64}  # noqa: E731
+    result = reverify.reverify_product(root, "p", _LANE_DAY, axes=("capability",), fetch=gone)
+    assert result.stamped == [] and result.drifted == [("capability", "https://p/README")]
+
+
+def test_every_capability_axis_left_behind_is_listed_with_its_reason(tmp_path):
+    root = _capability_corpus(tmp_path, {
+        "anchor": {"sources": [_cap_src("https://anchor/README", digest="b" * 64)]},
+        "bench": {"basis": "benchmark"},
+        "dep": {"relative_to": "anchor", "relation": "one_below"},
+        "fine": {},
+    })
+    report = reverify.reverify_batch(root, ["anchor", "bench", "dep", "fine"], _LANE_DAY,
+                                     ("capability",), fetch=_unchanged, dry_run=True, log=lambda *_: None)
+    left = dict(reverify.capability_left(report))
+    assert set(left) == {"anchor", "bench", "dep"}
+    assert "https://anchor/README" in left["anchor"]
+    assert left["bench"].startswith("basis") and left["dep"].startswith("its peer anchor")
+    summary = reverify.summary_markdown(report)
+    assert "Every capability axis this run left to the agent lane (3)" in summary
+    assert "- `dep`: its peer anchor" in summary
+
+
+def test_the_worklist_reads_the_corpus_roots_first_and_fetches_nothing(tmp_path, monkeypatch):
+    monkeypatch.setattr(reverify, "_fetch", _no_fetch)
+    root = _capability_corpus(tmp_path, {
+        "anchor": {},
+        "bench": {"basis": "benchmark"},
+        "dep": {"relative_to": "anchor", "relation": "one_below"},
+        "dep2": {"relative_to": "anchor", "relation": "one_below"},
+        "fresh": {"last_verified": "2026-12-10"},
+    })
+    rows = reverify.capability_worklist(root, _LANE_DAY)
+    assert [r["slug"] for r in rows][0] == "anchor" and rows[0]["dependents"] == 2
+    assert "fresh" not in {r["slug"] for r in rows}
+    by_slug = {r["slug"]: r["reason"] for r in rows}
+    assert by_slug["bench"].startswith("basis") and by_slug["anchor"].startswith("inside the machine lane")
+
+
+def test_the_bridge_dates_a_dependent_that_sorts_ahead_of_its_peer(tmp_path):
+    from build import proposals
+
+    root = _capability_corpus(tmp_path, {
+        "zeta": {},
+        "alpha": {"relative_to": "zeta", "relation": "one_below"},
+    })
+    batch = [{"proposal_id": f"redate:{slug}:capability:2026-12-12", "kind": "redate",
+              "product_slug": slug, "axis": "capability", "observed_at": "2026-12-12",
+              "producer": {"model": "currentai.proposals.redate", "revision": "r1"},
+              "evidence": [{"url": f"https://{slug}/README", "outcome": "unchanged"}]}
+             for slug in ("alpha", "zeta")]
+    report = proposals.apply_redate(root, batch, _LANE_DAY, fetch=_unchanged)
+    assert sorted((p["product_slug"], p["outcome"]) for p in report["proposals"]) == [
+        ("alpha", "applied"), ("zeta", "applied")]
+    assert _capability(root, "alpha")["last_verified"] == "2026-12-13"
+
+
+def test_the_bridge_names_the_lane_rule_an_axis_was_skipped_for(tmp_path):
+    from build import proposals
+
+    root = _capability_corpus(tmp_path, {"p": {"basis": "benchmark"}})
+    batch = [{"proposal_id": "redate:p:capability:2026-12-12", "kind": "redate", "product_slug": "p",
+              "axis": "capability", "observed_at": "2026-12-12",
+              "producer": {"model": "currentai.proposals.redate", "revision": "r1"},
+              "evidence": [{"url": "https://p/README", "outcome": "unchanged"}]}]
+    report = proposals.apply_redate(root, batch, _LANE_DAY, fetch=_no_fetch)
+    [outcome] = report["proposals"]
+    assert "skipped: basis 'benchmark'" in outcome["reason"]

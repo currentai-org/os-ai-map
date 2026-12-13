@@ -252,10 +252,20 @@ def apply_redate(root: Path, proposals: list[dict], today: date, *, dry_run: boo
     kwargs = {"pace": pace, "body_dir": body_dir}
     if fetch is not None:
         kwargs["fetch"] = fetch
-    for (slug, axis), group in sorted(due.items()):
-        result = reverify.reverify_product(root, slug, today, axes=(axis,), **kwargs)
+    # Capability peers go first, and a peer this run re-dates is passed on, as in
+    # `reverify.reverify_batch`, so a dependent is not held back by a peer it sorts ahead of.
+    keys = sorted(due)
+    order = reverify.dependency_order(root, [slug for slug, axis in keys if axis == "capability"])
+    rank = {slug: i for i, slug in enumerate(order)}
+    keys.sort(key=lambda k: (k[1] == "capability", rank.get(k[0], 0), k))
+    peer_dates: dict[str, date] = {}
+    for slug, axis in keys:
+        group = due[(slug, axis)]
+        result = reverify.reverify_product(root, slug, today, axes=(axis,), peer_dates=peer_dates, **kwargs)
         if not dry_run:
             reverify.apply(root, slug, result, today)
+        if "capability" in result.stamped:
+            peer_dates[slug] = today
         products.append({
             "slug": slug, "stamped": result.stamped, "drifted": result.drifted,
             "refuted": result.refuted, "transient": result.transient, "skipped": result.skipped,
@@ -286,7 +296,10 @@ def apply_redate(root: Path, proposals: list[dict], today: date, *, dry_run: boo
 def _unconfirmed_reason(result: reverify.ProductResult) -> str:
     parts = [f"{len(items)} {name}" for name, items in (
         ("drifted", result.drifted), ("refuted", result.refuted),
-        ("transient", result.transient), ("skipped", result.skipped)) if items]
+        ("transient", result.transient)) if items]
+    # A skip carries its reason, which for a capability axis names the lane rule it failed; the
+    # agent lane reads it from the pull request, so a bare count would lose it.
+    parts += [f"skipped: {reason}" for _axis, reason in result.skipped]
     return ", ".join(parts) or "no recorded dimension to confirm"
 
 

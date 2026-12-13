@@ -20,7 +20,9 @@ proposal costs a fetch and nothing else, and a producer needs no write authority
 
 A `redate` proposal is limited by the same refusal the weekly re-verification applies: openness,
 and capability only inside its machine lane, where a proposal dates a dependent only against a peer
-already confirmed that day ("Three lanes for a capability date"). An axis is stamped only where the
+already confirmed that day ("Three lanes for a capability date"). The applier takes capability peers
+before the products placed against them, as the weekly run does, and the outcome table gives the
+lane's reason for each axis it skipped, which the agent lane reads. An axis is stamped only where the
 applier's own fetch confirms every recorded dimension (`docs/reference/evidence-and-freshness.md`,
 ruling R-2026-11-21-b). The producer's `evidence` field is shown to the reviewer, labeled
 untrusted, and decides nothing.

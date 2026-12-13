@@ -5259,31 +5259,38 @@ rulings:
 
   - id: R-2026-12-13-a
     date: 2026-12-13
-    by: ccerv1  # the maintainer rules on it; proposed in the pull request that carries it
-    venue: pr-review
-    refs: ["#445", R-2026-11-21-b, ADR-004]
+    by: ccerv1
+    venue: session
+    refs: ["#445", R-2026-11-21-b, ADR-004, "#1192"]
     question: >-
       May a machine re-date a capability axis? The maintainer asked for an automated capability
       re-verification pathway that tells refreshing existing evidence apart from changing a score,
       with only the second needing human judgment, where #445 had limited machine re-dating to
       openness.
     ruling: >-
-      Not yet ruled. Proposed: three lanes. The machine lane (build/reverify.py) may re-date
-      capability.last_verified, and nothing else, only on a feature_matrix or training_value band
-      whose every cited source confirms by the tests openness uses, whose relative_to peer is
-      confirmed that day or earlier in the same run, and whose comparison, if any, the agent lane
-      attested that day; a machine never writes comparison.last_attested. The agent lane re-reads
-      benchmark bands and comparisons, may re-date and attest where the band still holds, and opens
-      any change to a value, band, basis or relation as a separate re-band pull request. Any such
-      change, and any stage or gap move, is a score change for a person; re-dating alone is not.
+      Yes, in three lanes, subject to independent review of #1192 and with four safeguards. A
+      machine re-dating must confirm the substantive evidence, not merely that its URL remains
+      accessible. Missing, changed or ambiguous evidence must route to the agent. Existing holds and
+      freshness requirements must remain binding. Score, band, comparison and category-stage changes
+      must never be silently included in freshness updates. The machine lane (build/reverify.py) may
+      re-date capability.last_verified, and nothing else, only on a feature_matrix or training_value
+      band whose every cited source confirms (an unchanged 2xx body, or the recorded quote found in
+      the changed body, never on page chrome), whose relative_to peer is confirmed that day or
+      earlier in the same run, and whose comparison, if any, the agent lane attested that day; a
+      machine never writes comparison.last_attested. Every axis it leaves goes to the agent lane with
+      its reason. The agent lane re-reads benchmark bands and comparisons, may re-date and attest
+      where the band still holds, and opens any change to a value, band, basis or relation as a
+      separate re-band pull request. Any such change, and any stage or gap move, is a score change
+      for a person; re-dating alone is not. So a capability date, whichever lane writes it, says the
+      band's evidence and its peer's were confirmed; only an attestation dates the spacing.
     reasoning: >-
-      Proposed with measurements, not yet decided. A stratified sample of 60 stale capability axes
-      (2026-12-13) found every cited source confirming for 34 of them; three of the five sources
-      whose quoted figure had moved were leaderboard pages, which is the #445 concern. Excluding
-      benchmark bands and never attesting by machine is meant to keep the lane clear of it. A dry
-      run of the lane over the corpus the same day re-dated 206 of 1,267 dated capability axes, 132
-      of the 909 past 45 days, with 41 GitHub-cited axes unreachable from the session.
-    status: deferred
+      "Discovery, adoption and openness have automated pathways, but capability remains the stalest
+      scoring axis." "The three-lane design is the right approach." The lane took effect when an
+      independent review found #1192 meets the four safeguards. Measured the same day: the lane would
+      re-date 204 of 1,273 dated capability axes, 130 of the 909 past 45 days; a stratified sample of
+      60 stale axes found every cited source confirming for 34, and three of the five sources whose
+      quoted figure had moved were leaderboard pages, which is why benchmark bands stay with the agent.
+    status: in-force
     executor: agent
-    lands_in: [docs/reference/evidence-and-freshness.md]
-    applied_in: []
+    lands_in: [docs/reference/evidence-and-freshness.md, build/reverify.py]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1192"]

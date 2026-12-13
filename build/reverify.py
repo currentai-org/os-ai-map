@@ -282,6 +282,26 @@ _SMART_DOUBLE_QUOTES = "\u201c\u201d\u201e\u201f\u2033"
 # offering them.
 MIN_FRAGMENT_CHARS = 24
 
+#: Quoted text a host prints on every page of a kind, so finding it on the cited page says nothing
+#: about that page. Like a short fragment, it must still be there, and it cannot be the fragment
+#: that earns the date. Lowercased and whitespace-normalized; matched whole, never as a substring,
+#: so a quote that names the dataset after the chrome ("Models trained or fine-tuned on
+#: ai4bharat/sangraha") still counts. Measured 2026-12-13 (#1192): over the bodies saved by that
+#: day's re-verification runs, these were the long fragments quoted in a `shows` that also occur
+#: on three or more unrelated pages of the same host, and are printed by the host or a template
+#: whatever the page says. "Models trained or fine-tuned on" heads the model list on 52 of 401 saved
+#: Hugging Face pages. It is the only long fragment three capability sources quote (sangraha,
+#: nepali-text-corpus, kazakh-speech-corpus-2), which now confirm only on unchanged bytes; no
+#: openness source rests on these alone. License text is not chrome: on a LICENSE file it is the
+#: evidence, and a template's "[More Information Needed]" can be what a source cites.
+_PAGE_CHROME = frozenset({
+    "artificial analysis intelligence index",
+    "code samples are licensed under the",
+    "models trained or fine-tuned",
+    "models trained or fine-tuned on",
+    "supported tasks and leaderboards",
+})
+
 
 def _shows_fragments(shows: str) -> list[str] | None:
     """The verbatim material quoted inside a curator's `shows` sentence, or None when the
@@ -324,7 +344,8 @@ def _fragments_confirm(shows: str, body: str) -> bool:
     **At least one long fragment** stops the opposite failure, where a `shows` whose
     only quoted material is `"license"` and `"MIT"` would confirm against any GitHub API
     response ever served. A short fragment still has to be there; it just cannot be the
-    thing that earns the date. A `shows` that quotes nothing at all has no long fragment,
+    thing that earns the date, and neither can a fragment in `_PAGE_CHROME`, which is long
+    and still on every page of its kind. A `shows` that quotes nothing at all has no long fragment,
     so it never reaches this path: saying less must not make a source easier to confirm.
     A sentence whose quotes do not pair off yields no fragments at all and is refused for
     the same reason — see `_shows_fragments`.
@@ -332,7 +353,7 @@ def _fragments_confirm(shows: str, body: str) -> bool:
     fragments = _shows_fragments(shows)
     if fragments is None:
         return False
-    if not any(len(f) >= MIN_FRAGMENT_CHARS for f in fragments):
+    if not any(len(f) >= MIN_FRAGMENT_CHARS and f.lower() not in _PAGE_CHROME for f in fragments):
         return False
     return all(f in body for f in fragments)
 
@@ -681,6 +702,14 @@ def _hub_access_verdict(dim: str, url: str, fetched: dict, key: str, value: obje
     return CONFIRMS, ""
 
 
+def _status_ok(fetched: dict) -> bool:
+    """The fetch was answered with a 2xx status."""
+    try:
+        return 200 <= int(fetched.get("http_status") or 0) < 300
+    except (TypeError, ValueError):
+        return False
+
+
 def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] = ("openness",),
                      fetch=_fetch, pace: float = 0.0, sleep=time.sleep,
                      body_dir: Path | None = None,
@@ -700,7 +729,7 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
     if "capability" in axes and isinstance(block, dict) and block.get("last_verified"):
         # Checked before anything is fetched: an axis the lane does not cover costs no request,
         # and it is reported as an abstention rather than as drift, because nothing was read.
-        abstains = capability_abstention(root, block, today, peer_dates)
+        abstains = capability_abstention(root, block, today, peer_dates, slug=slug)
         if abstains:
             result.skipped.append(("capability", abstains))
             axes = tuple(a for a in axes if a != "capability")
@@ -733,6 +762,12 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
                 got = cache[url]
                 if got.get("transient") or not got.get("content_sha256"):
                     result.transient.append((axis, url))
+                    ok = False
+                    continue
+                if axis == "capability" and not _status_ok(got):
+                    # A capability date rests on what a live page says. An error page confirms
+                    # nothing, even one whose bytes match a digest recorded from the same error.
+                    result.drifted.append((axis, url))
                     ok = False
                     continue
                 unchanged = got["content_sha256"] == src["content_sha256"]
@@ -806,7 +841,8 @@ def apply(root: Path, slug: str, result: ProductResult, today: date) -> None:
         # The lane's conditions are read again from the file about to be written. The peer's
         # date comes from its own file here, which a run writing in dependency order has
         # already updated.
-        abstains = capability_abstention(root, yaml.safe_load(original).get("capability") or {}, today)
+        abstains = capability_abstention(root, yaml.safe_load(original).get("capability") or {}, today,
+                                         slug=slug)
         if abstains:
             raise ValueError(f"{slug}: the capability machine lane abstains: {abstains}")
     for axis in result.stamped:
@@ -873,13 +909,33 @@ MACHINE_REDATABLE_AXES = ("openness", "capability")
 MACHINE_REDATABLE_CAPABILITY_BASES = ("feature_matrix", "training_value")
 
 
+def _held_axes(root: Path) -> dict[str, frozenset[str]]:
+    """slug -> the axes parked in `sources/verification_queue.yaml`, re-read when the file changes."""
+    path = root / "sources" / "verification_queue.yaml"
+    try:
+        stamp = path.stat().st_mtime_ns
+    except OSError:
+        return {}
+    return _held_axes_at(str(path), stamp)
+
+
+@functools.lru_cache(maxsize=8)
+def _held_axes_at(path: str, _stamp: int) -> dict[str, frozenset[str]]:
+    held = (yaml.safe_load(Path(path).read_text()) or {}).get("held") or {}
+    return {slug: frozenset(axes or {}) for slug, axes in held.items()}
+
+
 def capability_abstention(root: Path, block: dict, today: date,
-                          peer_dates: Mapping[str, date] | None = None) -> str | None:
+                          peer_dates: Mapping[str, date] | None = None,
+                          slug: str | None = None) -> str | None:
     """Why the machine lane leaves this capability axis to the agent lane, or None.
 
     None means the lane may re-date the axis to `today` if every source it cites confirms; that
     part is the re-read's, not this check's. In order:
 
+    - the axis is not held in `sources/verification_queue.yaml`. A held axis carries no
+      `last_verified`, which the planner already skips, and this names the hold as well so the
+      rule does not rest on that invariant alone (R-2026-12-13-a);
     - the basis is one the lane covers (`MACHINE_REDATABLE_CAPABILITY_BASES`);
     - the axis carries no `language_coverage`, whose counts are dated by its sources' `accessed`
       and would be re-dated with them;
@@ -893,6 +949,8 @@ def capability_abstention(root: Path, block: dict, today: date,
       or because the same run re-dated it (`peer_dates`). That is `check_capability`'s
       transitive-freshness rule, so a re-dated dependent never turns the gate red.
     """
+    if slug and "capability" in _held_axes(root).get(slug, ()):
+        return "is held in sources/verification_queue.yaml, and a hold is settled by a read"
     basis = block.get("basis")
     if basis not in MACHINE_REDATABLE_CAPABILITY_BASES:
         return f"basis {basis!r} is re-verified by the agent lane"
@@ -1050,12 +1108,83 @@ def outcome_counts(product: dict) -> dict[str, int]:
 def abstention_kind(reason: str) -> str:
     """The class of a `capability_abstention` reason, for counting: the reason's own opening
     words name it, so the count cannot disagree with the message."""
-    for opening, kind in (("basis", "by basis"), ("carries a language_coverage", "language coverage"),
+    for opening, kind in (("is held", "held"), ("basis", "by basis"), ("carries a language_coverage", "language coverage"),
                           ("cites", "by sources"), ("its comparison", "comparison to re-attest"),
                           ("its peer", "peer not yet confirmed")):
         if reason.startswith(opening):
             return kind
     return "other"
+
+
+def capability_left(report: dict) -> list[tuple[str, str]]:
+    """(slug, reason) for every capability axis a run read or weighed and did not re-date.
+
+    The agent lane's handoff from one run: an abstention before any fetch names the lane rule it
+    failed, and a re-read names the sources that changed without the recorded claim, came back
+    as an error, or could not be fetched. It goes into the pull request's description and the
+    run's job summary, and the full report is kept as the run's artifact, so a run that re-dates
+    nothing still leaves the list behind.
+    """
+    out: list[tuple[str, str]] = []
+    for product in report["products"]:
+        if "capability" in product["stamped"]:
+            continue
+        reasons = [reason for axis, reason in product.get("skipped", []) if axis == "capability"]
+        drifted = [url for axis, url in product.get("drifted", []) if axis == "capability"]
+        refuted = [entry[1] for entry in product.get("refuted", []) if entry[0] == "capability"]
+        transient = [url for axis, url in product.get("transient", []) if axis == "capability"]
+        if drifted or refuted:
+            reasons.append("the recorded claim was not confirmed at " + ", ".join(drifted + refuted))
+        if transient:
+            reasons.append("could not fetch " + ", ".join(transient))
+        if reasons:
+            out.append((product["slug"], "; ".join(reasons)))
+    return out
+
+
+def capability_worklist(root: Path, today: date, max_age_days: int = 45) -> list[dict]:
+    """The agent lane's queue, read from the corpus with nothing fetched.
+
+    Every dated capability axis older than `max_age_days`, with the reason the machine lane leaves
+    it (None when the lane would re-read it, so a stale axis inside the lane is one whose sources
+    did not confirm on its last run, or one no run has reached), and every comparison its root has
+    outrun (`check_capability.stale_attestations`). Ordered by how many other bands are placed
+    against the axis, then oldest first: dating a root unblocks everything placed against it. A
+    held axis has no date and is not listed; it is settled by the read its hold names.
+    """
+    from build.check_capability import stale_attestations
+    scores: dict[str, dict] = {}
+    for path in sorted((root / "sources" / "scores").glob("*.yaml")):
+        scores[path.stem] = yaml.safe_load(path.read_text()) or {}
+    dependents: dict[str, int] = {}
+    for doc in scores.values():
+        peer = (doc.get("capability") or {}).get("relative_to")
+        if peer:
+            dependents[peer] = dependents.get(peer, 0) + 1
+    outrun = {dependent: (root_slug, attested) for dependent, root_slug, attested, _root_date
+              in stale_attestations(scores)}
+    rows = []
+    for slug, doc in scores.items():
+        block = doc.get("capability")
+        if not isinstance(block, dict):
+            continue
+        verified = parse_date(block.get("last_verified"))
+        stale = verified is not None and (today - verified).days > max_age_days
+        if not stale and slug not in outrun:
+            continue
+        reasons = []
+        if stale:
+            reasons.append(capability_abstention(root, block, today, slug=slug)
+                           or "inside the machine lane; its sources did not all confirm on its last run, "
+                              "or no run has reached it")
+        if slug in outrun:
+            root_slug, attested = outrun[slug]
+            reasons.append(f"its comparison against {root_slug} was attested {attested}, before "
+                           f"{root_slug} was last re-read")
+        rows.append({"slug": slug, "basis": block.get("basis"), "last_verified": verified,
+                     "dependents": dependents.get(slug, 0), "reason": "; ".join(reasons)})
+    rows.sort(key=lambda r: (-r["dependents"], r["last_verified"] or date.min, r["slug"]))
+    return rows
 
 
 def summary_markdown(report: dict, selection: str | None = None) -> str:
@@ -1105,6 +1234,17 @@ def summary_markdown(report: dict, selection: str | None = None) -> str:
             "fetched: " + ", ".join(f"{n} {kind}" for kind, n in sorted(abstained.items())) + ".",
             "",
         ]
+    left = capability_left(report)
+    if left:
+        lines += [
+            f"<details><summary>Every capability axis this run left to the agent lane ({len(left)}), "
+            "with the reason</summary>",
+            "",
+            *[f"- `{slug}`: {reason}" for slug, reason in left],
+            "",
+            "</details>",
+            "",
+        ]
     lines += [
         "```",
     ]
@@ -1134,9 +1274,21 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
                     help="where to save fetched bodies for shows/spdx matching (default: a temp dir)")
     p.add_argument("--summarize", type=Path, default=None, metavar="REPORT",
                    help="print the pull-request summary of a saved --report and exit; fetches nothing")
+    p.add_argument("--capability-worklist", action="store_true",
+                   help="print the agent lane's capability queue, roots first, and exit; fetches nothing")
+    p.add_argument("--max-age-days", type=int, default=45,
+                   help="with --capability-worklist: the freshness window (default 45)")
     args = p.parse_args(argv)
     if args.summarize:
         print(summary_markdown(json.loads(args.summarize.read_text())), end="")
+        return 0
+    if args.capability_worklist:
+        today = parse_date(args.today) if args.today else date.today()
+        rows = capability_worklist(root, today, args.max_age_days)
+        print(f"{len(rows)} capability axis(es) for the agent lane, most-cited peers first:")
+        for row in rows:
+            print(f"- {row['slug']} ({row['basis']}, last verified {row['last_verified']}, "
+                  f"{row['dependents']} placed against it): {row['reason']}")
         return 0
     today = parse_date(args.today) if args.today else date.today()
     axes = tuple(a.strip() for a in args.axes.split(",") if a.strip())

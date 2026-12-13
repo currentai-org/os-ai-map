@@ -1107,18 +1107,26 @@ check binds to the write as well as to the flag:
 `reverify_product` refuses a policy-breaking axis and abstains on a capability axis outside the
 lane, and `apply`, the function that actually writes the field, refuses a result stamped for
 either however it was assembled. It is
-never a basis for dating a comparison. Not when the peer's sources reproduce, not
-when both products' sources reproduce, because the thing that falsifies a spacing is a third
-product that neither one cites. An attestation written on the strength of unchanged bytes is the
-rubber stamp this apparatus was built to stop, wearing a digest.
+never a basis for attesting a comparison, that is, for writing `comparison.last_attested`. Not
+when the peer's sources reproduce, not when both products' sources reproduce, because the thing
+that falsifies a spacing is a third product that neither one cites. An attestation written on the
+strength of unchanged bytes is the rubber stamp this apparatus was built to stop, wearing a
+digest.
 
 So an attestation costs a real read of the peer. It is cheaper than a full anchor refresh in what
 it **claims**, not in what it costs, and anyone who sells it as a shortcut will get the failure
 mode back.
 
-With that recorded, a capability `last_verified` means: **the feature matrix still reads as
-described, and the comparison the band rests on has been re-derived against a peer confirmed at
-least as recently, or attested on its own date under the split below.** It does not mean the band
+With that recorded, a capability `last_verified` means: **the evidence the band was placed on
+still reads as described, and the peer it is placed against was confirmed at least as recently,
+or the comparison was attested on its own date under the split below.** That is the whole claim,
+whichever lane wrote the date (R-2026-12-13-a). It does not say the spacing was re-judged. A
+spacing is dated only by an attestation, `comparison.last_attested`, which takes a read of the
+peer, or by a person placing the band again. A machine-lane date on an axis with no `comparison`
+block re-dates the inputs the placement was made from, both products' evidence, and not the
+placement. So an un-attested spacing has no date of its own. A product placed between two bands
+is judged against both when it is placed, and a spacing that has to be re-judged without one is
+the agent lane's: recording a `comparison` is how it gets a date. It does not mean the band
 was measured. Where `basis: benchmark`, it also
 does not mean the benchmark was re-run — re-reading a published number is the claim, and the
 number is a property of a harness-plus-model pairing rather than of the product alone.
@@ -1136,13 +1144,15 @@ way openness has four.
 
 Refreshing the evidence a band already rests on and changing the band are different acts, and
 only the second needs a person's judgment. A capability date reaches a score file by one of three
-lanes, and each lane may do less than the one after it (proposed as R-2026-12-13-a).
+lanes, and each lane may do less than the one after it (R-2026-12-13-a).
 
-**The machine lane.** `build/reverify.py` re-dates `capability.last_verified` with the same
-confirmations it uses for openness (an unchanged digest, a `shows` match, the structured checks)
-and only when every one of these holds. `reverify.capability_abstention` checks the first four
-before anything is fetched.
+**The machine lane.** `build/reverify.py` re-dates `capability.last_verified` only when every one
+of these holds. `reverify.capability_abstention` checks the first five before anything is fetched.
 
+- **The axis is not held.** A capability hold in `sources/verification_queue.yaml` stays binding:
+  a held axis has no `last_verified`, so the lane has nothing to re-date, and the lane also names
+  the hold and abstains, so the rule does not rest on that invariant alone. A hold is settled by
+  the read it names.
 - **The band is a feature or training-value judgment.** Its `basis` is `feature_matrix` or
   `training_value` (`reverify.MACHINE_REDATABLE_CAPABILITY_BASES`). A `feature_matrix` source is
   cited for a capability the page states, such as a supported backend or a parallelism mode, and a
@@ -1165,8 +1175,14 @@ before anything is fetched.
   holds back everything placed against it. With the conditions above, this is what
   `build/check_capability.py`'s transitive-freshness and attestation rules check, so a lane write
   leaves that gate green.
-- **Every cited source confirms**, on the terms of "Machine re-verification". One drifted,
-  transient or skipped source leaves the whole axis undated and its file untouched.
+- **Every cited source confirms**, by one of two tests, and only these two: the fetch is a 2xx
+  response whose digest equals the recorded one, or the body changed and the `shows` match of
+  "Machine re-verification" finds the recorded claim in it. For that match the long quote that
+  earns the confirmation may not be page chrome, text a host or a card template prints whatever
+  the page says (`reverify._PAGE_CHROME`). The Hugging Face record checks and the license-id check
+  read openness claims and never confirm a capability source. Reachability is not confirmation: a
+  page that loads and does not say what was recorded has drifted. One drifted, transient or
+  skipped source leaves the whole axis undated and its file untouched.
 - **Nothing but dates and fetch records changes.** `apply` re-checks the lane before it writes,
   and refuses a write that would change anything besides the axis's `last_verified` and its own
   sources' `accessed`, `http_status` and `content_sha256`: never `score`, `value`, `basis`, a note,
@@ -1174,34 +1190,45 @@ before anything is fetched.
 
 A lane date claims that the capabilities the band was placed on still read as described, against
 a peer whose own evidence was confirmed the same day. It does not claim the spacing was
-re-judged; that is what an attestation is for. An axis the lane abstains on is listed in the run's
-report, and in the description of the pull request the weekly run opens, by reason, and drifts to
-the agent lane. A root re-dated by the lane also puts every attested edge placed against it on
-`check_capability`'s stale-attestation report, which is the agent lane's worklist.
+re-judged; that is what an attestation is for. Every capability axis a run leaves behind, by an
+abstention before the fetch or because a source did not confirm, goes to the agent lane with its
+reason. The weekly run writes that list into the description of the pull request it opens, into
+its job summary, and into the report it keeps as an artifact for 90 days, so a run that re-dates
+nothing still leaves it. The proposals bridge writes each skipped axis's reason into its outcome
+table. The agent lane does not depend on any of these: `uv run python -m build.reverify
+--capability-worklist` lists the same queue from the corpus with nothing fetched, every dated
+capability axis past its window with the reason the lane leaves it, plus every comparison on
+`check_capability`'s stale-attestation report, the axes the most other bands are placed against
+first. A root re-dated by the lane puts every attested edge placed against it on that report.
 
-**The agent lane.** The daily agent re-verification routine re-reads what the machine lane leaves:
+**The agent lane.** A routine of its own, apart from the daily openness re-verification routine,
+whose rule against touching capability stands. It re-reads what the machine lane leaves:
 benchmark and computed bands, axes whose sources drifted, and comparisons on the stale-attestation
 report. It re-reads every cited source and, for a comparison, the peer, and it takes roots first:
 a root the machine lane could not date holds back every band placed against it, and once the root
 is dated the next machine run can date them. Where the band still holds it may re-cite the
 sources, re-date the axis and attest the comparison. Where it does not, the change is a score
-change and goes to the human lane. The routine's prompt needs this addition, which this document
-states and does not apply:
+change and goes to the human lane. Its prompt carries this, which this document states and the
+routine applies:
 
-> **Capability.** For a capability axis the weekly re-verification report left to the agent lane,
-> a `benchmark` or `evaluation_depth` band past its 45 days, or a comparison that
-> `uv run python -m build.check_capability` lists as attested before its root was re-read, re-read
-> every cited source in full, and for a comparison the peer's current capability evidence too.
-> Start with the axes the most other bands are placed against (`relative_to`). If the band still
-> holds (the figure the `value` quotes is still the published one, and a comparison's peer still
-> sits where `relation` says), re-cite the sources with fresh `accessed`, `http_status` and
-> `content_sha256` and set `capability.last_verified` to today; for a comparison, also set
-> `last_attested` to today and cite the peer evidence you read under `comparison.sources`, with
-> the same three fields. Put only these re-datings in a pull request labeled `freshness`. If the
-> band does not hold, do not re-date it: open a separate pull request labeled `re-band` that
-> changes only that capability's `score`, `value`, `basis`, `relative_to` or `relation`, quotes
-> what the source says today, and asks for review. Never combine a re-dating and a score change in
-> one pull request, and never change a score to make a gate pass.
+> **Capability agent lane.** If an open pull request from a branch whose name starts with
+> `reverify-capability/` exists, stop and report that: one batch at a time. Otherwise run
+> `uv run python -m build.reverify --capability-worklist` and take up to 20 axes from the top of
+> its list, which puts the axes the most other bands are placed against first. Leave alone any
+> product whose score file another open pull request changes. For each axis, re-read every cited
+> source in full, and for a comparison the peer's current capability evidence too. If the band
+> still holds (the figure the `value` quotes is still the published one, the capabilities it
+> names are still described, and a comparison's peer still sits where `relation` says), re-cite
+> the sources with fresh `accessed`, `http_status` and `content_sha256` and set
+> `capability.last_verified` to today; for a comparison, also set `last_attested` to today and
+> cite the peer evidence you read under `comparison.sources`, with the same three fields. Put only
+> these re-datings in a pull request labeled `freshness`, from a `reverify-capability/<date>`
+> branch, listing each axis with what you read. If the band does not hold, or a source is gone and
+> nothing else supports it, do not re-date it: open a separate pull request labeled `re-band`
+> that changes only that capability's `score`, `value`, `basis`, `relative_to` or `relation`,
+> quotes what the source says today, and asks for review. Never combine a re-dating and a score
+> change in one pull request, never re-date a held axis, and never change a score to make a gate
+> pass. Run `uv run python -m build.preflight` before pushing.
 
 **The human lane.** Any change to a capability `score`, `value`, `basis`, `relative_to` or
 `relation`, and any stage or gap-set move, is a score change, and a person reviews it: it arrives
