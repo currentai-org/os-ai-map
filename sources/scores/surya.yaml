@@ -7,58 +7,58 @@ openness:
     - name: Apache-2.0
       detail: OSI; covers the code
     - name: AI-Pubs-Open-RAIL-M-Modified
-      detail: 'the model weights: datalab-to/surya-ocr-2.5, the single 689M-parameter VLM checkpoint that
-        handles OCR, layout and table recognition and is loaded by default; free for personal use, research
-        and entities below USD 5M in revenue or funding, and barred to anyone offering a product or service
-        that competes with Datalab''s'
+      detail: 'the model weights: datalab-to/surya-ocr-2 and surya_layout2, the default recognition and
+        layout checkpoints; free for personal use, research and entities below USD 5M in revenue or funding,
+        and barred to anyone offering a product or service that competes with Datalab''s'
     source:
       value: public
       detail: datalab-to/surya carries the engine and the weights are published
     context:
       ocr-error-model:
         value: cc-by-nc-sa-4.0
-        detail: the Hub copy of Datalab's OCR-error detector, tagged non-commercial; the current release's
-          settings.py and file tree carry no error-detection checkpoint reference, so it does not appear
-          to be loaded by the shipped pipeline
+        detail: the Hub copy of Datalab's OCR-error detector, which the settings load from an s3:// path
+          whose license is not stated; if it is downloaded by default the non-commercial terms govern, and
+          the score is 2 on either reading
   confidence: medium
-  note: Apache-2.0 covers Surya's code. Surya 2.5 consolidated the old detection/layout/recognition checkpoints
-    into one 689M-parameter VLM, datalab-to/surya-ocr-2.5, loaded by default; its weights carry the same
-    modified AI Pubs Open RAIL-M license as the earlier checkpoints - free for research, personal use and
-    startups under $5M in funding or revenue, and barred to anyone whose product competes with Datalab's.
-    The license on the weights allows commercial use only below the threshold, so its tier is competition_restricted
-    and the product reads as source-available.
-  raw: 'license:Apache-2.0(OSI; covers the code)+AI-Pubs-Open-RAIL-M-Modified(the model weights: datalab-to/surya-ocr-2.5,
-    the single 689M-parameter VLM checkpoint that handles OCR, layout and table recognition and is loaded
-    by default; free for personal use, research and entities below USD 5M in revenue or funding, and barred
-    to anyone offering a product or service that competes with Datalab''s);source:public(datalab-to/surya
-    carries the engine and the weights are published);ocr-error-model:cc-by-nc-sa-4.0(the Hub copy of Datalab''s
-    OCR-error detector, tagged non-commercial; the current release''s settings.py and file tree carry no
-    error-detection checkpoint reference, so it does not appear to be loaded by the shipped pipeline)'
-  last_verified: '2026-12-13'
+  note: 'Apache-2.0 covers Surya''s code, while the recognition and layout weights it loads by default carry
+    a modified AI Pubs Open RAIL-M license: free for research, personal use and startups under $5M in funding
+    or revenue, and barred to anyone whose product competes with Datalab''s. A separate error-detection
+    model is tagged non-commercial on the Hub and would land on the same score. The license on the weights
+    allows commercial use only below the threshold, so its tier is competition_restricted and the product
+    reads as source-available.'
+  raw: 'license:Apache-2.0(OSI; covers the code)+AI-Pubs-Open-RAIL-M-Modified(the model weights: datalab-to/surya-ocr-2
+    and surya_layout2, the default recognition and layout checkpoints; free for personal use, research and
+    entities below USD 5M in revenue or funding, and barred to anyone offering a product or service that
+    competes with Datalab''s);source:public(datalab-to/surya carries the engine and the weights are published);ocr-error-model:cc-by-nc-sa-4.0(the
+    Hub copy of Datalab''s OCR-error detector, which the settings load from an s3:// path whose license
+    is not stated; if it is downloaded by default the non-commercial terms govern, and the score is 2 on
+    either reading)'
+  last_verified: '2026-09-16'
   sources:
   - url: https://github.com/datalab-to/surya
     shows: 'Repository page for datalab-to/surya: public and unarchived, 21,393 stars, label Apache-2.0. Establishes
       that the source is public.'
-    accessed: '2026-12-13'
+    accessed: '2026-09-16'
     http_status: 200
-    content_sha256: 74ced5f4fa5d1ef902282fc7fce1c7cf0b7edb097a3dc1b15de8833506d21d11
+    content_sha256: 240b867ef98bd10b26d9ea41d0132524d5a9deb716e3fbf1aa49f624764a9765
     establishes:
     - source
   - url: https://raw.githubusercontent.com/datalab-to/surya/master/README.md
-    shows: 'Surya''s README states: "The Surya code is licensed under Apache 2.0. The model weights use
-      a modified AI Pubs Open Rail-M license (free for research, personal use, and startups under $5M funding/revenue)."'
-    accessed: '2026-12-13'
+    shows: Surya's README carries the same two Datalab badges as Chandra - 'Code License Apache-2.0' and 'Model
+      License OpenRAIL-M' linking to the Datalab pricing page. Establishes that the weights are not under the
+      code's licence.
+    accessed: '2026-09-16'
     http_status: 200
-    content_sha256: 559745f652d4ef0714cf67efa793641a415c8101a048572c3cb8f9e13f071be1
+    content_sha256: edb0368b5ad6ad33dbd705decd1c2d42dc11c9f011fe55be1e39ddb4550798f5
     establishes:
     - license
   - url: https://api.github.com/repos/datalab-to/surya/git/trees/master?recursive=1
     shows: Full untruncated recursive tree of the default branch, 205 entries. One root LICENSE. No path matches
       enterprise, ee, commercial or proprietary. A tree lists paths; it is cited for that and for nothing about
       the vendor's offerings.
-    accessed: '2026-12-13'
+    accessed: '2026-09-16'
     http_status: 200
-    content_sha256: 76493eba9e015bf27e373114d6199f086c24b31a0a494c9ccbf5eb59d3e31d77
+    content_sha256: 8b8fd23055fa5425fa67d1d0bcef4677261893671b27d3f08b0b23839900cf57
     establishes:
     - source
   - url: https://huggingface.co/datalab-to/surya-ocr-2/raw/main/LICENSE
@@ -68,24 +68,24 @@ openness:
       use or research purposes", the same for USD 5M raised, and use by anyone who "provides or otherwise
       makes available any product or service that competes with any product or service offered by or made
       available by Licensor".
-    accessed: '2026-12-13'
+    accessed: '2026-09-28'
     http_status: 200
     content_sha256: b6be9042dce439368b606444256cd97624a97c67dfae33957b87c3a0b461ae03
     establishes:
     - license
   - url: https://raw.githubusercontent.com/datalab-to/surya/master/surya/settings.py
-    shows: 'Surya settings now default SURYA_MODEL_CHECKPOINT: str = "datalab-to/surya-ocr-2.5", with no
-      FAST_LAYOUT_MODEL_CHECKPOINT or OCR_ERROR_MODEL_CHECKPOINT keys remaining in the file.'
-    accessed: '2026-12-13'
+    shows: 'Surya''s settings default SURYA_MODEL_CHECKPOINT: str = "datalab-to/surya-ocr-2" and FAST_LAYOUT_MODEL_CHECKPOINT:
+      str = "hf://datalab-to/surya_layout2", with OCR_ERROR_MODEL_CHECKPOINT: str = "s3://ocr_error_detection/2025_02_18".'
+    accessed: '2026-09-28'
     http_status: 200
-    content_sha256: a354753b61e214e46ba52141f0a1468ec46c50b91c5a04f27f0bbde5048ae7bd
+    content_sha256: d4c2bcf140c7f424a290fcd68a2f3eae745ab2c476a6781a6c4449977c8d88e4
     establishes:
     - license
   - url: https://huggingface.co/api/models/datalab-to/ocr_error_detection
     shows: 'Hub metadata for datalab-to/ocr_error_detection: "license":"cc-by-nc-sa-4.0", "gated":false.'
-    accessed: '2026-12-13'
+    accessed: '2026-09-28'
     http_status: 200
-    content_sha256: b1f7b6453d9a4e3ee7f38ad64c068f647db31565c1c5896cce2a80f6caf75d87
+    content_sha256: 0b04f42b5efc40204bbad36b347dfe4f654575f78d2cdd8d093fcafc8d7e2283
 adoption:
   level: 3
   reach: 100K-1M
