@@ -80,4 +80,20 @@ def test_the_cli_exits_1_when_any_model_is_not_ok(capsys):
 
 def test_the_cli_exits_0_when_every_model_holds_its_sweep(capsys):
     assert C.main([], query=_answer("2026-11-29", "2026-11-29")) == 0
-    assert "not checked, in trial" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert out.count("ok  ") == len(C.HISTORY_MODELS)
+
+
+def test_only_tables_that_exist_in_production_are_listed():
+    # A listed table is one this check reads, so build/assets.py needs a contract for it; the two
+    # trial models run in scratch and join the list when their production tables exist.
+    tables = {m.table for m in C.HISTORY_MODELS}
+    assert "currentai.osaimap_history.identity_candidates" not in tables
+    assert "currentai.osaimap_history.product_adoption" not in tables
+    assert all(m.status == "scheduled" for m in C.HISTORY_MODELS)
+
+
+def test_the_history_models_are_the_contracted_mirrors():
+    from build import assets
+    contracted = {d["table"] for d in assets.dependencies() if d["table"].startswith("currentai.osaimap_history.")}
+    assert contracted == {m.table for m in C.HISTORY_MODELS}

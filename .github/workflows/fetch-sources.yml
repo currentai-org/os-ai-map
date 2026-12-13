@@ -13,8 +13,31 @@ name: fetch-sources
 # taken here is a real fetch; it is not a copy of anything the dispatcher sent. The session
 # downloads the artifact, quotes `shows` from the bodies, and records the digests as usual.
 #
+# `build.fetch_source` dispatches this itself, from the command line, for each URL the session's
+# proxy blocks (see build/fetch_via_actions.py), so a session normally never runs the commands
+# below by hand.
+#
 # Dispatch only, so nothing runs unattended and the sentinel has nothing to watch. Read-only:
 # it writes no branch and opens nothing. Only https URLs are fetched, at most 60 per run.
+#
+# What it may be given: public evidence, the pages and records an editor cites. Anyone who can
+# read this repository's Actions can see what a run was given and what it fetched, and this
+# repository is public:
+#   - the URLs are the run's inputs and are kept with the run, so treat them as public;
+#   - the bodies and their records (status, digest, final URL) are an artifact kept for 3 days.
+# The log carries counts by status only, not the records or the URLs: the script reads the URLs
+# from the event payload rather than the step's environment, which GitHub prints in the log, and
+# a refused URL is counted, not printed. So never send a URL that carries a credential (a signed
+# link, a token in the query string) or that only a credential can read. A URL with a user name
+# or password before the host is refused here, and build/fetch_via_actions.py never sends one.
+#
+# The token: the job's own GITHUB_TOKEN, `contents: read` on this repository and nothing else.
+# `build.fetch_source` sends it only to github.com, api.github.com and raw.githubusercontent.com,
+# for the API's signed-in rate limit, and only when Python's URL parser and urllib3, which
+# requests connects through, agree on that host (check_refetch.token_host); requests drops it on
+# any redirect to another host. tests/test_fetch_via_actions.py exercises both through http_get.
+# Every digest the runner records comes with the body it was taken from (--keep-error-bodies
+# keeps a 404's too), and the session refuses a digest without its body.
 #
 #   gh api -X POST repos/currentai-org/os-ai-map/actions/workflows/fetch-sources.yml/dispatches \
 #     -f ref=main -f "inputs[urls]=<url> <url> ..." -f "inputs[label]=<batch name>"
@@ -49,31 +72,38 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
       - name: Fetch each URL
-        # The inputs reach the shell only through the environment, never through `${{ }}`
-        # inside the script, so a URL cannot inject a command.
+        # The inputs never reach the script through `${{ }}`, so a URL cannot inject a command.
+        # The URLs are read from the event payload, not passed in `env:`: GitHub prints a step's
+        # environment at the top of its log, which would put every URL, refused ones included,
+        # in the public log.
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          URLS: ${{ inputs.urls }}
           LABEL: ${{ inputs.label }}
         run: |
           mkdir -p out/bodies
           uv run python - <<'EOF'
-          import os, re, sys
+          import json, os, re, sys
           label = os.environ["LABEL"]
           if not re.fullmatch(r"[A-Za-z0-9._-]{1,60}", label):
               sys.exit(f"label must be 1-60 characters of letters, digits, '.', '_' or '-': {label!r}")
-          urls = os.environ["URLS"].split()
-          bad = [u for u in urls if not re.fullmatch(r"https://[^\s\"'`<>]+", u)]
+          with open(os.environ["GITHUB_EVENT_PATH"]) as f:
+              urls = str(json.load(f)["inputs"]["urls"]).split()
+          bad = [u for u in urls if not re.fullmatch(r"https://[^\s\"'`<>/?#@]+(?:[/?#][^\s\"'`<>]*)?", u)]
           if bad:
-              sys.exit(f"only https URLs are fetched: {bad}")
+              # The count, not the URLs: a URL refused for carrying a password must not be
+              # printed into the run's public log.
+              sys.exit(f"{len(bad)} URL(s) refused: only https URLs without a user name or password are fetched")
           if not 1 <= len(urls) <= 60:
               sys.exit(f"give between 1 and 60 URLs, not {len(urls)}")
           with open("out/urls.txt", "w") as f:
               f.write("\n".join(dict.fromkeys(urls)) + "\n")
           EOF
           xargs -d '\n' -a out/urls.txt uv run python -m build.fetch_source --body-dir out/bodies \
-            > out/results.jsonl
-          cat out/results.jsonl
+            --keep-error-bodies > out/results.jsonl
+          # Counts only: the records themselves go in the artifact, which expires in 3 days,
+          # not in the log, which is kept as long as the run is.
+          echo "records by HTTP status:"
+          jq -r '.http_status' out/results.jsonl | sort | uniq -c
       - uses: actions/upload-artifact@v7
         with:
           name: fetched-sources-${{ inputs.label }}

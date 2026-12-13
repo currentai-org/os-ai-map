@@ -18,6 +18,13 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- Rows for six evaluation sets AfroBench runs and their publishers also release on their own: AfriMMLU,
+  AfriXNLI and AfriMGSM (IrokoBench), InjongoIntent, Uhura-ARC-Easy and NaijaRC, each linked to AfroBench,
+  which counts once with them toward the stage (R-2026-11-18-d)
+  ([#1105](https://github.com/currentai-org/os-ai-map/pull/1105)).
+- `build.fetch_source` fetches the GitHub URLs a cloud session's proxy blocks through the
+  fetch-sources workflow, so the agent leg of re-verification can confirm github.com and
+  api.github.com sources. It also stops retrying that proxy's 403, which no retry changes.
 - A second proposals kind, `new-candidate`: a daily platform producer picks first-seen, licensed
   repositories and models from the discovery feed that the map does not hold, an LLM suggests a
   category (R-2026-11-21-c), and the bridge resolves each one again before it appends a registry
@@ -74,6 +81,16 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   `gemini-3-1-pro-preview`, `grok-4-20-heavy`) are now aliases on `claude-sonnet`, `claude-haiku`,
   `gemini-pro` and `grok`, so every retired slug in the dataset's `product_history` resolves to a
   current product ([#1071](https://github.com/currentai-org/os-ai-map/pull/1071)).
+
+### Security
+
+- The fetch-sources workflow stopped printing its URLs in the step header, and a URL Python
+  cannot parse, or a redirect to one, failed on its own instead of crashing the whole batch
+  ([#1190](https://github.com/currentai-org/os-ai-map/pull/1190)).
+- The fetch-sources workflow refused a URL with a user name or password before the host and
+  logged counts rather than records; a session refused any runner digest that came without the
+  body it was taken from, and `GITHUB_TOKEN` went to a GitHub host only when both URL parsers
+  agreed on it ([#1188](https://github.com/currentai-org/os-ai-map/pull/1188)).
 
 ## [0.6.0] - 2026-11-12
 
