@@ -18,6 +18,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- Rows for six evaluation sets AfroBench runs and their publishers also release on their own: AfriMMLU,
+  AfriXNLI and AfriMGSM (IrokoBench), InjongoIntent, Uhura-ARC-Easy and NaijaRC, each linked to AfroBench,
+  which counts once with them toward the stage (R-2026-11-18-d)
+  ([#1105](https://github.com/currentai-org/os-ai-map/pull/1105)).
 - `build.fetch_source` fetches the GitHub URLs a cloud session's proxy blocks through the
   fetch-sources workflow, so the agent leg of re-verification can confirm github.com and
   api.github.com sources. It also stops retrying that proxy's 403, which no retry changes.
