@@ -5,7 +5,9 @@ model that proposes `redate`s. Its Hub record check, its license check and its s
 ports of `reverify`'s, and it reads each source's claims from the `source_claims` export
 (`build/source_claims.py`). These tests run both sides over one set of inputs and require the
 same verdict, so a change to either side fails CI until the other follows
-(`docs/operations/proposals-bridge.md`, step 3).
+(`docs/operations/proposals-bridge.md`, step 3). The GitHub repository record check
+(`check: github`) is the one exception: the mirrored revision does not port it and fails closed on
+it, which the last test pins until a producer revision ports it.
 
 The mirror imports the platform's `oso` package, which is not installed here; a stub with the
 names it uses at import time stands in for it. Nothing in these tests fetches anything.
@@ -354,3 +356,29 @@ def test_a_dimension_no_source_establishes_holds_the_product_back(tmp_path):
 def test_a_claim_the_producer_cannot_read_fails_closed():
     claim = [{"dimension": "weights", "check": "something-new"}]
     assert mirror.judge_position(claim, "same", "same", _API, 200, b"", "x")[0] == "changed"
+
+
+_REPO = "https://api.github.com/repos/org/m"
+
+
+def test_the_github_record_check_is_a_run_only_check_until_the_producer_ports_it(tmp_path):
+    """The one place the two sides are allowed to differ, and only in the safe direction.
+
+    The export marks a `source` claim on a bare GitHub repository record `github` when another
+    digested source also establishes `source`, and a run confirms it from the record's own state
+    (`reverify._github_record_verdict`). The producer revision mirrored here has no such check, so
+    it reads `github` as a claim it cannot read and reports the source `changed`: a run re-dates
+    the product and the producer proposes nothing. A later producer revision that ports the check
+    replaces this test with a parity case like the Hub and license ones above."""
+    record = json.dumps({"full_name": "org/m", "private": False, "visibility": "public", "archived": False,
+                         "fork": False, "disabled": False, "stargazers_count": 2}).encode()
+    old_record = json.dumps({"full_name": "org/m", "private": False, "visibility": "public", "archived": False,
+                             "fork": False, "disabled": False, "stargazers_count": 1}).encode()
+    sources = [_src(_API, ["weights"], shows="the record", body=_model()),
+               _src(_README, ["source", "license"], shows="Apache License", body=_OLD),
+               _src(_REPO, ["source"], shows="private false, archived false, fork false", body=old_record)]
+    fresh = {_API: _model(), _README: _OLD, _REPO: record}
+    assert _agree(tmp_path, sources, fresh) == (True, False)
+    claim = [{"dimension": "source", "check": "github", "repo": "org/m"}]
+    outcome, note = mirror.judge_position(claim, "same", "same", _REPO, 200, record, "x")
+    assert outcome == "changed" and "(github)" in note
