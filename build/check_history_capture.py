@@ -23,8 +23,9 @@ holds no dated row). Every outcome but `ok` exits 1. A model whose latest date i
 upstream's is reported as `ahead` and also fails: it means the model is dated by something other
 than the upstream sweep, which R-2026-11-28-c forbids.
 
-The models in trial (R-2026-11-28-e, -f) are listed but not checked until their review passes and
-they are scheduled.
+The two models in trial (R-2026-11-28-e, -f) run in scratch, so they have no production table to
+check. Each is added to `HISTORY_MODELS` when its review passes and it is created here. A model
+listed with `status="trial"` would be skipped, but none is.
 
 Usage:
     uv run python -m build.check_history_capture          # exits 1 on any model not ok
@@ -64,11 +65,10 @@ HISTORY_MODELS: tuple[HistoryModel, ...] = (
                  "source_updated_at"),
     HistoryModel("currentai.osaimap_history.openrouter_models", "currentai.signal_openrouter.models", "fetched_at"),
     HistoryModel("currentai.osaimap_history.hfhub_model_universe", "currentai.signal_hfhub.model_universe", "fetched_at"),
-    HistoryModel("currentai.osaimap_history.identity_candidates", "currentai.identity.candidates", "first_seen",
-                 status="trial"),
-    # The capture-date column is settled by the R-2026-11-28-f trial.
-    HistoryModel("currentai.osaimap_history.product_adoption", "currentai.observations.product_adoption_current",
-                 "fetched_at", status="trial"),
+    # `identity_candidates` (dated by `identity.candidates.first_seen`) and `product_adoption` (its
+    # capture-date column settled by the R-2026-11-28-f trial) run in scratch first. Each joins this
+    # list, with its dependency contract, only once its production table exists: a name listed here
+    # is a table this check reads, and build/assets.py requires a contract for every one.
 )
 
 

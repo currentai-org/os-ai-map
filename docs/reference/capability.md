@@ -100,7 +100,7 @@ answerable and a sentence never did:
    into a ranking of the whole map.
 3. **Transitive freshness.** A dated band cannot be fresher than the band it derives from. If
    Megatron-LM's capability was last confirmed in June and `trl` claims today, `trl` is
-   claiming to have re-derived a comparison against a fact nobody re-read. This is the openness
+   claiming a confirmation that rests on a fact nobody re-read. This is the openness
    invariant applied to a different dependency: a date is only as good as the least recently
    confirmed thing underneath it. Unless the edge carries an attestation of its own — see
    below.
@@ -292,9 +292,10 @@ It also ages like evidence. A dataset that adds languages or a test split change
 its identity stays put, so the record needs a dated read behind it. On the axis it has one: an entry
 cites its sources through `capability.sources`, and **the record's evidence is dated by the
 `accessed` date of each source it cites**, with that source's `http_status` and `content_sha256`
-beside it. **`capability.last_verified` dates the band, not the coverage record**: it says the score
-and its comparison were re-derived on that date ([`evidence-and-freshness.md`](evidence-and-freshness.md)),
-and a pass that fills or re-reads the record without re-deriving the band leaves it alone. A product
+beside it. **`capability.last_verified` dates the band, not the coverage record**: it says the evidence
+the band was placed on, and its peer's, were confirmed on that date
+([`evidence-and-freshness.md`](evidence-and-freshness.md)), and a pass that fills or re-reads the
+record without re-confirming the band leaves it alone. A product
 record carries no `accessed` date and no freshness gate reads it.
 
 ### The fields
@@ -736,8 +737,11 @@ computes the band from the record's `language_coverage`, `own_components`, the l
 classification: IndoNLU moved to `benchmark_eval_data` on 2026-11-11 (R-2026-11-11-b), and KMMLU
 (R-2026-11-11-e), IN22 and IndicIFEval (R-2026-11-17-a) joined through add-product, and SEA-HELM's
 independently published members, Kalahi, LINDSEA, SEA-IFEval and SEA-MTBench, joined as rows linked to
-their suite (R-2026-11-18-a, which applies R-2026-10-30-f to this roster). Each member's lineage
-record shares its suite's collections and effort, so the two never corroborate each other.
+their suite (R-2026-11-18-a, which applies R-2026-10-30-f to this roster). AfroBench's
+independently published members AfriMMLU, AfriXNLI, AfriMGSM, InjongoIntent, Uhura-ARC-Easy and NaijaRC
+joined the same way (R-2026-11-18-d, the per-suite ruling under R-2026-11-18-a). Each member's lineage
+record shares its suite's collections and effort, or is the very record the suite's import names, so
+the two never corroborate each other.
 `tests/test_depth_ladder.py` names every ruled move.
 
 ### Three things the band is not the same as
@@ -829,7 +833,7 @@ its reason (R-2026-11-08-a). No interim score is kept. The reasons in the roster
   and Lahaja.
 - `no_official_split`: no source states the size of the official evaluation split
   (R-2026-11-02-r). VMLU.
-- `provenance_unknown`: the sources do not say who wrote the items. IndoNLU.
+- `provenance_unknown`: the sources do not say who wrote the items. IndoNLU, NaijaRC.
 - `review_scope_unstated`: machine-translated items with a human review whose extent no source
   states (R-2026-11-03-h). DarijaMMLU.
 - `evidence_incomplete`: enough target languages are unmeasured that filling them at the lowest and

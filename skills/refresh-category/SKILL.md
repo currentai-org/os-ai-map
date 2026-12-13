@@ -49,7 +49,8 @@ Dispatch a `Workflow`, **one agent per product**, in three stages: research → 
   The reading list is multiplied by the batch size, so do not send the orchestration docs. Preflight
   computes the recorded dimensions and hands them over.
 - **Fetch only through** `uv run python -m build.fetch_source --body-dir <scratch> <url>`, so the
-  digest is one the weekly sampled re-fetch can confirm.
+  digest is one the weekly sampled re-fetch can confirm. In a cloud session it fetches GitHub
+  URLs the session cannot reach through the fetch-sources workflow; pass them in one call.
 
 ## Four things that belong to the agent, not the orchestrator
 Each is a defect the sweep actually hit:

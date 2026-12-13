@@ -89,6 +89,8 @@ from urllib.parse import urlparse
 
 import requests
 import yaml
+from urllib3.exceptions import LocationParseError
+from urllib3.util import parse_url
 
 from build.vocabulary import axes, parse_date, parse_timestamp
 
@@ -196,6 +198,15 @@ TRANSIENT = {403, 408, 425, 429, 500, 502, 503, 504}
 RETRIES = 5
 BACKOFF = 2.0
 
+# Requests refuses these before it connects, so retrying them only waits. `http_get` also
+# raises InvalidURL for the bare ValueError requests lets out when a redirect points at a URL it
+# cannot parse, so every caller that catches RequestException records it as one failed fetch.
+NEVER_FETCHABLE = (
+    requests.exceptions.InvalidURL,
+    requests.exceptions.MissingSchema,
+    requests.exceptions.InvalidSchema,
+)
+
 # The GitHub blob -> raw rewrite. It lives HERE, beside USER_AGENT, for the reason
 # fetch_source's docstring already gives: "this module does not describe how to fetch. It
 # imports USER_AGENT and re-uses the same requests call, and a change there changes both
@@ -222,6 +233,28 @@ def canonical(url: str) -> str:
 GITHUB_HOSTS = {"github.com", "raw.githubusercontent.com", "api.github.com"}
 
 
+# A cloud agent session reaches GitHub only for the repositories attached to it. For every
+# other github.com and api.github.com URL its egress proxy answers 403 with a message saying so,
+# and no retry, header or backoff changes that answer: asking six times only spent about thirty
+# seconds per URL. `build.fetch_source` sends these URLs to the fetch-sources workflow instead,
+# which fetches them from a runner with the same call.
+# The proxy words its refusal two ways: one for a repository not attached to the session, one
+# for a path that names no repository at all (an organization page, `/orgs/...`, search).
+SESSION_BLOCK_MARKERS = (
+    b"is not enabled for this session",
+    b"sessions are bound to their configured repositories",
+)
+
+
+def session_blocked(url: str, response) -> bool:
+    """True when this session's proxy, not the host, refused a GitHub URL."""
+    if response.status_code != 403 or urlparse(url).hostname not in GITHUB_HOSTS:
+        return False
+    content = response.content if isinstance(response.content, bytes) else b""
+    head = content[:4096]
+    return any(marker in head for marker in SESSION_BLOCK_MARKERS)
+
+
 def _headers(url: str, auth: bool = True) -> dict[str, str]:
     """`User-Agent` always; `Authorization` added only for GitHub hosts, only when
     `GITHUB_TOKEN` is set, and only when `auth` is true. See the note above USER_AGENT for why
@@ -229,9 +262,38 @@ def _headers(url: str, auth: bool = True) -> dict[str, str]:
     """
     headers = {"User-Agent": USER_AGENT}
     token = os.environ.get("GITHUB_TOKEN")
-    if auth and token and urlparse(url).hostname in GITHUB_HOSTS:
+    if auth and token and token_host(url):
         headers["Authorization"] = f"Bearer {token}"
     return headers
+
+
+def token_host(url: str) -> str | None:
+    """The GitHub host `url` will actually be sent to, if the token may go there; else None.
+
+    `urlparse` and urllib3, which requests connects through, can disagree about the host.
+    Given `https://evil.example\\@github.com/x`, `urlparse` reads github.com while urllib3
+    ends the host at the backslash and connects to evil.example, so a check on `urlparse`
+    alone sent the token there. Both have to name the same GitHub host, and an authority with
+    user-info or a backslash in it gets no token at all: no evidence URL needs either.
+    Redirects are requests' to police, and it drops `Authorization` on any change of host
+    (tests/test_fetch_via_actions.py exercises that through `http_get`). A URL `urlparse`
+    cannot read (`https://[github.com]/a`) gets no token rather than an exception, so requests
+    refuses it as one failed fetch instead of a crash that loses the whole batch.
+    """
+    try:
+        parsed = urlparse(url)
+        host = parsed.hostname
+    except ValueError:
+        return None
+    if "@" in parsed.netloc or "\\" in parsed.netloc:
+        return None
+    if host not in GITHUB_HOSTS:
+        return None
+    try:
+        sent_to = (parse_url(url).host or "").lower()
+    except LocationParseError:
+        return None
+    return host if sent_to == host else None
 
 
 # Some hosts fingerprint urllib3's default `Accept-Encoding: gzip, deflate` and answer 403
@@ -289,17 +351,26 @@ def http_get(
         headers = _headers(url, auth)
         try:
             response = requests.get(url, timeout=timeout, headers=headers, allow_redirects=True)
+        except NEVER_FETCHABLE:
+            raise  # no wait makes a malformed URL valid
         except requests.RequestException:
             if attempts <= retries:
                 sleep(backoff * attempts)
                 continue
             raise
+        except ValueError as exc:  # a redirect to a URL requests cannot parse
+            raise requests.exceptions.InvalidURL(f"{type(exc).__name__}: {exc}") from exc
         # A rejected token goes first: neither the encoding retry nor the backoff can fix it,
         # and both would repeat the same bad header. See AUTH_REJECTED.
         if "Authorization" in headers and response.status_code in AUTH_REJECTED:
             auth = False
             auth_dropped = True
             continue
+        if session_blocked(url, response):
+            response.attempts = attempts  # type: ignore[attr-defined]
+            response.auth_dropped = auth_dropped  # type: ignore[attr-defined]
+            response.session_blocked = True  # type: ignore[attr-defined]
+            return response
         # The encoding retry goes BEFORE the transient backoff, not after it. A header
         # fingerprint answers 403 to every attempt, so waiting three times to ask the same
         # question costs six requests and two sleeps to learn nothing.
@@ -312,7 +383,7 @@ def http_get(
                     headers=_encoding_retry_headers(url, auth),
                     allow_redirects=True,
                 )
-            except requests.RequestException:
+            except (requests.RequestException, ValueError):
                 pass  # the 403 stands as the finding; a failed retry does not replace it
             else:
                 attempts += 1
