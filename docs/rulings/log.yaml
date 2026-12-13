@@ -5312,3 +5312,41 @@ rulings:
     executor: agent
     lands_in: [sources/rubrics/software.yaml, docs/reference/openness.md]
     applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1204"]
+
+  - id: R-2026-12-13-c
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [reducto, linkup, tavily-search-api, northflank-sandboxes, langsmith, R-2026-10-08-w,
+      R-2026-11-12-i, R-2026-11-08-l, R-2026-10-08-zc]
+    question: >-
+      What do the software ladder's `partial` and `closed` source values mean? The rubric defined
+      `partial` as "a repo exists but the runtime does not ship - a client, an SDK, or an issue
+      tracker standing in for the engine" and `closed` as "a managed service with no self-hostable
+      implementation". The map in practice scores API vendors that publish only client SDKs
+      (Linkup, Tavily, Reducto and others) as closed, and closed products a vendor deploys in a
+      customer's own cloud (Northflank, LangSmith BYOC, Linkup Enterprise) as closed too.
+    ruling: >-
+      Amend the definitions. Partial: source implementing some substantive functionality of the
+      evaluated product is published, but the complete implementation is not. Closed: no source
+      implementing the evaluated product's core functionality is published. Client SDKs, API
+      wrappers and deployment tooling alone do not qualify. `public` is unchanged. Reducto stays
+      at 1/closed, and its record is corrected: Reducto offers customer-hosted (on-premises)
+      deployment through an installer that pulls a private Helm chart needing credentials, and no
+      source of its document-parsing engine is published. A corpus-wide regression check against
+      the revised definitions runs before merging.
+    reasoning: >-
+      The old text described neither how the map scores nor what the scores are meant to say. A
+      published client calls a product without implementing any of it, and running closed software
+      in a customer's cloud publishes nothing, so neither a repository's existence nor
+      self-hostability can decide `source`. What decides it is whether the published code
+      implements the product.
+    status: in-force
+    executor: agent
+    lands_in:
+      - sources/rubrics/software.yaml
+      - docs/reference/openness.md
+      - docs/reference/evidence-and-freshness.md
+      - sources/scores/reducto.yaml
+      - docs/sweeps/2026-12-13-source-definitions-regression.md
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1205"]

@@ -71,6 +71,13 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   to offer it as a hosted connector service, and the software ladder now places that license in
   `competition_restricted`; releases through v1.9.4 stay Apache-2.0 (R-2026-12-13-b)
   ([#1204](https://github.com/currentai-org/os-ai-map/pull/1204)).
+- The software ladder's `partial` and `closed` source values now turn on whether published source
+  implements the product (R-2026-12-13-c). Client SDKs, API wrappers and deployment tooling alone
+  leave a product `closed`, and a closed product installed in a customer's own cloud stays `closed`.
+  No score changed. `reducto`'s record now describes its credentialed on-premises deployment, and a
+  corpus regression check lists, for the maintainer's decision, the records that would move, the two
+  that conflict with earlier rulings and three open questions
+  ([#1205](https://github.com/currentai-org/os-ai-map/pull/1205)).
 - AfroBench's capability moved from 1 to unresolved (between 1 and 3): its coverage record now
   includes the MAFAND-MT, AfriQA and further Belebele splits its task configurations run, and
   MAFAND-MT's professional translation is recorded for its diacritics task, leaving five of 64

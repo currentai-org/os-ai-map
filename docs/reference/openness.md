@@ -726,6 +726,62 @@ The cases it has settled:
   landmark model is a manual, optional download. **habitat** stays on MIT, because its CC
   BY-NC-SA task datasets are optional downloads with a CC BY 4.0 substitute in ReplicaCAD.
 
+### What `partial` and `closed` source mean
+
+Ruling R-2026-12-13-c defines two of the software ladder's three `source` values in
+`sources/rubrics/software.yaml`. The third, `public`, means the running product builds from the
+published repo.
+
+- **`partial`:** source implementing some substantive functionality of the evaluated product is
+  published, but the complete implementation is not.
+- **`closed`:** no source implementing the evaluated product's core functionality is published.
+  Client SDKs, API wrappers and deployment tooling alone do not qualify.
+
+Two kinds of product show where the line falls:
+
+- **API vendors that publish only client SDKs.** `linkup`, `tavily-search-api`, `reducto` and
+  most of the hosted search, document-conversion and evaluation APIs publish client libraries at
+  most. A client calls the product and implements none of it, so these are `closed`, 1/`closed`.
+  A repository's existence is not enough for `partial`.
+- **Closed software installed in the customer's cloud.** Northflank (`northflank-sandboxes`)
+  runs inside a customer VPC or on premises, LangSmith (`langsmith`) sells bring-your-own-cloud
+  and self-hosted deployments, and Linkup Enterprise is deployed in a customer's own cloud.
+  `reducto` is the same shape: Enterprise customers install it in their own cloud or on premises
+  from a Helm chart in Reducto's registry, which needs a login, and no source of the parsing
+  engine is published. All of them are `closed`. Whether a product can be self-hosted does not
+  decide `source`, because a deployment of closed software publishes nothing.
+
+So the question is what the published code does, not whether a repository exists or where the
+product runs. Published code that implements part of what the product does, such as a core
+library, a server component or an on-device runtime, makes a product `partial` even where the
+rest stays closed. `memori`, the example in the formula's `because`, publishes the core that
+stores and recalls memories, while the engine that extracts them is not published. A repository
+whose code only calls, wraps or installs the product, or only tracks its issues, leaves it
+`closed`. The machine signal follows from this: a repository's presence on GitHub never settles
+`source`, because it cannot say what the code implements.
+
+One earlier ruling reads the other way. R-2026-10-08-w scored `claude-agent-sdk`
+`source_available` by name, because the closed binary its wrapper runs is the product's core (see
+"A closed binary the product depends on" below). Under the `closed` text above, a wrapper alone
+does not qualify. Until the maintainer decides whether R-2026-12-13-c replaces that clause, both
+stand, and `claude-agent-sdk` keeps its recorded `partial`.
+
+The two definitions are written from opposite ends. `partial` asks for *substantive*
+functionality and `closed` for none of the *core* functionality, so a product that publishes
+code for a peripheral feature and nothing of its core is decided by reading what that code
+does. The regression check run with the ruling,
+[`docs/sweeps/2026-12-13-source-definitions-regression.md`](../sweeps/2026-12-13-source-definitions-regression.md),
+read every `partial` and `closed` record on the software ladder against these definitions. It
+lists the records they place differently from their recorded value, the records where they
+conflict with an earlier ruling, and three questions they leave open: whether a project the
+vendor releases separately counts as source of a hosted product that runs it, whether an
+end-user app or extension that runs on the user's machine is substantive, and whether code the
+vendor still presents as the product's implementation but has stopped maintaining counts. Earlier
+rulings already settle some records: R-2026-11-12-i keeps `arcade` closed, and R-2026-11-08-l
+rules that an archived server release does not make `daytona-sandbox` source-available. The
+remaining readings are the maintainer's, and until they are made the records keep their recorded
+values.
+
 ### A closed binary the product depends on: core, default build, or optional
 
 The rule above is about a published part whose license restricts it. A closed part is a different

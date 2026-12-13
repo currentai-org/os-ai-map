@@ -7,13 +7,18 @@ openness:
     source:
       question: Is the source of the product you actually run published?
       values: [public, partial, closed]
+      # Ruling R-2026-12-13-c (docs/reference/openness.md, "What `partial` and `closed` source
+      # mean"): `partial` and `closed` turn on whether published source implements the product's
+      # substantive functionality, not on whether a repo exists or the product can be self-hosted.
       evidence:
       - '`public`: the running product builds from the published repo, self-host included'
-      - '`partial`: a repo exists but the runtime does not ship - a client, an SDK, or an
-        issue tracker standing in for the engine'
-      - '`closed`: a managed service with no self-hostable implementation'
+      - '`partial`: source implementing some substantive functionality of the evaluated product
+        is published, but the complete implementation is not'
+      - '`closed`: no source implementing the evaluated product''s core functionality is
+        published. Client SDKs, API wrappers and deployment tooling alone do not qualify'
       machine_signal: partial — repo presence from signal_github.artifact_state, which
-        establishes that a repo exists but never that it is the whole product
+        establishes that a repo exists but never that it is the whole product, nor that it holds
+        more than a client SDK, an API wrapper or deployment tooling
     core_gated:
       question: Is functionality withheld from the published source for a paid tier?
       values: [gated, ungated]
@@ -167,14 +172,20 @@ openness:
   # recorded evidence does not reach a rule is abstained on by check_rubric and reported,
   # rather than being scored at whatever the last rung happened to be.
   formula:
+  # The two `because` texts below follow R-2026-12-13-c: a closed product may still be
+  # deployable in a customer's own cloud, and a published SDK does not make a product partial.
   - when: {source: closed}
     then: {score: 1, class: closed}
-    because: No self-hostable implementation, so nothing about the license can help.
+    because: >-
+      No source implementing the product's core functionality is published, so nothing about
+      the license can help. Published client SDKs, API wrappers or deployment tooling do not change
+      that, and neither does a deployment of the closed software in the customer's own cloud.
   - when: {source: partial}
     then: {score: 2, class: source_available}
     because: >-
-      A repo without the runtime. Readable, not runnable - `webcontainers` publishes
-      webcontainer-core but not the proprietary StackBlitz engine.
+      Source for some of the product's substantive functionality is published, not all of it.
+      Readable in part, not runnable as a whole - `memori` publishes the core that stores and
+      recalls memories, but not the engine that extracts them.
   - when: {license_tier: competition_restricted, source: public}
     then: {score: 2, class: source_available}
     because: >-
