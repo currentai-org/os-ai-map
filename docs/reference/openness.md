@@ -776,7 +776,7 @@ lists the records they place differently from their recorded value, the records 
 conflict with an earlier ruling, and three questions they leave open: whether a project the
 vendor releases separately counts as source of a hosted product that runs it, whether an
 end-user app or extension that runs on the user's machine is substantive, and whether code the
-vendor still presents as the product's implementation but no longer maintains counts. Earlier
+vendor still presents as the product's implementation but has stopped maintaining counts. Earlier
 rulings already settle some records: R-2026-11-12-i keeps `arcade` closed, and R-2026-11-08-l
 rules that an archived server release does not make `daytona-sandbox` source-available. The
 remaining readings are the maintainer's, and until they are made the records keep their recorded
