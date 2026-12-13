@@ -769,14 +769,15 @@ read every `partial` and `closed` record on the software ladder against these de
 maintainer then decided the three questions it left open:
 
 - **A project the vendor releases separately does not count** toward the product that runs it
-  (R-2026-12-13-f). Using LoRAX does not make `predibase` partial, and Flyte does not make
-  `union` partial. The project is assessed as its own product, as R-2026-11-12-i already held for
-  `arcade`.
+  (R-2026-12-13-f). Graphiti, the graph framework inside Zep, does not make `zep` partial, and
+  Flyte does not make `union` partial. The project is assessed as its own product, as
+  R-2026-11-12-i already held for `arcade`.
 - **An app or extension on the user's machine counts when it does substantive work there**,
   such as running the agent, and not when it is a thin interface to a remote service
-  (R-2026-12-13-g).
-  The VS Code Copilot extension runs agent mode locally, so `github-copilot-ide` and
-  `github-copilot` are `partial`. An app that shows a hosted service in a web view is a client.
+  (R-2026-12-13-g). Lumo's desktop app reads and edits local files, runs shell commands and calls
+  MCP servers for the assistant through its own tool registry and approval gate, so `lumo` is
+  `partial`. An app that only shows a hosted service in a web view, as Lumo's iOS app does, is a
+  client.
 - **Unmaintained code counts only with credible evidence that it still implements the current
   product** (R-2026-12-13-h). R-2026-11-08-l already rules out an archived server release, which
   keeps `daytona-sandbox` closed. An open client the vendor has replaced with a closed one counts

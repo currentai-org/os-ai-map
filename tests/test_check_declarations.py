@@ -187,9 +187,9 @@ def test_the_real_corpus_holds_at_its_known_count():
     patronus-evaluation-platform and predibase moved to closed, and the repositories they cited (a
     superseded CLI, a client SDK, and LoRAX, a separately released project) no longer establish
     `source`. huggingface-hub-platform and pipedream moved to partial and now cite the part of the
-    service each publishes, huggingface/dataset-viewer and PipedreamHQ/pipedream. The
-    the-cancer-imaging-archive shape: declaring either would read a component's stars as the
-    service's adoption.
+    service each publishes, huggingface/dataset-viewer and PipedreamHQ/pipedream. Both follow
+    the-cancer-imaging-archive: declaring either would read a component's stars as the service's
+    adoption.
     """
     findings = undeclared_citations(ROOT)
     assert len(findings) == 11, [f[0] for f in findings]

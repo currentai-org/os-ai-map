@@ -66,14 +66,17 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
-- Twelve software records moved on the maintainer's `source` rulings (R-2026-12-13-d to -h), each
+- Eleven software records moved on the maintainer's `source` rulings (R-2026-12-13-d to -h), each
   re-read against its own sources. To 1/closed: `webcontainers`, `patronus-evaluation-platform`,
   `context7`, `logfire`, `claude-agent-sdk` (a wrapper around the closed Claude Code agent),
-  `amazon-q-developer` (its superseded open CLI no longer counts) and `predibase` (LoRAX and Ludwig
-  are separately released projects). To 2/source_available: `pipedream`, `lm-studio`,
-  `huggingface-hub-platform`, `github-copilot-ide` and `github-copilot` (the VS Code extension runs
-  agent mode locally). R-2026-10-08-w and R-2026-10-08-zc are replaced, and no category's stage or
-  gaps moved ([#1207](https://github.com/currentai-org/os-ai-map/pull/1207)).
+  `amazon-q-developer` (its superseded open CLI no longer counts) and `predibase` (no platform
+  source is published, and separately released projects do not count). To 2/source_available:
+  `pipedream`, `lm-studio`, `huggingface-hub-platform` and `github-copilot-ide` (the MIT VS Code
+  extension implements inline suggestions, next edit suggestions and chat). `github-copilot` stays
+  1/closed, because its open Local agent harness is deprecated and the default harness runs on the
+  closed Copilot CLI engine, and `lumo` stays 2/source_available on its desktop app's local tools.
+  R-2026-10-08-w, R-2026-10-08-zc and R-2026-10-09-n are replaced, and no category's stage or gaps
+  moved ([#1207](https://github.com/currentai-org/os-ai-map/pull/1207)).
 - OpenConnector moved from 5/open_source to 2/source_available: its current release, v1.11.0, ships
   under the OpenConnector License, a modified Apache-2.0 that requires a commercial license from OOMOL
   to offer it as a hosted connector service, and the software ladder now places that license in

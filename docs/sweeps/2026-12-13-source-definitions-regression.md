@@ -494,6 +494,32 @@ All fetched 2026-12-13. `api.github.com` bodies came through the Actions route.
 | `https://api.github.com/repos/reductoai/jean-wiki/contents/` | 200 | `271d9e0adcbb081662fca6f4c7efcc07ee6bc9fbf611cce8c70bf4d7e5e001d2` | `reducto`: a wiki |
 | `https://api.github.com/repos/reductoai/eotrs/contents/` | 200 | `cecb6d6533fc7526ac67d313a0717fbad9ed1c5ec4b80c15049a5cd32378d32a` | `reducto`: an EOT font library port |
 | `https://api.github.com/repos/reductoai/rd-tablebench/contents/` | 200 | `cff47004058f59ae44db38999d9f5788d8c59e74ff88fdec464bd1905b063f40` | `reducto`: a table-parsing benchmark |
+| `https://raw.githubusercontent.com/ProtonLumo/lumo-desktop/HEAD/README.md` | 200 | `5cfc3e8b0c346fa581b15620ed4a2e8bb68ceab1dad80335b4a581f846ef3cce` | `lumo`: Lumo Desktop's connectors read and edit local files, run shell commands and call MCP servers, behind an approval gate (the `main` path answers 404) |
+| `https://raw.githubusercontent.com/ProtonLumo/lumo-desktop/HEAD/LICENSE` | 200 | `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986` | `lumo`: GPL-3.0 |
+| `https://api.github.com/repos/ProtonLumo/lumo-desktop` | 200 | `430792de7f883b67bc195f22f9990833e5bf53e1e54783334e03185b7e24e12d` | `lumo`: GPL-3.0, default branch `master`, last pushed 2026-12-11 |
+| `https://api.github.com/orgs/ProtonLumo/repos?per_page=100` | 200 | `fc619a1b9a4ffd2e78bfed386e40ab5d5799e0ddd9c3ff29e7601b73d13688ec` | `lumo`: five repositories, lumo-desktop among them (a second read, after the one above) |
+| `https://github.com/ProtonLumo/ios-lumo` | 200 | `d4f093005ad0640a4303969d86b4aa0e6f88ce55791a0c3a6d5a290ba12b576f` | `lumo`: the iOS app is a SwiftUI shell around a WKWebView of the hosted app |
+| `https://code.visualstudio.com/docs/agents/run/agent-harnesses.md` | 200 | `4acbab4c83d17182fd1126822c3e12b43fd2d66059418458c1f869528abb561e` | `github-copilot`, `github-copilot-ide`: the Local harness is deprecated, hidden by default and outside the Agents window, and the Copilot harness is the default |
+| `https://code.visualstudio.com/docs/agents/run/move-to-copilot.md` | 200 | `4fbd5397972111d2ffd9dda251c3f36767256b595c5f5a4702d97016b9345484` | `github-copilot`: Local is "the legacy, editor-specific implementation", and the Copilot harness uses the Copilot SDK |
+| `https://raw.githubusercontent.com/github/copilot-sdk/main/README.md` | 200 | `6078f988c374e630058c977fea9c2f3f5211b18f415dd570c72bddce757023e5` | `github-copilot`, `github-copilot-ide`: the SDK "exposes the same engine behind Copilot CLI" |
+| `https://raw.githubusercontent.com/github/copilot-cli/main/LICENSE.md` | 200 | `c694e2d9b3f3bb40704ca9bdc823dc90269999ab4c013dfd8a52c407046074b4` | `github-copilot`, `github-copilot-ide`: the Copilot CLI license allows only unmodified use |
+| `https://raw.githubusercontent.com/microsoft/vscode/main/extensions/copilot/README.md` | 200 | `22ca16e0ad05ca2adb7cba68db341db0d32266c475274a10133565200b2da764` | `github-copilot-ide`: the extension, inside the VS Code repository, offers inline suggestions, next edit suggestions, inline chat and agents |
+| `https://raw.githubusercontent.com/microsoft/vscode/main/extensions/copilot/package.json` | 200 | `880b3c5c14d16b0017c18ef56bbb893720ca027e8c620aed7976994dd6ebd8b2` | `github-copilot-ide`: the manifest declares the completion and next-edit settings |
+| `https://code.visualstudio.com/blogs/2025/11/04/openSourceAIEditorSecondMilestone` | 200 | `9d13d746b66a5c98b8c566edb1c478f5c80d2df022eea94afc2114843ef6a806` | `github-copilot-ide`: "inline suggestions are now open source", served from Copilot Chat |
+| `https://github.com/features/copilot` | 200 | `2af752b3b98c9dcf5ff8c2fa1773ad2461a1982e7fb95b54607959dce3f628b3` | `github-copilot`, `github-copilot-ide`: plans and pricing, nothing about a source release, the license or self-hosting |
+| `https://docs.patronus.ai/docs` | 200 | `0a5ac84c34c6a3730c4165865edb51120ada9cb5405b94640d2fd43b5d79dc71` | `patronus-evaluation-platform`: the platform is retired, and Lynx is "An open-source model for detecting hallucinations" |
+| `https://api.github.com/orgs/patronus-ai/repos?per_page=100` | 200 | `35d3003b916c1ea5a7ee2ea3931c2f3e49a2d268d600f4dd6ab17b298ad2a49c` | `patronus-evaluation-platform`: 11 repositories, Lynx-hallucination-detection and glider among them, patronus-py not |
+| `https://github.com/patronus-ai/patronus-py` | 404 | `ae4bf408d08cf1ac1f0eebc2d2e1c35ac4666640d5e894c9f36fb4b9fc719aeb` | `patronus-evaluation-platform`: the SDK repository is not public |
+| `https://api.github.com/repos/patronus-ai/patronus-py` | 404 | `a298fd3d1a255b0eb21a952212460852e05ba9721d3445fb42d7ad054d88f94a` | `patronus-evaluation-platform`: the same |
+| `https://huggingface.co/api/models/PatronusAI/Llama-3-Patronus-Lynx-8B-Instruct` | 200 | `da16a4e9dd98d51dfe39a4eeff7c97338a99339f5199a216938777bc33bf8a87` | `patronus-evaluation-platform`: public, ungated, cc-by-nc-4.0 |
+| `https://huggingface.co/api/models/PatronusAI/Llama-3-Patronus-Lynx-70B-Instruct` | 200 | `14af4421b20ae1a1239814d28c96fc3891cf9bee82a0ba2100be99704dc137a3` | `patronus-evaluation-platform`: public, ungated, cc-by-nc-4.0 |
+| `https://huggingface.co/api/models/PatronusAI/glider` | 200 | `e5601f4e5423c91590f9736e269871fb6ff89aaf02bc8080ba0878cbf089b8e7` | `patronus-evaluation-platform`: public, ungated, cc-by-nc-4.0 |
+| `https://api.github.com/repos/predibase/lorax` | 404 | `a298fd3d1a255b0eb21a952212460852e05ba9721d3445fb42d7ad054d88f94a` | `predibase`: LoRAX is gone |
+| `https://github.com/predibase/lorax` | 404 | `4dcb8214e923d69a8678d9ed172dd02b54c0d8bd9c713d206227127514aa290c` | `predibase`: the same |
+| `https://raw.githubusercontent.com/predibase/lorax/main/LICENSE` | 404 | `d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed` | `predibase`: the same |
+| `https://raw.githubusercontent.com/predibase/lorax/main/README.md` | 404 | `d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed` | `predibase`: the same |
+| `https://api.github.com/orgs/predibase/repos?per_page=100` | 200 | `18439096b69a4a7edb6bef8f90b13981ba29e47212e3e4c6eab9def0c1ceeb0b` | `predibase`: 18 repositories, neither the platform nor LoRAX among them |
+| `https://aws.amazon.com/q/developer/` | 200 | `25cba64a5501be42068e0c1ea3758d14a298b53cfb74f2a7ea355d66d5767c08` | `amazon-q-developer`: end of support for the IDE plugins on April 30, 2027 |
 
 ## Maintainer decisions, 2026-12-13
 
@@ -505,7 +531,7 @@ any category-stage move escalated. The rulings are in `docs/rulings/log.yaml`,
 
 | Ruling | Decides | In the maintainer's words |
 |---|---|---|
-| R-2026-12-13-d | `claude-agent-sdk`. Replaces R-2026-10-08-w, whose other two clauses it restates. | "Override the earlier partial-source ruling; classify as closed because the SDK wraps the proprietary agent." |
+| R-2026-12-13-d | `claude-agent-sdk`. Replaces R-2026-10-08-w, whose other two clauses it restates, and R-2026-10-09-n, which named the SDK as a case for `partial` and whose DDGS ruling it restates. | "Override the earlier partial-source ruling; classify as closed because the SDK wraps the proprietary agent." |
 | R-2026-12-13-e | `amazon-q-developer`. Replaces R-2026-10-08-zc, whose Azure and Meta AI clauses it restates. | "Classify the current product as closed; the superseded open CLI no longer governs." |
 | R-2026-12-13-f | Question A | "Do not count them toward the hosting product's openness merely because that product uses them." |
 | R-2026-12-13-g | Question B | "Count substantive functionality, such as local agent execution, but not thin remote-service interfaces." |
@@ -527,30 +553,40 @@ records carry those sources and their digests.
 | `lm-studio` | ui_api | 1/closed → 2/source_available | R-2026-12-13-c |
 | `huggingface-hub-platform` | model_hubs | 1/closed → 2/source_available | R-2026-12-13-c |
 | `github-copilot-ide` | ui_api | 1/closed → 2/source_available | R-2026-12-13-g |
-| `github-copilot` | orchestration_agents | 1/closed → 2/source_available | R-2026-12-13-g |
 
 No category's stage or gap set moved. The `amazon-q-developer` note listed under "Found and not
 changed" is rewritten with its move.
 
-**Not moved: `lumo`.** Question B listed it as a thin interface, from the record's reading of the
-iOS app. The fresh read found more. `lumo-desktop` (GPL-3.0, last pushed 2026-12-11) "gives it
-access to your computer and your tools": its connectors "let Lumo read and edit local files, run
-shell commands, and use Proton Mail, Luminance, and any MCP server", through a Rust core that holds
-the "tool registry, connectors, keychain, approval gate". The chat itself is the web app, loaded
-remotely. Running tools on the user's machine is more than a thin remote-service interface, so
-R-2026-12-13-g does not plainly make Lumo closed, and the record stays 2/source_available until the
-maintainer reads it.
+`github-copilot-ide` rests on what the MIT VS Code extension implements today: inline suggestions,
+next edit suggestions, inline chat and chat. VS Code's post on the second milestone says "inline
+suggestions are now open source", served from Copilot Chat. It does not rest on the extension's
+Local agent harness, which is deprecated and hidden unless experimental settings turn it on.
+
+**Not moved: `github-copilot`.** The record scores Copilot's agent work, and the open code does not
+credibly implement the current agent. VS Code's harness guide says to "Start with the Copilot
+harness". The Local harness in the MIT extension is "Available only while you migrate to the
+Copilot harness", needs experimental settings to be visible, "is not available in the Agents
+window", and stops when its editor window closes. Cloud sessions run "the Copilot runtime". The
+migration guide calls Local "the legacy, editor-specific implementation" and says "The Copilot
+harness uses the Copilot SDK", which "exposes the same engine behind Copilot CLI". The Copilot CLI
+license allows redistribution only "in unmodified form". Under R-2026-12-13-h the record stays
+1/closed. Its hold in `sources/verification_queue.yaml` now
+says what still blocks a date.
+
+**`lumo` stays 2/source_available, on new grounds.** Question B listed it as a thin interface,
+from the record's reading of the iOS app. The fresh read found more. `lumo-desktop` (GPL-3.0, last
+pushed 2026-12-11) "gives it access to your computer and your tools": its connectors "let Lumo read
+and edit local files, run shell commands, and use Proton Mail, Luminance, and any MCP server",
+through a Rust core that holds the "tool registry, connectors, keychain, approval gate". That is
+substantive functionality under R-2026-12-13-g. The record's source detail and note now rest on
+Lumo Desktop, which `lumo` declares as an artifact, the iOS app no longer establishes `source`, and
+the axis is dated 2026-12-13.
 
 Left for a later pass:
 
-- **The Copilot pair may not stay `partial`.** VS Code's harness guide says the open Local harness
-  "is deprecated and will be removed by" February 2027, and the Copilot harness that replaces it
-  "uses the Microsoft Copilot SDK". That SDK's README says it "exposes the same engine behind
-  Copilot CLI", whose license allows only unmodified use, and its runtime ships as platform
-  artifacts the SDKs bundle or download. This read did not find that runtime's source. The same
-  guide calls the Local harness "VS Code's built-in proprietary agent harness", though its code is
-  in the MIT extension. Both records are held in `sources/verification_queue.yaml` and stay
-  undated.
+- **`github-copilot-ide`'s license and self-hosting citation is stale.** It cites
+  github.com/features/copilot from 2026-08-13 for closed source, the license and no self-hosting,
+  and the page says nothing about any of them today. The axis stays held and undated.
 - **`chatbot-arena` (question C).** FastChat's README still says the Arena is powered by it, but it
   has had no release since February 2024 and the record's own note says it is not the pipeline
   that runs the platform today. Under R-2026-12-13-h that points to `closed`. It was not among the
@@ -559,8 +595,14 @@ Left for a later pass:
   2026-12-13 and Braintrust still serves temporary credentials from the standalone proxy. It stays
   `closed` until someone reads whether that is credible evidence the proxy still implements the
   product.
-- **`patronus-evaluation-platform` has been retired.** docs.patronus.ai now reads "This
-  documentation is retired" and says the evaluation API, SDKs and evaluators "are all retired".
-  Retiring the record is a separate change.
+- **`patronus-evaluation-platform` is retired.** docs.patronus.ai reads "This documentation is
+  retired" and says the evaluation API, SDKs and evaluators "are all retired". The record still
+  describes a live platform in its description and components. Retiring the record is a separate
+  change, and the openness hold waits on it.
+- **LoRAX is gone.** `predibase/lorax` answers 404 on the API, the repository page and its raw
+  LICENSE and README, and is not in the organization's listing. The `predibase` license detail,
+  OSS-components context, note and LoRAX citation still describe it as live, and so does the
+  `lorax` row in `sources/registry/inference_code.yaml`. The `predibase` openness hold names this
+  as what blocks a date.
 - **Amazon Q Developer's IDE plugins lose support on April 30, 2027**, by AWS's own notice on the
   product page.

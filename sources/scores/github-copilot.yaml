@@ -1,31 +1,19 @@
 product: github-copilot
 openness:
-  score: 2
-  class: source_available
+  score: 1
+  class: closed
   components:
     source:
-      value: partial
-      detail: agent mode's local harness in the VS Code extension is published under MIT, and the cloud
-        coding agent, the hosted models and the Copilot CLI runtime are not
+      value: closed
     license:
     - name: proprietary
       detail: GitHub/Microsoft SaaS
     self-host:
       value: 'no'
-    context:
-      vscode-extension:
-        value: MIT
-        detail: the VS Code Copilot extension, with chat and the local agent harness, published in microsoft/vscode
-          under extensions/copilot
   confidence: high
-  note: Copilot's cloud coding agent and the models behind it run as a closed GitHub service, and the Copilot
-    CLI runtime is proprietary. Agent mode in VS Code can also run locally from the Copilot extension, which
-    is published under MIT, so part of the agent's own execution is open. VS Code plans to remove that local
-    harness by February 2027 in favor of one built on the engine behind the proprietary Copilot CLI.
-  raw: source:partial(agent mode's local harness in the VS Code extension is published under MIT, and the
-    cloud coding agent, the hosted models and the Copilot CLI runtime are not);license:proprietary(GitHub/Microsoft
-    SaaS);self-host:no;vscode-extension:MIT(the VS Code Copilot extension, with chat and the local agent
-    harness, published in microsoft/vscode under extensions/copilot)
+  note: Proprietary GitHub/Microsoft product; agent mode is a closed SaaS feature, model-agnostic on the
+    backend but not open source.
+  raw: source:closed;license:proprietary(GitHub/Microsoft SaaS);self-host:no
   sources:
   - url: https://github.com/features/copilot
     shows: GitHub Copilot sold as a hosted proprietary product with agent mode and task assignment to
@@ -37,51 +25,6 @@ openness:
     - source
     - license
     - self-host
-  - url: https://code.visualstudio.com/blogs/2025/06/30/openSourceAIEditorFirstMilestone
-    shows: 'The VS Code team''s post: "the GitHub Copilot Chat extension is now open source on GitHub under
-      the MIT license", inviting readers to "learn how agent mode is implemented, what context is sent to
-      LLMs, and how we engineer our prompts."'
-    accessed: '2026-12-13'
-    http_status: 200
-    content_sha256: 8466410956924184f254bb09889562de75644c9094e3b02abb0335b142617103
-    establishes:
-    - source
-  - url: https://code.visualstudio.com/docs/agents/run/agent-harnesses.md
-    shows: 'VS Code''s harness guide: the Local harness "uses VS Code''s built-in proprietary agent harness
-      and works in VS Code''s extension host", while the Copilot harness "uses the Microsoft Copilot SDK".
-      It says the Local harness "is deprecated and will be removed by" February 2027, and that "Both harnesses
-      can run on your machine."'
-    accessed: '2026-12-13'
-    http_status: 200
-    content_sha256: 4acbab4c83d17182fd1126822c3e12b43fd2d66059418458c1f869528abb561e
-    establishes:
-    - source
-  - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/copilot/README.md
-    shows: 'The extension''s README, now inside the VS Code repository: "GitHub Copilot agents handle complete
-      coding tasks end-to-end, autonomously planning work, editing files, running commands", and "Use agents
-      locally in VS Code, in the background via Copilot CLI, or Cloud via Copilot Coding Agent."'
-    accessed: '2026-12-13'
-    http_status: 200
-    content_sha256: 22ca16e0ad05ca2adb7cba68db341db0d32266c475274a10133565200b2da764
-  - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/copilot/LICENSE.txt
-    shows: The Copilot extension's LICENSE.txt in the VS Code repository is the MIT License, the same text
-      as the archived vscode-copilot-chat repository's.
-    accessed: '2026-12-13'
-    http_status: 200
-    content_sha256: 8f3b85643422256a936daede0159c60fe5d140ace61a4fbb7de8b912e1274260
-  - url: https://raw.githubusercontent.com/github/copilot-cli/main/LICENSE.md
-    shows: The "GitHub Copilot CLI License" grants a license "to install and run copies" and lets others
-      redistribute the software only "in unmodified form". The repository holds no source.
-    accessed: '2026-12-13'
-    http_status: 200
-    content_sha256: c694e2d9b3f3bb40704ca9bdc823dc90269999ab4c013dfd8a52c407046074b4
-  - url: https://raw.githubusercontent.com/github/copilot-sdk/main/README.md
-    shows: 'The Copilot SDK README: "The Microsoft Copilot SDK exposes the same engine behind Copilot CLI:
-      a production-tested agent runtime you can invoke programmatically." Its SDKs "include platform runtime
-      artifacts" or download them.'
-    accessed: '2026-12-13'
-    http_status: 200
-    content_sha256: 6078f988c374e630058c977fea9c2f3f5211b18f415dd570c72bddce757023e5
 adoption:
   level: 5
   signal_type: reported_traction
