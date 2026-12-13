@@ -3165,3 +3165,82 @@ resolutions:
   note: Proposed for orchestration_agents. A v0.1 specification with JSON schemas; the only implementation
     it names is Warp's hosted product. The registry carries some specifications as rows (AGENTS.md, Agent
     Skills), so whether this one belongs is a maintainer's call.
+- artifact:
+    kind: huggingface_model
+    id: atomicchat/qwen4-35b-a3b-uncensored-strata-gsq-rco
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1177'
+  decided_on: '2026-12-12'
+  note: Atomic Chat's Strata-format conversions of refusal-removed Qwen4-35B-A3B GGUFs (base_model
+    AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF, relation quantized). A repackaging of another
+    vendor's model, not a distinct model line.
+- artifact:
+    kind: huggingface_model
+    id: berialabs/qwen4-35b-gollum
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1177'
+  decided_on: '2026-12-12'
+  note: Abliterated Q4_K_M GGUFs of Qwen/Qwen4-35B-A3B (tags abliterated and uncensored, base_model
+    quantized from Qwen4-35B-A3B), behind manual approval. A modification of another vendor's model.
+- repo: baarai/artex
+  verdict: unresolved
+  decided_in: '#1177'
+  decided_on: '2026-12-12'
+  note: Proposed for orchestration_agents. An autonomous penetration-testing system, the community
+    continuation of an earlier ARTEX whose original repository is no longer public. Whether a single-domain
+    security agent is an orchestration product or a domain application (the domain-applications boundary)
+    is a maintainer's call.
+- artifact:
+    kind: huggingface_model
+    id: bilgem-ai/bilge-gemma3-27b-translate
+  verdict: unresolved
+  decided_in: '#1177'
+  decided_on: '2026-12-12'
+  note: Proposed for finetuned_chat. A Turkish-English translation fine-tune of google/gemma-3-27b-pt behind
+    automatic approval, whose card could not be read without an account. Whether a single-task translation
+    fine-tune of another vendor's base is a distinct model line, and whether it belongs in finetuned_chat,
+    is a maintainer's call.
+- artifact:
+    kind: huggingface_model
+    id: ifm/fastpan2
+  verdict: existing_product
+  relation: product_equivalence
+  resolves_to: pan
+  decided_in: '#1177'
+  decided_on: '2026-12-12'
+  note: An 8-step distilled student of IFM/PAN2 with the teacher's architecture (base_model IFM/PAN2). A
+    faster release of the pan model line, not a product of its own.
+- artifact:
+    kind: huggingface_model
+    id: ukisai/swift-qwen4-35b-a3b-basalt
+  verdict: existing_product
+  relation: product_equivalence
+  resolves_to: ukisai-swift
+  decided_in: '#1177'
+  decided_on: '2026-12-12'
+  note: The NVFP4 and MXFP8 Basalt packs of ukisai/Swift-Qwen4-35B-A3B (base_model_relation quantized). A
+    packaging of the ukisai-swift model, not a product of its own.
+- repo: diygod/pinky
+  verdict: excluded_boundary
+  boundary: gui-and-device-automation
+  decided_in: '#1177'
+  decided_on: '2026-12-13'
+  note: 'An MCP server that lets an agent operate a real iPhone or Android phone, plus its own on-phone agent
+    (README). Device and GUI automation rather than an agent-facing tool service, as #413 ruled for
+    mobile-next/mobile-mcp and cursortouch/windows-mcp.'
+- artifact:
+    kind: huggingface_model
+    id: roblox/mpeg-diffusion
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1177'
+  decided_on: '2026-12-13'
+  note: A fine-tuned Wan2.1 DiT with a region-prediction head and a latent mixer (base_model Wan-AI/Wan2.1-T2V-14B
+    and 1.3B); "The Wan2.1 base weights are not in this repository" (card). media_generation's ruling (3)
+    holds that derivative checkpoints are not products, though its paper gives the method an objective and
+    evaluation of its own.

@@ -150,7 +150,7 @@ def test_two_membership_rulings_for_the_same_artifact_and_product_is_a_duplicate
     assert "widget" in str(raised.value)
 
 
-LEDGER_FLOOR = 400  # +15 on 2026-12-11 for the #1162 review (7 rulings, 8 held unresolved); exact equality ratchet
+LEDGER_FLOOR = 408  # +8 for the #1177 review (6 on 2026-12-12: 4 rulings, 2 held unresolved; 2 on 2026-12-13); exact equality ratchet
 
 
 def test_the_ledger_never_shrinks_and_the_floor_moves_with_it():
