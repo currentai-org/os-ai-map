@@ -75,7 +75,8 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   implements the product (R-2026-12-13-c). Client SDKs, API wrappers and deployment tooling alone
   leave a product `closed`, and a closed product installed in a customer's own cloud stays `closed`.
   No score changed. `reducto`'s record now describes its credentialed on-premises deployment, and a
-  corpus regression check lists the records that would move for the maintainer's decision.
+  corpus regression check lists the records that would move for the maintainer's decision
+  ([#1205](https://github.com/currentai-org/os-ai-map/pull/1205)).
 - AfroBench's capability moved from 1 to unresolved (between 1 and 3): its coverage record now
   includes the MAFAND-MT, AfriQA and further Belebele splits its task configurations run, and
   MAFAND-MT's professional translation is recorded for its diacritics task, leaving five of 64
