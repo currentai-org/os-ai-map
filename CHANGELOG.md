@@ -66,6 +66,11 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- OpenConnector moved from 5/open_source to 2/source_available: its current release, v1.11.0, ships
+  under the OpenConnector License, a modified Apache-2.0 that requires a commercial license from OOMOL
+  to offer it as a hosted connector service, and the software ladder now places that license in
+  `competition_restricted`; releases through v1.9.4 stay Apache-2.0 (R-2026-12-13-b)
+  ([#1204](https://github.com/currentai-org/os-ai-map/pull/1204)).
 - The software ladder's `partial` and `closed` source values now turn on whether published source
   implements the product (R-2026-12-13-c). Client SDKs, API wrappers and deployment tooling alone
   leave a product `closed`, and a closed product installed in a customer's own cloud stays `closed`.

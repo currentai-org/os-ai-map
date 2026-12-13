@@ -854,6 +854,9 @@ because the source itself is published.
   attribution alone.
 - **`Dify-Open-Source-License`** is Apache-2.0 plus a multi-tenant service restriction and
   branding conditions; the multi-tenant clause is the anti-compete clause.
+- **`OpenConnector-License`**, for `open-connector` (R-2026-12-13-b), is Apache-2.0 plus one
+  condition: offering it to third parties as a hosted connector service needs a commercial license
+  from OOMOL, while internal, client and embedded use remain permitted.
 - **`Open-WebUI-License`** is BSD-3-Clause plus a branding-retention clause that binds above 50
   end-users per 30 days unless an enterprise license is bought — a threshold above which
   production use is charged for.
