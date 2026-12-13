@@ -5,29 +5,28 @@ openness:
   components:
     source:
       value: closed
-      detail: the fine-tuning platform is not published, and LoRAX and Ludwig are separately released projects
+      detail: the fine-tuning platform is not published, Ludwig is a separately released project, and LoRAX
+        was withdrawn from GitHub
     license:
     - name: Proprietary
-      detail: managed) with Apache-licensed LoRAX/Ludwig adjuncts
-      raw: Proprietary(managed) with Apache-licensed LoRAX/Ludwig adjuncts
+      detail: managed
     context:
       core-platform:
         value: closed
         detail: proprietary post-training stack + turbo serving
       OSS-components:
-        value: LoRAX
-        detail: open source multi-LoRA serving)+Ludwig(open source
+        value: Ludwig
+        detail: open source
       runs-on:
         value: Predibase-SaaS-or-customer-VPC
   confidence: high
   note: Predibase's fine-tuning and reinforcement fine-tuning platform is proprietary managed SaaS that
-    runs in Predibase's cloud or inside a customer VPC, and none of its source is published. Its founders
-    also built LoRAX, an open-source multi-LoRA serving stack, and Ludwig, but those are released as separate
-    projects, and the platform's own code stays private.
+    runs in Predibase's cloud or inside a customer VPC, and none of its source is published. Ludwig and
+    LoRAX, which Predibase's founders built, are separate projects rather than the platform's own code.
   raw: core-platform:closed(proprietary post-training stack + turbo serving);source:closed(the fine-tuning
-    platform is not published, and LoRAX and Ludwig are separately released projects);OSS-components:LoRAX(open
-    source multi-LoRA serving)+Ludwig(open source);runs-on:Predibase-SaaS-or-customer-VPC;license:Proprietary(managed)
-    with Apache-licensed LoRAX/Ludwig adjuncts
+    platform is not published, Ludwig is a separately released project, and LoRAX was withdrawn from GitHub);OSS-components:Ludwig(open
+    source);runs-on:Predibase-SaaS-or-customer-VPC;license:Proprietary(managed)
+  last_verified: '2026-12-13'
   sources:
   - url: https://pypi.org/pypi/predibase/json
     shows: 'The JSON API''s info object records license: null, classifiers: [], summary: null, and home_page:
@@ -45,7 +44,7 @@ openness:
       grep of every decoded file for "vpc" found exactly one hit, in predibase/resources/datasets.py: ":param
       region: (str) Optional region to upload to. Only relevant for VPC customers with multiple dataplanes."
       This corrects a prior run''s claim that the sdist contains no VPC reference.'
-    accessed: '2026-09-23'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: cab2382bf03e9ff95f6a89bcf8b47f504ab9fb0b7a977fc15f61a46e220b970f
     establishes:
@@ -60,14 +59,26 @@ openness:
     content_sha256: 924b19622da78c1482e43a2423ed43b67a37b9ef68df95712a4d284dbcc85972
     establishes:
     - source
-  - url: https://github.com/predibase/lorax
-    shows: The repository title reads "Multi-LoRA inference server that scales to 1000s of fine-tuned LLMs";
-      the repo metadata records "license":{"spdxId":"Apache-2.0","name":"Apache License 2.0"} and "archived":false.
-      The serving engine that plugs into Predibase is public, OSI-licensed, and actively maintained, in
-      contrast to the managed fine-tuning/training platform itself, which ships no equivalent repository.
-    accessed: '2026-08-09'
+  - url: https://api.github.com/repos/predibase/lorax
+    shows: 'HTTP 404, "Not Found": the predibase/lorax repository, where Predibase published LoRAX, is no
+      longer publicly available on GitHub.'
+    accessed: '2026-12-13'
+    http_status: 404
+    content_sha256: a298fd3d1a255b0eb21a952212460852e05ba9721d3445fb42d7ad054d88f94a
+  - url: https://pypi.org/pypi/lorax-client/json
+    shows: 'The LoRAX Python client''s record ("summary":"LoRAX Python Client") declares "license":"Apache-2.0"
+      and the classifier "License :: OSI Approved :: Apache Software License", names "Repository":"https://github.com/predibase/lorax",
+      and lists "version":"0.6.3", uploaded on 2024-09-18, as its latest release.'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 5996255122e52caecf69a9588af17afcd5deded3d4b42cdc656a87d82c09ac8c
+    content_sha256: 813bfbb1fde15747f04398d5111af37dd0f02191e630b8d6a82e3350a967efb9
+  - url: https://api.github.com/repos/ludwig-ai/ludwig
+    shows: 'The ludwig-ai/ludwig repository record is public and not archived ("visibility": "public", "archived":
+      false), carries the license "spdx_id": "Apache-2.0", and describes Ludwig as a "Low-code framework
+      for building custom LLMs, neural networks, and other AI models".'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: e79afea2ea9359a1b64ed36c6491210f1ff430654bca2f41a836577269f5d3b1
   - url: https://api.github.com/orgs/predibase/repos?per_page=100
     shows: 'The predibase organization lists 18 public repositories: forks such as langchain, litellm, punica
       and seldon-core, plus a distillation playbook and two benchmark repositories. None of them holds the
