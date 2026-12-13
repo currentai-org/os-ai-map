@@ -1221,10 +1221,11 @@ routine applies:
 > its list, which puts the axes the most other bands are placed against first. Leave alone any
 > product whose score file another open pull request changes. For each axis, re-read every cited
 > source in full, and for a comparison the peer's current capability evidence too. Date a
-> dependent only when its peer was confirmed at least as recently, which the gate checks: either
-> the peer's capability date is today, on main or earlier in the same pull request, or the
-> dependent records a comparison and you attest it today from your read of the peer. A peer dated
-> on main before today is not enough; leave that dependent for a later run. If the band
+> dependent only when the gate will accept it. A dependent that records a comparison is dated by
+> attesting the comparison today from your read of the peer, whatever the peer's date. A dependent
+> with no comparison needs its peer's capability date to be today, on main or earlier in the same
+> pull request; a peer dated on main before today is not enough, so leave that dependent for a
+> later run. If the band
 > still holds (the figure the `value` quotes is still the published one, the capabilities it
 > names are still described, and a comparison's peer still sits where `relation` says), re-cite
 > the sources with fresh `accessed`, `http_status` and `content_sha256` and set
