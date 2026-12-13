@@ -83830,6 +83830,11 @@
             "date": "2026-09-24",
             "basis": "verified",
             "latest_axis_confirmation": "2026-12-06"
+          },
+          "lineage": {
+            "part_of": [
+              "AfroBench"
+            ]
           }
         },
         {
@@ -96819,6 +96824,1793 @@
             "latest_axis_confirmation": "2026-12-06"
           },
           "version_note": "Belebele, FLORES, SIB-200, MMMLU and XL-Sum are in the suite but are separate entries, so their repositories are not listed or counted here. NaijaRC and NollySenti sit in a personal Hugging Face namespace and are also left out."
+        },
+        {
+          "slug": "afrimmlu",
+          "product": "AfriMMLU",
+          "org_slug": "masakhane",
+          "org": "Masakhane",
+          "type": "dataset",
+          "languages": [
+            "amh",
+            "eng",
+            "ewe",
+            "fra",
+            "hau",
+            "ibo",
+            "kin",
+            "lin",
+            "lug",
+            "orm",
+            "sna",
+            "sot",
+            "swa",
+            "twi",
+            "wol",
+            "xho",
+            "yor",
+            "zul"
+          ],
+          "description": "AfriMMLU is a multiple-choice knowledge test in 16 African languages, made by professional translators who translated five subjects of the English MMLU exam, from elementary mathematics to international law. It is one of the three sets of IrokoBench, published by Masakhane with its own card, and AfroBench runs it as its knowledge task.",
+          "openness": {
+            "score": 5,
+            "class": "open",
+            "components": "license:apache-2.0(card metadata and API tag);access:public(ungated on the Hub);dataset_card:present(card describes the translation, languages, fields and splits, and names IrokoBench)",
+            "confidence": "high",
+            "note": "AfriMMLU downloads without a gate under Apache 2.0, and its card describes what it holds.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/masakhane/afrimmlu",
+                "shows": "API JSON: \"gated\":false; tag license:apache-2.0.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "87be8fd439e176604b2e245d2b0239e9bf5cc6ad019a19fe5a02cc0bb34eac5b",
+                "establishes": [
+                  "availability",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/masakhane/afrimmlu/raw/main/README.md",
+                "shows": "Card metadata \"license: apache-2.0\".",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "82d1523e3f705fa5c47d274225e18f8f76fa8ae2037fbedfa994a4fd58563ee8",
+                "establishes": [
+                  "documentation",
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "apache-2.0",
+                    "detail": "card metadata and API tag"
+                  }
+                ]
+              },
+              {
+                "key": "access",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "ungated on the Hub"
+                  }
+                ]
+              },
+              {
+                "key": "dataset_card",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "present",
+                    "detail": "card describes the translation, languages, fields and splits, and names IrokoBench"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "1K-10K",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads of AfriMMLU's own repository over the trailing month. AfroBench declares the same repository as a channel that does not measure runs of the suite, so these downloads count here and not on AfroBench. Evaluation harnesses can fetch a test set repeatedly, so the figure is a rough measure of use, not a count of users.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/masakhane/afrimmlu",
+                "shows": "\"downloads\":2738 for masakhane/afrimmlu.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "87be8fd439e176604b2e245d2b0239e9bf5cc6ad019a19fe5a02cc0bb34eac5b"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "evaluation_depth",
+            "basis_detail": "depth ladder: corroborated median of per-language task bands, count-based and provisional",
+            "value": "Depth band 3 of 5, provisional and count-based: the median corroborated band over its target languages, 16 of 16 measured, across 1 task. Face value 3; best original band 3.",
+            "confidence": "medium",
+            "note": "In every language AfriMMLU targets, its test has four hundred to sixteen hundred questions, all translated by professional translators for the set. An item count says how much a set can test, not how precisely it ranks models.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://arxiv.org/abs/2406.03368",
+                "shows": "\"we introduce IrokoBench -- a human-translated benchmark dataset for 17 typologically-diverse low-resource African languages covering three tasks: natural language inference~(AfriXNLI), mathematical reasoning~(AfriMGSM), and multi-choice knowledge-based question answering~(AfriMMLU)\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "53df52b2305ce9322362d95a290fc44871149d7211bf434eb8557ea8bc89f1a5"
+              },
+              {
+                "url": "https://arxiv.org/html/2406.03368",
+                "shows": "\"The datasets were created by human translating a subset of English cross-lingual NLI (XNLI) (Conneau et al., 2018), English Multilingual Grade School Math (MGSM) (Shi et al., 2023), and Massive Multitask Language Understanding (MMLU) (Hendrycks et al., 2021a), evaluation datasets into each of the 16 languages using professional translators.\"; \"we human translate the English portion of XNLI (a multilingual dataset comprising 15 languages, including Swahili) into the 15 African languages (excluding Swahili)\"; \"AfriMGSM expands the original MGSM dataset (Shi et al., 2023), which contains 250 QA pairs and 11 languages (including Swahili), to 15 more languages.\"; Table 1 gives AfriMGSM \"17 (excl. Swahili, inc. Vai)\" languages and AfriMMLU \"17 (incl. French)\"; \"We extend our gratitude to Charles Riley for facilitating our connection with the Vai translator for the MGSM data translation.\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "8d5940c1e236940dece89ef505c206ccd3f0dd8724e93d73ff7f0cac8e56e698"
+              },
+              {
+                "url": "https://huggingface.co/datasets/masakhane/afrimmlu/raw/main/README.md",
+                "shows": "\"AFRIMMLU is an evaluation dataset comprising translations of a subset of the MMLU dataset into 15 African languages.\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "82d1523e3f705fa5c47d274225e18f8f76fa8ae2037fbedfa994a4fd58563ee8"
+              },
+              {
+                "url": "https://datasets-server.huggingface.co/size?dataset=masakhane/afrimmlu",
+                "shows": "the Hub's split sizes for masakhane/afrimmlu: 500 test questions in each language config",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "e4e410834742531869b211e091d27684359f60ffc706769d426ec665c6d25492"
+              }
+            ],
+            "depth": {
+              "status": "provisional",
+              "unresolved_reason": null,
+              "unresolved_reason_text": null,
+              "face_value": "3",
+              "best_original": "3",
+              "task_count": 1,
+              "completeness": {
+                "measured": 16,
+                "targets": 16
+              },
+              "cap": {
+                "binds": false,
+                "languages": 0,
+                "detail": {}
+              },
+              "sensitivity": {
+                "unverified_as_independent": "3"
+              },
+              "per_language": {
+                "amh": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "ewe": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "hau": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "ibo": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "kin": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "lin": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "lug": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "orm": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "sna": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "sot": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "swa": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "twi": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "wol": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "xho": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "yor": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "zul": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrimmlu",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                }
+              }
+            }
+          },
+          "overall_score": 2.7,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.7,
+          "mature": false,
+          "freshness": {
+            "date": "2026-11-18",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-11-18",
+                "reason": "The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of masakhane/afrimmlu, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "lineage": {
+            "part_of": [
+              "AfroBench"
+            ]
+          }
+        },
+        {
+          "slug": "afrixnli",
+          "product": "AfriXNLI",
+          "org_slug": "masakhane",
+          "org": "Masakhane",
+          "type": "dataset",
+          "languages": [
+            "amh",
+            "eng",
+            "ewe",
+            "fra",
+            "hau",
+            "ibo",
+            "kin",
+            "lin",
+            "lug",
+            "orm",
+            "sna",
+            "sot",
+            "swa",
+            "twi",
+            "wol",
+            "xho",
+            "yor",
+            "zul"
+          ],
+          "description": "AfriXNLI tests whether a model can tell if one sentence entails, contradicts or is neutral to another, in 16 African languages. Professional translators translated part of the English XNLI set into 15 of them; its Swahili comes from XNLI itself. It is one of the three sets of IrokoBench, published by Masakhane with its own card, and AfroBench runs it as its inference task.",
+          "openness": {
+            "score": 5,
+            "class": "open",
+            "components": "license:apache-2.0(card metadata and API tag);access:public(ungated on the Hub);dataset_card:present(card describes the translation, languages, fields and splits, and names IrokoBench)",
+            "confidence": "high",
+            "note": "AfriXNLI downloads without a gate under Apache 2.0, and its card describes what it holds.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/masakhane/afrixnli",
+                "shows": "API JSON: \"gated\":false; tag license:apache-2.0.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "0fc7158d8e0786ce60f2af4d6d5e2b92abac6f00cf6c8db3326ca22452d2f4df",
+                "establishes": [
+                  "availability",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/masakhane/afrixnli/raw/main/README.md",
+                "shows": "Card metadata \"license: apache-2.0\".",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "6ff6bf6ac5b0a5ba73dc83446a2726a914aaeaee77f1ec87d9e986edc71cee9b",
+                "establishes": [
+                  "documentation",
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "apache-2.0",
+                    "detail": "card metadata and API tag"
+                  }
+                ]
+              },
+              {
+                "key": "access",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "ungated on the Hub"
+                  }
+                ]
+              },
+              {
+                "key": "dataset_card",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "present",
+                    "detail": "card describes the translation, languages, fields and splits, and names IrokoBench"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "1K-10K",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads of AfriXNLI's own repository over the trailing month. AfroBench declares the same repository as a channel that does not measure runs of the suite, so these downloads count here and not on AfroBench. Evaluation harnesses can fetch a test set repeatedly, so the figure is a rough measure of use, not a count of users.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/masakhane/afrixnli",
+                "shows": "\"downloads\":1919 for masakhane/afrixnli.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "0fc7158d8e0786ce60f2af4d6d5e2b92abac6f00cf6c8db3326ca22452d2f4df"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "evaluation_depth",
+            "basis_detail": "depth ladder: corroborated median of per-language task bands, count-based and provisional",
+            "value": "Depth band 3 of 5, provisional and count-based: the median corroborated band over its target languages, 15 of 16 measured, across 1 task. Face value 3; best original band 3.",
+            "confidence": "medium",
+            "note": "In every language AfriXNLI targets, its test has four hundred to sixteen hundred sentence pairs. Its Swahili pairs come from XNLI, and no source clearly says who translated them, so Swahili does not count. An item count says how much a set can test, not how precisely it ranks models.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://arxiv.org/abs/2406.03368",
+                "shows": "\"we introduce IrokoBench -- a human-translated benchmark dataset for 17 typologically-diverse low-resource African languages covering three tasks: natural language inference~(AfriXNLI), mathematical reasoning~(AfriMGSM), and multi-choice knowledge-based question answering~(AfriMMLU)\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "53df52b2305ce9322362d95a290fc44871149d7211bf434eb8557ea8bc89f1a5"
+              },
+              {
+                "url": "https://arxiv.org/html/2406.03368",
+                "shows": "\"The datasets were created by human translating a subset of English cross-lingual NLI (XNLI) (Conneau et al., 2018), English Multilingual Grade School Math (MGSM) (Shi et al., 2023), and Massive Multitask Language Understanding (MMLU) (Hendrycks et al., 2021a), evaluation datasets into each of the 16 languages using professional translators.\"; \"we human translate the English portion of XNLI (a multilingual dataset comprising 15 languages, including Swahili) into the 15 African languages (excluding Swahili)\"; \"AfriMGSM expands the original MGSM dataset (Shi et al., 2023), which contains 250 QA pairs and 11 languages (including Swahili), to 15 more languages.\"; Table 1 gives AfriMGSM \"17 (excl. Swahili, inc. Vai)\" languages and AfriMMLU \"17 (incl. French)\"; \"We extend our gratitude to Charles Riley for facilitating our connection with the Vai translator for the MGSM data translation.\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "8d5940c1e236940dece89ef505c206ccd3f0dd8724e93d73ff7f0cac8e56e698"
+              },
+              {
+                "url": "https://huggingface.co/datasets/masakhane/afrixnli/raw/main/README.md",
+                "shows": "\"AFRIXNLI is an evaluation dataset comprising translations of a subset of the XNLI dataset into 16 African languages.\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "6ff6bf6ac5b0a5ba73dc83446a2726a914aaeaee77f1ec87d9e986edc71cee9b"
+              },
+              {
+                "url": "https://datasets-server.huggingface.co/size?dataset=masakhane/afrixnli",
+                "shows": "the Hub's split sizes for masakhane/afrixnli: 600 test pairs in each language config",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "741512b66bae77f6141060ccfb6ccee902f345af471d95a7296dbd06c0b0e514"
+              }
+            ],
+            "depth": {
+              "status": "provisional",
+              "unresolved_reason": null,
+              "unresolved_reason_text": null,
+              "face_value": "3",
+              "best_original": "3",
+              "task_count": 1,
+              "completeness": {
+                "measured": 15,
+                "targets": 16
+              },
+              "cap": {
+                "binds": false,
+                "languages": 0,
+                "detail": {}
+              },
+              "sensitivity": {
+                "unverified_as_independent": "3"
+              },
+              "per_language": {
+                "amh": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "ewe": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "hau": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "ibo": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "kin": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "lin": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "lug": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "orm": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "sna": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "sot": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "swa": {
+                  "band": null,
+                  "face_value": null,
+                  "best_original": null,
+                  "set_by": null,
+                  "tasks": []
+                },
+                "twi": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "wol": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "xho": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "yor": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                },
+                "zul": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "afrixnli",
+                  "tasks": [
+                    "natural_language_inference"
+                  ]
+                }
+              }
+            }
+          },
+          "overall_score": 2.7,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.7,
+          "mature": false,
+          "freshness": {
+            "date": "2026-11-18",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-11-18",
+                "reason": "The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of masakhane/afrixnli, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "lineage": {
+            "part_of": [
+              "AfroBench"
+            ]
+          }
+        },
+        {
+          "slug": "afrimgsm",
+          "product": "AfriMGSM",
+          "org_slug": "masakhane",
+          "org": "Masakhane",
+          "type": "dataset",
+          "languages": [
+            "amh",
+            "eng",
+            "ewe",
+            "fra",
+            "hau",
+            "ibo",
+            "kin",
+            "lin",
+            "lug",
+            "orm",
+            "sna",
+            "sot",
+            "swa",
+            "twi",
+            "vai",
+            "wol",
+            "xho",
+            "yor",
+            "zul"
+          ],
+          "description": "AfriMGSM is a set of grade-school math word problems in 17 African languages, translated from the English MGSM problems by professional translators, with Swahili taken from MGSM itself. It is one of the three sets of IrokoBench, published by Masakhane with its own card, and AfroBench runs it as its math task.",
+          "openness": {
+            "score": 5,
+            "class": "open",
+            "components": "license:apache-2.0(card metadata and API tag);access:public(ungated on the Hub);dataset_card:present(card describes the translation, languages, fields and splits, and names IrokoBench)",
+            "confidence": "high",
+            "note": "AfriMGSM downloads without a gate under Apache 2.0, and its card describes what it holds.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/masakhane/afrimgsm",
+                "shows": "API JSON: \"gated\":false; tag license:apache-2.0.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "376ce5a0904b2dd1e84167fe49fed2357bf0ef5f88fa676ac259d3c036c419da",
+                "establishes": [
+                  "availability",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/masakhane/afrimgsm/raw/main/README.md",
+                "shows": "Card metadata \"license: apache-2.0\".",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "3ec663cd84a62ca7279f9c5fa79398cc207cfa2692b07a07153b37af192db257",
+                "establishes": [
+                  "documentation",
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "apache-2.0",
+                    "detail": "card metadata and API tag"
+                  }
+                ]
+              },
+              {
+                "key": "access",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "ungated on the Hub"
+                  }
+                ]
+              },
+              {
+                "key": "dataset_card",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "present",
+                    "detail": "card describes the translation, languages, fields and splits, and names IrokoBench"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "1K-10K",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads of AfriMGSM's own repository over the trailing month. AfroBench declares the same repository as a channel that does not measure runs of the suite, so these downloads count here and not on AfroBench. Evaluation harnesses can fetch a test set repeatedly, so the figure is a rough measure of use, not a count of users.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/masakhane/afrimgsm",
+                "shows": "\"downloads\":3834 for masakhane/afrimgsm.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "376ce5a0904b2dd1e84167fe49fed2357bf0ef5f88fa676ac259d3c036c419da"
+              }
+            ]
+          },
+          "capability": {
+            "score": 2,
+            "basis": "evaluation_depth",
+            "basis_detail": "depth ladder: corroborated median of per-language task bands, count-based and provisional",
+            "value": "Depth band 2 of 5, provisional and count-based: the median corroborated band over its target languages, 17 of 17 measured, across 1 task. Face value 2; best original band 2.",
+            "confidence": "medium",
+            "note": "In every language AfriMGSM targets, its test has one to four hundred problems. Its Swahili problems are MGSM's own rather than translated for this set, and nothing independent in Swahili backs them, so Swahili counts for less. An item count says how much a set can test, not how precisely it ranks models.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://arxiv.org/abs/2406.03368",
+                "shows": "\"we introduce IrokoBench -- a human-translated benchmark dataset for 17 typologically-diverse low-resource African languages covering three tasks: natural language inference~(AfriXNLI), mathematical reasoning~(AfriMGSM), and multi-choice knowledge-based question answering~(AfriMMLU)\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "53df52b2305ce9322362d95a290fc44871149d7211bf434eb8557ea8bc89f1a5"
+              },
+              {
+                "url": "https://arxiv.org/html/2406.03368",
+                "shows": "\"The datasets were created by human translating a subset of English cross-lingual NLI (XNLI) (Conneau et al., 2018), English Multilingual Grade School Math (MGSM) (Shi et al., 2023), and Massive Multitask Language Understanding (MMLU) (Hendrycks et al., 2021a), evaluation datasets into each of the 16 languages using professional translators.\"; \"we human translate the English portion of XNLI (a multilingual dataset comprising 15 languages, including Swahili) into the 15 African languages (excluding Swahili)\"; \"AfriMGSM expands the original MGSM dataset (Shi et al., 2023), which contains 250 QA pairs and 11 languages (including Swahili), to 15 more languages.\"; Table 1 gives AfriMGSM \"17 (excl. Swahili, inc. Vai)\" languages and AfriMMLU \"17 (incl. French)\"; \"We extend our gratitude to Charles Riley for facilitating our connection with the Vai translator for the MGSM data translation.\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "8d5940c1e236940dece89ef505c206ccd3f0dd8724e93d73ff7f0cac8e56e698"
+              },
+              {
+                "url": "https://huggingface.co/datasets/masakhane/afrimgsm/raw/main/README.md",
+                "shows": "\"AFRIMGSM is an evaluation dataset comprising translations of a subset of the GSM8k dataset into 16 African languages.\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "3ec663cd84a62ca7279f9c5fa79398cc207cfa2692b07a07153b37af192db257"
+              },
+              {
+                "url": "https://datasets-server.huggingface.co/size?dataset=masakhane/afrimgsm",
+                "shows": "the Hub's split sizes for masakhane/afrimgsm: 250 test questions in each language config, vai among them",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "10674bf878a117cfa7d3f3403b29cbdbe158d840aa9a9ad5eb099fbdb3a997c0"
+              },
+              {
+                "url": "https://arxiv.org/pdf/2210.03057",
+                "shows": "MGSM: \"We enlisted the help of paid professional translators (two for Chinese and German, three for Russian, five for Thai, one for each remaining target language) for the manual translation of the 250 selected English-language examples from GSM8K\"; Swahili is among its languages (\"underrepresented languages such as Bengali and Swahili\")",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "bbc7d094a65af2ac51c19daa01222ed33b3d8b9e016ffb6a016ce16b32452ad1"
+              }
+            ],
+            "own_components": [
+              {
+                "component": "afrimgsm",
+                "except_languages": [
+                  "swa"
+                ],
+                "cites": [
+                  "https://arxiv.org/html/2406.03368"
+                ]
+              }
+            ],
+            "depth": {
+              "status": "provisional",
+              "unresolved_reason": null,
+              "unresolved_reason_text": null,
+              "face_value": "2",
+              "best_original": "2",
+              "task_count": 1,
+              "completeness": {
+                "measured": 17,
+                "targets": 17
+              },
+              "cap": {
+                "binds": true,
+                "languages": 1,
+                "detail": {
+                  "swa": {
+                    "face_component": "afrimgsm",
+                    "backing_component": null,
+                    "backing_band": 0,
+                    "dependent": [],
+                    "unverified": []
+                  }
+                }
+              },
+              "sensitivity": {
+                "unverified_as_independent": "2"
+              },
+              "per_language": {
+                "amh": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "ewe": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "hau": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "ibo": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "kin": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "lin": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "lug": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "orm": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "sna": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "sot": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "swa": {
+                  "band": 1,
+                  "face_value": 2,
+                  "best_original": "unavailable",
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "twi": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "vai": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "wol": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "xho": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "yor": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "zul": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "afrimgsm",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                }
+              }
+            }
+          },
+          "overall_score": 2.0,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.0,
+          "mature": false,
+          "freshness": {
+            "date": "2026-11-18",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-11-18",
+                "reason": "The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of masakhane/afrimgsm, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "lineage": {
+            "part_of": [
+              "AfroBench"
+            ]
+          }
+        },
+        {
+          "slug": "injongo-intent",
+          "product": "InjongoIntent",
+          "org_slug": "masakhane",
+          "org": "Masakhane",
+          "type": "dataset",
+          "languages": [
+            "amh",
+            "eng",
+            "ewe",
+            "hau",
+            "ibo",
+            "kin",
+            "lin",
+            "lug",
+            "orm",
+            "sna",
+            "sot",
+            "swa",
+            "twi",
+            "wol",
+            "xho",
+            "yor",
+            "zul"
+          ],
+          "description": "InjongoIntent is an intent-detection test in 16 African languages: each item is a request such as freezing a bank account or playing music, to be sorted into one of forty intents. Native speakers wrote the requests in their own languages rather than translating them from English. Masakhane publishes it with its own paper, and AfroBench runs it as its intent task.",
+          "openness": {
+            "score": 5,
+            "class": "open",
+            "components": "license:apache-2.0(card metadata and API tag);access:public(ungated on the Hub);dataset_card:present(card describes the languages, fields and splits and links the paper)",
+            "confidence": "high",
+            "note": "InjongoIntent downloads without a gate under Apache 2.0, and its card describes what it holds.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/masakhane/InjongoIntent",
+                "shows": "API JSON: \"gated\":false; tag license:apache-2.0.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "204c8e417c50c93f46b6b4dab238285559298657a607ed664df8ea65de6035fa",
+                "establishes": [
+                  "availability",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/masakhane/InjongoIntent/raw/main/README.md",
+                "shows": "Card metadata \"license: apache-2.0\".",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "4c8845d902a8f3d6c9580ead786754e820c2b5cb9477587d0c9468af20a7aac1",
+                "establishes": [
+                  "documentation",
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "apache-2.0",
+                    "detail": "card metadata and API tag"
+                  }
+                ]
+              },
+              {
+                "key": "access",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "ungated on the Hub"
+                  }
+                ]
+              },
+              {
+                "key": "dataset_card",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "present",
+                    "detail": "card describes the languages, fields and splits and links the paper"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "1K-10K",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads of InjongoIntent's own repository over the trailing month. AfroBench declares the same repository as a channel that does not measure runs of the suite, so these downloads count here and not on AfroBench. Evaluation harnesses can fetch a test set repeatedly, so the figure is a rough measure of use, not a count of users.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/masakhane/InjongoIntent",
+                "shows": "\"downloads\":3252 for masakhane/InjongoIntent.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "204c8e417c50c93f46b6b4dab238285559298657a607ed664df8ea65de6035fa"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "evaluation_depth",
+            "basis_detail": "depth ladder: corroborated median of per-language task bands, count-based and provisional",
+            "value": "Depth band 3 of 5, provisional and count-based: the median corroborated band over its target languages, 16 of 16 measured, across 1 task. Face value 3; best original band 3.",
+            "confidence": "medium",
+            "note": "In every language InjongoIntent targets, its test has four hundred to sixteen hundred requests, all written by native speakers in the language. An item count says how much a set can test, not how precisely it ranks models.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://arxiv.org/abs/2502.09814",
+                "shows": "\"a multicultural, open-source benchmark dataset for 16 African languages with utterances generated by native speakers\"; \"current large-scale benchmarks for these tasks often exclude evaluations of low-resource languages and rely on translations from English benchmarks\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "26b9d6c7e6d3850bd0e75eeeba2fb75930f71484925b5289ec6518c0d5bfc863"
+              },
+              {
+                "url": "https://datasets-server.huggingface.co/size?dataset=masakhane/InjongoIntent",
+                "shows": "the Hub's split sizes for masakhane/InjongoIntent: 640 test rows in each African language config, 638 for wol",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "5838bfe30d771407c1a2fce8d7528d9724c5f2e4d1f282952846c0854de4a974"
+              }
+            ],
+            "depth": {
+              "status": "provisional",
+              "unresolved_reason": null,
+              "unresolved_reason_text": null,
+              "face_value": "3",
+              "best_original": "3",
+              "task_count": 1,
+              "completeness": {
+                "measured": 16,
+                "targets": 16
+              },
+              "cap": {
+                "binds": false,
+                "languages": 0,
+                "detail": {}
+              },
+              "sensitivity": {
+                "unverified_as_independent": "3"
+              },
+              "per_language": {
+                "amh": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "ewe": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "hau": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "ibo": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "kin": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "lin": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "lug": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "orm": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "sna": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "sot": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "swa": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "twi": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "wol": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "xho": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "yor": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "zul": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "injongo-intent",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                }
+              }
+            }
+          },
+          "overall_score": 2.7,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.7,
+          "mature": false,
+          "freshness": {
+            "date": "2026-11-18",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-11-18",
+                "reason": "The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of masakhane/InjongoIntent, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "lineage": {
+            "part_of": [
+              "AfroBench"
+            ]
+          }
+        },
+        {
+          "slug": "uhura-arc-easy",
+          "product": "Uhura-ARC-Easy",
+          "org_slug": "masakhane",
+          "org": "Masakhane",
+          "type": "dataset",
+          "languages": [
+            "amh",
+            "eng",
+            "hau",
+            "nso",
+            "swa",
+            "yor",
+            "zul"
+          ],
+          "description": "Uhura-ARC-Easy is a multiple-choice science test in six African languages, made by professional translators from a subset of the English ARC-Easy grade-school questions. It is the science half of the Uhura benchmark, published by Masakhane with its own card and paper, and AfroBench runs it as one of its knowledge tasks.",
+          "openness": {
+            "score": 5,
+            "class": "open",
+            "components": "license:mit(card metadata and API tag);access:public(ungated on the Hub);dataset_card:present(card describes the translation, languages and configurations and links the paper)",
+            "confidence": "high",
+            "note": "Uhura-ARC-Easy downloads without a gate under the MIT license, and its card describes what it holds.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/masakhane/uhura-arc-easy",
+                "shows": "API JSON: \"gated\":false; tag license:mit.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "57357477ab1d74474dd4907594da66074b2987d792912d80a25fece6afe07bfa",
+                "establishes": [
+                  "availability",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/masakhane/uhura-arc-easy/raw/main/README.md",
+                "shows": "Card metadata \"license: mit\".",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "5eb525e1e85a5c2fae60cf9382767e1eae18a7e5abb5375e25dd9e35ae541d12",
+                "establishes": [
+                  "documentation",
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "mit",
+                    "detail": "card metadata and API tag"
+                  }
+                ]
+              },
+              {
+                "key": "access",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "ungated on the Hub"
+                  }
+                ]
+              },
+              {
+                "key": "dataset_card",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "present",
+                    "detail": "card describes the translation, languages and configurations and links the paper"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 1,
+            "reach": "<1K",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads of Uhura-ARC-Easy's own repository over the trailing month. AfroBench declares the same repository as a channel that does not measure runs of the suite, so these downloads count here and not on AfroBench. Evaluation harnesses can fetch a test set repeatedly, so the figure is a rough measure of use, not a count of users.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/masakhane/uhura-arc-easy",
+                "shows": "\"downloads\":993 for masakhane/uhura-arc-easy.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "57357477ab1d74474dd4907594da66074b2987d792912d80a25fece6afe07bfa"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "evaluation_depth",
+            "basis_detail": "depth ladder: corroborated median of per-language task bands, count-based and provisional",
+            "value": "Depth band 3 of 5, provisional and count-based: the median corroborated band over its target languages, 6 of 6 measured, across 1 task. Face value 3; best original band 3.",
+            "confidence": "medium",
+            "note": "In five of the six languages Uhura-ARC-Easy targets, its test has four hundred to sixteen hundred questions, and in Zulu it has fewer, all translated by professional translators. An item count says how much a set can test, not how precisely it ranks models.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://arxiv.org/abs/2412.00948",
+                "shows": "\"created via human translation of existing English benchmarks. The first dataset, Uhura-ARC-Easy, is composed of multiple-choice science questions.\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "62db8e36844c6777f3edad6b1bba1cc12c85cde5d92fd6e24d063b998965d05c"
+              },
+              {
+                "url": "https://huggingface.co/datasets/masakhane/uhura-arc-easy/raw/main/README.md",
+                "shows": "\"We translated a subset of Arc-Easy into 6 low-resource African languages using professional human translators.\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "5eb525e1e85a5c2fae60cf9382767e1eae18a7e5abb5375e25dd9e35ae541d12"
+              },
+              {
+                "url": "https://datasets-server.huggingface.co/size?dataset=masakhane/uhura-arc-easy",
+                "shows": "the Hub's split sizes for masakhane/uhura-arc-easy: test rows of 491 (am_multiple_choice), 452 (ha_multiple_choice), 509 (nso_multiple_choice), 491 (sw_multiple_choice), 494 (yo_multiple_choice) and 300 (zu_multiple_choice)",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "89df98e30e47cb7e3ae9e0ef7f34301f8dac3c6dee4dc7d45f2ad47b019c8b28"
+              }
+            ],
+            "depth": {
+              "status": "provisional",
+              "unresolved_reason": null,
+              "unresolved_reason_text": null,
+              "face_value": "3",
+              "best_original": "3",
+              "task_count": 1,
+              "completeness": {
+                "measured": 6,
+                "targets": 6
+              },
+              "cap": {
+                "binds": false,
+                "languages": 0,
+                "detail": {}
+              },
+              "sensitivity": {
+                "unverified_as_independent": "3"
+              },
+              "per_language": {
+                "amh": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "uhura-arc-easy",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "hau": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "uhura-arc-easy",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "nso": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "uhura-arc-easy",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "swa": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "uhura-arc-easy",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "yor": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "uhura-arc-easy",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                },
+                "zul": {
+                  "band": 2,
+                  "face_value": 2,
+                  "best_original": 2,
+                  "set_by": "uhura-arc-easy",
+                  "tasks": [
+                    "knowledge_exam"
+                  ]
+                }
+              }
+            }
+          },
+          "overall_score": 2.4,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.4,
+          "mature": false,
+          "freshness": {
+            "date": "2026-11-18",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-11-18",
+                "reason": "The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of masakhane/uhura-arc-easy, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "lineage": {
+            "part_of": [
+              "AfroBench"
+            ]
+          }
+        },
+        {
+          "slug": "naijarc",
+          "product": "NaijaRC",
+          "org_slug": "dadelani",
+          "org": "David Adelani",
+          "type": "dataset",
+          "languages": [
+            "hau",
+            "ibo",
+            "yor"
+          ],
+          "description": "NaijaRC is a multiple-choice reading comprehension test in Hausa, Igbo and Yoruba, built from the comprehension passages and questions of past West African senior school examinations in those languages. Its authors published it with its own paper and evaluate models on it without training on it, and AfroBench runs it as one of its reading comprehension tasks.",
+          "openness": {
+            "score": 2,
+            "class": "restricted",
+            "components": "license:cc-by-nc-4.0(card metadata and API tag);access:public(ungated on the Hub);dataset_card:present(card describes the languages, fields and splits and links the paper)",
+            "confidence": "high",
+            "note": "NaijaRC downloads without a gate, and its card and paper describe what it holds, but CC BY-NC 4.0 forbids commercial use.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/Davlan/NaijaRC",
+                "shows": "API JSON: \"gated\":false; tag license:cc-by-nc-4.0.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "4106018c03a22813374464f7cdfd861fee6b08ecc172327fc46548d1f3e06e1d",
+                "establishes": [
+                  "availability",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/Davlan/NaijaRC/raw/main/README.md",
+                "shows": "Card metadata \"license: cc-by-nc-4.0\".",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "eeafd745d6d2ce13ab03102edab6fe317e376b925c20e7b6661c93167ba55abe",
+                "establishes": [
+                  "documentation",
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "cc-by-nc-4.0",
+                    "detail": "card metadata and API tag"
+                  }
+                ]
+              },
+              {
+                "key": "access",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "ungated on the Hub"
+                  }
+                ]
+              },
+              {
+                "key": "dataset_card",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "present",
+                    "detail": "card describes the languages, fields and splits and links the paper"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 1,
+            "reach": "<1K",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads of NaijaRC's own repository over the trailing month. AfroBench declares the same repository as a channel that does not measure runs of the suite, so these downloads count here and not on AfroBench. Evaluation harnesses can fetch a test set repeatedly, so the figure is a rough measure of use, not a count of users.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/Davlan/NaijaRC",
+                "shows": "\"downloads\":412 for Davlan/NaijaRC.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "4106018c03a22813374464f7cdfd861fee6b08ecc172327fc46548d1f3e06e1d"
+              }
+            ]
+          },
+          "capability": {
+            "score": null,
+            "basis": "evaluation_depth",
+            "basis_detail": "depth ladder; the band does not stand",
+            "value": "Unresolved: qualifying provenance not established.",
+            "confidence": "low",
+            "note": "NaijaRC's passages and questions come from past school examinations in Hausa, Igbo and Yoruba, but no source says whether the passages were written in those languages, so its depth cannot be counted and the map shows no capability score for now. Its overall score reflects adoption alone.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://arxiv.org/html/2308.09768",
+                "shows": "\"we create NaijaRC—a new multi-choice Nigerian Reading Comprehension dataset that is based on high-school RC examination for three Nigerian national languages: Hausa (hau), Igbo (ibo), and Yorùbá (yor)\"; \"We source past questions from the Hausa, Igbo, and Yorùbá language subjects of the West African Senior School Certificate Examination (WASSCE).\"; it does not say the passages were written in those languages",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "aed9928c8494678fe24f5aba39a2ede8139d5fbcf9c8e7f3b2e18659e8002fd0"
+              },
+              {
+                "url": "https://datasets-server.huggingface.co/size?dataset=Davlan/NaijaRC",
+                "shows": "the Hub's split sizes for Davlan/NaijaRC: test rows of 82 (hau), 84 (ibo) and 191 (yor)",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "e4f4af15918cdc421745a3de1414a5aae5a1f3b6306d94aecbab27e156af031e"
+              }
+            ],
+            "depth": {
+              "status": "unresolved",
+              "unresolved_reason": "provenance_unknown",
+              "unresolved_reason_text": "qualifying provenance not established",
+              "face_value": "unresolved (0-5)",
+              "best_original": "unavailable",
+              "task_count": 0,
+              "completeness": {
+                "measured": 0,
+                "targets": 3
+              },
+              "cap": {
+                "binds": false,
+                "languages": 0,
+                "detail": {}
+              },
+              "sensitivity": {
+                "unverified_as_independent": "unresolved (0-5)"
+              },
+              "per_language": {
+                "hau": {
+                  "band": null,
+                  "face_value": null,
+                  "best_original": null,
+                  "set_by": null,
+                  "tasks": []
+                },
+                "ibo": {
+                  "band": null,
+                  "face_value": null,
+                  "best_original": null,
+                  "set_by": null,
+                  "tasks": []
+                },
+                "yor": {
+                  "band": null,
+                  "face_value": null,
+                  "best_original": null,
+                  "set_by": null,
+                  "tasks": []
+                }
+              }
+            }
+          },
+          "overall_score": 1.0,
+          "overall_basis": "adoption_only",
+          "tier": null,
+          "maturity": 1.0,
+          "mature": false,
+          "freshness": {
+            "date": "2026-11-18",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-11-18",
+                "reason": "The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of Davlan/NaijaRC, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "lineage": {
+            "part_of": [
+              "AfroBench"
+            ]
+          }
         },
         {
           "slug": "americasnlp-shared-task-data",
@@ -236534,6 +238326,7 @@
       "github": [],
       "country": "",
       "products": [
+        "naijarc",
         "sib-200"
       ]
     },
@@ -239216,7 +241009,12 @@
       "products": [
         "african-ultrachat",
         "afridocmt",
-        "bibletts"
+        "afrimgsm",
+        "afrimmlu",
+        "afrixnli",
+        "bibletts",
+        "injongo-intent",
+        "uhura-arc-easy"
       ]
     },
     "mastra": {
@@ -244232,7 +246030,7 @@
       "google-deepmind": "google"
     }
   },
-  "n_total": 1332,
+  "n_total": 1338,
   "generated": "2026-12-13",
   "version": "0.6.0",
   "released": "2026-11-12",
@@ -244245,8 +246043,8 @@
       "total": 77161,
       "matched": 1737,
       "overlap": 830,
-      "scored": 1332,
-      "scored_outside": 502,
+      "scored": 1338,
+      "scored_outside": 508,
       "uncategorized": 75424
     },
     "top": [
