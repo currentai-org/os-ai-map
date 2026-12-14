@@ -189,9 +189,11 @@ rubric.
   reconciliation's dates and tier-change queue (`build/adoption_freshness.py`), the Phase 4
   adoption release gate (`build/check_reconciliation.py`), the freshness window
   (`build/check_freshness.py`), the verification sweep (`build/sweep_status.py`) and the license
-  leg of the contradiction sweep.
+  leg of the contradiction sweep. The notebook's openness-mix chips, its category verdict and its
+  openness-by-type bars leave it out too.
 - **Shown:** its row stays in its category's `products`, flagged `ended`, so a reader can find
-  the product and see that it is gone.
+  the product and see that it is gone. The notebook's category table labels the row retired, and
+  the count beside the category's name still includes it, because it counts listed rows.
 - **Not aliased:** an alias says a slug is now another product, so an ended product with no
   genuine successor gets none. A vendor pointing users at a different kind of product is not a
   successor (`docs/workflows/refresh-category.md`). Where a genuine successor exists, the slug
