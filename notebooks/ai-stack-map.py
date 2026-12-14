@@ -212,6 +212,10 @@ def verdict_logic(DATA, LAYER_WEIGHTS):
         wa, wc = LAYER_WEIGHTS.get(cid, (0.5, 0.5))
         n = {"open": 0, "openish": 0, "closed": 0}
         for p in DATA["categories"][cid]["products"]:
+            # A product whose service has ended keeps its row as a retired record, but it is not
+            # counted in the openness mix or the verdict (R-2026-12-14-a).
+            if "ended" in p:
+                continue
             if standout_only:
                 ad = (p.get("adoption") or {}).get("level")
                 cap = (p.get("capability") or {}).get("score")
@@ -240,7 +244,8 @@ def verdict_logic(DATA, LAYER_WEIGHTS):
         return code, "standout"
 
     def mix_counts(cid):
-        # Full-population openness mix (every product), used for the visible chips.
+        # The openness mix of every active product, used for the visible chips. A retired
+        # (ended) product stays in its table but is not counted here (R-2026-12-14-a).
         return bucket_counts(cid, False)
 
     return mix_counts, vbucket, verdict_for
@@ -315,8 +320,8 @@ def stack_overview(C, DATA, F, ORDER, STACK_DESC, mix_counts, mo):
         f'margin:0 0 14px; letter-spacing:-0.015em;">'
         f'{_n_arcs} layers, {len(ORDER)} categories, {_active} active products</h2>'
         f'<p style="font-family:{F["body"]}; font-size:0.95rem; color:{C["ink_2"]}; margin:0 0 20px; line-height:1.6;">'
-        f'Each row is one category, grouped into three layers. The dots show the openness mix of all its '
-        f'products. Open in the long tail and closed at the '
+        f'Each row is one category, grouped into three layers. The dots show the openness mix of its '
+        f'active products. Open in the long tail and closed at the '
         f'top can coexist, and that gap is the point.</p>'
         f'{"".join(_rows)}</div>'
     )
@@ -340,7 +345,8 @@ def openness_distribution(C, DATA, F, mo):
         _cnt = _collections.Counter()
         for _cat in DATA["categories"].values():
             for _p in _cat["products"]:
-                if _p.get("type") == _tk:
+                # A retired (ended) product is not part of the current mix (R-2026-12-14-a).
+                if _p.get("type") == _tk and "ended" not in _p:
                     _cnt[(_p.get("openness") or {}).get("class")] += 1
         _tot = sum(_cnt.values()) or 1
         _segs = ""
@@ -535,13 +541,19 @@ def helpers(C, DATA, F, OPEN, STRAPLINES, VERDICT, mix_counts, mo, vbucket,
         _osc = op.get("score")
         _adl = ad.get("level")
         _cpc = cap.get("score")
+        # A product whose service has ended stays listed, marked retired (R-2026-12-14-a).
+        _retired = (
+            f' <span style="font-family:{F["mono"]}; font-size:0.64rem; text-transform:uppercase; '
+            f'letter-spacing:0.04em; color:{C["ink_3"]};">retired</span>'
+            if "ended" in p else ""
+        )
         return (
             f'<tr data-open="{_ob}" data-type="{p.get("type","")}" '
             f'data-openness="{-1 if _osc is None else _osc}" '
             f'data-adopt="{-1 if _adl is None else _adl}" '
             f'data-cap="{-1 if _cpc is None else _cpc}" '
             f'style="border-bottom:1px solid {C["paper_2"]};">'
-            f'<td style="padding:8px 10px; font-family:{F["body"]}; font-size:0.86rem; color:{C["ink"]};">{_html.escape(str(_name))}</td>'
+            f'<td style="padding:8px 10px; font-family:{F["body"]}; font-size:0.86rem; color:{C["ink"]};">{_html.escape(str(_name))}{_retired}</td>'
             f'<td style="padding:8px 10px; font-family:{F["body"]}; font-size:0.78rem; color:{C["ink_3"]};">{p.get("org","") or ""}</td>'
             f'<td style="padding:8px 10px;">{openness_cell(op)}</td>'
             f'<td style="padding:8px 10px;">{axis_bars(ad, "level", C["adopt"])}</td>'
@@ -681,6 +693,8 @@ def helpers(C, DATA, F, OPEN, STRAPLINES, VERDICT, mix_counts, mo, vbucket,
                 f'letter-spacing:0.14em; text-transform:uppercase;">{_arc}</div></div>'
             )
         _strap = STRAPLINES.get(cid, "")
+        # Every listed row, a retired (ended) one included: the count beside the category's name
+        # counts the table's rows, while the chips count active products only (R-2026-12-14-a).
         prods = sorted(
             cat["products"],
             key=lambda p: (-((p.get("openness") or {}).get("score") or 0),
