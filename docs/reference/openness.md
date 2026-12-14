@@ -774,7 +774,7 @@ maintainer then decided the three questions it left open:
   R-2026-11-12-i already held for `arcade`. Code that implements the product's own function is
   a different case, even when it ships as its own package: Arena-Rank, which Arena publishes as
   the code behind its leaderboards, keeps `chatbot-arena` partial in place of FastChat, which
-  Arena no longer maintains. A separate benchmark or reference implementation would not count
+  Arena does not maintain. A separate benchmark or reference implementation would not count
   (R-2026-12-14-b).
 - **An app or extension on the user's machine counts when it does substantive work there**,
   such as running the agent, and not when it is a thin interface to a remote service
