@@ -5456,3 +5456,30 @@ rulings:
     executor: agent
     lands_in: [docs/reference/openness.md, docs/sweeps/2026-12-13-source-definitions-regression.md]
     applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1207"]
+
+  - id: R-2026-12-14-b
+    date: 2026-12-14
+    by: ccerv1
+    venue: session
+    refs: [chatbot-arena, R-2026-12-13-c, R-2026-12-13-f, R-2026-12-13-h]
+    question: >-
+      Does Arena-Rank keep Chatbot Arena at partial source? FastChat, the arena's original
+      Apache-2.0 code, counts only with credible evidence that it still implements the current
+      product (R-2026-12-13-h), and Arena now publishes Arena-Rank, an Apache-2.0 ranking package
+      it says powers its leaderboards. A project the vendor releases separately does not count
+      merely because the product uses it (R-2026-12-13-f).
+    ruling: >-
+      Retain 2/source_available (partial) if Arena-Rank implements the ranking functionality used
+      by the current hosted platform. Code that implements the product's own leaderboard qualifies
+      as substantive functionality under the revised definitions (R-2026-12-13-c); a separate
+      benchmark or reference implementation does not. In a separate PR, replace FastChat as the
+      qualifying openness evidence, document Arena-Rank's relationship to the live platform, and
+      re-date the openness assessment, established through primary sources before merging.
+    reasoning: >-
+      "The distinction is between publishing code that implements the product's own leaderboard
+      and publishing a separate benchmark or reference implementation." It applies an existing
+      openness rule and is not a rubric change.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, sources/scores/chatbot-arena.yaml]
+    applied_in: []

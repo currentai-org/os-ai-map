@@ -5,79 +5,154 @@ openness:
   components:
     source:
       value: partial
-      detail: FastChat is a real arena implementation but stale relative to the operating platform; the
-        current ranking pipeline does not ship
+      detail: Arena-Rank, the code that turns votes into the leaderboard rankings, is published; the arena.ai
+        app that runs the battles and the pipeline that prepares the votes are not
     free_text:
-    - ranking methodology + crowd-vote dataset not fully open
+    - crowd-vote data released only in part
     context:
       platform:
         value: closed
-        detail: hosted arena.ai, proprietary live leaderboard + private vote data
-      reference-code:
+        detail: hosted arena.ai app not published; full vote data private
+      ranking-code:
+        value: Arena-Rank Apache-2.0
+        detail: computes the vote-based leaderboards on arena.ai; exported from Arena's own source, also
+          on PyPI
+        raw: Arena-Rank Apache-2.0 (computes the vote-based leaderboards on arena.ai; exported from Arena's
+          own source, also on PyPI)
+      legacy-code:
         value: FastChat Apache-2.0
-        detail: powers Chatbot Arena but stale, last release Feb 2024, 39.5k stars
-        raw: FastChat Apache-2.0 (powers Chatbot Arena but stale, last release Feb 2024, 39.5k stars)
+        detail: the original Chatbot Arena code; unmaintained and no longer runs the rebuilt site, last
+          release Feb 2024
+        raw: FastChat Apache-2.0 (the original Chatbot Arena code; unmaintained and no longer runs the rebuilt
+          site, last release Feb 2024)
       aux-OSS:
         value: Arena-Hard-Auto Apache-2.0
         detail: automatic LLM eval, highest correlation to LMArena
         raw: Arena-Hard-Auto Apache-2.0 (automatic LLM eval, highest correlation to LMArena)
   confidence: medium
-  last_verified: '2026-12-11'
-  note: Chatbot Arena runs as the hosted arena.ai platform, where the live ranking pipeline and vote data
-    are closed. FastChat, its original Apache-2.0 implementation, has had no release since February 2024,
-    and Arena-Hard-Auto is a separate Apache-2.0 automatic-eval companion, so the open code is real but
-    is not the pipeline that runs the platform today.
-  raw: platform:closed(hosted arena.ai, proprietary live leaderboard + private vote data); source:partial(FastChat
-    is a real arena implementation but stale relative to the operating platform; the current ranking pipeline
-    does not ship); reference-code:FastChat Apache-2.0 (powers Chatbot Arena but stale, last release Feb
-    2024, 39.5k stars); aux-OSS:Arena-Hard-Auto Apache-2.0 (automatic LLM eval, highest correlation to LMArena);
-    ranking methodology + crowd-vote dataset not fully open
+  last_verified: '2026-12-14'
+  note: Arena publishes Arena-Rank, the Apache-2.0 code it uses to turn head-to-head votes into its leaderboard
+    rankings. The arena.ai app that runs the battles, the pipeline that prepares the votes and the full
+    vote data are not published. FastChat, the original open Chatbot Arena code, is no longer maintained
+    and no longer runs the rebuilt site.
+  raw: platform:closed(hosted arena.ai app not published; full vote data private); source:partial(Arena-Rank,
+    the code that turns votes into the leaderboard rankings, is published; the arena.ai app that runs the
+    battles and the pipeline that prepares the votes are not); ranking-code:Arena-Rank Apache-2.0 (computes
+    the vote-based leaderboards on arena.ai; exported from Arena's own source, also on PyPI); legacy-code:FastChat
+    Apache-2.0 (the original Chatbot Arena code; unmaintained and no longer runs the rebuilt site, last
+    release Feb 2024); aux-OSS:Arena-Hard-Auto Apache-2.0 (automatic LLM eval, highest correlation to LMArena);
+    crowd-vote data released only in part
   sources:
-  - url: https://raw.githubusercontent.com/lm-sys/FastChat/main/README.md
-    shows: README says "FastChat powers Chatbot Arena" and "Currently, Chatbot Arena is powered by FastChat.
-      Here is how you can launch an instance of Chatbot Arena locally." Its news list records "a dataset
-      containing 33k conversations with human preferences" as the released vote data.
-    accessed: '2026-12-11'
+  - url: https://arena.ai/blog/arena-rank
+    shows: 'Arena''s post (18 Dec 2025, updated 21 Feb 2026): Arena-Rank "is the code that powers all of
+      the leaderboards on our site today", kept apart from the "upstream data pipeline logic"; the FastChat
+      repo, where "the code behind the leaderboards was open-sourced", "has not been maintained".'
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: fba2bace33da09a922bfb8f2f49463f958c7cecfdb77a98a07c04e758a09b694
+    content_sha256: 4e1a3866b51653f269cdf8c49517eecc1546bba0f1f205cf2df95c635826418b
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/Arena-OSS/arena-rank/main/README.md
+    shows: 'README headline: "Arena-Rank: The ranking methodology powering the Arena leaderboard."'
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: bfb8bbd76817f9fac16a5f9fab7866e34a760d787721b5e564766a119339a53d
+    establishes:
+    - source
+  - url: https://api.github.com/repos/Arena-OSS/arena-rank/pulls/25
+    shows: 'Pull request #25, opened by arena-rank-sync[bot] and merged on 2026-08-04: "Automated sync from
+      the upstream source of truth." and "This PR is generated by Copybara on every change to the package
+      source."'
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: 7c4a4401a51d4ca7aa0ea38bc297e4baae844e62575fdceccc0f7daa69ac61e6
+    establishes:
+    - source
+  - url: https://arena.ai/faq
+    shows: 'FAQ: "Your votes directly shape the model rankings through the" Bradley-Terry rating system,
+      which "is easily extended to take additional features into account" for style control; "We share a
+      portion of our anonymized voting data with the research community" but "don''t release full conversation
+      logs".'
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: 09474a5b8193a20972e9cec4db83208c81dc695553e658004e24703271593456
     establishes:
     - source
   - url: https://arena.ai/
     shows: 'Hosted platform titled "Arena AI: The Official AI Ranking & LLM Leaderboard" that invites visitors
       to compare and vote on models. Searched the body for open source, repository, self-host, license,
-      FastChat and github: none, so the page offers no repository or license for the ranking pipeline.'
-    accessed: '2026-12-11'
+      FastChat, Arena-Rank and github: none, so the page offers no repository or license for the app.'
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: 8b124a1253f07826d2f5b281bc17d7bcf6b08494f04768e2f30df9f245fce780
+    content_sha256: 1d4eded4f972e9eaa70badbea4a36aaee21db78d4d8071f3705bf47a066c5073
     establishes:
     - source
+  - url: https://api.github.com/repos/lmarena/arena-rank
+    shows: 'The lmarena/arena-rank address Arena''s post links resolves to repository metadata for "Arena-OSS/arena-rank",
+      described as "Source Code of Arena Leaderboard Methodology": spdx_id Apache-2.0, not archived, not
+      a fork.'
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: 6f25d930328b7ad31db9e64bf9df7ea9644a7619043e9649bd9f8fa8cec0a771
+  - url: https://raw.githubusercontent.com/Arena-OSS/arena-rank/main/LICENSE
+    shows: The LICENSE file is the Apache License, "Version 2.0, January 2004", so Arena-Rank is Apache-2.0.
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+  - url: https://pypi.org/pypi/arena-rank/json
+    shows: PyPI metadata for arena-rank lists "version":"0.1.1" as current, uploaded "upload_time":"2025-12-23T05:04:27",
+      with the summary "Ranking methodology powering the LMArena leaderboard."
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: 1796e74f9d035c4a56d9b3cb61c3091c60095fba6a8fc55d1062a1a6c13055f0
+  - url: https://api.github.com/orgs/Arena-OSS/repos?per_page=100
+    shows: 'Arena-OSS''s 13 public repositories include arena-rank ("Source Code of Arena Leaderboard Methodology"),
+      "Arena-Hard-Auto: An automatic LLM benchmark.", research code and forks; none is the arena.ai app
+      or its vote pipeline.'
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: c37563fa226639bdef0bf97b749634f9a9cfe15882af76cf0b7eca5e6c121810
+  - url: https://arena.ai/company/leaderboard-changelog
+    shows: 'Leaderboard changelog, May 12, 2026: "Votes collected from Battles in Direct now count toward
+      leaderboards", with two biases "corrected for them in the Bradley-Terry fit for the text, vision,
+      search, and document arenas" through the features "is_direct_battle and same_org_indicator".'
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: 11a8e1c0e5c8e0495a60675207bfccbb9474307f5880d18cfd6ebb612beb68f1
+  - url: https://arena.ai/blog/new-beta
+    shows: Arena's April 2025 post on the new platform describes "rebuilding our core platform" and calls
+      it "a full rebuild".
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: 544c0968041b4ce2d703bb7a4544661d2e5cb3e773ef96ae66b8acc6ab3d4d97
   - url: https://raw.githubusercontent.com/lm-sys/FastChat/main/pyproject.toml
     shows: 'pyproject.toml declares version = "0.2.36" and the classifier "License :: OSI Approved :: Apache
       Software License".'
-    accessed: '2026-11-16'
+    accessed: '2026-12-14'
     http_status: 200
     content_sha256: 413be30fdc6b5c94746acc86197c447c5ce75d240013e08d9aa57c1766196cbe
   - url: https://raw.githubusercontent.com/lm-sys/FastChat/main/LICENSE
     shows: The LICENSE file is the Apache License, "Version 2.0, January 2004", so the FastChat code is
       Apache-2.0.
-    accessed: '2026-11-16'
+    accessed: '2026-12-14'
     http_status: 200
     content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
   - url: https://pypi.org/pypi/fschat/json
-    shows: PyPI metadata for fschat lists "version":"0.2.36" as current and an upload of "upload_time":"2024-02-11T15:42:24",
+    shows: PyPI metadata for fschat ("An open platform for training, serving, and evaluating large language
+      model based chatbots.") lists "version":"0.2.36" as current and an upload of "upload_time":"2024-02-11T15:42:24",
       so the last package release is February 2024.
-    accessed: '2026-11-16'
+    accessed: '2026-12-14'
     http_status: 200
     content_sha256: 698855a3bf883f366c87b79008738d57723e3889d8df05601f358115e2bd8b35
   - url: https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/LICENSE
     shows: The LICENSE file is the Apache License, "Version 2.0, January 2004", so Arena-Hard-Auto is Apache-2.0.
-    accessed: '2026-11-16'
+    accessed: '2026-12-14'
     http_status: 200
     content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
   - url: https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/README.md
     shows: '"Arena-Hard-Auto is an automatic evaluation tool for instruction-tuned LLMs" with "the highest
       correlation and separability to LMArena (Chatbot Arena) among popular open-ended LLM benchmarks".'
-    accessed: '2026-11-16'
+    accessed: '2026-12-14'
     http_status: 200
     content_sha256: f0563c344399179df0fb7abbb2503762b0446584ace78039f1f792058e0ab0dc
 adoption:

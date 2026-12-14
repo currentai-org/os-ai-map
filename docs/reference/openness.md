@@ -771,7 +771,11 @@ maintainer then decided the three questions it left open:
 - **A project the vendor releases separately does not count** toward the product that runs it
   (R-2026-12-13-f). Graphiti, the graph framework inside Zep, does not make `zep` partial, and
   Flyte does not make `union` partial. The project is assessed as its own product, as
-  R-2026-11-12-i already held for `arcade`.
+  R-2026-11-12-i already held for `arcade`. Code that implements the product's own function is
+  a different case, even when it ships as its own package: Arena-Rank, which Arena publishes as
+  the code behind its leaderboards, keeps `chatbot-arena` partial in place of FastChat, which
+  Arena no longer maintains. A separate benchmark or reference implementation would not count
+  (R-2026-12-14-b).
 - **An app or extension on the user's machine counts when it does substantive work there**,
   such as running the agent, and not when it is a thin interface to a remote service
   (R-2026-12-13-g). Lumo's desktop app reads and edits local files, runs shell commands and calls
