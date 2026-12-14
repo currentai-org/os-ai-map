@@ -82,10 +82,11 @@ capability:
   score: 5
   basis: feature_matrix
   basis_detail: 'federated_learning feature matrix: federation reach (rungs in the category''s scoring_recipe.note)'
-  value: Provisioned server and client sites, with a dashboard; Kubernetes and Slurm job launchers; an Android and
-    iOS edge SDK; homomorphic encryption, differential privacy and confidential computing on AMD SEV-SNP and Intel
-    TDX, with CPU-only or NVIDIA confidential-GPU profiles; and federated LLM fine-tuning validated from 1.7B to 72B
-    parameters.
+  value: Provisioned server and client sites, with an optional dashboard; Kubernetes and Slurm job launchers; an
+    Android and iOS edge SDK; homomorphic encryption, differential privacy and, as a technical preview, confidential
+    computing on AMD SEV-SNP and Intel TDX (standalone confidential VMs and Confidential Containers; Azure accepts
+    SEV-SNP only), with CPU-only or NVIDIA confidential-GPU profiles; and federated LLM training validated from 1.7B to
+    72B parameters.
   confidence: high
   note: 'FLARE is the one product here that reaches all three settings at once: production sites with provisioned
     identities, HPC clusters through a Slurm launcher, and phones through a mobile SDK. It also publishes
@@ -94,8 +95,9 @@ capability:
   last_verified: '2026-12-14'
   sources:
   - url: https://nvflare.readthedocs.io/en/main/whats_new.html
-    shows: 'What''s new: "Training time and server memory across model sizes (1.7B-72B)", with "Elapsed time, 1.7B-72B
-      (measured, 1 FL round)" and "FedAvg server peak memory, 1.7B-72B (measured, 1 FL round)".'
+    shows: 'What''s new: "FedAvg has been validated for federated LLM training at scales up to 72 billion
+      parameters", with "Elapsed time, 1.7B-72B (measured, 1 FL round)", and a Slurm launcher "joining the
+      existing process, Docker, and Kubernetes launchers".'
     accessed: '2026-12-14'
     http_status: 200
     content_sha256: 2f492054a5828ad5992576932229a92fe4794983ecf011a59a363b36c30b79ff
@@ -117,9 +119,11 @@ capability:
     http_status: 200
     content_sha256: 603bf3956850051ff6e8f7aa3f9f3f039ae3bd329084cbd00294c4a7375e17fe
   - url: https://nvflare.readthedocs.io/en/main/user_guide/confidential_computing/getting_started.html
-    shows: 'Getting started with confidential computing: "The configuration supports AMD SEV-SNP and Intel
-      TDX targets for standalone CVM and CoCo deployments, with CPU-only or NVIDIA confidential-GPU profiles",
-      and "The Azure integration currently accepts AMD SEV-SNP".'
+    shows: 'Getting started with confidential computing: a technical preview where "configuration support
+      is not hardware acceptance for every platform, software revision, or workload"; "The configuration
+      supports AMD SEV-SNP and Intel TDX targets for standalone CVM and CoCo deployments, with CPU-only
+      or NVIDIA confidential-GPU profiles", and "The Azure integration currently accepts AMD SEV-SNP" with
+      gpu_tee: none.'
     accessed: '2026-12-14'
     http_status: 200
     content_sha256: 2b8310c5f407fa8962be2357f5b0146282596cb8c38030840ca27da4d74af311
@@ -134,3 +138,10 @@ capability:
     accessed: '2026-12-14'
     http_status: 200
     content_sha256: f8369d5f5bc3c09c53741326a787bab161d7a60649b4f86f8995a9a875b4cc77
+  - url: https://nvflare.readthedocs.io/en/main/user_guide/admin_guide/deployment/dashboard_ui.html
+    shows: 'Dashboard UI: "The NVFlare Dashboard is an optional addition to NVIDIA FLARE that helps the
+      project administrator to deploy a website to gather information about the sites and distribute startup
+      kits".'
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: b21bc8b416c259e50bf3a90718d2ca4b625ddaba60fa85377812983a58f6446b
