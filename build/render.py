@@ -292,6 +292,10 @@ def verdict_logic(DATA, LAYER_WEIGHTS):
         wa, wc = LAYER_WEIGHTS.get(cid, (0.5, 0.5))
         n = {"open": 0, "openish": 0, "closed": 0}
         for p in DATA["categories"][cid]["products"]:
+            # A product whose service has ended keeps its row as a retired record, but it is not
+            # counted in the openness mix or the verdict (R-2026-12-14-a).
+            if "ended" in p:
+                continue
             if standout_only:
                 ad = (p.get("adoption") or {}).get("level")
                 cap = (p.get("capability") or {}).get("score")
@@ -615,13 +619,19 @@ def helpers(C, DATA, F, OPEN, STRAPLINES, VERDICT, mix_counts, mo, vbucket,
         _osc = op.get("score")
         _adl = ad.get("level")
         _cpc = cap.get("score")
+        # A product whose service has ended stays listed, marked retired (R-2026-12-14-a).
+        _retired = (
+            f' <span style="font-family:{F["mono"]}; font-size:0.64rem; text-transform:uppercase; '
+            f'letter-spacing:0.04em; color:{C["ink_3"]};">retired</span>'
+            if "ended" in p else ""
+        )
         return (
             f'<tr data-open="{_ob}" data-type="{p.get("type","")}" '
             f'data-openness="{-1 if _osc is None else _osc}" '
             f'data-adopt="{-1 if _adl is None else _adl}" '
             f'data-cap="{-1 if _cpc is None else _cpc}" '
             f'style="border-bottom:1px solid {C["paper_2"]};">'
-            f'<td style="padding:8px 10px; font-family:{F["body"]}; font-size:0.86rem; color:{C["ink"]};">{_html.escape(str(_name))}</td>'
+            f'<td style="padding:8px 10px; font-family:{F["body"]}; font-size:0.86rem; color:{C["ink"]};">{_html.escape(str(_name))}{_retired}</td>'
             f'<td style="padding:8px 10px; font-family:{F["body"]}; font-size:0.78rem; color:{C["ink_3"]};">{p.get("org","") or ""}</td>'
             f'<td style="padding:8px 10px;">{openness_cell(op)}</td>'
             f'<td style="padding:8px 10px;">{axis_bars(ad, "level", C["adopt"])}</td>'
