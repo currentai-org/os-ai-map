@@ -96,6 +96,45 @@ The recorded level is part of the support for the same reason. The run confirmed
 measured; once a person re-bands the axis, that confirmation describes a band the score has left,
 and the date has to be earned again rather than inherited by the new level.
 
+## A match on part of what the record sums is not an agreement
+
+A route sums one artifact kind: the PyPI route sums the PyPI packages a product declares, and
+nothing on npm, crates.io or the Hub. A record whose figure sums PyPI and npm can therefore match
+the route's band while the route has read only part of what the record measured, and since a sum
+only grows as channels are added, the fuller figure may sit a band higher. That is a precise count
+from a partial channel, which R-2026-10-16-a calls undercoverage rather than confirmation; ezkl
+and supermemory were dated that way in #1217 before a review caught them. So a band match dates
+the axis only when the route sums every primary download channel the record sums, and is declined
+otherwise, with the route and the channels named.
+
+Which channels a record sums is read from structured data, never from its note. Two facts, and
+both are required:
+
+  * **the record read the channel's figure.** Its adoption `sources` cite that artifact's
+    download-count endpoint (`DOWNLOAD_COUNT_ENDPOINTS`: pypistats and pepy, the npm downloads
+    API, the crates.io API, a Hugging Face model or dataset record or listing, the Docker Hub
+    repository API). A citation of a counts endpoint is provenance for a figure the record used,
+    which is what the guide says those citations are for. A registry's project or metadata page
+    (`pypi.org/pypi/<name>/json`, `registry.npmjs.org`) is cited for identity at least as often
+    and is not read as a channel.
+  * **the product declares that artifact as a shipping channel.** A declared artifact without
+    `not_primary_channel` is the corpus's structured statement that the product ships through
+    it, and the only one the routing reads. A cited package the product does not declare is
+    invisible to every route, and the corpus cites such packages mostly to say they were left
+    out (a meta-package's core distribution, a legacy harness, a superseded Hub repository);
+    one declared `not_primary_channel` is left out of the route's sum by that declaration.
+
+Declarations alone would be the wrong half to read. A model product may declare its training
+corpus, and a package that fetches its checkpoints may declare the Hub repository beside it; the
+route sums neither with the winning kind by design, and a record banding on the one channel it
+cites is not short. The citation is what says which of the declared channels the figure covers.
+
+A channel of the route's own kind is covered when the snapshot observed it, because the route sums
+every observed primary artifact of its kind and abstains when one is missing. A channel of any
+other kind is never covered. One the snapshot holds no observation of is named as such: missing
+evidence goes to a person rather than being read as an empty channel. The rule only declines.
+It writes no date, moves no level and releases no hold.
+
 ## A hold is a person's, unless it says otherwise
 
 An axis held in `sources/verification_queue.yaml` is one a person parked with a question, and a
@@ -118,6 +157,7 @@ Usage:
     uv run python -m build.adoption_freshness                  # the queue, over the baseline
     uv run python -m build.adoption_freshness --live           # over the deployed current table
     uv run python -m build.adoption_freshness --queue queue.md # write the tier-change queue
+    uv run python -m build.adoption_freshness --declined d.md  # write every match it did not date
     uv run python -m build.adoption_freshness --live --apply   # write the dates it earned
     uv run python -m build.adoption_freshness --live --json-out read.json  # the same read, as JSON
 
@@ -134,13 +174,16 @@ import argparse
 import copy
 import datetime
 import json
-from collections.abc import Collection, Iterable, Mapping, Sequence
+import re
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import unquote
 
 import yaml
 
 from build import components
+from build.identity import fold_for_proposal
 from build.observation_snapshot import record_snapshot, snapshot_record
 from build.vocabulary import ended_products
 
@@ -194,6 +237,35 @@ DATING_STATUS = "SUCCESS"
 #: months ago satisfies every other check forever, and a stalled refresh reads as a healthy one
 #: because nothing about a stale table looks different from a fresh one that found no change.
 MAX_BINDING_AGE_DAYS = 14
+
+#: Where an adoption record reads a download figure, per artifact kind: the structured record of a
+#: channel its figure sums ("A match on part of what the record sums is not an agreement" above).
+#: Matched against the URL with its percent-escapes decoded; the captured groups, joined with `/`,
+#: are the artifact id, and a pattern with no group is a listing, which a record sums over every
+#: artifact of the kind it declares. Download counts only: a Homebrew install is its own
+#: instrument and is never added to one, and a registry's project or metadata page is cited for
+#: identity as often as for a figure.
+DOWNLOAD_COUNT_ENDPOINTS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("pypi", re.compile(r"^https?://pypistats\.org/(?:api/)?packages/([^/?#]+)", re.I)),
+    ("pypi", re.compile(r"^https?://(?:www\.)?pepy\.tech/projects?/([^/?#]+)", re.I)),
+    ("pypi", re.compile(r"^https?://api\.pepy\.tech/api/v\d+/projects/([^/?#]+)", re.I)),
+    ("npm", re.compile(
+        r"^https?://api\.npmjs\.org/downloads/(?:point|range)/[^/?#]+/((?:@[^/?#]+/)?[^/?#]+)", re.I)),
+    ("crates", re.compile(r"^https?://crates\.io/api/v1/crates/([^/?#]+)", re.I)),
+    ("huggingface_model", re.compile(r"^https?://huggingface\.co/api/models/([^/?#]+/[^/?#]+)", re.I)),
+    ("huggingface_model", re.compile(r"^https?://huggingface\.co/api/models/?(?:\?.*)?$", re.I)),
+    ("huggingface_dataset", re.compile(
+        r"^https?://huggingface\.co/api/datasets/([^/?#]+/[^/?#]+)", re.I)),
+    ("huggingface_dataset", re.compile(r"^https?://huggingface\.co/api/datasets/?(?:\?.*)?$", re.I)),
+    ("docker", re.compile(r"^https?://hub\.docker\.com/v2/repositories/([^/?#]+)/([^/?#]+)", re.I)),
+    ("docker", re.compile(
+        r"^https?://hub\.docker\.com/v2/namespaces/([^/?#]+)/repositories/([^/?#]+)", re.I)),
+)
+#: The artifact kinds a record can sum a download count over. A band match is checked for channel
+#: coverage only when its route sums one of these; a stars or install route sums its own unit.
+DOWNLOAD_KINDS = frozenset(kind for kind, _ in DOWNLOAD_COUNT_ENDPOINTS)
+#: The ruling a partial-channel match is declined under, named in every such decline.
+UNDERCOVERAGE_RULING = "R-2026-10-16-a"
 
 BAND_MATCH = "band_match"
 TIER_CHANGE = "tier_change"
@@ -355,6 +427,23 @@ def render_queue(entries: Sequence[Mapping]) -> str:
     return "\n".join(lines)
 
 
+def render_declined(declined: Sequence[str], unbound: Sequence[str] = ()) -> str:
+    """Every match the run did not date, one line each with its reason.
+
+    Named rather than counted, so the re-dating PR shows which agreements were withheld and why
+    as well as which dates moved. An unbound read declines every match for the one reason the
+    `source run` line already gives, so those lines are summarized and the rest still listed.
+    """
+    if not declined:
+        return "none: every match was dated or already carried the date it earned"
+    lines = list(declined)
+    if unbound:
+        kept = [line for line in lines if unbound[0] not in line]
+        if len(kept) < len(lines):
+            lines = [f"{len(lines) - len(kept)} match(es) not dated because {unbound[0]}"] + kept
+    return "\n".join(lines)
+
+
 def _as_date(value: object) -> str | None:
     """An observation timestamp as an ISO date string."""
     if value is None:
@@ -499,11 +588,145 @@ def drop_hand_dated(text: str, slugs: Iterable[str]) -> str:
     )
 
 
+#: A download channel: an artifact kind and the artifact's declared id, or `None` for every
+#: artifact of the kind the product declares (what a Hugging Face listing sums over).
+Channel = tuple[str, str | None]
+
+
+def cited_download_channels(url: object) -> list[Channel]:
+    """The download channels one cited URL reads a figure from, as cited, or an empty list.
+
+    One URL is usually one channel. The npm point and range APIs take a comma-separated list of
+    unscoped packages, so one citation can name several.
+    """
+    if not isinstance(url, str):
+        return []
+    decoded = unquote(url.strip())
+    for kind, pattern in DOWNLOAD_COUNT_ENDPOINTS:
+        match = pattern.match(decoded)
+        if match is None:
+            continue
+        ident = "/".join(group for group in match.groups() if group)
+        if not ident:
+            return [(kind, None)]
+        names = ident.split(",") if kind == "npm" else [ident]
+        return [(kind, name) for name in names if name]
+    return []
+
+
+def summed_channels(slug: str, block: Mapping, product: Mapping | None) -> list[Channel]:
+    """The primary download channels this adoption record sums, in citation order.
+
+    A channel counts when the record cites its download-count endpoint AND the product declares
+    the artifact without `not_primary_channel`; the module docstring says why both. A listing
+    counts as its kind when the product declares a primary artifact of that kind. Ids come back
+    in the product's declared spelling, so a decline names the artifact the way the product file
+    does.
+    """
+    if not product:
+        return []
+    from build.serialize_registry import product_artifact_rows
+
+    declared: dict[tuple[str, str], str] = {}
+    for artifact in product_artifact_rows(slug, dict(product))[0]:
+        if artifact["not_primary_channel"]:
+            continue
+        kind, ident = artifact["artifact_kind"], artifact["artifact_id"]
+        declared[(kind, fold_for_proposal(kind, ident))] = ident
+    declared_kinds = {kind for kind, _ in declared}
+    out: list[Channel] = []
+    for source in block.get("sources") or []:
+        if not isinstance(source, Mapping):
+            continue
+        for kind, ident in cited_download_channels(source.get("url")):
+            if ident is None:
+                channel: Channel | None = (kind, None) if kind in declared_kinds else None
+            else:
+                spelled = declared.get((kind, fold_for_proposal(kind, ident)))
+                channel = (kind, spelled) if spelled is not None else None
+            if channel is not None and channel not in out:
+                out.append(channel)
+    return out
+
+
+def observed_artifacts(observations: Iterable[Mapping]) -> dict[str, set[tuple[str, str, str]]]:
+    """slug -> every `(artifact_kind, metric_type, folded id)` the snapshot observed for it."""
+    out: dict[str, set[tuple[str, str, str]]] = {}
+    for obs in observations:
+        kind = obs["artifact_kind"]
+        out.setdefault(obs["product_slug"], set()).add(
+            (kind, obs["metric_type"], fold_for_proposal(kind, str(obs["artifact_id"])))
+        )
+    return out
+
+
+def _was_observed(
+    seen: set[tuple[str, str, str]] | None, channel: Channel, metric: str | None = None
+) -> bool | None:
+    """Did the snapshot observe this channel (on `metric`, when given)? `None` when unknown."""
+    if seen is None:
+        return None
+    kind, ident = channel
+    folded = None if ident is None else fold_for_proposal(kind, ident)
+    return any(
+        k == kind and (metric is None or m == metric) and (folded is None or i == folded)
+        for k, m, i in seen
+    )
+
+
+def _channel_label(channel: Channel) -> str:
+    kind, ident = channel
+    return f"{kind} {ident}" if ident is not None else f"the {kind} artifacts it declares (a listing)"
+
+
+def coverage_problem(
+    route: Mapping | None,
+    channels: Iterable[Channel],
+    seen: set[tuple[str, str, str]] | None = None,
+) -> str | None:
+    """Why the winning route does not sum every channel in `channels`, or `None` if it does.
+
+    `route` is the compiled route the reconciliation row names, and `channels` is what the record
+    sums (`summed_channels`). The check applies only to a route that sums a download count; a
+    stars or install route sums its own unit, and the record's download citations there are
+    context. `seen` is what the snapshot observed for this product; `None` means the caller has
+    no observations, in which case a channel of the route's kind is taken as summed (the
+    reconciliation abstains when one is missing) and a channel of another kind is still not.
+    """
+    if not route or route.get("artifact_kind") not in DOWNLOAD_KINDS:
+        return None
+    uncovered: list[str] = []
+    for channel in channels:
+        same_kind = channel[0] == route["artifact_kind"]
+        observed = _was_observed(seen, channel, route.get("metric_type") if same_kind else None)
+        if same_kind and observed is not False:
+            continue
+        uncovered.append(
+            _channel_label(channel)
+            + (" (this snapshot holds no observation of it)" if observed is False else "")
+        )
+    if not uncovered:
+        return None
+    return (
+        f"route {route['route_id']} does not sum {' or '.join(uncovered)}, which the record sums. "
+        f"A precise count from a partial channel is undercoverage ({UNDERCOVERAGE_RULING}), so "
+        f"the match is not dated"
+    )
+
+
+def _product_record(root: Path, slug: str) -> dict | None:
+    path = root / "sources" / "products" / f"{slug}.yaml"
+    return (yaml.safe_load(path.read_text()) or {}) if path.exists() else None
+
+
 def plan(
     rows: Iterable[Mapping],
     binding: Mapping | None = None,
     root: Path | None = None,
     now: "datetime.datetime | None" = None,
+    *,
+    observations: Iterable[Mapping] | None = None,
+    routes: Mapping[str, Mapping] | None = None,
 ) -> tuple[list[Change], list[str]]:
     """The dates this run earns, and a line for every match it declined to date.
 
@@ -513,6 +736,11 @@ def plan(
     overwrite; and a match from a read with no run behind it is a comparison, never a
     confirmation. The last of those declines EVERY match at once, so it is reported once per
     product rather than as a silent empty plan.
+
+    A match whose route does not sum every primary download channel the record sums is declined
+    too (`coverage_problem`). `observations` are the rows the reconciliation was built from, so a
+    channel the snapshot never observed is named as such; `routes` maps each route id to its
+    compiled route, and is compiled from `root` when a record first needs it.
     """
     base = root or ROOT
     changes: list[Change] = []
@@ -520,6 +748,8 @@ def plan(
     unbound = binding_problems(binding, now)
     holds = adoption_holds(base)
     ended = ended_products(base)
+    seen = None if observations is None else observed_artifacts(observations)
+    route_of: Callable[[str], Mapping | None] = _route_lookup(routes, base)
     for row in rows:
         if verdict(row) != BAND_MATCH:
             continue
@@ -560,6 +790,13 @@ def plan(
                 f"verification queue (since {hold.get('since')}) for a question a measurement "
                 f"does not settle, so nothing is dated"
             )
+            continue
+        channels = summed_channels(slug, block, _product_record(base, slug))
+        problem = coverage_problem(
+            route_of(row["route_id"]), channels, None if seen is None else seen.get(slug, set())
+        ) if channels else None
+        if problem:
+            declined.append(f"{slug}: {problem}")
             continue
         if _already_supported(block, derived):
             continue
@@ -779,9 +1016,35 @@ def known_route_ids(root: Path | None = None) -> set[str]:
     measured anything — the commonest way for that to be true is a hand edit. Compiling reads the
     routing source, so gates call this once and pass the result down rather than per product.
     """
+    return set(compiled_routes(root))
+
+
+def compiled_routes(root: Path | None = None) -> dict[str, dict]:
+    """route id -> the compiled adoption route, as the routing tables build it.
+
+    The planner reads a route's artifact kind and metric from here to ask which channels a band
+    match summed. Compiling reads the routing source, so a caller compiles once per run.
+    """
     from build.adoption_measurements import all_routes, load_inputs
 
-    return {route["route_id"] for route in all_routes(load_inputs(root or ROOT)[0])}
+    return {route["route_id"]: route for route in all_routes(load_inputs(root or ROOT)[0])}
+
+
+def _route_lookup(routes: Mapping[str, Mapping] | None, root: Path) -> Callable[[str], Mapping | None]:
+    """A route-id lookup over `routes`, or over the routes compiled from `root` on first use.
+
+    Lazy so that a run whose records sum no download channel never compiles the routing tables,
+    and a test corpus without them can still plan.
+    """
+    table: dict[str, Mapping] | None = None if routes is None else dict(routes)
+
+    def lookup(route_id: str) -> Mapping | None:
+        nonlocal table
+        if table is None:
+            table = compiled_routes(root)
+        return table.get(route_id)
+
+    return lookup
 
 
 # --- the CLI ---------------------------------------------------------------------
@@ -839,6 +1102,8 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
                         help="write the derived dates into sources/scores/")
     parser.add_argument("--queue", type=Path, default=None,
                         help="write the tier-change queue to this file")
+    parser.add_argument("--declined", type=Path, default=None,
+                        help="write every match the run did not date, with the reason, to this file")
     parser.add_argument("--json", action="store_true", help="emit the queue as JSON")
     parser.add_argument("--json-out", type=Path, default=None,
                         help="also write the JSON document to this file, from the same read; "
@@ -851,11 +1116,12 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     rows, observations, binding = _reconciliation_rows(args.live, args.allow_dirty)
     snapshot = snapshot_record(observations)
     entries = queue(rows, ended_products(base))
-    changes, declined = plan(rows, binding, root=base)
+    changes, declined = plan(rows, binding, root=base, observations=observations)
     unbound = binding_problems(binding)
 
     document = json.dumps({"snapshot": snapshot, "binding": binding, "queue": entries,
-                           "dates": [c.__dict__ for c in changes], "rows": rows},
+                           "dates": [c.__dict__ for c in changes], "declined": declined,
+                           "rows": rows},
                           indent=2, default=str)
     if args.json_out:
         args.json_out.write_text(document + "\n")
@@ -884,9 +1150,14 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     print()
     print("tier-change queue")
     print(render_queue(entries))
+    print()
+    print("matches not dated")
+    print(render_declined(declined, unbound))
 
     if args.queue:
         args.queue.write_text(render_queue(entries) + "\n")
+    if args.declined:
+        args.declined.write_text(render_declined(declined, unbound) + "\n")
     if args.apply and unbound:
         # Not an error. The comparison is worth running unbound — it is what produces the queue —
         # and a read that cannot name its run has simply not earned a date this week.

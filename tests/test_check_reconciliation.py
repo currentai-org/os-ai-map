@@ -339,7 +339,7 @@ def test_the_freshness_json_out_carries_the_rows_of_the_same_read(tmp_path, monk
     monkeypatch.setattr(af, "snapshot_record", lambda obs: {
         "observation_snapshot_id": "a" * 64, "observed_from": "2026-10-01",
         "observed_to": "2026-10-01", "row_count": 0})
-    monkeypatch.setattr(af, "plan", lambda rows, binding, root=None: ([], []))
+    monkeypatch.setattr(af, "plan", lambda rows, binding, root=None, **_: ([], []))
     out = tmp_path / "read.json"
     assert af.main(["--json-out", str(out)], root=tmp_path) == 0
     doc = json.loads(out.read_text())

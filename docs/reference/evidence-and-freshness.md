@@ -864,6 +864,43 @@ Three things that date is not.
    finding is that the recorded instrument and the applicable route disagree about what to
    measure, and that repair is not a re-banding.
 
+**A match on part of what the record sums is not an agreement.** A route sums one artifact kind:
+the PyPI route reads the PyPI packages a product declares and nothing on npm, crates.io or the
+Hub. A record whose figure sums PyPI and npm can match the PyPI route's band while the route read
+only part of it, and because a sum only grows as channels are added, the fuller figure may sit a
+band higher: ezkl's PyPI figure alone is level 1, and with its npm package it is level 2. That is
+a precise count from a partial channel, which is undercoverage (R-2026-10-16-a). So a band match
+dates the axis only when the route sums every primary download channel the record sums.
+Otherwise the run declines it, names the route and each channel it does not sum, and leaves the
+stored date where it is.
+
+Which channels a record sums is read from structured data, never from its note, and it takes two
+facts:
+
+* **The record read the channel's figure.** Its adoption `sources` cite that artifact's
+  download-count endpoint: pypistats or pepy, the npm downloads API, the crates.io API, a Hugging
+  Face model or dataset record or listing, or the Docker Hub repository API. A registry's project
+  or metadata page is cited for identity at least as often, and is not read as a channel.
+* **The product declares the artifact as a shipping channel**, without `not_primary_channel`. A
+  cited package the product does not declare is invisible to every route, and the corpus cites
+  such packages mostly to say they were left out.
+
+Declarations alone would be the wrong half to read: a model can declare its training corpus, and
+a package that fetches its checkpoints can declare the Hub repository beside it, and a record that
+bands on the one channel it cites is not short. A channel of the route's own kind counts as summed
+when the snapshot observed it. A channel of another kind never does, and one the snapshot holds no
+observation of is named as such, because missing evidence goes to a person rather than being read
+as an empty channel. The check only declines. It writes no date, moves no level and releases no
+hold.
+
+A record that cites a declared channel only to say the channel is not in its figure is declined
+too, since a structured reading cannot tell that from a sum. That is a question for a curation
+pass rather than a defect in the check: a channel the product ships through belongs in the sum
+(R-2026-10-16-a), and the structured way to say a declared artifact is not one is
+`not_primary_channel` (`adoption.md`, "Saying so on the artifact"). `build/adoption_freshness.py`
+holds the endpoint table, and every declined match is listed with its reason in the weekly run's
+summary and in its re-dating PR.
+
 **A snapshot id has to resolve to a date.** The observation snapshot is content-addressed: the
 id is a hash of the observations themselves and carries no calendar information at all, so a
 score file recording one would be unauditable on its own. `sources/snapshots/observation_snapshots.yaml`

@@ -460,6 +460,9 @@ a pass applies them.
   and is not moved down to match the route's present limit. `openclip` and `colpali` (a family
   under-declared) and `ag-ui` (PyPI and npm, where the route takes PyPI alone) are the cases
   (R-2026-10-16-a). An `ag-ui` row on the tier-change queue is that limit showing, not a re-band.
+  The same limit cannot earn a date either: where the route's band matches but it sums only some
+  of the channels the record sums, the weekly reconciliation declines to date the axis and names
+  the channels it did not sum.
 - **Family membership is an identity question, never a download threshold.** Declare every
   canonical first-party checkpoint of the scored family, in every format its publisher ships it
   in, however few downloads it draws today; a checkpoint left out because it was small is never
@@ -525,8 +528,9 @@ observation, never a score.** Only a person sets `level`, and only per
 What a measurement may write is the axis's DATE. Where the route re-measures the band a person
 recorded, `adoption.last_verified` takes the date of the observation behind that measurement;
 where it measures a different band, the product is queued for a person rather than re-scored, and
-its date does not move. `evidence-and-freshness.md`, under "How an adoption date is earned", owns
-that rule and `build/adoption_freshness.py` implements it.
+its date does not move. A matching band dates nothing where the route sums only some of the
+download channels the record sums. `evidence-and-freshness.md`, under "How an adoption date is
+earned", owns that rule and `build/adoption_freshness.py` implements it.
 
 ### Partial coverage abstains
 
