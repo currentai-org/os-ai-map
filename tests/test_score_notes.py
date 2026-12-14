@@ -111,10 +111,10 @@ def test_the_known_backlog_has_not_silently_grown_stale(sources):
 
 # ── The note is not the verification log ────────────────────────────────────────────────────
 
-# The leading \b keeps a quoted identifier from tripping the check: NVIDIA's claims schema
-# names claims like "x-nvidia-gpu-attestation-report-signature-verified", which contains
-# "re-verified" but narrates nothing.
-VERIFICATION_PROSE = re.compile(r"\b(?:Re-read|Re-checked|Re-fetched|Re-verified)", re.I)
+# The lookbehind refuses a match where "re" ends a longer word: NVIDIA's claims schema names
+# claims like "x-nvidia-gpu-attestation-report-signature-verified", which contains "re-verified"
+# but narrates nothing. Unlike \b it treats "_" as a boundary, so underscore emphasis is still caught.
+VERIFICATION_PROSE = re.compile(r"(?<![^\W_])(?:Re-read|Re-checked|Re-fetched|Re-verified)", re.I)
 
 
 @pytest.mark.parametrize(
@@ -124,6 +124,8 @@ VERIFICATION_PROSE = re.compile(r"\b(?:Re-read|Re-checked|Re-fetched|Re-verified
         ("Re-reading the page confirms the license.", True),
         ("re-checked against the release notes", True),
         ("(Re-verified 2026-07-01)", True),
+        ("_Re-read 2026-08-13_", True),
+        ("pre-read", False),
         ('the GPU claims include "x-nvidia-gpu-attestation-report-signature-verified"', False),
         ('"x-nvidia-gpu-driver-rim-signature-verified" and "GPU driver version"', False),
     ],
