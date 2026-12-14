@@ -111,7 +111,26 @@ def test_the_known_backlog_has_not_silently_grown_stale(sources):
 
 # ── The note is not the verification log ────────────────────────────────────────────────────
 
-VERIFICATION_PROSE = re.compile(r"Re-read|Re-checked|Re-fetched|Re-verified", re.I)
+# The leading \b keeps a quoted identifier from tripping the check: NVIDIA's claims schema
+# names claims like "x-nvidia-gpu-attestation-report-signature-verified", which contains
+# "re-verified" but narrates nothing.
+VERIFICATION_PROSE = re.compile(r"\b(?:Re-read|Re-checked|Re-fetched|Re-verified)", re.I)
+
+
+@pytest.mark.parametrize(
+    ("text", "is_log"),
+    [
+        ("Re-read 2026-08-13 - the source still says X. No change.", True),
+        ("Re-reading the page confirms the license.", True),
+        ("re-checked against the release notes", True),
+        ("(Re-verified 2026-07-01)", True),
+        ('the GPU claims include "x-nvidia-gpu-attestation-report-signature-verified"', False),
+        ('"x-nvidia-gpu-driver-rim-signature-verified" and "GPU driver version"', False),
+    ],
+)
+def test_verification_prose_pattern(text, is_log):
+    """The pattern catches the re-read narration and nothing that merely contains its letters."""
+    assert bool(VERIFICATION_PROSE.search(text)) is is_log
 
 
 def _prose_fields(score: dict):
