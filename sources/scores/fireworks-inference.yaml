@@ -12,25 +12,38 @@ openness:
         value: proprietary
         detail: FireAttention kernels
       access:
-        value: managed-cloud-API-only
+        value: managed-cloud-API-or-contracted-deployment
+        detail: Serverless/on-demand API plus a preview 'Fireworks Sovereign' tier (Enterprise, by contract)
+          running Fireworks-managed inference on GPUs in the customer's own cloud account or data center;
+          no self-host or source release
   confidence: high
-  note: A proprietary inference engine built on Fireworks' own FireAttention kernels and offered only as
-    a managed cloud service. The fireworks.ai homepage carries no self-host, on-premises, VPC or BYOC option
-    and no repository link anywhere on the page, and no LICENSE or license grant is published for the engine,
-    so there is no source to run yourself and nothing to license.
-  last_verified: '2026-09-23'
-  raw: engine:proprietary(FireAttention kernels);source:closed;access:managed-cloud-API-only;license:Proprietary
+  note: A proprietary inference engine built on Fireworks' own FireAttention kernels, offered as a managed
+    cloud API and, in preview, as a contracted "Fireworks Sovereign" tier that runs Fireworks-managed inference
+    on GPUs in the customer's own cloud account or data center. No LICENSE or license grant is published
+    for the engine either way, so there is no source to run yourself and nothing to license.
+  last_verified: '2026-12-14'
+  raw: source:closed;license:Proprietary;engine:proprietary(FireAttention kernels);access:managed-cloud-API-or-contracted-deployment(Serverless/on-demand
+    API plus a preview 'Fireworks Sovereign' tier (Enterprise, by contract) running Fireworks-managed inference
+    on GPUs in the customer's own cloud account or data center; no self-host or source release)
   sources:
   - url: https://fireworks.ai/
-    shows: the site markets Fireworks purely as a hosted API/pricing product (serverless and on-demand tiers,
-      /pricing links); no self-host, on-prem, VPC, BYOC, or GitHub/source-repo link appears anywhere on
-      the page
-    accessed: '2026-09-23'
+    shows: 'Homepage now reads "Your cloud or ours" and the pricing page adds a "Fireworks Sovereign" tier:
+      "Fireworks-managed inference on GPUs in your cloud account or data center", priced "by contract" and
+      "available in preview to Enterprise customers". No self-host or source-repo link for the engine itself
+      appears on either page.'
+    accessed: '2026-12-14'
     establishes:
     - source
     - license
     http_status: 200
-    content_sha256: c5c7a1a7938461839ce65ba9ed20dc4577076d1daf46423edd785d0ac9c911a4
+    content_sha256: 9c3f5f36beed02f864c7d99c18250205811d0e665aa55d9dd3b51c8c13c54cb8
+  - url: https://fireworks.ai/pricing
+    shows: 'Pricing page adds a "Fireworks Sovereign" tier: "Fireworks-managed inference on GPUs in your
+      cloud account or data center", an FAQ stating it is priced "by contract" and "available in preview
+      to Enterprise customers"; no self-host or source-repo link for the engine appears.'
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: 59ede4271b16276eab7b491a46d7f7d201e47af6b93408e9c521d7f19015befd
 adoption:
   level: 4
   signal_type: reported_traction
