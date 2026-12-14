@@ -437,6 +437,16 @@ held:
         and evalplus/mbppplus, which are not declared. Settling it needs those two datasets declared (update-product)
         so the dataset route reads them, after which the band is compared again.
       since: '2026-10-07'
+  ezkl:
+    adoption:
+      because: The record's note counts the Python package, its GPU build and the JavaScript engine on npm
+        (@ezkljs/engine, which the product declares), but the scheduled reconciliation's route reads PyPI ezkl
+        alone (6,251 over 30 days in the 2026-12-14 snapshot, level 1). The same snapshot holds @ezkljs/engine
+        at 4,920 on npm (5,074 for the month to 2026-12-12), and the two sum to 11,171, which is level 2. A
+        precise count from a partial channel is undercoverage (R-2026-10-16-a), so the route's level cannot
+        date the axis. Settled by an update-product pass that reads every channel the record sums and re-bands
+        the axis, after which a route summing the same channels can date it.
+      since: '2026-12-14'
   faiss:
     capability:
       because: "The capability text asserts that Faiss has no persistence service, filtering layer or serving surface, but Faiss ships index serialization and ID-selector filtered search, and no source states a search method for the negative. Settling it needs wording limited to what the README and faiss.ai show, or a cited search."
@@ -1101,14 +1111,6 @@ held:
         PDF URL tried returned 404. Components schematics, datasheets, retail, form_factor, and the closed-toolchain
         license claim have no establishing source in this run.'
       since: '2026-09-29'
-  nvidia-run-ai:
-    adoption:
-      because: The initial level was set on 2026-12-12 from a hand-read GitHub star count for the newly
-        declared dsx-ai-factory/run-ai repository, which sets a level but earns no date. The axis waits for
-        the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the
-        axis and releases this hold.
-      since: '2026-12-12'
-      settled_by: scheduled_reconciliation
   nxp-imx-8m-plus:
     adoption:
       because: The recorded band (level 4, broad, reported_traction) rests on one partner's availability
@@ -1647,6 +1649,15 @@ held:
         measures the same level. That run's re-dating PR dates the axis and releases this hold.
       since: '2026-11-12'
       settled_by: scheduled_reconciliation
+  supermemory:
+    adoption:
+      because: The record sums monthly downloads of the supermemory SDKs on npm and PyPI (820,440 and 153,138 when
+        it was set), but the scheduled reconciliation has no npm observation for it and its route reads PyPI
+        alone (229,879 over 30 days in the 2026-12-14 snapshot, level 3). npm alone counted 1,100,094 downloads
+        for the month to 2026-12-12, which is level 4 by itself. A precise count from a partial channel is
+        undercoverage (R-2026-10-16-a), so the route's level cannot date the axis. Settled by collecting the npm
+        channel and an update-product pass that re-bands the axis on both channels.
+      since: '2026-12-14'
   surfsense:
     capability:
       because: SurfSense 2.0 is a rebuild as an offline desktop app; the fresh README lists no connectors,
@@ -1788,13 +1799,6 @@ held:
         bears on the recorded self-host value. Whether a vendor-run VPC deployment counts as self-hosting
         is a curation call; the score stays 1 either way.
       since: '2026-09-29'
-  x-vla:
-    adoption:
-      because: The initial level was set on 2026-11-12 from a hand-read count of Hugging Face downloads of the six declared X-VLA checkpoints,
-        which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures
-        the same level. That run's re-dating PR dates the axis and releases this hold.
-      since: '2026-11-12'
-      settled_by: scheduled_reconciliation
   xinference:
     adoption:
       because: Promoted from the registry on 2026-11-12. The level combines a lifetime average of Docker Hub pulls of
