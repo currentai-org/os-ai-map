@@ -5462,30 +5462,31 @@ rulings:
     by: ccerv1
     venue: session
     refs: [patronus-evaluation-platform, mosaic-ai-model-training, evaluation_code, finetuning_code,
-      R-2026-11-08-k, "#775", "#807"]
+      R-2026-11-08-k, "#775", "#807", "#1213"]
     question: >-
       What happens to a product whose service has ended and that no genuine successor replaced?
-      `docs/reference/identity.md` left a passed `end_of_life` date to a maintainer, and the review
-      ruling on #807 settled it for mosaic-ai-model-training only, accepting a past-dated record on
-      the finetuning_code roster as a record of what the category offered and not as a general
-      policy. Patronus Evaluation Platform raised it again: its documentation says the platform is
-      retired, with no day given.
-    ruling: >-
-      Retired products without successors keep their product record with a past-dated end of life.
-      Preserve its identity, historical scores, evidence and observations. Exclude it from current
-      category-stage and gap calculations, active product counts and routine verification queues.
-      Keep it discoverable as a retired product. Do not create an alias unless a genuine successor
-      exists. For Patronus, use December 13, 2026 only if that is the documented termination date.
-      Otherwise, distinguish the actual termination date from the date we confirmed its retirement.
-      This is a general lifecycle rule, not a Patronus-specific exception. From
-      the #807 ruling, a page's last-updated date that is its only date bounds the ending from above
-      and is never recorded as the day the service stopped; mosaic-ai-model-training is recorded
-      under this rule with that bound.
+      `docs/reference/identity.md` left a passed `end_of_life` date to a maintainer. The review
+      ruling on #807 (Option A) settled it for mosaic-ai-model-training only: it recorded the
+      Databricks page's last-updated date, 2026-09-11, in `end_of_life.date`, called that date an
+      upper bound only in `shows`, and accepted the past-dated record on the finetuning_code roster
+      for that record alone, not as a general policy. Patronus Evaluation Platform raised the
+      question again: its documentation says the platform is retired and gives no day. This ruling
+      replaces the #807 outcome: Mosaic's 2026-09-11 becomes `end_of_life.on_or_before`, and no
+      undocumented day is recorded as `date`.
+    ruling: |-
+      Retain the product record with a past-dated end_of_life.
+      * Preserve its identity, historical scores, evidence and observations.
+      * Exclude it from current category-stage and gap calculations, active product counts and routine verification queues.
+      * Keep it discoverable as a retired product.
+      * Do not create an alias unless a genuine successor exists.
+      For Patronus, use December 13, 2026 only if that is the documented termination date. Otherwise, distinguish the actual termination date from the date we confirmed its retirement.
+      This should be a general lifecycle rule, not a Patronus-specific exception.
     reasoning: >-
-      This is a lifecycle policy. It does not change the openness rubric.
+      Neither case warrants another change to the openness rubric. The first establishes a lifecycle
+      policy; the second applies an existing openness rule.
     status: in-force
     executor: agent
     lands_in: [docs/reference/identity.md, docs/workflows/update-product.md,
       docs/reference/gap-analysis.md, docs/reference/evidence-and-freshness.md,
       docs/schemas/product.schema.json]
-    applied_in: []
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1213"]

@@ -64,6 +64,13 @@ def test_ended_products_are_flagged_and_left_out_of_the_active_counts(built):
         if r["ended"]:
             assert r["ended_confirmed"].isoformat() == s["ended"]["confirmed"]["date"]
             assert r["ended_source"] == s["ended"]["confirmed"]["source"]
+            # Either bound may be missing (a lower bound alone is a whole record); each column
+            # carries exactly what the payload's `termination` window does.
+            window = s["ended"]["termination"]
+            for column, key in (("end_of_life_after", "after"),
+                                ("end_of_life_on_or_before", "on_or_before")):
+                got = r[column].isoformat() if r[column] else None
+                assert got == window.get(key), (r["slug"], column)
         else:
             assert r["ended_confirmed"] is None and r["ended_source"] is None
     for r in tables["categories"].to_pylist():

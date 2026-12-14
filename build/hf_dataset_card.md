@@ -138,6 +138,11 @@ at, and the `payload_commit` that wrote the build output, which can be earlier t
 output still carries the previous version number, because the release commit itself does not
 trigger a rebuild. The manifest records that, and the content is verified the same way.
 
+In `category_history`, `product_count` counts every product the category listed in that release,
+while `leading_count` and `mature_count` count active products only: a product whose service has
+ended is left out of them, as the stage leaves it out. A release whose build output carries no
+`ended` key has no ended products, so its counts cover every row.
+
 These are snapshots of what each release contained, not of when the live site showed it. The
 site is published in a separate step that leaves no record in the repository.
 

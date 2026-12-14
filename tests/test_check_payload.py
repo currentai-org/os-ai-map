@@ -210,6 +210,12 @@ def test_passes_a_well_formed_ended_row():
     check(_ended())
 
 
+def test_passes_an_ended_row_bounded_only_from_below():
+    p = _ended()
+    del p["categories"]["c"]["products"][0]["ended"]["termination"]["on_or_before"]
+    check(p)
+
+
 def test_an_ended_row_needs_both_dates_kept_apart():
     for part in ("termination", "confirmed"):
         p = _ended(); del p["categories"]["c"]["products"][0]["ended"][part]

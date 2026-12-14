@@ -300,7 +300,8 @@ does not reach it: `build/check_freshness.py` leaves it out of the window and na
 `build/sweep_status.py` counts it as neither pending nor done, `build/reverify.py` plans no read of
 it, `build/source_claims.py` exports no claims for the platform producer to check, the proposals
 bridge rejects a redate for it, `build/adoption_freshness.py` neither dates it nor queues a tier
-change, and `build/review_queue.py` shows none of its closed holds. The ending itself is a
+change, the Phase 4 adoption gate (`build/check_reconciliation.py`) names it without judging it,
+and `build/review_queue.py` shows none of its closed holds. The ending itself is a
 curator's declaration with its own evidence; a passed `end_of_life.date` alone changes none of
 this.
 

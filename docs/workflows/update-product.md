@@ -109,13 +109,13 @@ product is not a successor; a genuine one is the retirement alias below instead.
    day, write `date`. If not, write `after` (the latest day the service is known to have still
    been offered) and/or `on_or_before` (the earliest day it is known to have stopped), and leave
    `date` out. The day you read the notice is the confirmation, not the ending: never write it
-   into `date`.
+   into `date`, and do not repeat it as `on_or_before`, since `ended.confirmed` already bounds the
+   ending there.
 3. **Write the record** in `sources/products/<slug>.yaml`, through `build.components`
    (`add_document_field`, or `set_document_field` when the product already declares an end date):
    ```yaml
    end_of_life:
      after: '2026-09-17'          # or `date`, when a source documents the day
-     on_or_before: '2026-12-13'
      source: https://pypi.org/pypi/patronus/json   # what fixes the day or the bounds
      shows: what that page says, quoted, and what each bound rests on
      accessed: '2026-12-14'
@@ -127,8 +127,7 @@ product is not a successor; a genuine one is the retirement alias below instead.
    ```
 4. **Close its holds.** Every hold the product has in `sources/verification_queue.yaml` gets
    `settled_by: product_ended` and a reason saying the service ended and the axis stands as it
-   was. Leave dated axes alone. Do not date an undated one either: an ended product is not
-   re-verified.
+   was. Leave dated axes alone.
 5. **Put the prose in the past tense** through `build.prose_edit description`: the product is
    still shown, and its description should not read as a live offering.
 6. **Report the stage.** Leaving the stage can move a category. Run

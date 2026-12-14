@@ -186,9 +186,10 @@ rubric.
   routine verification, which is the oldest-first re-verification batch and the capability
   worklist (`build/reverify.py`), the claims exported for the platform freshness producer
   (`build/source_claims.py`), redate proposals (`build/proposals.py`), the adoption
-  reconciliation's dates and tier-change queue (`build/adoption_freshness.py`), the freshness
-  window (`build/check_freshness.py`), the verification sweep (`build/sweep_status.py`) and the
-  license leg of the contradiction sweep.
+  reconciliation's dates and tier-change queue (`build/adoption_freshness.py`), the Phase 4
+  adoption release gate (`build/check_reconciliation.py`), the freshness window
+  (`build/check_freshness.py`), the verification sweep (`build/sweep_status.py`) and the license
+  leg of the contradiction sweep.
 - **Shown:** its row stays in its category's `products`, flagged `ended`, so a reader can find
   the product and see that it is gone.
 - **Not aliased:** an alias says a slug is now another product, so an ended product with no
@@ -204,7 +205,6 @@ service is gone. It carries its own evidence, apart from whatever page dates the
 ```yaml
 end_of_life:
   after: '2026-09-17'
-  on_or_before: '2026-12-13'
   source: https://pypi.org/pypi/patronus/json
   shows: PyPI lists release 0.1.26 of the patronus package, the platform's Python SDK, uploaded
     at "2026-09-17T12:22:27" and not yanked ... No source read gives the day the service stopped.
@@ -227,15 +227,19 @@ never establishes an end (R-2026-11-08-k).
 - **When the service stopped.** `date`, when a source documents the day. When none does, `after`
   (the latest day the service is known to have still been offered) and `on_or_before` (the
   earliest day it is known to have stopped) bound it, and `date` stays empty. Either bound may be
-  missing; `source` and `shows` say what fixes each one.
+  missing; `source` and `shows` say what fixes each one. `on_or_before` adds something only when
+  a page shows the service gone earlier than the confirmation. When the notice itself is the
+  first sign, as in the record above, `after` stands alone and `ended.confirmed` is the upper
+  bound.
 - **When the map confirmed it.** `ended.confirmed`, the earliest dated read on record of a source
   that says the service is gone. Nobody can read that a service is gone before it goes, so this
   is an upper bound on the ending, and it is never written into `date`.
 
-`build/validate.py` holds them in order: `after` before `on_or_before`, both bounds and `date` on
-or before `ended.confirmed`, `ended.confirmed` on or before `ended.accessed`, and neither
-observation date later than today. It also refuses `date` beside a bound, and a bound on a record
-with no `ended`, whose service is still running and has an announced day to give.
+`build/validate.py` holds them in order: `after` before `on_or_before` and before
+`ended.confirmed`, `on_or_before` and `date` on or before `ended.confirmed`, `ended.confirmed` on
+or before `ended.accessed`, and neither observation date later than today. It also refuses `date`
+beside a bound, and a bound on a record with no `ended`, whose service is still running and has
+an announced day to give.
 
 ### Why a declaration and not a date
 

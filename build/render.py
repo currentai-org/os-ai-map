@@ -381,7 +381,11 @@ def stack_overview(C, DATA, F, ORDER, STACK_DESC, mix_counts, mo):
             f'<div style="font-family:{F["mono"]}; font-size:0.74rem; color:{C["ink_2"]};">{_chips}</div>'
             f'</div>'
         )
-    _total = DATA.get("n_total") or sum(len(DATA["categories"][c]["products"]) for c in ORDER)
+    # Active products, the figure the README badge shows: a product whose service has ended stays
+    # on its roster as a retired record but is not one the map tracks (R-2026-12-14-a).
+    _active = DATA.get("n_active")
+    if _active is None:
+        _active = sum(1 for c in ORDER for p in DATA["categories"][c]["products"] if "ended" not in p)
     _n_arcs = len({DATA["categories"][c]["arc"] for c in ORDER})
     mo.Html(
         f'<div style="margin:0 0 52px;">'
@@ -389,7 +393,7 @@ def stack_overview(C, DATA, F, ORDER, STACK_DESC, mix_counts, mo):
         f'letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">The stack at a glance</div>'
         f'<h2 style="font-family:{F["headline"]}; font-size:1.6rem; font-weight:600; color:{C["ink"]}; '
         f'margin:0 0 14px; letter-spacing:-0.015em;">'
-        f'{_n_arcs} layers, {len(ORDER)} categories, {_total} scored products</h2>'
+        f'{_n_arcs} layers, {len(ORDER)} categories, {_active} active products</h2>'
         f'<p style="font-family:{F["body"]}; font-size:0.95rem; color:{C["ink_2"]}; margin:0 0 20px; line-height:1.6;">'
         f'Each row is one category, grouped into three layers. The dots show the openness mix of all its '
         f'products. Open in the long tail and closed at the '

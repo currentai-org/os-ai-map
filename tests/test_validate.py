@@ -963,6 +963,20 @@ def test_an_ended_product_may_carry_no_bound_at_all():
     assert validate_sources(d) == []
 
 
+def test_an_ended_product_bounded_only_from_below_validates():
+    """Patronus's shape: a dated release shows the service still ran, nothing dates the stop, and
+    the confirmation is the only upper bound. `after` alone is a complete record."""
+    d = _ended()
+    del d["products"]["llama"]["end_of_life"]["on_or_before"]
+    assert validate_sources(d) == []
+
+
+def test_a_lone_lower_bound_must_precede_the_confirmation():
+    d = _ended(after="2026-12-13")
+    del d["products"]["llama"]["end_of_life"]["on_or_before"]
+    assert any("end_of_life.after" in e and "ended.confirmed" in e for e in _eol_errors(d))
+
+
 def test_without_ended_a_date_is_still_required():
     """A product that is still running declares the day it stops; that has not changed."""
     d = _ending()

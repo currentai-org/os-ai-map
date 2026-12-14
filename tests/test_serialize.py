@@ -848,6 +848,19 @@ def test_a_documented_ending_day_ships_in_both_places():
     assert row["ended"]["confirmed"]["date"] == "2026-12-13"
 
 
+def test_a_lower_bound_alone_ships_as_the_termination_window():
+    """Patronus's shape: a release dates the last day the service is known to have run, nothing
+    dates the stop, and the confirmation is the only upper bound. The window ships open-ended."""
+    s = _ended_leader()
+    del s["products"]["leader"]["end_of_life"]["on_or_before"]
+    payload = build_payload(s, frozen_long_tail={}, generated="2026-06-10")
+    row = _by_slug(payload)["leader"]
+    assert row["ended"]["termination"] == {"after": "2026-09-17",
+                                           "source": "https://example.com/releases"}
+    assert "end_of_life" not in row and row["mature"] is False
+    assert payload["n_active"] == 1
+
+
 def test_n_active_leaves_out_ended_products_and_n_total_does_not():
     live = build_payload(_two_products(), frozen_long_tail={}, generated="2026-06-10")
     ended = build_payload(_ended_leader(), frozen_long_tail={}, generated="2026-06-10")

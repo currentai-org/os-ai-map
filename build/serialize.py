@@ -738,7 +738,10 @@ def _aliases(prods: dict, orgs: dict, published: set[str], org_slugs: set[str]) 
 # `end_of_life` keeps its `{date, source}` shape, emitted only where a date is declared. What a
 # contract-2 reader cannot know is that such a row no longer counts toward the stage; it reads
 # the stage and gaps this build computed, so it shows the right values, and it shows the row as
-# it did before.
+# it did before. One reader can go wrong: docs/reference/gap-analysis.md tells a consumer
+# replacing the legacy `mature` flag how to derive it from the row, and that mapping now ends in
+# "and no `ended`". A consumer that reimplemented the mapping before that clause existed would
+# count an ended product as mature, and read its category higher than the payload's own stage.
 PAYLOAD_CONTRACT = 2
 
 
