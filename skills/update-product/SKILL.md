@@ -15,8 +15,9 @@ Anything about an existing product needs to change. If it does not exist yet, us
 ## Required reading
 **Read `docs/workflows/update-product.md` and follow its classifier.** It routes by what
 changed: identity/artifacts (including a version bump like "add v1.5" — the slug never changes),
-prose only, a score's evidence or value, roster membership, or retirement (a slug retires as an
-alias, never a deletion).
+prose only, a score's evidence or value, roster membership, an announced end date, a service
+that ended with no successor (the record stays and declares `end_of_life.ended`), or retirement
+onto a genuine successor (a slug retires as an alias, never a deletion).
 
 ## Agent orchestration
 - **Prose-only** change: rewrite `description`/`comments` to `docs/reference/product-copy.md`
@@ -42,6 +43,7 @@ The individual gates, for re-running one after a failure:
 uv run python -m build.validate
 uv run python -m build.check_artifacts     # if artifacts changed
 uv run python -m build.check_retirement    # if you recorded an alias
+uv run python -m build.check_payload       # if you declared an end date or an ending (after serialize)
 uv run python -m build.check_verification  # if you dated an axis
 ```
 

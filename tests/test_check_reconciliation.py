@@ -112,6 +112,34 @@ def test_a_bound_scheduled_read_with_fresh_fetches_is_current():
     assert [j.product_slug for j in report.review()] == ["cross"]
 
 
+# --- an ended product (R-2026-12-14-a) ---------------------------------------------
+
+
+def test_an_ended_product_is_outside_the_gate():
+    """An ended product's adoption stands as last recorded and is not reconciled, so its
+    disagreement cannot hold up a release. It is named, not judged."""
+    report = gate.evaluate({"binding": BOUND, "rows": ROWS}, FRESH_RUNS, ROUTES, now=NOW,
+                           ended={"disagrees", "cross"})
+    assert "disagrees" not in _statuses(report) and "cross" not in _statuses(report)
+    assert report.blocked() == [] and report.review() == []
+    assert report.ended == ["cross", "disagrees"]
+    assert "2 ended product(s) are outside the gate" in gate.render(report)
+    assert gate.as_json(report)["ended"] == ["cross", "disagrees"]
+    # Every other row is judged exactly as it is without the exclusion.
+    assert {k: v for k, v in _statuses(_evaluate()).items()
+            if k not in report.ended} == _statuses(report)
+
+
+@pytest.mark.usefixtures("_fixed")
+def test_the_cli_reads_the_ended_products_from_the_corpus(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(gate, "ended_products", lambda root=None: frozenset({"disagrees"}))
+    read, runs = _write_inputs(tmp_path, BOUND, FRESH_RUNS)
+    assert gate.main(["--read", str(read), "--source-runs", str(runs)]) == 0
+    out = capsys.readouterr().out
+    assert "would block    0 row(s)" in out
+    assert "1 ended product(s) are outside the gate" in out
+
+
 # --- the read itself is not current -----------------------------------------------
 
 

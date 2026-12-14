@@ -50,7 +50,7 @@ import pyarrow.parquet as pq
 import yaml
 
 from build.serialize import ROOT, PAYLOAD_CONTRACT, build_payload, release_date, repo_version
-from build.vocabulary import axes, lineage_relations, parse_date
+from build.vocabulary import axes, is_ended, lineage_relations, parse_date
 
 ARTIFACT_KINDS = ("github", "pypi", "npm", "crates", "go", "huggingface_model",
                   "huggingface_dataset", "arxiv")
@@ -98,6 +98,8 @@ PRODUCTS_SCHEMA = pa.schema([
     ("overall_score", FLOAT), ("overall_basis", STR), ("tier", STR), ("mature", BOOL),
     ("languages", STRS), ("aliases", STRS), ("version_note", STR),
     ("end_of_life_date", DATE), ("end_of_life_source", STR),
+    ("end_of_life_after", DATE), ("end_of_life_on_or_before", DATE),
+    ("ended", BOOL), ("ended_confirmed", DATE), ("ended_source", STR),
     *[(f"lineage_{edge}", STRS) for edge in lineage_relations()],
     *[(kind, STRS) for kind in ARTIFACT_KINDS],
     ("citation_count", INT),
@@ -113,7 +115,8 @@ CATEGORIES_SCHEMA = pa.schema([
     ("layer", STR), ("arc", STR), ("group", STR), ("group_slug", STR), ("display_order", INT),
     ("stage_num", INT), ("stage_name", STR), ("gaps", STRS),
     ("weight_adoption", FLOAT), ("weight_capability", FLOAT),
-    ("product_count", INT), ("leading_count", INT), ("strong_count", INT), ("mature_count", INT),
+    ("product_count", INT), ("active_count", INT),
+    ("leading_count", INT), ("strong_count", INT), ("mature_count", INT),
 ])
 
 CITATIONS_SCHEMA = pa.schema([
@@ -146,6 +149,7 @@ def current_tables(sources: dict, payload: dict) -> dict[str, pa.Table]:
                         "establishes": s.get("establishes"),
                     })
             eol = src.get("end_of_life") or {}
+            ended = eol.get("ended") if is_ended(src) else {}
             lineage = src.get("lineage") or {}
             products.append({
                 "slug": slug, "name": row["product"], "type": row["type"],
@@ -174,6 +178,10 @@ def current_tables(sources: dict, payload: dict) -> dict[str, pa.Table]:
                 "languages": row.get("languages"), "aliases": src.get("aliases"),
                 "version_note": row.get("version_note"),
                 "end_of_life_date": parse_date(eol.get("date")), "end_of_life_source": eol.get("source"),
+                "end_of_life_after": parse_date(eol.get("after")),
+                "end_of_life_on_or_before": parse_date(eol.get("on_or_before")),
+                "ended": is_ended(src), "ended_confirmed": parse_date(ended.get("confirmed")),
+                "ended_source": ended.get("source"),
                 **{f"lineage_{e}": lineage.get(e) for e in lineage_relations()},
                 **{k: _urls(src.get(k)) or None for k in ARTIFACT_KINDS},
                 "citation_count": n_cites,
@@ -190,6 +198,10 @@ def current_tables(sources: dict, payload: dict) -> dict[str, pa.Table]:
     for i, cid in enumerate(payload["order"]):
         cat, src = payload["categories"][cid], cats[cid]
         rows = cat["products"]
+        # The counts beside the stage describe the same rows the stage does: an ended product
+        # is listed (`product_count`) but is not in the stage, so it is not active and counts
+        # toward no tier or `mature` tally.
+        active = [r for r in rows if "ended" not in r]
         w = src.get("weights") or {}
         categories.append({
             "slug": cid, "name": cat["label"], "description": src.get("description"),
@@ -198,10 +210,10 @@ def current_tables(sources: dict, payload: dict) -> dict[str, pa.Table]:
             "stage_num": cat["stage"]["num"], "stage_name": cat["stage"]["name"],
             "gaps": cat["gaps"],
             "weight_adoption": w.get("adopt"), "weight_capability": w.get("cap"),
-            "product_count": len(rows),
-            "leading_count": sum(r.get("tier") == "leading" for r in rows),
-            "strong_count": sum(r.get("tier") == "strong" for r in rows),
-            "mature_count": sum(bool(r.get("mature")) for r in rows),
+            "product_count": len(rows), "active_count": len(active),
+            "leading_count": sum(r.get("tier") == "leading" for r in active),
+            "strong_count": sum(r.get("tier") == "strong" for r in active),
+            "mature_count": sum(bool(r.get("mature")) for r in active),
         })
 
     return {
@@ -349,11 +361,12 @@ def _snapshot_rows(payload: dict, meta: dict, name_to_slug: dict[str, str] | Non
     for cid in payload["order"]:
         cat = payload["categories"][cid]
         rows = cat["products"]
+        active = [r for r in rows if "ended" not in r]
         crows.append({**meta, "category_slug": cid, "name": cat["label"],
                       "stage_num": cat["stage"]["num"], "stage_name": cat["stage"]["name"],
                       "gaps": cat["gaps"], "product_count": len(rows),
-                      "leading_count": sum(r.get("tier") == "leading" for r in rows),
-                      "mature_count": sum(bool(r.get("mature")) for r in rows)})
+                      "leading_count": sum(r.get("tier") == "leading" for r in active),
+                      "mature_count": sum(bool(r.get("mature")) for r in active)})
         for r in rows:
             slug = r.get("slug") or (name_to_slug or {}).get(r["product"])
             o, a, c = r.get("openness") or {}, r.get("adoption") or {}, r.get("capability") or {}

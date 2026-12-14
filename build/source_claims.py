@@ -6,8 +6,8 @@ from the sources that establish it. `build.serialize_rubric` exports the same at
 source for exactly the claims the repo checks it for, without a copy of the recipes or the
 license alias table. Both read this module, so the two cannot drift apart.
 
-It imports only `build.check_rubric` and `build.rubrics`, which the registry publish already
-depends on. `build.reverify` itself pulls in the fetcher and the warehouse client, and importing
+It imports only `build.check_rubric`, `build.rubrics` and `build.vocabulary`, which the
+registry publish already depends on. `build.reverify` itself pulls in the fetcher and the warehouse client, and importing
 it from a serializer would widen the registry workflow's trigger to all of them
 (`tests/test_registry_triggers.py`).
 """
@@ -25,6 +25,7 @@ from build.check_rubric import (components_of, establishes, hub_license_aliases,
                                 normalize_license, recorded_dimensions, recorded_license_aliases,
                                 structured_components_of)
 from build.rubrics import load_product_types, load_shared, recipe_for, resolve_recipe_variants
+from build.vocabulary import is_ended
 
 #: The dimension each record kind can speak to, and the access states each recorded value
 #: claims. `weights: open` says the weights download. The model ladders give `weights` no gated
@@ -309,6 +310,11 @@ def license_match(recorded_license: str, hub: bool = False) -> list[str] | None:
     return sorted(c for c in candidates if canonical_license(c, hub) == target)
 
 
+def _ended(root: Path, slug: str) -> bool:
+    path = root / "sources" / "products" / f"{slug}.yaml"
+    return path.exists() and is_ended(yaml.safe_load(path.read_text()))
+
+
 def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict]]:
     """Per openness source, by position, the claims a run checks it for.
 
@@ -321,7 +327,9 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
     `shows` for `source`, and its other claims are exported as on any other source.
     A source that establishes no required dimension gets an empty list, because a run never
     reads it. An openness block without `last_verified` gets empty lists throughout, because a
-    run skips it. This is what `build.serialize_rubric` exports as `source_claims`, so that
+    run skips it, and so does every source of an ended product (`end_of_life.ended`), because
+    no run reaches one: the producer selects only sources that carry a claim, so the product
+    drops out of its batch with no change on the platform. This is what `build.serialize_rubric` exports as `source_claims`, so that
     the platform producer checks each source for the claims the repo checks it for.
 
     A required dimension that no digested source establishes holds a run back whatever the
@@ -336,7 +344,7 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
     guards a dimension that no digested source names at all."""
     block = score.get("openness")
     sources = (block or {}).get("sources") or [] if isinstance(block, dict) else []
-    if not isinstance(block, dict) or not block.get("last_verified"):
+    if not isinstance(block, dict) or not block.get("last_verified") or _ended(root, slug):
         return [[] for _ in sources]
     required, hub_claims, recorded = openness_claims(root, slug, block)
     established = {dim for src in sources if isinstance(src, dict) and src.get("content_sha256")

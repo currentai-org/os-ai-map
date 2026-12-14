@@ -8,7 +8,9 @@ and exits 0. It never writes to `sources/`.
 
 ## Where the rows come from
 
-  * **Holds**: `sources/verification_queue.yaml`, one row per held axis.
+  * **Holds**: `sources/verification_queue.yaml`, one row per held axis, except a hold closed
+    with `settled_by: product_ended`. That axis belongs to a product whose service has ended; it
+    keeps the value it had, nothing is waiting to settle it, and so it is not a question.
   * **Deferred rulings**: `docs/rulings/log.yaml`, one row per `status: deferred` entry. These
     are questions that were asked and not answered, with the reason given.
   * **Contradictions** (with `--live` only): `build.check_contradictions.sweep` over the
@@ -65,7 +67,7 @@ from typing import Iterable, Mapping
 
 import yaml
 
-from build.vocabulary import parse_date
+from build.vocabulary import HOLD_ENDED, parse_date
 
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = Path("sources") / "verification_queue.yaml"
@@ -113,6 +115,8 @@ def hold_rows(held: Mapping[str, Mapping]) -> list[Row]:
     rows = []
     for slug, axes in sorted(held.items()):
         for axis, entry in sorted((axes or {}).items()):
+            if (entry or {}).get("settled_by") == HOLD_ENDED:
+                continue
             reason = " ".join(str((entry or {}).get("because", "")).split())
             rows.append(Row(
                 id=f"hold:{slug}:{axis}",

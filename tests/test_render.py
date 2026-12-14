@@ -149,3 +149,34 @@ def test_the_notebook_literal_leaves_the_per_language_bands_out():
             depth = (product.get("capability") or {}).get("depth")
             if depth is not None:
                 assert "per_language" not in depth and "status" in depth
+
+
+# --- the headline count (R-2026-12-14-a) -------------------------------------------------------
+
+
+def _stack_overview_headline(data: dict) -> str:
+    """The `stack_overview` cell run against `data` with stub styles, returning its HTML."""
+    from build import render
+
+    tree = ast.parse(render.NB)
+    cell = next(n for n in tree.body
+                if isinstance(n, ast.FunctionDef) and n.name == "stack_overview")
+    cell.decorator_list = []
+    ns: dict = {}
+    exec(compile(ast.Module(body=[cell], type_ignores=[]), "stack_overview", "exec"), ns)
+    shown = []
+    mo = type("Mo", (), {"Html": staticmethod(shown.append)})
+    ns["stack_overview"](_StubStyle(), data, _StubStyle(), data["order"], {},
+                         lambda cid: {"open": 0, "openish": 0, "closed": 0}, mo)
+    return shown[-1]
+
+
+def test_the_headline_counts_active_products_like_the_readme():
+    """An ended product keeps its row, so the categories list three, but the map tracks two."""
+    rows = [{"slug": "a"}, {"slug": "b"}, {"slug": "c", "ended": {}}]
+    data = {"order": ["x"], "categories": {"x": {"label": "X", "arc": "infra", "products": rows}},
+            "n_total": 3, "n_active": 2}
+    assert "2 active products" in _stack_overview_headline(data)
+    # A payload from before `n_active` existed is counted from the rows' own flag.
+    del data["n_active"]
+    assert "2 active products" in _stack_overview_headline(data)

@@ -201,6 +201,46 @@ def artifact_kinds() -> frozenset[str]:
     )
 
 
+# A product's lifecycle state, read in one place because a dozen modules act on it: the stage
+# engine and the product counts leave an ended product out, and so does every routine
+# verification path (re-verification planning, the adoption reconciliation, the freshness window,
+# the sweep bookkeeping, the platform producer's export, the contradiction sweep). Each of those
+# asking the record its own way is how one of them would come to read a past `end_of_life.date`
+# as an ending. docs/reference/identity.md, "A product that has ended", is the rule.
+
+#: The `settled_by` value of a hold that closed because the product's service ended. Its axis
+#: keeps the value it had and carries no date, and nothing is waiting to settle it.
+HOLD_ENDED = "product_ended"
+
+
+def is_ended(product: object) -> bool:
+    """True when a product record declares that its service has ended (`end_of_life.ended`).
+
+    Only the declaration counts. A product whose `end_of_life.date` has gone by, with no `ended`
+    block, has not ended as far as anything here is concerned, and nothing compares that date to
+    today: a category must not lose a rung on a calendar tick, with no evidence read and no curator
+    deciding. `ended` is that decision, written down with its own source.
+    """
+    eol = product.get("end_of_life") if isinstance(product, dict) else None
+    return isinstance(eol, dict) and isinstance(eol.get("ended"), dict)
+
+
+def ended_products(root: Path | None = None) -> frozenset[str]:
+    """Slugs of every product under `sources/products/` whose record declares `end_of_life.ended`.
+
+    For the modules that read the corpus file by file rather than through `load_sources`. A file
+    that does not mention `ended:` at all cannot declare it, so only the few that do are parsed.
+    Not cached: it is read once per command, and a cache keyed on the path would go on answering
+    for a record somebody has since edited.
+    """
+    out = set()
+    for path in sorted(((root or ROOT) / "sources" / "products").glob("*.yaml")):
+        text = path.read_text()
+        if "ended:" in text and is_ended(yaml.safe_load(text)):
+            out.add(path.stem)
+    return frozenset(out)
+
+
 # The ISO code lists behind the identity attributes (#684). The country list is a frozen
 # snapshot of ISO 3166-1 under sources/snapshots/. The language list is the ISO 639-3 codes the
 # map's own records use, each confirmed against the Artio classification table, which holds the

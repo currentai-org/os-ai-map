@@ -101,6 +101,7 @@ from build.check_rubric import (
     license_parts_of,
     normalize_license,
 )
+from build.vocabulary import is_ended
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -324,6 +325,12 @@ def license_findings(
         score = scores.get(slug)
         if product is None or score is None:
             abstained["no product or score file"] += 1
+            continue
+        # An ended product's record stands as it was last checked, and routine verification no
+        # longer reaches it (docs/reference/identity.md, "A product that has ended"). A license
+        # observed on its repository afterwards is not a question about the product.
+        if is_ended(product):
+            abstained["the product has ended; its record stands as it was"] += 1
             continue
         components = (score.get("openness") or {}).get("components") or {}
         if not isinstance(components, dict):
