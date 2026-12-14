@@ -18,6 +18,7 @@ flowchart TD
     B -->|Score evidence or a score value| E["Re-verify the affected axes"]
     B -->|Which category or org it belongs to| F["Update the rosters"]
     B -->|Announced an end date, still works| S["Declare an end-of-life date"]
+    B -->|Service ended, no successor| X["Record that the product ended"]
     B -->|Retired / superseded by another product| R["Record a retirement alias"]
     E --> G{"One product or systemic?"}
     G -->|This one product| H["Product-scoped verification"]
@@ -83,12 +84,63 @@ end_of_life:
 Nothing else changes. The product stays on its category and org rosters and keeps its scores, and
 the date moves no score and no category stage — if the sunset has actually moved usage, that is
 the axis route below, written as an adoption level with a source. Nothing fires when the date
-passes either — no gate compares the date to today — and what a curator should do with a record
-whose date has gone by is deliberately left open, not settled by this field.
+passes either — no gate compares the date to today. When you meet a record whose date has gone
+by, check whether the service has actually stopped: if it has, take the next route (no
+successor) or the retirement alias (a genuine successor); if the vendor moved the date, record
+the new one.
 The rule is [`../reference/identity.md`](../reference/identity.md). Validate:
 ```bash
 uv run python -m build.validate
 uv run python -m build.serialize --date ci-dry-run && uv run python -m build.check_payload
+```
+
+### Record that the product ended — the service stopped and nothing replaced it
+A product whose service has stopped, with no genuine successor on the map, keeps its record, its
+rosters, its scores and its evidence, and declares the ending with its own evidence (R-2026-12-14-a).
+It then drops out of its category's stage and gaps, the active product counts and routine
+verification, and stays in the payload flagged as ended. A vendor recommending a different kind of
+product is not a successor; a genuine one is the retirement alias below instead.
+
+1. **Read the notice.** Fetch the page that says the service is gone with
+   `uv run python -m build.fetch_source`. A 401, an unreachable site, an archived repository or a
+   quiet changelog is not an ending: hold the axis and stop.
+2. **Find the day, or bound it.** Look for a page that dates the shutdown: the vendor's
+   announcement, a status page, a changelog, a package registry's last release. If one gives the
+   day, write `date`. If not, write `after` (the latest day the service is known to have still
+   been offered) and/or `on_or_before` (the earliest day it is known to have stopped), and leave
+   `date` out. The day you read the notice is the confirmation, not the ending: never write it
+   into `date`.
+3. **Write the record** in `sources/products/<slug>.yaml`, through `build.components`
+   (`add_document_field`, or `set_document_field` when the product already declares an end date):
+   ```yaml
+   end_of_life:
+     after: '2026-09-17'          # or `date`, when a source documents the day
+     on_or_before: '2026-12-13'
+     source: https://pypi.org/pypi/patronus/json   # what fixes the day or the bounds
+     shows: what that page says, quoted, and what each bound rests on
+     accessed: '2026-12-14'
+     ended:
+       confirmed: '2026-12-13'   # the earliest dated read on record of the notice
+       source: https://docs.patronus.ai/docs
+       shows: the words on the page that say the service is gone, quoted
+       accessed: '2026-12-14'    # the latest read that still says so
+   ```
+4. **Close its holds.** Every hold the product has in `sources/verification_queue.yaml` gets
+   `settled_by: product_ended` and a reason saying the service ended and the axis stands as it
+   was. Leave dated axes alone. Do not date an undated one either: an ended product is not
+   re-verified.
+5. **Put the prose in the past tense** through `build.prose_edit description`: the product is
+   still shown, and its description should not read as a live offering.
+6. **Report the stage.** Leaving the stage can move a category. Run
+   `uv run python -m build.check_corpus_diff --base origin/main` after committing; a stage or gap
+   move needs the maintainer's `stage-move` label on the PR.
+
+The rule is [`../reference/identity.md`](../reference/identity.md), "A product that has ended".
+Validate:
+```bash
+uv run python -m build.validate
+uv run python -m build.serialize --date ci-dry-run && uv run python -m build.check_payload
+uv run pytest -q tests/test_verification_queue_consistency.py
 ```
 
 ### Record a retirement alias — the product was superseded
@@ -129,7 +181,7 @@ uv run python -m build.validate            # always — 0 error(s)
 # then, per route:
 uv run python -m build.check_artifacts     # identity / artifacts changed
 uv run python -m build.check_retirement    # a retirement alias was recorded
-uv run python -m build.check_payload       # an end-of-life date was declared
+uv run python -m build.check_payload       # an end-of-life date or an ending was declared
 uv run python -m build.check_verification  # an axis was re-dated
 uv run pytest -q -n auto -m "not serial" && uv run pytest -q -m serial                           # org membership or artifacts changed
 ```

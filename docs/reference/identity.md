@@ -5,7 +5,8 @@ merge. Normative. When a rule here changes, change the guide first and make the 
 
 > Companion to `docs/reference/evidence-and-freshness.md`, which owns how a score earns its date, and
 > `docs/reference/openness.md`, which owns the ladders. This guide owns identity: the slug,
-> its aliases, and the combine rules that apply when one slug covers several releases.
+> its aliases, a product's lifecycle (ending, ended), and the combine rules that apply when one
+> slug covers several releases.
 
 ## The slug is the identity
 
@@ -154,12 +155,11 @@ that stops in three months, and for that case the argument is:
 **Nothing happens when the date passes.** Nothing in the build compares `end_of_life.date` to
 today's date. `build/serialize.py` copies the declared date onto the product row, the gates read
 it as a declared fact, and no arithmetic anywhere consults the calendar, so a record whose date
-has gone by serializes, validates and scores exactly as it did the day before. What a curator
-should then do with such a record -- keep it with a past date, retire the slug through the alias
-mechanism, or something else -- is deliberately not settled here. It is a curation policy, it
-needs a decision from a maintainer rather than a default set by the change that added the field,
-and it belongs on its own issue. Until that issue is settled, a past date is a fact on the record
-and nothing more; do not read this section as permission to leave one there indefinitely.
+has gone by serializes, validates and scores exactly as it did the day before. A passed date is a
+curation trigger, not a transition: the next curator to read the record checks whether the
+service has actually stopped. If it has and a genuine successor exists, the slug retires onto it
+through the alias mechanism. If it has and nothing replaced it, the curator records that it
+ended, which is the next section. If the vendor moved the date, the record takes the new one.
 
 ### What a consumer sees
 
@@ -170,6 +170,103 @@ on a row whose `end_of_life` it cannot read, because a malformed record renders 
 would leave the map looking as though it had checked and found no sunset. Rendering it is the
 front end's side of the contract, and until `aipotluck.org` reads the key, the fact reaches a
 reader only through the prose fields.
+
+## A product that has ended
+
+A product whose service has stopped, with no genuine successor, keeps its record and a past-dated
+`end_of_life` that says so (R-2026-12-14-a). The rule is general: it does not depend on the
+product, its category or how open it was, and it is lifecycle policy rather than part of any
+rubric.
+
+- **Kept:** the slug, the record, its places on one category roster and one org roster, its
+  scores, its evidence and its observations, as they stood when last checked. Nothing is deleted
+  and nothing is re-scored.
+- **Left out:** the category's stage and gaps; the active product counts (the payload's
+  `n_active`, the README's product badge, the export's `active_count` and its tier tallies); and
+  routine verification, which is the oldest-first re-verification batch and the capability
+  worklist (`build/reverify.py`), the claims exported for the platform freshness producer
+  (`build/source_claims.py`), redate proposals (`build/proposals.py`), the adoption
+  reconciliation's dates and tier-change queue (`build/adoption_freshness.py`), the freshness
+  window (`build/check_freshness.py`), the verification sweep (`build/sweep_status.py`) and the
+  license leg of the contradiction sweep.
+- **Shown:** its row stays in its category's `products`, flagged `ended`, so a reader can find
+  the product and see that it is gone.
+- **Not aliased:** an alias says a slug is now another product, so an ended product with no
+  genuine successor gets none. A vendor pointing users at a different kind of product is not a
+  successor (`docs/workflows/refresh-category.md`). Where a genuine successor exists, the slug
+  retires onto it through the alias mechanism instead, and this section does not apply.
+
+### What declares it
+
+The ending is a curator's declaration, `end_of_life.ended`, written from a page that says the
+service is gone. It carries its own evidence, apart from whatever page dates the ending:
+
+```yaml
+end_of_life:
+  after: '2026-09-17'
+  on_or_before: '2026-12-13'
+  source: https://pypi.org/pypi/patronus/json
+  shows: PyPI lists release 0.1.26 of the patronus package, the platform's Python SDK, uploaded
+    at "2026-09-17T12:22:27" and not yanked ... No source read gives the day the service stopped.
+  accessed: '2026-12-14'
+  ended:
+    confirmed: '2026-12-13'
+    source: https://docs.patronus.ai/docs
+    shows: The docs home reads "This documentation is retired" and "The LLM evaluation platform
+      documented on this site is retired ..." It gives no date.
+    accessed: '2026-12-14'
+```
+
+What `ended.shows` quotes has to say the service is gone. An unreachable page, a 401, an empty or
+archived repository and a quiet changelog are not endings: a service nobody can read is held in
+`sources/verification_queue.yaml` until something says what happened to it, and archival alone
+never establishes an end (R-2026-11-08-k).
+
+### Two dates, kept apart
+
+- **When the service stopped.** `date`, when a source documents the day. When none does, `after`
+  (the latest day the service is known to have still been offered) and `on_or_before` (the
+  earliest day it is known to have stopped) bound it, and `date` stays empty. Either bound may be
+  missing; `source` and `shows` say what fixes each one.
+- **When the map confirmed it.** `ended.confirmed`, the earliest dated read on record of a source
+  that says the service is gone. Nobody can read that a service is gone before it goes, so this
+  is an upper bound on the ending, and it is never written into `date`.
+
+`build/validate.py` holds them in order: `after` before `on_or_before`, both bounds and `date` on
+or before `ended.confirmed`, `ended.confirmed` on or before `ended.accessed`, and neither
+observation date later than today. It also refuses `date` beside a bound, and a bound on a record
+with no `ended`, whose service is still running and has an announced day to give.
+
+### Why a declaration and not a date
+
+The argument for the ending state still holds: a stage must not drop a rung on a calendar tick,
+with no evidence change and nobody deciding anything. `ended` keeps that property. A category's
+stage moves when a curator records the vendor saying the service is gone, the same act of reading
+and deciding that moves any score, and a record whose date has passed without that act counts
+exactly as it did. `build.vocabulary.is_ended` is the one reader of the state, and it reads only
+the declaration.
+
+### Its holds
+
+An ended product's undated axes are not waiting on anything. Each hold on one closes with
+`settled_by: product_ended` and a reason saying the axis stands as it was. `build/review_queue.py`
+leaves those out of the open questions, and `tests/test_verification_queue_consistency.py`
+requires the marker on every hold of an ended product and refuses it anywhere else. Axes that
+were dated keep their dates; nothing re-dates them.
+
+### What a consumer sees
+
+The row keeps its scores, `overall_score` and `tier`, and adds `ended`: `termination`, holding
+`date` or the bounds with their `source`, and `confirmed`, holding the confirmation's `date` and
+`source`. `mature` is false, because it is the flag the stage counts. `end_of_life` on the row
+keeps its `{date, source}` shape and appears only where a date is documented. The top-level
+`n_active` counts the rows without `ended`, and `n_total` counts every row. These are additions,
+so the payload contract stays at 2. `build/check_payload.py` gates the `ended` shape, refuses an
+ended row that is `mature`, and checks `n_active` against the rows.
+
+The ended row leaves the stage count, and lineage groups are still read over the whole roster. A
+member's `part_of` is its own record, so members of an ended suite go on counting once between
+them, and ending a product never raises its category's stage.
 
 ## When one slug covers several releases
 

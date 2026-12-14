@@ -73,7 +73,7 @@ from pathlib import Path
 
 import yaml
 
-from build.vocabulary import axes
+from build.vocabulary import axes, ended_products
 from build.check_rubric import FREE_TEXT, _clauses, components_of
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -329,6 +329,11 @@ def collect(
     non-None where the axis is parked in the verification queue, which is a third state:
     not confirmed, but not unexamined either.
 
+    An ended product (`end_of_life.ended`) is left out altogether. Its record stands as it was
+    last checked and nothing re-reads it, so an age here would be a clock running on a service
+    that no longer exists, and the window would demand a re-read with nothing left to read
+    (docs/reference/identity.md, "A product that has ended"). `main` names what it left out.
+
     `root` defaults to this module's own repository, which is what the command line wants.
     The tests pass a fixture checkout, so the gate's behavior can be asserted against dates
     they construct rather than against whatever the corpus happens to say today.
@@ -336,12 +341,15 @@ def collect(
     root = root or ROOT
     committed = commit_dates(root)
     held = held_axes(root)
+    ended = ended_products(root)
     by_category: dict[str, list[tuple[str, str, date, bool, str | None]]] = defaultdict(list)
     undated: list[str] = []
 
     for path in sorted((root / "sources" / "categories").glob("*.yaml")):
         category = yaml.safe_load(path.read_text())
         for product in category.get("products") or []:
+            if product in ended:
+                continue
             score_path = root / "sources" / "scores" / f"{product}.yaml"
             if not score_path.exists():
                 continue
@@ -438,6 +446,12 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
         print(
             f"{len(undated)} axes have no date at all: {', '.join(undated[:6])}"
             + (" ..." if len(undated) > 6 else "")
+        )
+    ended = sorted(ended_products(root))
+    if ended:
+        print(
+            f"{len(ended)} ended product(s) are outside the window, their records standing as "
+            f"they were last checked: {', '.join(ended)}"
         )
 
     if args.max_age_days is None:

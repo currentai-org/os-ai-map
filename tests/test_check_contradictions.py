@@ -213,6 +213,22 @@ def test_a_relicensed_repository_is_raised():
     assert findings[0].settles == "AGPL-3.0"
 
 
+def test_an_ended_product_abstains_from_the_license_leg():
+    """Its record stands as it was last checked (R-2026-12-14-a); a license observed on its
+    repository afterwards is not a question about the product. A passed date alone does not."""
+    ended = {"source": "https://example.com/s", "shows": "gone",
+             "ended": {"confirmed": "2026-09-01", "source": "https://example.com/g",
+                       "shows": "retired", "accessed": "2026-09-01"}}
+    findings, abstained = cc.sweep(
+        [_row(license_spdx_id="AGPL-3.0")], {"widget": _product(end_of_life=ended)},
+        {"widget": _licensed(_part("MIT", "OSI"))}, ())
+    assert findings == []
+    assert abstained == {"the product has ended; its record stands as it was": 1}
+    passed = {"date": "2020-01-01", "source": "https://example.com/s", "shows": "stops"}
+    assert len(_sweep([_row(license_spdx_id="AGPL-3.0")], {"widget": _product(end_of_life=passed)},
+                      scores={"widget": _licensed(_part("MIT", "OSI"))})) == 1
+
+
 def test_an_agreeing_license_is_not_raised():
     assert _sweep([_row(license_spdx_id="MIT")], {"widget": _product()},
                   scores={"widget": _licensed(_part("MIT", "OSI"))}) == []

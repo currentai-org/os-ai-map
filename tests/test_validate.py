@@ -912,6 +912,125 @@ def test_a_product_with_no_end_of_life_is_unaffected():
     assert not [e for e in validate_sources(_fixture()) if "end_of_life" in e]
 
 
+# --- An ended product (R-2026-12-14-a) ---
+# `end_of_life.ended` is the declaration that the service has gone, with its own evidence. The
+# record keeps when the service stopped (a documented `date`, or a window `after`..`on_or_before`)
+# apart from when the map confirmed it (`ended.confirmed`). docs/reference/identity.md, "A product
+# that has ended".
+
+def _ended(slug="llama", **eol):
+    """The fixture with one product whose service has ended on an undocumented day."""
+    d = _fixture()
+    d["products"][slug]["end_of_life"] = {
+        "after": "2026-09-17",
+        "on_or_before": "2026-12-13",
+        "source": "https://example.com/releases",
+        "shows": "the last client release is dated 2026-09-17",
+        "accessed": "2026-12-14",
+        "ended": {
+            "confirmed": "2026-12-13",
+            "source": "https://example.com/docs",
+            "shows": "this service is retired and no longer offered",
+            "accessed": "2026-12-14",
+        },
+        **eol,
+    }
+    return d
+
+
+def _eol_errors(d):
+    return [e for e in validate_sources(d) if "end_of_life" in e]
+
+
+def test_an_ended_product_with_a_bounded_ending_validates():
+    """No `date`: nobody documented the day, so the record carries the window instead."""
+    assert validate_sources(_ended()) == []
+
+
+def test_an_ended_product_with_a_documented_day_validates():
+    d = _ended()
+    eol = d["products"]["llama"]["end_of_life"]
+    del eol["after"], eol["on_or_before"]
+    eol["date"] = "2026-11-30"
+    assert validate_sources(d) == []
+
+
+def test_an_ended_product_may_carry_no_bound_at_all():
+    """The confirmation is itself an upper bound, so a record with nothing else is honest."""
+    d = _ended()
+    eol = d["products"]["llama"]["end_of_life"]
+    del eol["after"], eol["on_or_before"]
+    assert validate_sources(d) == []
+
+
+def test_without_ended_a_date_is_still_required():
+    """A product that is still running declares the day it stops; that has not changed."""
+    d = _ending()
+    del d["products"]["llama"]["end_of_life"]["date"]
+    assert any("schema" in e and "date" in e for e in validate_sources(d))
+
+
+def test_bounds_belong_to_an_ended_product_only():
+    """A window is how an ended record says it does not know the day. An ending product knows
+    the day its vendor announced, so a bound there is refused rather than quietly ignored."""
+    for bound in ("after", "on_or_before"):
+        d = _ending()
+        d["products"]["llama"]["end_of_life"][bound] = "2026-12-01"
+        assert any(f"end_of_life.{bound}" in e and "declares no `ended`" in e
+                   for e in validate_sources(d)), bound
+
+
+def test_ended_needs_its_own_evidence():
+    """The declaration is a curator's reading of a page that says the service is gone; each of
+    the four fields is what makes it checkable."""
+    for field in ("confirmed", "source", "shows", "accessed"):
+        d = _ended()
+        del d["products"]["llama"]["end_of_life"]["ended"][field]
+        assert any("schema" in e and field in e for e in validate_sources(d)), field
+
+
+def test_a_date_and_a_window_are_alternatives():
+    d = _ended(date="2026-11-30")
+    assert any("alternatives" in e for e in _eol_errors(d))
+
+
+def test_the_window_must_be_in_order():
+    assert any("after" in e and "earlier than" in e
+               for e in _eol_errors(_ended(after="2026-12-13")))
+
+
+def test_the_ending_cannot_follow_its_confirmation():
+    """Nobody reads that a service is gone before it goes."""
+    assert any("on_or_before" in e for e in _eol_errors(_ended(on_or_before="2026-12-14")))
+    d = _ended()
+    eol = d["products"]["llama"]["end_of_life"]
+    del eol["after"], eol["on_or_before"]
+    eol["date"] = "2026-12-20"
+    assert any("end_of_life.date" in e and "ended.confirmed" in e for e in _eol_errors(d))
+
+
+def test_the_confirmation_is_an_observation():
+    d = _ended()
+    d["products"]["llama"]["end_of_life"]["ended"]["accessed"] = "2026-12-12"
+    assert any("ended.confirmed" in e and "ended.accessed" in e for e in _eol_errors(d))
+    d = _ended()
+    d["products"]["llama"]["end_of_life"]["ended"].update(confirmed="2999-01-01", accessed="2999-01-01")
+    d["products"]["llama"]["end_of_life"].update(on_or_before="2999-01-01")
+    assert any("later than today" in e for e in _eol_errors(d))
+
+
+def test_end_of_life_dates_must_be_real_calendar_dates():
+    assert any("not a real ISO 8601" in e for e in _eol_errors(_ended(after="2026-02-30")))
+
+
+def test_a_passed_date_without_ended_is_still_valid():
+    """No calendar inference: a date in the past is a fact on the record, never an ending.
+    `ended` is a curator's act, so validate neither requires nor infers it."""
+    d = _ending()
+    d["products"]["llama"]["end_of_life"]["date"] = "2020-01-01"
+    assert validate_sources(d) == []
+
+
 # --- URL fields require a host (#525) ---
 # Every URL field in docs/schemas/ carries the same `pattern`: an http(s) scheme followed by a
 # dotted host. The literal `https://` used to validate, pass check_payload and ship as a link
