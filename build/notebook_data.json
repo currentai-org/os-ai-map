@@ -126147,32 +126147,39 @@
           "capability": {
             "score": 5,
             "basis": "benchmark",
-            "basis_detail": "MLPerf Inference v6.0 (AMD Instinct MI355X submission, April 2026)",
+            "basis_detail": "MLPerf Inference v6.1 (AMD Instinct MI355X submission, September 2026)",
             "value": "PagedAttention with continuous batching, prefix caching and chunked prefill; tensor, pipeline, data, expert and context parallelism for distributed inference; speculative decoding; FP8 and other quantization; multi-LoRA; an OpenAI-compatible API server; 200+ model architectures.",
             "confidence": "high",
-            "note": "vLLM is the serving stack behind AMD's MLPerf Inference v6.0 submission on Instinct MI355X, including a multi-node Llama 3.1 405B run at 97-98% scaling efficiency, and it supports more than 200 model architectures on Hugging Face. It is the reference point for capability in this category, against which the other engines here are described.",
-            "last_verified": "2026-09-29",
+            "note": "vLLM is the serving engine AMD tuned for its MLPerf Inference v6.1 Llama 2 70B and gpt-oss-120b results on Instinct MI355X, including a gpt-oss-120b run across 72 GPUs on nine nodes at about 95% scaling efficiency, and it supports more than 200 model architectures on Hugging Face. It is the reference point for capability in this category, against which the other engines here are described.",
+            "last_verified": "2026-12-14",
             "sources": [
               {
-                "url": "https://rocm.blogs.amd.com/artificial-intelligence/mlperf-inference-v6.0/README.html",
-                "shows": "AMD Instinct MI355X MLPerf Inference v6.0 submission; \"tuning experiments were conducted on vLLM parameters and used to refine the scheduler configurations\", and the Llama 3.1 405B multi-node run used \"an AMD MLPerf Stack with\" vLLM at \"98% scaling efficiency\".",
-                "accessed": "2026-09-29",
+                "url": "https://rocm.blogs.amd.com/artificial-intelligence/mlperf-inf-v6.1/README.html",
+                "shows": "AMD MLPerf Inference v6.1 on Instinct MI355X: for gpt-oss-120b \"tuning experiments were conducted on vLLM parameters and used to refine the configurations\", for Llama2-70B AMD \"optimized vLLM scheduling config\", and the 72-GPU gpt-oss-120b run reached \"94.9%\" Offline scaling efficiency.",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "bb6d89311e822ae632f6a6c87896b57ff349877bfc6b774ae67ae7e6cb3b0705"
+                "content_sha256": "c38973aa2fb77d6df032730a2d1d5f687c38cd01464557302d1a7e68d34c6bfb"
               },
               {
                 "url": "https://github.com/vllm-project/vllm",
                 "shows": "\"vLLM seamlessly supports 200+ model architectures on Hugging Face\"",
-                "accessed": "2026-08-09",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "3723432a3cb40acc8cfb3cfe7a575360fa1a5fe60affd907883e38adf18423ed"
+                "content_sha256": "8b55b90b2a31bbd34549e8e1c347f50d7b3be292124b15cb436f9ef2e6fa7b91"
               },
               {
                 "url": "https://raw.githubusercontent.com/vllm-project/vllm/main/README.md",
                 "shows": "README feature list: \"Continuous batching of incoming requests, chunked prefill, prefix caching\", \"Tensor, pipeline, data, expert, and context parallelism for distributed inference\", \"OpenAI-compatible API server, plus Anthropic Messages API and gRPC support\", \"Efficient multi-LoRA support for dense and MoE layers\", and \"vLLM seamlessly supports 200+ model architectures on Hugging Face\".",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026"
+                "content_sha256": "ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e"
+              },
+              {
+                "url": "https://rocm.blogs.amd.com/artificial-intelligence/mlperf-inf_v6.1-repro/README.html",
+                "shows": "Reproduction guide: \"The multi-node GPT-OSS 120B submission requires 72 GPUs across 9 nodes\", each node starting a worker with \"harness_llm/backends/vllm/zmq/distributed_async_server.py\".",
+                "accessed": "2026-12-14",
+                "http_status": 200,
+                "content_sha256": "f6a307572f7423e5199f1aae776634421dd85efa433ae0220eb448bdbf6cbcda"
               }
             ]
           },
@@ -126182,9 +126189,9 @@
           "maturity": 4.5,
           "mature": true,
           "freshness": {
-            "date": "2026-09-29",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-14"
           }
         },
         {
@@ -149960,38 +149967,45 @@
             "sources": [
               {
                 "url": "https://github.com/All-Hands-AI/OpenHands",
-                "shows": "MIT, sandboxed agent runtime, 100+ LLM providers via BYOK",
-                "accessed": "2026-08-13",
+                "shows": "The repository page, now OpenHands/OpenHands under the \"MIT license\", says \"Agent Canvas runs the open source OpenHands agent out-of-the-box\", with an install option \"With a Docker Sandbox\" and \"Bring your own model\" to \"Use with any LLM\".",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "2c5fa1ceb16b948ea708acc1e0d09c8d938b33b3671f52b5d23c8fcbfa6ea374"
+                "content_sha256": "70f3f7cf73e04f1dd2319cd33d3dcb555ec56b01ec84f90e5fa693c16cd007f2"
               },
               {
                 "url": "https://raw.githubusercontent.com/OpenHands/OpenHands/main/README.md",
-                "shows": "The README leads with the self-hosted control center: \"Run OpenHands, Claude Code, Codex, Gemini, or any ACP-compatible agent across local, remote, and cloud backends\" and \"Agent Canvas runs the open source OpenHands agent out-of-the-box\".",
-                "accessed": "2026-09-29",
+                "shows": "The README leads with the self-hosted control center: \"Run OpenHands, Claude Code, Codex, Gemini, Pi, OpenCode, or any ACP-compatible agent across local, remote, and cloud backends\" and \"Agent Canvas runs the open source OpenHands agent out-of-the-box\".",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "0bad5a0d074a1f99b41ebcd5edb8fd662b64de907ec53607a61d27f3e431543f"
+                "content_sha256": "bdd34e9b84fd8fae65640c054147a02303d340b5019c9d0976fddc5ccd6139d2"
               },
               {
                 "url": "https://index.openhands.dev/issue-resolution",
                 "shows": "The OpenHands Index Issue Resolution board carries a \"Swe-Bench Score\" column and a filter reading \"Show only open models (17 open, 16 closed)\".",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "e0127ba0321b76a6bceaffe68e5ffa18d06446ba89c327fb7173f023264d6b9e"
+                "content_sha256": "3550670d64c73e1130c24114f0a31178e3542f38c7bf9876aa6842f9c3370b93"
               },
               {
                 "url": "https://theaiagentindex.com/agents/openhands",
                 "shows": "The directory entry says \"All Hands AI publishes the OpenHands Index, a public leaderboard scoring 33 model configurations across five categories\" and lists SWE-bench and MIT among its tags.",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "2e62fb6eb518d4a420c3334dbb3f4a29e6a150caeed804f1b75606cbadf8d5bd"
+                "content_sha256": "98cc6b369ab291b2a719f0dcffe000f6947b66d1be92a83a8d7febae46fc0da3"
               },
               {
-                "url": "https://www.marktechpost.com/2026/05/15/best-ai-agents-for-software-development-ranked-a-benchmark-driven-look-at-the-current-field/",
-                "shows": "OpenHands - SWE-bench Verified 72%, GAIA 67.9%, MIT, free to self-host, 100+ LLM backends",
-                "accessed": "2026-08-13",
+                "url": "https://index.openhands.dev/about",
+                "shows": "About page: \"OpenHands Index tracks AI coding agent performance across software engineering benchmarks\"; its \"Issue Resolution:\" category is \"SWE-bench Verified\" (\"500 instances\"), run on the \"OpenHands Agent SDK\".",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "23bf3425bd6189ef3102febb9729c3b872e4ed016743245201473178cf140f44"
+                "content_sha256": "3ef33b3556c504b0b56f8fd9f4c09b8b2ff66828714c837b4706a77d0625e64d"
+              },
+              {
+                "url": "https://index.openhands.dev/api/leaderboard",
+                "shows": "Leaderboard API, 33 OpenHands SDK runs: \"OpenHands_v1.18.1_claude-fable-5\" scores 95.8 on \"swe-bench\", and \"OpenHands_v1.18.1_MiniMax-M3\", the best open model, scores 76.4.",
+                "accessed": "2026-12-14",
+                "http_status": 200,
+                "content_sha256": "5180357ba165d726106536fb039e07a3de75da62f0b609cf451e52e35c3ad753"
               }
             ]
           },
@@ -189892,28 +189906,35 @@
             "value": "GPU and NVSwitch attestation: hardware-signed evidence of the device, firmware and confidential-computing mode, verified locally or by NVIDIA's remote attestation service, with Rego policies over the resulting claims.",
             "confidence": "high",
             "note": "A relying party checks evidence the GPU itself signs, against NVIDIA's certificate chain, so the claim about what ran does not depend on trusting the operator. That is the strongest check in this category, shared only with the zero-knowledge provers, and the trust it asks for moves to the hardware vendor.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-14",
             "sources": [
               {
-                "url": "https://raw.githubusercontent.com/NVIDIA/nvtrust/main/guest_tools/attestation_sdk/README.md",
-                "shows": "The SDK supports \"Local and Remote GPU Attestation\" and \"Local and Remote NVSwitch Attestation\"; requires an H100 or later GPU that supports Confidential Computing",
-                "accessed": "2026-09-26",
+                "url": "https://docs.nvidia.com/attestation/nv-attestation-sdk-cpp/latest/sdk-cli/introduction.html",
+                "shows": "The nvattest CLI page: \"a command‑line tool built on the NVIDIA Attestation SDK to collect device attestation evidence and verify integrity for NVIDIA GPUs and Switches\", supporting \"Verifying locally or via a remote verifier\" and \"Applying a custom Relying Party policy (Rego)\".",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "8e45a04196e254b1e51503b38d7d3b40a59ffea56fcb031d687d00e1811975da"
+                "content_sha256": "3880dead77d1374295f29e054ceaf90d8f9fda180cf1844569d29138f216282e"
               },
               {
                 "url": "https://docs.nvidia.com/attestation/attestation-client-tools-sdk/latest/migration_guide.html",
-                "shows": "Python SDK to C++ SDK (NVAT) migration: deprecation March 15, 2026, end of support September 15, 2026; the C++ SDK evaluates Rego (Open Policy Agent) policies during attestation",
-                "accessed": "2026-09-27",
+                "shows": "Migration guide: the Python SDK is \"deprecated\" as of March 15, 2026, with \"End of support: September 15, 2026\", and its replacement nvattest \"supports local and remote GPU/NVSwitch attestation from the command line\".",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "2a263f58be341f3ad4d7d82bc8225f17208d183dcab7282544259a6803c3bb18"
+                "content_sha256": "39aa0047d675997ea495ed90b4d24b3bb3fd1d6569439350203024cc26618e42"
               },
               {
                 "url": "https://raw.githubusercontent.com/NVIDIA/attestation-sdk/main/README.md",
                 "shows": "\"nvattest attest --device gpu --verifier local\" attests the GPUs attached to a confidential VM",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "d40ec4ee2ce8b46749b4b4e4244c3caaff8709bcdca751215a8e6c0340b6face"
+                "content_sha256": "e3308f022ca39b18a38d11c5f8816a495df756d6f105368972722c71e0ee8748"
+              },
+              {
+                "url": "https://docs.nvidia.com/attestation/nv-attestation-sdk-cpp/latest/sdk-c/claims_schema.html",
+                "shows": "Claims and Detached EAT schema: the GPU claims include \"x-nvidia-gpu-attestation-report-cert-chain\", \"x-nvidia-gpu-attestation-report-nonce-match\", \"GPU driver version\", \"GPU VBIOS version\" and \"Certificate chain validation claims\".",
+                "accessed": "2026-12-14",
+                "http_status": 200,
+                "content_sha256": "2088b048bb2fa9e178a147fc44c563525f1faff09c3b6e91da1a229f3452d7c2"
               }
             ]
           },
@@ -189925,7 +189946,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-14"
           },
           "version_note": "Scored as both repositories: NVAT is the maintained successor, and the nvTrust Python SDK reached end of support on 2026-09-15, so its PyPI package is not declared. Tagged independently verifiable: the evidence is signed by the GPU and checked against NVIDIA's certificate chain, not the operator's word."
         },
@@ -203471,28 +203492,28 @@
             "relation": "at",
             "confidence": "medium",
             "note": "Ultralytics covers most image-perception tasks from one training and inference interface, with pretrained checkpoints for each. Its fixed-class YOLO models need a training run for new object classes, but the same package runs the open-vocabulary YOLO-World and YOLOE detectors and SAM 3, which detect or segment what the user names in their own images with no training. It does not search for or train a model automatically.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2026-12-14",
             "sources": [
               {
                 "url": "https://docs.ultralytics.com/",
-                "shows": "Docs landing: \"YOLO is a family of real-time computer vision models for object detection, instance segmentation, semantic segmentation, depth estimation, classification, pose estimation, oriented bounding boxes, and tracking, available through one Python package and CLI.\"",
-                "accessed": "2026-09-26",
+                "shows": "Docs landing: Ultralytics YOLO is for \"object detection, instance and\" semantic segmentation, \"depth estimation\", classification, pose estimation and oriented bounding boxes, with Track mode used \"to follow objects across video frames\".",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "a3b75cd52e05d69bff7f1f71e1bde8c2eb5fb779d1b4ef864436144b7dcbdd55"
+                "content_sha256": "1046f0400c2eb82473bf2366a2afc75afffc66e5884166503ac5c5fc9ebf684c"
               },
               {
                 "url": "https://docs.ultralytics.com/tasks/",
-                "shows": "Tasks page sections: Detection, Instance Segmentation, Semantic Segmentation, Depth Estimation, Classification, Pose Estimation, OBB.",
-                "accessed": "2026-09-26",
+                "shows": "Tasks page: \"YOLO26 for detection, instance and semantic segmentation, depth estimation, classification, pose estimation, and oriented bounding boxes\", under the heading \"Run all seven tasks\".",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "4e1ac9b9949ae967fc1a62cdac92df1e5eff050b5fcb09d49b399ee2e550381b"
+                "content_sha256": "5ebf8411b13c2d19b0c863b0bc57804e1817b3527cab926c74df0e27403fae7d"
               },
               {
                 "url": "https://ungh.cc/repos/ultralytics/ultralytics/files/main",
-                "shows": "Repository tree at main includes ultralytics/models/yolo/world/, ultralytics/models/yolo/yoloe/ (with predict.py) and ultralytics/models/sam/, and the docs pages models/yolo-world.md, models/yoloe.md and models/sam-3.md.",
-                "accessed": "2026-09-26",
+                "shows": "Repository tree at main lists \"ultralytics/models/yolo/world/train.py\", \"ultralytics/models/yolo/yoloe/predict.py\" and \"ultralytics/models/sam/build_sam3.py\", with the docs pages \"docs/en/models/yolov8.md\", \"docs/en/models/yolo-world.md\", \"docs/en/models/yoloe.md\" and \"docs/en/models/sam-3.md\".",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "03f753f1782326d44ee45bba07d25b432eee59b3828ffed504022165e3c7f937"
+                "content_sha256": "2e47e6f1896144209d814907e358fd79ce7daf4fbf2be85a5a1068267870dd1e"
               }
             ]
           },
@@ -203504,7 +203525,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-14"
           }
         },
         {
@@ -208765,35 +208786,35 @@
             "value": "Multi-framework front ends lowered through TVM's own optimizer and code generator to LLVM, CUDA, ROCm, Metal, OpenCL, SPIR-V and WebGPU backends, with autotuning and a deployable runtime.",
             "confidence": "medium",
             "note": "Apache TVM's own optimizer and code generator retarget models from multiple framework front ends to LLVM, CUDA, ROCm, Metal, OpenCL, SPIR-V and WebGPU backends. That is a full compilation path from framework model to deployable module, which the kernel libraries and quantization toolkits in this category do not cover.",
-            "last_verified": "2026-09-30",
+            "last_verified": "2026-12-14",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/apache/tvm/main/README.md",
                 "shows": "README describes \"Apache TVM is an open machine learning compilation framework,\" with \"Python-first development that enables quick customization of machine learning compiler pipelines.\" and \"Universal deployment to bring models into minimum deployable modules.\"",
-                "accessed": "2026-09-30",
+                "accessed": "2026-12-14",
                 "http_status": 200,
                 "content_sha256": "afb22aac927350415156670ba73864905cc1bf7ce74231f8137a3ecbd7479a3e"
               },
               {
                 "url": "https://tvm.apache.org/docs/get_started/overview.html",
                 "shows": "Overview page says \"TVM supports importing models from various frameworks, such as PyTorch and ONNX for generic ML models.\" and that the runtime \"works on mobile, edge devices or even bare metal devices.\"",
-                "accessed": "2026-09-30",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "23ea344dba86a4e02b16f8ba9f4c53a7a1c7e82eaa90893b1f8e300731334fcf"
+                "content_sha256": "89370247f0d1869271618c1f6a2c98351f28f266c765b7a3219e72345cbb6d2f"
               },
               {
                 "url": "https://raw.githubusercontent.com/apache/tvm/main/docs/arch/index.rst",
                 "shows": "Architecture doc says \"For backends such as x86 and ARM, we use the LLVM IRBuilder to build in-memory LLVM IR.\" and \"We can also generate source-level languages such as CUDA C and OpenCL.\" and lists \"MetaSchedule for automated performance tuning.\"",
-                "accessed": "2026-09-30",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "1312fdf3183b750503cb467ae222b80da95a98e93a4679295a1aac8366bac777"
+                "content_sha256": "c764aff2754e616f45b0bed5ad3e4aa32a8805c1f9ae005d264b008ac8914f6f"
               },
               {
-                "url": "https://raw.githubusercontent.com/apache/tvm/main/CMakeLists.txt",
-                "shows": "Top-level CMakeLists.txt compiles backend sources in the repository, including \"src/backend/webgpu/codegen/*.cc\" and \"src/backend/metal/codegen/*.cc\", with options \"Build with CUDA\", \"Build with Metal\", \"Build with ROCM\" and \"Build with Vulkan\".",
-                "accessed": "2026-09-30",
+                "url": "https://raw.githubusercontent.com/apache/tvm/main/docs/arch/codegen.rst",
+                "shows": "Code generation doc: \"Each backend registers its build function via FFI\", with rows for \"target.build.rocm\", \"target.build.metal\", \"target.build.opencl\", \"target.build.vulkan\" (\"SPIR-V binary\") and \"target.build.webgpu\" (\"WGSL\").",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "ef07c28c7ed3dc280f9074f73fdf9a24796eb4dd134f54ab7a88941df27b6b5f"
+                "content_sha256": "9d813d851015430f77f7de0fe3f643a0a93f66c4f418e91d7d865c82c5488d43"
               }
             ]
           },
@@ -208805,7 +208826,7 @@
           "freshness": {
             "date": "2026-09-30",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-14"
           }
         },
         {
@@ -209174,35 +209195,35 @@
             "relation": "one_below",
             "confidence": "medium",
             "note": "TensorRT applies graph-level fusion and explicit quantization, with ONNX ingest and a plugin interface for custom layers, compiling to NVIDIA GPU engines. That toolchain is narrowed to one vendor's hardware, one step below Apache TVM's multi-vendor reach.",
-            "last_verified": "2026-09-30",
+            "last_verified": "2026-12-14",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/NVIDIA/TensorRT/main/documents/import_workflows.md",
                 "shows": "Import guide says \"The ONNX path is the most portable way to bring models from PyTorch, TensorFlow, JAX, or any framework with an ONNX exporter.\" and \"A supported NVIDIA GPU (see the [Support Matrix]\".",
-                "accessed": "2026-09-30",
+                "accessed": "2026-12-14",
                 "http_status": 200,
                 "content_sha256": "9da9b6ce8df0645a7eba45f4bf33f96574f4d4ae51353ec53a5f2a15a8eb575c"
               },
               {
                 "url": "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/quantized-types-explicit-quantization.html",
                 "shows": "Explicit quantization page says \"When TensorRT performs these fusions, it replaces the quantizable layers with quantized layers\".",
-                "accessed": "2026-09-30",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "e8db8d5f31420496a400f6a69ef6a387dfd7be978f93e42bae07cf9a2ab1d159"
+                "content_sha256": "797ab711963a1c640f0b2bf0bfb6407c5c7abd48daa55fd579afe67b2d25044c"
               },
               {
                 "url": "https://raw.githubusercontent.com/NVIDIA/TensorRT/main/documents/supported_models.md",
                 "shows": "Supported models doc says \"TensorRT is a general-purpose neural-network graph execution engine, not a model zoo.\" and that the \"Custom Plugin\" section \"covers the escape hatch for ops TensorRT does not yet implement natively.\"",
-                "accessed": "2026-09-30",
+                "accessed": "2026-12-14",
                 "http_status": 200,
                 "content_sha256": "78b034dfc35931bfcfe8d0c6a66c5f64b02f1ae6bb14c00d9825ee78aa19ce21"
               },
               {
                 "url": "https://raw.githubusercontent.com/NVIDIA/TensorRT/main/README.md",
                 "shows": "README says \"Implicit quantization and related APIs have been removed, replaced by [Explicit Quantization]\" and \"IPluginV2 and related APIs have been removed, replaced by [IPluginV3]\" in TensorRT 11.X, and the OSS components include \"the sources for TensorRT plugins and ONNX parser\".",
-                "accessed": "2026-09-30",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "b2fff2e9f2ba3d0678dc170fbbe10bbf33f6f2282e245bb945db19f6275e3803"
+                "content_sha256": "ea3f1477fafbb4d37f014566f5280538a87102622438b420c9421e24ffb428b7"
               }
             ]
           },
@@ -209214,7 +209235,7 @@
           "freshness": {
             "date": "2026-09-30",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-14"
           }
         },
         {
