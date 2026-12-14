@@ -219,3 +219,24 @@ def test_an_ended_product_stays_listed_and_reads_retired():
     row = {"product": "patronus", "openness": {}, "adoption": {}, "capability": {}}
     assert ">retired</span>" not in ns["product_row"](row)
     assert ">retired</span>" in ns["product_row"]({**row, "ended": {"confirmed": {}}})
+
+
+def test_the_openness_by_type_bars_leave_an_ended_product_out():
+    from build import render
+
+    tree = ast.parse(render.NB)
+    cell = next(n for n in tree.body
+                if isinstance(n, ast.FunctionDef) and n.name == "openness_distribution")
+    cell.decorator_list = []
+    ns: dict = {}
+    exec(compile(ast.Module(body=[cell], type_ignores=[]), "openness_distribution", "exec"), ns)
+    rows = [{"type": "software", "openness": {"class": "open_source"}},
+            {"type": "software", "openness": {"class": "closed"}, "ended": {}}]
+    shown = []
+    mo = type("Mo", (), {"Html": staticmethod(shown.append)})
+    ns["openness_distribution"](_StubStyle(), {"categories": {"x": {"products": rows}}},
+                                _StubStyle(), mo)
+    html_out = "".join(str(h) for h in shown)
+    # The software bar holds only the active open-source row, at full width.
+    assert 'title="open_source: 1" style="width:100.0%;' in html_out
+    assert 'title="closed:' not in html_out
