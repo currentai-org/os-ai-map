@@ -872,7 +872,9 @@ band higher: ezkl's PyPI figure alone is level 1, and with its npm package it is
 a precise count from a partial channel, which is undercoverage (R-2026-10-16-a). So a band match
 dates the axis only when the route sums every primary download channel the record sums.
 Otherwise the run declines it, names the route and each channel it does not sum, and leaves the
-stored date where it is.
+stored date where it is. The one exception is the top of the route's ladder: a match there means
+the route's own channel already reaches the highest band, and adding channels can only raise a
+sum, so the run dates it.
 
 Which channels a record sums is read from structured data, never from its note, and it takes two
 facts:
@@ -924,7 +926,8 @@ not be dated because no scheduled run served it. Such a hold records
 `settled_by: scheduled_reconciliation`. When a scheduled, bound read then measures the recorded
 band, the run writes the date and removes that hold in the same change, so the re-dating PR
 carries both. A hold without the marker is never released by a machine, whatever the run
-measures.
+measures. The marker belongs only on an axis a run can date: one whose record sums a channel its
+route never sums takes the read-based path below, and its hold carries no marker.
 
 **Who writes it.** `build/adoption_freshness.py`, and nothing else. `build/reverify.py` refuses
 adoption at the flag, in the planner and in the writer, so a machine cannot re-date the axis by
@@ -934,14 +937,23 @@ different grounds is the state this avoids.
 **A person does not write it either, wherever a route measures the band.** `build/check_verification.py`
 refuses an `adoption.last_verified` without `derived_from` when the product's applicable route is
 one the reconciliation measures (an artifact route: PyPI, npm, Hugging Face, GitHub and the
-rest) on the instrument the score records. A fresh citation does not rescue it, because the fresh-source floor is exactly the
-`sources[].accessed` dating this section rules out. A curator who re-reads such a band sets the
-level and holds the axis with `settled_by: scheduled_reconciliation`, which the first scheduled
-run that measures the same level releases. Three kinds of axis keep the read-based path, because no
-scheduled run can date them: a deliberate null (a searched absence, below), the hand-authored
-instruments, `reported_traction` and `active_users`, and an axis whose route measures another
-instrument, which is a route disagreement to repair rather than a band to re-measure. The axes hand-dated before the
-check are grandfathered by slug and date in `sources/allowlists/hand_dated_adoption.txt`, a
+rest) on the instrument the score records, and can sum everything the record sums. A fresh
+citation does not rescue it, because the fresh-source floor is exactly the `sources[].accessed`
+dating this section rules out. A curator who re-reads such a band sets the level and holds the
+axis with `settled_by: scheduled_reconciliation`, which the first scheduled run that measures the
+same level releases.
+
+Four kinds of axis keep the read-based path, because no scheduled run can date them: a deliberate
+null (a searched absence, below), the hand-authored instruments, `reported_traction` and
+`active_users`, an axis whose route measures another instrument, which is a route disagreement to
+repair rather than a band to re-measure, and an axis whose record sums a download channel of
+another kind than its route's below the top band. The last is the partial-channel match above: the
+PyPI route never sums npm, so a run declines every match on a PyPI-and-npm record, and a hold
+waiting for one would wait for good. A curator who re-reads every channel such a record sums and
+finds the same band dates the axis from that reading, as on any read-based axis, and a hold on it
+carries no `settled_by`, because no run settles it. A channel of the route's own kind does not move
+an axis to this path, since a later run that observes it can date it. The axes hand-dated before
+the check are grandfathered by slug and date in `sources/allowlists/hand_dated_adoption.txt`, a
 draining list that `build/adoption_freshness.py` trims in the change that dates each one.
 
 ### Catching fabrication rather than just inconsistency

@@ -135,6 +135,16 @@ other kind is never covered. One the snapshot holds no observation of is named a
 evidence goes to a person rather than being read as an empty channel. The rule only declines.
 It writes no date, moves no level and releases no hold.
 
+One match is dated all the same: at the top of the route's ladder. There the route's own channel
+already reaches the highest band, and since adding a channel can only raise a sum, the record's
+fuller figure sits in that band too.
+
+Below the top, an axis that sums a channel of another kind than its route's can never be dated by
+a run, so it is not one the scheduled reconciliation measures: `build/check_verification.py`
+leaves it on the read-based path, where a person who re-reads every channel the record sums dates
+it (`machine_routed_adoption`). A channel of the route's own kind does not move an axis there,
+because a later run that observes it can date it.
+
 ## A hold is a person's, unless it says otherwise
 
 An axis held in `sources/verification_queue.yaml` is one a person parked with a question, and a
@@ -146,7 +156,9 @@ The exception is a hold whose question IS the measurement: an axis re-banded by 
 whose band a hand-refreshed read could not date, waits for exactly one thing, a scheduled read
 that measures the recorded band. Such a hold says so with `settled_by: scheduled_reconciliation`.
 For that axis the agreement is the settlement, so the run writes the date and removes the hold
-in the same change, and the re-dating PR carries both.
+in the same change, and the re-dating PR carries both. The marker belongs only on an axis a run
+can date: on one whose record sums a channel its route never sums, the coverage check declines
+the match first, and the hold stays.
 
 ## Advance-only
 
@@ -245,21 +257,21 @@ MAX_BINDING_AGE_DAYS = 14
 #: artifact of the kind it declares. Download counts only: a Homebrew install is its own
 #: instrument and is never added to one, and a registry's project or metadata page is cited for
 #: identity as often as for a figure.
-DOWNLOAD_COUNT_ENDPOINTS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("pypi", re.compile(r"^https?://pypistats\.org/(?:api/)?packages/([^/?#]+)", re.I)),
-    ("pypi", re.compile(r"^https?://(?:www\.)?pepy\.tech/projects?/([^/?#]+)", re.I)),
-    ("pypi", re.compile(r"^https?://api\.pepy\.tech/api/v\d+/projects/([^/?#]+)", re.I)),
-    ("npm", re.compile(
-        r"^https?://api\.npmjs\.org/downloads/(?:point|range)/[^/?#]+/((?:@[^/?#]+/)?[^/?#]+)", re.I)),
-    ("crates", re.compile(r"^https?://crates\.io/api/v1/crates/([^/?#]+)", re.I)),
-    ("huggingface_model", re.compile(r"^https?://huggingface\.co/api/models/([^/?#]+/[^/?#]+)", re.I)),
-    ("huggingface_model", re.compile(r"^https?://huggingface\.co/api/models/?(?:\?.*)?$", re.I)),
-    ("huggingface_dataset", re.compile(
-        r"^https?://huggingface\.co/api/datasets/([^/?#]+/[^/?#]+)", re.I)),
-    ("huggingface_dataset", re.compile(r"^https?://huggingface\.co/api/datasets/?(?:\?.*)?$", re.I)),
-    ("docker", re.compile(r"^https?://hub\.docker\.com/v2/repositories/([^/?#]+)/([^/?#]+)", re.I)),
-    ("docker", re.compile(
-        r"^https?://hub\.docker\.com/v2/namespaces/([^/?#]+)/repositories/([^/?#]+)", re.I)),
+DOWNLOAD_COUNT_ENDPOINTS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
+    (kind, re.compile(pattern, re.IGNORECASE))
+    for kind, pattern in (
+        ("pypi", r"^https?://pypistats\.org/(?:api/)?packages/([^/?#]+)"),
+        ("pypi", r"^https?://(?:www\.)?pepy\.tech/projects?/([^/?#]+)"),
+        ("pypi", r"^https?://api\.pepy\.tech/api/v\d+/projects/([^/?#]+)"),
+        ("npm", r"^https?://api\.npmjs\.org/downloads/(?:point|range)/[^/?#]+/((?:@[^/?#]+/)?[^/?#]+)"),
+        ("crates", r"^https?://crates\.io/api/v1/crates/([^/?#]+)"),
+        ("huggingface_model", r"^https?://huggingface\.co/api/models/([^/?#]+/[^/?#]+)"),
+        ("huggingface_model", r"^https?://huggingface\.co/api/models/?(?:\?.*)?$"),
+        ("huggingface_dataset", r"^https?://huggingface\.co/api/datasets/([^/?#]+/[^/?#]+)"),
+        ("huggingface_dataset", r"^https?://huggingface\.co/api/datasets/?(?:\?.*)?$"),
+        ("docker", r"^https?://hub\.docker\.com/v2/repositories/([^/?#]+)/([^/?#]+)"),
+        ("docker", r"^https?://hub\.docker\.com/v2/namespaces/([^/?#]+)/repositories/([^/?#]+)"),
+    )
 )
 #: The artifact kinds a record can sum a download count over. A band match is checked for channel
 #: coverage only when its route sums one of these; a stars or install route sums its own unit.
@@ -617,22 +629,35 @@ def cited_download_channels(url: object) -> list[Channel]:
 def summed_channels(slug: str, block: Mapping, product: Mapping | None) -> list[Channel]:
     """The primary download channels this adoption record sums, in citation order.
 
-    A channel counts when the record cites its download-count endpoint AND the product declares
-    the artifact without `not_primary_channel`; the module docstring says why both. A listing
-    counts as its kind when the product declares a primary artifact of that kind. Ids come back
-    in the product's declared spelling, so a decline names the artifact the way the product file
-    does.
+    Reads the product's declared artifacts from its record (`product`, as parsed from
+    `sources/products/<slug>.yaml`) and hands them to `cited_primary_channels`.
     """
     if not product:
         return []
     from build.serialize_registry import product_artifact_rows
 
-    declared: dict[tuple[str, str], str] = {}
-    for artifact in product_artifact_rows(slug, dict(product))[0]:
-        if artifact["not_primary_channel"]:
-            continue
-        kind, ident = artifact["artifact_kind"], artifact["artifact_id"]
-        declared[(kind, fold_for_proposal(kind, ident))] = ident
+    primary = [
+        (artifact["artifact_kind"], artifact["artifact_id"])
+        for artifact in product_artifact_rows(slug, dict(product))[0]
+        if not artifact["not_primary_channel"]
+    ]
+    return cited_primary_channels(block, primary)
+
+
+def cited_primary_channels(block: Mapping, primary: Iterable[tuple[str, str]]) -> list[Channel]:
+    """The channels in `primary` whose download figure this adoption record cites.
+
+    `primary` is the product's declared artifacts without `not_primary_channel`, as
+    `(artifact_kind, artifact_id)` pairs. A channel counts when the record cites its
+    download-count endpoint AND it is one of these; the module docstring says why both. A listing
+    counts as its kind when a primary artifact of that kind is declared. Ids come back in the
+    product's declared spelling, so a decline names the artifact the way the product file does.
+    """
+    declared: dict[tuple[str, str], str] = {
+        (kind, fold_for_proposal(kind, ident)): ident
+        for kind, ident in primary
+        if kind in DOWNLOAD_KINDS
+    }
     declared_kinds = {kind for kind, _ in declared}
     out: list[Channel] = []
     for source in block.get("sources") or []:
@@ -650,10 +675,17 @@ def summed_channels(slug: str, block: Mapping, product: Mapping | None) -> list[
 
 
 def observed_artifacts(observations: Iterable[Mapping]) -> dict[str, set[tuple[str, str, str]]]:
-    """slug -> every `(artifact_kind, metric_type, folded id)` the snapshot observed for it."""
+    """slug -> every `(artifact_kind, metric_type, folded id)` the snapshot observed for it.
+
+    Only download kinds are kept: they are the only channels a coverage check asks about, and an
+    observation of a kind the identity rules do not know (a new collector's) must not stop the
+    run, which folding it would.
+    """
     out: dict[str, set[tuple[str, str, str]]] = {}
     for obs in observations:
         kind = obs["artifact_kind"]
+        if kind not in DOWNLOAD_KINDS:
+            continue
         out.setdefault(obs["product_slug"], set()).add(
             (kind, obs["metric_type"], fold_for_proposal(kind, str(obs["artifact_id"])))
         )
@@ -683,6 +715,8 @@ def coverage_problem(
     route: Mapping | None,
     channels: Iterable[Channel],
     seen: set[tuple[str, str, str]] | None = None,
+    *,
+    level: int | None = None,
 ) -> str | None:
     """Why the winning route does not sum every channel in `channels`, or `None` if it does.
 
@@ -692,8 +726,15 @@ def coverage_problem(
     context. `seen` is what the snapshot observed for this product; `None` means the caller has
     no observations, in which case a channel of the route's kind is taken as summed (the
     reconciliation abstains when one is missing) and a channel of another kind is still not.
+
+    `level` is the band the record carries. At the top of the route's ladder (`top_level`, which
+    `compiled_routes` attaches) nothing is wrong: a band match there means the route's own channel
+    already reaches the top band, and adding channels can only raise a sum.
     """
     if not route or route.get("artifact_kind") not in DOWNLOAD_KINDS:
+        return None
+    top = route.get("top_level")
+    if top is not None and level is not None and level >= top:
         return None
     uncovered: list[str] = []
     for channel in channels:
@@ -793,7 +834,8 @@ def plan(
             continue
         channels = summed_channels(slug, block, _product_record(base, slug))
         problem = coverage_problem(
-            route_of(row["route_id"]), channels, None if seen is None else seen.get(slug, set())
+            route_of(row["route_id"]), channels,
+            None if seen is None else seen.get(slug, set()), level=block.get("level"),
         ) if channels else None
         if problem:
             declined.append(f"{slug}: {problem}")
@@ -1023,11 +1065,34 @@ def compiled_routes(root: Path | None = None) -> dict[str, dict]:
     """route id -> the compiled adoption route, as the routing tables build it.
 
     The planner reads a route's artifact kind and metric from here to ask which channels a band
-    match summed. Compiling reads the routing source, so a caller compiles once per run.
+    match summed, and `top_level` to know when that question cannot change the answer.
+    Compiling reads the routing source, so a caller compiles once per run.
     """
     from build.adoption_measurements import all_routes, load_inputs
 
-    return {route["route_id"]: route for route in all_routes(load_inputs(root or ROOT)[0])}
+    inputs = load_inputs(root or ROOT)
+    routes = with_top_levels(all_routes(inputs.routing_tables), inputs.routing_tables,
+                             inputs.band_rows)
+    return {route["route_id"]: route for route in routes}
+
+
+def with_top_levels(
+    routes: Iterable[Mapping], routing_tables: Mapping[str, Sequence[Mapping]],
+    band_rows: Iterable[Mapping],
+) -> list[dict]:
+    """Each route with `top_level`: the highest level any of its band sets reaches.
+
+    The highest over every product type, so a match counts as the top band only where no band
+    set of the route reaches higher. A route with no band set carries `None`.
+    """
+    level_of: dict[str, int] = {}
+    for row in band_rows:
+        level_of[row["band_set_id"]] = max(level_of.get(row["band_set_id"], 0), int(row["level"]))
+    top: dict[str, int] = {}
+    for row in routing_tables["adoption_route_band_sets"]:
+        if row["band_set_id"] in level_of:
+            top[row["route_id"]] = max(top.get(row["route_id"], 0), level_of[row["band_set_id"]])
+    return [{**route, "top_level": top.get(route["route_id"])} for route in routes]
 
 
 def _route_lookup(routes: Mapping[str, Mapping] | None, root: Path) -> Callable[[str], Mapping | None]:
@@ -1125,6 +1190,10 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
                           indent=2, default=str)
     if args.json_out:
         args.json_out.write_text(document + "\n")
+    if args.queue:
+        args.queue.write_text(render_queue(entries) + "\n")
+    if args.declined:
+        args.declined.write_text(render_declined(declined, unbound) + "\n")
     if args.json:
         print(document)
         return 0
@@ -1154,10 +1223,6 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     print("matches not dated")
     print(render_declined(declined, unbound))
 
-    if args.queue:
-        args.queue.write_text(render_queue(entries) + "\n")
-    if args.declined:
-        args.declined.write_text(render_declined(declined, unbound) + "\n")
     if args.apply and unbound:
         # Not an error. The comparison is worth running unbound — it is what produces the queue —
         # and a read that cannot name its run has simply not earned a date this week.

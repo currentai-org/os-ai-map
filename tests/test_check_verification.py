@@ -339,6 +339,114 @@ def test_the_machine_routed_set_is_only_routes_that_can_date_the_axis():
         assert instrument[route] == block.get("signal_type"), (slug, route)
 
 
+# --- an axis whose record sums a channel its route never sums ---
+#
+# The planner declines a band match whose route does not sum every download channel the record
+# sums (R-2026-10-16-a), and no route sums two artifact kinds. Below the top band such an axis can
+# never be dated by a run, so it is not machine-routed: a person who re-reads every channel dates
+# it, as on any read-based axis.
+
+PYPISTATS = "https://pypistats.org/api/packages/m/recent"
+NPM_POINT = "https://api.npmjs.org/downloads/point/last-month/m"
+
+
+def _routing(monkeypatch, declared):
+    """Stand a two-route table (PyPI first, then npm) with a five-level ladder in for the corpus's,
+    with `declared` the `(kind, id)` primary artifacts of product `m`."""
+    from build import adoption_measurements
+
+    routes = [
+        {"route_id": "pypi.downloads_30d", "route_order": 1, "artifact_kind": "pypi",
+         "metric_type": "downloads", "instrument_type": "usage_volume"},
+        {"route_id": "npm.downloads_30d", "route_order": 2, "artifact_kind": "npm",
+         "metric_type": "downloads", "instrument_type": "usage_volume"},
+    ]
+    tables = {
+        "adoption_routes": routes,
+        "adoption_route_scopes": [],
+        "adoption_route_band_sets": [
+            {"route_id": r["route_id"], "product_type": "software", "band_set_id": "usage"}
+            for r in routes
+        ],
+    }
+    bands = [{"band_set_id": "usage", "level": level, "above": 10 ** (level + 2)}
+             for level in range(1, 6)]
+    inputs = adoption_measurements.Inputs(
+        tables, bands, {}, {"m": {kind for kind, _ in declared}}, {}, {}, {"m": set(declared)},
+    )
+    monkeypatch.setattr(adoption_measurements, "load_inputs", lambda root=None: inputs)
+
+
+def _hand_dated(level, *urls, date="2026-07-30"):
+    return {"m": {"product": "m", "adoption": {
+        "level": level, "signal_type": "usage_volume", "last_verified": date,
+        "sources": [_src(url, date) for url in urls]}}}
+
+
+def test_a_multi_channel_axis_is_not_machine_routed_so_a_hand_date_passes(monkeypatch):
+    """PyPI and npm summed, the PyPI route reads PyPI alone: no run can date it, a reading can."""
+    from build.check_verification import machine_routed_adoption
+
+    _routing(monkeypatch, [("pypi", "m"), ("npm", "m")])
+    scores = _hand_dated(3, PYPISTATS, NPM_POINT)
+    routed = machine_routed_adoption(scores, {})
+    assert routed == {}
+    assert invariant(scores, {}, {}, {}, machine_routed=routed) == []
+
+
+def test_a_single_channel_axis_is_still_machine_routed(monkeypatch):
+    """The npm package is declared, but the record sums PyPI alone, so a run can date it."""
+    from build.check_verification import machine_routed_adoption
+
+    _routing(monkeypatch, [("pypi", "m"), ("npm", "m")])
+    scores = _hand_dated(3, PYPISTATS)
+    routed = machine_routed_adoption(scores, {})
+    assert routed == {"m": "pypi.downloads_30d"}
+    problems = invariant(scores, {}, {}, {}, machine_routed=routed)
+    assert len(problems) == 1 and "settled_by: scheduled_reconciliation" in problems[0]
+
+
+def test_a_multi_channel_axis_at_the_top_band_stays_machine_routed(monkeypatch):
+    """At the top band the planner dates the match, since a sum can only grow, so a run can date
+    the axis and a hand date is refused as on any other machine-routed axis."""
+    from build.check_verification import machine_routed_adoption
+
+    _routing(monkeypatch, [("pypi", "m"), ("npm", "m")])
+    assert machine_routed_adoption(_hand_dated(5, PYPISTATS, NPM_POINT), {}) == {
+        "m": "pypi.downloads_30d"}
+
+
+def test_a_second_channel_of_the_routes_own_kind_stays_machine_routed(monkeypatch):
+    """Two PyPI packages: the PyPI route sums both once a run observes them."""
+    from build.check_verification import machine_routed_adoption
+
+    _routing(monkeypatch, [("pypi", "m"), ("pypi", "m-gpu")])
+    scores = _hand_dated(3, PYPISTATS, "https://pypistats.org/api/packages/m-gpu/recent")
+    assert machine_routed_adoption(scores, {}) == {"m": "pypi.downloads_30d"}
+
+
+def test_no_held_multi_channel_axis_waits_for_a_scheduled_run(monkeypatch):
+    """A hold marked `settled_by: scheduled_reconciliation` on an axis whose record sums a channel
+    its route never sums would wait for good: the planner declines every such match. Its hold
+    takes the read-based path, with no marker."""
+    import build.check_verification as cv
+    from build.adoption_freshness import RELEASE_KEY, RELEASE_ON, adoption_holds
+
+    scores, categories, _ = cv.load()
+    routed = cv.machine_routed_adoption(scores, categories)
+    monkeypatch.setattr(cv, "coverage_problem", lambda *args, **kwargs: None)
+    on_instrument = cv.machine_routed_adoption(scores, categories)
+    waiting = sorted(
+        slug for slug, hold in adoption_holds().items()
+        if hold.get(RELEASE_KEY) == RELEASE_ON and slug in on_instrument and slug not in routed
+    )
+    assert not waiting, (
+        "these holds wait for a scheduled run that can never date their axis, because the record "
+        "sums a channel the route does not. Drop settled_by and say the axis takes the read-based "
+        "path:\n  " + "\n  ".join(waiting)
+    )
+
+
 # --- the repo itself ---
 
 def test_the_repo_passes_all_three_gates():

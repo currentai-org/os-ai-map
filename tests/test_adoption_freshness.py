@@ -27,6 +27,7 @@ record, and the field appearing on an axis that does not derive.
 from __future__ import annotations
 
 import datetime
+import json
 from pathlib import Path
 
 import pytest
@@ -743,11 +744,11 @@ def test_a_match_on_one_of_two_summed_channels_is_declined(tmp_path):
     changes, declined = af.plan([_row(slug="ezkl")], BOUND, root=root, observations=seen,
                                 routes=ROUTES)
     assert changes == []
-    assert declined == [
+    assert declined == [(
         "ezkl: route pypi.downloads_30d does not sum npm @ezkljs/engine, which the record sums. "
         "A precise count from a partial channel is undercoverage (R-2026-10-16-a), so the match "
         "is not dated"
-    ]
+    )]
     assert _adoption(root, "ezkl")["last_verified"] == "2026-08-01"
 
 
@@ -797,11 +798,11 @@ def test_a_declared_channel_the_snapshot_never_observed_declines(tmp_path):
         [_row(slug="supermemory")], BOUND, root=root,
         observations=_observed("supermemory", ("pypi", "supermemory")), routes=ROUTES)
     assert changes == []
-    assert declined == [
+    assert declined == [(
         "supermemory: route pypi.downloads_30d does not sum npm supermemory (this snapshot holds "
         "no observation of it), which the record sums. A precise count from a partial channel is "
         "undercoverage (R-2026-10-16-a), so the match is not dated"
-    ]
+    )]
 
 
 def test_an_unobserved_channel_of_the_routes_own_kind_declines(tmp_path):
@@ -835,6 +836,58 @@ def test_a_partial_channel_match_releases_no_hold(tmp_path):
     assert changes == []
     assert declined[0].startswith("widget: route pypi.downloads_30d does not sum npm widget")
     assert (root / "sources" / "verification_queue.yaml").read_text() == QUEUE
+
+
+#: The same routes, each topping out at level 5, as `compiled_routes` attaches it.
+TOPPED = {route_id: {**route, "top_level": 5} for route_id, route in ROUTES.items()}
+
+
+def test_a_partial_channel_match_at_the_top_band_dates(tmp_path):
+    """ag-ui: PyPI alone already reads level 5, and adding npm can only raise the sum."""
+    root = _corpus(tmp_path, {"ag-ui": {**_cites(PYPISTATS.format("ag-ui-protocol"),
+                                                 NPM_POINT.format("@ag-ui/core")), "level": 5}})
+    _declares(root, "ag-ui", pypi=["https://pypi.org/project/ag-ui-protocol/"],
+              npm=["https://www.npmjs.com/package/@ag-ui/core"])
+    seen = _observed("ag-ui", ("pypi", "ag-ui-protocol"), ("npm", "@ag-ui/core"))
+    changes, declined = af.plan([_row(slug="ag-ui", recorded=5, measured=5)], BOUND, root=root,
+                                observations=seen, routes=TOPPED)
+    assert [c.product_slug for c in changes] == ["ag-ui"]
+    assert declined == []
+
+
+def test_an_unobserved_channel_at_the_top_band_still_dates(tmp_path):
+    """model-context-protocol: npm unobserved, but no npm figure could lower a level-5 sum."""
+    root = _corpus(tmp_path, {"mcp": {**_cites(PYPISTATS.format("mcp"),
+                                               NPM_POINT.format("@modelcontextprotocol/sdk")),
+                                      "level": 5}})
+    _declares(root, "mcp", pypi=["https://pypi.org/project/mcp/"],
+              npm=["https://www.npmjs.com/package/@modelcontextprotocol/sdk"])
+    changes, declined = af.plan([_row(slug="mcp", recorded=5, measured=5)], BOUND, root=root,
+                                observations=_observed("mcp", ("pypi", "mcp")), routes=TOPPED)
+    assert [c.product_slug for c in changes] == ["mcp"]
+    assert declined == []
+
+
+def test_below_the_top_band_the_partial_channel_match_is_still_declined(tmp_path):
+    root = _corpus(tmp_path, {"widget": {**_cites(PYPISTATS.format("widget"),
+                                                  NPM_POINT.format("widget")), "level": 4}})
+    _declares(root, "widget", pypi=["https://pypi.org/project/widget/"],
+              npm=["https://www.npmjs.com/package/widget"])
+    seen = _observed("widget", ("pypi", "widget"), ("npm", "widget"))
+    changes, declined = af.plan([_row(recorded=4, measured=4)], BOUND, root=root,
+                                observations=seen, routes=TOPPED)
+    assert changes == []
+    assert declined[0].startswith("widget: route pypi.downloads_30d does not sum npm widget")
+
+
+def test_an_observation_of_a_kind_identity_does_not_know_is_ignored():
+    """A new collector's kind must not stop the run: only download kinds are folded."""
+    seen = af.observed_artifacts(
+        _observed("widget", ("pypi", "Widget_GPU"))
+        + [{"product_slug": "widget", "artifact_kind": "go_module",
+            "artifact_id": "example.com/widget", "metric_type": "downloads"}]
+    )
+    assert seen == {"widget": {("pypi", "downloads", "widget-gpu")}}
 
 
 def test_another_kind_is_never_covered_even_without_observations(tmp_path):
@@ -945,6 +998,10 @@ def test_every_download_route_is_one_the_endpoint_table_can_name():
     routes = af.compiled_routes()
     download_kinds = {r["artifact_kind"] for r in routes.values() if r["metric_type"] == "downloads"}
     assert download_kinds and download_kinds <= af.DOWNLOAD_KINDS
+    # The top-band exception needs each download route's ladder top; a route without one would
+    # quietly never get it.
+    assert all(isinstance(r["top_level"], int) for r in routes.values()
+               if r["artifact_kind"] in af.DOWNLOAD_KINDS), routes
 
 
 def test_the_declines_are_named_in_the_report_and_the_file(tmp_path, monkeypatch, capsys):
@@ -970,6 +1027,27 @@ def test_the_declines_are_named_in_the_report_and_the_file(tmp_path, monkeypatch
     report = out[out.index("\nmatches not dated\n"):]
     assert "ezkl: route pypi.downloads_30d does not sum npm @ezkljs/engine" in report
     assert declined_path.read_text().startswith("ezkl: route pypi.downloads_30d does not sum")
+
+
+def test_the_declines_and_the_queue_are_written_with_json_too(tmp_path, monkeypatch, capsys):
+    root = _corpus(tmp_path, {"ezkl": _cites(PYPISTATS.format("ezkl"),
+                                             NPM_POINT.format("@ezkljs/engine"))})
+    _declares(root, "ezkl", pypi=["https://pypi.org/project/ezkl/"],
+              npm=["https://www.npmjs.com/package/@ezkljs/engine"])
+    seen = _observed("ezkl", ("pypi", "ezkl"), ("npm", "@ezkljs/engine"))
+    monkeypatch.setattr(af, "_reconciliation_rows",
+                        lambda live, dirty: ([_row(slug="ezkl")], seen, dict(BOUND)))
+    monkeypatch.setattr(af, "snapshot_record", lambda obs: {
+        "observation_snapshot_id": SNAPSHOT, "observed_from": "2026-08-16",
+        "observed_to": "2026-08-24", "row_count": len(obs)})
+    monkeypatch.setattr(af, "compiled_routes", lambda root=None: ROUTES)
+    declined_path, queue_path = tmp_path / "declined.md", tmp_path / "queue.md"
+    assert af.main(["--json", "--declined", str(declined_path), "--queue", str(queue_path)],
+                   root=root) == 0
+    document = json.loads(capsys.readouterr().out)
+    assert document["declined"][0].startswith("ezkl: route pypi.downloads_30d does not sum")
+    assert declined_path.read_text().startswith("ezkl: route pypi.downloads_30d does not sum")
+    assert queue_path.exists()
 
 
 def test_an_unbound_read_summarizes_its_declines_rather_than_listing_each():
