@@ -84,8 +84,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   sums only some of the download channels the record sums, or a channel the snapshot never
   observed, and names every match it did not date, with the reason, in the run summary and the
   re-dating PR (R-2026-10-16-a). An axis whose record sums a channel of another kind than its
-  route's takes the read-based path, so a curator who re-reads every channel dates it, and seven
-  holds that waited for a scheduled run on such an axis now say so
+  route's takes the read-based path at any band, so a curator who re-reads every channel dates it,
+  and seven holds that waited for a scheduled run on such an axis now say so. The 2026-12-11
+  adoption dates of `whisper` and `x402`, earned on one of the channels each record sums, were
+  dropped and the axes held for a re-band
   ([#1221](https://github.com/currentai-org/os-ai-map/pull/1221)).
 - Eleven software records moved on the maintainer's `source` rulings (R-2026-12-13-d to -h), each
   re-read against its own sources. To 1/closed: `webcontainers`, `patronus-evaluation-platform`,
