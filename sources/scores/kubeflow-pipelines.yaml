@@ -81,18 +81,33 @@ capability:
   note: 'KFP treats a pipeline run as a first-class object it tracks end to end: it decides the order in
     which steps run and which cluster executes them. It leaves placement of each container step to the Kubernetes
     scheduler rather than deciding placement itself.'
-  last_verified: '2026-09-15'
+  last_verified: '2026-12-15'
   sources:
   - url: https://raw.githubusercontent.com/kubeflow/pipelines/master/sdk/python/kfp/dsl/types/artifact_types.py
     shows: 'The KFP SDK''s artifact type definitions: Model with schema_title system.Model,
       plus Dataset, Metrics and ClassificationMetrics. Establishes the typed ML artifact
       system that distinguishes KFP from the general workflow engine it runs on.'
-    accessed: '2026-09-15'
+    accessed: '2026-12-15'
     http_status: 200
-    content_sha256: 4a79a4e0a59c9b65bf4043bcb5a7b6e74143ade329d73a44aa62156877d18c1a
+    content_sha256: 36028009edf7e6009bc3fc6d9fd420444ed52263de9b09bc743adef6e76545d9
   - url: https://www.kubeflow.org/docs/components/pipelines/overview/
-    shows: Kubeflow Pipelines overview, describing pipelines as containerized components
-      with typed inputs and outputs run on Kubernetes.
-    accessed: '2026-09-15'
+    shows: 'The Kubeflow Pipelines overview: "a platform for building and deploying portable and scalable
+      machine learning (ML) workflows using containers on Kubernetes-based systems", where "each component
+      execution corresponds to a single container execution, which may create ML artifacts".'
+    accessed: '2026-12-15'
     http_status: 200
-    content_sha256: 9c269ca81c59b3ca2507df59f2a9ea018c400e4a1a49234faa7091f3885c94c5
+    content_sha256: a3d24fa71a7e45d69b5b9bb34a9650baa6d721abc4fa86691c0b5b953055013a
+  - url: https://raw.githubusercontent.com/kubeflow/pipelines/master/sdk/python/kfp/dsl/pipeline_task.py
+    shows: The SDK's PipelineTask defines "def set_accelerator_type(", documented as "Sets accelerator type
+      to use when executing this task.", and "def set_accelerator_limit(", documented as "Sets accelerator
+      limit (maximum) for the task."
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: b3e2e50263aacec1456660587005f968f1a86ac524da5b003c949529976d94fa
+  - url: https://www.kubeflow.org/docs/components/pipelines/concepts/metadata/
+    shows: 'The ML Metadata concept page: "Kubeflow Pipelines backend stores runtime information of a pipeline
+      run in Metadata store" and "You can view the connection between Artifacts and Executions across Pipeline
+      Runs, if one Artifact is being used by multiple Executions in different Runs."'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 623f2870d5448b67648d2af16f3d718025b94abd34aa77f55117fcce1730627f
