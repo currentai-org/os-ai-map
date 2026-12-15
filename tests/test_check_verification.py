@@ -343,8 +343,9 @@ def test_the_machine_routed_set_is_only_routes_that_can_date_the_axis():
 #
 # The planner declines a band match whose route does not sum every download channel the record
 # sums (R-2026-10-16-a), and no route sums two artifact kinds. Below the top band such an axis can
-# never be dated by a run, so it is not machine-routed: a person who re-reads every channel dates
-# it, as on any read-based axis.
+# never be dated by a run, and at the top band only a run that measured the top band can, which
+# the gate cannot see. So it is not machine-routed: a person who re-reads every channel dates it,
+# as on any read-based axis, and a run that does date it is accepted too.
 
 PYPISTATS = "https://pypistats.org/api/packages/m/recent"
 NPM_POINT = "https://api.npmjs.org/downloads/point/last-month/m"
@@ -406,14 +407,37 @@ def test_a_single_channel_axis_is_still_machine_routed(monkeypatch):
     assert len(problems) == 1 and "settled_by: scheduled_reconciliation" in problems[0]
 
 
-def test_a_multi_channel_axis_at_the_top_band_stays_machine_routed(monkeypatch):
-    """At the top band the planner dates the match, since a sum can only grow, so a run can date
-    the axis and a hand date is refused as on any other machine-routed axis."""
+def test_a_multi_channel_axis_at_the_top_band_is_not_machine_routed(monkeypatch):
+    """The planner dates a top-band match only when the route actually measured the top band. The
+    gate has no observation, so it cannot know that; a hand date passes, as below the top."""
     from build.check_verification import machine_routed_adoption
 
     _routing(monkeypatch, [("pypi", "m"), ("npm", "m")])
-    assert machine_routed_adoption(_hand_dated(5, PYPISTATS, NPM_POINT), {}) == {
-        "m": "pypi.downloads_30d"}
+    scores = _hand_dated(5, PYPISTATS, NPM_POINT)
+    routed = machine_routed_adoption(scores, {})
+    assert routed == {}
+    assert invariant(scores, {}, {}, {}, machine_routed=routed) == []
+
+
+def test_a_top_band_axis_whose_route_channel_alone_sits_lower_can_still_be_dated(monkeypatch):
+    """The whisper shape: the record sums PyPI and Hub checkpoints to the top band, while PyPI
+    alone sits a band lower. Every run sees PyPI at level 4 against a recorded 5, a tier change,
+    so no run dates the axis. Were it machine-routed, its hand date would be refused too and
+    nothing could ever date it."""
+    from build.adoption_freshness import coverage_problem
+    from build.check_verification import machine_routed_adoption
+
+    _routing(monkeypatch, [("pypi", "m"), ("huggingface_model", "org/m")])
+    scores = _hand_dated(5, PYPISTATS, "https://huggingface.co/api/models/org/m?expand[]=downloads")
+    routed = machine_routed_adoption(scores, {})
+    assert routed == {}
+    assert invariant(scores, {}, {}, {}, machine_routed=routed) == []
+    # The planner keeps its exemption: a run that does measure the top band dates the match.
+    route = {"route_id": "pypi.downloads_30d", "artifact_kind": "pypi",
+             "metric_type": "downloads", "top_level": 5}
+    channels = [("pypi", "m"), ("huggingface_model", "org/m")]
+    assert coverage_problem(route, channels, level=5) is None
+    assert coverage_problem(route, channels, level=4) is not None
 
 
 def test_a_second_channel_of_the_routes_own_kind_stays_machine_routed(monkeypatch):

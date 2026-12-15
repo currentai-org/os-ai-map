@@ -55,10 +55,11 @@ absence, re-confirmed by re-reading the page), the hand-authored instruments
 (`reported_traction`, `active_users`), which have no collector behind them, and an axis whose
 applicable route measures another instrument than the one recorded, which the reconciliation
 queues as a route disagreement rather than ever dating. So does an axis whose record sums a
-download channel of another kind than its route's (PyPI and npm, say, on the PyPI route) below
-the top band: the planner declines that match as undercoverage (R-2026-10-16-a), so no run will
-ever date it. Dating those by reading is what the guide prescribes, and refusing it would leave
-them undatable.
+download channel of another kind than its route's (PyPI and npm, say, on the PyPI route): below
+the top band the planner declines that match as undercoverage (R-2026-10-16-a), so no run will
+ever date it, and at the top band a run dates it only if the route's own channel reaches that
+band, which this check cannot see. Dating those by reading is what the guide prescribes, and
+refusing it would leave them undatable; a derived date on one is still accepted.
 
 The axes hand-dated before this rule are listed, slug and date, in
 `sources/allowlists/hand_dated_adoption.txt`. It is a draining list: a line names the exact date
@@ -121,7 +122,6 @@ from build.adoption_freshness import (
     derivation_problems,
     hand_dated_allowlist,
     known_route_ids,
-    with_top_levels,
 )
 # `recorded_dimensions` lives in check_rubric so `build/source_claims.py` can share it
 # without importing this module's adoption dependencies; re-exported here for callers.
@@ -193,7 +193,7 @@ def machine_routed_adoption(scores: dict, categories: dict, root: Path | None = 
 
     inputs = load_inputs(root or ROOT)
     tables, declared = inputs.routing_tables, inputs.declared_artifacts
-    routes = with_top_levels(all_routes(tables), tables, inputs.band_rows)
+    routes = all_routes(tables)
     scopes = route_scopes(tables)
     owner = category_of(categories)
     out: dict[str, str] = {}
@@ -212,9 +212,14 @@ def machine_routed_adoption(scores: dict, categories: dict, root: Path | None = 
             continue
         # Nor can a run date a figure that sums a channel of another kind than the route's: the
         # planner declines that match (R-2026-10-16-a), so the axis keeps the read-based path,
-        # as a cross-instrument one does. The top band is the exception the planner makes too.
+        # as a cross-instrument one does. The planner's top-band exemption is not applied here.
+        # It holds only when the route actually measured the top band, and there is no
+        # observation here, only the recorded level: a top-band record whose route channel alone
+        # sits a band lower would stay machine-routed while every run declined it as a tier
+        # change, so nothing could ever date it. Such an axis takes either a run's date (when a
+        # run does measure the top band) or a hand date.
         channels = cited_primary_channels(block, inputs.primary_artifacts.get(slug, ()))
-        if channels and coverage_problem(route, channels, level=block.get("level")):
+        if channels and coverage_problem(route, channels):
             continue
         out[slug] = route["route_id"]
     return out

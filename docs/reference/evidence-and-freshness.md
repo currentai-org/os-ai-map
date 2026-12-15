@@ -943,18 +943,17 @@ dating this section rules out. A curator who re-reads such a band sets the level
 axis with `settled_by: scheduled_reconciliation`, which the first scheduled run that measures the
 same level releases.
 
-Four kinds of axis keep the read-based path, because no scheduled run can date them: a deliberate
-null (a searched absence, below), the hand-authored instruments, `reported_traction` and
-`active_users`, an axis whose route measures another instrument, which is a route disagreement to
-repair rather than a band to re-measure, and an axis whose record sums a download channel of
-another kind than its route's below the top band. The last is the partial-channel match above: the
-PyPI route never sums npm, so a run declines every match on a PyPI-and-npm record, and a hold
-waiting for one would wait for good. A curator who re-reads every channel such a record sums and
-finds the same band dates the axis from that reading, as on any read-based axis, and a hold on it
-carries no `settled_by`, because no run settles it. A channel of the route's own kind does not move
-an axis to this path, since a later run that observes it can date it. The axes hand-dated before
-the check are grandfathered by slug and date in `sources/allowlists/hand_dated_adoption.txt`, a
-draining list that `build/adoption_freshness.py` trims in the change that dates each one.
+Four kinds of axis keep the read-based path, because no scheduled run can be relied on to date
+them: a deliberate null (a searched absence, below), the hand-authored instruments,
+`reported_traction` and `active_users`, an axis whose route measures another instrument, which is
+a route disagreement to repair rather than a band to re-measure, and an axis whose record sums a
+download channel of another kind than its route's, at any band
+([the partial-channel match](#how-an-adoption-date-is-earned) above), whose hold carries no
+`settled_by`. At the top band a run still dates that last kind when its route measures the top
+band, but the check has no observation to tell that from a route channel that alone sits a band
+lower, so it accepts either date. The axes hand-dated before the check are grandfathered by slug
+and date in `sources/allowlists/hand_dated_adoption.txt`, a draining list that
+`build/adoption_freshness.py` trims in the change that dates each one.
 
 ### Catching fabrication rather than just inconsistency
 

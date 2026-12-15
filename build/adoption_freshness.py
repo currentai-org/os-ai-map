@@ -139,11 +139,15 @@ One match is dated all the same: at the top of the route's ladder. There the rou
 already reaches the highest band, and since adding a channel can only raise a sum, the record's
 fuller figure sits in that band too.
 
-Below the top, an axis that sums a channel of another kind than its route's can never be dated by
-a run, so it is not one the scheduled reconciliation measures: `build/check_verification.py`
-leaves it on the read-based path, where a person who re-reads every channel the record sums dates
-it (`machine_routed_adoption`). A channel of the route's own kind does not move an axis there,
-because a later run that observes it can date it.
+An axis that sums a channel of another kind than its route's is not one the scheduled
+reconciliation reliably measures, so `build/check_verification.py` leaves it on the read-based
+path, where a person who re-reads every channel the record sums dates it
+(`machine_routed_adoption`). That holds at the top band too. There a run dates the axis only when
+the route's own channel reaches the top band, and the gate, which has no observation, cannot tell
+that from a top-band record whose route channel alone sits a band lower; holding the second for a
+run would hold it for good. So a top-band axis of that shape takes either a run's date or a hand
+date. A channel of the route's own kind does not move an axis to the read-based path, because a
+later run that observes it can date it.
 
 ## A hold is a person's, unless it says otherwise
 
