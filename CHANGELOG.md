@@ -18,6 +18,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- The Pedagogy Benchmark, Fab AI Foundation's teacher-exam questions on pedagogical knowledge with a
+  human-reviewed Krio and Tanzanian Kiswahili subset, in Benchmark / eval datasets; and tail rows for the
+  AfriLang AI Index and Lanfrica (Data hubs & catalogs) and Karya's ELR-1000 (Language-specific datasets)
+  ([#1233](https://github.com/currentai-org/os-ai-map/pull/1233)).
 - An ended state for a product whose service stopped and that no genuine successor replaced: its
   `end_of_life` keeps a documented termination date or bounds it (`after`, `on_or_before`), and an
   `ended` declaration records when and from what source the ending was confirmed. The product stays
