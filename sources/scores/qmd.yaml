@@ -1,0 +1,101 @@
+product: qmd
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI
+    source:
+      value: public
+    core-gated:
+      value: ungated
+  confidence: high
+  note: QMD's MIT-licensed repository is public and unarchived and builds the whole tool, with no paid tier or enterprise
+    edition beside it. An optional reranker hosted by a third party, TypeSafe, replaces the local model only when
+    a user selects it, and withholds nothing from the published code.
+  raw: license:MIT(OSI);source:public;core-gated:ungated
+  last_verified: '2026-12-15'
+  sources:
+  - url: https://raw.githubusercontent.com/tobi/qmd/main/LICENSE
+    shows: LICENSE is the MIT text under "Copyright (c) 2024-2026 Tobi Lutke".
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 24c446836e7e2cdea13a914de10c88c553e6297366061ba24013b8ce73c8f7fa
+    establishes:
+    - license
+  - url: https://api.github.com/repos/tobi/qmd
+    shows: 'Repo metadata for "full_name": "tobi/qmd": "fork": false, "archived": false, "private": false, license
+      "spdx_id": "MIT", "pushed_at": "2026-12-05T15:37:12Z".'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 9e51515235b15ea99fa6b2a6eec0e6f24b12a28012cafa1af87cc35a6914e9b1
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/tobi/qmd/main/README.md
+    shows: 'README describes "An on-device search engine for everything you need to remember." and ends with a License
+      section reading "MIT"; searched the body for enterprise, paid, commercial, proprietary and license key: none.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 4a23308a0cf56a8bd1269f41f77636f5afc120aa5bfed66d6229dd6451504ac3
+    establishes:
+    - source
+    - core-gated
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: high
+  note: Adoption is the trailing month of npm downloads of @tobilu/qmd, the package that installs the qmd command
+    and its SDK, so the count measures use of QMD itself. Copies run from a source checkout are not counted.
+  sources:
+  - url: https://api.npmjs.org/downloads/point/last-month/@tobilu/qmd
+    shows: 'npm downloads point API: 334,894 downloads for @tobilu/qmd over 2026-11-15 to 2026-12-14.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: b2a413e3510854e8230b6125549ba82dce42b74423391df8718d7f8c22e534cd
+  - url: https://registry.npmjs.org/@tobilu/qmd
+    shows: 'npm registry record for @tobilu/qmd: "repository":{"url":"git+https://github.com/tobi/qmd.git","type":"git"},
+      latest 2.9.0, maintainer tobilu.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 3348462e443a8b131b18dea33ebfba2fb4c92f3a1c820e1c78170f450ab978dd
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: 'category feature matrix: single-purpose store or index'
+  value: BM25 full-text and vector search over local markdown collections, held in its own SQLite file with an FTS5
+    index and a sqlite-vec index, fused by reciprocal rank fusion and re-ranked by a local language model. It runs
+    in one process on one machine, with no clustering or replication.
+  relative_to: vespa
+  relation: two_below
+  confidence: medium
+  note: QMD stores documents, a full-text index and a vector index in its own SQLite file and runs query expansion
+    and re-ranking models locally inside each search. It runs on a single machine with no clustering or replication,
+    so it covers much less of the persist-index-retrieve path than Vespa, which serves retrieval and model inference
+    across an elastic cluster.
+  comparison:
+    last_attested: '2026-12-15'
+    sources:
+    - url: https://raw.githubusercontent.com/vespa-engine/vespa/master/README.md
+      shows: README describes the product as "Search, make inferences in and organize vectors, tensors, text and
+        structured data, at serving time and any scale." and says Vespa is "a platform that performs these operations
+        for you with high availability and performance."
+      accessed: '2026-12-15'
+      http_status: 200
+      content_sha256: 5265be4d7ef3c3ffe6f8d8e8265047516cd7a8e39258edb15edc7451297ab59a
+  last_verified: '2026-12-15'
+  sources:
+  - url: https://raw.githubusercontent.com/tobi/qmd/main/README.md
+    shows: 'README says "QMD combines BM25 full-text search, vector semantic search, and LLM re-ranking—all running
+      locally via node-llama-cpp with GGUF models." and "Index stored in: `~/.cache/qmd/index.sqlite`".'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 4a23308a0cf56a8bd1269f41f77636f5afc120aa5bfed66d6229dd6451504ac3
+  - url: https://raw.githubusercontent.com/tobi/qmd/main/README.md
+    shows: 'README schema lists "FTS5 full-text index" and "sqlite-vec vector index, one row per chunk and collection"
+      as tables in the index; searched the body for cluster, distributed, replica and shard: none.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 4a23308a0cf56a8bd1269f41f77636f5afc120aa5bfed66d6229dd6451504ac3
