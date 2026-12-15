@@ -9885,6 +9885,302 @@
             "latest_axis_confirmation": "2026-12-13"
           },
           "version_note": "Scored on ERNIE 5.5 Flash Base, the open pretraining checkpoint. The API-only ERNIE 5.5 Flash Preview is left out of the openness reading, and Baidu's flagship line is the separate ernie entry."
+        },
+        {
+          "slug": "xlm-roberta",
+          "product": "XLM-RoBERTa",
+          "org_slug": "meta",
+          "org": "Meta",
+          "type": "model",
+          "description": "XLM-RoBERTa (XLM-R) is Facebook AI's multilingual counterpart to RoBERTa: an encoder-only model pretrained by masked-word prediction on filtered Common Crawl text in 100 languages, so that one model serves cross-lingual classification, tagging and question answering. Released through the fairseq toolkit in four sizes, from Base up to the 10.7B-parameter XXL, it is built to be fine-tuned rather than to generate text.",
+          "openness": {
+            "score": 3,
+            "class": "open_weights",
+            "components": "weights:open(Base, Large, XL and XXL checkpoints, ungated on Hugging Face and on fairseq's download server);data:components-listed(CC-100, about 2.5TB of filtered 2018 Common Crawl text in 100 languages, has a per-document index and a rebuild script from Meta, but no license or other grant covers the corpus);code:partial(fairseq ships the model code and a multilingual masked-LM task and cc_net an extraction tool, but no XLM-R pretraining recipe or configs are published, and the paper's corpus came from an internal version of cc_net);license:MIT(OSI)",
+            "governing_release": "xlm-roberta-xxl",
+            "confidence": "medium",
+            "note": "XLM-RoBERTa's checkpoints are published under the MIT license, as are fairseq, which holds its model code, and cc_net, which extracts its corpus. No pretraining recipe or configuration for XLM-R itself is published, and the corpus used for the paper came from an internal version of cc_net. That corpus, CC-100, can be rebuilt from Common Crawl with an index and script Meta published, and a rebuilt copy is downloadable, but no license or other grant covers the text itself.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/FacebookAI/xlm-roberta-base",
+                "shows": "Model API for FacebookAI/xlm-roberta-base: `gated: false`, cardData.license `mit`, with model.safetensors among the files.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "d8f38b0e19fd7f5dc82e8bb98dabee1c0ed0a44d428f07592a60b81c769f795c",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/FacebookAI/xlm-roberta-large",
+                "shows": "Model API for FacebookAI/xlm-roberta-large: `gated: false`, cardData.license `mit`, with model.safetensors among the files.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "a78edcfb967da48d1e2ed7fa657c392f5d55c212fc520b0a01e5386fa740b177",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/facebook/xlm-roberta-xl",
+                "shows": "Model API for facebook/xlm-roberta-xl: `gated: false`, cardData.license `mit`, with model.safetensors among the files.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "40c7381f7391c913187b38c02f3beacec373a98f95c7b65e5ae133fcc43a2e9c",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/facebook/xlm-roberta-xxl",
+                "shows": "Model API for facebook/xlm-roberta-xxl: `gated: false`, cardData.license `mit`, with pytorch_model.bin among the files.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "44ce81127750042856ec19c87d2189cf021690fee642060879bb71aa0ad29b6e",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/facebookresearch/fairseq/main/LICENSE",
+                "shows": "LICENSE body is the MIT License, Copyright (c) Facebook, Inc. and its affiliates.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/facebookresearch/fairseq/main/examples/xlmr/README.md",
+                "shows": "fairseq's XLM-R README says XLM-R \"is trained on `2.5T` of filtered CommonCrawl data in 100 languages\" and lists xlmr.base, xlmr.large, xlmr.xl (3.5B) and xlmr.xxl (10.7B) as tar.gz downloads, with \"June 2021: `XLMR-XL` AND `XLMR-XXL` models released\".",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "484fd59f37c0fd067e8a862f0f1e905d508b6a9c221e86b8dddbb132d98379d9",
+                "establishes": [
+                  "weights",
+                  "data"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/facebookresearch/cc_net/main/README.md",
+                "shows": "cc_net README, \"Extract XLM-R data\": the XLM-RoBERTa paper \"was trained on data extracted by an internal version of cc_net\", and `python cc_net/tools/dl_cc_100.py --outdir data_cc100 --process 8` extracts it.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "3b9abc643e55ae84fa42a6731dc34eecd9f1badcca15ed77a2f93e6ccc64498e",
+                "establishes": [
+                  "data",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/facebookresearch/cc_net/main/cc_net/tools/dl_cc_100.py",
+                "shows": "dl_cc_100.py (MIT header) reads per-document metadata (url, digest, line_ids, languages) from `S3_BUCKET = \"https://dl.fbaipublicfiles.com/cc100\"` for twelve 2018 Common Crawl snapshots and rebuilds the text; a comment says index mismatches between snapshot versions \"impact ~3% documents\".",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "a97f66878310b96fbecb58235c98dab73c84aeea3e497bcb3360f2b29fa15e41",
+                "establishes": [
+                  "data",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/facebookresearch/cc_net/main/LICENSE",
+                "shows": "LICENSE body is the MIT License, Copyright (c) Facebook, Inc. and its affiliates.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/facebookresearch/fairseq/main/fairseq/tasks/multilingual_masked_lm.py",
+                "shows": "fairseq registers the `multilingual_masked_lm` task, whose `--multilang-sampling-alpha` option sets the \"smoothing alpha for sample rations across multiple datasets\".",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "022003d769efee9312426df509ff91c3d234f1d727d2a643d5bc9b4ac3e2f2a6",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://data.statmt.org/cc-100/",
+                "shows": "statmt's CC-100 page: \"This corpus is an attempt to recreate the dataset used for training XLM-R\", built \"using the urls and paragraph indices provided by the CC-Net repository by processing January-December 2018 Commoncrawl snapshots\"; \"No claims of intellectual property are made on the work of preparation of the corpus.\" It names no license.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "ec233dca6f66ce572e4d12fc70a581d7257e6f16f4002abf39eac97052a2f46d",
+                "establishes": [
+                  "data"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/statmt/cc100/raw/main/README.md",
+                "shows": "Hub card for statmt/cc100: `license: unknown`; users are \"bound by the\" Common Crawl terms of use \"in respect of the content contained in the dataset\".",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "20dbfec1b0a4cd8d11a4f4f4c808ef16222de79519fdb7bf127b9262d25ac2d3",
+                "establishes": [
+                  "data"
+                ]
+              }
+            ],
+            "bucket": "open-ish",
+            "components_parts": [
+              {
+                "key": "weights",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "Base, Large, XL and XXL checkpoints, ungated on Hugging Face and on fairseq's download server"
+                  }
+                ]
+              },
+              {
+                "key": "data",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "components-listed",
+                    "detail": "CC-100, about 2.5TB of filtered 2018 Common Crawl text in 100 languages, has a per-document index and a rebuild script from Meta, but no license or other grant covers the corpus"
+                  }
+                ]
+              },
+              {
+                "key": "code",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "partial",
+                    "detail": "fairseq ships the model code and a multilingual masked-LM task and cc_net an extraction tool, but no XLM-R pretraining recipe or configs are published, and the paper's corpus came from an internal version of cc_net"
+                  }
+                ]
+              },
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "MIT",
+                    "detail": "OSI"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 5,
+            "reach": ">10M",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads summed across the four checkpoints, nearly all of them for Base and Large.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/FacebookAI/xlm-roberta-base",
+                "shows": "\"downloads\":7696467 for FacebookAI/xlm-roberta-base, the trailing 30-day count the Hub API reports.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "d8f38b0e19fd7f5dc82e8bb98dabee1c0ed0a44d428f07592a60b81c769f795c"
+              },
+              {
+                "url": "https://huggingface.co/api/models/FacebookAI/xlm-roberta-large",
+                "shows": "\"downloads\":3828981 for FacebookAI/xlm-roberta-large, the trailing 30-day count the Hub API reports.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "a78edcfb967da48d1e2ed7fa657c392f5d55c212fc520b0a01e5386fa740b177"
+              },
+              {
+                "url": "https://huggingface.co/api/models/facebook/xlm-roberta-xl",
+                "shows": "\"downloads\":63726 for facebook/xlm-roberta-xl, the trailing 30-day count the Hub API reports.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "40c7381f7391c913187b38c02f3beacec373a98f95c7b65e5ae133fcc43a2e9c"
+              },
+              {
+                "url": "https://huggingface.co/api/models/facebook/xlm-roberta-xxl",
+                "shows": "\"downloads\":3055 for facebook/xlm-roberta-xxl, the trailing 30-day count the Hub API reports.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "44ce81127750042856ec19c87d2189cf021690fee642060879bb71aa0ad29b6e"
+              }
+            ]
+          },
+          "capability": {
+            "score": 1,
+            "basis": "benchmark",
+            "basis_detail": "GLUE comparison with RoBERTa-Large in arXiv:2105.00572; XNLI and MLQA results in the 2019 and 2021 papers and the fairseq README",
+            "value": "xlmr.xxl: XNLI translate-train-all average accuracy 86.0 and MLQA average F1/EM 74.8/56.6 (fairseq README), and 0.3 points above RoBERTa-Large on several English GLUE tasks on average (arXiv:2105.00572); xlmr.large scores 83.6 on the same XNLI measure (fairseq README). A 10.7B-parameter encoder that does not generate text.",
+            "relative_to": "roberta",
+            "relation": "at",
+            "confidence": "high",
+            "note": "XLM-RoBERTa set the state of the art on cross-lingual understanding in 2019. On English, its largest size scores level with RoBERTa-Large on the same GLUE tasks while covering 100 languages. Like RoBERTa, it is an encoder that cannot generate text, so the benchmarks used for today's language models do not apply to it.",
+            "comparison": {
+              "last_attested": "2026-12-12",
+              "sources": [
+                {
+                  "url": "https://arxiv.org/abs/2105.00572",
+                  "shows": "Abstract: \"Our model also outperforms the RoBERTa-Large model on several English tasks of the GLUE benchmark by 0.3% on average while handling 99 more languages\", the same-benchmark comparison with the encoder RoBERTa scores on.",
+                  "accessed": "2026-12-12",
+                  "http_status": 200,
+                  "content_sha256": "5ccc205acf3579b7b4c35004c9a47ee540d7c0397405971f6115fd5880222591"
+                }
+              ]
+            },
+            "last_verified": "2026-12-11",
+            "sources": [
+              {
+                "url": "https://arxiv.org/abs/1911.02116",
+                "shows": "Abstract: \"We train a Transformer-based masked language model on one hundred languages, using more than two terabytes of filtered CommonCrawl data\", outperforming mBERT by \"+14.6% average accuracy on XNLI, +13% average F1 score on MLQA, and +2.4% F1 score on NER\".",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "7bc0e2e088fcb8d29b5958041045d7c7449d05c789d15edd92f1d25208eb9900"
+              },
+              {
+                "url": "https://arxiv.org/abs/2105.00572",
+                "shows": "Abstract: \"two larger multilingual masked language models, with 3.5B and 10.7B parameters. Our two new models dubbed XLM-R XL and XLM-R XXL outperform XLM-R by 1.8% and 2.4% average accuracy on XNLI. Our model also outperforms the RoBERTa-Large model on several English tasks of the GLUE benchmark by 0.3% on average while handling 99 more languages\".",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "5ccc205acf3579b7b4c35004c9a47ee540d7c0397405971f6115fd5880222591"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/facebookresearch/fairseq/main/examples/xlmr/README.md",
+                "shows": "README results: XNLI translate-train-all average 83.6 for xlmr.large, 85.4 for xlmr.xl and 86.0 for xlmr.xxl; MLQA average 70.7/52.7, 73.4/55.3 and 74.8/56.6.",
+                "accessed": "2026-12-11",
+                "http_status": 200,
+                "content_sha256": "484fd59f37c0fd067e8a862f0f1e905d508b6a9c221e86b8dddbb132d98379d9"
+              }
+            ]
+          },
+          "overall_score": 2.2,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.2,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-11",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption",
+              "openness"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-11",
+                "reason": "The initial level was set on 2026-12-11 from a hand-read count of Hugging Face downloads of the four declared XLM-RoBERTa checkpoints, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              },
+              {
+                "axis": "openness",
+                "since": "2026-12-11",
+                "reason": "CC-100, the web-crawl corpus XLM-RoBERTa trained on, can be rebuilt from 2018 Common Crawl snapshots with the per-document index and dl_cc_100.py that Meta published, and statmt hosts a rebuilt copy, but under R-2026-11-13-d two elements are undocumented in what was read: no compilation license or other grant covers the corpus (statmt makes \"no claims of intellectual property\" and the Hub card reads `license: unknown`), and nothing records how publisher opt-outs were handled in the collection. That is missing evidence, not a restriction, so the data value stays recorded as components-listed and the axis stays undated. Settled by a documented grant over CC-100 and opt-out documentation, or a ruling on the corpus."
+              }
+            ]
+          }
         }
       ]
     },
@@ -48075,12 +48371,12 @@
             "components": "weights:open(KlingTeam/LivePortrait downloads from Hugging Face without a gate, Humans and Animals models together);data:described(the paper describes about 69 million training frames; no dataset is released);code:partial(inference code only; no training script);license:MIT(the LivePortrait code and weights)+InsightFace-Non-Commercial-Research(the InsightFace face-detection models bundled in the weight tree are \"for non-commercial research purposes only\"; the LICENSE says commercial users must replace them)",
             "confidence": "high",
             "note": "LivePortrait's own code and weights are MIT, but every run crops the face with InsightFace detection models licensed for non-commercial research only, and the one download command fetches them with the weights. The LICENSE says commercial users must swap them out. Only inference code is published and the training data is not released.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://ungh.cc/repos/KlingAIResearch/LivePortrait/files/main/LICENSE",
                 "shows": "LICENSE: \"MIT License / Copyright (c) 2024 Kuaishou Visual Generation and Interaction Center\", followed by \"The models of InsightFace are for non-commercial research purposes only.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "75fcad03ad21369e9eeb369b97b73fc0bba7f7f3243d0a661f968bd1478207bb",
                 "establishes": [
@@ -48090,9 +48386,9 @@
               {
                 "url": "https://huggingface.co/api/models/KlingTeam/LivePortrait?expand[]=downloads&expand[]=likes&expand[]=cardData&expand[]=gated&expand[]=lastModified&expand[]=createdAt&expand[]=private&expand[]=disabled&expand[]=siblings",
                 "shows": "Hugging Face API record: cardData license mit, gated false.",
-                "accessed": "2026-12-12",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "847fd39087e81dfa2e264a40e262f74bc73763423c3aeae0b7eeb1c5f361212f",
+                "content_sha256": "39e0bbe02aa5314ce7315b0ccc03ad704810c293af9bedd8f521b5c7cc890f0a",
                 "establishes": [
                   "weights"
                 ]
@@ -48100,7 +48396,7 @@
               {
                 "url": "https://ungh.cc/repos/KlingAIResearch/LivePortrait/files/main",
                 "shows": "Repository file list: app.py, inference.py and the model sources; InsightFace and X-Pose vendored as dependencies; no training script.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "ff4ad4852a525ad56ec5cbb04b9af881c0925dddb6d075381cef3893d7e0b61b",
                 "establishes": [
@@ -48110,9 +48406,9 @@
               {
                 "url": "https://arxiv.org/abs/2407.03168",
                 "shows": "Paper abstract: \"we scale up the training data to about 69 million high-quality frames, adopt a mixed image-video training strategy\"; no dataset release.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "ac65af68d9b0e560dbe79f530a6cf83463d5e4d8795a2c2315bc06377003d6cd",
+                "content_sha256": "64db9e2fe1407143cbe62d6e88bb6602a98023591c7b12876dd444847cf61727",
                 "establishes": [
                   "data"
                 ]
@@ -48120,7 +48416,7 @@
               {
                 "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/main/src/utils/cropper.py",
                 "shows": "The Cropper's constructor loads FaceAnalysisDIY(name=\"buffalo_l\", root=self.crop_cfg.insightface_root), prepares it and warms it up; the face crop runs on these InsightFace models.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "fdcad351e002cc0383d1a9972e2edfcc6a9edc5498f07a6c7dbac016f81ca1e4",
                 "establishes": [
@@ -48130,7 +48426,7 @@
               {
                 "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/main/readme.md",
                 "shows": "The download step is \"huggingface-cli download KlingTeam/LivePortrait --local-dir pretrained_weights --exclude \"*.git*\" \"README.md\" \"docs\"\", which fetches the whole weight tree, insightface/models/buffalo_l included.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878",
                 "establishes": [
@@ -48237,7 +48533,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -81085,12 +81381,12 @@
             "components": "license:cc-by-4.0;access:public;dataset_card:present",
             "confidence": "high",
             "note": "The translations carry an attribution-only license and download from Hugging Face without a gate.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/google/smol/raw/main/README.md",
                 "shows": "Card front matter: \"license: cc-by-4.0\"; describes SmolDoc, SmolSent, GATITOS and the factuality annotations.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "ed1996cb6e9b01b5f4588bd7d9ae5ed642d278d26d5795e20d176540b6a88b85",
                 "establishes": [
@@ -81101,9 +81397,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/google/smol",
                 "shows": "gated: false; license tag cc-by-4.0.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "a85fa08f42aa3d29c9340f647929a3798d72c89ea086eb41a4f8a90f59aa117f",
+                "content_sha256": "930b6727b0bf2deafb416d5be7052c6ae45e16419642e75953c04b28cbc6bc77",
                 "establishes": [
                   "availability"
                 ]
@@ -81199,7 +81495,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-11-29"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -82247,12 +82543,12 @@
             "components": "license:mixed-per-subset(Each sentence keeps its source dataset's license; packaging, metadata and annotations are cc0-1.0. The GitHub LICENSE is Apache-2.0 for code.);access:public(Ungated for redistributable sources; withheld parts by request form.);dataset_card:present",
             "confidence": "high",
             "note": "The redistributable part downloads without a gate, and every sentence keeps the license of the dataset it came from, which ranges from permissive to non-commercial. Sources that forbid redistribution are withheld and offered through a request form.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/cis-lmu/Glot500/raw/main/README.md",
                 "shows": "\"We don't own any part of the data. The original source of each sentence of the data is indicated in dataset field.\" \"We license the actual packaging, the metadata and the annotations of these data under the cc0-1.0.\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "d9c58c3ceed722754ad5ef564969f17fa2838c4983c9a8ab7c9ab4df570a7b7a",
                 "establishes": [
@@ -82263,9 +82559,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/cis-lmu/Glot500",
                 "shows": "gated: false; license tag other.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "3fcd8f700238bb46b8212ab162c4b43658d9331a0bc2d7865ab0efa97c41c733",
+                "content_sha256": "0590b4f70bc58e4e48793441d9e297a32771e68c9629d1f23e63fa0ded0b03d0",
                 "establishes": [
                   "availability"
                 ]
@@ -82273,7 +82569,7 @@
               {
                 "url": "https://raw.githubusercontent.com/cisnlp/Glot500/main/README.md",
                 "shows": "\"certain sources prohibit the redistribution of data. As such, data from these sources is omitted from the published version of Glot500-c.\" Overview table lists each source's license.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "d8a434b3a33059b79e50676da4623f8fb0c4bb114c7fb26b6816b2ce4f6f6bbc",
                 "establishes": [
@@ -82285,7 +82581,7 @@
               {
                 "url": "https://raw.githubusercontent.com/cisnlp/Glot500/main/LICENSE",
                 "shows": "Apache License, Version 2.0, copyright Ayyoob Imani, Peiqin Lin.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "333ac326678eb3e66c8f2e1443a9e3372ac39d207da87a707c43bac5368dc0aa",
                 "establishes": [
@@ -82388,9 +82684,9 @@
           "maturity": 3.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-11-15"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -83485,12 +83781,12 @@
             "components": "license:apache-2.0(Hugging Face card metadata; the GitHub repository has no LICENSE file);access:public(Hugging Face repository is not gated);dataset_card:present(short card naming sources (audited mC4, crawled news); paper linked)",
             "confidence": "medium",
             "note": "The card applies Apache-2.0 to the corpus, which downloads without a gate. The text is crawled from the web and news sites, and the card does not address the original publishers' terms.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/castorini/wura/raw/main/README.md",
                 "shows": "Front matter \"license: apache-2.0\"; 20 language configs with headline, content, category and url fields.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "12364833a33c894e232240693d5d56296ea071727935429f664becf47c8a3c38",
                 "establishes": [
@@ -83501,9 +83797,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/castorini/wura",
                 "shows": "\"gated\": false.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "37fa283e7f7c09566875d61c2bb56efab235ec0a0238c95cdbfce226b2ed95ab",
+                "content_sha256": "692885f4a37547b850336ccf7b3cc7ef8acf700b1b8b1f4d66df483f07ff2c3c",
                 "establishes": [
                   "availability"
                 ]
@@ -83511,9 +83807,9 @@
               {
                 "url": "https://huggingface.co/datasets/castorini/wura",
                 "shows": "\"This dataset was created by auditing mC4 and crawling additional verified news sources. It was first used to train AfriTeVa V2.\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "0661948fec67ed31b73a18a81e42c5de4abf5c98679b63b4997f2f194cd37587",
+                "content_sha256": "58e72f9a0dcd414f8c0fac423dd035e7f7cde706ca54e1c187641de87832779d",
                 "establishes": [
                   "documentation"
                 ]
@@ -83603,7 +83899,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -84084,12 +84380,12 @@
             "components": "license:cc-by-4.0(card metadata on all six repositories);access:public(Hugging Face repositories ungated);dataset_card:present(each repository has statistics, fields and usage)",
             "confidence": "high",
             "note": "All six repositories download without a gate under an attribution-only license. The paper calls it one of few public-domain corpora for these languages, though the cards use CC BY 4.0 rather than a public-domain dedication.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/Kencorpus/KenCorpus_text/raw/main/README.md",
                 "shows": "Front matter \"license: cc-by-4.0\"; files per language and sources described.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "646a15b2d80eac983edace9f7f06a7ba3f46a8d0c8d6101349bcabd8df2b32bf",
                 "establishes": [
@@ -84100,9 +84396,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/Kencorpus/KenCorpus_text",
                 "shows": "\"gated\": false; cardData license \"cc-by-4.0\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "94c91a964f7272c0878c892955b38e628a4f9a3a8a5bdce39523ba60b9e6dee0",
+                "content_sha256": "5d34039f367ed7b22c3aabc7b5364cbf34704a6508e21d7f6a3c8e07e885ae57",
                 "establishes": [
                   "availability",
                   "license"
@@ -84111,9 +84407,9 @@
               {
                 "url": "https://arxiv.org/abs/2208.12081",
                 "shows": "\"Kencorpus is one of few public domain corpora for these three low resource languages\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "d892e36f29acb31b611ae9460d3bc7f524d882331ca24890b2ff876ce584d8df",
+                "content_sha256": "8330e2630d6ed55d5328fc7a51537c1a913532514dc220d4c9a93a614d73a18e",
                 "establishes": [
                   "documentation"
                 ]
@@ -84282,7 +84578,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-09-27"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -84311,12 +84607,12 @@
             "components": "license:mit(card metadata only);access:public(Hugging Face repository is not gated);dataset_card:partial(metadata only (license, languages); no description of sources or method)",
             "confidence": "medium",
             "note": "It downloads without a gate under the MIT license given in the card metadata. The card says nothing about where the conversations came from, so any terms inherited from a source dataset are unknown.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/masakhane/african-ultrachat/raw/main/README.md",
                 "shows": "Card is front matter only: \"license: mit\" and a language list, with no body text.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "ffd513a4a6d3b9767a8e0ad62512a6b98f7e482c89cb2e40e306ce3d6c315dc7",
                 "establishes": [
@@ -84327,9 +84623,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/masakhane/african-ultrachat",
                 "shows": "\"gated\": false; languages am, ha, ig, rw, st, sn, so, sw, xh, yo, zu.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "7954ccd55b474adc47ca18469a60a48d5493cdd4ee620a437332e0c7a9ff600b",
+                "content_sha256": "fb9f5f1b5f103651d65567960d23f4eed542413137673ca6d4e7cd77a6121a8d",
                 "establishes": [
                   "availability"
                 ]
@@ -84412,9 +84708,9 @@
           "maturity": 1.7,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           },
           "version_note": "The card carries only a license and a language list, so how the conversations were produced is not documented."
         },
@@ -84439,12 +84735,12 @@
             "components": "license:cc-by-nc-sa-3.0(Health documents)+cc-by-nc-4.0(Tech documents);access:public(Hugging Face repository is not gated);dataset_card:present(short card with layout, languages, domains and licenses; paper linked)",
             "confidence": "high",
             "note": "The data downloads without a gate, but both licenses bar commercial use: share-alike non-commercial terms for the health documents and non-commercial terms for the technology ones.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/masakhane/AfriDocMT/raw/main/README.md",
                 "shows": "\"License: CC BY-NC-SA 3.0 for Health, and CC BY-NC 4.0 for Tech\"; \"all human-translated from English\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "915cea082b62e8a970fcc6b4b3343a2c0a50dd7d05af93b3fe784aa42340a33a",
                 "establishes": [
@@ -84455,9 +84751,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/masakhane/AfriDocMT",
                 "shows": "\"gated\": false.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "7f8df395b433ab81c9eb308e3aab6950e88dbdae4b708c001d3ac762788caa80",
+                "content_sha256": "ed33b2067d785ae203e19a19a177422c69f9ca16f3da7f19191c661d3e9c053f",
                 "establishes": [
                   "availability"
                 ]
@@ -84560,7 +84856,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -85656,14 +85952,14 @@
             "components": "license:cc-by-4.0(metadata of all three repositories);access:auto(Hugging Face gated: auto, behind a form asking first and last name, country, company and intended use);dataset_card:present(card gives per-district audio and transcription hours and language breakdowns)",
             "confidence": "high",
             "note": "All three Vaani repositories carry CC BY 4.0. Each sits behind a form asking for name, country, company and intended use, which Hugging Face approves automatically, so the data is open but not anonymous to fetch.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/api/datasets/ARTPARK-IISc/Vaani",
                 "shows": "\"gated\": \"auto\"; license \"cc-by-4.0\"; extra_gated_fields: First Name, Last Name, Country, Company, \"I want to use this dataset for\" (Research, Academic, Commercial, Education).",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "f980342c3a93ccca915e8be7f82c99e9f4f37f8dca8dd0ce3a712ef28bfe4620",
+                "content_sha256": "baf71bcf0cdd6bd9d6fa8ad36c0a247227ca4aaeed071aa257990773b39c6c44",
                 "establishes": [
                   "availability",
                   "license"
@@ -85672,9 +85968,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ARTPARK-IISc/Vaani-transcription-part",
                 "shows": "\"gated\": \"auto\"; tag \"license:cc-by-4.0\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "932c85e0a1b116a4f7f894e0595ee312ef8f3a16a21d2424da4baecca9ea7732",
+                "content_sha256": "d0411fe0aba9c434f68e1408ed6d974ff21d4db2f0914d028235cb91b4280fc5",
                 "establishes": [
                   "availability",
                   "license"
@@ -85683,9 +85979,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0",
                 "shows": "\"gated\": \"auto\"; tag \"license:cc-by-4.0\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "9ff89f6702c62c422d063a2201bde6f7d99bb6c1e2168e34a38c7bde83d7c9a9",
+                "content_sha256": "ad736c38e7768de31aa8e3e6c03bd8cafc6287e046240de9175d4595ae007840",
                 "establishes": [
                   "availability",
                   "license"
@@ -85694,9 +85990,9 @@
               {
                 "url": "https://huggingface.co/datasets/ARTPARK-IISc/Vaani",
                 "shows": "Card: \"~31278 hours of spontaenous,image-prompted speech by 156K speakers across 165 districts\"; per-district audio and transcription hours.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "7ed27b52a6c5d1b2acd1d66b3b9496443e78242d3b129dfc5c009349817b86aa",
+                "content_sha256": "ba5d915a98c5a83e937b78204300e5535112b82b4e42bdbf96aa36b3c732adab",
                 "establishes": [
                   "documentation"
                 ]
@@ -85816,7 +86112,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -87326,12 +87622,12 @@
             "components": "license:cc-by(manually collected data; the card names no version)+cc0-1.0(mined data from Samanantar and IndicCorp, and existing sources);access:public;dataset_card:present(card gives languages, fields, splits and licensing; creation details point to the paper)",
             "confidence": "high",
             "note": "The mined pairs are dedicated to the public domain and the hand-collected pairs need only attribution, so every part can be reused commercially. The files download without any gate.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/ai4bharat/Aksharantar/raw/main/README.md",
                 "shows": "\"Manually collected data: Released under CC-BY license. Mined dataset (from Samanantar and IndicCorp): Released under CC0 license. Existing sources: Released under CC0 license.\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "1846b06a04bbec6b7b4c0bd0cda3c62a0a8c050b7d69927f5dd23a98d3e8daeb",
                 "establishes": [
@@ -87342,9 +87638,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ai4bharat/Aksharantar",
                 "shows": "gated: false; cardData license: cc",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "e0e0ff63b823bc6f02ad623ae6c7e817e28810711f80f6943dc6c3b5dbc7e48b",
+                "content_sha256": "630d1d79ecf9be604933b72121295a6afd3ff282a9fcade694b643c3f88e7b6a",
                 "establishes": [
                   "availability"
                 ]
@@ -87439,7 +87735,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-09-27"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -87469,12 +87765,12 @@
             "components": "license:cc-by-4.0(card metadata and license badge);access:public;dataset_card:present(card describes domains, subsets, splits and per-language counts)",
             "confidence": "high",
             "note": "The documents are released under an attribution-only license with no gate, and the alignment code is public in the GitHub repository.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/ai4bharat/Pralekha/raw/main/README.md",
                 "shows": "license: cc-by-4.0; License badge \"CC BY 4.0\"; alignable and unalignable subsets with language-wise statistics",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "b9e95fb57b5047cb0839c27301056e5001ddf1b542a1df816b1dcdfcebb0fb71",
                 "establishes": [
@@ -87485,9 +87781,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ai4bharat/Pralekha",
                 "shows": "gated: false; cardData license: cc-by-4.0",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "8466792da50d97b46f89502e9f3ee62856febadbd005dbd5e3ec204db8192820",
+                "content_sha256": "13d738c4609e5c370de3fb29702c4158d16b9182d17c15d0f4d2efefd9bb724d",
                 "establishes": [
                   "availability"
                 ]
@@ -87495,7 +87791,7 @@
               {
                 "url": "https://raw.githubusercontent.com/AI4Bharat/Pralekha/master/README.md",
                 "shows": "README for the alignment pipeline: setup, input directory structure and usage",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "36b990c940f40bbb721750f4552fe0f85a4b0f8740f2e14c9d40ec1f771ec4ae",
                 "establishes": [
@@ -87581,7 +87877,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-11-08"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -87601,12 +87897,12 @@
             "components": "license:apache-2.0(card metadata);access:public;dataset_card:partial(a single sentence; no sources or method)",
             "confidence": "high",
             "note": "The conversations are under a permissive license with no gate. What is missing is any account of where they came from, which the one-sentence card does not give.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/sarvamai/samvaad-hi-v1/raw/main/README.md",
                 "shows": "license: apache-2.0; \"100k high-quality conversations in English, Hindi, and Hinglish curated exclusively with an Indic context.\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "17f21bb4e75dc12f0953de46a9575a29dbb4d30b579a35b76e51795da637018c",
                 "establishes": [
@@ -87617,9 +87913,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/sarvamai/samvaad-hi-v1",
                 "shows": "gated: false; cardData license: apache-2.0; 101,476 training examples",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "91f837e563b75c24feb84cb45879b4a7ba630171e206ce58301bcea8d4a1c016",
+                "content_sha256": "fa432829b392af8d19ed3a2510ff834c10091d05a1aae85f7372fbcc3349f64d",
                 "establishes": [
                   "availability"
                 ]
@@ -87708,9 +88004,9 @@
           "maturity": 1.7,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           },
           "version_note": "The card is one sentence, so how the conversations were written or generated is not documented."
         },
@@ -87731,12 +88027,12 @@
             "components": "license:cc-by-nc-4.0(LICENSE file and card badge; compiled third-party corpora keep their own licenses);access:public(ungated on Hugging Face; also a direct download from the CFILT site);dataset_card:present(card and project page list each source corpus with segment counts)",
             "confidence": "high",
             "note": "Anyone can download the corpus, but its license forbids commercial use, and the third-party corpora folded into it keep their original terms.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/cfiltnlp/IITB-English-Hindi-PC/main/LICENSE",
                 "shows": "\"Creative Commons Attribution-NonCommercial 4.0 International\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "9a035634f79115004148507db654fe4eedaaed1371f7aaf8b3574a27a444c4a1",
                 "establishes": [
@@ -87746,7 +88042,7 @@
               {
                 "url": "https://www.cfilt.iitb.ac.in/iitb_parallel/",
                 "shows": "\"This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License. The corpora we compiled from other sources are available under their respective licenses.\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "5e9a474a41230c354e729fe4dca01d114d9cd61f697e1666e1076e16bb1e6323",
                 "establishes": [
@@ -87757,9 +88053,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/cfilt/iitb-english-hindi",
                 "shows": "gated: false; no license in cardData",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "37cc9020637a4b9d7cce8954e3d19ebbd10f23430dfa52af499eec88420d1319",
+                "content_sha256": "8a604b7b6db5eb658533d95a9c2b466f1c7080d1472bc6f0abd67d4ca76126e1",
                 "establishes": [
                   "availability"
                 ]
@@ -87767,7 +88063,7 @@
               {
                 "url": "https://huggingface.co/datasets/cfilt/iitb-english-hindi/raw/main/README.md",
                 "shows": "License badge \"CC BY-NC 4.0\"; describes sources and WAT shared task use",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "89fbfd853f36849021b2866c972c38f80e5cc2fffad082bda6537b69961e5a8a",
                 "establishes": [
@@ -87862,7 +88158,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -88040,12 +88336,12 @@
             "components": "license:cc-by-4.0(card Licensing section; not set in the metadata);access:public;dataset_card:present(card describes sources, structure, annotation fields and quality checks)",
             "confidence": "medium",
             "note": "The card releases the corpus under an attribution-only license with no gate. The audio itself is taken from YouTube and state television archives, and the card does not say how rights to it were cleared.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/ASLP-lab/UrduSpeech/raw/main/README.md",
                 "shows": "\"This dataset is released under the Creative Commons Attribution 4.0 International (CC-BY-4.0) license.\"; \"Sources: YouTube and Pakistan Television (PTV) archival content\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "87703ab066db1eb24988448308476f56aa4c1e7e2db9e41e4c330e30f646cbd6",
                 "establishes": [
@@ -88056,9 +88352,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ASLP-lab/UrduSpeech",
                 "shows": "gated: false; no license in cardData",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "8c3c1c9871bfc8a3f5f936b688c0e29ec58d404e56304a466b643df5a20bd8b1",
+                "content_sha256": "05541e8d633acccff6e657de64381dadcb2fec27963ff646db69cf191f4d8ea6",
                 "establishes": [
                   "availability"
                 ]
@@ -88142,7 +88438,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -89912,12 +90208,12 @@
             "components": "license:apache-2.0(card metadata on both repos; the card text applies Apache 2.0 to 'use of Cendol');access:public(both repos ungated);dataset_card:partial(cards reproduce the model card and name the subset but do not describe sources or composition)",
             "confidence": "medium",
             "note": "Both versions download without a gate under Apache-2.0. Their cards describe the Cendol models rather than the prompts, so how the data was assembled has to be read from the paper.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/indonlp/cendol_collection_v2/raw/main/README.md",
                 "shows": "license: apache-2.0; \"This is the repository for the NusaT2T v2 - General and Human Centric Prompts\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "281dab5ce551c7cef1df5ec95652295b15a2ff964870cac4e376f7fb93045f57",
                 "establishes": [
@@ -89928,7 +90224,7 @@
               {
                 "url": "https://huggingface.co/datasets/indonlp/cendol_collection_v1/raw/main/README.md",
                 "shows": "license: apache-2.0; \"This is the repository for the NusaT2T v2 - Task-Specific Prompts\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "6b143d860335e13eeec23fd0ca3c7215c74051df080ddcd3ec77f66a4e4b6e4e",
                 "establishes": [
@@ -89939,9 +90235,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/indonlp/cendol_collection_v2",
                 "shows": "gated: false",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "6e19be935954222e72c408534b6adf0a80330d0ccd13f3ef71944fc601b47967",
+                "content_sha256": "db9e2421c6c3e240b1ae9e93f4d4abdc827aacc89879e07f747154ee73c44e66",
                 "establishes": [
                   "availability"
                 ]
@@ -89949,7 +90245,7 @@
               {
                 "url": "https://raw.githubusercontent.com/IndoNLP/cendol/main/LICENSE",
                 "shows": "Apache License, Version 2.0 (repository LICENSE)",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
                 "establishes": [
@@ -90083,9 +90379,9 @@
           "maturity": 3.1,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           },
           "version_note": "Both dataset cards are copies of the Cendol model card and say little about how the prompts were assembled; the description relies on the model card's account of the two training stages."
         },
@@ -90535,12 +90831,12 @@
             "components": "license:mixed-per-subset(card metadata says 'other' with a LICENSE link, but the LICENSE file is empty; the card table and a per-row license column give each source's license (MIT, Apache-2.0, CC BY-SA 4.0, CC BY 4.0 and others));access:public(ungated);dataset_card:present(per-source table of origin, size, task, domain and license)",
             "confidence": "high",
             "note": "The mixture downloads without a gate, and each source dataset's license is recorded in the card table and on every row. The release adds no license of its own, since its LICENSE file is empty.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/airesearch/WangchanX-FLAN-v6.1/raw/main/README.md",
                 "shows": "license: other; license_link: LICENSE; \"Each dataset is accompanied by its source, size, intended task, and licensing information\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "806bcc03796ace9447564e2a3a59d608f97db74446eefefe412b6d33d1b95809",
                 "establishes": [
@@ -90551,7 +90847,7 @@
               {
                 "url": "https://huggingface.co/datasets/airesearch/WangchanX-FLAN-v6.1/raw/main/LICENSE",
                 "shows": "Empty file (0 bytes)",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
                 "establishes": [
@@ -90561,9 +90857,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/airesearch/WangchanX-FLAN-v6.1",
                 "shows": "gated: false; license:other",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "34785444354b69c47a869c02f290641e9f975d4d174964a19749449ffe748faa",
+                "content_sha256": "dd225500d3eb23a2329bb14baa36b094de3403f40bd89e4a7c1669481fb0bc24",
                 "establishes": [
                   "availability"
                 ]
@@ -90653,9 +90949,9 @@
           "maturity": 2.4,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -90867,12 +91163,12 @@
             "components": "license:odc-by(card metadata; source datasets keep their own terms);access:public(ungated);dataset_card:partial(lists files, example counts and original sources, but not how the splits were derived)",
             "confidence": "high",
             "note": "The files download without a gate under a permissive license and name the datasets they were cut from. The card lists files rather than explaining how they were built, so the method has to be read from the Typhoon-S report.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/typhoon-ai/typhoon-s-sovereign-capability-dataset/raw/main/README.md",
                 "shows": "license: odc-by; \"Training and evaluation datasets for Section 3, Thai language models used in the Typhoon-S project\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "9ca513194c59c5cf17d46b4d885deaa120c6ca5f2544b2929383fbec9af47cf4",
                 "establishes": [
@@ -90883,9 +91179,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/typhoon-ai/typhoon-s-sovereign-capability-dataset",
                 "shows": "gated: false; license:odc-by",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "3a8b862fad85d280abfc3f4f8b472f75a3bfbf12fb4d3f523970ddde8c554018",
+                "content_sha256": "437e30387f66460133a6a12faf7d6ef44c04be43112b90ecd11011f13c75133e",
                 "establishes": [
                   "availability",
                   "license"
@@ -90992,7 +91288,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -91011,12 +91307,12 @@
             "components": "license:apache-2.0(card metadata and the card body (\"License: Apache 2.0\"));access:public(ungated on the Hugging Face Hub);dataset_card:present(card and paper describe the Common Crawl extraction and cleaning)",
             "confidence": "high",
             "note": "The full corpus downloads from the Hub without a sign-up, and its card and paper describe how the web text was extracted and cleaned. The text itself is crawled web content, so the terms of the original pages still sit behind the permissive grant on the compilation.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/ClusterlabAi/101_billion_arabic_words_dataset/raw/main/README.md",
                 "shows": "Card metadata \"license: apache-2.0\"; body: \"License: Apache 2.0\"; \"gathered data from specified sources, primarily Common Crawl, and extracted Arabic content from WET files\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "148360bd329ec8f00993b5103e17734b0247f4aa615a3f0875cf249a74f8888c",
                 "establishes": [
@@ -91027,9 +91323,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ClusterlabAi/101_billion_arabic_words_dataset",
                 "shows": "API JSON: \"gated\": false, \"private\": false; tag license:apache-2.0.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "e404181d794c86f747e7a67d885f7802dffec32f38d6b42c4123e11b7c08e6df",
+                "content_sha256": "3538ad6f5bf960162fa9f3be0a28180c41e1aaed28a310883122e9edaab7885c",
                 "establishes": [
                   "availability",
                   "license"
@@ -91122,7 +91418,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -91141,12 +91437,12 @@
             "components": "license:apache-2.0(card metadata and body; the GitHub README says \"CIDAR is released under Apache 2.0\" and the repository LICENSE is the Apache 2.0 text);access:public(all three Hub repositories ungated);dataset_card:present(card describes sources, translation and review)",
             "confidence": "high",
             "note": "The data, the annotation app and the paper are all public under a permissive license. The card asks that it be used for research only, but that request is not a term of the license.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/arbml/CIDAR/raw/main/README.md",
                 "shows": "Card metadata \"license: apache-2.0\"; body: \"CIDAR is intended for research purposes only.\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "c7ed614f1286b5db3326cb190dbf3891ad24a07e14281c5c2e52849b70d0d12e",
                 "establishes": [
@@ -91157,7 +91453,7 @@
               {
                 "url": "https://raw.githubusercontent.com/ARBML/CIDAR/main/README.md",
                 "shows": "\"CIDAR is released under Apache 2.0.\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "68d2661f1fbf7692d4dd7428b04f915168e2df43ec8e2a4efd9737b54fb8c1bb",
                 "establishes": [
@@ -91167,7 +91463,7 @@
               {
                 "url": "https://raw.githubusercontent.com/ARBML/CIDAR/main/LICENSE",
                 "shows": "Apache License, Version 2.0, January 2004, full text.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
                 "establishes": [
@@ -91177,9 +91473,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/arbml/CIDAR",
                 "shows": "API JSON: \"gated\": false, \"private\": false.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "911774f60da036c77827db81deff15b80b4cffbf839dd034db37d5f8ef7f782e",
+                "content_sha256": "e0780b1216a06b9d19f789a9bbf221f6df5ca5f4a91def2b6ceabcd17da33c9c",
                 "establishes": [
                   "availability"
                 ]
@@ -91290,9 +91586,9 @@
           "maturity": 1.7,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-10-25",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-11-11"
+            "latest_axis_confirmation": "2026-12-15"
           },
           "version_note": "The two companion evaluation sets, CIDAR-EVAL-100 and CIDAR-MCQ-100, are part of the same release and are counted with the main set."
         },
@@ -91312,12 +91608,12 @@
             "components": "license:mit(card metadata and API tag; the card's Licensing Information section reads \"mit?\");access:public(both repositories ungated);dataset_card:present(card lists each source corpus and the cleaning process)",
             "confidence": "medium",
             "note": "The corpus, its raw version and the cleaning code are all downloadable, and the card names every source it merged. The license line on the card ends in a question mark, and the merged sources carry their own terms, so the grant is less certain than the metadata tag suggests.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/SLPL/naab/raw/main/README.md",
                 "shows": "Card metadata license \"mit\"; \"### Licensing Information\\n\\nmit?\"; source sections for Persian NLP, AGP, OSCAR-fa, Telegram and LSCP.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "6afc6d364c29c7a4e043c1103c47248e227051e954cb805b245f9d663ec31a13",
                 "establishes": [
@@ -91328,9 +91624,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/SLPL/naab",
                 "shows": "API JSON: \"gated\": false, \"private\": false; tag license:mit.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "94822ecb8a405bc1ee94165b7124c535ba4043e24312746bebef8474db7ad882",
+                "content_sha256": "e04fadbf9fec486ac49bb1137aeb1fe23854f325e1a317a1bf2de5b0ee25405f",
                 "establishes": [
                   "availability",
                   "license"
@@ -91428,7 +91724,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -92505,12 +92801,12 @@
             "components": "license:cc-by-4.0(Applies to the Hugging Face release. IGC-Books and IGC-News2 (913.6M words in IGC-2022) are under the restricted IGC (MIM) license, which forbids republishing the texts, and are not in the repository; Twitter data is also excluded.);access:public(Hugging Face gated: false. Restricted subcorpora require accepting a user license with email registration.);dataset_card:present(Subcorpus sizes, format, domains and quality grading; homepage documents tagging and versions.)",
             "confidence": "high",
             "note": "The Hugging Face release holds only the subcorpora published under the Creative Commons Attribution license, with no gate on the download. Published books and part of the news, over a third of the full corpus, sit under a custom license that allows building models but forbids republishing the text, so they are left out.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/arnastofnun/IGC-2024/raw/main/README.md",
                 "shows": "\"This package contains those subcorpora ... that have been published with an open licence (CC-BY)\"; restricted licence table: IGC-Books 13.8, IGC-News2 899.8 (millions of words).",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "1e3cf47ed3a824e4a67b59f39592a34a402e14595aa99a9b89d595997a91a848",
                 "establishes": [
@@ -92521,7 +92817,7 @@
               {
                 "url": "https://igc.arnastofnun.is/",
                 "shows": "\"The main difference between the licenses is that the texts published under a custom license can not be republished. Both licenses allow building language models\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "e2c9346c21651a790f0b98afa57700d24aea7a90696f388cba224cace74fae5f",
                 "establishes": [
@@ -92532,9 +92828,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/arnastofnun/IGC-2024",
                 "shows": "\"gated\":false, license cc-by-4.0",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "c4d57a238968ec3f4526ec1e377220e55474cda6ed4bc1cd07538c3af2e90936",
+                "content_sha256": "e21ad20b685ca2ff263a95c86fbf3b8134b538cf5cb309d7a992bd563cabfab3",
                 "establishes": [
                   "availability",
                   "license"
@@ -92644,9 +92940,9 @@
           "maturity": 3.1,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -92665,12 +92961,12 @@
             "components": "license:cc0-1.0;access:public(Hugging Face gated: false.);dataset_card:present(Short card: crawl seeding, language filter, extraction and deduplication; no size statistics.)",
             "confidence": "high",
             "note": "The corpus is dedicated to the public domain under CC0 and downloads without a gate. The crawl kept only pages whose robots.txt allowed it, and the card says the license adds no constraints on the crawled content.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/ltg/saami-web/raw/main/README.md",
                 "shows": "license: cc0-1.0; \"Our license does not impose any additional constraints on the contents of this corpus.\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "a71b6dd680fdf074d0b9a499faee04fd349ddfefd0eb4a4c3c67b1636e92f1e6",
                 "establishes": [
@@ -92681,9 +92977,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ltg/saami-web",
                 "shows": "\"gated\":false, license cc0-1.0",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "42657adf4f3cd311ef0e5c30a2a064873a29e305720e7703cdff16497c070d65",
+                "content_sha256": "045d51e6d4ec50684e857bae04640c2a675f5a64203cbf4900a2d6fc79f09fe5",
                 "establishes": [
                   "availability",
                   "license"
@@ -92773,9 +93069,9 @@
           "maturity": 1.7,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -93325,12 +93621,12 @@
             "components": "license:cc-by-4.0;access:public(Hugging Face gated: false.);dataset_card:partial(One-line summary and citation; no sources, collection method or sizes.)",
             "confidence": "high",
             "note": "The data is released under the Creative Commons Attribution license, with no gate on the download. The card says only that the texts are news, with no word on which outlets were collected or how.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/tartuNLP/smugri-data/raw/main/README.md",
                 "shows": "license: cc-by-4.0; \"News-based datasets for Komi, Udmurt, Moksha, Erzya, Mansi, Khanty, and Livvi Karelian.\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "a80e9f4675652f412f0fcb14b2d17dc59a7412ce2fb469b434edfb03d8c919ab",
                 "establishes": [
@@ -93341,9 +93637,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/tartuNLP/smugri-data",
                 "shows": "\"gated\":false, license cc-by-4.0",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "2053ee2c9522237447f610d0f9f2ee7e71f167115ffff2e1849b1a6b75e30e36",
+                "content_sha256": "5cc347d8159a9f6d6f6f9931558cf182f8a45b84a5e46cc095482d63ab3117dc",
                 "establishes": [
                   "availability",
                   "license"
@@ -93445,9 +93741,9 @@
           "maturity": 1.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           },
           "version_note": "The card names the languages and the news origin only; the outlets and collection method were not found on any page read."
         },
@@ -93873,12 +94169,12 @@
             "components": "license:apache-2.0;access:public;dataset_card:partial(Card names the paper and license but its source, collection and curation sections are unfilled template text.)",
             "confidence": "medium",
             "note": "The corpus downloads from Hugging Face without a gate under Apache-2.0. The card says nothing about where the non-Wikipedia text came from, which the QuBERT paper covers only in outline.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/Llamacha/monolingual-quechua-iic/raw/main/README.md",
                 "shows": "\"license: apache-2.0\"; \"Licensing Information Apache-2.0\"; Source Data sections read \"More Information Needed\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "2def8d758843b46a89659c7a16c8b8356c7f79ad8699efb489691d79490b29ff",
                 "establishes": [
@@ -93889,9 +94185,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/Llamacha/monolingual-quechua-iic",
                 "shows": "gated: false; license tag apache-2.0.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "ee44c9228af13c65211e678d8bd5db845ff0f151ff06ba755384a523cc5f4d1b",
+                "content_sha256": "aa3a5a0696f1d9fa70c8a23c1daea6f79dbb2671068d371f2a14153f463967be",
                 "establishes": [
                   "availability"
                 ]
@@ -93981,7 +94277,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-10-25"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -99190,12 +99486,12 @@
             "components": "license:cc-by-nc-4.0(Hub card metadata; the GitHub README License section says CC BY-NC-SA 4.0);access:public(ungated on the Hub; also in the GitHub data folder);dataset_card:present(card and README describe sources, construction and statistics)",
             "confidence": "medium",
             "note": "Anyone can download the questions and the evaluation code, and the card and paper explain how they were collected. The noncommercial license keeps it out of commercial evaluation pipelines, and the Hub and GitHub copies disagree on whether a share-alike condition applies.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/MBZUAI/ArabicMMLU/raw/main/README.md",
                 "shows": "Card metadata: \"license: cc-by-nc-4.0\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "898f444b923bd933f1030c76238d0fe008a4667fb21e30a3f7d5cb79af86e939",
                 "establishes": [
@@ -99206,7 +99502,7 @@
               {
                 "url": "https://raw.githubusercontent.com/mbzuai-nlp/ArabicMMLU/main/README.md",
                 "shows": "\"The ArabicMMLU dataset is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "9280990c19279487cd01cfff2bfbee6813e92aafdea1174995e852e9cde7b439",
                 "establishes": [
@@ -99218,9 +99514,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/MBZUAI/ArabicMMLU",
                 "shows": "API JSON: \"gated\": false, \"private\": false.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "e93f9b1dd7c0ba4747422a2a88d4409bfaae1f5b2100175bec144b1cf68a2f76",
+                "content_sha256": "40a2f2a4fcc8a91a295019fa78bb487980ee32f01c876b9f6de88537df0ad6c9",
                 "establishes": [
                   "availability"
                 ]
@@ -99367,9 +99663,9 @@
           "maturity": 4.1,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-08",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -99502,12 +99798,12 @@
             "components": "license:cc-by-sa-4.0(Covers the benchmark; the assembled English training set is mostly CC-BY-NC per the README.);access:public(Ungated on Hugging Face and as a zip from Meta's file server.);dataset_card:present",
             "confidence": "high",
             "note": "The benchmark carries a share-alike license and downloads without a gate. The optional English training set assembled from other datasets is mostly non-commercial, but that part is not the benchmark.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/belebele/main/README.md",
                 "shows": "\"The Belebele dataset is licensed under the license found in the LICENSE_CC-BY-SA4.0 file\"; \"The majority of the training set (data and code) is licensed under CC-BY-NC\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "f7a9aead9af9056c96837eeb8eafa301ec37a4512e52520f1c3d7903b69ce145",
                 "establishes": [
@@ -99518,9 +99814,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/facebook/belebele",
                 "shows": "gated: false; license tag cc-by-sa-4.0.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "99c3a5ae25ccaaaea4402825b9c7b843ca7d3f8acd7d2243f84a9a8ae2de51fa",
+                "content_sha256": "1c1bec51c58c846dbf58a93eb1bc52a12d1eea88d7f0c873d09d1f0181e3d8a6",
                 "establishes": [
                   "availability"
                 ]
@@ -100676,9 +100972,9 @@
           "maturity": 3.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-08",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -100697,12 +100993,12 @@
             "components": "license:mit(card metadata; Licensing Information links MMLU's LICENSE, although part of the questions come from ArabicMMLU, released for noncommercial use);access:public(ungated on the Hub);dataset_card:present(card describes sources, translation model and review)",
             "confidence": "medium",
             "note": "The questions download freely and the card states where each one came from and how it was translated. Whether the permissive grant can cover the ArabicMMLU-derived questions is unclear, since the source benchmark forbids commercial use.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/MBZUAI-Paris/DarijaMMLU/raw/main/README.md",
                 "shows": "Card metadata \"license: mit\"; Licensing Information: \"[MIT License](https://github.com/hendrycks/test/blob/master/LICENSE)\"; each row has a \"source\" field (MMLU or ArabicMMLU).",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "a8fc1cad343e5f3bc627875aaa17b4e6df608af5c873ba1a07f9d6bb053e8fd3",
                 "establishes": [
@@ -100713,9 +101009,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/MBZUAI-Paris/DarijaMMLU",
                 "shows": "API JSON: \"gated\": false, \"private\": false.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "7d8043045d9080d56d801c10e983af857019143079adca0c18c6a75bd492a353",
+                "content_sha256": "828bd0a331a6fba0831bd35af36efc0dcc4f200a54796115854c4ff09c3cb196",
                 "establishes": [
                   "availability"
                 ]
@@ -100846,9 +101142,9 @@
           "maturity": 2.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-08",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -104151,14 +104447,14 @@
             "components": "license:apache-2.0;access:public;dataset_card:present",
             "confidence": "high",
             "note": "Both repositories download from Hugging Face without a gate under Apache-2.0, and the full question set including answers is published.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/api/datasets/CohereLabs/include-base-44",
                 "shows": "gated: false; license tag apache-2.0.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "8fac5bd555d51babc3971c7fa2ccff0141fabf359e97cc9b658e6dde4af996aa",
+                "content_sha256": "49edf7b9862df29a98fd8f5d6c5258a022ed3b9342db76c87d2798b7c0b5eada",
                 "establishes": [
                   "availability",
                   "license"
@@ -104167,9 +104463,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/CohereLabs/include-lite-44",
                 "shows": "gated: false; license tag apache-2.0.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "173cb75d28681bc42e1259353438254cd1f84cec6a9d8f03f156d8b0d6995c09",
+                "content_sha256": "76ccd7763d07346eca9f9b50e6198b2a10eb1307b179afa1d8258f40f91972f9",
                 "establishes": [
                   "availability",
                   "license"
@@ -104178,7 +104474,7 @@
               {
                 "url": "https://huggingface.co/datasets/CohereLabs/include-base-44/raw/main/README.md",
                 "shows": "\"It contains 22,637 4-option multiple-choice-questions (MCQ) extracted from academic and professional exams, covering 57 topics\"; schema includes \"answer\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "47002160b4dfeaea142eb8e11c85d601d4e6f02d2b5e931899e4047b1aa382ab",
                 "establishes": [
@@ -104764,9 +105060,9 @@
           "maturity": 3.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-08",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -106773,12 +107069,12 @@
             "components": "license:cc-by-nc-4.0(card metadata and API tag);access:public(ungated on the Hub);dataset_card:partial(card lists splits and columns but is titled with another repository name and truncates its subset list)",
             "confidence": "high",
             "note": "The questions download freely under a noncommercial license, which rules out commercial evaluation use. The card covers only the file layout, so how the questions were sourced is documented in the paper alone.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/MBZUAI/KazMMLU/raw/main/README.md",
                 "shows": "Card metadata \"license: cc-by-nc-4.0\"; body titled \"# MukhammedTogmanov/jana\"; subset list ends \"... (list other subsets)\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "fbe965b39f0e471855e233cfceec756a022530a51cc000631a418f2d9c53a18c",
                 "establishes": [
@@ -106789,9 +107085,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/MBZUAI/KazMMLU",
                 "shows": "API JSON: \"gated\": false; tag license:cc-by-nc-4.0.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "2d2521878f0b609b1a7fcdb82705412c3ab1025c46fad21716703efb5d6a66bf",
+                "content_sha256": "8f6ceefb9e868c77801ab7f750ceafa74edc16868b25db6dab7bcc540aa2c05f",
                 "establishes": [
                   "availability",
                   "license"
@@ -106934,9 +107230,9 @@
           "maturity": 3.8,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-08",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-11-15"
+            "latest_axis_confirmation": "2026-12-15"
           },
           "version_note": "The Hub card is a stub from before the repository was renamed and does not describe the release; the description follows the paper."
         },
@@ -107470,12 +107766,12 @@
             "components": "license:apache-2.0(card metadata; applies to the open subset);access:public(open subset ungated; held-out subset evaluated only through a controlled service);dataset_card:partial(README has YAML metadata only, no prose);answers:held-out(paper: held-out portion enables black-box evaluation via a controlled service; the open 7k rows include answers)",
             "confidence": "medium",
             "note": "The open subset downloads without a gate under Apache-2.0, while part of the benchmark is kept private and scored by BAAI's service. The repository card has no description, so how the data was made is documented only in the paper.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/BAAI/LaoBench/raw/main/README.md",
                 "shows": "YAML only: license: apache-2.0; language: lo; pretty_name: LaoBench; size_categories 1K<n<10K",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "67c0bb406712bd135a431b69258ea37b1235b680c213a29f0cd81aeb509d83ce",
                 "establishes": [
@@ -107486,9 +107782,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/BAAI/LaoBench",
                 "shows": "gated: false; files: Lao-7k/test-00000-of-00001.parquet",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "b05185c19c0b9d769cd08b6bd9710f07abdfdb106c0eb05294d85ce203329366",
+                "content_sha256": "3a62b65d6358a3f6fcedbcf175b8e462e86a8bd7357fb88110b6e76b173378fd",
                 "establishes": [
                   "availability"
                 ]
@@ -107496,9 +107792,9 @@
               {
                 "url": "https://arxiv.org/abs/2511.11334",
                 "shows": "\"It includes open-source and held-out subsets, where the held-out portion enables secure black-box evaluation via a controlled service\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "84fb1e36802bd5d0d275996bea72b626eb2b451aa4c3beaedb59f36cb8371d07",
+                "content_sha256": "8df19d5d0063497317d1640c7b485d6e8b906e500b0a2ee7d9cc216d5f720aaf",
                 "establishes": [
                   "answers",
                   "documentation"
@@ -107642,9 +107938,9 @@
           "maturity": 3.1,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-08",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           },
           "version_note": "The Hugging Face card carries only metadata; the description and scale come from the LaoBench paper."
         },
@@ -109627,12 +109923,12 @@
             "components": "license:apache-2.0(card metadata for both SeaExam and SeaBench);access:public(both repos ungated);dataset_card:present(describes the M3Exam adjustments and the MMLU translation; SeaBench card is brief)",
             "confidence": "high",
             "note": "Both sets download without a gate under Apache-2.0, answers included, and the SeaExam card explains how each part was built. The SeaBench card says little beyond its languages and purpose.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/SeaLLMs/SeaExam/raw/main/README.md",
                 "shows": "license: apache-2.0; \"All answers have been mapped to a numerical value\"; \"translated ... using Google Translate\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "951aabb036aa594cfe7d991889fe775c88ca94abc8d75e55f8d006cedaae8c7b",
                 "establishes": [
@@ -109643,9 +109939,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/SeaLLMs/SeaExam",
                 "shows": "gated: false; license:apache-2.0",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "3871fea8a3518b41906d4459588c1234552035a1fec8c9a2354912fa47f0af42",
+                "content_sha256": "58e52d4755da0c3db982bae0bb9ab3f73b3296a00a6e0f6f828d683107a700ab",
                 "establishes": [
                   "availability"
                 ]
@@ -109653,7 +109949,7 @@
               {
                 "url": "https://huggingface.co/datasets/SeaLLMs/SeaBench/raw/main/README.md",
                 "shows": "license: apache-2.0; \"SeaBench evaluates models' multi-turn and instruction-following abilities across Indonesian, Thai, and Vietnamese\"",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "73786bcb607c5a34872d8cdaee63141d2eda819467db33a828d3be02957a2266",
                 "establishes": [
@@ -109852,9 +110148,9 @@
           "maturity": 2.4,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-08",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -110068,14 +110364,14 @@
             "components": "license:cc-by-sa-4.0(Hugging Face license tag; the card text says \"CC 4.0 Commercial\" and the GitHub LICENSE is Apache-2.0 for the code.);access:public;dataset_card:present(Describes composition and splits, but several sections are unfilled template text that wrongly calls the source news.)",
             "confidence": "medium",
             "note": "The data downloads from Hugging Face without a gate under a share-alike license tag. The card's own wording of the license is loose and the GitHub license covers the code, so the tag is the clearest statement.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/api/datasets/Davlan/sib200",
                 "shows": "gated: false; license tag cc-by-sa-4.0.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "3b655e7bda8b40509c4c33ffce9202a4b182a162a51408613dacb85ab1b92ba7",
+                "content_sha256": "fb1571a35116e888befd91f0bbe1c7d8653a768a9841128be15a63c5a9736863",
                 "establishes": [
                   "availability",
                   "license"
@@ -110084,7 +110380,7 @@
               {
                 "url": "https://huggingface.co/datasets/Davlan/sib200/raw/main/README.md",
                 "shows": "\"The licensing status of the data is CC 4.0 Commercial\"; \"Annotators were recruited from Masakhane\".",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "73afd1b67ee71b07e28d52b52374de8bf40f884dd6a475be8fde20821cae1838",
                 "establishes": [
@@ -110095,7 +110391,7 @@
               {
                 "url": "https://raw.githubusercontent.com/dadelani/sib-200/main/LICENSE",
                 "shows": "Apache License, Version 2.0.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
                 "establishes": [
@@ -111980,9 +112276,9 @@
           "maturity": 2.3,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-08",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -112001,12 +112297,12 @@
             "components": "license:apache-2.0(card metadata);access:public(ungated, answers included);dataset_card:present(per-exam description, versions and HELM note)",
             "confidence": "high",
             "note": "The questions and answers download without a gate under Apache-2.0, and the card describes each exam and the dataset's revisions. Nothing is held back for private scoring.",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-15",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/typhoon-ai/thai_exam/raw/main/README.md",
                 "shows": "license: apache-2.0; five exam splits with train (5 examples) and test files",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
                 "content_sha256": "860459e28fcaf606f68f1fb40bbdb9bd6b47e74c62fb390e37ac133c0b53b3ff",
                 "establishes": [
@@ -112017,9 +112313,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/typhoon-ai/thai_exam",
                 "shows": "gated: false; license:apache-2.0",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-15",
                 "http_status": 200,
-                "content_sha256": "693ccbf42f30eb90700717774fbfa3509619653c8ab906b92efa6ef3707b8bc2",
+                "content_sha256": "c65d6bcdd2ec509d16995bd763f91686b5f22fd1672070d3c4672b024c7c54a9",
                 "establishes": [
                   "availability",
                   "license"
@@ -112160,9 +112456,9 @@
           "maturity": 2.7,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-11-08",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-15"
           }
         },
         {
@@ -242008,7 +242304,8 @@
         "seamless-m4t",
         "segment-anything",
         "uma",
-        "wav2vec"
+        "wav2vec",
+        "xlm-roberta"
       ]
     },
     "meta-superintelligence-labs": {
@@ -246791,8 +247088,8 @@
       "google-deepmind": "google"
     }
   },
-  "n_total": 1339,
-  "n_active": 1337,
+  "n_total": 1340,
+  "n_active": 1338,
   "generated": "2026-12-15",
   "version": "0.6.0",
   "released": "2026-11-12",
@@ -246805,8 +247102,8 @@
       "total": 88427,
       "matched": 1746,
       "overlap": 846,
-      "scored": 1339,
-      "scored_outside": 493,
+      "scored": 1340,
+      "scored_outside": 494,
       "uncategorized": 86681
     },
     "top": [
@@ -246851,12 +247148,6 @@
         "type": "model",
         "usage_label": "20.9M downloads",
         "description": "amazon · time-series-forecasting"
-      },
-      {
-        "name": "FacebookAI/xlm-roberta-base",
-        "type": "model",
-        "usage_label": "17.3M downloads",
-        "description": "FacebookAI · fill-mask"
       },
       {
         "name": "Bingsu/adetailer",
