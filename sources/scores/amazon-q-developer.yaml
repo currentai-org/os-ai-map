@@ -1,36 +1,41 @@
 product: amazon-q-developer
 openness:
-  score: 2
-  class: source_available
+  score: 1
+  class: closed
   components:
     source:
-      value: partial
-      detail: the Amazon Q Developer CLI is public and receives only critical security fixes; the IDE plugins
-        and the service are closed
+      value: closed
+      detail: the service and its IDE plugins are closed, and the open Amazon Q Developer CLI has been superseded
+        by the closed-source Kiro CLI
     license:
     - name: proprietary
       detail: AWS managed service
-    - name: MIT
-      detail: Amazon Q Developer CLI, dual-licensed with Apache-2.0
     self-host:
       value: 'no'
+    context:
+      prior-cli:
+        value: MIT and Apache-2.0
+        detail: the Amazon Q Developer CLI stays public but receives only critical security fixes and has
+          been superseded by the closed-source Kiro CLI, so its license does not govern
   confidence: high
   note: Amazon Q Developer is an AWS managed service delivered through IDE plugins and the console, with
-    no source or self-hosted build for the service. Its command-line client is published under MIT and Apache-2.0,
-    but AWS now gives it only critical security fixes and points users to the closed-source Kiro CLI. An
-    open client in front of a closed service makes the product source-available rather than closed.
-  raw: source:partial(the Amazon Q Developer CLI is public and receives only critical security fixes; the
-    IDE plugins and the service are closed);license:proprietary(AWS managed service)+MIT(Amazon Q Developer
-    CLI, dual-licensed with Apache-2.0);self-host:no
-  last_verified: '2026-12-11'
+    no published source and no self-hosted build. Its older command-line client is still on GitHub under
+    MIT and Apache-2.0, but it receives only critical security fixes and AWS has replaced it with the closed-source
+    Kiro CLI, so that client no longer describes the product.
+  raw: source:closed(the service and its IDE plugins are closed, and the open Amazon Q Developer CLI has
+    been superseded by the closed-source Kiro CLI);license:proprietary(AWS managed service);self-host:no;prior-cli:MIT
+    and Apache-2.0(the Amazon Q Developer CLI stays public but receives only critical security fixes and
+    has been superseded by the closed-source Kiro CLI, so its license does not govern)
+  last_verified: '2026-12-13'
   sources:
   - url: https://aws.amazon.com/q/developer/
     shows: 'AWS product page: "Amazon Q Developer is available for use in your code editor. Download a plugin
-      or extension below" and a paid tier beside the "Amazon Q Developer Free Tier"; no source and no self-host
-      path for the service.'
-    accessed: '2026-12-11'
+      or extension below" and get started on the "Amazon Q Developer Free Tier". An end-of-support notice
+      says "On April 30, 2027, AWS will discontinue support for Amazon Q Developer IDE plugins." No source
+      and no self-host path for the service.'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: d5c4f3fcdd661adc43e4683bed82250a4a28e4593832b371bb114d40b473ba43
+    content_sha256: 25cba64a5501be42068e0c1ea3758d14a298b53cfb74f2a7ea355d66d5767c08
     establishes:
     - source
     - license
@@ -39,19 +44,14 @@ openness:
     shows: 'CLI README: "This open source project is no longer being actively maintained and will only receive
       critical security fixes." It names "Kiro CLI" as "a closed-source product", and says "This repo is
       dual licensed under MIT and Apache 2.0 licenses."'
-    accessed: '2026-12-11'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: c7ea66adfb406877d512ad4c9a63c887f77e38239e9b29675fef64df40475b08
-    establishes:
-    - source
-    - license
   - url: https://raw.githubusercontent.com/aws/amazon-q-developer-cli/main/LICENSE.MIT
     shows: 'The CLI''s MIT license: "MIT License" and "Copyright (c) 2024 Amazon.com, Inc. or its affiliates."'
-    accessed: '2026-12-11'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: 2b96c4c28ee2d49ba1b87f0bf8b2a92b098ef2b1ff8fe69e5f5426a9c14daaaa
-    establishes:
-    - license
 adoption:
   level: 3
   signal_type: reported_traction

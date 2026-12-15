@@ -11,6 +11,7 @@ def _ok():
         ]}},
         "organizations": {"o": {"slug": "o", "products": ["a", "b"]}},
         "aliases": {"products": {"old-a": "a"}, "organizations": {}},
+        "n_active": 2,
     }
 
 
@@ -190,6 +191,67 @@ def test_fails_an_end_of_life_with_no_usable_source():
 
 def test_a_row_with_no_end_of_life_is_unaffected():
     check(_ok())
+
+
+# --- an ended product (R-2026-12-14-a) ---
+
+def _ended():
+    p = _ok()
+    p["categories"]["c"]["products"][0]["ended"] = {
+        "termination": {"after": "2026-09-17", "on_or_before": "2026-12-13",
+                        "source": "https://example.com/releases"},
+        "confirmed": {"date": "2026-12-13", "source": "https://example.com/retired"},
+    }
+    p["n_active"] = 1
+    return p
+
+
+def test_passes_a_well_formed_ended_row():
+    check(_ended())
+
+
+def test_passes_an_ended_row_bounded_only_from_below():
+    p = _ended()
+    del p["categories"]["c"]["products"][0]["ended"]["termination"]["on_or_before"]
+    check(p)
+
+
+def test_an_ended_row_needs_both_dates_kept_apart():
+    for part in ("termination", "confirmed"):
+        p = _ended(); del p["categories"]["c"]["products"][0]["ended"][part]
+        with pytest.raises(PayloadError, match="termination.*confirmed"):
+            check(p)
+
+
+def test_an_ended_row_needs_a_readable_confirmation():
+    p = _ended(); p["categories"]["c"]["products"][0]["ended"]["confirmed"]["date"] = "13/12/2026"
+    with pytest.raises(PayloadError, match="confirmed date"):
+        check(p)
+    p = _ended(); p["categories"]["c"]["products"][0]["ended"]["confirmed"]["source"] = "retired"
+    with pytest.raises(PayloadError, match="no usable source"):
+        check(p)
+
+
+def test_an_ended_row_carries_a_date_or_a_window_not_both():
+    p = _ended(); p["categories"]["c"]["products"][0]["ended"]["termination"]["date"] = "2026-11-30"
+    with pytest.raises(PayloadError, match="both a date and a window"):
+        check(p)
+
+
+def test_an_ended_row_is_never_mature():
+    """`mature` is what the stage counts, and an ended product is not in the stage."""
+    p = _ended(); p["categories"]["c"]["products"][0]["mature"] = True
+    with pytest.raises(PayloadError, match="ended and `mature`"):
+        check(p)
+
+
+def test_n_active_must_leave_out_exactly_the_ended_rows():
+    p = _ended(); p["n_active"] = 2
+    with pytest.raises(PayloadError, match="n_active"):
+        check(p)
+    p = _ok(); del p["n_active"]
+    with pytest.raises(PayloadError, match="n_active"):
+        check(p)
 
 
 def test_passes_a_row_with_a_steward_and_languages():

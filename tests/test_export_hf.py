@@ -53,6 +53,34 @@ def test_categories_carry_the_published_stage_and_gaps(built):
             cat["stage"]["num"], cat["gaps"], len(cat["products"]))
 
 
+def test_ended_products_are_flagged_and_left_out_of_the_active_counts(built):
+    """An ended product ships as a row, flagged, and is counted in `product_count` but not in
+    `active_count` or any tier tally (R-2026-12-14-a). Asserted as invariants, not a census."""
+    _, payload, tables, _, _ = built
+    site = {r["slug"]: r for c in payload["categories"].values() for r in c["products"]}
+    for r in tables["products"].to_pylist():
+        s = site[r["slug"]]
+        assert r["ended"] is ("ended" in s)
+        if r["ended"]:
+            assert r["ended_confirmed"].isoformat() == s["ended"]["confirmed"]["date"]
+            assert r["ended_source"] == s["ended"]["confirmed"]["source"]
+            # Either bound may be missing (a lower bound alone is a whole record); each column
+            # carries exactly what the payload's `termination` window does.
+            window = s["ended"]["termination"]
+            for column, key in (("end_of_life_after", "after"),
+                                ("end_of_life_on_or_before", "on_or_before")):
+                got = r[column].isoformat() if r[column] else None
+                assert got == window.get(key), (r["slug"], column)
+        else:
+            assert r["ended_confirmed"] is None and r["ended_source"] is None
+    for r in tables["categories"].to_pylist():
+        rows = payload["categories"][r["slug"]]["products"]
+        active = [x for x in rows if "ended" not in x]
+        assert r["active_count"] == len(active)
+        assert r["leading_count"] == sum(x.get("tier") == "leading" for x in active)
+    assert sum(r["active_count"] for r in tables["categories"].to_pylist()) == payload["n_active"]
+
+
 def test_citations_are_every_source_of_every_published_product(built):
     sources, _, tables, _, _ = built
     published = set(tables["products"].column("slug").to_pylist())

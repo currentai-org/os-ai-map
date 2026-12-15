@@ -53,6 +53,16 @@ def test_every_held_axis_becomes_one_row(tmp_path):
     }
 
 
+def test_a_hold_closed_because_the_product_ended_is_not_a_question(tmp_path):
+    """`settled_by: product_ended` means nothing is waiting to settle the axis (R-2026-12-14-a)."""
+    _write(tmp_path, "sources/verification_queue.yaml", {"version": 1, "held": {
+        "gone": {"capability": {"because": "the service has ended; needs a ruling",
+                                "since": "2026-09-29", "settled_by": "product_ended"}},
+        "live": {"capability": {"because": "nothing found", "since": "2026-09-03"}},
+    }})
+    assert [r.id for r in rq.gather(tmp_path)] == ["hold:live:capability"]
+
+
 def test_only_deferred_rulings_are_open_questions(tmp_path):
     _write(tmp_path, "docs/rulings/log.yaml", {"version": 1, "rulings": [
         {"id": "R-2026-09-01-a", "date": "2026-09-01", "status": "in-force", "question": "q1"},

@@ -1,3 +1,4 @@
+import copy
 import pytest
 
 from build.serialize import (PAYLOAD_CONTRACT, _GAP_DESC, build_payload, lineage_groups,
@@ -756,6 +757,157 @@ def test_ending_is_declared_rather_than_derived_from_today():
                         )["categories"]["base_pretrained"]["products"][0]
     assert row["end_of_life"]["date"] == "2019-01-01"
     assert row["mature"] is False and row["maturity"] == 4.0
+
+
+# --- an ended product (R-2026-12-14-a) ------------------------------------------------------
+# A curator's declaration that the service has gone (`end_of_life.ended`) takes the product out of
+# the stage, the gaps and the active count, and keeps its row, flagged, so a reader can find it.
+# docs/reference/identity.md, "A product that has ended".
+
+_ENDED = {
+    "after": "2026-09-17",
+    "on_or_before": "2026-12-13",
+    "source": "https://example.com/releases",
+    "shows": "the last client release is dated 2026-09-17",
+    "accessed": "2026-12-14",
+    "ended": {"confirmed": "2026-12-13", "source": "https://example.com/retired",
+              "shows": "this service is retired", "accessed": "2026-12-14"},
+}
+
+
+def _two_products():
+    """`leader` is a mature fully-open product, so it alone lifts the category to Stage 4."""
+    s = _sources()
+    s["organizations"]["meta"]["products"].append("leader")
+    s["categories"]["base_pretrained"]["products"].append("leader")
+    s["products"]["leader"] = {"name": "leader", "display_name": "Leader", "type": "model",
+                               "description": "desc"}
+    s["scores"]["leader"] = {"product": "leader",
+                             "openness": {"score": 5, "class": "open_source"},
+                             "adoption": {"level": 5, "signal_type": "usage_volume"},
+                             "capability": {"score": 5, "basis": "x"}}
+    return s
+
+
+def _ended_leader(**eol):
+    s = _two_products()
+    s["products"]["leader"]["end_of_life"] = {**copy.deepcopy(_ENDED), **eol}
+    return s
+
+
+def _cat(payload):
+    return payload["categories"]["base_pretrained"]
+
+
+def _by_slug(payload):
+    return {r["slug"]: r for r in _cat(payload)["products"]}
+
+
+def test_an_ended_product_leaves_the_stage_and_the_gaps():
+    live = build_payload(_two_products(), frozen_long_tail={}, generated="2026-06-10")
+    ended = build_payload(_ended_leader(), frozen_long_tail={}, generated="2026-06-10")
+    assert _cat(live)["stage"]["num"] == 4
+    # Exactly the stage the category has without the product on its roster at all.
+    alone = build_payload(_sources(), frozen_long_tail={}, generated="2026-06-10")
+    assert (_cat(ended)["stage"], _cat(ended)["gaps"]) == (_cat(alone)["stage"], _cat(alone)["gaps"])
+    assert _cat(ended)["stage"]["num"] < 4
+
+
+def test_an_ended_product_stays_in_the_payload_flagged():
+    """Discoverable as retired: the row ships, with its scores as they stood."""
+    live = _by_slug(build_payload(_two_products(), frozen_long_tail={}, generated="2026-06-10"))
+    row = _by_slug(build_payload(_ended_leader(), frozen_long_tail={}, generated="2026-06-10"))["leader"]
+    assert row["ended"] == {
+        "termination": {"after": "2026-09-17", "on_or_before": "2026-12-13",
+                        "source": "https://example.com/releases"},
+        "confirmed": {"date": "2026-12-13", "source": "https://example.com/retired"},
+    }
+    # The scores, the overall score and the tier stand; only `mature`, which is what the stage
+    # counts, is withdrawn.
+    for key in ("openness", "adoption", "capability", "overall_score", "tier"):
+        assert row[key] == live["leader"][key], key
+    assert live["leader"]["mature"] is True and row["mature"] is False
+
+
+def test_an_undocumented_ending_day_ships_no_end_of_life_date():
+    """`end_of_life` keeps its `{date, source}` shape, so it is emitted only where a source
+    documents the day; the day the ending was confirmed is never written there."""
+    row = _by_slug(build_payload(_ended_leader(), frozen_long_tail={}, generated="2026-06-10"))["leader"]
+    assert "end_of_life" not in row
+
+
+def test_a_documented_ending_day_ships_in_both_places():
+    s = _ended_leader()
+    eol = s["products"]["leader"]["end_of_life"]
+    del eol["after"], eol["on_or_before"]
+    eol["date"] = "2026-11-30"
+    row = _by_slug(build_payload(s, frozen_long_tail={}, generated="2026-06-10"))["leader"]
+    assert row["end_of_life"] == {"date": "2026-11-30", "source": "https://example.com/releases"}
+    assert row["ended"]["termination"] == {"date": "2026-11-30",
+                                           "source": "https://example.com/releases"}
+    assert row["ended"]["confirmed"]["date"] == "2026-12-13"
+
+
+def test_a_lower_bound_alone_ships_as_the_termination_window():
+    """Patronus's shape: a release dates the last day the service is known to have run, nothing
+    dates the stop, and the confirmation is the only upper bound. The window ships open-ended."""
+    s = _ended_leader()
+    del s["products"]["leader"]["end_of_life"]["on_or_before"]
+    payload = build_payload(s, frozen_long_tail={}, generated="2026-06-10")
+    row = _by_slug(payload)["leader"]
+    assert row["ended"]["termination"] == {"after": "2026-09-17",
+                                           "source": "https://example.com/releases"}
+    assert "end_of_life" not in row and row["mature"] is False
+    assert payload["n_active"] == 1
+
+
+def test_n_active_leaves_out_ended_products_and_n_total_does_not():
+    live = build_payload(_two_products(), frozen_long_tail={}, generated="2026-06-10")
+    ended = build_payload(_ended_leader(), frozen_long_tail={}, generated="2026-06-10")
+    assert (live["n_total"], live["n_active"]) == (2, 2)
+    assert (ended["n_total"], ended["n_active"]) == (2, 1)
+
+
+def test_a_passed_date_without_ended_still_counts():
+    """No calendar inference. A date long gone, with no curator's declaration that the service
+    ended, leaves the product exactly where it was: in the stage, in the count, and `mature`."""
+    s = _two_products()
+    s["products"]["leader"]["end_of_life"] = {
+        "date": "2019-01-01", "source": "https://example.com/sunset", "shows": "ends 2019-01-01"}
+    past = build_payload(s, frozen_long_tail={}, generated="2026-06-10")
+    live = build_payload(_two_products(), frozen_long_tail={}, generated="2026-06-10")
+    assert (_cat(past)["stage"], _cat(past)["gaps"]) == (_cat(live)["stage"], _cat(live)["gaps"])
+    assert past["n_active"] == 2
+    row = _by_slug(past)["leader"]
+    assert row["mature"] is True and "ended" not in row
+
+
+def test_members_of_an_ended_suite_still_count_once():
+    """The suite's row leaves the stage; its members' `part_of` edges are their own records and
+    keep grouping them. So ending a product never RAISES a category: four mature members of one
+    suite count once whether or not the suite has ended."""
+    s = _sources()
+    members = ["m1", "m2", "m3", "m4"]
+    roster = ["suite", *members]
+    s["categories"]["base_pretrained"]["products"] = roster
+    s["organizations"]["meta"]["products"] = roster
+    s["products"], s["scores"] = {}, {}
+    for slug in roster:
+        s["products"][slug] = {"name": slug, "display_name": slug, "type": "dataset",
+                               "description": "d"}
+        s["scores"][slug] = {"product": slug, "openness": {"score": 5, "class": "open"},
+                             "adoption": {"level": 5, "signal_type": "usage_volume"},
+                             "capability": {"score": 5, "basis": "x"}}
+    ungrouped = build_payload(copy.deepcopy(s), frozen_long_tail={}, generated="2026-06-10")
+    assert _cat(ungrouped)["stage"]["num"] == 5  # five mature rows, no lineage
+    for member in members:
+        s["products"][member]["lineage"] = {"part_of": ["suite"]}
+    grouped = build_payload(copy.deepcopy(s), frozen_long_tail={}, generated="2026-06-10")
+    assert _cat(grouped)["stage"]["num"] == 4  # one group
+    s["products"]["suite"]["end_of_life"] = copy.deepcopy(_ENDED)
+    ended = build_payload(s, frozen_long_tail={}, generated="2026-06-10")
+    assert _cat(ended)["stage"]["num"] == 4
+    assert [r["slug"] for r in _cat(ended)["products"] if "ended" in r] == ["suite"]
 
 
 # --- the dead zone: a category whose best fully-open option clears both cutoffs ------------

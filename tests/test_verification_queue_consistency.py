@@ -34,3 +34,26 @@ def test_no_axis_is_both_held_and_verified():
                     f"last_verified {axis_data['last_verified']!r} — a held axis is not confirmed"
                 )
     assert not problems, "held-and-verified contradictions:\n" + "\n".join(problems)
+
+
+def test_holds_on_ended_products_are_closed_as_ended_and_only_there():
+    """An ended product's undated axes are not waiting on anything (R-2026-12-14-a), so each of
+    its holds says so with `settled_by: product_ended`, which `build.review_queue` reads to keep
+    them out of the open questions. The marker on a live product would hide a real question, so
+    it is refused there. A passed `end_of_life.date` alone is not an ending."""
+    from build.vocabulary import HOLD_ENDED, ended_products
+
+    queue = yaml.safe_load((REPO / "sources" / "verification_queue.yaml").read_text())
+    held = (queue or {}).get("held") or {}
+    ended = ended_products(REPO)
+    problems = []
+    for slug, axes in held.items():
+        for axis, entry in (axes or {}).items():
+            closed = (entry or {}).get("settled_by") == HOLD_ENDED
+            if slug in ended and not closed:
+                problems.append(f"{slug}.{axis}: the product has ended, but the hold is not "
+                                f"settled_by: {HOLD_ENDED}")
+            if closed and slug not in ended:
+                problems.append(f"{slug}.{axis}: settled_by: {HOLD_ENDED} on a product whose "
+                                f"record declares no end_of_life.ended")
+    assert not problems, "ended-hold mismatches:\n" + "\n".join(problems)

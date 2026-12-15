@@ -1,11 +1,12 @@
 product: patronus-evaluation-platform
 openness:
-  score: 2
-  class: source_available
+  score: 1
+  class: closed
   components:
     source:
-      value: partial
-      detail: patronus-py is a client wiring to the hosted API, not the engine
+      value: closed
+      detail: the evaluation engine and evaluator service were never published, and the Lynx and GLIDER
+        weights are separately released models, not the platform's source
     free_text:
     - eval engine + proprietary evaluators not self-hostable
     context:
@@ -13,16 +14,19 @@ openness:
         value: closed
         detail: hosted SaaS; remote Judge/Lynx/Glider evaluators run on Patronus infrastructure
       client-SDKs:
-        value: open
-        detail: patronus-py public on GitHub, v0.1.25, but only 7 stars and wires to the hosted API
+        value: retired
+        detail: the patronus-py SDK needed an API key for the hosted service, and its repository is not
+          among the organization's public repositories
   confidence: medium
-  note: 'The open-source SDK is a thin client to a closed hosted evaluation backend: the scoring engine
-    and the managed Lynx and Glider evaluators are proprietary, not self-hostable, and the SDK repo carries
-    no license text. Rather than an open core withholding a paid tier, this is an open periphery around
-    a runtime that never ships, keeping the source partial rather than closed.'
-  raw: platform:closed(hosted SaaS; remote Judge/Lynx/Glider evaluators run on Patronus infrastructure);source:partial(patronus-py
-    is a client wiring to the hosted API, not the engine);client-SDKs:open(patronus-py public on GitHub,
-    v0.1.25, but only 7 stars and wires to the hosted API);eval engine + proprietary evaluators not self-hostable
+  note: Patronus's hosted evaluation platform is retired, along with its evaluation API, SDKs and managed
+    evaluators, and its scoring engine and evaluator service were never published. Patronus released the
+    Lynx and GLIDER judge models separately, as open weights under a non-commercial license, and model weights
+    are not the platform's source.
+  raw: platform:closed(hosted SaaS; remote Judge/Lynx/Glider evaluators run on Patronus infrastructure);source:closed(the
+    evaluation engine and evaluator service were never published, and the Lynx and GLIDER weights are separately
+    released models, not the platform's source);client-SDKs:retired(the patronus-py SDK needed an API key
+    for the hosted service, and its repository is not among the organization's public repositories);eval
+    engine + proprietary evaluators not self-hostable
   sources:
   - url: https://github.com/patronus-ai/patronus-py
     shows: Python SDK whose remote evaluators 'run remotely on Patronus infrastructure'; v0.1.25 Jan 2026;
@@ -33,31 +37,49 @@ openness:
       access to cloud service'
     accessed: '2026-06-04'
   - url: https://raw.githubusercontent.com/patronus-ai/patronus-py/main/README.md
-    shows: 'SDK README''s own example carries the comment ''# This evaluator runs remotely on Patronus
-      infrastructure.'' - the published code wires to the hosted engine rather than being it.'
+    shows: SDK README's own example carries the comment '# This evaluator runs remotely on Patronus infrastructure.'
+      - the published code wires to the hosted engine rather than being it.
     accessed: '2026-08-13'
     http_status: 200
     content_sha256: 636a0ea4f152a29c35f5b00282d27f714a16239a7d2452e33136f9ba97f5d254
-    establishes:
-    - source
   - url: https://api.github.com/repos/patronus-ai/patronus-py
-    shows: stargazers_count = 8, pushed_at 2026-01-09, and the repo's `license` field is null - GitHub
-      detects no license file on the SDK at all.
+    shows: stargazers_count = 8, pushed_at 2026-01-09, and the repo's `license` field is null - GitHub detects
+      no license file on the SDK at all.
     accessed: '2026-08-13'
     http_status: 200
     content_sha256: 4d6878b7a74e8c2501ca2c48d3ab4ea05b883f23053bb4b2197f0fd4465e5eff
-    establishes:
-    - source
   - url: https://docs.patronus.ai/docs
-    shows: An end-to-end hosted system for evaluating, monitoring and improving performance, with Lynx and
-      Glider as in-house evaluators, experiments, real-time production monitoring and Python/TypeScript
-      SDKs into the cloud service. No self-hostable or open-source evaluation engine is offered anywhere
-      in it.
-    accessed: '2026-08-13'
+    shows: The docs home reads "The LLM evaluation platform documented on this site is retired and no longer
+      offered. Its evaluation API, SDKs, evaluators, Lynx, GLIDER and Percival are all retired." It lists
+      Lynx as "An open-source model for detecting hallucinations in retrieval-augmented generation" whose
+      "paper stays public", and says "The Patronus SDK needs an API key, and new users cannot sign up."
+      No evaluation engine or evaluator source is offered.
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 757070b285359722c692ea3a97d1b9447e0603af24f72cbe73d131587e65e13e
+    content_sha256: 0a5ac84c34c6a3730c4165865edb51120ada9cb5405b94640d2fd43b5d79dc71
     establishes:
     - source
+  - url: https://api.github.com/orgs/patronus-ai/repos?per_page=100
+    shows: The patronus-ai organization lists 11 public repositories, among them Lynx-hallucination-detection,
+      glider ("the evaluation code and test sets for the GLIDER model"), financebench and trail-benchmark.
+      patronus-py is not among them, and none holds the evaluation engine or the evaluator service.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 35d3003b916c1ea5a7ee2ea3931c2f3e49a2d268d600f4dd6ab17b298ad2a49c
+    establishes:
+    - source
+  - url: https://huggingface.co/api/models/PatronusAI/Llama-3-Patronus-Lynx-8B-Instruct
+    shows: 'Hugging Face model metadata for PatronusAI/Llama-3-Patronus-Lynx-8B-Instruct: "private": false,
+      "gated": false, license cc-by-nc-4.0. The Lynx weights are a separately released model.'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: da16a4e9dd98d51dfe39a4eeff7c97338a99339f5199a216938777bc33bf8a87
+  - url: https://huggingface.co/api/models/PatronusAI/glider
+    shows: 'Hugging Face model metadata for PatronusAI/glider: "private": false, "gated": false, license
+      cc-by-nc-4.0. The GLIDER weights are a separately released model.'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: e5601f4e5423c91590f9736e269871fb6ff89aaf02bc8080ba0878cbf089b8e7
 adoption:
   level: null
   reach: null

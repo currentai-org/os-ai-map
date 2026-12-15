@@ -100,12 +100,13 @@ before it is removed). Same value, including the null. New consumers read `overa
 
 The boolean `mature` is likewise legacy, kept for one release. Its replacement is not a single
 field but a pair a consumer already has: `mature` is exactly `tier == "leading" and
-openness.bucket == "open"`. The migration mapping is therefore:
+openness.bucket == "open"`, on a row without `ended` (an ended product keeps its tier and is not
+in the stage; see the counting rule below). The migration mapping is therefore:
 
 | Legacy field | Replacement |
 |---|---|
 | `maturity` | `overall_score` |
-| `mature` | `tier == "leading"` **and** `openness.bucket == "open"` |
+| `mature` | `tier == "leading"` **and** `openness.bucket == "open"` **and** no `ended` |
 
 ### The two nulls are not symmetric, and one of them is not an abstention
 
@@ -252,6 +253,21 @@ neither. **Each row keeps its own scores and stays on the map**: its overall sco
 `mature` flag are computed from its own axes, so a member can be category-leading and `mature`
 without adding to its category's count. The rule changes how many products the stage counts,
 never what any one product scores.
+
+## Counting rule: an ended product does not count
+
+A product whose service has ended (`end_of_life.ended`, R-2026-12-14-a) stays on its roster and
+in the payload, flagged `ended`, with its scores and tier as they stood. Its row is left out of
+the stage and the gaps, so the category reads exactly as it would with the product gone, and its
+`mature` is false. Two things keep the rule from moving a category for the wrong reason:
+
+- **Only the declaration counts.** `ended` is written by a curator from a page that says the
+  service is gone. A passed `end_of_life.date` is not an ending, and nothing compares that date
+  with today, so no category moves on a calendar tick
+  ([`identity.md`](identity.md#a-product-that-has-ended)).
+- **Lineage groups are read over the whole roster.** A member's `part_of` is its own record, so
+  members of an ended suite go on counting once between them, and ending a product can lower a
+  category's count but never raise it.
 
 ## Stages
 

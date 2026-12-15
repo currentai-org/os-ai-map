@@ -198,3 +198,32 @@ def test_an_axis_with_no_date_at_all_fails_the_gate(tmp_path, capsys):
 
     assert _run(root, "--max-age-days", "30") == 1
     assert "no date for the window to measure" in capsys.readouterr().out
+
+
+def _declare_ended(root: Path, product: str, *, ended: bool = True) -> None:
+    """Write `sources/products/<product>.yaml` with an end_of_life block, ended or only past."""
+    (root / "sources" / "products").mkdir(exist_ok=True)
+    eol = {"date": "2020-01-01", "source": "https://example.com/sunset", "shows": "stops"}
+    if ended:
+        eol["ended"] = {"confirmed": "2020-01-02", "source": "https://example.com/gone",
+                        "shows": "retired", "accessed": "2020-01-02"}
+    (root / "sources" / "products" / f"{product}.yaml").write_text(
+        yaml.safe_dump({"name": product, "end_of_life": eol}, sort_keys=False))
+
+
+def test_an_ended_product_is_outside_the_window(tmp_path, capsys):
+    """An ended product's record stands as it was last checked, so its age is not staleness and
+    the gate does not ask for a re-read of a service that is gone (R-2026-12-14-a)."""
+    root = _corpus(tmp_path, {"widgets": {"fresh": "2026-08-13", "gone": "2026-01-01"}})
+    assert _run(root, "--max-age-days", "30") == 1
+    _declare_ended(root, "gone")
+    assert _run(root, "--max-age-days", "30") == 0
+    out = capsys.readouterr().out
+    assert "1 ended product(s) are outside the window" in out and "gone" in out
+
+
+def test_a_passed_end_of_life_date_alone_does_not_leave_the_window(tmp_path):
+    """No calendar inference: only the `ended` declaration takes a product out."""
+    root = _corpus(tmp_path, {"widgets": {"fresh": "2026-08-13", "gone": "2026-01-01"}})
+    _declare_ended(root, "gone", ended=False)
+    assert _run(root, "--max-age-days", "30") == 1

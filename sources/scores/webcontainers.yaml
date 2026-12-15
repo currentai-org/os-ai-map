@@ -1,10 +1,12 @@
 product: webcontainers
 openness:
-  score: 2
-  class: source_available
+  score: 1
+  class: closed
   components:
     source:
-      value: partial
+      value: closed
+      detail: the WebContainer runtime is not published, webcontainer-core is an issue tracker and @webcontainer/api
+        a client that loads the runtime from StackBlitz
     license-terms:
     - name: Proprietary
       detail: free for prototypes and proofs of concept, commercial license required for for-profit production
@@ -24,53 +26,61 @@ openness:
         detail: proprietary binary
         raw: '@webcontainer/api npm (proprietary binary)'
   confidence: high
-  note: WebContainers' MIT-licensed public repository is only an issue tracker; the runtime itself has no
-    public source and is licensed separately by StackBlitz. Production use in a commercial, for-profit setting
-    requires a paid license, while prototypes and proofs of concept do not, keeping the product source-available
-    rather than open despite the MIT label on the repository people find first.
-  raw: source:partial;public-repo:webcontainer-core is MIT but issue-tracker only (no runtime source);actual-runtime:proprietary(StackBlitz);license-terms:Proprietary,
+  note: The WebContainers runtime, the in-browser engine StackBlitz licenses, has no published source. The
+    MIT-licensed webcontainer-core repository is an issue tracker, and the @webcontainer/api package is
+    a client that loads the runtime from StackBlitz. StackBlitz's terms bar reverse engineering, and production
+    use in a commercial, for-profit setting needs a paid license, while prototypes and proofs of concept
+    do not.
+  raw: source:closed(the WebContainer runtime is not published, webcontainer-core is an issue tracker and
+    @webcontainer/api a client that loads the runtime from StackBlitz);public-repo:webcontainer-core is
+    MIT but issue-tracker only (no runtime source);actual-runtime:proprietary(StackBlitz);license-terms:Proprietary,
     free for prototypes and proofs of concept, commercial license required for for-profit production use;distribution:@webcontainer/api
     npm (proprietary binary)
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-13'
   sources:
   - url: https://github.com/stackblitz/webcontainer-core
     shows: MIT repo is a central hub for issues/bug reports, not the runtime implementation
     accessed: '2026-08-13'
     http_status: 200
     content_sha256: ce5ff93731e216464b087350af07f7dd155ce5e4b8ae9188f88dedc7d5c14518
-    establishes:
-    - source
   - url: https://registry.npmjs.org/@webcontainer/api
-    shows: '@webcontainer/api is the published client package for the runtime, pointing back at stackblitz/webcontainer-core;
-      the package manifest carries MIT while the runtime it calls is a StackBlitz-hosted service'
-    accessed: '2026-08-13'
+    shows: The registry entry describes @webcontainer/api as the "WebContainer Public API", licensed "MIT",
+      with its repository at stackblitz/webcontainer-core. It is the client package, not the runtime.
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: d14b05851da03cc3ae27e09ec5143439740b9debb99d09233e1f903faf9fd366
-    establishes:
-    - source
+    content_sha256: f4dda03fe59e19e6a6d40c12ff2deffa50275eb6d4e7d20048f9344408704e43
   - url: https://webcontainers.io/enterprise
     shows: The commercial usage page says "Licensing is required for" production usage of the API in a commercial,
       for-profit setting, and "Prototypes or POCs do not require a commercial license".
-    accessed: '2026-09-29'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 40ef1df1874e3ea160f0facfcfca4e2179de739cbd7ac86efdfa00f6779b1d6d
+    content_sha256: 7aecf91ac1955106360014cd4d2f79918b8023f3cf105fd4a84405265a05c762
     establishes:
     - license-terms
   - url: https://raw.githubusercontent.com/stackblitz/webcontainer-core/main/README.md
     shows: The webcontainer-core README says the repository "serves as a central hub for the GitHub issues
       and bug reports related to WebContainers" and sends readers to webcontainers.io for documentation;
       it contains no runtime source or build instructions.
-    accessed: '2026-09-29'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: 5d98ddd1c43360de3c745865ab9a1e39573d40439da026db1d8d9de8d90a3859
-    establishes:
-    - source
   - url: https://raw.githubusercontent.com/stackblitz/webcontainer-core/main/LICENSE
     shows: The webcontainer-core LICENSE file is the "MIT License" with "Copyright (c) 2021 StackBlitz",
       covering only the issue-tracker repository.
-    accessed: '2026-09-29'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: ee305ecd38f422dc1738637ca15a40e875b7f68e0abcc28cff7fe36f337bebcf
+  - url: https://stackblitz.com/terms-of-service
+    shows: StackBlitz's terms list "the WebContainer API" among its Services and say "Use of the WebContainer
+      API is subject to the license tiers, session limits, and other usage limits stated in the developer
+      documentation". Users may not "reverse engineer, decompile, disassemble, or otherwise attempt to discover
+      the source code" of the Services.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 4b668a18eb31587c6ba158005ba07e622b781ef98c067f867eb3626141ef80e1
+    establishes:
+    - source
+    - license-terms
 adoption:
   level: 3
   signal_type: reported_traction

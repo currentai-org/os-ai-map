@@ -95,11 +95,23 @@ the axis has not yet been confirmed under that rule. Artifact columns (`github`,
 URLs the product is identified and measured by. `lineage_*` columns name the products (by slug)
 or external works a product derives from, trains, or belongs to.
 
+Lifecycle columns: `end_of_life_date` is the day a product stops, or stopped, as its vendor
+states it, with the announcing page in `end_of_life_source`. `ended` is true for a product whose
+service has ended, as recorded by a curator who read the vendor saying so. Its row keeps the
+scores it had when it was last checked, and it is not counted in its category's stage, gaps or
+`active_count`. `ended_confirmed` is the day the map confirmed the ending, with the page that
+says so in `ended_source`. That is not the day the service stopped: when no source gives that
+day, `end_of_life_date` is null and `end_of_life_after` and `end_of_life_on_or_before` bound it.
+A past `end_of_life_date` with `ended` false means nobody has yet recorded the ending.
+
 ### `categories`
 
 `stage_num` / `stage_name` is the category's Maturity Stage, from 0 (Void) to 5 (Mature), and
 `gaps` names what the open ecosystem still lacks there (`adoption`, `capability`, `openness`,
 ...). Both are derived from the category's products; the rules are in the methodology.
+`product_count` is every product listed in the category and `active_count` leaves out the ended
+ones, which the stage leaves out too. `leading_count`, `strong_count` and `mature_count` count
+active products only.
 
 ### `citations`
 
@@ -125,6 +137,11 @@ at, and the `payload_commit` that wrote the build output, which can be earlier t
 `history` block of `manifest.json` records how each snapshot was verified. Some releases' build
 output still carries the previous version number, because the release commit itself does not
 trigger a rebuild. The manifest records that, and the content is verified the same way.
+
+In `category_history`, `product_count` counts every product the category listed in that release,
+while `leading_count` and `mature_count` count active products only: a product whose service has
+ended is left out of them, as the stage leaves it out. A release whose build output carries no
+`ended` key has no ended products, so its counts cover every row.
 
 These are snapshots of what each release contained, not of when the live site showed it. The
 site is published in a separate step that leaves no record in the repository.

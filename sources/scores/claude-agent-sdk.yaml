@@ -1,7 +1,7 @@
 product: claude-agent-sdk
 openness:
-  score: 2
-  class: source_available
+  score: 1
+  class: closed
   components:
     license:
     - name: MIT
@@ -9,22 +9,22 @@ openness:
     - name: Proprietary
       detail: bundled Claude Code CLI, all rights reserved under Anthropic's Commercial Terms of Service
     source:
-      value: partial
-      detail: the Python wrapper is public; the Claude Code binary that runs the agent loop is bundled
+      value: closed
+      detail: the Python wrapper is public, but the Claude Code binary that runs the agent loop is bundled
         in every platform wheel and its source is not published
   confidence: high
-  note: The Python wrapper is MIT licensed, but it cannot run without the Claude Code binary it bundles,
-    and that binary is closed and licensed under Anthropic's Commercial Terms of Service. Anthropic's
-    documentation says those terms govern use of the SDK as a whole, so the open part is the interface
-    to the agent rather than the agent.
-  last_verified: '2026-10-07'
-  raw: license:MIT(Python SDK wrapper)+Proprietary(bundled Claude Code CLI, all rights reserved under
-    Anthropic's Commercial Terms of Service);source:partial(the Python wrapper is public; the Claude Code
-    binary that runs the agent loop is bundled in every platform wheel and its source is not published)
+  note: The Python SDK is MIT licensed, but it is a wrapper around the Claude Code binary it bundles, and
+    that binary, which runs the agent, is closed and licensed under Anthropic's Commercial Terms of Service.
+    Anthropic's documentation says those terms govern use of the SDK as a whole. The open part is the interface
+    to the agent, and no source of the agent itself is published.
+  last_verified: '2026-12-13'
+  raw: license:MIT(Python SDK wrapper)+Proprietary(bundled Claude Code CLI, all rights reserved under Anthropic's
+    Commercial Terms of Service);source:closed(the Python wrapper is public, but the Claude Code binary
+    that runs the agent loop is bundled in every platform wheel and its source is not published)
   sources:
   - url: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-python/main/LICENSE
     shows: 'The repository LICENSE is the MIT text: "MIT License" and "Copyright (c) 2025 Anthropic, PBC".'
-    accessed: '2026-10-07'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: cebdde8a8fb9ee59e5eaaed19578bf8085aa7047562259c31f38f225c26f6812
     establishes:
@@ -32,7 +32,7 @@ openness:
   - url: https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md
     shows: 'The Claude Code LICENSE.md is a bare notice: "© Anthropic PBC. All rights reserved. Use is
       subject to Anthropic''s [Commercial Terms of Service]".'
-    accessed: '2026-10-07'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: 728158fd1037143fad6907e8fa34804177e598b7326519503fe83cafdef849e6
     establishes:
@@ -41,42 +41,36 @@ openness:
     shows: The overview describes the Agent SDK as "A library that runs the Claude Code binary" and says
       "Use of the Claude Agent SDK is governed by Anthropic's Commercial Terms of Service", except where
       a component's own LICENSE file says otherwise.
-    accessed: '2026-10-07'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 302fee790082d8a34acedc3041f61e993c161bfaca51d85545c3c62243d3d81b
+    content_sha256: 618afb9ff00b7548e34f186c9b8ef891ad3a17062c554b767df5cc9baa72192a
     establishes:
     - license
     - source
   - url: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-python/main/README.md
     shows: The README says "The Claude Code CLI is automatically bundled with the package - no separate
       installation required! The SDK will use the bundled CLI by default."
-    accessed: '2026-10-07'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: c38a933bf8fef26316ea38635989b254e69a26d21d80b96bf5731cba4e88bcc6
-    establishes:
-    - source
+    content_sha256: bcfd3fc77289f9cb17db7842a21ff2f0d93004a1b510b4666d4680150579a0a4
   - url: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-python/main/scripts/download_cli.py
     shows: The wheel build script's docstring reads "Download Claude Code CLI binary for bundling in wheel",
       fetched "using the official install script and place it in the package directory."
-    accessed: '2026-10-07'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 1163d627cafb9468df492e34c47ca67152a1317da7cd55b04ee0b85ca5bee4f4
-    establishes:
-    - source
+    content_sha256: cb54bbf75473ce44efc2e5fed80b64aded5d394df3a9774393e18415dfd500ae
   - url: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-python/main/src/claude_agent_sdk/_internal/transport/subprocess_cli.py
     shows: 'The transport looks for the bundled CLI, then a claude binary on PATH, and otherwise raises
       CLINotFoundError: "Claude Code not found."'
-    accessed: '2026-10-07'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 23c0b35acfcff5426255f1f17433e66fc7f8f6d5b8f339e93e085233c569e11c
-    establishes:
-    - source
+    content_sha256: 7a96602db207c080796c86c0f5764aa363867aedb5e392810809db33d5c94444
   - url: https://pypi.org/pypi/claude-agent-sdk/json
-    shows: claude-agent-sdk 0.2.164 ships five platform wheels of roughly 97 to 110 MB each beside a 365
+    shows: claude-agent-sdk 0.2.193 ships five platform wheels of roughly 141 to 151 MB each beside a 432
       KB sdist, the size difference being the bundled Claude Code binary.
-    accessed: '2026-10-07'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 00a3c16b3ebec81fb7997c4b393ee398c714eb1ad0bfd0eb12684d8d1354875f
+    content_sha256: 46ad95ea66523f9c511e08c30257a5c0238e3aa78d46f97bb347579336229e06
     establishes:
     - source
 adoption:
@@ -87,13 +81,13 @@ adoption:
   note: Adoption is read from PyPI downloads of claude-agent-sdk over the trailing month. Each install
     also delivers the bundled Claude Code binary, and some of the volume comes from CI runs, so it counts
     installs rather than developers; the TypeScript SDK on npm is not included.
-  last_verified: '2026-12-04'
+  last_verified: '2026-12-11'
   derived_from:
-    observation_snapshot_id: bc519953531451098f1f38056db85be0603fbb405670f38a7c34c6995dd0961e
-    source_run_id: 7939de22-6432-497e-b529-457042f9aa38
+    observation_snapshot_id: 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864
+    source_run_id: d9929f4a-cbf7-4005-9283-cdd46be227e2
     route_id: pypi.downloads_30d
     measured_level: 5
-    measurement_as_of: '2026-12-04'
+    measurement_as_of: '2026-12-11'
   sources:
   - url: https://pypistats.org/api/packages/claude-agent-sdk/recent
     shows: 29,777,372 downloads in the trailing 30 days for claude-agent-sdk (pypistats last_month)

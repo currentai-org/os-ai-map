@@ -30,7 +30,7 @@ from pathlib import Path
 
 import yaml
 
-from build.vocabulary import axes, parse_date
+from build.vocabulary import axes, is_ended, parse_date
 from build.taxonomy import category_statuses
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -173,12 +173,16 @@ def under_coverage() -> list[tuple[str, str, str]]:
 
 
 def survey(cutoff: date | None = None) -> list[dict]:
+    """One row per published category. An ended product (`end_of_life.ended`) is outside the
+    sweep: nothing re-reads it, so it is never pending and never done, and counts only in the
+    row's `ended` (docs/reference/identity.md, "A product that has ended")."""
     cats, prods, scores, held, statuses = load()
     rows = []
     for slug, cat in cats.items():
         if statuses.get(slug, "published") != "published":
             continue
-        roster = cat.get("products") or []
+        listed = cat.get("products") or []
+        roster = [p for p in listed if not is_ended(prods.get(p) or {})]
         states = {
             p: product_state(p, prods.get(p) or {}, scores.get(p) or {}, held, cutoff)
             for p in roster
@@ -189,6 +193,7 @@ def survey(cutoff: date | None = None) -> list[dict]:
         rows.append({
             "category": slug,
             "products": len(roster),
+            "ended": len(listed) - len(roster),
             "done": sum(1 for s in states.values() if s["done"]),
             "held": sum(1 for s in states.values() if s["held"]),
             "coverage": routable / len(roster) if roster else 1.0,
@@ -273,6 +278,9 @@ def main() -> int:
             f"{row['coverage']:10.0%}"
         )
     print(f"{'TOTAL':30}{done:6}{sum(r['held'] for r in rows):6}{total:5}")
+    ended = sum(r["ended"] for r in rows)
+    if ended:
+        print(f"{ended} ended product(s) are outside the sweep and counted in no column above.")
     print()
     if pending:
         nxt = pending[0]

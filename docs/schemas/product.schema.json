@@ -68,32 +68,84 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "date",
         "source",
         "shows"
       ],
-      "description": "The date this product stops working, declared for a product that is still live. It exists because the schema otherwise offers two states and neither is honest about a service in its final months: scored normally, which recommends something that stops in December with the sunset visible only to a reader of the prose, or retired, which is implemented as aliasing a dead slug onto the product that replaced it and so assumes a successor a withdrawal does not have. Perspective API is the first case (#262). WHAT IT CHANGES: nothing that is computed. The product keeps its slug, stays in exactly one category roster and one org roster, keeps its scores, and counts toward its category's stage and gaps exactly as it did before - which is what makes declaring one cheap, and is the whole difference from retirement. build/serialize.py emits `date` and `source` into the payload row so the front end can render the fact; build/check_payload.py gates the shape. Where a sunset has actually moved usage, that belongs in the adoption LEVEL with a source a reader can audit, not in a penalty this field applies behind the scenes: a date that quietly deducted maturity would double-count with an honest re-score, and would move a category's stage on a calendar tick with no evidence change and no human act. Nothing fires when the date passes either - it is a curation trigger, not a transition. docs/reference/identity.md carries the rule and what a curator does on the day.",
+      "description": "When this product's service stops, or has stopped. Two states share the field, and what tells them apart is `ended`, a curator's declaration with its own evidence, never the calendar. ENDING (no `ended`): the product still works and its vendor has announced the day it stops; `date` is required. The schema otherwise offers two states and neither is honest about a service in its final months: scored normally, which recommends something that stops in December with the sunset visible only to a reader of the prose, or retired, which is implemented as aliasing a dead slug onto the product that replaced it and so assumes a successor a withdrawal does not have. Perspective API is the first case (#262). Nothing that is computed changes: the product keeps its slug, stays in exactly one category roster and one org roster, keeps its scores, and counts toward its category's stage and gaps exactly as it did before. Where a sunset has actually moved usage, that belongs in the adoption LEVEL with a source a reader can audit, not in a penalty this field applies behind the scenes: a date that quietly deducted maturity would double-count with an honest re-score, and would move a category's stage on a calendar tick with no evidence change and no human act. Nothing fires when the date passes either; a passed date is a curation trigger, not a transition. ENDED (`ended` present): a curator has read the vendor saying the service is gone and recorded that reading. The record stays, with its identity, scores, evidence and observations as they stood, and it is excluded from what describes the field as it is: its category's stage and gaps, the active product counts, and routine re-verification. It ships in the payload with the end flagged, so a reader can still find it. It is not retired into anything: an alias is for a product with a genuine successor (docs/reference/identity.md). When the ending day itself is documented it goes in `date`; when only a window is known, `after` and `on_or_before` bound it, and `date` stays empty rather than holding the day somebody noticed. build/serialize.py emits the dates and `source` (and `ended.confirmed` and `ended.source`) into the payload row; build/check_payload.py gates the shape; build/validate.py checks the dates against each other. docs/reference/identity.md carries the rule and what a curator does on the day.",
       "properties": {
         "date": {
           "type": "string",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-          "description": "The last day the product works, as the announcement states it, ISO 8601. The day service stops rather than the day it was announced: a reader asks how long they have. Quoted in YAML, because an unquoted date parses to a `datetime.date` and fails this string type - the same reason every `accessed` and `last_verified` in sources/ is quoted. Pattern-checked rather than `format: date`, since jsonschema's draft-07 validator ignores `format` unless a format checker is passed and build/validate.py passes none, so a `format` here would assert a check nobody runs."
+          "description": "The last day the product works, as the vendor states it, ISO 8601. The day service stops rather than the day it was announced: a reader asks how long they have. Required unless `ended` is present; on an ended record it is written only when a source documents the day, and it never holds the day the ending was noticed, which is `ended.confirmed`. Quoted in YAML, because an unquoted date parses to a `datetime.date` and fails this string type - the same reason every `accessed` and `last_verified` in sources/ is quoted. Pattern-checked rather than `format: date`, since jsonschema's draft-07 validator ignores `format` unless a format checker is passed and build/validate.py passes none, so a `format` here would assert a check nobody runs."
+        },
+        "after": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Only with `ended`, and only when no source documents the ending day: the latest day the service is known to have still been offered (a release, a status page, a dated read of a working endpoint), so the ending fell after it. ISO 8601, quoted. `source` and `shows` say what establishes it. Never written beside `date`; build/validate.py checks that it precedes `on_or_before` and `ended.confirmed`."
+        },
+        "on_or_before": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Only with `ended`, and only when no source documents the ending day: the earliest day the service is known to have stopped, so the ending fell on or before it - a page dated that day that already says the service is gone. When nothing earlier than `ended.confirmed` fixes it, leave it out: `ended.confirmed` is already an upper bound, and repeating it here adds nothing. ISO 8601, quoted. Never written beside `date`, and never later than `ended.confirmed`, which is itself an upper bound on any ending (build/validate.py)."
         },
         "source": {
           "type": "string",
           "pattern": "^https?://[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:[0-9]+)?([/?#]|$)",
-          "description": "The page that announces the end, http(s) with a host, see the URL convention below. Required, on the same principle as a score's citation: an end-of-life date is a claim about a product's future and the least checkable thing on the record, so it ships with the document it came from or not at all. Emitted into the payload beside the date, so the front end can link the reader at the announcement instead of asking them to take the map's word for it. URL convention (#525): `pattern` requires an http(s) scheme followed by a dotted hostname made of label characters (letters, digits, hyphens), an optional port, and then a path, query, fragment or the end of the string. The bare string `https://` fails here rather than shipping as a link nobody can follow, and so do `https://?a.b`, `https://#a.b` and `https://user.name@`, where the only dotted text is a query, a fragment or userinfo rather than a host. `http://localhost` fails too (no dot); a dotted IPv4 host passes. `pattern` and not `format: uri`, because build/validate.py calls jsonschema.validate with no format checker and a `format` would assert a check nobody runs. Measured 2026-09-11 against this pattern: 5,635 http(s) strings under sources/ (products, organizations, scores, registry), 0 rejected."
+          "description": "The page that announces the end, or, on an ended record whose day is undocumented, the page that establishes the bounds. http(s) with a host, see the URL convention below. Required, on the same principle as a score's citation: an end-of-life date is a claim about a product's future and the least checkable thing on the record, so it ships with the document it came from or not at all. Emitted into the payload beside the date, so the front end can link the reader at the announcement instead of asking them to take the map's word for it. URL convention (#525): `pattern` requires an http(s) scheme followed by a dotted hostname made of label characters (letters, digits, hyphens), an optional port, and then a path, query, fragment or the end of the string. The bare string `https://` fails here rather than shipping as a link nobody can follow, and so do `https://?a.b`, `https://#a.b` and `https://user.name@`, where the only dotted text is a query, a fragment or userinfo rather than a host. `http://localhost` fails too (no dot); a dotted IPv4 host passes. `pattern` and not `format: uri`, because build/validate.py calls jsonschema.validate with no format checker and a `format` would assert a check nobody runs. Measured 2026-09-11 against this pattern: 5,635 http(s) strings under sources/ (products, organizations, scores, registry), 0 rejected."
         },
         "shows": {
           "type": "string",
           "minLength": 1,
-          "description": "What the source actually says, quoted from the page that was read - the same job `shows` does on a score's sources[] entry. It is what lets somebody check the date without trusting the curator, and it is the field that catches the common error: a page saying support ends and a page saying the service is switched off are different dates, and a paraphrase loses the difference. Stays in the repo; the payload carries the date and the link, not the quote."
+          "description": "What the source actually says, quoted from the page that was read - the same job `shows` does on a score's sources[] entry. It is what lets somebody check the date without trusting the curator, and it is the field that catches the common error: a page saying support ends and a page saying the service is switched off are different dates, and a paraphrase loses the difference. When the record carries bounds rather than a date, it says what fixes each bound. Stays in the repo; the payload carries the dates and the link, not the quote."
         },
         "accessed": {
           "type": "string",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-          "description": "When the source was read, ISO 8601. Optional, and editorial provenance for THIS fact only: it is not a score's `last_verified` and earns nothing on any axis (docs/reference/evidence-and-freshness.md). Worth writing, because a sunset notice is a page that gets edited - dates move and get withdrawn."
+          "description": "When `source` was read, ISO 8601. Optional, and editorial provenance for THIS fact only: it is not a score's `last_verified` and earns nothing on any axis (docs/reference/evidence-and-freshness.md). Worth writing, because a sunset notice is a page that gets edited - dates move and get withdrawn."
+        },
+        "ended": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "confirmed",
+            "source",
+            "shows",
+            "accessed"
+          ],
+          "description": "The declaration that the service has ended, written by a curator who read the vendor saying so. Its presence is the whole of the ended state: nothing in the build compares `date` with today, so a passed date with no `ended` still counts toward its category exactly as it did, and an ending enters the computation only when somebody records the evidence for it (docs/reference/identity.md, \"A product that has ended\"). Holds on an ended product's axes close with `settled_by: product_ended` in sources/verification_queue.yaml.",
+          "properties": {
+            "confirmed": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "The day the ending was first confirmed on the record: the earliest dated read of a source that says the service is gone. ISO 8601, quoted. It is when the map learned of the ending, not when the ending happened, and it is never copied into `date`."
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^https?://[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:[0-9]+)?([/?#]|$)",
+              "description": "The page that says the service has ended: the vendor's notice, an end-of-life page, a documentation site replaced by a retirement notice. http(s) with a host, on the URL convention of `end_of_life.source`. Emitted into the payload."
+            },
+            "shows": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The words on that page that say the service is gone, quoted. An unreachable page, a 401, an empty repository or a quiet changelog is not an ending and does not go here: a service that cannot be read is held in sources/verification_queue.yaml until something says what happened to it."
+            },
+            "accessed": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "The day `source` was last read and still said the service is gone, ISO 8601, quoted. On or after `confirmed`; equal to it when the confirming read is the only one."
+            }
+          }
         }
+      },
+      "if": {
+        "required": [
+          "ended"
+        ]
+      },
+      "else": {
+        "required": [
+          "date"
+        ]
       }
     },
     "github": {

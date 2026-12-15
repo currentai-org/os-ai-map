@@ -1,26 +1,122 @@
 product: github-copilot-ide
 openness:
-  score: 1
-  class: closed
+  score: 2
+  class: source_available
   confidence: high
   components:
     source:
-      value: closed
+      value: partial
+      detail: the VS Code extension, which implements inline suggestions, next edit suggestions, inline
+        chat and chat, is published under MIT, and the models and hosted services behind it are not
     self-host:
       value: none
     license:
     - name: proprietary
       detail: subscription SaaS
-  note: Proprietary, closed-source subscription product with no self-hosting. The closed counterpart to
-    the open coding assistants in this category.
-  raw: source:closed;self-host:none;license:proprietary(subscription SaaS)
+    context:
+      vscode-extension:
+        value: MIT
+        detail: the VS Code Copilot extension, with inline suggestions, next edit suggestions and chat,
+          published in microsoft/vscode under extensions/copilot
+  note: GitHub Copilot is a subscription service, and the models and hosted services behind it are closed.
+    Its VS Code extension, which implements inline suggestions, next edit suggestions, inline chat and chat,
+    is published under MIT inside the VS Code repository. Agent sessions default to a harness built on the
+    engine behind the proprietary Copilot CLI, and the extension's older Local harness is deprecated and
+    hidden unless experimental settings turn it on.
+  raw: source:partial(the VS Code extension, which implements inline suggestions, next edit suggestions,
+    inline chat and chat, is published under MIT, and the models and hosted services behind it are not);self-host:none;license:proprietary(subscription
+    SaaS);vscode-extension:MIT(the VS Code Copilot extension, with inline suggestions, next edit suggestions
+    and chat, published in microsoft/vscode under extensions/copilot)
   sources:
-  - url: https://github.com/features/copilot
-    shows: proprietary GitHub Copilot product page; closed source
-    accessed: '2026-08-13'
+  - url: https://docs.github.com/en/copilot/get-started/plans
+    shows: 'GitHub Docs'' Copilot plans page: "GitHub offers a variety of plans for Copilot", from free
+      tiers to paid plans such as "Subscribe to Copilot Pro" and "Subscribe to Copilot Business", and "Copilot
+      is not currently available for GitHub Enterprise Server."'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 2796fa1095dc0e17404be76e4c6bf08b503374e5de28b7a16c4231cc24b37da7
-    establishes: [license, source, self-host]
+    content_sha256: 7ac8a4043c4905647e9d3a8a1a2689794430bc57352819bda755dd3dfb2c7076
+    establishes:
+    - license
+  - url: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features
+    shows: 'GitHub''s terms for additional products: Copilot Business and Enterprise bought from GitHub
+      are governed by the "GitHub Generative AI Services Terms", purchases through Microsoft by "Microsoft''s
+      Product Terms", and "all other GitHub Copilot users" by "Section J (AI Features) of the GitHub Terms
+      of Service".'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 18182da6b2a6b7844e147c7a0432310b5253f97537e7a35c2a22dddbfad16112
+    establishes:
+    - license
+  - url: https://docs.github.com/en/enterprise-server@3.23/copilot/copilot-on-ghes/about-copilot-on-ghes
+    shows: 'GitHub Docs: "Copilot features, such as Copilot Chat, are integrated into these platforms",
+      GitHub.com and GHE.com, and not into GitHub Enterprise Server. But "you can configure Copilot CLI
+      to work with GitHub Enterprise Server in disconnected or air-gapped environments, without connecting
+      to GitHub''s cloud platforms or requiring a Copilot license".'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: c5f0a35358ba016e64d0fe7b1010b347d4d06f77575aa9e6d2bc97ac6de07992
+  - url: https://code.visualstudio.com/blogs/2025/06/30/openSourceAIEditorFirstMilestone
+    shows: 'The VS Code team''s post: "the GitHub Copilot Chat extension is now open source on GitHub under
+      the MIT license", inviting readers to "learn how agent mode is implemented, what context is sent to
+      LLMs, and how we engineer our prompts."'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 8466410956924184f254bb09889562de75644c9094e3b02abb0335b142617103
+    establishes:
+    - source
+  - url: https://code.visualstudio.com/docs/agents/run/agent-harnesses.md
+    shows: VS Code's harness guide says "The Local harness is deprecated and will be removed by" February
+      2027 and is "Available only while you migrate to the Copilot harness". For an unmanaged editor, "the
+      following experimental settings make Local visible and turn off automatic Copilot preference". The
+      Copilot harness "uses the Microsoft Copilot SDK".
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 4acbab4c83d17182fd1126822c3e12b43fd2d66059418458c1f869528abb561e
+  - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/copilot/README.md
+    shows: 'The extension''s README, inside the VS Code repository: "You can also leverage inline suggestions
+      for quick coding assistance and inline chat for precise, focused edits directly in the editor." Of
+      next edit suggestions it says "Copilot predicts your next logical change, and you can accept suggestions
+      with the Tab key."'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 22ca16e0ad05ca2adb7cba68db341db0d32266c475274a10133565200b2da764
+  - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/copilot/LICENSE.txt
+    shows: The Copilot extension's LICENSE.txt in the VS Code repository is the MIT License, the same text
+      as the archived vscode-copilot-chat repository's.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 8f3b85643422256a936daede0159c60fe5d140ace61a4fbb7de8b912e1274260
+  - url: https://raw.githubusercontent.com/github/copilot-cli/main/LICENSE.md
+    shows: The "GitHub Copilot CLI License" grants a license "to install and run copies" and lets others
+      redistribute the software only "in unmodified form". The repository holds no source.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: c694e2d9b3f3bb40704ca9bdc823dc90269999ab4c013dfd8a52c407046074b4
+  - url: https://raw.githubusercontent.com/github/copilot-sdk/main/README.md
+    shows: 'The Copilot SDK README: "The Microsoft Copilot SDK exposes the same engine behind Copilot CLI:
+      a production-tested agent runtime you can invoke programmatically." Its SDKs "include platform runtime
+      artifacts" or download them.'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 6078f988c374e630058c977fea9c2f3f5211b18f415dd570c72bddce757023e5
+  - url: https://code.visualstudio.com/blogs/2025/11/04/openSourceAIEditorSecondMilestone
+    shows: 'The VS Code team''s post: "inline suggestions are now open source", served "from Copilot Chat",
+      and "the GitHub Copilot extension will be deprecated by early 2026". Copilot had been split between
+      "the GitHub Copilot extension (for ghost text suggestions) and the GitHub Copilot Chat extension (for
+      chat and next edit suggestions)".'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 9d13d746b66a5c98b8c566edb1c478f5c80d2df022eea94afc2114843ef6a806
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/microsoft/vscode/main/extensions/copilot/package.json
+    shows: 'The extension manifest, "displayName": "GitHub Copilot", declares "chatParticipants", among
+      them "github.copilot.default" for the chat "panel" and "github.copilot.editingSessionEditor" for inline
+      chat in the "editor". A setting reads "Enable or disable auto triggering of Copilot completions",
+      and its license field reads "SEE LICENSE IN LICENSE.txt".'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 880b3c5c14d16b0017c18ef56bbb893720ca027e8c620aed7976994dd6ebd8b2
 adoption:
   level: 5
   signal_type: reported_traction
@@ -83,7 +179,7 @@ capability:
     http_status: 200
     content_sha256: 5550ab7de3f871822ef3f417b943314556fce26a20a85039e7480bff0a6071a9
   - url: https://docs.github.com/en/copilot/get-started/plans
-    shows: 'Plans page: "All plans include Copilot CLI and Copilot app."'
-    accessed: '2026-09-29'
+    shows: 'Plans page: "All plans include Copilot CLI and the Copilot app."'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: a392e22190b2f49d9f1e55ad22c8ef5fbbe6a9090f09d21f3d729d56a66a5751
+    content_sha256: 7ac8a4043c4905647e9d3a8a1a2689794430bc57352819bda755dd3dfb2c7076

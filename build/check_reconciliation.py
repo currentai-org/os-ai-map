@@ -67,7 +67,7 @@ import csv
 import datetime
 import json
 import sys
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -77,7 +77,7 @@ from build.adoption_freshness import (
     MAX_BINDING_AGE_DAYS,
     binding_problems,
 )
-from build.vocabulary import parse_timestamp
+from build.vocabulary import ended_products, parse_timestamp
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -312,6 +312,7 @@ class Report:
     problems: list[str]
     evidence: dict[str, Evidence]
     judgements: list[Judgement] = field(default_factory=list)
+    ended: list[str] = field(default_factory=list)
 
     def counts(self) -> dict[str, int]:
         out: dict[str, int] = {}
@@ -331,8 +332,14 @@ def evaluate(
     runs: Sequence[Mapping],
     datasets_by_route: Mapping[str, str | None],
     now: datetime.datetime | None = None,
+    ended: Collection[str] = (),
 ) -> Report:
-    """The whole gate over one read and one run snapshot. Pure: no file, clock or network."""
+    """The whole gate over one read and one run snapshot. Pure: no file, clock or network.
+
+    `ended` names the products whose service has ended (`end_of_life.ended`, R-2026-12-14-a).
+    Their rows are not judged: an ended product's adoption stands as it was last recorded and is
+    not reconciled, so a disagreement on one cannot hold up a release. They are listed instead.
+    """
     current = now or _utcnow()
     binding = read.get("binding") or {}
     rows = read.get("rows")
@@ -348,10 +355,15 @@ def evaluate(
             evidence[dataset] = dataset_evidence(runs, dataset, started, current)
     report = Report(binding=binding, problems=problems, evidence=evidence)
     for row in rows:
+        if row["product_slug"] in ended:
+            if row["product_slug"] not in report.ended:
+                report.ended.append(row["product_slug"])
+            continue
         report.judgements.append(
             judge(row, datasets_by_route.get(row["route_id"]), problems, evidence)
         )
     report.judgements.sort(key=lambda j: (j.product_slug, j.route_id))
+    report.ended.sort()
     return report
 
 
@@ -401,6 +413,10 @@ def render(report: Report) -> str:
             lines.append(f"  {j.product_slug}  {j.status}  {j.route_id}  "
                          f"recorded {j.recorded_level} measured {j.measured_level}")
             lines.append(f"      {j.explanation}")
+    if report.ended:
+        lines.append("")
+        lines.append(f"{len(report.ended)} ended product(s) are outside the gate, their adoption "
+                     f"standing as last recorded: {', '.join(report.ended)}")
     lines.append("")
     lines.append("report-only: nothing is blocked; exit 0")
     return "\n".join(lines)
@@ -415,6 +431,7 @@ def as_json(report: Report) -> dict:
         "counts": report.counts(),
         "would_block": [vars(j) | {"disposition": j.disposition} for j in report.blocked()],
         "review": [vars(j) | {"disposition": j.disposition} for j in report.review()],
+        "ended": report.ended,
     }
 
 
@@ -434,7 +451,7 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     try:
         read = json.loads(args.read.read_text())
         runs = load_runs(args.source_runs)
-        report = evaluate(read, runs, route_datasets(root))
+        report = evaluate(read, runs, route_datasets(root), ended=ended_products(root))
     except (OSError, ValueError, KeyError) as exc:
         print(f"cannot report: {exc}", file=sys.stderr)
         return 2

@@ -18,6 +18,27 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- The Pedagogy Benchmark, Fab AI Foundation's teacher-exam questions on pedagogical knowledge with a
+  human-reviewed Krio and Tanzanian Kiswahili subset, in Benchmark / eval datasets; and tail rows for the
+  AfriLang AI Index and Lanfrica (Data hubs & catalogs) and Karya's ELR-1000 (Language-specific datasets)
+  ([#1233](https://github.com/currentai-org/os-ai-map/pull/1233)).
+- An ended state for a product whose service stopped and that no genuine successor replaced: its
+  `end_of_life` keeps a documented termination date or bounds it (`after`, `on_or_before`), and an
+  `ended` declaration records when and from what source the ending was confirmed. The product stays
+  in the payload under a new `ended` key and in the dataset's `products` table, and is left out of
+  category stage and gaps, the new `n_active` count and routine re-verification; a passed date alone
+  still changes nothing. Patronus Evaluation Platform and Mosaic AI Model Training are recorded this
+  way, and no category's stage or gaps move (R-2026-12-14-a)
+  ([#1213](https://github.com/currentai-org/os-ai-map/pull/1213)). In the notebook its row is
+  labeled retired, and the openness chips, category verdict and openness-by-type bars leave it out
+  ([#1216](https://github.com/currentai-org/os-ai-map/pull/1216)).
+- A GitHub repository record cited for `source` re-confirms from the record's own fields (public,
+  enabled, not archived, not a fork, and every fact its `shows` states) instead of a `shows` match
+  its daily-changing body never carries, when its `shows` paraphrases only record fields and another
+  source with content also establishes `source`. It never confirms the repository is the whole
+  product; every other record is read as before, and the platform producer reads the new `github`
+  check as changed until a later revision ports it
+  ([#1196](https://github.com/currentai-org/os-ai-map/pull/1196)).
 - A machine lane for capability dates: the weekly re-verification re-dates a `feature_matrix` or
   `training_value` band when every cited source confirms and its peer is current, in dependency
   order, and never writes a score, band, relation or comparison; benchmark bands, comparisons and
@@ -59,6 +80,29 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Eleven software records moved on the maintainer's `source` rulings (R-2026-12-13-d to -h), each
+  re-read against its own sources. To 1/closed: `webcontainers`, `patronus-evaluation-platform`,
+  `context7`, `logfire`, `claude-agent-sdk` (a wrapper around the closed Claude Code agent),
+  `amazon-q-developer` (its superseded open CLI no longer counts) and `predibase` (no platform
+  source is published, and separately released projects do not count). To 2/source_available:
+  `pipedream`, `lm-studio`, `huggingface-hub-platform` and `github-copilot-ide` (the MIT VS Code
+  extension implements inline suggestions, next edit suggestions and chat). `github-copilot` stays
+  1/closed, because its open Local agent harness is deprecated and the default harness runs on the
+  closed Copilot CLI engine, and `lumo` stays 2/source_available on its desktop app's local tools.
+  R-2026-10-08-w, R-2026-10-08-zc and R-2026-10-09-n are replaced, and no category's stage or gaps
+  moved ([#1207](https://github.com/currentai-org/os-ai-map/pull/1207)).
+- OpenConnector moved from 5/open_source to 2/source_available: its current release, v1.11.0, ships
+  under the OpenConnector License, a modified Apache-2.0 that requires a commercial license from OOMOL
+  to offer it as a hosted connector service, and the software ladder now places that license in
+  `competition_restricted`; releases through v1.9.4 stay Apache-2.0 (R-2026-12-13-b)
+  ([#1204](https://github.com/currentai-org/os-ai-map/pull/1204)).
+- The software ladder's `partial` and `closed` source values now turn on whether published source
+  implements the product (R-2026-12-13-c). Client SDKs, API wrappers and deployment tooling alone
+  leave a product `closed`, and a closed product installed in a customer's own cloud stays `closed`.
+  No score changed. `reducto`'s record now describes its credentialed on-premises deployment, and a
+  corpus regression check lists, for the maintainer's decision, the records that would move, the two
+  that conflict with earlier rulings and three open questions
+  ([#1205](https://github.com/currentai-org/os-ai-map/pull/1205)).
 - AfroBench's capability moved from 1 to unresolved (between 1 and 3): its coverage record now
   includes the MAFAND-MT, AfriQA and further Belebele splits its task configurations run, and
   MAFAND-MT's professional translation is recorded for its diacritics task, leaving five of 64
@@ -79,6 +123,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Fixed
 
+- The re-verification summary counted claim checks as sources: a source cited for three claims
+  counted three times, so #1197 read "32 source(s)" for 32 checks on 17 sources. It now says
+  claim checks and gives the number of distinct sources beside them
+  ([#1200](https://github.com/currentai-org/os-ai-map/pull/1200)).
 - SEA-HELM's capability rose from 2 to 3: its coverage record now includes the Khmer, Lao, Burmese and
   other tests the suite has published since its v1.2 release, which back its FLORES items
   ([#1091](https://github.com/currentai-org/os-ai-map/pull/1091)).

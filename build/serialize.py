@@ -3,7 +3,7 @@
 Reproduces the exact structure the live notebook consumes:
   { descriptions, layer_order[], group_order[],
     categories: {cid: {label, arc, layer, group, group_slug, products[]}},
-    order[], n_total, generated, version, released, contract, long_tail }
+    order[], n_total, n_active, generated, version, released, contract, long_tail }
 """
 from datetime import date
 from pathlib import Path
@@ -16,14 +16,14 @@ from build.depth_ladder import CATEGORY as DEPTH_CATEGORY, UNRESOLVED_REASONS
 from build.depth_ladder import compute as depth_compute
 from build.check_rubric import components_parts, components_string
 from build.taxonomy import arc_grouped_categories
-from build.vocabulary import lineage_relations
+from build.vocabulary import is_ended, lineage_relations
 
 ROOT = Path(__file__).resolve().parents[1]
 
 PRODUCT_KEY_ORDER = ["slug", "product", "org_slug", "org", "type", "steward", "languages",
                      "description",
                      "openness", "adoption", "capability", "overall_score", "overall_basis", "tier",
-                     "maturity", "mature", "end_of_life",
+                     "maturity", "mature", "end_of_life", "ended",
                      "freshness", "version_note", "lineage"]
 
 # --- Gap analysis (category-level stage + gaps) -----------------------------
@@ -554,24 +554,44 @@ def _row(slug: str, prod: dict, org_slug: str, org_name: str, score: dict,
     # (_stage_and_gaps) — a fully-open product whose blended maturity clears
     # _MATURE_MIN. Emitted here so downstream consumers stop recomputing it with a
     # looser threshold. Uses the unrounded score `m` to match the stage logic.
+    # An ended product (`end_of_life.ended`) is never `mature`, because `mature` is the flag the
+    # stage engine counts and an ended product is not in the stage. Its scores and `tier` stay as
+    # they stood: they describe the product as it was last measured, and the `ended` key below
+    # says that it is gone.
+    eol = prod.get("end_of_life")
+    ended = is_ended(prod)
     row["mature"] = (
         m is not None and m >= _MATURE_MIN and openness["bucket"] == "open"
-        and not _unresolved_depth(row)
+        and not _unresolved_depth(row) and not ended
     )
-    # A declared end-of-life date: the product still works and stops on that day. Emitted as
-    # the date and the announcement link, so a consumer can say the product is ending and point
-    # at who said so; the `shows` quote stays in sources/ because the payload is not the audit
-    # trail. It is deliberately inert in every number above it -- the openness, adoption and
-    # capability blocks, `overall_score`, `tier`, `mature` and the category stage all read the
-    # same as they did before the field was declared. A date that moved a score would move a
-    # category's stage with no evidence change and no curator acting; where a sunset has really
-    # moved usage, that belongs in the adoption LEVEL with a source. Nothing here compares the
-    # date to today either: the payload carries what was declared, and whether that day has
-    # passed is the reader's arithmetic, not a value that silently changes overnight.
-    # See docs/reference/identity.md.
-    eol = prod.get("end_of_life")
-    if eol:
+    # A declared end-of-life date. Emitted as the date and the announcement link, so a consumer
+    # can say the product is ending and point at who said so; the `shows` quote stays in sources/
+    # because the payload is not the audit trail. The date is inert in every number above it --
+    # the openness, adoption and capability blocks, `overall_score`, `tier`, `mature` and the
+    # category stage all read the same as they did before the field was declared. A date that
+    # moved a score would move a category's stage with no evidence change and no curator
+    # acting; where a sunset has really moved usage, that belongs in the adoption LEVEL with a
+    # source. Nothing here compares the date to today either: the payload carries what was
+    # declared, and whether that day has passed is the reader's arithmetic, not a value that
+    # silently changes overnight. The key keeps the shape contract 2 promises, `{date, source}`,
+    # so it is emitted only where a date is declared; an ended record whose day nobody
+    # documented has no date to give it. See docs/reference/identity.md.
+    if eol and eol.get("date"):
         row["end_of_life"] = {"date": eol["date"], "source": eol["source"]}
+    # An ended product: a curator recorded the vendor saying the service is gone. The row stays in
+    # the payload so a reader can still find the product, and this key is how a consumer knows to
+    # show it as ended. It keeps the two dates the record keeps apart: `termination`, when the
+    # service stopped -- the documented `date`, or the window `after`..`on_or_before` when nobody
+    # published the day -- with the page that establishes it, and `confirmed`, the day the map
+    # confirmed the ending, with the page that says so. build_payload leaves the row out of its
+    # category's stage and gaps and out of `n_active`. See docs/reference/identity.md, "A product
+    # that has ended".
+    if ended:
+        termination = {k: eol[k] for k in ("date", "after", "on_or_before") if eol.get(k)}
+        row["ended"] = {
+            "termination": {**termination, "source": eol["source"]},
+            "confirmed": {"date": eol["ended"]["confirmed"], "source": eol["ended"]["source"]},
+        }
     # Identity attributes (#684), emitted only where declared, like `end_of_life` and `lineage`:
     # a product row with nothing to say about governance or language carries no key, so the
     # payload does not grow by two empty fields on every row. `steward` is the org slug of the
@@ -712,6 +732,16 @@ def _aliases(prods: dict, orgs: dict, published: set[str], org_slugs: set[str]) 
 #       (#684). `organizations` also lists the orgs named as a product's `steward`, some of which
 #       own no published product and carry an empty `products` roster. The new product keys
 #       `steward` and `languages` are additions and would not on their own need the bump.
+#
+# Not a bump: the row key `ended` and the top-level `n_active` (R-2026-12-14-a) are additions.
+# An ended product's row is still in its category's `products`, as it was before it ended, and
+# `end_of_life` keeps its `{date, source}` shape, emitted only where a date is declared. What a
+# contract-2 reader cannot know is that such a row no longer counts toward the stage; it reads
+# the stage and gaps this build computed, so it shows the right values, and it shows the row as
+# it did before. One reader can go wrong: docs/reference/gap-analysis.md tells a consumer
+# replacing the legacy `mature` flag how to derive it from the row, and that mapping now ends in
+# "and no `ended`". A consumer that reimplemented the mapping before that clause existed would
+# count an ended product as mature, and read its category higher than the payload's own stage.
 PAYLOAD_CONTRACT = 2
 
 
@@ -823,6 +853,7 @@ def build_payload(sources: dict, frozen_long_tail: dict, generated: str | None =
                  for slug in cats[DEPTH_CATEGORY]["products"]}
     out_cats = {}
     n = 0
+    n_ended = 0
     published_slugs: set[str] = set()
     for cid in order:
         cat = cats[cid]
@@ -840,7 +871,16 @@ def build_payload(sources: dict, frozen_long_tail: dict, generated: str | None =
                              cat.get("weights"), name_map,
                              (freshness or {}).get(slug), depth.get(slug)))
             n += 1
-        sg = _stage_and_gaps(rows, cat.get("weights"), disclosure=cat.get("disclosure_gap", False),
+            n_ended += is_ended(p)
+        # An ended product stays on its roster and in `rows`, so a reader can still find it, but
+        # it describes a field that has moved on: its row is left out of the stage and the gaps.
+        # Its ending is a curator's declaration (`end_of_life.ended`), never a date that passed,
+        # so nothing here moves on a calendar tick (docs/reference/identity.md). The lineage
+        # groups are still read over the whole roster: a member's `part_of` is the member's own
+        # record, so members of an ended suite go on counting once between them, and the end
+        # of a product can never raise its category's count.
+        sg = _stage_and_gaps([r for r in rows if "ended" not in r], cat.get("weights"),
+                             disclosure=cat.get("disclosure_gap", False),
                              groups=lineage_groups(cat["products"], prods))
         out_cats[cid] = {"label": cat["display_name"], "arc": cid_arc[cid],
                          "layer": cid_layer[cid], "group": cid_group[cid],
@@ -866,7 +906,9 @@ def build_payload(sources: dict, frozen_long_tail: dict, generated: str | None =
             "categories": out_cats, "order": order,
             "organizations": organizations,
             "aliases": _aliases(prods, orgs, published_slugs, set(organizations)),
-            "n_total": n, "generated": generated,
+            # `n_total` counts every published row; `n_active` leaves out the ended ones, and is
+            # the number to quote as how many products the map tracks.
+            "n_total": n, "n_active": n - n_ended, "generated": generated,
             "version": version, "released": released, "contract": contract,
             # Published products only: see _filter_long_tail. A preliminary category's
             # products are not shown above, so their tail rows stay visible below.
@@ -895,5 +937,6 @@ if __name__ == "__main__":
                             released=args.released, contract=args.contract)
     (ROOT / "build" / "notebook_data.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False))
     print(f"wrote build/notebook_data.json "
-          f"({payload['n_total']} products, v{payload['version']} contract {payload['contract']} "
+          f"({payload['n_total']} products, {payload['n_active']} active, "
+          f"v{payload['version']} contract {payload['contract']} "
           f"released {payload['released']}, built {payload['generated']})")

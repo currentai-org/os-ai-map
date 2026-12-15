@@ -134,7 +134,7 @@ import argparse
 import copy
 import datetime
 import json
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -142,6 +142,7 @@ import yaml
 
 from build import components
 from build.observation_snapshot import record_snapshot, snapshot_record
+from build.vocabulary import ended_products
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -307,12 +308,18 @@ def verdict(row: Mapping) -> str:
     return NOT_COMPARED
 
 
-def queue(rows: Iterable[Mapping]) -> list[dict]:
-    """The tier-change queue: every product whose measured band differs from the recorded one."""
+def queue(rows: Iterable[Mapping], ended: Collection[str] = ()) -> list[dict]:
+    """The tier-change queue: every product whose measured band differs from the recorded one.
+
+    `ended` names products whose service has ended (`build.vocabulary.ended_products`). They are
+    left out: a falling count on a service that is gone is not a tier change anybody should
+    re-score, because the record stands as it was last checked (docs/reference/identity.md, "A
+    product that has ended").
+    """
     out = []
     for row in rows:
         kind = verdict(row)
-        if kind not in (TIER_CHANGE, ROUTE_DISAGREEMENT):
+        if kind not in (TIER_CHANGE, ROUTE_DISAGREEMENT) or row["product_slug"] in ended:
             continue
         out.append(
             {
@@ -512,10 +519,17 @@ def plan(
     declined: list[str] = []
     unbound = binding_problems(binding, now)
     holds = adoption_holds(base)
+    ended = ended_products(base)
     for row in rows:
         if verdict(row) != BAND_MATCH:
             continue
         slug = row["product_slug"]
+        if slug in ended:
+            declined.append(
+                f"{slug}: the product has ended; its record stands as it was last checked and "
+                f"is not re-dated"
+            )
+            continue
         if unbound:
             declined.append(
                 f"{slug}: the route measured the recorded band, but {unbound[0]}. An unbound "
@@ -836,7 +850,7 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
 
     rows, observations, binding = _reconciliation_rows(args.live, args.allow_dirty)
     snapshot = snapshot_record(observations)
-    entries = queue(rows)
+    entries = queue(rows, ended_products(base))
     changes, declined = plan(rows, binding, root=base)
     unbound = binding_problems(binding)
 

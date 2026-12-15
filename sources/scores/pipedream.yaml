@@ -1,38 +1,63 @@
 product: pipedream
 openness:
-  score: 1
-  class: closed
+  score: 2
+  class: source_available
   components:
     license:
     - name: Proprietary
       detail: API-only
     source:
-      value: closed
-      detail: no self-hostable runtime; tool definitions are published, the platform is not
+      value: partial
+      detail: the integration components, the actions and triggers Connect serves as tools, are published,
+        and the managed runtime, credential store and proxy are not
     context:
       managed:
         value: cloud SaaS with API keys
         detail: hosted runtime, per-user credential storage, usage-based pricing
         raw: cloud SaaS with API keys, hosted runtime, per-user credential storage, usage-based pricing
+      repository-license:
+      - name: Pipedream Source Available License 1.0
+        detail: covers the published repository and bars any commercial use, including a competing hosted
+          service
   confidence: high
-  note: Closed platform. The tool definitions are on GitHub - "All on GitHub - extend any tool or write your
-    own" - and the runtime, the credential vault and the proxy that make it a product are not.
-  raw: license:Proprietary(API-only);source:closed(no self-hostable runtime; tool definitions are published,
-    the platform is not);managed:cloud SaaS with API keys, hosted runtime, per-user credential storage, usage-based
-    pricing
-  last_verified: '2026-09-17'
+  note: Pipedream publishes the code of the actions and triggers that Connect serves as tools, under its
+    own source-available license that bars commercial use. The managed runtime that runs them, the credential
+    vault and the proxy are not published, so only part of what makes it a product is public.
+  raw: license:Proprietary(API-only);source:partial(the integration components, the actions and triggers
+    Connect serves as tools, are published, and the managed runtime, credential store and proxy are not);managed:cloud
+    SaaS with API keys, hosted runtime, per-user credential storage, usage-based pricing;repository-license:Pipedream
+    Source Available License 1.0(covers the published repository and bars any commercial use, including
+    a competing hosted service)
+  last_verified: '2026-12-13'
   sources:
   - url: https://pipedream.com/connect
-    shows: 'The product page: "Requests run in Pipedream''s managed runtime - no OAuth apps to register, nothing
-      to host or scale", with the MCP endpoint at https://remote.mcp.pipedream.net. No self-hosting option
-      is offered.'
-    accessed: '2026-09-17'
+    shows: 'The product page: "Every integration ships with tools from Pipedream''s public registry: actions
+      that write to APIs, and triggers that stream events to your app", "All on GitHub — extend any tool
+      or write your own", and "Requests run in Pipedream''s managed runtime — no OAuth apps to register,
+      nothing to host or scale". No self-hosting option is offered.'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 18c67ae199c02297bec999e3a67d8eb515320cb88e196681f7dc5eff3fe0ec2c
+    content_sha256: 838faefb330e25c1e096fb20a24492d91467d7a01ae143f440f0b6312efe392b
     establishes:
     - license
     - source
     - core-gated
+  - url: https://raw.githubusercontent.com/PipedreamHQ/pipedream/master/README.md
+    shows: The repository README lists "The code for all pre-built integration components" among its contents
+      and says "You can find the code for all pre-built actions in the components directory". The runtime
+      that executes them is not in it.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 0f45acae13c2d06b064b51cf35232d39c05af0bb72276ae6b94e0a2f8a58af4d
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/PipedreamHQ/pipedream/master/LICENSE
+    shows: The repository license is the "Pipedream Source Available License Version 1.0", whose "Excluded
+      Purpose" is "any commercial use of the software including, but not limited to, making available any
+      software-as-a-service" that competes with Pipedream.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 11b1eba041be5616d871e055d220282b9b0263b05bad10a0198bb043cef3cd9e
 adoption:
   level: 4
   reach: broad
