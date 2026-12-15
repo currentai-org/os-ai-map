@@ -19,11 +19,16 @@ PAYLOAD = ROOT / "build" / "notebook_data.json"
 
 
 def counts() -> dict[str, int]:
-    """The three figures shown as README badges."""
-    n_total = json.loads(PAYLOAD.read_text())["n_total"]
+    """The three figures shown as README badges.
+
+    `products` is the payload's `n_active`: the published products less the ones whose service
+    has ended, which stay on the map as retired records but are not products it tracks
+    (docs/reference/identity.md, "A product that has ended").
+    """
+    n_active = json.loads(PAYLOAD.read_text())["n_active"]
     orgs = len(list((ROOT / "sources" / "organizations").glob("*.yaml")))
     cats = len(list((ROOT / "sources" / "categories").glob("*.yaml")))
-    return {"products": n_total, "organizations": orgs, "categories": cats}
+    return {"products": n_active, "organizations": orgs, "categories": cats}
 
 
 def _apply(text: str, metric: str, n: int) -> str:

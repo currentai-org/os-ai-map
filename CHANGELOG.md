@@ -18,6 +18,20 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- The Pedagogy Benchmark, Fab AI Foundation's teacher-exam questions on pedagogical knowledge with a
+  human-reviewed Krio and Tanzanian Kiswahili subset, in Benchmark / eval datasets; and tail rows for the
+  AfriLang AI Index and Lanfrica (Data hubs & catalogs) and Karya's ELR-1000 (Language-specific datasets)
+  ([#1233](https://github.com/currentai-org/os-ai-map/pull/1233)).
+- An ended state for a product whose service stopped and that no genuine successor replaced: its
+  `end_of_life` keeps a documented termination date or bounds it (`after`, `on_or_before`), and an
+  `ended` declaration records when and from what source the ending was confirmed. The product stays
+  in the payload under a new `ended` key and in the dataset's `products` table, and is left out of
+  category stage and gaps, the new `n_active` count and routine re-verification; a passed date alone
+  still changes nothing. Patronus Evaluation Platform and Mosaic AI Model Training are recorded this
+  way, and no category's stage or gaps move (R-2026-12-14-a)
+  ([#1213](https://github.com/currentai-org/os-ai-map/pull/1213)). In the notebook its row is
+  labeled retired, and the openness chips, category verdict and openness-by-type bars leave it out
+  ([#1216](https://github.com/currentai-org/os-ai-map/pull/1216)).
 - A GitHub repository record cited for `source` re-confirms from the record's own fields (public,
   enabled, not archived, not a fork, and every fact its `shows` states) instead of a `shows` match
   its daily-changing body never carries, when its `shows` paraphrases only record fields and another

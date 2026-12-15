@@ -127,7 +127,7 @@ def _check_identity_attributes(slug: str, row: dict, orgs: dict) -> None:
 def _check_end_of_life(slug: str, eol: object) -> None:
     """Gate the shape of a declared end-of-life record.
 
-    The field says a product still works and stops on a stated day, and the payload is where a
+    The field says a product stops, or stopped, on a stated day, and the payload is where a
     reader meets that claim. A row carrying `end_of_life` that the app cannot read -- a bare
     string where the object belongs, a date in some other notation, a source that is not a
     link -- would render as nothing at all, which is the one outcome worse than never declaring
@@ -146,6 +146,45 @@ def _check_end_of_life(slug: str, eol: object) -> None:
         raise PayloadError(
             f"{slug!r} declares an end_of_life with no usable source URL: {source!r}"
         )
+
+
+def _check_ended(slug: str, row: dict) -> None:
+    """Gate the shape of an ended product's `ended` key, and what it implies for the row.
+
+    An ended row stays in the payload so a reader can find the product, and this key is the only
+    thing telling a consumer to show it as gone. Unreadable, the row would render as a live
+    product, so it fails here. The key keeps two dates apart (docs/reference/identity.md, "A
+    product that has ended"): `termination`, when the service stopped -- a documented `date`, or
+    a window from `after` to `on_or_before`, or neither when nothing bounds it beyond the
+    confirmation -- with its source, and `confirmed`, the day the map confirmed the ending, with
+    its source. An ended row is never `mature`, because `mature` is what the stage counts and an
+    ended product is not in the stage.
+    """
+    ended = row["ended"]
+    if not isinstance(ended, dict):
+        raise PayloadError(f"{slug!r} has an `ended` that is not an object (got {type(ended).__name__})")
+    termination, confirmed = ended.get("termination"), ended.get("confirmed")
+    if not isinstance(termination, dict) or not isinstance(confirmed, dict):
+        raise PayloadError(f"{slug!r} has an `ended` without both `termination` and `confirmed` objects")
+    for where, block in (("termination", termination), ("confirmed", confirmed)):
+        source = block.get("source")
+        if not isinstance(source, str) or not _URL_WITH_HOST.match(source):
+            raise PayloadError(f"{slug!r} has an ended.{where} with no usable source URL: {source!r}")
+    if not is_iso_date(confirmed.get("date")):
+        raise PayloadError(
+            f"{slug!r} has an ended.confirmed date that is not ISO 8601: {confirmed.get('date')!r}"
+        )
+    for key in ("date", "after", "on_or_before"):
+        if key in termination and not is_iso_date(termination[key]):
+            raise PayloadError(
+                f"{slug!r} has an ended.termination {key} that is not ISO 8601: {termination[key]!r}"
+            )
+    if "date" in termination and ("after" in termination or "on_or_before" in termination):
+        raise PayloadError(
+            f"{slug!r} has an ended.termination with both a date and a window; it is one or the other"
+        )
+    if row.get("mature"):
+        raise PayloadError(f"{slug!r} is ended and `mature`; an ended product is not in the stage")
 
 
 # An unmeasured target language exactly as the ladder publishes it, taken from the ladder rather
@@ -285,10 +324,20 @@ def check(payload: dict, *, targets: Callable[[str], list[str]] = set_targets) -
         _check_freshness_caveats(slug, fresh)
         if "end_of_life" in row:
             _check_end_of_life(slug, row["end_of_life"])
+        if "ended" in row:
+            _check_ended(slug, row)
         _check_identity_attributes(slug, row, orgs)
         capability = row.get("capability")
         if isinstance(capability, dict) and "depth" in capability:
             _check_depth_languages(slug, capability, targets)
+
+    # `n_active` is the product count the map quotes, so it has to be the rows a reader would
+    # call live: every row less the ended ones.
+    active = sum("ended" not in row for row in rows)
+    if payload.get("n_active") != active:
+        raise PayloadError(
+            f"n_active is {payload.get('n_active')!r}, but {active} product rows are not ended"
+        )
 
     dates = {row["freshness"]["date"] for row in rows}
     if len(dates) <= 1:

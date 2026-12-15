@@ -5484,3 +5484,37 @@ rulings:
     executor: agent
     lands_in: [sources/scores/chatbot-arena.yaml]
     applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1212"]
+
+  - id: R-2026-12-14-a
+    date: 2026-12-14
+    by: ccerv1
+    venue: session
+    refs: [patronus-evaluation-platform, mosaic-ai-model-training, evaluation_code, finetuning_code,
+      R-2026-11-08-k, "#775", "#807", "#1213"]
+    question: >-
+      What happens to a product whose service has ended and that no genuine successor replaced?
+      `docs/reference/identity.md` left a passed `end_of_life` date to a maintainer. The review
+      ruling on #807 (Option A) settled it for mosaic-ai-model-training only: it recorded the
+      Databricks page's last-updated date, 2026-09-11, in `end_of_life.date`, called that date an
+      upper bound only in `shows`, and accepted the past-dated record on the finetuning_code roster
+      for that record alone, not as a general policy. Patronus Evaluation Platform raised the
+      question again: its documentation says the platform is retired and gives no day. This ruling
+      replaces the #807 outcome: Mosaic's 2026-09-11 becomes `end_of_life.on_or_before`, and no
+      undocumented day is recorded as `date`.
+    ruling: |-
+      Retain the product record with a past-dated end_of_life.
+      * Preserve its identity, historical scores, evidence and observations.
+      * Exclude it from current category-stage and gap calculations, active product counts and routine verification queues.
+      * Keep it discoverable as a retired product.
+      * Do not create an alias unless a genuine successor exists.
+      For Patronus, use December 13, 2026 only if that is the documented termination date. Otherwise, distinguish the actual termination date from the date we confirmed its retirement.
+      This should be a general lifecycle rule, not a Patronus-specific exception.
+    reasoning: >-
+      Neither case warrants another change to the openness rubric. The first establishes a lifecycle
+      policy; the second applies an existing openness rule.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/identity.md, docs/workflows/update-product.md,
+      docs/reference/gap-analysis.md, docs/reference/evidence-and-freshness.md,
+      docs/schemas/product.schema.json]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1213"]

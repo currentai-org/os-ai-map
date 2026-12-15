@@ -56,6 +56,7 @@ import yaml
 
 from build import candidates, reverify
 from build.check_freshness import parse_date
+from build.vocabulary import ended_products
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "docs" / "schemas" / "proposal.schema.json"
@@ -213,6 +214,7 @@ def apply_redate(root: Path, proposals: list[dict], today: date, *, dry_run: boo
     kind's run and are not counted here.
     """
     schema = schema or load_schema()
+    ended = ended_products(root)
     outcomes: list[Outcome] = []
     due: dict[tuple[str, str], list[dict]] = {}
     seen_ids: set[str] = set()
@@ -239,6 +241,12 @@ def apply_redate(root: Path, proposals: list[dict], today: date, *, dry_run: boo
             continue
         if not (root / "sources" / "scores" / f"{slug}.yaml").exists():
             reject("no score file for this product")
+            continue
+        # An ended product is outside routine re-verification: its record stands as it was
+        # last checked (docs/reference/identity.md, "A product that has ended"). A producer
+        # that still proposes one is reading a roster without the lifecycle on it.
+        if slug in ended:
+            reject("the product has ended; its record is not re-verified")
             continue
         verified = _last_verified(root, slug, axis)
         if verified is not None and verified >= parse_date(proposal["observed_at"]):

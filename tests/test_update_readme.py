@@ -25,3 +25,16 @@ def test_apply_leaves_other_badges_untouched():
     # the license badge (also a shields.io badge with a number-free message) is unchanged
     assert "badge/license-MIT-blue.svg" in out
     assert 'alt="License: MIT"' in out
+
+
+def test_the_products_badge_counts_active_products(tmp_path, monkeypatch):
+    """An ended product stays in the payload but is not a product the map tracks
+    (R-2026-12-14-a), so the badge reads `n_active`, not `n_total`."""
+    import json
+
+    import build.update_readme as ur
+
+    payload = tmp_path / "notebook_data.json"
+    payload.write_text(json.dumps({"n_total": 10, "n_active": 9}))
+    monkeypatch.setattr(ur, "PAYLOAD", payload)
+    assert ur.counts()["products"] == 9

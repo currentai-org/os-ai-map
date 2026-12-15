@@ -585,6 +585,28 @@ def test_a_disagreement_is_raised_as_a_tier_change(tmp_path):
     assert ROUTE in line
 
 
+def _ended_product(root: Path, slug: str) -> None:
+    (root / "sources" / "products").mkdir(exist_ok=True)
+    (root / "sources" / "products" / f"{slug}.yaml").write_text(yaml.safe_dump({
+        "name": slug, "end_of_life": {
+            "source": "https://example.com/s", "shows": "gone",
+            "ended": {"confirmed": "2026-08-01", "source": "https://example.com/g",
+                      "shows": "retired", "accessed": "2026-08-01"}}}))
+
+
+def test_an_ended_product_is_neither_dated_nor_queued(tmp_path):
+    """A service that is gone has no usage to re-band and no date to earn (R-2026-12-14-a): a
+    matching measurement is declined and a falling one is not a tier change to re-score."""
+    root = _corpus(tmp_path, {"widget": {"last_verified": "2026-08-01", "sources": []}})
+    _ended_product(root, "widget")
+    changes, declined = af.plan([_row()], BOUND, root=root)
+    assert changes == []
+    assert declined == ["widget: the product has ended; its record stands as it was last checked "
+                        "and is not re-dated"]
+    assert af.queue([_row(recorded=3, measured=1)], ended={"widget"}) == []
+    assert [e["kind"] for e in af.queue([_row(recorded=3, measured=1)])] == [af.TIER_CHANGE]
+
+
 def test_the_writer_refuses_a_change_that_is_not_an_agreement(tmp_path):
     root = _corpus(tmp_path, {"widget": {"last_verified": "2026-08-01", "sources": []}})
     forged = af.Change(

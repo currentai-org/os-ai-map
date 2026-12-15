@@ -110,8 +110,13 @@ Then escalate, because the pass does not decide it:
 - **Substantively different successor:** a candidate for a **new product record**, through
   [`add-product.md`](add-product.md) or [`discover-candidates.md`](discover-candidates.md). Never
   an alias. The old product keeps its own record and lifecycle, including `end_of_life` while it
-  still runs; whether and when it is retired is not settled by finding a successor.
-- **No successor named:** record that, and do not infer one from a neighboring product.
+  still runs; whether and when it is retired is not settled by finding a successor. Once its
+  service stops, it is recorded as ended, not aliased: a different product is not a successor
+  in the alias sense.
+- **No successor named:** record that, and do not infer one from a neighboring product. A product
+  whose service has stopped is recorded as ended through
+  [`update-product.md`](update-product.md#record-that-the-product-ended--the-service-stopped-and-nothing-replaced-it)
+  (R-2026-12-14-a); the pass does not do it, and the product stays on the map.
 
 A refresh pass adds no alias, product or score for a successor. A vendor recommending another
 product as where to go next is not a statement that the two are one product.
