@@ -85,7 +85,7 @@ from build.source_claims import HUB_CLAIMS as _HUB_CLAIMS
 from build.source_claims import canonical_license, openness_claims, source_dimensions
 from build.source_claims import openness_dimensions as _openness_dimensions
 from build.taxonomy import category_statuses
-from build.vocabulary import axes as _axes
+from build.vocabulary import axes as _axes, ended_products
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -144,6 +144,14 @@ DISAGREES = "disagrees"
 
 
 def _published_slugs(root: Path) -> list[str]:
+    """Every product on a published roster that routine re-verification reaches.
+
+    An ended product (`end_of_life.ended`) is on its roster and is not here: its record stands as
+    it was last checked, and re-reading the pages of a service that is gone would either fail or
+    date an axis that describes nothing current (docs/reference/identity.md, "A product that has
+    ended"). Neither the oldest-first batch nor the capability worklist reaches it.
+    """
+    ended = ended_products(root)
     taxonomy = yaml.safe_load((root / "sources" / "taxonomy.yaml").read_text())
     if taxonomy.get("arcs"):
         # The real corpus groups categories under arcs (see build/taxonomy.py); the unit
@@ -157,7 +165,7 @@ def _published_slugs(root: Path) -> list[str]:
     for path in sorted((root / "sources" / "categories").glob("*.yaml")):
         cat = yaml.safe_load(path.read_text())
         if cat["name"] in published:
-            slugs.extend(cat.get("products") or [])
+            slugs.extend(s for s in cat.get("products") or [] if s not in ended)
     return slugs
 
 

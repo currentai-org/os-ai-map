@@ -365,6 +365,9 @@ TRACTION_REPOSITORIES = [
     # hosted service that bands on reported traction, the same shape as confer and privatemode.
     ("tinfoil", "tinfoilsh/tinfoil-chat"), ("tinfoil", "tinfoilsh/confidential-model-router"),
     ("tinfoil", "tinfoilsh/cvmimage"),
+    # Added 2026-12-13 by #1207: lumo declares its desktop client, which its openness source cites,
+    # and bands on reported traction like its mobile clients.
+    ("lumo", "ProtonLumo/lumo-desktop"),
 ]
 # R-2026-10-08-r: the measured package is not how the product is used.
 RULED_PACKAGES = {

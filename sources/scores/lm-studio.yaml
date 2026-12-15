@@ -1,12 +1,14 @@
 product: lm-studio
 openness:
-  score: 1
-  class: closed
+  score: 2
+  class: source_available
   components:
     license:
     - name: Proprietary
     source:
-      value: closed
+      value: partial
+      detail: the MLX engine the Mac app bundles is published under MIT, and the desktop app and the rest
+        of its runtime are not
     context:
       app:
         value: proprietary-freeware
@@ -14,20 +16,26 @@ openness:
       sdk+cli:
         value: MIT
         detail: public
-      core-engine:
-        value: closed
+      mlx-engine:
+        value: MIT
+        detail: LM Studio's Apple MLX inference engine, bundled with the Mac app since version 0.3.4
   confidence: high
-  note: Core app/engine is closed proprietary freeware; only peripheral CLI/SDKs are open.
-  raw: license:Proprietary;source:closed;app:proprietary-freeware(ToS forbids modify/reverse-engineer/redistribute);sdk+cli:MIT(public);core-engine:closed
-  last_verified: '2026-12-11'
+  note: LM Studio's desktop app is closed freeware whose terms forbid modifying or reverse engineering it.
+    Its MLX engine, which runs models on Apple Silicon Macs and ships bundled with the app, is published
+    under MIT, as are the lms command-line tool and the TypeScript and Python SDKs, so part of what the
+    product runs is open.
+  raw: license:Proprietary;source:partial(the MLX engine the Mac app bundles is published under MIT, and
+    the desktop app and the rest of its runtime are not);app:proprietary-freeware(ToS forbids modify/reverse-engineer/redistribute);sdk+cli:MIT(public);mlx-engine:MIT(LM
+    Studio's Apple MLX inference engine, bundled with the Mac app since version 0.3.4)
+  last_verified: '2026-12-13'
   sources:
   - url: https://lmstudio.ai/app-terms
     shows: 'Terms of use for the desktop app. Among the things the licensee may not do: "modify, adapt,
       alter, translate, or create derivative works from the Software" and "reverse engineer, decompile,
       disassemble, or otherwise attempt to derive the source code for the Software".'
-    accessed: '2026-12-11'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: b99c56bb7006de3a027567ec0a7047be97a71e3b9b3b6269462d7aad085cc9d4
+    content_sha256: e41f99556bdaa4414dba1e795af25c07fe2d866e162d03a8f66c4c62079a1bd3
     establishes:
     - license
     - source
@@ -36,6 +44,27 @@ openness:
     accessed: '2026-09-29'
     http_status: 200
     content_sha256: 4aa6e95b14545aad6027d5788163e0809a71badf8c237572db0611f346279f74
+  - url: https://raw.githubusercontent.com/lmstudio-ai/mlx-engine/main/README.md
+    shows: The mlx-engine README calls it the "MLX engine for LM Studio" and says "LM Studio 0.3.4 and newer
+      for Mac ships pre-bundled with mlx-engine." Its python3.11 requirement is "the python version bundled
+      within the LM Studio MLX runtime".
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 2841512b499935d87d062d0be6cf3bc575a9c7d50a32eb5a576045759831c5cf
+  - url: https://raw.githubusercontent.com/lmstudio-ai/mlx-engine/main/LICENSE
+    shows: The mlx-engine LICENSE is the "MIT License" with "Copyright (c) 2024 LM Studio".
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: caf8c6e6782bf9b8aef656590c0a05d9b1c11c268adb660af43cb3132a907554
+  - url: https://api.github.com/orgs/lmstudio-ai/repos?per_page=100
+    shows: The lmstudio-ai organization lists 12 public repositories, among them mlx-engine ("LM Studio
+      Apple MLX engine", MIT), lms (the CLI), lmstudio-js and lmstudio-python (the SDKs), a bug tracker
+      and the docs. None of them holds the desktop app.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 0dbf989544d7ebff5cfdd806f7b84de8eb6e911a1908e2dcac00353ec435cf08
+    establishes:
+    - source
 adoption:
   level: 3
   signal_type: reported_traction

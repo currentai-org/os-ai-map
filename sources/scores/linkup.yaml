@@ -12,28 +12,54 @@ openness:
     context:
       managed:
         value: cloud SaaS with API keys
-        detail: per-request, $0.005-$0.055 for search depending on depth and output type
-        raw: cloud SaaS with API keys, per-request, $0.005-$0.055 for search depending on depth and output
-          type
+        detail: per-request, $0.005-$0.006 for search depending on depth, with custom pricing and a private
+          or own-cloud deployment of the same closed service on the Enterprise plan
+        raw: cloud SaaS with API keys, per-request, $0.005-$0.006 for search depending on depth, with custom pricing
+          and a private or own-cloud deployment of the same closed service on the Enterprise plan
   confidence: high
-  note: The service is closed; `linkup-sdk` and the MCP servers are MIT, but none of that is the index.
-    The one repository that would be it, `ranking`, declares no licence at all.
-  raw: license:Proprietary(API-only);source:closed(no index or ranking code published; the LinkupPlatform repos
-    are clients and plugins);managed:cloud SaaS with API keys, per-request, $0.005-$0.055 for search depending
-    on depth and output type
-  last_verified: '2026-09-17'
+  note: Linkup sells its search, fetch and research routes as a hosted API billed per request. Enterprise
+    customers can also have Linkup's own service deployed in a private environment or their own cloud under
+    contract, but no source is published for it. Its GitHub repositories hold SDKs, MCP servers, plugins
+    and benchmark harnesses, the SDKs and MCP servers under MIT, and none is described as the search index
+    or the ranking behind it.
+  raw: license:Proprietary(API-only);source:closed(no index or ranking code published; the LinkupPlatform
+    repos are clients and plugins);managed:cloud SaaS with API keys, per-request, $0.005-$0.006 for search
+    depending on depth, with custom pricing and a private or own-cloud deployment of the same closed service
+    on the Enterprise plan
+  last_verified: '2026-12-13'
   sources:
   - url: https://www.linkup.so/pricing
-    shows: Per-request pricing for three routes on one account - Fetch $0.001-$0.006, Search $0.005-$0.006,
-      Research $0.25-$2.50 - with SOC 2 Type II and enterprise ZDR. A hosted metered service; no self-hosting
-      or source-available option.
-    accessed: '2026-09-17'
+    shows: 'Per-request pricing for three routes on one account - Fetch $0.001-$0.006, Search $0.005-$0.006,
+      Research $0.25-$2.50 - with "ZDR / SOC 2 Type II / SLA". The Enterprise tier lists "Custom pricing
+      models", "Build personalized indexes" and "Private environment". No source-available or self-built
+      option appears.'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 952d51970d94943ea56d7a2f559c599f46ae9aeabbcca7cb1e2b85bed9eb2e6d
+    content_sha256: 692ff760cd5195433fcf88e2c534b83f9fe5dd5fe3bc8a5eafaf545043b49ef6
     establishes:
     - license
     - source
     - core-gated
+  - url: https://api.github.com/orgs/LinkupPlatform/repos?per_page=100
+    shows: 'All 35 public repositories in the LinkupPlatform org: SDKs (linkup-python-sdk, linkup-js-sdk)
+      and MCP servers (linkup-mcp-server), all MIT, a CLI, framework and agent plugins, benchmark harnesses,
+      newsletter content and five forks of third-party projects. None is described as a search index or
+      ranking service.'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: c9ddbcdd3f690648ce3455da3b6b37b910cea71067c84fd031558865ad042006
+    establishes:
+    - source
+  - url: https://www.linkup.so/product/enterprise
+    shows: 'The Enterprise page lists "Private environment" ("Deploy in an isolated, secure environment.")
+      and, under "Bring your own cloud" with a "Talk to us" contact, "Deploy Linkup in your private environment"
+      and "Build secure AI products with your data fully contained within your own cloud infrastructure".
+      The page offers no source, download or self-built edition.'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 7876f9f71bda3304d39df59b32daea0e3126e0b7774444936232438b168824e9
+    establishes:
+    - source
 adoption:
   level: 3
   reach: 100K-1M
@@ -43,13 +69,13 @@ adoption:
     for SerpApi''s client package: the SDK exists only to call this API, so its users and the API''s users
     are the same population. npm distributes the same package with additional downloads that this count
     leaves out, which is why confidence is medium rather than high.'
-  last_verified: '2026-12-04'
+  last_verified: '2026-12-11'
   derived_from:
-    observation_snapshot_id: bc519953531451098f1f38056db85be0603fbb405670f38a7c34c6995dd0961e
-    source_run_id: 7939de22-6432-497e-b529-457042f9aa38
+    observation_snapshot_id: 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864
+    source_run_id: d9929f4a-cbf7-4005-9283-cdd46be227e2
     route_id: pypi.downloads_30d
     measured_level: 3
-    measurement_as_of: '2026-12-04'
+    measurement_as_of: '2026-12-11'
   sources:
   - url: https://pypistats.org/api/packages/linkup-sdk/recent
     shows: last_month = 236,301 downloads for `linkup-sdk` (last_week 54,861, last_day 9,836).

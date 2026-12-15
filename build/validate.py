@@ -13,7 +13,8 @@ from build.lineage import lineage_errors, lineage_warnings, load as load_lineage
 from build.own_components import own_components_errors
 from build.depth_ladder import CATEGORY as DEPTH_CATEGORY, ladder_errors
 from build.resolution import LEDGER
-from build.vocabulary import axes, country_codes, language_codes, SIGNAL_TYPES
+from build.vocabulary import (axes, country_codes, is_iso_date, language_codes,
+                              SIGNAL_TYPES)
 
 from build.rubrics import dimension_vocabulary
 from build.taxonomy import category_entry, category_statuses
@@ -230,6 +231,72 @@ def suite_membership_errors(prods: dict) -> list[str]:
     for slug in sorted(graph):
         if color[slug] == WHITE:
             visit(slug, [])
+    return errors
+
+
+def end_of_life_errors(slug: str, eol: object, today: date) -> list[str]:
+    """Check an `end_of_life` block's dates against each other, which the schema cannot.
+
+    The schema settles the shape: `date` is required unless `ended` is present. The rest is here,
+    with messages that say what to write instead: the bounds `after` and `on_or_before` exist only
+    beside `ended`, `date` and the bounds are alternatives, and the dates come in order. An ended record
+    keeps two kinds of date apart (docs/reference/identity.md, "A product that has ended"): when
+    the service stopped, which is `date` when a source documents the day and otherwise a window
+    from `after` to `on_or_before`, and when the map confirmed it, `ended.confirmed`. The
+    confirmation is itself an upper bound on the ending, since nobody can read that a service is
+    gone before it goes, so the termination dates may not follow it; and both observation dates
+    are observations, so neither may be later than today. Nothing here compares `date` with
+    today: a passed date on a record without `ended` is a fact on the record and nothing more.
+    """
+    if not isinstance(eol, dict):
+        return []
+    errors: list[str] = []
+    where = f"product {slug!r}: end_of_life"
+    fields = {name: eol.get(name) for name in ("date", "after", "on_or_before", "accessed")}
+    ended = eol.get("ended") if isinstance(eol.get("ended"), dict) else None
+    if ended is not None:
+        fields["ended.confirmed"] = ended.get("confirmed")
+        fields["ended.accessed"] = ended.get("accessed")
+    parsed: dict[str, date] = {}
+    for name, raw in fields.items():
+        if raw is None:
+            continue
+        if not is_iso_date(raw):
+            errors.append(f"{where}.{name} {raw!r} is not a real ISO 8601 calendar date")
+            continue
+        parsed[name] = date.fromisoformat(str(raw))
+    for name in ("accessed", "ended.confirmed", "ended.accessed"):
+        if name in parsed and parsed[name] > today:
+            errors.append(
+                f"{where}.{name} is {parsed[name]}, later than today ({today}); an observation "
+                f"cannot have happened in the future"
+            )
+    if ended is None:
+        for bound in ("after", "on_or_before"):
+            if bound in eol:
+                errors.append(
+                    f"{where}.{bound} bounds the ending of a product whose service has ended, and "
+                    f"this record declares no `ended`. A product that is still running declares "
+                    f"the day it stops in `date`; one that has ended needs `ended` with its evidence."
+                )
+        return errors
+    if "date" in eol and ("after" in eol or "on_or_before" in eol):
+        errors.append(
+            f"{where}: `date` and the bounds `after`/`on_or_before` are alternatives. Write "
+            f"`date` when a source documents the day the service stopped, and the bounds when "
+            f"only a window is known."
+        )
+
+    def order(a: str, b: str, relation: str, strict: bool) -> None:
+        if a in parsed and b in parsed and (
+                parsed[a] >= parsed[b] if strict else parsed[a] > parsed[b]):
+            errors.append(f"{where}.{a} ({parsed[a]}) must be {relation} {b} ({parsed[b]})")
+
+    order("after", "on_or_before", "earlier than", strict=True)
+    order("after", "ended.confirmed", "earlier than", strict=True)
+    order("on_or_before", "ended.confirmed", "on or before", strict=False)
+    order("date", "ended.confirmed", "on or before", strict=False)
+    order("ended.confirmed", "ended.accessed", "on or before", strict=False)
     return errors
 
 
@@ -812,6 +879,11 @@ def validate_sources(data: dict, *, ledger_path: Path = LEDGER) -> list[str]:
                         f"score {slug!r}: {axis}.{field} is {when}, later than today ({today}); "
                         f"an observation cannot have happened in the future"
                     )
+
+    # --- an end-of-life record's dates agree with each other ---
+    for slug, product in sorted(prods.items()):
+        if isinstance(product, dict) and "end_of_life" in product:
+            errors.extend(end_of_life_errors(slug, product["end_of_life"], today))
 
     # --- product -> score existence ---
     # validate only checks score -> product; without this, a rostered product

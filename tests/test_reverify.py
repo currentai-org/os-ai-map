@@ -36,6 +36,31 @@ def test_oldest_products_ranks_by_min_axis_then_slug(tmp_path):
     assert ranked == [(date(2026, 8, 13), "alpha"), (date(2026, 8, 13), "zeta")]
 
 
+def _end(root: Path, slug: str, *, ended: bool = True) -> None:
+    (root / "sources" / "products").mkdir(exist_ok=True)
+    eol = {"date": "2020-01-01", "source": "https://example.com/s", "shows": "stops"}
+    if ended:
+        eol["ended"] = {"confirmed": "2020-01-02", "source": "https://example.com/g",
+                        "shows": "retired", "accessed": "2020-01-02"}
+    (root / "sources" / "products" / f"{slug}.yaml").write_text(
+        yaml.safe_dump({"name": slug, "end_of_life": eol}))
+
+
+def test_routine_reverification_never_plans_an_ended_product(tmp_path):
+    """An ended product's record stands as it was last checked (R-2026-12-14-a): the oldest-first
+    batch passes over it however old it is, and a passed date alone does not."""
+    root = _corpus(tmp_path, {
+        "gone": ("2026-01-01", "2026-01-01", "2026-01-01"),
+        "past": ("2026-02-01", "2026-02-01", "2026-02-01"),
+        "alpha": ("2026-08-13", "2026-08-13", "2026-08-13"),
+    })
+    _end(root, "gone")
+    _end(root, "past", ended=False)
+    assert [slug for _, slug in reverify.oldest_products(root, limit=5)] == ["past", "alpha"]
+    queued = {row["slug"] for row in reverify.capability_worklist(root, date(2026, 12, 14))}
+    assert "past" in queued and "gone" not in queued
+
+
 # Minimal recipes so a dimension other than `license` (which is always required by
 # default — see `build.check_rubric.license_read_keys`) is required too, matching what
 # `build.check_rubric.recorded_dimensions` reads off a category's own recipe.
@@ -1410,6 +1435,19 @@ def test_an_unverified_openness_block_exports_no_claims(tmp_path):
                                recipe=_SOURCE_RECIPE)
     score = yaml.safe_load((root / "sources" / "scores" / "p.yaml").read_text())
     del score["openness"]["last_verified"]
+    assert source_claims.openness_source_claims(root, "p", score) == [[]]
+
+
+def test_an_ended_product_exports_no_claims(tmp_path):
+    """The platform producer selects only sources that carry a claim, so empty claims take an
+    ended product out of its batch with no change on the platform (R-2026-12-14-a)."""
+    root = _score_with_sources(tmp_path, [_src("https://a/LICENSE", "a" * 64, ["license"])],
+                               recipe=_SOURCE_RECIPE)
+    score = yaml.safe_load((root / "sources" / "scores" / "p.yaml").read_text())
+    assert source_claims.openness_source_claims(root, "p", score) != [[]]
+    _end(root, "p", ended=False)
+    assert source_claims.openness_source_claims(root, "p", score) != [[]]
+    _end(root, "p")
     assert source_claims.openness_source_claims(root, "p", score) == [[]]
 
 

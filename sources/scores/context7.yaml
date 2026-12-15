@@ -1,33 +1,33 @@
 product: context7
 openness:
-  score: 2
-  class: source_available
+  score: 1
+  class: closed
   components:
     license:
     - name: MIT
       detail: OSI, over the published MCP server, CLI and SDK
     source:
-      value: partial
-      detail: the API backend, parsing engine and crawling engine are private and not in the repository
+      value: closed
+      detail: the API backend, parsing engine and crawling engine are private, and the repository holds
+        the MCP server, CLI and SDK clients
     core-gated:
       value: gated
       detail: the index the product exists to serve is produced by components that are not published
   confidence: high
-  note: 'Context7''s MIT license covers only the client: the MCP server, CLI and SDK. The API backend, parsing
-    engine and crawling engine that build and serve the documentation index are private and reachable only
-    through a hosted endpoint with an API key, so an open license over the client does not make the engine
-    open source.'
-  raw: license:MIT(OSI, over the published MCP server, CLI and SDK);source:partial(the API backend, parsing
-    engine and crawling engine are private and not in the repository);core-gated:gated(the index the product
-    exists to serve is produced by components that are not published)
-  last_verified: '2026-12-12'
+  note: 'Context7''s MIT license covers only its clients: the MCP server, CLI and SDK. The API backend,
+    parsing engine and crawling engine that build and serve the documentation index are private and reached
+    only through a hosted endpoint with an API key, so none of the engine''s source is published.'
+  raw: license:MIT(OSI, over the published MCP server, CLI and SDK);source:closed(the API backend, parsing
+    engine and crawling engine are private, and the repository holds the MCP server, CLI and SDK clients);core-gated:gated(the
+    index the product exists to serve is produced by components that are not published)
+  last_verified: '2026-12-13'
   sources:
   - url: https://raw.githubusercontent.com/upstash/context7/master/README.md
     shows: 'README, numbered note: ''This repository hosts the MCP server''s source code. The supporting components
       - API backend, parsing engine, and crawling engine - are private and not part of this repository.'' Setup
       instructions point at the hosted server URL https://mcp.context7.com/mcp with an API key passed as a
       bearer token.'
-    accessed: '2026-12-12'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: a23306f5d9a04eb8588b619071a418d901f27549ace077ecbb28f21161a46912
     establishes:
@@ -35,7 +35,7 @@ openness:
     - core-gated
   - url: https://raw.githubusercontent.com/upstash/context7/master/LICENSE
     shows: LICENSE body is the MIT License text, covering what this repository publishes.
-    accessed: '2026-12-12'
+    accessed: '2026-12-13'
     http_status: 200
     content_sha256: 85cfb556dc2b22b55d2565674fcdaac82f3f2f6b7a928d27003132721bb6736c
     establishes:
@@ -47,7 +47,6 @@ openness:
     content_sha256: 19d1dfbc49dea83147944b1352261dbdcda01c089dab2ab9a6cb0e70e9bb0777
     establishes:
     - license
-    - source
 adoption:
   level: 4
   reach: 1M-10M
@@ -56,13 +55,13 @@ adoption:
   note: Adoption is measured by npm downloads of the @upstash/context7-mcp package, which is the published
     MCP server rather than the hosted documentation index itself. Upstash publishes no call count for the
     hosted index, so downloads of the client package are the only usage signal available.
-  last_verified: '2026-12-05'
+  last_verified: '2026-12-12'
   derived_from:
-    observation_snapshot_id: bc519953531451098f1f38056db85be0603fbb405670f38a7c34c6995dd0961e
-    source_run_id: 7939de22-6432-497e-b529-457042f9aa38
+    observation_snapshot_id: 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864
+    source_run_id: d9929f4a-cbf7-4005-9283-cdd46be227e2
     route_id: npm.downloads_30d
     measured_level: 4
-    measurement_as_of: '2026-12-05'
+    measurement_as_of: '2026-12-12'
   sources:
   - url: https://api.npmjs.org/downloads/point/last-month/@upstash/context7-mcp
     shows: 3,992,771 downloads for the window 2026-07-31 to 2026-08-29 for @upstash/context7-mcp.

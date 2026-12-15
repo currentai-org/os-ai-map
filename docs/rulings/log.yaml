@@ -461,10 +461,11 @@ rulings:
       A closed piece that is the product's core function makes it source_available, as with the
       Claude Agent SDK. A closed component the default build requires makes it open_core. An
       optional closed dependency does not gate.
-    status: in-force
+    status: replaced
     executor: agent
     lands_in: [docs/reference/openness.md]
     applied_in: ['https://github.com/currentai-org/os-ai-map/pull/866']
+    replaced_by: R-2026-12-13-d
 
   - id: R-2026-10-08-x
     date: 2026-10-08
@@ -551,10 +552,11 @@ rulings:
     ruling: >-
       Retire Azure AI Model Inference. Re-read Meta AI on Muse Spark. Record Amazon Q
       Developer's CLI as an open part.
-    status: in-force
+    status: replaced
     executor: agent
     lands_in: []
     applied_in: ['https://github.com/currentai-org/os-ai-map/pull/866']
+    replaced_by: R-2026-12-13-e
 
   - id: R-2026-10-08-zd
     date: 2026-10-08
@@ -972,10 +974,11 @@ rulings:
       search_retrieval itself describes DDGS as a library that scrapes ten search sites, and
       github-mcp is the control case: it stays 5/open_source although its purpose is to operate
       against the closed GitHub service.
-    status: in-force
+    status: replaced
     executor: none
     lands_in: []
     applied_in: []
+    replaced_by: R-2026-12-13-d
 
   - id: R-2026-10-09-o
     date: 2026-10-09
@@ -5308,3 +5311,229 @@ rulings:
     executor: agent
     lands_in: [docs/reference/evidence-and-freshness.md, build/reverify.py]
     applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1192"]
+
+  - id: R-2026-12-13-b
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [open-connector, OpenConnector-License, agent_tools_connectors]
+    question: >-
+      OpenConnector replaced Apache-2.0 after v1.9.4 with the OpenConnector License, a modified
+      Apache-2.0. Where does that license sit on the software ladder, and which release does the
+      score describe?
+    ruling: >-
+      competition_restricted. The license permits commercial internal use and self-hosting, but
+      offering a competing hosted connector service needs separate commercial authorization from
+      OOMOL. open-connector moves from 5/open_source to 2/source_available, with v1.11.0 recorded as
+      the governing release. Releases through v1.9.4 keep their original Apache-2.0 license; the
+      score covers the current release.
+    reasoning: >-
+      Read from the v1.11.0 license file: a hosted connector service competing with OOMOL's own is a
+      class of use the license reserves to the vendor, which is the competition_restricted tier.
+    status: in-force
+    executor: agent
+    lands_in: [sources/rubrics/software.yaml, docs/reference/openness.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1204"]
+
+  - id: R-2026-12-13-c
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [reducto, linkup, tavily-search-api, northflank-sandboxes, langsmith, R-2026-10-08-w,
+      R-2026-11-12-i, R-2026-11-08-l, R-2026-10-08-zc]
+    question: >-
+      What do the software ladder's `partial` and `closed` source values mean? The rubric defined
+      `partial` as "a repo exists but the runtime does not ship - a client, an SDK, or an issue
+      tracker standing in for the engine" and `closed` as "a managed service with no self-hostable
+      implementation". The map in practice scores API vendors that publish only client SDKs
+      (Linkup, Tavily, Reducto and others) as closed, and closed products a vendor deploys in a
+      customer's own cloud (Northflank, LangSmith BYOC, Linkup Enterprise) as closed too.
+    ruling: >-
+      Amend the definitions. Partial: source implementing some substantive functionality of the
+      evaluated product is published, but the complete implementation is not. Closed: no source
+      implementing the evaluated product's core functionality is published. Client SDKs, API
+      wrappers and deployment tooling alone do not qualify. `public` is unchanged. Reducto stays
+      at 1/closed, and its record is corrected: Reducto offers customer-hosted (on-premises)
+      deployment through an installer that pulls a private Helm chart needing credentials, and no
+      source of its document-parsing engine is published. A corpus-wide regression check against
+      the revised definitions runs before merging.
+    reasoning: >-
+      The old text described neither how the map scores nor what the scores are meant to say. A
+      published client calls a product without implementing any of it, and running closed software
+      in a customer's cloud publishes nothing, so neither a repository's existence nor
+      self-hostability can decide `source`. What decides it is whether the published code
+      implements the product.
+    status: in-force
+    executor: agent
+    lands_in:
+      - sources/rubrics/software.yaml
+      - docs/reference/openness.md
+      - docs/reference/evidence-and-freshness.md
+      - sources/scores/reducto.yaml
+      - docs/sweeps/2026-12-13-source-definitions-regression.md
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1205"]
+
+  - id: R-2026-12-13-d
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [claude-agent-sdk, R-2026-10-08-w, R-2026-10-09-n, R-2026-12-13-c, "#1205"]
+    question: >-
+      Does a closed binary dependency gate an otherwise open product? R-2026-10-08-w answered that a
+      closed piece that is the product's core function makes it source_available, naming the Claude
+      Agent SDK, an MIT Python wrapper that runs the closed Claude Code binary it bundles. Under
+      R-2026-12-13-c's definitions that wrapper is an API wrapper alone, which reads as closed.
+    ruling: >-
+      Override the earlier partial-source ruling; classify as closed because the SDK wraps the
+      proprietary agent. This replaces the first clause of R-2026-10-08-w. Its other two clauses
+      stand: A closed component the default build requires makes it open_core. An optional closed
+      dependency does not gate. It also replaces R-2026-10-09-n's statement that source partial is
+      for a published repo that is merely an interface to the actual product, such as Claude Agent
+      SDK or Composio. The rest of R-2026-10-09-n stands: DDGS stays 5/open_source and #885 is
+      closed, and its search_retrieval gap-set move does not land. DDGS is the open library and
+      metasearch product, and Google, Bing and the rest are external systems it queries, not an
+      unpublished DDGS runtime. An open adapter whose useful work depends on a closed external
+      system is not partial for that reason.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, sources/scores/claude-agent-sdk.yaml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1207"]
+
+  - id: R-2026-12-13-e
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [amazon-q-developer, azure-ai-model-inference, meta-ai, R-2026-10-08-zc, R-2026-12-13-c,
+      "#1205"]
+    question: >-
+      R-2026-10-08-zc recorded Amazon Q Developer's MIT and Apache-2.0 CLI as an open part, which kept
+      the product at 2/source_available. That CLI now receives only critical security fixes, and AWS
+      offers the closed-source Kiro CLI in its place. Does the old CLI still count toward the current
+      product's source?
+    ruling: >-
+      Classify the current product as closed; the superseded open CLI no longer governs. This
+      replaces R-2026-10-08-zc's Amazon Q Developer clause. Its other two clauses stand: Retire Azure
+      AI Model Inference. Re-read Meta AI on Muse Spark.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, sources/scores/amazon-q-developer.yaml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1207"]
+
+  - id: R-2026-12-13-f
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [predibase, zep, union, confident-ai, aws-lambda, google-cloud-run, cloudflare-sandboxes,
+      anyscale-fine-tuning, google-cloud-tpu-inference, deepseek-chat, braintrust, R-2026-11-12-i,
+      R-2026-12-13-c, "#1205"]
+    question: >-
+      Does a project the vendor releases separately, under its own name and often scored as its own
+      product, count toward a hosted product's `source` when the hosted product runs on it? Examples
+      are Predibase on LoRAX, Zep on Graphiti, Union on Flyte and AWS Lambda on Firecracker.
+      R-2026-11-12-i is the precedent: Arcade's arcade-mcp does not raise the platform's score.
+    ruling: >-
+      Do not count them toward the hosting product's openness merely because that product uses
+      them. Predibase moves to 1/closed, and the other records the question listed stay closed.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, docs/sweeps/2026-12-13-source-definitions-regression.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1207"]
+
+  - id: R-2026-12-13-g
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [github-copilot-ide, github-copilot, lumo, amazon-q-developer, R-2026-12-13-c, "#1205"]
+    question: >-
+      Is an end-user app or editor extension that runs on the user's machine substantive source of
+      the product? R-2026-12-13-c names client SDKs, API wrappers and deployment tooling, and such an
+      app is none of those. Some do part of the product's work locally, as Copilot's agent mode
+      plans, edits files and runs commands inside VS Code. Others present a remote service, as a web
+      view of a hosted assistant does.
+    ruling: >-
+      Count substantive functionality, such as local agent execution, but not thin remote-service
+      interfaces.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, docs/sweeps/2026-12-13-source-definitions-regression.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1207"]
+
+  - id: R-2026-12-13-h
+    date: 2026-12-13
+    by: ccerv1
+    venue: session
+    refs: [chatbot-arena, credo-ai, braintrust, amazon-q-developer, github-copilot, R-2026-11-08-l,
+      R-2026-12-13-c, "#1205"]
+    question: >-
+      Does code the vendor still presents as the product's implementation, but no longer maintains,
+      count toward `source`? R-2026-11-08-l already rules out an archived server release. The open
+      cases are narrower: FastChat for Chatbot Arena, Credo AI's Lens, Braintrust's deprecated AI
+      proxy, and the Amazon Q Developer CLI.
+    ruling: >-
+      Count it only with credible evidence that it still implements the current product.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md, docs/sweeps/2026-12-13-source-definitions-regression.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1207"]
+
+  - id: R-2026-12-14-b
+    date: 2026-12-14
+    by: ccerv1
+    venue: session
+    refs: [chatbot-arena, R-2026-12-13-c, R-2026-12-13-f, R-2026-12-13-h]
+    question: >-
+      Does Arena-Rank keep Chatbot Arena at partial source? FastChat, the arena's original
+      Apache-2.0 code, counts only with credible evidence that it still implements the current
+      product (R-2026-12-13-h), and Arena now publishes Arena-Rank, an Apache-2.0 ranking package
+      it says powers its leaderboards. A project the vendor releases separately does not count
+      merely because the product uses it (R-2026-12-13-f).
+    ruling: >-
+      Retain 2/source_available (partial) if Arena-Rank implements the ranking functionality used
+      by the current hosted platform. Code that implements the product's own leaderboard qualifies
+      as substantive functionality under the revised definitions (R-2026-12-13-c); a separate
+      benchmark or reference implementation does not. In a separate PR, replace FastChat as the
+      qualifying openness evidence, document Arena-Rank's relationship to the live platform, and
+      re-date the openness assessment. Arena-Rank's current production relationship must be
+      established through primary sources before merging.
+    reasoning: >-
+      "The distinction is between publishing code that implements the product's own leaderboard
+      and publishing a separate benchmark or reference implementation." "Neither case warrants
+      another change to the openness rubric."
+    status: in-force
+    executor: agent
+    lands_in: [sources/scores/chatbot-arena.yaml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1212"]
+
+  - id: R-2026-12-14-a
+    date: 2026-12-14
+    by: ccerv1
+    venue: session
+    refs: [patronus-evaluation-platform, mosaic-ai-model-training, evaluation_code, finetuning_code,
+      R-2026-11-08-k, "#775", "#807", "#1213"]
+    question: >-
+      What happens to a product whose service has ended and that no genuine successor replaced?
+      `docs/reference/identity.md` left a passed `end_of_life` date to a maintainer. The review
+      ruling on #807 (Option A) settled it for mosaic-ai-model-training only: it recorded the
+      Databricks page's last-updated date, 2026-09-11, in `end_of_life.date`, called that date an
+      upper bound only in `shows`, and accepted the past-dated record on the finetuning_code roster
+      for that record alone, not as a general policy. Patronus Evaluation Platform raised the
+      question again: its documentation says the platform is retired and gives no day. This ruling
+      replaces the #807 outcome: Mosaic's 2026-09-11 becomes `end_of_life.on_or_before`, and no
+      undocumented day is recorded as `date`.
+    ruling: |-
+      Retain the product record with a past-dated end_of_life.
+      * Preserve its identity, historical scores, evidence and observations.
+      * Exclude it from current category-stage and gap calculations, active product counts and routine verification queues.
+      * Keep it discoverable as a retired product.
+      * Do not create an alias unless a genuine successor exists.
+      For Patronus, use December 13, 2026 only if that is the documented termination date. Otherwise, distinguish the actual termination date from the date we confirmed its retirement.
+      This should be a general lifecycle rule, not a Patronus-specific exception.
+    reasoning: >-
+      Neither case warrants another change to the openness rubric. The first establishes a lifecycle
+      policy; the second applies an existing openness rule.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/identity.md, docs/workflows/update-product.md,
+      docs/reference/gap-analysis.md, docs/reference/evidence-and-freshness.md,
+      docs/schemas/product.schema.json]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1213"]

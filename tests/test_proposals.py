@@ -115,6 +115,27 @@ def test_rows_the_handler_refuses_are_rejected_with_a_reason(tmp_path, row, reas
     assert (root / "sources" / "scores" / "p.yaml").read_text() == before
 
 
+def test_a_redate_for_an_ended_product_is_rejected_unread(tmp_path):
+    """An ended product is outside routine re-verification (R-2026-12-14-a), whatever a producer
+    proposes: nothing is fetched and the record stands as it was."""
+    root = _corpus(tmp_path)
+    (root / "sources" / "products").mkdir(exist_ok=True)
+    (root / "sources" / "products" / "p.yaml").write_text(yaml.safe_dump({"name": "p", "end_of_life": {
+        "source": "https://example.com/s", "shows": "gone",
+        "ended": {"confirmed": "2026-11-01", "source": "https://example.com/g",
+                  "shows": "retired", "accessed": "2026-11-01"}}}))
+    before = (root / "sources" / "scores" / "p.yaml").read_text()
+
+    def no_fetch(url, **kw):
+        raise AssertionError("an ended product must not be fetched")
+
+    report = proposals.apply_redate(root, [_proposal()], TODAY, fetch=no_fetch)
+    [outcome] = report["proposals"]
+    assert (outcome["outcome"], outcome["reason"]) == (
+        "rejected", "the product has ended; its record is not re-verified")
+    assert (root / "sources" / "scores" / "p.yaml").read_text() == before
+
+
 def test_rows_of_another_kind_are_left_for_that_kinds_run(tmp_path):
     root = _corpus(tmp_path)
     report = proposals.apply_redate(root, [_proposal(kind="registry_row")], TODAY, fetch=_same_bytes)

@@ -290,6 +290,21 @@ its finding into the score note, where the queue cannot see it — so a stale ho
 announce itself; it just sits there, contradicted by a note nobody re-read. Before adding an
 entry, read the axis's note and its source dates. Before trusting an existing one, do the same.
 
+### An ended product is outside the window
+
+A product whose record declares `end_of_life.ended` has stopped, and its record stands as it was
+last checked (`identity.md`, "A product that has ended"). Its dated axes keep their dates and
+nothing re-dates them; its undated axes stay held, each hold closed with
+`settled_by: product_ended`, which says that nothing is waiting to settle it. Routine verification
+does not reach it: `build/check_freshness.py` leaves it out of the window and names it,
+`build/sweep_status.py` counts it as neither pending nor done, `build/reverify.py` plans no read of
+it, `build/source_claims.py` exports no claims for the platform producer to check, the proposals
+bridge rejects a redate for it, `build/adoption_freshness.py` neither dates it nor queues a tier
+change, the Phase 4 adoption gate (`build/check_reconciliation.py`) names it without judging it,
+and `build/review_queue.py` shows none of its closed holds. The ending itself is a
+curator's declaration with its own evidence; a passed `end_of_life.date` alone changes none of
+this.
+
 ## What it is for
 
 Triage. A category whose oldest axis is 50 days old is a category to go and look at.
@@ -1034,8 +1049,9 @@ Two impossible pairs are worth spelling out, because each sits between two rungs
 hand-entered value slips across.
 
 - **`2 / open_core`.** `open_core` in this ladder means an OSI core with functionality withheld
-  for a paid tier. An open periphery around a closed engine is `source: partial`, which reaches
-  `2 / source_available`, so here it is the class that moves.
+  for a paid tier. Published source that implements some substantive functionality of the
+  product, where the complete implementation is not published, is `source: partial`
+  (R-2026-12-13-c), which reaches `2 / source_available`, so here it is the class that moves.
 - **`4 / open_source`.** The two top rungs differ in one component, `core-gated`. Whether the
   record settles at `4 / open_core` or `5 / open_source` depends on what the vendor's pricing
   page supports, and either value may be the one that moves.
@@ -1305,6 +1321,9 @@ The bar is per product rather than per axis:
   * held products count as resolved, not as remaining. A product whose evidence cannot be
     settled goes into `sources/verification_queue.yaml` with a reason and stops blocking its
     category, which is what let the pilot ship five of six.
+
+An ended product is outside the sweep altogether: it is neither done nor remaining, and the
+report counts it separately.
 
 The prose has no part in "done". A dated `Verified … via` line in `comments` is the one thing
 about the prose a checker can see, and it is a third copy of the axis dates rendered as a

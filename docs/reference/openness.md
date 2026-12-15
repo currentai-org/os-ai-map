@@ -726,6 +726,64 @@ The cases it has settled:
   landmark model is a manual, optional download. **habitat** stays on MIT, because its CC
   BY-NC-SA task datasets are optional downloads with a CC BY 4.0 substitute in ReplicaCAD.
 
+### What `partial` and `closed` source mean
+
+Ruling R-2026-12-13-c defines two of the software ladder's three `source` values in
+`sources/rubrics/software.yaml`. The third, `public`, means the running product builds from the
+published repo.
+
+- **`partial`:** source implementing some substantive functionality of the evaluated product is
+  published, but the complete implementation is not.
+- **`closed`:** no source implementing the evaluated product's core functionality is published.
+  Client SDKs, API wrappers and deployment tooling alone do not qualify.
+
+Two kinds of product show where the line falls:
+
+- **API vendors that publish only client SDKs.** `linkup`, `tavily-search-api`, `reducto` and
+  most of the hosted search, document-conversion and evaluation APIs publish client libraries at
+  most. A client calls the product and implements none of it, so these are `closed`, 1/`closed`.
+  A repository's existence is not enough for `partial`.
+- **Closed software installed in the customer's cloud.** Northflank (`northflank-sandboxes`)
+  runs inside a customer VPC or on premises, LangSmith (`langsmith`) sells bring-your-own-cloud
+  and self-hosted deployments, and Linkup Enterprise is deployed in a customer's own cloud.
+  `reducto` is the same shape: Enterprise customers install it in their own cloud or on premises
+  from a Helm chart in Reducto's registry, which needs a login, and no source of the parsing
+  engine is published. All of them are `closed`. Whether a product can be self-hosted does not
+  decide `source`, because a deployment of closed software publishes nothing.
+
+So the question is what the published code does, not whether a repository exists or where the
+product runs. Published code that implements part of what the product does, such as a core
+library, a server component or an on-device runtime, makes a product `partial` even where the
+rest stays closed. `memori`, the example in the formula's `because`, publishes the core that
+stores and recalls memories, while the engine that extracts them is not published. A repository
+whose code only calls, wraps or installs the product, or only tracks its issues, leaves it
+`closed`. The machine signal follows from this: a repository's presence on GitHub never settles
+`source`, because it cannot say what the code implements.
+
+The two definitions are written from opposite ends. `partial` asks for *substantive*
+functionality and `closed` for none of the *core* functionality, so a product that publishes
+code for a peripheral feature and nothing of its core is decided by reading what that code
+does. The regression check run with the ruling,
+[`docs/sweeps/2026-12-13-source-definitions-regression.md`](../sweeps/2026-12-13-source-definitions-regression.md),
+read every `partial` and `closed` record on the software ladder against these definitions. The
+maintainer then decided the three questions it left open:
+
+- **A project the vendor releases separately does not count** toward the product that runs it
+  (R-2026-12-13-f). Graphiti, the graph framework inside Zep, does not make `zep` partial, and
+  Flyte does not make `union` partial. The project is assessed as its own product, as
+  R-2026-11-12-i already held for `arcade`.
+- **An app or extension on the user's machine counts when it does substantive work there**,
+  such as running the agent, and not when it is a thin interface to a remote service
+  (R-2026-12-13-g). Lumo's desktop app reads and edits local files, runs shell commands and calls
+  MCP servers for the assistant through its own tool registry and approval gate, so `lumo` is
+  `partial`. An app that only shows a hosted service in a web view, as Lumo's iOS app does, is a
+  client.
+- **Unmaintained code counts only with credible evidence that it still implements the current
+  product** (R-2026-12-13-h). R-2026-11-08-l already rules out an archived server release, which
+  keeps `daytona-sandbox` closed. An open client the vendor has replaced with a closed one counts
+  for nothing either: `amazon-q-developer` is `closed`, because its open CLI gets only security
+  fixes and AWS offers the closed Kiro CLI in its place (R-2026-12-13-e).
+
 ### A closed binary the product depends on: core, default build, or optional
 
 The rule above is about a published part whose license restricts it. A closed part is a different
@@ -734,9 +792,11 @@ use and nothing more. Recording it as a `license` part does not work, because a 
 over public source matches no rung on the software ladder. So it is read through `source` and
 `core_gated` instead, by what the closed piece does for the product:
 
-- **The closed piece is the product's core function → `source: partial`, 2/`source_available`.**
-  The published code is an interface to something you cannot read. `claude-agent-sdk` is the case:
-  its MIT Python wrapper cannot run without the bundled Claude Code binary, which is the agent.
+- **The closed piece is the product's core function → `source: closed`, 1/`closed`.** A wrapper
+  around a closed agent or engine publishes an interface to something you cannot read, and none of
+  the work. `claude-agent-sdk` is the case: its MIT Python wrapper cannot run without the bundled
+  Claude Code binary, which is the agent (R-2026-12-13-d, replacing the first clause of
+  R-2026-10-08-w).
 - **The default build requires a closed component, beside an open core → `core-gated: gated`,
   4/`open_core`.** The product's own code is open and does the work, but the install a user
   actually gets does not come from open source alone. `flashinfer` and `sglang` list NVIDIA's
@@ -804,6 +864,9 @@ because the source itself is published.
   attribution alone.
 - **`Dify-Open-Source-License`** is Apache-2.0 plus a multi-tenant service restriction and
   branding conditions; the multi-tenant clause is the anti-compete clause.
+- **`OpenConnector-License`**, for `open-connector` (R-2026-12-13-b), is Apache-2.0 plus one
+  condition: offering it to third parties as a hosted connector service needs a commercial license
+  from OOMOL, while internal, client and embedded use remain permitted.
 - **`Open-WebUI-License`** is BSD-3-Clause plus a branding-retention clause that binds above 50
   end-users per 30 days unless an enterprise license is bought — a threshold above which
   production use is charged for.

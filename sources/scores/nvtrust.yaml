@@ -68,13 +68,13 @@ adoption:
   note: GitHub stars across the two repositories are the only signal. The SDK ships as native packages from
     NVIDIA's download page, which publishes no count, and the retired Python package no longer measures current
     use. A star is not a use.
-  last_verified: '2026-12-06'
+  last_verified: '2026-12-13'
   derived_from:
-    observation_snapshot_id: bc519953531451098f1f38056db85be0603fbb405670f38a7c34c6995dd0961e
-    source_run_id: 7939de22-6432-497e-b529-457042f9aa38
+    observation_snapshot_id: 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864
+    source_run_id: d9929f4a-cbf7-4005-9283-cdd46be227e2
     route_id: github.stargazers_count
     measured_level: 1
-    measurement_as_of: '2026-12-06'
+    measurement_as_of: '2026-12-13'
   sources:
   - url: https://ungh.cc/repos/NVIDIA/nvtrust
     shows: 'NVIDIA/nvtrust: 323 stars, pushed 2026-09-01'
@@ -97,22 +97,31 @@ capability:
   note: A relying party checks evidence the GPU itself signs, against NVIDIA's certificate chain, so the claim
     about what ran does not depend on trusting the operator. That is the strongest check in this category,
     shared only with the zero-knowledge provers, and the trust it asks for moves to the hardware vendor.
-  last_verified: '2026-09-27'
+  last_verified: '2026-12-14'
   sources:
-  - url: https://raw.githubusercontent.com/NVIDIA/nvtrust/main/guest_tools/attestation_sdk/README.md
-    shows: The SDK supports "Local and Remote GPU Attestation" and "Local and Remote NVSwitch Attestation";
-      requires an H100 or later GPU that supports Confidential Computing
-    accessed: '2026-09-26'
+  - url: https://docs.nvidia.com/attestation/nv-attestation-sdk-cpp/latest/sdk-cli/introduction.html
+    shows: 'The nvattest CLI page: "a command‑line tool built on the NVIDIA Attestation SDK to collect device
+      attestation evidence and verify integrity for NVIDIA GPUs and Switches", supporting "Verifying locally
+      or via a remote verifier" and "Applying a custom Relying Party policy (Rego)".'
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: 8e45a04196e254b1e51503b38d7d3b40a59ffea56fcb031d687d00e1811975da
+    content_sha256: 3880dead77d1374295f29e054ceaf90d8f9fda180cf1844569d29138f216282e
   - url: https://docs.nvidia.com/attestation/attestation-client-tools-sdk/latest/migration_guide.html
-    shows: 'Python SDK to C++ SDK (NVAT) migration: deprecation March 15, 2026, end of support September 15,
-      2026; the C++ SDK evaluates Rego (Open Policy Agent) policies during attestation'
-    accessed: '2026-09-27'
+    shows: 'Migration guide: the Python SDK is "deprecated" as of March 15, 2026, with "End of support:
+      September 15, 2026", and its replacement nvattest "supports local and remote GPU/NVSwitch attestation
+      from the command line".'
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: 2a263f58be341f3ad4d7d82bc8225f17208d183dcab7282544259a6803c3bb18
+    content_sha256: 39aa0047d675997ea495ed90b4d24b3bb3fd1d6569439350203024cc26618e42
   - url: https://raw.githubusercontent.com/NVIDIA/attestation-sdk/main/README.md
     shows: '"nvattest attest --device gpu --verifier local" attests the GPUs attached to a confidential VM'
-    accessed: '2026-09-27'
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: d40ec4ee2ce8b46749b4b4e4244c3caaff8709bcdca751215a8e6c0340b6face
+    content_sha256: e3308f022ca39b18a38d11c5f8816a495df756d6f105368972722c71e0ee8748
+  - url: https://docs.nvidia.com/attestation/nv-attestation-sdk-cpp/latest/sdk-c/claims_schema.html
+    shows: 'Claims and Detached EAT schema: the GPU claims include "x-nvidia-gpu-attestation-report-cert-chain",
+      "x-nvidia-gpu-attestation-report-nonce-match", "GPU driver version", "GPU VBIOS version" and "Certificate
+      chain validation claims".'
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: 2088b048bb2fa9e178a147fc44c563525f1faff09c3b6e91da1a229f3452d7c2

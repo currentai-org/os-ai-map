@@ -105,13 +105,35 @@ def test_the_real_corpus_surveys_and_orders_worst_coverage_first():
         yaml.safe_load((ROOT / "sources" / "taxonomy.yaml").read_text())).items()
         if status == "published"]
     assert len(rows) == len(published)
-    assert sum(r["products"] for r in rows) == sum(
+    assert sum(r["products"] + r["ended"] for r in rows) == sum(
         len(yaml.safe_load((ROOT / "sources" / "categories" / f"{slug}.yaml").read_text())
             .get("products") or []) for slug in published)
     # Finished categories sort last whatever their coverage; among the rest, worst first.
     coverages = [r["coverage"] for r in rows if r["done"] < r["products"]]
     assert coverages == sorted(coverages), "pending categories must be worst-coverage first"
     assert all(r["done"] <= r["products"] for r in rows)
+
+
+def test_an_ended_product_is_outside_the_sweep(monkeypatch):
+    """Nothing re-reads an ended product, so it is neither pending nor done; it counts only in
+    the row's `ended` (R-2026-12-14-a). A passed date without `ended` changes nothing."""
+    import build.sweep_status as sweep
+
+    undated = {"openness": {"score": 1}, "adoption": {"level": 2}, "capability": {"score": 3}}
+    ended = {"end_of_life": {"source": "https://example.com/r", "shows": "gone",
+                             "ended": {"confirmed": "2026-12-13", "source": "https://example.com/g",
+                                       "shows": "retired", "accessed": "2026-12-13"}}}
+    passed = {"end_of_life": {"date": "2020-01-01", "source": "https://example.com/s",
+                              "shows": "stops"}}
+    monkeypatch.setattr(sweep, "load", lambda: (
+        {"c": {"products": ["live", "gone", "past"]}},
+        {"live": {}, "gone": ended, "past": passed},
+        {"live": undated, "gone": undated, "past": undated},
+        {}, {"c": "published"},
+    ))
+    [row] = survey()
+    assert (row["products"], row["ended"], row["done"]) == (2, 1, 0)
+    assert set(row["states"]) == {"live", "past"}
 
 
 def test_pending_categories_sort_worst_coverage_first_and_finished_ones_last():

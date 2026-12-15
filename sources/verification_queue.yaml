@@ -437,6 +437,16 @@ held:
         and evalplus/mbppplus, which are not declared. Settling it needs those two datasets declared (update-product)
         so the dataset route reads them, after which the band is compared again.
       since: '2026-10-07'
+  ezkl:
+    adoption:
+      because: The record's note counts the Python package, its GPU build and the JavaScript engine on npm
+        (@ezkljs/engine, which the product declares), but the scheduled reconciliation's route reads PyPI ezkl
+        alone (6,251 over 30 days in the 2026-12-14 snapshot, level 1). The same snapshot holds @ezkljs/engine
+        at 4,920 on npm (5,074 for the month to 2026-12-12), and the two sum to 11,171, which is level 2. A
+        precise count from a partial channel is undercoverage (R-2026-10-16-a), so the route's level cannot
+        date the axis. Settled by an update-product pass that reads every channel the record sums and re-bands
+        the axis, after which a route summing the same channels can date it.
+      since: '2026-12-14'
   faiss:
     capability:
       because: "The capability text asserts that Faiss has no persistence service, filtering layer or serving surface, but Faiss ships index serialization and ID-selector filtered search, and no source states a search method for the negative. Settling it needs wording limited to what the README and faiss.ai show, or a cited search."
@@ -481,22 +491,28 @@ held:
   github-copilot:
     openness:
       because: >-
-        github.com/features/copilot, the only page that established closed source and no self-hosting, was
-        re-read on 2026-12-12 through the fetch-sources workflow. It lists pricing plans but says nothing about
-        a source release or self-hosting, and the terms page names only the governing agreements. The
-        MIT-licensed Copilot Chat extension, noted on github-copilot, bears on this product's source component
-        too. Settling it needs a first-party statement on the source and self-hosting, and a reading of whether
-        the open extension changes the source component.
+        Cited first-party sources settle both the closed source, under R-2026-12-13-h, and the proprietary
+        license. What blocks a date is self-hosting, which no cited source establishes. GitHub documents that
+        Copilot CLI, whose engine runs Copilot's agent sessions, can be configured to work with GitHub
+        Enterprise Server in disconnected or air-gapped environments, without connecting to GitHub's cloud
+        platforms or requiring a Copilot license, once an administrator configures a model provider for the
+        instance. The Copilot SDK, which runs the same engine, can also be used without GitHub authentication
+        with the user's own API keys for supported model providers. Whether either makes this product
+        self-hostable is the open question.
       since: '2026-09-29'
   github-copilot-ide:
     openness:
-      because: github.com/features/copilot returned 403 after 6 attempts and is the only page that establishes
-        closed source and no self-host; the terms page fetched instead names only the governing agreements.
-        Settle by re-fetching the Copilot product page or a GitHub page that states no source release or
-        self-hosted build exists. Re-fetched 2026-12-12 through the fetch-sources workflow, the product page
-        lists pricing plans but states nothing about a source release or self-hosting, so it still does not
-        settle the axis; the MIT-licensed Copilot Chat extension noted on github-copilot bears on this
-        product's source component too.
+      because: >-
+        Source is partial under R-2026-12-13-g: the MIT VS Code extension implements inline suggestions, next
+        edit suggestions, inline chat and chat. Its older Local agent harness is deprecated and hidden unless
+        experimental settings turn it on, and agent sessions default to the Copilot harness, which runs on the
+        engine behind the proprietary Copilot CLI. GitHub's terms name the agreements that govern Copilot, which
+        settles the license. What blocks a date is self-hosting, which no cited source establishes. Two
+        questions decide it: whether this record covers Copilot CLI, which GitHub documents running against
+        GitHub Enterprise Server in air-gapped environments with a model provider the administrator configures
+        and no Copilot license, while Copilot Chat is not integrated into GitHub Enterprise Server; and whether
+        the MIT extension can run against a user-run model through VS Code's bring-your-own-key or
+        language-model support, without GitHub sign-in or the Copilot service.
       since: '2026-09-29'
   google-cloud-run:
     adoption:
@@ -1139,14 +1155,6 @@ held:
         PDF URL tried returned 404. Components schematics, datasheets, retail, form_factor, and the closed-toolchain
         license claim have no establishing source in this run.'
       since: '2026-09-29'
-  nvidia-run-ai:
-    adoption:
-      because: The initial level was set on 2026-12-12 from a hand-read GitHub star count for the newly
-        declared dsx-ai-factory/run-ai repository, which sets a level but earns no date. The axis waits for
-        the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the
-        axis and releases this hold.
-      since: '2026-12-12'
-      settled_by: scheduled_reconciliation
   nxp-imx-8m-plus:
     adoption:
       because: The recorded band (level 4, broad, reported_traction) rests on one partner's availability
@@ -1317,24 +1325,37 @@ held:
       settled_by: scheduled_reconciliation
   patronus-evaluation-platform:
     openness:
-      because: docs.patronus.ai answers 401 and raw.githubusercontent.com returns 404 for patronus-py, so
-        neither the repository license nor the platform's deployment terms can be read. PyPI lists the SDK
-        as MIT and the pricing page lists an Enterprise on-prem / dedicated VPC option, either of which
-        may change the recorded reading. Settled by a fetchable patronus-py LICENSE and README and a first-party
-        deployment page.
+      because: >-
+        The service has ended: docs.patronus.ai says the evaluation platform is retired and no longer
+        offered, with its evaluation API, SDKs and evaluators, and the record declares the ending
+        (end_of_life.ended, confirmed 2026-12-13). The axis keeps the closed reading taken from that notice
+        and the organization's public repositories on 2026-12-13, as it stood. Routine re-verification does
+        not reach an ended product, so the axis is not dated.
       since: '2026-09-29'
+      settled_by: product_ended
     capability:
-      because: The docs site that carries the recorded evaluator, experiment, monitoring and SDK claims
-        answers 401; only Lynx, GLIDER and Percival are re-established from the homepage and Percival page.
-        Settled by a fetchable docs feature page or llms.txt.
+      because: >-
+        The service has ended (end_of_life.ended, confirmed 2026-12-13): the docs site carries the retirement
+        notice and lists public research (FinanceBench and the GLIDER and Lynx papers) as still available, and
+        it marks the evaluators, Percival and the SDKs the band describes as retired. The feature-matrix band
+        stands as it was last read, on 2026-08-13, and there is nothing left to re-read it against.
       since: '2026-09-29'
+      settled_by: product_ended
     adoption:
-      because: github.com and api.github.com returned 403 after six attempts, so the SDK star-count citations could
-        not be re-fetched. A later fetch of both, or a direct star count from a reachable route, would settle it.
-        The homepage and pricing page also changed (pricing now redirects to /contact, and the homepage no longer
-        contains the previously cited contributor count), so those extracts need re-reading when the GitHub sources
-        are reachable.
+      because: >-
+        The service has ended (end_of_life.ended, confirmed 2026-12-13). The axis has no level, because
+        nothing published counts the hosted platform's users, and an ended service has no usage left to
+        measure, so the axis stands as it is.
       since: '2026-11-16'
+      settled_by: product_ended
+  pedagogy-benchmark:
+    adoption:
+      because: The initial level was set on 2026-12-15 from a hand-read count of Hugging Face downloads of
+        AI-for-Education/pedagogy-benchmark and AI-for-Education/pedagogy-benchmark-core300-human-reviewed, which sets a
+        level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level.
+        That run's re-dating PR dates the axis and releases this hold.
+      since: '2026-12-15'
+      settled_by: scheduled_reconciliation
   perplexica:
     adoption:
       because: Not a re-band. The record bands on a download count no bridged route reads, so the reconciliation
@@ -1381,12 +1402,6 @@ held:
         Predibase's own documentation is possible, so the capability value cannot be re-confirmed.
         The prior fetch failures say nothing about whether the feature claims are true.
       since: '2026-09-28'
-    openness:
-      because: The archived docs capture (web.archive.org, 2026-01-07) reset the connection on every attempt and docs.predibase.com
-        returns 403, so the SaaS-or-VPC and closed-platform dimensions (core-platform, runs-on) have no source fetched
-        today. Fetching that capture or another primary Predibase deployment page would settle it; the PyPI JSON,
-        sdist and LoRAX LICENSE fetched fine and showed nothing contradicting the recorded values.
-      since: '2026-11-16'
   privatemode:
     adoption:
       because: 'The GitHub repository no longer routes the band: R-2026-10-08-p keeps reported traction and declares
@@ -1686,6 +1701,15 @@ held:
         measures the same level. That run's re-dating PR dates the axis and releases this hold.
       since: '2026-11-12'
       settled_by: scheduled_reconciliation
+  supermemory:
+    adoption:
+      because: The record sums monthly downloads of the supermemory SDKs on npm and PyPI (820,440 and 153,138 when
+        it was set), but the scheduled reconciliation has no npm observation for it and its route reads PyPI
+        alone (229,879 over 30 days in the 2026-12-14 snapshot, level 3). npm alone counted 1,100,094 downloads
+        for the month to 2026-12-12, which is level 4 by itself. A precise count from a partial channel is
+        undercoverage (R-2026-10-16-a), so the route's level cannot date the axis. Settled by collecting the npm
+        channel and an update-product pass that re-bands the axis on both channels.
+      since: '2026-12-14'
   surfsense:
     capability:
       because: SurfSense 2.0 is a rebuild as an offline desktop app; the fresh README lists no connectors,
@@ -1827,13 +1851,6 @@ held:
         bears on the recorded self-host value. Whether a vendor-run VPC deployment counts as self-hosting
         is a curation call; the score stays 1 either way.
       since: '2026-09-29'
-  x-vla:
-    adoption:
-      because: The initial level was set on 2026-11-12 from a hand-read count of Hugging Face downloads of the six declared X-VLA checkpoints,
-        which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures
-        the same level. That run's re-dating PR dates the axis and releases this hold.
-      since: '2026-11-12'
-      settled_by: scheduled_reconciliation
   xinference:
     adoption:
       because: Promoted from the registry on 2026-11-12. The level combines a lifetime average of Docker Hub pulls of
@@ -1841,6 +1858,22 @@ held:
         measured channel, so a scheduled reconciliation reads PyPI alone and cannot reproduce the level. Settled by
         a person re-reading both channels, or by a countable Docker channel on the platform.
       since: '2026-11-12'
+  xlm-roberta:
+    adoption:
+      because: The initial level was set on 2026-12-11 from a hand-read count of Hugging Face downloads of the four
+        declared XLM-RoBERTa checkpoints, which sets a level but earns no date. The axis waits for the first scheduled
+        reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold.
+      since: '2026-12-11'
+      settled_by: scheduled_reconciliation
+    openness:
+      because: 'CC-100, the web-crawl corpus XLM-RoBERTa trained on, can be rebuilt from 2018 Common Crawl snapshots with
+        the per-document index and dl_cc_100.py that Meta published, and statmt hosts a rebuilt copy, but under
+        R-2026-11-13-d two elements are undocumented in what was read: no compilation license or other grant covers
+        the corpus (statmt makes "no claims of intellectual property" and the Hub card reads `license: unknown`), and
+        nothing records how publisher opt-outs were handled in the collection. That is missing evidence, not a
+        restriction, so the data value stays recorded as components-listed and the axis stays undated. Settled by a
+        documented grant over CC-100 and opt-out documentation, or a ruling on the corpus.'
+      since: '2026-12-11'
   xtuner:
     adoption:
       because: Adoption is dated only where it agrees with the live adoption reconciliation, which returned 403

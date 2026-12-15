@@ -1,63 +1,112 @@
 product: open-connector
 openness:
-  score: 5
-  class: open_source
+  score: 2
+  class: source_available
+  governing_release: open-connector-1.11.0
   components:
     license:
-    - name: Apache-2.0
-      detail: OSI
+    - name: OpenConnector-License
+      detail: Apache-2.0 plus a bar on offering it to third parties as a hosted connector service without
+        a commercial license from OOMOL, not OSI-approved, v1.11.0, the parts contributed under Apache-2.0
+        keep that license, but the release as a whole still carries the bar
     source:
       value: public
-      detail: the gateway, its catalogue and its credential handling
+      detail: the gateway, its catalog and its credential handling
     self-host:
       value: 'yes'
-      detail: docker compose, Helm, Fly.io or a single binary
+      detail: docker compose, Helm, Fly.io or a single binary, commercial use included
     core-gated:
       value: ungated
-      detail: nothing withheld from the published tree
+      detail: nothing withheld from the published tree, the restriction is in the license rather than the
+        build
     context:
       service:
         value: optional
         detail: the vendor also runs a hosted tier
+      prior-release:
+        value: Apache-2.0
+        detail: releases up to and including v1.9.4 stay under the unmodified license, which does not govern
+          the current release
   confidence: high
-  note: Apache-2.0 covers the gateway itself, unusual for this category since the hosted alternatives are
-    typically closed and do not publish the part that holds credentials. The README documents a separate
-    hosted offering without holding back any part of the published platform, so the core is ungated.
-  raw: license:Apache-2.0(OSI);source:public(the gateway, its catalogue and its credential handling);self-host:yes(docker
-    compose, Helm, Fly.io or a single binary);service:optional(the vendor also runs a hosted tier);core-gated:ungated(nothing
-    withheld from the published tree)
-  last_verified: '2026-09-17'
+  note: The current release ships under the OpenConnector License, Apache-2.0 with one added condition.
+    Anyone may use, modify and self-host the gateway, commercially and inside their own products, but offering
+    it to third parties as a hosted connector service requires a commercial license from OOMOL. Because
+    that use is reserved to the vendor, the code is published and readable without being free to run for
+    every purpose. Releases up to and including v1.9.4 remain under the unmodified Apache-2.0.
+  raw: license:OpenConnector-License(Apache-2.0 plus a bar on offering it to third parties as a hosted connector
+    service without a commercial license from OOMOL, not OSI-approved, v1.11.0, the parts contributed under
+    Apache-2.0 keep that license, but the release as a whole still carries the bar);source:public(the gateway,
+    its catalog and its credential handling);self-host:yes(docker compose, Helm, Fly.io or a single binary,
+    commercial use included);core-gated:ungated(nothing withheld from the published tree, the restriction
+    is in the license rather than the build);service:optional(the vendor also runs a hosted tier);prior-release:Apache-2.0(releases
+    up to and including v1.9.4 stay under the unmodified license, which does not govern the current release)
+  last_verified: '2026-12-13'
   sources:
-  - url: https://raw.githubusercontent.com/oomol-lab/open-connector/main/LICENSE.txt
-    shows: 'The LICENSE.txt body: the verbatim Apache License 2.0 text. Note the path - the repository has
-      no file named `LICENSE`, and a citation of that name returns 404.'
-    accessed: '2026-09-17'
+  - url: https://raw.githubusercontent.com/oomol-lab/open-connector/v1.11.0/LICENSE.txt
+    shows: The OpenConnector License, "a modified version of the Apache License 2.0". Commercial use is
+      allowed, "including running it within your own organization", but "you may not provide OpenConnector,
+      or a modified version of it, to third parties as a hosted or managed service whose primary value is
+      OpenConnector's functionality" without OOMOL's written authorization. "OpenConnector releases up to
+      and including v1.9.4 were published under the unmodified Apache License 2.0 and remain available under
+      it."
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    content_sha256: bff0662e71e2eb066441a8ba4a2e92a2e6555e796b939f76c95455eb9d089377
     establishes:
     - license
-  - url: https://api.github.com/repos/oomol-lab/open-connector
-    shows: 'Repository metadata: spdx_id Apache-2.0, 5,794 stars, not archived, not a fork, last pushed 2026-09-17,
-      description "Open-source auth gateway connecting 1500+ SaaS providers to AI agents through SDK, CLI,
-      MCP, HTTP, and OpenAPI."'
-    accessed: '2026-09-17'
+  - url: https://raw.githubusercontent.com/oomol-lab/open-connector/v1.11.0/NOTICE.md
+    shows: 'The notice: "OpenConnector versions released after v1.9.4 are licensed under the OpenConnector
+      License, a modified version of the Apache License 2.0 with additional conditions, except where otherwise
+      noted." It adds: "Portions of this repository were contributed under the Apache License 2.0. Those
+      portions remain subject to that license, whose full text is in" LICENSE-APACHE-2.0.txt.'
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 837568b83c01bec41d7e7446c40717bc3c7d7c194bebdfbc6a04297805c17928
+    content_sha256: 8a60ea6dbb0457d4c6da41a6115ec6d8e303727bb24b4cbaa88d0a9bca6d6bea
     establishes:
-    - source
-  - url: https://raw.githubusercontent.com/oomol-lab/open-connector/main/README.md
-    shows: 'The README''s deployment table names the hosted offering as a separate product and says exactly
-      what it adds, which is what the `ungated` acceptance standard asks for: hosted gives "Managed OAuth and
-      hosted runtime, ready to use. No deployment or OAuth app setup", self-hosted is "Run locally or on your
-      own infrastructure with Docker or Node.js. You manage storage and OAuth apps." The gateway, its catalogue
-      and its credential handling are in the published tree either way; what the hosted tier supplies is OAuth
-      client registrations, not code.'
-    accessed: '2026-09-17'
+    - license
+  - url: https://raw.githubusercontent.com/oomol-lab/open-connector/v1.9.4/LICENSE.txt
+    shows: The verbatim Apache License 2.0 text, "Version 2.0, January 2004", as it stood at the v1.9.4
+      tag.
+    accessed: '2026-12-13'
     http_status: 200
-    content_sha256: 51975a342b647726a614483ae568d7c112f3408565a839ef3fd6f05b5b358a53
+    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+  - url: https://raw.githubusercontent.com/oomol-lab/open-connector/v1.11.0/README.md
+    shows: 'The README''s License Scope: "You may use, modify, and self-host OpenConnector for any purpose,
+      including commercial use and embedding it in your own products. The one added condition is that providing
+      OpenConnector to third parties as a hosted connector service requires a commercial license from OOMOL."
+      Its deployment table names the hosted tier as a separate offering, "Managed OAuth and hosted runtime,
+      ready to use", beside "Run locally or on your own infrastructure with Docker or Node.js. You manage
+      storage and OAuth apps."'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 3edcef0d6b70a9a56b7d1394779336884806037c758f8a4d806012d58525d2ff
     establishes:
+    - license
     - source
+    - self-host
     - core-gated
+  - url: https://api.github.com/repos/oomol-lab/open-connector/git/trees/v1.11.0?recursive=1
+    shows: 'The recursive tree at the v1.11.0 tag, not truncated: no `ee/`, `enterprise/`, `commercial/`
+      or `proprietary/` path, and `LICENSE.txt`, `LICENSE-APACHE-2.0.txt` and `NOTICE.md` at the top level
+      beside `src/`, `web/`, `deploy/` and `docker/`.'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 0d676a24b7d86c6f05f4479e59388034707797c815cfe38ec6588fc5ea77c232
+    establishes:
+    - core-gated
+  - url: https://api.github.com/repos/oomol-lab/open-connector
+    shows: 'Repository record: visibility public, not archived, not a fork, spdx_id NOASSERTION.'
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: b69b19cc8d3d54a0b91dd1716d7d0e1481254631aebbea5942f9970b5df5ddcb
+    establishes:
+    - source
+  - url: https://api.github.com/repos/oomol-lab/open-connector/releases/latest
+    shows: The latest release is tag v1.11.0, published 2026-11-27, not a prerelease, with prebuilt binaries
+      for Linux, macOS and Windows.
+    accessed: '2026-12-13'
+    http_status: 200
+    content_sha256: 77ea83a603b80dd1e3fb121c6d8a2ee8495569c89f5bd60e4aece0b6726b3c6b
 adoption:
   level: 2
   reach: 1K-10K stars
@@ -67,13 +116,13 @@ adoption:
     is not a sign of disuse: the README distributes the runtime primarily as a GHCR Docker image and lists
     npm only as an embeddable option. Container registries publish no download count this map can read,
     leaving GitHub stars as the only usable signal.'
-  last_verified: '2026-12-06'
+  last_verified: '2026-12-13'
   derived_from:
-    observation_snapshot_id: bc519953531451098f1f38056db85be0603fbb405670f38a7c34c6995dd0961e
-    source_run_id: 7939de22-6432-497e-b529-457042f9aa38
+    observation_snapshot_id: 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864
+    source_run_id: d9929f4a-cbf7-4005-9283-cdd46be227e2
     route_id: github.stargazers_count
     measured_level: 2
-    measurement_as_of: '2026-12-06'
+    measurement_as_of: '2026-12-13'
   sources:
   - url: https://api.github.com/repos/oomol-lab/open-connector
     shows: 'Repository metadata for oomol-lab/open-connector: 5,794 stargazers.'
