@@ -254,8 +254,13 @@ a seven-day window and derives what was already applied from `sources/`.
    the daily schedule costs nothing until then, and setting it back to anything else stops it.
 2. Dispatch the workflow once by hand and confirm it exits cleanly with nothing to apply.
 
-The workflow needs no new credential. It reads the table with `OSO_API_KEY` and opens the pull
-request with `GH_FETCH_TOKEN`, as `reverify` does, so CI runs on it.
+The workflow needs no new credential. It reads the table with `OSO_API_KEY`, and pushes the branch
+and opens or updates the pull request with `GH_FETCH_TOKEN`, so CI runs on it. Both matter because
+the branch is force-pushed into a pull request that is often already open: a push by
+`github-actions[bot]` to an open pull request leaves its CI waiting for approval, with no checks
+shown. The checkout keeps no credential, so the token is present only in the step that pushes. If
+`GH_FETCH_TOKEN` cannot push, the step falls back to the workflow token and logs a warning, and
+CI on that run's push waits for a person to approve it.
 
 ## Running it by hand
 
