@@ -36,14 +36,23 @@ scoring_recipe:
     \ SKUs are distributed, so the most restrictive DISTRIBUTED SKU still governs flux and stable-audio.\n\nCAPABILITY,\
     \ MODELS: ONE READING, WITHIN A MODALITY. No single quantity orders image, video, 3D and audio together: the\
     \ public arenas are separate per modality and an Elo in one is not commensurable with an Elo in another. Each\
-    \ model is read on its modality's board by its best-placed SKU across all of its releases, closed ones included,\
-    \ because capability combines as the max across a tier's releases (score.schema.json, `governing_release`) while\
-    \ openness follows the current release: image on the Artificial Analysis Text to Image Arena overall board (163\
-    \ entries); video on the Artificial Analysis Text to Video Arena without-audio board (86 entries, the wider\
+    \ model is read on its modality's board by its best-placed SKU inside the product boundary its openness reads,\
+    \ taking the best of that boundary's releases, since capability combines as the max across a tier's releases\
+    \ (score.schema.json, `governing_release`). An API-only SKU of a release whose other SKUs are distributed is\
+    \ outside that boundary for capability as it is for openness: FLUX.2 [pro], [flex] and [max], FLUX 3 Image\
+    \ beside the downloadable FLUX 3 Image Klein, and Stable Audio 3 Large. flux is scored on its downloadable\
+    \ weights only, so the API-only FLUX 3.1 Image is outside it as well. A closed current release that governs\
+    \ a product's openness, as Qwen-Image 3.0 governs qwen-image's, is inside the boundary and is read beside the\
+    \ downloadable releases the product declares, and a closed product is read on the models it serves. This\
+    \ follows the maintainer's ruling of 2026-12-15 on #1229; until then each model was read by its best-placed\
+    \ SKU across all of its releases, closed ones included. Boards: image on the Artificial Analysis Text to Image\
+    \ Arena overall board (AA-Image-T2I v2.1, 87 entries as served 2026-12-15); video on the Artificial Analysis\
+    \ Text to Video Arena without-audio board (86 entries, the wider\
     \ of its two boards); music on AA-Music-Instrumental v1.1 (19 entries); 3D on the 3D Arena image-to-3D render\
     \ board (24 entries), the only live 3D arena, vote-driven and undated, which the seed feared would be too thin\
     \ and which instead lists every 3D product promoted here but one. All read 2026-09-26; the second tranche's\
-    \ five models re-read the same boards on 2026-09-27.\n  5  inside the overall top three of its modality's board,\
+    \ five models re-read the same boards on 2026-09-27, and the image and music boards were re-read on\
+    \ 2026-12-15.\n  5  inside the overall top three of its modality's board,\
     \ closed models included.\n  4  not top three, but the highest-placed open-weights entry on the board, or a\
     \ closed entry placed above every open-weights entry.\n  3  in the upper half of the board overall.\n  2  on\
     \ the board, in its lower half.\n  1  released, with no entry on its modality's board (portrait animation and\
@@ -54,8 +63,9 @@ scoring_recipe:
     \ 1, at 7 of 29 (24%) each, under the one-third review trigger. The second tranche (2026-09-27) added triposr\
     \ at 2 (20th of 24 on the 3D render board) and four models at 1: open-sora and stable-video-diffusion, which\
     \ neither video board lists, latentsync, a lip-sync model beside liveportrait, and mmaudio, a video-to-audio\
-    \ model the music board does not rank. Two readings to know: Midjourney's current V8 models had no arena entry,\
-    \ so it is read on V7; and a board position is a snapshot of a vote-driven ranking, which the next refresh re-reads\
+    \ model the music board does not rank. Two readings to know: Midjourney was read on V7 while its V8 models had\
+    \ no arena entry, and with neither on the image board as served 2026-12-15 it reads at 1; and a board position\
+    \ is a snapshot of a vote-driven ranking, which the next refresh re-reads\
     \ rather than trusts.\n\nCAPABILITY, SOFTWARE: the breadth of what it can drive, as capabilities it has or has\
     \ not.\n  5  runs image, video, audio and 3D generation models and composes them in one workflow graph.\n  4\
     \  runs three of those modalities.\n  3  runs two modalities (in practice image and video).\n  2  runs several\
