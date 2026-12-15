@@ -87,31 +87,40 @@ capability:
   basis: feature_matrix
   basis_detail: simulation throughput and fidelity
   value: GPU-parallel robot learning on a multi-backend framework (Newton, OVRTX, OVPhysX and Isaac Sim)
-    with cameras, LIDAR and contact sensors; 30+ ready-to-train environments for RSL RL, SKRL, RL Games
-    and Stable Baselines, multi-agent RL.
+    with RTX-based cameras, LIDAR and contact sensors; 30+ ready-to-train environments for RSL RL, SKRL,
+    RL Games and Stable Baselines, multi-agent RL; sim-to-sim policy transfer between PhysX and Newton,
+    validated on Franka lift, G1 and ANYmal-D.
   confidence: medium
   note: 'Isaac Lab combines everything the other simulators here offer in part: parallel environments on the GPU,
     rendered cameras, LIDAR and contact sensors, a large set of ready-to-train tasks for common robots, and a second
     physics engine for checking a policy before it goes to hardware.'
-  last_verified: '2026-09-27'
+  last_verified: '2026-12-15'
   sources:
   - url: https://raw.githubusercontent.com/isaac-sim/IsaacLab/main/README.md
-    shows: 'README: "a GPU-accelerated, open-source framework designed to unify and simplify robotics research workflows,
-      such as reinforcement learning, imitation learning, and motion planning"; "more than 30 environments, which
-      can be trained with popular reinforcement learning frameworks such as RSL RL, SKRL, RL Games, or Stable Baselines";
-      sensors "cameras, LIDAR, or contact sensors".'
-    accessed: '2026-09-27'
+    shows: 'README: "such as reinforcement learning, imitation learning, and post-training"; "a multi-backend
+      framework supporting physics and rendering through Newton, OVRTX, OVPhysX" and Isaac Sim; "RTX-based
+      cameras, LIDAR, or contact sensors"; "more than 30 environments, which can be trained with popular
+      reinforcement learning frameworks such as RSL RL, SKRL, RL Games, or Stable Baselines"; "We also support
+      multi-agent reinforcement learning".'
+    accessed: '2026-12-15'
     http_status: 200
-    content_sha256: fa7bc112d6d65a4e156f444281e0b18579575ddddb8aa9c9e11d89b194ed45c5
+    content_sha256: 686e18aad89628b180eac4d3a229726400f91e7334042ffcafd921da2b4276f7
   - url: https://raw.githubusercontent.com/isaac-sim/IsaacSim/main/README.md
     shows: 'Isaac Sim README: "high-fidelity, GPU-accelerated physics engines to simulate accurate dynamics and
       support multi-sensor RTX rendering at scale".'
-    accessed: '2026-09-27'
+    accessed: '2026-12-15'
     http_status: 200
     content_sha256: 13b6ce1cc0b151ea4d2b4d670a4455e00e23dbadbad7ef801852f0f568c879e4
-  - url: https://raw.githubusercontent.com/isaac-sim/IsaacLab/main/docs/source/experimental-features/newton-physics-integration/index.rst
-    shows: 'Newton integration docs: available on the develop branch as part of Isaac Lab 3.0 Beta, focused on the
-      MuJoCo-Warp solver, with a limited set of locomotion examples.'
-    accessed: '2026-09-27'
+  - url: https://raw.githubusercontent.com/isaac-sim/IsaacLab/main/docs/source/concepts/physics-backends/newton.rst
+    shows: 'Newton backend page: "Newton is a Warp-native backend that can run without Isaac Sim. Its Isaac
+      Lab integration supports multiple solver families."; MJWarp is "the primary validated solver path".'
+    accessed: '2026-12-15'
     http_status: 200
-    content_sha256: 8abe809489407c75f3eb187e444fd87d4fbf345a89a98289981966d55ce527b7
+    content_sha256: e7addd762498f46cd7d688ee078deee0314f14b811189a80972897b3bf617a8d
+  - url: https://raw.githubusercontent.com/isaac-sim/IsaacLab/main/docs/source/how-to/transfer_policies_between_physx_and_newton.rst
+    shows: 'Transfer guide: "This guide covers both PhysX-trained policies deployed in Newton and Newton-trained
+      policies deployed in PhysX."; "The following tasks have been validated for cross-backend transfer":
+      "Isaac-Lift-Franka", "Isaac-Velocity-Rough-G1" and "Isaac-Velocity-Rough-AnymalD".'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: b54b4166aac49f4f22f2edc77af659b4feed916078766286f04b62fdcc5eeb6e
