@@ -93,46 +93,47 @@ adoption:
     http_status: 200
     content_sha256: 32ecfed076898e4b5b24ddabff987ca2ac4d73335bf28838d279813dbe3080b0
 capability:
-  score: 3
+  score: 2
   basis: benchmark
   basis_detail: self-reported seed-tts eval results for ZONOS2; Zonos v0.1 on the Artificial Analysis TTS leaderboard
-  value: ZONOS2, the current release, is not on the Artificial Analysis TTS leaderboard; Zyphra's announcement
-    reports its seed-tts eval and ZTTS1-Eval results in charts. The superseded Zonos-v0.1 ranks 92nd of
-    110, where the board fixes its Elo scale at 1000.
+  value: ZONOS2, the current release, is not on the Artificial Analysis TTS leaderboard. Its technical report's
+    ZTTS1-Eval tables set it beside Fish S2 Pro, Cartesia Sonic 3.5 and ElevenLabs V3, rated voices it does
+    not beat on both word error rate and speaker similarity. The superseded Zonos-v0.1 ranks 92nd of 110,
+    where the board fixes its Elo scale at 1000.
   confidence: low
-  note: The new ZONOS2 has no listener rating yet, so it is placed on its own results on the shared Seed-TTS
-    test set, level with CosyVoice. Its predecessor sits in the lower part of the arena, and a rating for
-    ZONOS2 would replace this reading.
-  relative_to: cosyvoice
+  note: The new ZONOS2 has no listener rating yet, and in its own report it does not outscore the rated
+    voices it is compared with on both intelligibility and speaker similarity, so it sits level with Kokoro.
+    Its predecessor sits in the lower part of the arena.
+  relative_to: kokoro
   relation: at
   comparison:
-    last_attested: '2026-12-15'
+    last_attested: '2026-12-16'
     sources:
-    - url: https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/raw/main/README.md
-      shows: 'Fun-CosyVoice3 card: a zero-shot results table with columns "test-zh<br>CER (%) ↓", "test-en<br>WER
-        (%) ↓" and "test-zh<br>Speaker Similarity (%) ↑" on the Seed-TTS evaluation sets.'
-      accessed: '2026-12-15'
-      http_status: 200
-      content_sha256: d4ec0fe1342b60a424ce1cd8971c670d26be38068a96148bcb6a1b8a334c3088
     - url: https://artificialanalysis.ai/text-to-speech/leaderboard
-      shows: No open-weights CosyVoice row among the 110; the board files two hosted Alibaba models, "Qwen-Audio-3.1-TTS-Plus"
-        and "Qwen-Audio-3.0-TTS-Plus", under its "/text-to-speech/model-families/cosyvoice-tts" page, both
-        flagged not open weights.
-      accessed: '2026-12-15'
+      shows: Row 70 is "Kokoro 82M v1.0" at an Elo of 1060, "95% interval 1050 to 1070", flagged open weights;
+        "There are 20 open weights models out of 110 total."
+      accessed: '2026-12-16'
       http_status: 200
-      content_sha256: 8b62aa88380eb0819cb8785d0d70bb77ca4672d731c933d98cb449fb3244fbe2
-  last_verified: '2026-12-15'
+      content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
+  last_verified: '2026-12-16'
   sources:
   - url: https://artificialanalysis.ai/text-to-speech/leaderboard
     shows: Row 92 is "Zonos-v0.1" (creator Zyphra), flagged open weights, its Elo "Fixed at 1000 as the
       reference point for this board's Elo scale."; no ZONOS2 row. "There are 20 open weights models out
       of 110 total."
-    accessed: '2026-12-15'
+    accessed: '2026-12-16'
     http_status: 200
-    content_sha256: 8b62aa88380eb0819cb8785d0d70bb77ca4672d731c933d98cb449fb3244fbe2
+    content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
   - url: https://www.zyphra.com/our-work/zonos2
     shows: 'Announcement: "competitive with leading open-source TTS models on widely used open benchmarks
       such as" "seed-tts eval".'
-    accessed: '2026-12-15'
+    accessed: '2026-12-16'
     http_status: 200
-    content_sha256: a5070f8530b48e89c924c03cb495590dc812902d2f7202a45a69835bdee24373
+    content_sha256: a24a2b0ded3e771df5e9192c22637e503d1b401fed20be914af3ec7d79120c3e
+  - url: https://arxiv.org/html/2606.24320
+    shows: 'Technical report, Table III: "ZTTS1-Eval Clean zero-shot results across WER, MSR-UTMOS and speaker
+      similarity", with rows for ZONOS2 8B, "Fish S2 Pro", "Cartesia Sonic 3.5" and "Eleven Labs V3"; Fish
+      S2 Pro averages 4.87 WER and 79.0 similarity against 5.58 and 76.4 for ZONOS2 Quality Mode.'
+    accessed: '2026-12-16'
+    http_status: 200
+    content_sha256: 21692523252213cca7031da55d4391e2e314fd0aadd382598a337287559ec4ae

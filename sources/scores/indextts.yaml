@@ -107,38 +107,39 @@ adoption:
     http_status: 200
     content_sha256: e68e962109f41e122066b7b6948f802a71364832aad98ed65ebd6128f18be6ca
 capability:
-  score: 3
+  score: 2
   basis: benchmark
   basis_detail: self-reported CV3-Eval zero-shot WER and speaker similarity
-  value: IndexTTS is not on the Artificial Analysis TTS leaderboard. The README reports zero-shot cloning on CV3-Eval in Chinese,
-    English, Spanish and Japanese (Arabic on an in-house set), where IndexTTS2.5-RL averages 6.00 WER and 73.63 speaker similarity
-    beside CosyVoice 3, OmniVoice, VoxCPM2 and Fish Audio S2 Pro.
+  value: IndexTTS is not on the Artificial Analysis TTS leaderboard. The README reports zero-shot cloning
+    on CV3-Eval in Chinese, English, Spanish and Japanese (Arabic on an in-house set), where IndexTTS2.5-RL
+    averages 6.00 WER and 73.63 speaker similarity against 5.94 and 64.49 for Fish Audio S2 Pro.
   confidence: low
-  note: IndexTTS has no listener rating yet, so it is placed on its own results on the public CV3-Eval test set, where its
-    figures sit close to CosyVoice 3, OmniVoice and VoxCPM2.
-  relative_to: cosyvoice
+  note: IndexTTS has no listener rating. Beside Fish Audio S2 Pro, which listeners rate above Kokoro, it
+    leads on speaker similarity but not on word error rate in the README's zero-shot cloning test, so it
+    sits level with Kokoro.
+  relative_to: kokoro
   relation: at
   comparison:
-    last_attested: '2026-11-12'
+    last_attested: '2026-12-16'
     sources:
-    - url: https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/raw/main/README.md
-      shows: 'Fun-CosyVoice3 card: a zero-shot results table with columns "test-zh<br>CER (%)", "test-en<br>WER (%)" and speaker
-        similarity on the Seed-TTS evaluation sets; CosyVoice has no entry on the 104-row Artificial Analysis TTS leaderboard
-        read the same day, so it is still an unrated synthesizer placed on its own shared-test-set results.'
-      accessed: '2026-11-12'
+    - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+      shows: Row 70 is "Kokoro 82M v1.0" at an Elo of 1060, "95% interval 1050 to 1070", flagged open weights;
+        "There are 20 open weights models out of 110 total." The board has no IndexTTS row.
+      accessed: '2026-12-16'
       http_status: 200
-      content_sha256: d4ec0fe1342b60a424ce1cd8971c670d26be38068a96148bcb6a1b8a334c3088
-  last_verified: '2026-11-12'
+      content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
+  last_verified: '2026-12-16'
   sources:
   - url: https://raw.githubusercontent.com/index-tts/index-tts/HEAD/README.md
-    shows: 'README "Table 1: Zero-shot TTS on CV3-Eval (Arabic uses an in-house test set)": rows for VoxCPM2, OmniVoice, Moss-TTS
-      1.5, CosyVoice3-0.5B, CosyVoice3-1.5B, FireRedTTS-2, Fish Audio S2 Pro, Qwen3-TTS, IndexTTS2.5 (Avg 6.75 / 73.18) and
-      IndexTTS2.5-RL (Avg 6.00 / 73.63).'
-    accessed: '2026-11-12'
+    shows: 'README "Table 1: Zero-shot TTS on CV3-Eval" (Arabic uses an in-house test set): Fish Audio S2
+      Pro averages 5.94 WER and 64.49 similarity, IndexTTS2.5-RL 6.00 and 73.63; in "Table 2: Cross-lingual
+      TTS on CV3-Eval" IndexTTS2.5-RL averages 6.17 and 70.20 against 8.39 and 58.25.'
+    accessed: '2026-12-16'
     http_status: 200
     content_sha256: 70a238e697b1c59fa98b56c2275d70c5dd8aa7dc9bcf7c9cea649206ab7843ce
   - url: https://artificialanalysis.ai/text-to-speech/leaderboard
-    shows: The 104-row leaderboard has no IndexTTS entry.
-    accessed: '2026-11-12'
+    shows: Row 50 is "Fish Audio S2 Pro" at an Elo of 1101, "95% interval 1090 to 1112"; no IndexTTS row.
+      "There are 20 open weights models out of 110 total."
+    accessed: '2026-12-16'
     http_status: 200
-    content_sha256: d6850775d138e7333206ce45f87e6e3b69db171d663fb2f97d9241e6a44e754a
+    content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
