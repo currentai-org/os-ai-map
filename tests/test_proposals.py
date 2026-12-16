@@ -233,3 +233,95 @@ def test_long_lists_are_capped_and_point_at_the_report():
              "outcome": "rejected", "reason": "x", "evidence": []} for i in range(proposals.LIST_CAP + 5)]
     text = proposals.summary_markdown({"kind": "redate", "proposals": many, "products": []})
     assert "... and 5 more, in the run's report artifact" in text
+
+
+# ── Holding a reviewed branch ────────────────────────────────────────────────────────────
+# On 2026-12-16 the daily run rebuilt proposals/new-candidate from main and force-pushed it
+# over the review commits on #1224. The workflow now asks `review-commits` first, and holds the
+# branch when the answer is not empty.
+
+WORKFLOW = proposals.ROOT / ".github" / "workflows" / "proposals.yml"
+BRIDGE_DOC = proposals.ROOT / "docs" / "operations" / "proposals-bridge.md"
+
+
+def _commit(subject="chore(proposals): apply new-candidate proposals 2026-12-16", parents=("a",),
+            author=proposals.BRIDGE_EMAIL, committer=proposals.BRIDGE_EMAIL):
+    return {"sha": "f" * 40, "parents": list(parents), "author_email": author,
+            "committer_email": committer, "subject": subject}
+
+
+def test_the_bridges_own_commit_is_not_review():
+    assert proposals.review_commits([_commit()], "new-candidate") == []
+    assert proposals.review_commits([], "new-candidate") == []
+
+
+@pytest.mark.parametrize("commit", [
+    _commit(subject="Review the 2026-12-16 additions: keep 16 of 27 new rows",
+            author="noreply@anthropic.com", committer="noreply@anthropic.com"),
+    _commit(subject="Merge main into proposals/new-candidate", parents=("a", "b"),
+            author="noreply@anthropic.com", committer="noreply@anthropic.com"),
+    _commit(committer="noreply@github.com"),           # the bridge's commit, rebased by a person
+    _commit(subject="chore(proposals): apply redate proposals 2026-12-16"),  # the other kind's
+    _commit(subject="chore(proposals): apply new-candidate proposals 2026-12-16 (edited)"),
+], ids=["review", "merge-of-main", "rebased", "other-kind", "edited-subject"])
+def test_any_other_commit_on_the_branch_is_review(commit):
+    assert proposals.review_commits([_commit(), commit], "new-candidate") == [commit]
+
+
+def _git(cwd, *args, email=proposals.BRIDGE_EMAIL):
+    import subprocess
+    env = {"GIT_AUTHOR_NAME": "n", "GIT_AUTHOR_EMAIL": email, "GIT_COMMITTER_NAME": "n",
+           "GIT_COMMITTER_EMAIL": email, "GIT_CONFIG_GLOBAL": "/dev/null",
+           "GIT_CONFIG_NOSYSTEM": "1", "PATH": __import__("os").environ["PATH"]}
+    subprocess.run(["git", *args], cwd=cwd, env=env, check=True, capture_output=True)
+
+
+def test_the_cli_reads_the_branch_with_git_and_prints_only_review_commits(tmp_path, capsys):
+    _git(tmp_path, "init", "-q", "-b", "main")
+    _git(tmp_path, "commit", "-q", "--allow-empty", "-m", "base", email="maintainer@example.org")
+    _git(tmp_path, "checkout", "-q", "-b", "proposals/new-candidate")
+    _git(tmp_path, "commit", "-q", "--allow-empty", "-m",
+         "chore(proposals): apply new-candidate proposals 2026-12-16")
+    args = ["review-commits", "--kind", "new-candidate", "--base", "main",
+            "--branch", "proposals/new-candidate"]
+    assert proposals.main(args, root=tmp_path) == 0
+    assert capsys.readouterr().out == ""
+
+    _git(tmp_path, "commit", "-q", "--allow-empty", "-m", "Drop two rows under the ledger",
+         email="reviewer@example.org")
+    assert proposals.main(args, root=tmp_path) == 0
+    [line] = capsys.readouterr().out.splitlines()
+    assert line.endswith("reviewer@example.org: Drop two rows under the ledger")
+
+
+def test_a_branch_that_cannot_be_read_stops_the_run_rather_than_reading_as_unreviewed(tmp_path):
+    import subprocess
+    _git(tmp_path, "init", "-q", "-b", "main")
+    _git(tmp_path, "commit", "-q", "--allow-empty", "-m", "base")
+    with pytest.raises(subprocess.CalledProcessError):
+        proposals.branch_commits("main", "origin/proposals/redate", cwd=tmp_path)
+
+
+def test_the_workflow_checks_for_review_before_it_replaces_or_closes_anything():
+    run = yaml.safe_load(WORKFLOW.read_text())["jobs"]["bridge"]["steps"][-1]["run"]
+    check = run.index("build.proposals review-commits")
+    assert run.index('git fetch --no-tags origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"') < check
+    for action in ("gh pr close", "git push --force", "gh pr edit", "gh pr create"):
+        assert check < run.index(action), action
+    # The commit the workflow makes is the one review_commits recognizes as the bridge's.
+    assert f'git config user.email "{proposals.BRIDGE_EMAIL}"' in run
+    assert 'git commit -m "chore(proposals): apply $KIND proposals $(date -u +%F)"' in run
+
+
+def test_the_supersede_label_is_the_one_the_runbook_documents():
+    step = yaml.safe_load(WORKFLOW.read_text())["jobs"]["bridge"]["steps"][-1]
+    label = step["env"]["SUPERSEDE_LABEL"]
+    assert label == proposals.SUPERSEDE_LABEL
+    assert f"`{label}`" in BRIDGE_DOC.read_text()
+    # Both kinds' pull request bodies tell the reviewer the same.
+    redate_body = proposals.summary_markdown({"kind": "redate", "proposals": [], "products": []})
+    candidate_body = proposals.candidates.summary_markdown({"kind": "new-candidate", "proposals": [],
+                                                            "rows": []})
+    for body in (redate_body, candidate_body):
+        assert f"carries the `{label}` label" in body
+    assert 'gh pr edit "$OPEN" --remove-label "$SUPERSEDE_LABEL"' in step["run"]

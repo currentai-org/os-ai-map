@@ -1,7 +1,8 @@
 # The proposals bridge (ruling R-2026-11-21-f). Reads the platform proposals table daily, applies
 # each kind with build/proposals.py, gates the result, and keeps one rolling pull request per kind,
-# labeled per ADR-004. A proposal is a request: the applier re-derives every change from its own
-# fetch, so nothing a producer wrote is copied into sources/. Only a person merges.
+# labeled per ADR-004, which it leaves alone once someone has pushed a review to it. A proposal is
+# a request: the applier re-derives every change from its own fetch, so nothing a producer wrote
+# is copied into sources/. Only a person merges.
 #
 # Two kinds: `redate` (freshness, build/proposals.py) moves a score's verified date when a re-read
 # confirms it; `new-candidate` (build/candidates.py) appends a registry row for an artifact the
@@ -75,10 +76,18 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_FETCH_TOKEN }}
           WORKFLOW_TOKEN: ${{ github.token }}
+          SUPERSEDE_LABEL: proposals-supersede
         # One branch per kind, rebuilt from main on every run, so the pull request always holds
         # today's reading and an unmerged one is replaced rather than stacked. A run that applies
         # nothing closes an open one: yesterday's re-dates that today's reading did not reproduce,
         # or whose proposals left the window, are not left mergeable.
+        #
+        # Except a reviewed one. When the open pull request's branch carries any commit the
+        # bridge did not make (a review's drops, ledger entries, renames, a merge of main), the
+        # run neither pushes, edits nor closes it, and today's batch waits: its proposals stay
+        # in the table and apply again on a later run, after the reviewed one merges. The
+        # SUPERSEDE_LABEL on the pull request is a person's say-so to replace it anyway. A branch
+        # that cannot be read stops the run rather than being taken for an unreviewed one.
         #
         # The ADR-004 review sheet is generated after the commit, because check_corpus_diff reads
         # the touched products from the committed diff, and a sheet that fails stops the run
@@ -87,6 +96,34 @@ jobs:
           KIND="${{ matrix.kind }}"
           BRANCH="proposals/$KIND"
           OPEN="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')"
+          SUPERSEDING=""
+          if [ -n "$OPEN" ]; then
+            git fetch --no-tags origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            REVIEW="$(uv run python -m build.proposals review-commits --kind "$KIND" \
+              --base origin/main --branch "origin/$BRANCH")"
+            if [ -n "$REVIEW" ]; then
+              LABELS="$(gh pr view "$OPEN" --json labels --jq '.labels[].name')"
+              if grep -qxF "$SUPERSEDE_LABEL" <<< "$LABELS"; then
+                SUPERSEDING=1
+                echo "::notice::Pull request #$OPEN carries review commits and the $SUPERSEDE_LABEL label, so today's run treats it as unreviewed."
+              else
+                if [ -n "$(git status --porcelain sources/)" ]; then
+                  TODAY="today's batch was not pushed; its proposals apply again on a run after #$OPEN merges, while they are inside the read window"
+                else
+                  TODAY="today's run applied nothing and left it open"
+                fi
+                echo "::notice::Held $BRANCH: pull request #$OPEN carries review commits, so $TODAY. Add the $SUPERSEDE_LABEL label to replace it instead."
+                printf '%s\n' "$REVIEW"
+                FIRST="$(git log --format=%ct "origin/main..origin/$BRANCH" | tail -n 1)"
+                DAYS=$(( ($(date -u +%s) - FIRST) / 86400 ))
+                if [ "$DAYS" -ge 5 ]; then
+                  W="${{ inputs.since_days || 7 }}"
+                  echo "::warning::The batch on #$OPEN was applied $DAYS days ago and is still under review. A proposal held behind it leaves the bridge's $W-day read window $W days after it was made; merge #$OPEN or add the $SUPERSEDE_LABEL label."
+                fi
+                exit 0
+              fi
+            fi
+          fi
           if [ -z "$(git status --porcelain sources/)" ]; then
             if [ -n "$OPEN" ]; then
               {
@@ -122,6 +159,10 @@ jobs:
           fi
           if [ -n "$OPEN" ]; then
             gh pr edit "$OPEN" --body-file pr-body.md
+            if [ -n "$SUPERSEDING" ]; then
+              # The label is a one-time say-so: a later review of this batch is held again.
+              gh pr edit "$OPEN" --remove-label "$SUPERSEDE_LABEL"
+            fi
             echo "Updated pull request #$OPEN."
           else
             gh pr create --head "$BRANCH" --title "chore(proposals): $KIND proposals from the platform" \
