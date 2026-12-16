@@ -60,28 +60,39 @@ openness:
     establishes:
     - code
 adoption:
-  level: 2
-  reach: 10K-100K
+  level: 1
+  reach: <10K
   signal_type: usage_volume
-  confidence: high
-  banded_quantity: trailing-30-day PyPI downloads of fairchem-core, the declared package that installs UMA and fetches its checkpoints
-  note: Adoption is measured from PyPI downloads of fairchem-core, the declared package that installs UMA
-    and fetches its checkpoints, because a package that is the documented way to obtain the weights takes
-    precedence over the Hub. The gated facebook/UMA Hub repository reports far fewer downloads, since manual
-    approval suppresses its count.
-  last_verified: '2026-12-11'
-  derived_from:
-    observation_snapshot_id: 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864
-    source_run_id: d9929f4a-cbf7-4005-9283-cdd46be227e2
-    route_id: pypi.downloads_30d
-    measured_level: 2
-    measurement_as_of: '2026-12-11'
+  confidence: medium
+  banded_quantity: trailing-30-day Hugging Face downloads of facebook/UMA, which count requests for its
+    config.json rather than the checkpoint files the fairchem loader fetches
+  note: Adoption is measured as Hugging Face downloads of the gated facebook/UMA repository. The Hub counts
+    requests for the repository's config file, which the fairchem loader does not fetch, so the figure understates
+    use. The fairchem-core package is not counted, because it also installs FAIR Chemistry's other models.
   sources:
   - url: https://huggingface.co/api/models/facebook/UMA
-    shows: 'downloads: 83; likes: 374; gated: manual — recorded so the superseded Hub signal stays visible.'
-    accessed: '2026-09-10'
+    shows: '"downloads":230 in the trailing 30 days; "gated":"manual"; siblings include config.json and
+      the checkpoints/uma-*.pt files.'
+    accessed: '2026-12-16'
     http_status: 200
-    content_sha256: 774114cf81953f1f4ec2928e48353f1ba2cbcabca2db6c9dd4fb970cb61ac207
+    content_sha256: 66db7f9d888c674d2dfa63f6b10ce45386d2f4b64089c038c03e3e3d24820e2b
+  - url: https://huggingface.co/docs/hub/models-download-stats
+    shows: '"By default, when no library is specified, the Hub uses config.json as the default query file."'
+    accessed: '2026-12-16'
+    http_status: 200
+    content_sha256: 6e984d8bec901547fde8d1cdcf76fc37d105bae55468371ef113ba08a2b9ab57
+  - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/packages/fairchem-core/src/fairchem/core/calculate/pretrained_models.json
+    shows: 'Fifteen pretrained models: six such as "uma-s-1p2p1" with "repo_id": "facebook/UMA", and nine
+      such as "esen-md-direct-all-omol" with "repo_id": "facebook/OMol25", "facebook/OC25" or "facebook/ODAC25".'
+    accessed: '2026-12-16'
+    http_status: 200
+    content_sha256: ada86d66fd97dc436705cc6d7c50ca577c3559d6a460827fbb9a75d092c924e7
+  - url: https://pypi.org/pypi/fairchem-core/json
+    shows: 'summary: "Machine learning models for chemistry and materials science by the FAIR Chemistry
+      team".'
+    accessed: '2026-12-16'
+    http_status: 200
+    content_sha256: a0893472fcc0f684388c1a71520241ab406a9550943d63c990925c0260d7797c
 capability:
   score: 3
   basis: feature_matrix
