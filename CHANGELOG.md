@@ -80,6 +80,12 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Adoption re-read on every channel each record sums: `x402` moved from 3 to 4 (PyPI plus npm)
+  and `whisper` from 4 to 5 (PyPI plus its two Hub checkpoints), both dated from the reading. Counts
+  not attributable to the product were dropped: `zephyr` no longer cites its training datasets
+  (level unchanged at 2), and `uma` no longer declares `fairchem-core`, which also serves FAIR
+  Chemistry's other models, so it reads the gated facebook/UMA repository and moved from 2 to 1
+  ([#1244](https://github.com/currentai-org/os-ai-map/pull/1244)).
 - The weekly adoption reconciliation no longer dates a band match below the top band whose route
   sums only some of the download channels the record sums, or a channel the snapshot never
   observed, and names every match it did not date, with the reason, in the run summary and the
