@@ -54,8 +54,12 @@ Axes no scheduled run can date keep the read-based path: a deliberate null (a se
 absence, re-confirmed by re-reading the page), the hand-authored instruments
 (`reported_traction`, `active_users`), which have no collector behind them, and an axis whose
 applicable route measures another instrument than the one recorded, which the reconciliation
-queues as a route disagreement rather than ever dating. Dating those by
-reading is what the guide prescribes, and refusing it would leave them undatable.
+queues as a route disagreement rather than ever dating. So does an axis whose record sums a
+download channel of another kind than its route's (PyPI and npm, say, on the PyPI route): below
+the top band the planner declines that match as undercoverage (R-2026-10-16-a), so no run will
+ever date it, and at the top band a run dates it only if the route's own channel reaches that
+band, which this check cannot see. Dating those by reading is what the guide prescribes, and
+refusing it would leave them undatable; a derived date on one is still accepted.
 
 The axes hand-dated before this rule are listed, slug and date, in
 `sources/allowlists/hand_dated_adoption.txt`. It is a draining list: a line names the exact date
@@ -113,6 +117,8 @@ from build.adoption_freshness import (
     DERIVATION_FIELD,
     DERIVED_AXIS,
     HAND_DATED_PATH,
+    cited_primary_channels,
+    coverage_problem,
     derivation_problems,
     hand_dated_allowlist,
     known_route_ids,
@@ -179,13 +185,16 @@ def machine_routed_adoption(scores: dict, categories: dict, root: Path | None = 
     The route is the one `build/adoption_measurements.select_route` resolves by precedence, the
     same selection the reconciliation and `build/axis_assessments.py` use. A hand-authored route
     (`reported_traction`, `active_users`) has no collector, a null band has nothing to measure,
-    and a route on another instrument than the recorded one never dates the axis, so none of
-    those is listed.
+    a route on another instrument than the recorded one never dates the axis, and a route that
+    cannot sum every download channel the record sums never dates it either, so none of those is
+    listed.
     """
     from build.adoption_measurements import all_routes, load_inputs, route_scopes, select_route
 
-    tables, _bands, _category_of, declared, *_ = load_inputs(root or ROOT)
-    routes, scopes = all_routes(tables), route_scopes(tables)
+    inputs = load_inputs(root or ROOT)
+    tables, declared = inputs.routing_tables, inputs.declared_artifacts
+    routes = all_routes(tables)
+    scopes = route_scopes(tables)
     owner = category_of(categories)
     out: dict[str, str] = {}
     for slug, score in scores.items():
@@ -198,8 +207,21 @@ def machine_routed_adoption(scores: dict, categories: dict, root: Path | None = 
         # Only a route on the recorded instrument can ever date the axis: a cross-instrument
         # match is a coincidence the reconciliation queues as a route disagreement, so holding
         # such an axis for a scheduled run would hold it for good.
-        if route and route["artifact_kind"] and route["instrument_type"] == block.get("signal_type"):
-            out[slug] = route["route_id"]
+        if not (route and route["artifact_kind"]
+                and route["instrument_type"] == block.get("signal_type")):
+            continue
+        # Nor can a run date a figure that sums a channel of another kind than the route's: the
+        # planner declines that match (R-2026-10-16-a), so the axis keeps the read-based path,
+        # as a cross-instrument one does. The planner's top-band exemption is not applied here.
+        # It holds only when the route actually measured the top band, and there is no
+        # observation here, only the recorded level: a top-band record whose route channel alone
+        # sits a band lower would stay machine-routed while every run declined it as a tier
+        # change, so nothing could ever date it. Such an axis takes either a run's date (when a
+        # run does measure the top band) or a hand date.
+        channels = cited_primary_channels(block, inputs.primary_artifacts.get(slug, ()))
+        if channels and coverage_problem(route, channels):
+            continue
+        out[slug] = route["route_id"]
     return out
 
 

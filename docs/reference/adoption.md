@@ -459,7 +459,9 @@ a pass applies them.
   count; where the route cannot yet sum what the product ships through, the curated band stands
   and is not moved down to match the route's present limit. `openclip` and `colpali` (a family
   under-declared) and `ag-ui` (PyPI and npm, where the route takes PyPI alone) are the cases
-  (R-2026-10-16-a). An `ag-ui` row on the tier-change queue is that limit showing, not a re-band.
+  (R-2026-10-16-a). An `ag-ui` row on the tier-change queue is that limit showing, not a re-band,
+  and the same limit decides who may date the axis
+  ([How an adoption date is earned](evidence-and-freshness.md#how-an-adoption-date-is-earned)).
 - **Family membership is an identity question, never a download threshold.** Declare every
   canonical first-party checkpoint of the scored family, in every format its publisher ships it
   in, however few downloads it draws today; a checkpoint left out because it was small is never
@@ -525,8 +527,9 @@ observation, never a score.** Only a person sets `level`, and only per
 What a measurement may write is the axis's DATE. Where the route re-measures the band a person
 recorded, `adoption.last_verified` takes the date of the observation behind that measurement;
 where it measures a different band, the product is queued for a person rather than re-scored, and
-its date does not move. `evidence-and-freshness.md`, under "How an adoption date is earned", owns
-that rule and `build/adoption_freshness.py` implements it.
+its date does not move, and a match on part of what the record sums is not an agreement.
+[How an adoption date is earned](evidence-and-freshness.md#how-an-adoption-date-is-earned) owns
+those rules and `build/adoption_freshness.py` implements them.
 
 ### Partial coverage abstains
 

@@ -12,12 +12,12 @@ version: 1
 held:
   a2ui:
     adoption:
-      because: The initial level was set on 2026-10-19 from a hand-read count of npm downloads of @a2ui/web_core
-        plus PyPI downloads of a2ui-agent-sdk, which sets a level but earns no date. The axis waits for the
-        first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and
-        releases this hold.
+      because: The initial level was set on 2026-10-19 from a hand-read count of npm downloads of @a2ui/web_core plus PyPI
+        downloads of a2ui-agent-sdk, which sets a level but earns no date. No scheduled reconciliation can date the
+        axis, because its route reads PyPI alone and a precise count from a partial channel is undercoverage
+        (R-2026-10-16-a). The axis takes the read-based path. An update-product pass that re-reads both counts and
+        finds the same level dates it and releases this hold.
       since: '2026-10-19'
-      settled_by: scheduled_reconciliation
   afrimgsm:
     adoption:
       because: The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of masakhane/afrimgsm,
@@ -444,8 +444,8 @@ held:
         alone (6,251 over 30 days in the 2026-12-14 snapshot, level 1). The same snapshot holds @ezkljs/engine
         at 4,920 on npm (5,074 for the month to 2026-12-12), and the two sum to 11,171, which is level 2. A
         precise count from a partial channel is undercoverage (R-2026-10-16-a), so the route's level cannot
-        date the axis. Settled by an update-product pass that reads every channel the record sums and re-bands
-        the axis, after which a route summing the same channels can date it.
+        date the axis. Settled by an update-product pass that reads every channel the record sums, re-bands
+        the axis and dates it from that reading, since no route sums PyPI and npm together.
       since: '2026-12-14'
   faiss:
     capability:
@@ -842,11 +842,13 @@ held:
       since: '2026-09-29'
   lettucedetect:
     adoption:
-      because: Promoted from the registry on 2026-10-13. The level was read from hand-fetched download
-        counts, which set a level but earn no date. The axis waits for the first scheduled reconciliation
-        that measures the same level. That run's re-dating PR dates the axis and releases this hold.
+      because: Promoted from the registry on 2026-10-13. The level was read from hand-fetched download counts of the
+        lettucedetect package on PyPI and its four detector models on Hugging Face, which set a level but earn no
+        date. No scheduled reconciliation can date the axis, because its route reads PyPI alone and a precise count
+        from a partial channel is undercoverage (R-2026-10-16-a). The axis takes the read-based path. An
+        update-product pass that re-reads every count the record sums and finds the same level dates it and releases
+        this hold.
       since: '2026-10-13'
-      settled_by: scheduled_reconciliation
   lightly:
     adoption:
       because: The initial level was set on 2026-11-12 from a hand-read count of PyPI downloads of
@@ -1388,11 +1390,12 @@ held:
       settled_by: scheduled_reconciliation
   pocket-tts:
     adoption:
-      because: The initial level was set on 2026-11-12 from a hand-read count of Hugging Face downloads of the Pocket TTS checkpoints, which sets a level but earns
-        no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's
-        re-dating PR dates the axis and releases this hold.
+      because: The initial level was set on 2026-11-12 from a hand-read count of Hugging Face downloads of the Pocket TTS
+        checkpoints, which sets a level but earns no date. No scheduled reconciliation can date the axis, because its
+        route reads the pocket-tts package on PyPI, which the record leaves out, and not the checkpoints the record
+        sums. The axis takes the read-based path. An update-product pass that re-reads the checkpoint counts and finds
+        the same level dates it and releases this hold.
       since: '2026-11-12'
-      settled_by: scheduled_reconciliation
   predibase:
     capability:
       because: >-
@@ -1843,6 +1846,18 @@ held:
         GitHub API, which this environment cannot fetch, and the README now says 200+ supported LMMs. Settling
         it needs the counts re-read from a fetchable source and the value and note brought into line.
       since: '2026-10-07'
+  whisper:
+    adoption:
+      because: The record's sources cite the openai-whisper figure on PyPI and a Hugging Face listing of the
+        openai/whisper checkpoints, two of which the product declares, but the scheduled reconciliation's route
+        reads PyPI alone, and the 2026-12-11 date rested on that one channel.
+        Read on 2026-12-15, openai-whisper drew 7,869,336 PyPI downloads over the last month, and
+        openai/whisper-large-v3-turbo and openai/whisper-large-v3 drew 4,422,702 and 3,171,462 on the Hub over the
+        trailing 30 days. The three sum to 15,463,500, which is level 5 against the recorded 4. A precise count
+        from a partial channel is undercoverage (R-2026-10-16-a), so the route's level cannot date the axis.
+        Settled by an update-product pass that reads every channel the record sums, re-bands the axis and dates
+        it from that reading, since no route sums PyPI and the Hub together.
+      since: '2026-12-15'
   windsurf:
     openness:
       because: >-
@@ -1851,6 +1866,17 @@ held:
         bears on the recorded self-host value. Whether a vendor-run VPC deployment counts as self-hosting
         is a curation call; the score stays 1 either way.
       since: '2026-09-29'
+  x402:
+    adoption:
+      because: The record's sources cite the x402 figure on PyPI and the @x402/core figure on npm, both declared
+        channels, but the scheduled reconciliation's route reads PyPI alone, and the 2026-12-11 date rested on that
+        one channel. Read on 2026-12-15, @x402/core drew 3,060,696 npm downloads from 2026-11-15 to 2026-12-14,
+        which is level 4 by itself, and x402 drew 335,076 PyPI downloads over the last month; the two sum to
+        3,395,772, level 4 against the recorded 3. A precise count from a partial channel is undercoverage
+        (R-2026-10-16-a), so the route's level cannot date the axis. Settled by an update-product pass that reads
+        every channel the record sums, re-bands the axis and dates it from that reading, since no route sums PyPI
+        and npm together.
+      since: '2026-12-15'
   xinference:
     adoption:
       because: Promoted from the registry on 2026-11-12. The level combines a lifetime average of Docker Hub pulls of
@@ -2109,11 +2135,12 @@ held:
       since: '2026-11-16'
   zep:
     adoption:
-      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of zep-cloud plus
-        npm downloads of @getzep/zep-cloud, which sets a level but earns no date. The axis waits for the first scheduled
-        reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold.
+      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of zep-cloud plus npm
+        downloads of @getzep/zep-cloud, which sets a level but earns no date. No scheduled reconciliation can date the
+        axis, because its route reads PyPI alone and a precise count from a partial channel is undercoverage
+        (R-2026-10-16-a). The axis takes the read-based path. An update-product pass that re-reads both counts and
+        finds the same level dates it and releases this hold.
       since: '2026-11-20'
-      settled_by: scheduled_reconciliation
   hindsight:
     adoption:
       because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of hindsight-api-slim,
@@ -2124,19 +2151,20 @@ held:
   memos:
     adoption:
       because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of MemoryOS plus npm
-        downloads of @memtensor/memos-local-plugin, which sets a level but earns no date. The axis waits for the first
-        scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases
-        this hold.
+        downloads of @memtensor/memos-local-plugin, which sets a level but earns no date. No scheduled reconciliation
+        can date the axis, because its route reads PyPI alone and a precise count from a partial channel is
+        undercoverage (R-2026-10-16-a). The axis takes the read-based path. An update-product pass that re-reads both
+        counts and finds the same level dates it and releases this hold.
       since: '2026-11-20'
-      settled_by: scheduled_reconciliation
   memvid:
     adoption:
-      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of memvid-sdk plus
-        npm downloads of @memvid/sdk plus npm downloads of memvid-cli plus crates.io downloads of memvid-core, which
-        sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same
-        level. That run's re-dating PR dates the axis and releases this hold.
+      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of memvid-sdk plus npm
+        downloads of @memvid/sdk plus npm downloads of memvid-cli plus crates.io downloads of memvid-core, which sets
+        a level but earns no date. No scheduled reconciliation can date the axis, because its route reads PyPI alone
+        and a precise count from a partial channel is undercoverage (R-2026-10-16-a). The axis takes the read-based
+        path. An update-product pass that re-reads all four counts and finds the same level dates it and releases this
+        hold.
       since: '2026-11-20'
-      settled_by: scheduled_reconciliation
   longmemory:
     adoption:
       because: The initial level was set on 2026-11-20 from a hand-read count of npm downloads of longmemory, which
@@ -2159,11 +2187,12 @@ held:
         when a maintainer tiers the license.
       since: '2026-11-20'
     adoption:
-      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of grantex plus npm
-        downloads of @grantex/sdk, which sets a level but earns no date. The axis waits for the first scheduled reconciliation
-        that measures the same level. That run's re-dating PR dates the axis and releases this hold.
+      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of grantex plus npm downloads
+        of @grantex/sdk, which sets a level but earns no date. No scheduled reconciliation can date the axis, because
+        its route reads PyPI alone and a precise count from a partial channel is undercoverage (R-2026-10-16-a). The
+        axis takes the read-based path. An update-product pass that re-reads both counts and finds the same level
+        dates it and releases this hold.
       since: '2026-11-20'
-      settled_by: scheduled_reconciliation
   wimse-ai-identity-management:
     openness:
       because: 'The same IETF Trust Legal Provisions question as identity-assertion-authz-grant: no tier names them,

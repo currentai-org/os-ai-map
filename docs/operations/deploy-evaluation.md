@@ -184,7 +184,9 @@ Publishing the tables is the maintainer's half. The repository half runs on its 
 `.github/workflows/adoption-reconciliation.yml`, Monday 05:00 UTC, builds the reconciliation from
 a live read, dates every adoption axis whose route re-measured the recorded band, and writes the
 disagreements to the run summary as the tier-change queue. It opens one PR per run when a date
-moved, and exits quietly with the queue in the summary when none did.
+moved, and exits quietly with the queue in the summary when none did. The summary and the PR both
+list every match the run did not date with its reason, such as a hold, a stored date newer than
+the observation, or a route that does not sum every download channel the record sums.
 
 It runs behind the observations it reads. `observations` sweeps Sunday 03:30 UTC, so the Monday
 slot reads a table the chain recomputed the day before.
