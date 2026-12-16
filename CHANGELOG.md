@@ -18,6 +18,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- IndicCOPA, IndicQA, IndicSentiment and IndicXParaphrase in Language-specific evaluation sets, each
+  linked to IndicXTREME by `lineage.part_of` (R-2026-11-18-e). The category's capability gap no longer
+  fires, because IndicQA, open and at band 4, is now its best fully open product
+  ([#1101](https://github.com/currentai-org/os-ai-map/pull/1101)).
 - The Pedagogy Benchmark, Fab AI Foundation's teacher-exam questions on pedagogical knowledge with a
   human-reviewed Krio and Tanzanian Kiswahili subset, in Benchmark / eval datasets; and tail rows for the
   AfriLang AI Index and Lanfrica (Data hubs & catalogs) and Karya's ELR-1000 (Language-specific datasets)
