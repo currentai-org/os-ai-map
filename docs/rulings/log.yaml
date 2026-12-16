@@ -5518,3 +5518,95 @@ rulings:
       docs/reference/gap-analysis.md, docs/reference/evidence-and-freshness.md,
       docs/schemas/product.schema.json]
     applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1213"]
+
+  - id: R-2026-12-15-a
+    date: 2026-12-15
+    by: ccerv1
+    venue: pr-review
+    refs: ["#1147", R-2026-12-07-b]
+    question: >-
+      #1147 back-fills R-2026-12-07-b, the historical ruling on how the weekly adoption
+      reconciliation treats a disagreement. Its draft carried an escalation clause that the
+      2026-12-07 session record does not show. Does the clause stay in the historical entry?
+    ruling: >-
+      Remove the escalation clause from the historical ruling unless the session record confirms
+      it. Consider it prospectively instead.
+    reasoning: >-
+      A back-filled ruling records what was decided at the time. A rule nobody decided then is a
+      new question, and it is asked as one.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1147"]
+
+  - id: R-2026-12-15-b
+    date: 2026-12-15
+    by: ccerv1
+    venue: pr-review
+    refs: [language_specific_eval_sets, indicqa, indicxparaphrase, "#1101"]
+    question: >-
+      #1101 adds the IndicXTREME member rows, and with them language_specific_eval_sets closes its
+      capability gap, so its gaps move from capability and adoption to adoption alone. A stage move
+      needs the maintainer's stage-move label. Is the gap closure approved?
+    ruling: >-
+      Approve the gap closure and the stage-move label once the evidence and the merge conflict are
+      resolved.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1101"]
+
+  - id: R-2026-12-15-c
+    date: 2026-12-15
+    by: ccerv1
+    venue: pr-review
+    refs: [spellbreaker, finetuning_code, "#1224"]
+    question: >-
+      The 2026-12-15 tail batch proposed Spellbreaker, a tool whose purpose is removing refusal
+      behavior from model weights, as a finetuning_code candidate. Is narrow refusal-removal
+      tooling general-purpose fine-tuning infrastructure?
+    ruling: >-
+      Drop Spellbreaker. Its narrow purpose does not warrant inclusion as general-purpose
+      fine-tuning infrastructure.
+    status: in-force
+    executor: agent
+    lands_in: [sources/resolution_ledger.yaml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1224"]
+
+  - id: R-2026-12-15-d
+    date: 2026-12-15
+    by: ccerv1
+    venue: pr-review
+    refs: [flux, media_generation, "#1229", "#753"]
+    question: >-
+      #1229 banded flux's capability on FLUX releases that ship only through the API, while its
+      openness reads the downloadable checkpoints. Which product boundary does flux's capability
+      read, and is FLUX 3 Image Klein inside it?
+    ruling: >-
+      Score FLUX on downloadable artifacts only. Add FLUX 3 Image Klein after verifying its
+      availability and assign band 3. Openness and capability should describe the same product
+      boundary.
+    reasoning: >-
+      An axis that reads a different product than its neighbors makes the row say two things at
+      once.
+    status: in-force
+    executor: agent
+    lands_in: [sources/categories/media_generation.yaml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1229"]
+
+  - id: R-2026-12-15-e
+    date: 2026-12-15
+    by: ccerv1
+    venue: pr-review
+    refs: [kokoro, speech_audio, "#1215"]
+    question: >-
+      #1215 re-reads the speech arena, where Kokoro now ranks in the lower half, and ten speech
+      products are placed relative to Kokoro. Does Kokoro move to band 2, do its dependents move
+      with it, and does the recipe's band edge change to keep them where they are?
+    ruling: >-
+      Move Kokoro to band 2. Reassess its ten dependent relationships individually rather than
+      automatically lowering their scores. Do not change the rubric opportunistically.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1215"]
