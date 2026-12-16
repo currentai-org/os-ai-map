@@ -3421,3 +3421,82 @@ resolutions:
   decided_on: '2026-12-15'
   note: '"A pipeline for uncensoring language models" by removing refusals (README). The maintainer ruled on 2026-12-15
     that its narrow purpose does not warrant inclusion as general-purpose fine-tuning infrastructure.'
+- repo: deepseek-ai/engram
+  verdict: existing_product
+  relation: product_equivalence
+  resolves_to: deepseek
+  note: DeepSeek's reference implementation of the Engram conditional-memory module from its paper. It
+    ships no weights of its own, and the work belongs to the DeepSeek model line rather than a base model
+    of its own.
+  decided_in: '#1224'
+  decided_on: '2026-12-16'
+- repo: miaai-lab/deepseek-v4.1-flash-1214-2x-dgx-sparks
+  verdict: existing_product
+  relation: product_equivalence
+  resolves_to: deepseek
+  note: A recipe for serving an EXL3 quantization of deepseek-ai/DeepSeek-V4.1-Flash-1214 on two DGX Sparks
+    through a patched TensorFold build. A serving setup for a repack does not make a new product.
+  decided_in: '#1224'
+  decided_on: '2026-12-16'
+- artifact:
+    kind: huggingface_model
+    id: 0xsero/deepseek-v4.1-flash-1214-obliterated
+  verdict: excluded_boundary
+  boundary: adapters-and-derivative-checkpoints
+  note: A refusal-direction ablated release of deepseek-ai/DeepSeek-V4.1-Flash-1214 (tags abliterated,
+    base_model:quantized).
+  decided_in: '#1224'
+  decided_on: '2026-12-16'
+- repo: agentscope-ai/qwenpaw-data
+  verdict: excluded_boundary
+  boundary: domain-applications
+  note: '"An agentic data system built for enterprise data analysis" (README): an analytics application,
+    not agent infrastructure.'
+  decided_in: '#1224'
+  decided_on: '2026-12-16'
+- repo: lymvista/deskdive
+  verdict: excluded_boundary
+  boundary: gui-and-device-automation
+  note: A desktop agent that captures the screen and clicks, "an open-source alternative to OpenAI Skydive"
+    (README).
+  decided_in: '#1224'
+  decided_on: '2026-12-16'
+- repo: eschatialabs/localdive
+  verdict: excluded_boundary
+  boundary: gui-and-device-automation
+  note: '"The fully local, free and open source alternative to OpenAI Skydive" (README); its Do mode clicks,
+    types and opens apps.'
+  decided_in: '#1224'
+  decided_on: '2026-12-16'
+- repo: tianyucodings/nanoskydive
+  verdict: excluded_boundary
+  boundary: gui-and-device-automation
+  note: A small clone of OpenAI Skydive in which a vision model watching the screen clicks, types and
+    navigates (README).
+  decided_in: '#1224'
+  decided_on: '2026-12-16'
+- repo: saadkamal/opensky
+  verdict: excluded_boundary
+  boundary: gui-and-device-automation
+  note: '"A free AI desktop agent" that opens apps, clicks, scrolls and types across windows (README).'
+  decided_in: '#1224'
+  decided_on: '2026-12-16'
+- repo: juggler-ai/juggler
+  verdict: excluded_boundary
+  boundary: coding-agent-developer-tooling
+  note: '"A visual workbench for AI coding agents" (README) in front of Claude Code, Codex and other providers.'
+  decided_in: '#1224'
+  decided_on: '2026-12-16'
+- repo: kunchenguid/gnhf
+  verdict: excluded_boundary
+  boundary: coding-agent-developer-tooling
+  note: A loop that keeps coding agents committing work on a branch overnight (README).
+  decided_in: '#1224'
+  decided_on: '2026-12-16'
+- repo: openai/openai-go
+  verdict: unresolved
+  note: OpenAI's Go client library for its REST API. It is neither a chat UI nor an API gateway, so ui_api
+    does not fit, and the map has no category or product for vendor API client libraries. Left for a person
+    to place.
+  decided_in: '#1224'
+  decided_on: '2026-12-16'
