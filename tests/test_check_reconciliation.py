@@ -7,7 +7,8 @@ fetch with an older success behind it, a fetch that finished after the bound run
 evidence captured before the read it vouches for. Each must turn a measured row into
 `source_unavailable` and leave the unmeasured rows alone. The one positive case is a bound read of
 a scheduled materialization plus a fresh scheduled fetch, and it is the only one that yields
-`agree` and `override_required`.
+`agree` and `override_required`. An `override_required` row is a recorded disagreement, which
+AD-5 queues for a person and never blocks; only the integrity condition `source_unavailable` does.
 
 The CLI half pins report-first: the gate exits 0 whatever it would block, and exits 2 only when it
 could not read its input.
@@ -108,8 +109,55 @@ def test_a_bound_scheduled_read_with_fresh_fetches_is_current():
         "no-obs": "unmeasured",
         "abstains": "abstained",
     }
+    assert report.blocked() == []
+    assert [j.product_slug for j in report.review()] == ["cross", "disagrees"]
+
+
+# --- a disagreement is reported, an integrity failure blocks (AD-5, §4.4) ----------
+
+_DISAGREES = [_row("disagrees", recorded=2, measured=4, delta=2)]
+
+
+def test_a_disagreement_alone_does_not_block_the_release():
+    """A fresh, bound, same-instrument disagreement is queued for a person, not a blocker."""
+    report = _evaluate(rows=_DISAGREES)
+    [row] = report.judgements
+    assert (row.status, row.disposition) == ("override_required", "review")
+    assert "not a release blocker" in row.explanation
+    assert report.blocked() == []
+    assert [j.product_slug for j in report.review()] == ["disagrees"]
+    assert "would block    0 row(s)" in gate.render(report)
+    doc = gate.as_json(report)
+    assert doc["would_block"] == []
+    assert [r["status"] for r in doc["review"]] == ["override_required"]
+
+
+@pytest.mark.parametrize("binding, runs, rows", [
+    pytest.param({**BOUND, "run_trigger_type": "MANUAL"}, FRESH_RUNS, _DISAGREES,
+                 id="manual-materialization"),
+    pytest.param({**BOUND, "run_status": "FAILED"}, FRESH_RUNS, _DISAGREES,
+                 id="failed-materialization"),
+    pytest.param({**BOUND, "materialized_at": "2026-09-15T03:40:00Z"}, FRESH_RUNS, _DISAGREES,
+                 id="stale-materialization"),
+    pytest.param(af.BASELINE_BINDING, FRESH_RUNS, _DISAGREES, id="unbound-read"),
+    pytest.param(BOUND, [{**r, "captured_at": "2026-10-05T07:59:00+00:00"} for r in FRESH_RUNS],
+                 _DISAGREES, id="run-evidence-predates-read"),
+    pytest.param(BOUND, [], _DISAGREES, id="no-run-evidence"),
+    pytest.param(BOUND, [_run("pk-old", "signal_packages", finished="2026-09-18T02:00:00Z")],
+                 _DISAGREES, id="stale-fetch"),
+    pytest.param(BOUND, [_run("pk-bad", "signal_packages", status="FAILED")], _DISAGREES,
+                 id="failed-fetch"),
+    pytest.param(BOUND, [FRESH_RUNS[1]], _DISAGREES, id="missing-fetch"),
+    pytest.param(BOUND, FRESH_RUNS, [_row("disagrees", route="active_users", recorded=2,
+                                          measured=4, delta=2)], id="no-collector-dataset"),
+])
+def test_each_integrity_failure_still_blocks(binding, runs, rows):
+    """The same disagreement, without evidence a current run produced it, blocks."""
+    report = _evaluate(binding=binding, runs=runs, rows=rows)
+    [row] = report.judgements
+    assert (row.status, row.disposition) == ("source_unavailable", "block")
     assert [j.product_slug for j in report.blocked()] == ["disagrees"]
-    assert [j.product_slug for j in report.review()] == ["cross"]
+    assert len(gate.as_json(report)["would_block"]) == 1
 
 
 # --- an ended product (R-2026-12-14-a) ---------------------------------------------
@@ -310,7 +358,8 @@ def test_the_cli_reports_what_it_would_block_and_exits_zero(tmp_path, capsys):
     read, runs = _write_inputs(tmp_path, BOUND, FRESH_RUNS)
     assert gate.main(["--read", str(read), "--source-runs", str(runs)]) == 0
     out = capsys.readouterr().out
-    assert "would block    1 row(s)" in out
+    assert "would block    0 row(s)" in out
+    assert "for review     2 row(s)" in out
     assert "disagrees  override_required" in out
     assert "report-only" in out
 
