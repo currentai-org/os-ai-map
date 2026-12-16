@@ -95801,7 +95801,6 @@
         "name": "Emerging Alternatives"
       },
       "gaps": [
-        "capability",
         "adoption"
       ],
       "products": [
@@ -107051,6 +107050,1290 @@
             ]
           },
           "version_note": "Listed are the AI4Bharat-hosted task repositories; the IndicXNLI, MASSIVE and FLORES tasks belong to other publishers and are not counted here."
+        },
+        {
+          "slug": "indiccopa",
+          "product": "IndicCOPA",
+          "org_slug": "ai4bharat",
+          "org": "AI4Bharat",
+          "type": "dataset",
+          "languages": [
+            "asm",
+            "ben",
+            "eng",
+            "gom",
+            "guj",
+            "hin",
+            "kan",
+            "mai",
+            "mal",
+            "mar",
+            "nep",
+            "ori",
+            "pan",
+            "san",
+            "sat",
+            "snd",
+            "tam",
+            "tel",
+            "urd"
+          ],
+          "description": "IndicCOPA tests commonsense causal reasoning in 18 Indian languages. Each of its 500 questions gives a premise and asks which of two alternatives is its cause or effect. AI4Bharat had translators render the English COPA test set by hand, shuffling premises and choices before translation to avoid bias. It is one of the new test sets in the IndicXTREME benchmark and is published on its own on the Hub.",
+          "openness": {
+            "score": 4,
+            "class": "open",
+            "components": "license:cc-by-4.0(card metadata and API tag);access:public(ungated on the Hub);dataset_card:partial(card metadata names the languages and license, and every section of its body is an empty template; the IndicBERT README and the paper describe the set)",
+            "confidence": "medium",
+            "note": "IndicCOPA downloads without a gate, and its Hub metadata gives CC BY 4.0, while the IndicBERT README says the sets made for the benchmark are released under CC0; both readings permit open reuse. The card body is an unfilled template, so the set is described only in the README and the paper.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/ai4bharat/IndicCOPA",
+                "shows": "API JSON: \"gated\":false; cardData license [\"cc-by-4.0\"].",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "a01c5cfed061169f00b3d0066a3bf942a7c6fc9c8ad5a8eda8d5d76e452c0da4",
+                "establishes": [
+                  "availability",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicCOPA/raw/main/README.md",
+                "shows": "card metadata \"license:\" \"cc-by-4.0\" and \"pretty_name: IndicXCOPA\"; every body section reads \"[More Information Needed]\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "ee64a19d94167a3a34797419df777442ba05e470538f9c44c591c247e21e0332",
+                "establishes": [
+                  "documentation",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/AI4Bharat/IndicBERT/main/README.md",
+                "shows": "\"All the datasets created as part of this work will be released under a CC-0 license\"; the task list describes IndicCOPA and links its Hub repository",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "311e34d655f447993299b9f4f0e2b8d739b233b0abfd747439aaa02031f71816",
+                "establishes": [
+                  "documentation",
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "cc-by-4.0",
+                    "detail": "card metadata and API tag"
+                  }
+                ]
+              },
+              {
+                "key": "access",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "ungated on the Hub"
+                  }
+                ]
+              },
+              {
+                "key": "dataset_card",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "partial",
+                    "detail": "card metadata names the languages and license, and every section of its body is an empty template; the IndicBERT README and the paper describe the set"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 1,
+            "reach": "<1K",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads of IndicCOPA's own repository over the trailing month. IndicXTREME declares the same repository among its task repositories, so these downloads also count toward IndicXTREME's figure.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/ai4bharat/IndicCOPA",
+                "shows": "\"downloads\":878 for ai4bharat/IndicCOPA.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "a01c5cfed061169f00b3d0066a3bf942a7c6fc9c8ad5a8eda8d5d76e452c0da4"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "evaluation_depth",
+            "basis_detail": "depth ladder: corroborated median of per-language task bands, count-based and provisional",
+            "value": "Depth band 3 of 5, provisional and count-based: the median corroborated band over its target languages, 18 of 18 measured, across 1 task. Face value 3; best original band 3.",
+            "confidence": "medium",
+            "note": "In every language IndicCOPA targets, its one test has four hundred to sixteen hundred items, all translated by hand from the English COPA test set. An item count says how much a set can test, not how precisely it ranks models.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://arxiv.org/pdf/2212.05409",
+                "shows": "\"We manually translate the COPA (Roemmele et al., 2011) test set into 18 Indic languages to create IndicCOPA\"; \"The premise and the choices from the original dataset are randomized and assigned to translators to avoid any bias\"; Table 2: IndicCOPA, Reasoning, |Test| 500, Method HA, |Lang.| 18; Table 17 names its languages \"as bn gom gu hi kn mai ml mr ne or pa sa sat sd ta te ur\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "8557a53823518382dec3a2b9fbccfa8eafe5e7a3707e80b1fec6b0a1298b3437"
+              },
+              {
+                "url": "https://huggingface.co/api/datasets/ai4bharat/IndicCOPA",
+                "shows": "tags language:as, bn, en, gom, gu, hi, kn, mai, ml, mr, ne, or, pa, sa, sat, sd, ta, te and ur; one test file per language, \"data/test.as.jsonl\" to \"data/test.ur.jsonl\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "a01c5cfed061169f00b3d0066a3bf942a7c6fc9c8ad5a8eda8d5d76e452c0da4"
+              }
+            ],
+            "depth": {
+              "status": "provisional",
+              "unresolved_reason": null,
+              "unresolved_reason_text": null,
+              "face_value": "3",
+              "best_original": "3",
+              "task_count": 1,
+              "completeness": {
+                "measured": 18,
+                "targets": 18
+              },
+              "cap": {
+                "binds": false,
+                "languages": 0,
+                "detail": {}
+              },
+              "sensitivity": {
+                "unverified_as_independent": "3"
+              },
+              "per_language": {
+                "asm": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "ben": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "gom": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "guj": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "hin": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "kan": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "mai": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "mal": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "mar": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "nep": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "ori": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "pan": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "san": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "sat": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "snd": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "tam": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "tel": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                },
+                "urd": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indiccopa",
+                  "tasks": [
+                    "reasoning"
+                  ]
+                }
+              }
+            }
+          },
+          "overall_score": 2.4,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.4,
+          "mature": false,
+          "freshness": {
+            "date": "2026-11-18",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-11-18",
+                "reason": "The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of ai4bharat/IndicCOPA, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "lineage": {
+            "derived_from": [
+              "COPA"
+            ],
+            "part_of": [
+              "IndicXTREME"
+            ]
+          }
+        },
+        {
+          "slug": "indicqa",
+          "product": "IndicQA",
+          "org_slug": "ai4bharat",
+          "org": "AI4Bharat",
+          "type": "dataset",
+          "languages": [
+            "asm",
+            "ben",
+            "guj",
+            "hin",
+            "kan",
+            "mal",
+            "mar",
+            "ori",
+            "pan",
+            "tam",
+            "tel"
+          ],
+          "description": "IndicQA is a reading-comprehension test in 11 Indian languages. Annotators wrote questions in each language about Wikipedia paragraphs on Indian history, culture and public figures, and marked the answer span in the paragraph; some questions have no answer in the text. AI4Bharat created it for the IndicXTREME benchmark and publishes it on its own on the Hub.",
+          "openness": {
+            "score": 5,
+            "class": "open",
+            "components": "license:cc-by-4.0(card metadata and API tag);access:public(ungated on the Hub);dataset_card:present(card describes the task, fields and languages)",
+            "confidence": "medium",
+            "note": "IndicQA downloads without a gate, and its card describes the set and gives CC BY 4.0, while the IndicBERT README says the sets made for the benchmark are released under CC0; both readings permit open reuse.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/ai4bharat/IndicQA",
+                "shows": "API JSON: \"gated\":false; cardData license [\"cc-by-4.0\"].",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "d0117b9fba0c61298bd0b1a97e2a5da282b3f1352ea8e78a3a545107ab91c397",
+                "establishes": [
+                  "availability",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicQA/raw/main/README.md",
+                "shows": "card metadata \"license:\" \"cc-by-4.0\", \"annotations_creators:\" \"expert-generated\"; \"The Indic QA dataset is designed for question answering tasks, with a focus on Indic languages. It contains questions paired with corresponding contexts and answers.\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "384a9d2d2ef7e2a17dc6ed5665a486c7544e6ad586a45d766aefc634fefa2f3f",
+                "establishes": [
+                  "documentation",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/AI4Bharat/IndicBERT/main/README.md",
+                "shows": "\"All the datasets created as part of this work will be released under a CC-0 license\"; the task list describes IndicQA and links its Hub repository",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "311e34d655f447993299b9f4f0e2b8d739b233b0abfd747439aaa02031f71816",
+                "establishes": [
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "cc-by-4.0",
+                    "detail": "card metadata and API tag"
+                  }
+                ]
+              },
+              {
+                "key": "access",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "ungated on the Hub"
+                  }
+                ]
+              },
+              {
+                "key": "dataset_card",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "present",
+                    "detail": "card describes the task, fields and languages"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "1K-10K",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads of IndicQA's own repository over the trailing month. IndicXTREME declares the same repository among its task repositories, so these downloads also count toward IndicXTREME's figure.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/ai4bharat/IndicQA",
+                "shows": "\"downloads\":3043 for ai4bharat/IndicQA.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "d0117b9fba0c61298bd0b1a97e2a5da282b3f1352ea8e78a3a545107ab91c397"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "evaluation_depth",
+            "basis_detail": "depth ladder: corroborated median of per-language task bands, count-based and provisional",
+            "value": "Depth band 4 of 5, provisional and count-based: the median corroborated band over its target languages, 11 of 11 measured, across 1 task. Face value 4; best original band 4.",
+            "confidence": "medium",
+            "note": "In each of the eleven languages IndicQA targets, its one test has fifteen hundred to just over two thousand questions, which annotators wrote in that language, and seven of the eleven have sixteen hundred or more. An item count says how much a set can test, not how precisely it ranks models.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://arxiv.org/pdf/2212.05409",
+                "shows": "\"We introduce IndicQA, a manually curated cloze-style reading comprehension dataset that can be used for evaluating question-answering models in 11 Indic languages\"; \"The annotators are asked to create questions (in an Indic language)\"; Table 7, IndicQA questions per language: as 1789, bn 1763, gu 2017, hi 1547, kn 1517, ml 1589, mr 1604, or 1680, pa 1542, ta 1804, te 1734",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "8557a53823518382dec3a2b9fbccfa8eafe5e7a3707e80b1fec6b0a1298b3437"
+              },
+              {
+                "url": "https://huggingface.co/api/datasets/ai4bharat/IndicQA",
+                "shows": "tags language:pa, ta, te, as, bn, hi, or, ml, mr, kn and gu; one file per language, \"data/indicqa.as.json\" to \"data/indicqa.te.json\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "d0117b9fba0c61298bd0b1a97e2a5da282b3f1352ea8e78a3a545107ab91c397"
+              }
+            ],
+            "depth": {
+              "status": "provisional",
+              "unresolved_reason": null,
+              "unresolved_reason_text": null,
+              "face_value": "4",
+              "best_original": "4",
+              "task_count": 1,
+              "completeness": {
+                "measured": 11,
+                "targets": 11
+              },
+              "cap": {
+                "binds": false,
+                "languages": 0,
+                "detail": {}
+              },
+              "sensitivity": {
+                "unverified_as_independent": "4"
+              },
+              "per_language": {
+                "asm": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicqa",
+                  "tasks": [
+                    "reading_comprehension"
+                  ]
+                },
+                "ben": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicqa",
+                  "tasks": [
+                    "reading_comprehension"
+                  ]
+                },
+                "guj": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicqa",
+                  "tasks": [
+                    "reading_comprehension"
+                  ]
+                },
+                "hin": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicqa",
+                  "tasks": [
+                    "reading_comprehension"
+                  ]
+                },
+                "kan": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicqa",
+                  "tasks": [
+                    "reading_comprehension"
+                  ]
+                },
+                "mal": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicqa",
+                  "tasks": [
+                    "reading_comprehension"
+                  ]
+                },
+                "mar": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicqa",
+                  "tasks": [
+                    "reading_comprehension"
+                  ]
+                },
+                "ori": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicqa",
+                  "tasks": [
+                    "reading_comprehension"
+                  ]
+                },
+                "pan": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicqa",
+                  "tasks": [
+                    "reading_comprehension"
+                  ]
+                },
+                "tam": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicqa",
+                  "tasks": [
+                    "reading_comprehension"
+                  ]
+                },
+                "tel": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicqa",
+                  "tasks": [
+                    "reading_comprehension"
+                  ]
+                }
+              }
+            }
+          },
+          "overall_score": 3.4,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.4,
+          "mature": false,
+          "freshness": {
+            "date": "2026-11-18",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-11-18",
+                "reason": "The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of ai4bharat/IndicQA, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "lineage": {
+            "part_of": [
+              "IndicXTREME"
+            ]
+          }
+        },
+        {
+          "slug": "indicsentiment",
+          "product": "IndicSentiment",
+          "org_slug": "ai4bharat",
+          "org": "AI4Bharat",
+          "type": "dataset",
+          "languages": [
+            "asm",
+            "ben",
+            "brx",
+            "guj",
+            "hin",
+            "kan",
+            "mal",
+            "mar",
+            "ori",
+            "pan",
+            "tam",
+            "tel",
+            "urd"
+          ],
+          "description": "IndicSentiment tests sentiment classification of product reviews in 13 Indian languages. Annotators wrote reviews of real products in English, each discussing a chosen set of aspects so that the sentiment is not one-sided, and the reviews were then translated by hand into every language. It is one of the new test sets in the IndicXTREME benchmark and is published on its own on the Hub.",
+          "openness": {
+            "score": 2,
+            "class": "restricted",
+            "components": "license:not-clearly-stated-on-card(no license in the card or the Hub API metadata; the IndicBERT README says the sets made for the benchmark are released under CC0);access:public(ungated on the Hub);dataset_card:present(card describes the review fields, categories and labels)",
+            "confidence": "low",
+            "note": "The test set downloads without a gate and has a card, but neither the card nor the Hub metadata states a license. The IndicBERT README says the sets made for the benchmark are released under CC0, and the reading is held until the data itself carries a license.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/ai4bharat/IndicSentiment",
+                "shows": "API JSON: \"gated\":false; no license in cardData or tags.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "d08c3529d2c10497ce28709dedbb4b031807da2221c74e48f476c967710c460f",
+                "establishes": [
+                  "availability",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicSentiment/raw/main/README.md",
+                "shows": "\"The Indic Sentiment Analysis dataset contains reviews from various categories and sub-categories in multiple Indic languages\"; a field list ending \"INDIC REVIEW: The review text translated into various Indic languages.\"; no license",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "cb2a4719f4d8fe6d0b1d8edae442511f474e0455a2a9bedd48d83b0eab185a00",
+                "establishes": [
+                  "documentation",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/AI4Bharat/IndicBERT/main/README.md",
+                "shows": "\"All the datasets created as part of this work will be released under a CC-0 license\"; the task list describes IndicSentiment and links its Hub repository",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "311e34d655f447993299b9f4f0e2b8d739b233b0abfd747439aaa02031f71816",
+                "establishes": [
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "not-clearly-stated-on-card",
+                    "detail": "no license in the card or the Hub API metadata; the IndicBERT README says the sets made for the benchmark are released under CC0"
+                  }
+                ]
+              },
+              {
+                "key": "access",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "ungated on the Hub"
+                  }
+                ]
+              },
+              {
+                "key": "dataset_card",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "present",
+                    "detail": "card describes the review fields, categories and labels"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "1K-10K",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads of IndicSentiment's own repository over the trailing month. IndicXTREME declares the same repository among its task repositories, so these downloads also count toward IndicXTREME's figure.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/ai4bharat/IndicSentiment",
+                "shows": "\"downloads\":1290 for ai4bharat/IndicSentiment.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "d08c3529d2c10497ce28709dedbb4b031807da2221c74e48f476c967710c460f"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "evaluation_depth",
+            "basis_detail": "depth ladder: corroborated median of per-language task bands, count-based and provisional",
+            "value": "Depth band 3 of 5, provisional and count-based: the median corroborated band over its target languages, 13 of 13 measured, across 1 task. Face value 3; best original band 3.",
+            "confidence": "medium",
+            "note": "In every language IndicSentiment targets, its one test has four hundred to sixteen hundred reviews, written in English by annotators and translated by hand. An item count says how much a set can test, not how precisely it ranks models.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://arxiv.org/pdf/2212.05409",
+                "shows": "\"we ask annotators to create synthetic reviews for real products\"; \"All the reviews are first written in English and then manually translated to 13 Indic languages\"; Table 2: IndicSentiment, |Dev| 156, |Test| 1000, Method HA, |Lang.| 13; Table 15 names its languages \"as bd bn gu hi kn ml mr or pa ta te ur\", \"bd\" being the paper's code for Bodo (\"low-resource languages like bd and dg\")",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "8557a53823518382dec3a2b9fbccfa8eafe5e7a3707e80b1fec6b0a1298b3437"
+              },
+              {
+                "url": "https://huggingface.co/api/datasets/ai4bharat/IndicSentiment",
+                "shows": "one test file per language, \"data/test/as.json\", \"data/test/bd.json\", \"data/test/bn.json\", \"data/test/gu.json\", \"data/test/hi.json\", \"data/test/kn.json\", \"data/test/ml.json\", \"data/test/mr.json\", \"data/test/or.json\", \"data/test/pa.json\", \"data/test/ta.json\", \"data/test/te.json\" and \"data/test/ur.json\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "d08c3529d2c10497ce28709dedbb4b031807da2221c74e48f476c967710c460f"
+              }
+            ],
+            "depth": {
+              "status": "provisional",
+              "unresolved_reason": null,
+              "unresolved_reason_text": null,
+              "face_value": "3",
+              "best_original": "3",
+              "task_count": 1,
+              "completeness": {
+                "measured": 13,
+                "targets": 13
+              },
+              "cap": {
+                "binds": false,
+                "languages": 0,
+                "detail": {}
+              },
+              "sensitivity": {
+                "unverified_as_independent": "3"
+              },
+              "per_language": {
+                "asm": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "ben": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "brx": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "guj": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "hin": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "kan": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "mal": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "mar": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "ori": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "pan": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "tam": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "tel": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "urd": {
+                  "band": 3,
+                  "face_value": 3,
+                  "best_original": 3,
+                  "set_by": "indicsentiment",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                }
+              }
+            }
+          },
+          "overall_score": 2.7,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.7,
+          "mature": false,
+          "freshness": {
+            "date": "2026-11-18",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption",
+              "openness"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-11-18",
+                "reason": "The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of ai4bharat/IndicSentiment, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              },
+              {
+                "axis": "openness",
+                "since": "2026-11-18",
+                "reason": "Two first-party statements disagree on the license. The Hugging Face repository, which holds the data, carries no license in its card or metadata, so the record reads it as unstated and scores 2. The IndicBERT README says \"All the datasets created as part of this work will be released under a CC-0 license\", and under that reading the license would be open. Settling it needs AI4Bharat to put a license on the repository, or to say which statement applies."
+              }
+            ]
+          },
+          "lineage": {
+            "part_of": [
+              "IndicXTREME"
+            ]
+          }
+        },
+        {
+          "slug": "indicxparaphrase",
+          "product": "IndicXParaphrase",
+          "org_slug": "ai4bharat",
+          "org": "AI4Bharat",
+          "type": "dataset",
+          "languages": [
+            "asm",
+            "ben",
+            "guj",
+            "hin",
+            "kan",
+            "mal",
+            "mar",
+            "ori",
+            "pan",
+            "tel"
+          ],
+          "description": "IndicXParaphrase tests paraphrase detection in 10 Indian languages. AI4Bharat machine-translated 1,001 English sentences with IndicTrans, had annotators check and correct every translation, and had them write one paraphrase and one non-paraphrase for each sentence, so the same sentences appear in every language. It is one of the new test sets in the IndicXTREME benchmark and is published on its own on the Hub.",
+          "openness": {
+            "score": 2,
+            "class": "restricted",
+            "components": "license:not-clearly-stated-on-card(no card and no license in the Hub API metadata; the IndicBERT README says the sets made for the benchmark are released under CC0);access:public(ungated on the Hub);dataset_card:no(the repository holds a loading script and data files and no card)",
+            "confidence": "low",
+            "note": "The test set downloads without a gate, but the Hub repository has no card and states no license. The IndicBERT README says the sets made for the benchmark are released under CC0, and the reading is held until the data itself carries a license.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/ai4bharat/IndicXParaphrase",
+                "shows": "API JSON: \"gated\":false; no cardData and no license tag; the files are \"IndicXParaphrase.py\" and \"data/as.tsv\" to \"data/te.tsv\".",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "1662eab8c885e78642e8151c12b3fdea42622788670d6976c18deefce785dfdb",
+                "establishes": [
+                  "availability",
+                  "license",
+                  "documentation"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/AI4Bharat/IndicBERT/main/README.md",
+                "shows": "\"All the datasets created as part of this work will be released under a CC-0 license\"; the task list describes IndicXParaphrase as \"A new, multilingual, and n-way parallel dataset for paraphrase detection in 10 Indic languages\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "311e34d655f447993299b9f4f0e2b8d739b233b0abfd747439aaa02031f71816",
+                "establishes": [
+                  "license",
+                  "documentation"
+                ]
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "not-clearly-stated-on-card",
+                    "detail": "no card and no license in the Hub API metadata; the IndicBERT README says the sets made for the benchmark are released under CC0"
+                  }
+                ]
+              },
+              {
+                "key": "access",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "ungated on the Hub"
+                  }
+                ]
+              },
+              {
+                "key": "dataset_card",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "no",
+                    "detail": "the repository holds a loading script and data files and no card"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 1,
+            "reach": "<1K",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads of IndicXParaphrase's own repository over the trailing month. IndicXTREME declares the same repository among its task repositories, so these downloads also count toward IndicXTREME's figure.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/datasets/ai4bharat/IndicXParaphrase",
+                "shows": "\"downloads\":333 for ai4bharat/IndicXParaphrase.",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "1662eab8c885e78642e8151c12b3fdea42622788670d6976c18deefce785dfdb"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "evaluation_depth",
+            "basis_detail": "depth ladder: corroborated median of per-language task bands, count-based and provisional",
+            "value": "Depth band 4 of 5, provisional and count-based: the median corroborated band over its target languages, 10 of 10 measured, across 1 task. Face value 4; best original band 4.",
+            "confidence": "medium",
+            "note": "In every language IndicXParaphrase targets, its one test has sixteen hundred to sixty-four hundred items, machine translations that annotators checked and corrected, paired with paraphrases they wrote. An item count says how much a set can test, not how precisely it ranks models.",
+            "last_verified": "2026-11-18",
+            "sources": [
+              {
+                "url": "https://arxiv.org/pdf/2212.05409",
+                "shows": "\"We randomly choose 1001 English sentences from the dataset introduced in Kumar et al. (2022)\"; \"we machine-translate these sentences into the required languages using the IndicTrans model\"; \"verify and correct the translations, if required, and (ii) create one paraphrase and a non-paraphrase for each sentence\"; Table 2: IndicXPara, |Test| 2002, |Lang.| 10; Table 18 names its languages \"as bn gu hi kn ml mr or pa te\"",
+                "accessed": "2026-11-18",
+                "http_status": 200,
+                "content_sha256": "8557a53823518382dec3a2b9fbccfa8eafe5e7a3707e80b1fec6b0a1298b3437"
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicXParaphrase/raw/main/IndicXParaphrase.py",
+                "shows": "Loading script: one config per language in _LANG (as, bn, gu, hi, kn, ml, mr, or, pa, te), each with a single split, \"splits = {datasets.Split.TEST:\", read from \"IndicXParaphrase/resolve/main/data/{language}.tsv\"",
+                "accessed": "2026-12-15",
+                "http_status": 200,
+                "content_sha256": "4ec8a7662333b1f1925b6a6961da70ab513c5b839eff0b1864e030815c9f4066"
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicXParaphrase/raw/main/data/as.tsv",
+                "shows": "Assamese test file: header \"en sentence1 sentence2 label\" and 2,002 rows below it, 1,001 labeled 1 and 1,001 labeled 0; its first row's English sentence is \"on receiving the information, the police reached the spot, rushed the victims to a local hospital.\"",
+                "accessed": "2026-12-15",
+                "http_status": 200,
+                "content_sha256": "0c343a108a36afbf4e76e721d5a301045fdeff5925019282777ba5108c75b63c"
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicXParaphrase/raw/main/data/bn.tsv",
+                "shows": "Bengali test file: header \"en sentence1 sentence2 label\" and 2,002 rows below it, 1,001 labeled 1 and 1,001 labeled 0; its first row's English sentence is \"on receiving the information, the police reached the spot, rushed the victims to a local hospital.\"",
+                "accessed": "2026-12-15",
+                "http_status": 200,
+                "content_sha256": "b80bda6a7ef81a4967b02e030814890c3cad9fc8247ece34be3a5b6f66897ddd"
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicXParaphrase/raw/main/data/gu.tsv",
+                "shows": "Gujarati test file: header \"en sentence1 sentence2 label\" and 2,002 rows below it, 1,001 labeled 1 and 1,001 labeled 0; its first row's English sentence is \"on receiving the information, the police reached the spot, rushed the victims to a local hospital.\"",
+                "accessed": "2026-12-15",
+                "http_status": 200,
+                "content_sha256": "a638f6cbd88e3119a4da008ec5da0b143cc23dd93873410ce7db51b09baa3b79"
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicXParaphrase/raw/main/data/hi.tsv",
+                "shows": "Hindi test file: header \"en sentence1 sentence2 label\" and 2,002 rows below it, 1,001 labeled 1 and 1,001 labeled 0; its first row's English sentence is \"on receiving the information, the police reached the spot, rushed the victims to a local hospital.\"",
+                "accessed": "2026-12-15",
+                "http_status": 200,
+                "content_sha256": "e35ac3463c2b7cf19160657b527c624f7f697f44326af3f251a8faf96e9f5c64"
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicXParaphrase/raw/main/data/kn.tsv",
+                "shows": "Kannada test file: header \"en sentence1 sentence2 label\" and 2,002 rows below it, 1,001 labeled 1 and 1,001 labeled 0; its first row's English sentence is \"on receiving the information, the police reached the spot, rushed the victims to a local hospital.\"",
+                "accessed": "2026-12-15",
+                "http_status": 200,
+                "content_sha256": "13258c93f166d6b6d92a980bc8f600c73fba0033fac37059e17c977d5193f851"
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicXParaphrase/raw/main/data/ml.tsv",
+                "shows": "Malayalam test file: header \"en sentence1 sentence2 label\" and 2,002 rows below it, 1,001 labeled 1 and 1,001 labeled 0; its first row's English sentence is \"on receiving the information, the police reached the spot, rushed the victims to a local hospital.\"",
+                "accessed": "2026-12-15",
+                "http_status": 200,
+                "content_sha256": "e399901cc1893453d742d2a17bfdc29dfecd26468f08ff338ab442b9d944ca89"
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicXParaphrase/raw/main/data/mr.tsv",
+                "shows": "Marathi test file: header \"en sentence1 sentence2 label\" and 2,002 rows below it, 1,001 labeled 1 and 1,001 labeled 0; its first row's English sentence is \"on receiving the information, the police reached the spot, rushed the victims to a local hospital.\"",
+                "accessed": "2026-12-15",
+                "http_status": 200,
+                "content_sha256": "afb48baee72da3926c063d3d64eaa499e176606bc736d0a5b853ba8f81e56588"
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicXParaphrase/raw/main/data/or.tsv",
+                "shows": "Odia test file: header \"en sentence1 sentence2 label\" and 2,002 rows below it, 1,001 labeled 1 and 1,001 labeled 0; its first row's English sentence is \"on receiving the information, the police reached the spot, rushed the victims to a local hospital.\"",
+                "accessed": "2026-12-15",
+                "http_status": 200,
+                "content_sha256": "760ae02188b587428395269693140afe76d91fa912e51b5040ee3acd59156b81"
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicXParaphrase/raw/main/data/pa.tsv",
+                "shows": "Punjabi test file: header \"en sentence1 sentence2 label\" and 2,002 rows below it, 1,001 labeled 1 and 1,001 labeled 0; its first row's English sentence is \"on receiving the information, the police reached the spot, rushed the victims to a local hospital.\"",
+                "accessed": "2026-12-15",
+                "http_status": 200,
+                "content_sha256": "a48fa03fd0da667da22318857325d4447bc02067cbccfeba7c974ec9fe1e7332"
+              },
+              {
+                "url": "https://huggingface.co/datasets/ai4bharat/IndicXParaphrase/raw/main/data/te.tsv",
+                "shows": "Telugu test file: header \"en sentence1 sentence2 label\" and 2,002 rows below it, 1,001 labeled 1 and 1,001 labeled 0; its first row's English sentence is \"on receiving the information, the police reached the spot, rushed the victims to a local hospital.\"",
+                "accessed": "2026-12-15",
+                "http_status": 200,
+                "content_sha256": "de156de9e0b5f9bbb96f4b5f5d36103cf684478d354656f5de6e3dcf28b4a31d"
+              }
+            ],
+            "depth": {
+              "status": "provisional",
+              "unresolved_reason": null,
+              "unresolved_reason_text": null,
+              "face_value": "4",
+              "best_original": "4",
+              "task_count": 1,
+              "completeness": {
+                "measured": 10,
+                "targets": 10
+              },
+              "cap": {
+                "binds": false,
+                "languages": 0,
+                "detail": {}
+              },
+              "sensitivity": {
+                "unverified_as_independent": "4"
+              },
+              "per_language": {
+                "asm": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicxparaphrase",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "ben": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicxparaphrase",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "guj": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicxparaphrase",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "hin": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicxparaphrase",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "kan": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicxparaphrase",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "mal": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicxparaphrase",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "mar": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicxparaphrase",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "ori": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicxparaphrase",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "pan": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicxparaphrase",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                },
+                "tel": {
+                  "band": 4,
+                  "face_value": 4,
+                  "best_original": 4,
+                  "set_by": "indicxparaphrase",
+                  "tasks": [
+                    "text_classification"
+                  ]
+                }
+              }
+            }
+          },
+          "overall_score": 3.1,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.1,
+          "mature": false,
+          "freshness": {
+            "date": "2026-11-18",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption",
+              "openness"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-11-18",
+                "reason": "The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of ai4bharat/IndicXParaphrase, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              },
+              {
+                "axis": "openness",
+                "since": "2026-11-18",
+                "reason": "Two first-party statements disagree on the license. The Hugging Face repository, which holds the data, carries no license in its metadata, and it has no card, so the record reads it as unstated and scores 2. The IndicBERT README says \"All the datasets created as part of this work will be released under a CC-0 license\", and under that reading the license would be open. Settling it needs AI4Bharat to put a license on the repository, or to say which statement applies."
+              }
+            ]
+          },
+          "lineage": {
+            "part_of": [
+              "IndicXTREME"
+            ]
+          }
         },
         {
           "slug": "kazmmlu",
@@ -121286,59 +122569,66 @@
             "score": 5,
             "basis": "feature_matrix",
             "basis_detail": "federated_learning feature matrix: federation reach (rungs in the category's scoring_recipe.note)",
-            "value": "Provisioned server and client sites, with a dashboard; Kubernetes and Slurm job launchers; an Android and iOS edge SDK; homomorphic encryption, differential privacy and confidential computing on AMD SEV-SNP with NVIDIA GPUs (Intel TDX announced for a future release); and federated LLM fine-tuning validated from 1.7B to 72B parameters.",
+            "value": "Provisioned server and client sites, with an optional dashboard; Kubernetes and Slurm job launchers; an Android and iOS edge SDK; homomorphic encryption, differential privacy and, as a technical preview, confidential computing on AMD SEV-SNP and Intel TDX (standalone confidential VMs and Confidential Containers) with CPU-only or NVIDIA confidential-GPU profiles, where Azure accepts only CPU-only SEV-SNP; and federated LLM training validated from 1.7B to 72B parameters.",
             "confidence": "high",
             "note": "FLARE is the one product here that reaches all three settings at once: production sites with provisioned identities, HPC clusters through a Slurm launcher, and phones through a mobile SDK. It also publishes timing and memory figures for federated LLM training up to 72 billion parameters, which no other product in the category does.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-14",
             "sources": [
               {
                 "url": "https://nvflare.readthedocs.io/en/main/whats_new.html",
-                "shows": "What's new: \"Training time and server memory across model sizes (1.7B-72B)\", with \"Elapsed time, 1.7B-72B (measured, 1 FL round)\" and \"FedAvg server peak memory, 1.7B-72B (measured, 1 FL round)\".",
-                "accessed": "2026-09-27",
+                "shows": "What's new: \"FedAvg has been validated for federated LLM training at scales up to 72 billion parameters\", with \"Elapsed time, 1.7B-72B (measured, 1 FL round)\" and \"FedAvg server peak memory, 1.7B-72B (measured, 1 FL round)\", and a Slurm launcher \"joining the existing process, Docker, and Kubernetes launchers\".",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "13daba305abe1fcdd7b2e6c276e8450f67fd4f1b3d428df0c3ed794ab1695a8f"
+                "content_sha256": "2f492054a5828ad5992576932229a92fe4794983ecf011a59a363b36c30b79ff"
               },
               {
                 "url": "https://nvflare.readthedocs.io/en/main/programming_guide/llm_fine_tuning.html",
-                "shows": "The LLM fine-tuning guide: supervised fine-tuning and PEFT (LoRA) recipes that train only adapter parameters.",
-                "accessed": "2026-09-27",
+                "shows": "The LLM fine-tuning guide lists \"SFT (Supervised Fine-Tuning)\" and \"LoRA and other adapter-based methods that train only a small subset of parameters\", for \"HuggingFace Transformers and NVIDIA NeMo\".",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "54a806bee96dc8780513f3f14f8974fcc6cdf01ba49dbbe874913e3f78b9fc11"
+                "content_sha256": "88d49c4ca65a54747dbf77fc70e537e71371cd4363b9e7b43cfe812807bfad77"
               },
               {
                 "url": "https://nvflare.readthedocs.io/en/main/user_guide/admin_guide/deployment/slurm_job_launcher.html",
-                "shows": "The Slurm job launcher: FL jobs dispatched through sbatch, with squeue for live state, from a site startup kit.",
-                "accessed": "2026-09-27",
+                "shows": "The Slurm job launcher page: \"The Slurm job launcher submits each CJ or SJ as a Slurm batch job\" and \"NVFlare submits, monitors, and cancels jobs owned by the current parent.\"",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "a38207e1e955136f4f1d73417d170535858c38bef51d5a57bbe1fec5a5713b77"
+                "content_sha256": "992ee17cb27296a0b870861c6567c9fe0a7105b9992b140884c8686124bb9379"
               },
               {
                 "url": "https://nvflare.readthedocs.io/en/main/user_guide/edge_development/flare_mobile.html",
-                "shows": "FLARE Mobile: an Android example app, AndroidFlareRunner and an Android DataSource interface for running federated jobs on devices.",
-                "accessed": "2026-09-27",
+                "shows": "FLARE Mobile: \"The FLARE Mobile SDK provides native libraries for Android (Kotlin/Java) and iOS (Swift/Objective-C)\" for on-device federated training.",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "a223f0550169c2d5db6b934eee68bafbc0c5498c59f8461a95d6f80627a4a747"
+                "content_sha256": "603bf3956850051ff6e8f7aa3f9f3f039ae3bd329084cbd00294c4a7375e17fe"
               },
               {
-                "url": "https://nvflare.readthedocs.io/en/main/user_guide/confidential_computing/index.html",
-                "shows": "Confidential computing: confidential VMs on AMD SEV-SNP CPUs paired with NVIDIA H100 or Blackwell GPUs, and an Azure confidential computing deployment.",
-                "accessed": "2026-09-27",
+                "url": "https://nvflare.readthedocs.io/en/main/user_guide/confidential_computing/getting_started.html",
+                "shows": "Getting started with confidential computing: a technical preview where \"configuration support is not hardware acceptance for every platform, software revision, or workload\"; \"The configuration supports AMD SEV-SNP and Intel TDX targets for standalone CVM and CoCo deployments, with CPU-only or NVIDIA confidential-GPU profiles\", and \"The Azure integration currently accepts AMD SEV-SNP\" with gpu_tee: none.",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "a52799e38826a948ffce06ca9b2e8bba5ec8dfca64af503753b6d4124c5cfbc1"
+                "content_sha256": "2b8310c5f407fa8962be2357f5b0146282596cb8c38030840ca27da4d74af311"
               },
               {
                 "url": "https://nvflare.readthedocs.io/en/main/flare_overview.html",
                 "shows": "Overview: \"Built-in differential privacy and homomorphic encryption\" and a production path from simulation to deployment.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "8d6cdf82106dc02504f8364a168a6fb9f660756683c44558114dfcb124434d3a"
+                "content_sha256": "cd3cfb745a8000dc61796bc65618caff6bd54c25ba7babf91217afe7f41dfc7c"
               },
               {
                 "url": "https://nvflare.readthedocs.io/en/main/programming_guide/provisioning_system.html",
                 "shows": "Provisioning establishes \"the identities of the server, clients\" and generates each site's startup kit.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-14",
                 "http_status": 200,
-                "content_sha256": "2e780230f9e4fc05d41ddb7bc4816f50c4d0bc01340fadc10606189aad6744b9"
+                "content_sha256": "f8369d5f5bc3c09c53741326a787bab161d7a60649b4f86f8995a9a875b4cc77"
+              },
+              {
+                "url": "https://nvflare.readthedocs.io/en/main/user_guide/admin_guide/deployment/dashboard_ui.html",
+                "shows": "Dashboard UI: \"The NVFlare Dashboard is an optional addition to NVIDIA FLARE that helps the project administrator to deploy a website to gather information about the sites and distribute startup kits\".",
+                "accessed": "2026-12-14",
+                "http_status": 200,
+                "content_sha256": "b21bc8b416c259e50bf3a90718d2ca4b625ddaba60fa85377812983a58f6446b"
               }
             ]
           },
@@ -121350,7 +122640,7 @@
           "freshness": {
             "date": "2026-09-27",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-14"
           }
         },
         {
@@ -237758,10 +239048,14 @@
         "in22",
         "indic-rag-suite",
         "indicalign",
+        "indiccopa",
         "indiccorp-v2",
         "indicifeval",
+        "indicqa",
+        "indicsentiment",
         "indicvoices",
         "indicvoices-r",
+        "indicxparaphrase",
         "indicxtreme",
         "kathbath",
         "lahaja",
@@ -247088,8 +248382,8 @@
       "google-deepmind": "google"
     }
   },
-  "n_total": 1340,
-  "n_active": 1338,
+  "n_total": 1344,
+  "n_active": 1342,
   "generated": "2026-12-16",
   "version": "0.6.0",
   "released": "2026-11-12",
@@ -247102,8 +248396,8 @@
       "total": 88427,
       "matched": 1746,
       "overlap": 846,
-      "scored": 1340,
-      "scored_outside": 494,
+      "scored": 1344,
+      "scored_outside": 498,
       "uncategorized": 86681
     },
     "top": [
