@@ -51,7 +51,12 @@ ADDED = {"kmmlu": "R-2026-11-11-e", "in22": "R-2026-11-17-a", "indicifeval": "R-
          # languages below the line.
          "afrimmlu": "R-2026-11-18-d", "afrixnli": "R-2026-11-18-d", "afrimgsm": "R-2026-11-18-d",
          "injongo-intent": "R-2026-11-18-d", "uhura-arc-easy": "R-2026-11-18-d",
-         "naijarc": "R-2026-11-18-d"}
+         "naijarc": "R-2026-11-18-d",
+         # IndicXTREME's independently published members, linked to the suite the same way
+         # (R-2026-11-18-e, the per-suite ruling under R-2026-11-18-a; #1098). Each targets
+         # languages below the line.
+         "indiccopa": "R-2026-11-18-e", "indicqa": "R-2026-11-18-e", "indicsentiment": "R-2026-11-18-e",
+         "indicxparaphrase": "R-2026-11-18-e"}
 CURRENT = tuple(slug for slug in ROSTER if slug not in MOVED_OUT) + tuple(ADDED)
 
 
