@@ -84,6 +84,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Capability `basis: benchmark` now means an empirical result measured on a workload, whoever
+  reported it: a vendor's own published benchmark qualifies, a spec-sheet figure does not, and
+  independence is assessed separately. Six records were relabeled to match; no score moved
+  ([#1245](https://github.com/currentai-org/os-ai-map/pull/1245)).
 - Eleven software records moved on the maintainer's `source` rulings (R-2026-12-13-d to -h), each
   re-read against its own sources. To 1/closed: `webcontainers`, `patronus-evaluation-platform`,
   `context7`, `logfire`, `claude-agent-sdk` (a wrapper around the closed Claude Code agent),
