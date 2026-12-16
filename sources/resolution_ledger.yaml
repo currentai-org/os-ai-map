@@ -3325,3 +3325,99 @@ resolutions:
   decided_on: '2026-12-13'
   note: 'The LoRAX Python client. Its latest release, 0.6.3, was uploaded on 2024-09-18, and its project URLs
     still point at github.com/predibase/lorax, which was withdrawn (the predibase/lorax entry above).'
+- artifact:
+    kind: huggingface_model
+    id: hauhaucs/qwen4-35b-a3b-uncensored-hauhaucs-balanced
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1224'
+  decided_on: '2026-12-15'
+  note: 'An uncensored GGUF quantization of Qwen/Qwen4-35B-A3B (tags gguf, uncensored, base_model:quantized). A
+    modification of another vendor''s model, as #1162 ruled for the aimlapi uncensored checkpoints.'
+- artifact:
+    kind: huggingface_model
+    id: openuncensored/deepseek-v4.1-flash-1214-uncensored
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1224'
+  decided_on: '2026-12-15'
+  note: An abliterated fine-tune of deepseek-ai/DeepSeek-V4.1-Flash-1214 (tags abliterated, uncensored, base_model:finetune).
+    A refusal-removed modification of another vendor's model.
+- artifact:
+    kind: huggingface_model
+    id: xiaobaiyuan666/deepseek-v4.1-flash-1214-uncensored
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1224'
+  decided_on: '2026-12-15'
+  note: An abliterated fine-tune of deepseek-ai/DeepSeek-V4.1-Flash-1214 (tags abliterated, uncensored, base_model:finetune).
+    A refusal-removed modification of another vendor's model.
+- artifact:
+    kind: huggingface_model
+    id: jesdga/deepseek-v4.1-flash-1214-basalt
+  verdict: existing_product
+  relation: product_equivalence
+  resolves_to: deepseek
+  decided_in: '#1224'
+  decided_on: '2026-12-15'
+  note: 'Basalt-format model files of deepseek-ai/DeepSeek-V4.1-Flash-1214 (base_model:quantized); the card says
+    the native MXFP4 "preserves DeepSeek''s released weights". A packaging of DeepSeek''s model, as #1177 ruled
+    for the ukisai Basalt packs.'
+- artifact:
+    kind: huggingface_model
+    id: mlx-community/deepseek-v4.1-flash-1214-oq4e-ngram-mtp
+  verdict: existing_product
+  relation: product_equivalence
+  resolves_to: deepseek
+  decided_in: '#1224'
+  decided_on: '2026-12-15'
+  note: A mixed-precision MLX repack of deepseek-ai/DeepSeek-V4.1-Flash-1214 (tags mlx, base_model:quantized). A
+    weight-format conversion of DeepSeek's model, not a product of its own.
+- artifact:
+    kind: huggingface_model
+    id: wolledotai/qwen4-35b-a3b-tablefree
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1224'
+  decided_on: '2026-12-15'
+  note: Post-trained from Qwen/Qwen4-35B-A3B with its N-gram table removed (base_model:finetune). A modification
+    of another vendor's model rather than a distinct model line.
+- repo: vercel-labs/agent-desktop
+  verdict: excluded_boundary
+  boundary: gui-and-device-automation
+  decided_in: '#1224'
+  decided_on: '2026-12-15'
+  note: 'Computer use for agents that "reads the accessibility tree of a desktop app" and acts on its elements (README).
+    GUI automation of other applications, as #1198 ruled for hejingzhouai/geminidock.'
+- repo: physiclaw/physiclaw
+  verdict: excluded_boundary
+  boundary: gui-and-device-automation
+  decided_in: '#1224'
+  decided_on: '2026-12-15'
+  note: '"An AI agent that physically operates a phone", watching the screen through a camera and tapping with a
+    stylus arm (README). Device automation, as #1177 ruled for diygod/pinky.'
+- repo: grahamhelton/atel
+  verdict: excluded_boundary
+  boundary: coding-agent-developer-tooling
+  decided_in: '#1224'
+  decided_on: '2026-12-15'
+  note: 'Records the events the Pi, omp and Codex coding agents report into a per-project SQLite file (README).
+    A developer''s log for coding-agent sessions, not observability for AI applications, as #413 ruled for entireio/cli.'
+- repo: zeeekh35k/ai-trading-agent
+  verdict: excluded_boundary
+  boundary: domain-applications
+  decided_in: '#1224'
+  decided_on: '2026-12-15'
+  note: '"AI trading agent for US stocks": a stock scanner, stock picker and backtester (README). An application
+    of agents to one domain, not an agent orchestration tool.'
+- repo: benthecarman/spellbreaker
+  verdict: excluded_boundary
+  boundary: refusal-removal-tooling
+  decided_in: '#1224'
+  decided_on: '2026-12-15'
+  note: '"A pipeline for uncensoring language models" by removing refusals (README). The maintainer ruled on 2026-12-15
+    that its narrow purpose does not warrant inclusion as general-purpose fine-tuning infrastructure.'
