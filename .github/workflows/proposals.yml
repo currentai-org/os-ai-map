@@ -37,6 +37,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          # No stored credential: the repository is public and nothing before the last step
+          # fetches or pushes. The last step pushes with GH_FETCH_TOKEN, so the push comes from a
+          # person's token and the pull request's CI runs, where a push by github-actions[bot]
+          # to an open pull request waits for approval and shows no checks.
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
@@ -69,6 +74,7 @@ jobs:
       - name: Update the one rolling pull request for this kind
         env:
           GH_TOKEN: ${{ secrets.GH_FETCH_TOKEN }}
+          WORKFLOW_TOKEN: ${{ github.token }}
         # One branch per kind, rebuilt from main on every run, so the pull request always holds
         # today's reading and an unmerged one is replaced rather than stacked. A run that applies
         # nothing closes an open one: yesterday's re-dates that today's reading did not reproduce,
@@ -109,7 +115,11 @@ jobs:
             echo
             cat review-sheet.md
           } > pr-body.md
-          git push --force origin "$BRANCH"
+          REPO_URL="github.com/${{ github.repository }}.git"
+          if ! git push --force "https://x-access-token:${GH_TOKEN}@${REPO_URL}" "$BRANCH"; then
+            echo "::warning::GH_FETCH_TOKEN could not push $BRANCH; pushed with the workflow token instead, so CI on an open pull request will wait for approval."
+            git push --force "https://x-access-token:${WORKFLOW_TOKEN}@${REPO_URL}" "$BRANCH"
+          fi
           if [ -n "$OPEN" ]; then
             gh pr edit "$OPEN" --body-file pr-body.md
             echo "Updated pull request #$OPEN."
