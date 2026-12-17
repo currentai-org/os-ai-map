@@ -107,22 +107,42 @@ adoption:
     http_status: 200
     content_sha256: 203ac94ecc3432957dea1e31962431de7f4df2cd58b41631f6ac48639ed480d4
 capability:
-  score: 5
+  score: 1
   basis: benchmark
-  basis_detail: Artificial Analysis Text to Video Arena, overall board without audio; best-placed release, the API-only
-    Wan 3.0
-  value: 'Artificial Analysis Text to Video Arena, without-audio board read 2026-09-26: Wan 3.0 (the current, API-only
-    release) 1st of 86 at an Elo of 1335; the downloadable Wan 2.2 A14B 53rd at 1116.'
+  basis_detail: Artificial Analysis Text to Video Arena, without-audio board; no downloadable Wan release has an
+    entry
+  value: 'Artificial Analysis Text to Video Arena, without-audio board (AA-Video-T2V-Silent v2.1) as served 2026-12-17,
+    47 entries: no downloadable Wan model has an entry. Wan 3.0 is 7th and Wan2.7-260612 29th, both without open
+    weights and both outside this reading; neither image-to-video board lists a downloadable Wan model either.'
   confidence: medium
-  relative_to: minimax-hailuo
+  relative_to: open-sora
   relation: at
-  note: Wan 3.0 leads the video arena outright, ahead of Gemini Omni Flash and MiniMax H3, but it is a hosted model.
-    The downloadable Wan 2.2 places in the lower half of the same board.
-  last_verified: '2026-09-26'
+  comparison:
+    last_attested: '2026-12-17'
+    sources:
+    - url: https://artificialanalysis.ai/video/leaderboard/text-to-video
+      shows: 'Re-read of the peer: neither the with-audio board ("AA-Video-T2V v2.1", 44 entries) nor the without-audio
+        board ("AA-Video-T2V-Silent v2.1", 47 entries) served on this page has an Open-Sora entry, so the peer still
+        has no placement.'
+      accessed: '2026-12-17'
+      http_status: 200
+      content_sha256: 5ac881a727f0941c5287b31bda5875d6bd72b70f768ce631db8a315ec795592a
+  note: No Wan model with downloadable weights is ranked on the public video arenas, so Wan 2.2, the strongest open
+    release, sits level with Open-Sora, another open video line with no placement there. Wan 3.0 places near the
+    top of the same board, but it is served only through Alibaba Cloud and is not counted here.
+  last_verified: '2026-12-17'
   sources:
   - url: https://artificialanalysis.ai/video/leaderboard/text-to-video
-    shows: 'Arena FAQ: "Wan 3.0 currently leads the Artificial Analysis Text to Video Arena (without audio) with
-      an Elo score of 1335"; leaderboard entry "Wan 2.2 A14B" (rank 53, Elo 1116.1).'
-    accessed: '2026-09-26'
+    shows: 'Without-audio board "AA-Video-T2V-Silent v2.1", 47 entries: "Wan 3.0" 7th (Elo 1140) and "Wan2.7-260612"
+      29th (1027), neither with an open-weights link; no "Wan 2.2" or "Wan 2.1" entry. FAQ: "Hyperflow H3 currently
+      leads among open weights models on AA-Video-T2V-Silent v2.1 with an Elo score of 1136, followed by MiniMax
+      H3 (768p) (Elo 1128) and Pika H3 Flex (Elo 1095)."'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9
+    content_sha256: 5ac881a727f0941c5287b31bda5875d6bd72b70f768ce631db8a315ec795592a
+  - url: https://artificialanalysis.ai/video/leaderboard/image-to-video
+    shows: 'Image-to-video boards (with audio, 46 entries; without audio, "AA-Video-I2V-Silent v2.1", 50 entries):
+      "Wan 3.0" is listed without an open-weights link; no "Wan 2.2" or "Wan 2.1" entry on either.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 30beb1e69a2cc90b46f8c34c82b760a1485e0dbc1e291e3cd14650cbf87087a0

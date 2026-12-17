@@ -36,18 +36,23 @@ scoring_recipe:
     \ SKUs are distributed, so the most restrictive DISTRIBUTED SKU still governs flux and stable-audio.\n\nCAPABILITY,\
     \ MODELS: ONE READING, WITHIN A MODALITY. No single quantity orders image, video, 3D and audio together: the\
     \ public arenas are separate per modality and an Elo in one is not commensurable with an Elo in another. Each\
-    \ model is read on its modality's board by the strongest publicly obtainable SKU inside the product boundary\
-    \ its openness reads, taking the best of that boundary's releases, since capability combines as the max across\
-    \ a tier's releases (score.schema.json, `governing_release`). No model is placed on a release outside that\
-    \ boundary, or on one the public cannot obtain. An API-only SKU of a release whose other SKUs are distributed\
-    \ is outside that boundary for capability as it is for openness: FLUX.2 [pro], [flex] and [max], FLUX 3 Image\
-    \ beside the downloadable FLUX 3 Image Klein, and Stable Audio 3 Large. flux is scored on its downloadable\
-    \ weights only, so the API-only FLUX 3.1 Image is outside it as well. A closed current release that governs a\
-    \ product's openness, as Qwen-Image 3.0 governs qwen-image's, is inside the boundary and is read beside the\
-    \ downloadable releases the product declares, and a closed product is read on the models it serves. This\
-    \ follows the maintainer's ruling of 2026-12-15 on #1229 and its extension to the whole category on\
-    \ 2026-12-16; until then each model was read by its best-placed SKU across all of its releases, closed ones\
-    \ included. Boards: image on the Artificial Analysis Text to Image Arena overall board (163 entries when first\
+    \ model is read on its modality's board by the strongest publicly obtainable SKU inside the product's boundary,\
+    \ taking the best of its releases, since capability combines as the max across a tier's releases\
+    \ (score.schema.json, `governing_release`). No model is placed on a release outside that boundary, or on one\
+    \ the public cannot obtain. For a product that publishes weights, the boundary is its downloadable artifacts,\
+    \ and an API-only release is outside it for capability whatever role it plays in openness. That covers an\
+    \ API-only SKU or release beside downloadable ones (FLUX.2 [pro], [flex] and [max], FLUX 3 Image beside the\
+    \ downloadable FLUX 3 Image Klein, FLUX 3.1 Image, Qwen-Image-2.1-Pro, HiDream-O1-Image-1.5, HunyuanImage\
+    \ 3.5 and Stable Audio 3 Large), and equally a hosted-only current release that governs the product's\
+    \ openness (Wan 3.0, Qwen-Image 3.0, Hunyuan3D 3.0 and SkyReels V4): wan, qwen-image, hunyuan-3d and skyreels\
+    \ are read on their strongest downloadable release, so for those four openness and capability read different\
+    \ releases. A downloadable line with no entry on its board sits at 1 even where its hosted release ranks.\
+    \ Only a product that is itself a hosted service, publishing no weights (gpt-image, nano-banana, midjourney, seedance, veo,\
+    \ meshy, suno and lyria), is read on the hosted models it serves. This follows the maintainer's ruling of\
+    \ 2026-12-15 on #1229, its extension to the whole category on 2026-12-16, and the API-only ruling of\
+    \ 2026-12-17; until then each model was read by its best-placed SKU across all of its releases, closed ones\
+    \ included, and from 2026-12-16 a hosted current release that governed openness was read beside the\
+    \ downloadable ones. Boards: image on the Artificial Analysis Text to Image Arena overall board (163 entries when first\
     \ read, 112 as served 2026-11-12, and 87 as AA-Image-T2I v2.1 on 2026-12-15); video on the Artificial Analysis\
     \ Text to Video Arena without-audio board (86 entries, the wider of its two boards); music on\
     \ AA-Music-Instrumental v1.1 (19 entries); 3D on the 3D Arena image-to-3D render board (24 entries), the only\
