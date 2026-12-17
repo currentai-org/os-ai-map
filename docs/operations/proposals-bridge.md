@@ -246,7 +246,9 @@ needed.
 observations; a proposal is a conclusion recomputed from them. Rebuilt in full, the table drops a
 bad producer's rows on the next run after that producer is fixed or disabled, where an incremental
 model would keep them until someone deleted them by hand. The bridge needs no memory here: it reads
-a seven-day window and derives what was already applied from `sources/`.
+a seven-day window and derives what was already applied from `sources/`. Its one store of its own is
+the carry branch of a held run ("Held proposals are carried", below), which holds proposals, never
+conclusions, and is replayed through the same appliers.
 
 ## Switching it on
 
@@ -256,11 +258,13 @@ a seven-day window and derives what was already applied from `sources/`.
 
 The workflow needs no new credential. It reads the table with `OSO_API_KEY`, and pushes the branch
 and opens or updates the pull request with `GH_FETCH_TOKEN`, so CI runs on it. Both matter because
-the branch is force-pushed into a pull request that is often already open: a push by
+the branch is replaced inside a pull request that is often already open: a push by
 `github-actions[bot]` to an open pull request leaves its CI waiting for approval, with no checks
-shown. The checkout keeps no credential, so the token is present only in the step that pushes. If
-`GH_FETCH_TOKEN` cannot push, the step falls back to the workflow token and logs a warning, and
-CI on that run's push waits for a person to approve it.
+shown. The checkout keeps no credential, so the token is present only in the steps that push. If
+the remote refuses `GH_FETCH_TOKEN` itself (an authentication or permission failure, or the secret
+is not set), the push is tried again with the workflow token, under the same lease, and the run
+logs a warning; CI on that run's push then waits for a person to approve it. Any other failure,
+a refused lease above all, is never retried with another token ("Every push is leased", below).
 
 ## Running it by hand
 
@@ -281,7 +285,17 @@ uv run python -m build.proposals summarize r.json
 ```
 
 `--from-file` reads JSON Lines in the schema's nested shape, which is how to test a producer's
-output before it is wired into the table.
+output before it is wired into the table. The workflow itself applies from such a file: `read`
+writes the window's proposals, with any a held run carried, to `read.jsonl` first.
+
+```bash
+uv run python -m build.proposals inspect --branch proposals-carry/new-candidate
+git show <sha>:carry.jsonl > carry-in.jsonl
+uv run python -m build.proposals read --kind new-candidate --carry carry-in.jsonl --out read.jsonl
+```
+
+prints the carry branch's head (nothing if there is none), and writes what the next run would
+apply.
 
 ```bash
 git fetch origin "+refs/heads/proposals/new-candidate:refs/remotes/origin/proposals/new-candidate"
@@ -294,9 +308,9 @@ it.
 
 ## The pull request
 
-One branch per kind, `proposals/<kind>`, rebuilt from `main` on every run and force-pushed, so the
-open pull request always holds that day's reading and an unmerged one is replaced rather than
-stacked. A run that applies nothing closes an open pull request, with that day's report as the
+One branch per kind, `proposals/<kind>`, rebuilt from `main` on every run and pushed over the
+branch the run inspected, so the open pull request always holds that day's reading and an unmerged
+one is replaced rather than stacked. A run that applies nothing closes an open pull request, with that day's report as the
 closing comment: a re-date that today's reading did not reproduce, or whose proposal left the
 window, is not left mergeable. Both hold only while the branch carries nothing but the bridge's
 own commit; a reviewed pull request is left alone (below).
@@ -322,8 +336,8 @@ because it pushes and opens pull requests.
 
 A review is done on the pull request's branch: rows dropped, ledger entries added, rows renamed or
 moved, `main` merged in. On 2026-12-16 the daily run rebuilt `proposals/new-candidate` from `main`
-over such a review on #1224, and the review had to be done again. So before it replaces, edits or
-closes anything, the run fetches the open pull request's branch and asks
+over such a review on #1224, and the review had to be done again. So before it applies anything,
+the run reads the branch's head with `build.proposals inspect` and asks
 `build.proposals review-commits` for every commit on it that is not on `main` and is not the
 bridge's own. The bridge's own commit is the one the workflow makes: a single parent,
 `github-actions[bot]` as author and committer, and the subject
@@ -332,29 +346,104 @@ merge of `main`, a commit made in the web editor, and the bridge's commit rebase
 branch the run cannot fetch or read stops the run, through the sentinel, rather than being taken
 for an unreviewed one.
 
-When there is review, the run pushes nothing, does not edit the description, and does not close
-the pull request, even if it applied nothing that day. It logs a `::notice::` naming the pull
-request and lists the review commits. Today's batch is not lost: the proposals behind it stay in
-the table, and every run reads them again. Once the reviewed pull request merges,
-the next run starts from `main` again: what the review kept is on `main` and comes back **already
-current**, what it dropped into the resolution ledger comes back **rejected**, and the proposals
-made during the hold are applied and open a new pull request. The common case, a branch holding only
-the bridge's commit, runs exactly as before.
-
-The limit is the read window. The bridge reads proposals created in the last seven days, and the
-table holds at most fourteen days of them. A `redate` proposal held longer than that is made again
-when the product's sources are next checked and still confirm. A `new-candidate` proposal is not:
-the producer proposes an artifact only on the day the discovery feed first sees it. So merge a
-reviewed batch, or supersede it, within the week. From the fifth day of a hold the run logs a
-`::warning::`. A proposal that has left the seven-day window but is still in the table can be read
-back by a manual dispatch with `since_days` up to 14.
+When there is review, the run applies nothing, pushes nothing to the pull request's branch, does
+not edit the description, and does not close the pull request. It logs a `::notice::` naming the
+pull request, lists the review commits, and carries the proposals it read (below). Once the
+reviewed pull request merges, the next run starts from `main` again and replays them: what the
+review kept is on `main` and comes back **already current**, what it dropped into the resolution
+ledger comes back **rejected**, and the proposals made during the hold are applied and open a new
+pull request. A `redate` the review dropped without a ledger entry is applied again if the
+applier's reading still confirms it, as it was before carrying, for a proposal still in the
+window. The common case, a branch holding only the bridge's commit, runs exactly as before.
 
 **To replace a reviewed pull request anyway,** add the `proposals-supersede` label to it. The next
-run then treats it as unreviewed: it rebuilds the branch from `main`, force-pushes it, rewrites the
-description and removes the label, or, if it applied nothing, closes the pull request as before. The
-label is a one-time say-so: a review pushed after that run is held again. Like `stage-move`, it is
-added by a person and is not the pull request's ADR-004 label. The label has to exist in the
-repository before anyone can add it to a pull request.
+run then treats it as unreviewed: it rebuilds the branch from `main` with the window and the carried
+proposals, pushes it, rewrites the description and removes the label, or, if it applied nothing,
+closes the pull request as before. The label is a one-time say-so: a review pushed after that run is
+held again. Like `stage-move`, it is added by a person and is not the pull request's ADR-004 label.
+The same label lets the asset-counters workflow rebuild its reviewed branch (below).
+
+### Every push is leased
+
+The check for review and the push are minutes apart: the run applies, gates and writes the review
+sheet in between, and a review can land in that gap. So every change the run makes to a branch is
+a compare-and-swap against the SHA `inspect` read before it started: `build.proposals push` runs
+`git push --force-with-lease=refs/heads/<branch>:<sha>`, with an empty SHA for a branch that did
+not exist, so a branch created meanwhile is not overwritten either. The server applies the lease
+atomically. This covers the rebuilt branch, the close path and the carry branch:
+
+- **A refused lease** (git reports the ref as `stale info` or `fetch first`, or the server says it
+  moved during the push) means someone pushed since the inspection. The run stops with a
+  `::notice::` and changes nothing: no push, no description, no comment, no close, and the carry
+  branch is kept. The next run inspects again, sees the review, and holds. `push` exits 3.
+- **A refused credential** (authentication failed, permission denied, a 401 or 403 before any ref
+  was considered, or an empty token) moves on to the next token, under the same lease. Only this
+  falls back. `push` exits 4 when every token was refused.
+- **Anything else** (a protected-branch hook, a network failure) fails the run without trying
+  another token. `push` exits 1.
+
+When a run applies nothing, it deletes the branch, leased on the inspected SHA, and only then
+comments on the pull request and closes it (GitHub closes a pull request whose branch is deleted,
+so the close is a formality). A branch that advanced since the inspection is not deleted, and its
+pull request stays open.
+
+`tests/test_proposals.py` pushes a review into a local bare remote between the inspection and the
+push, and asserts that the push, the push through the fallback token and the delete each leave the
+review in place, and that a refused credential still falls back.
+
+### Held proposals are carried
+
+A held run cannot deliver what it reads, and waiting is not enough: the bridge reads proposals
+created in the last seven days, the table keeps fourteen, and the `new-candidate` producer proposes
+an artifact only on the day the discovery feed first sees it. So a held run stores what it read.
+It writes the window's proposals, together with whatever earlier held runs stored, as
+`carry.jsonl` on the branch `proposals-carry/<kind>`: one bot commit per held run, each on the
+last, leased like every other push. The file is JSON Lines in the schema's nested shape, one line
+per `proposal_id`. The branch has no pull request and triggers no workflow.
+
+Every run reads the carry branch with the window (`build.proposals read --carry`), so the first run
+that is not held replays everything carried, however long the hold lasted. That run deletes the
+carry branch, leased on the SHA it read, only after it has delivered the batch: after the pull
+request is pushed and opened or updated, or after it found nothing to apply. A run that fails or
+stops on a refused lease before then keeps the carry, and the next run replays it again. Replaying
+is safe because state is derived: a proposal the reviewed batch merged comes back **already
+current**.
+
+The limit is the first read. A proposal is carried only if some run read it while it was inside the
+seven-day window, which a daily run does unless the bridge fails or is switched off for a week. A
+run that fails opens a sentinel; dispatch the workflow by hand with `since_days` up to 14, the
+table's retention, to read back what it missed. Past fourteen days a proposal is gone from the
+table: a `redate` is made again when the product's sources are next checked and still confirm, a
+`new-candidate` is not. Lengthening that is a platform change, not a bridge one: the `INTERVAL
+'14' DAY` in the proposals model (`warehouse/models/proposals/proposals.sql`), a platform revision
+and a mirror resync (`docs/operations/deploy-models.md`). A `new-candidate` the applier could not
+settle because a registry did not answer is retried only while its proposal is in the window, as
+before.
+
+## The asset-counters branch
+
+`.github/workflows/asset-counters.yml` keeps one rolling branch too, `asset-counters/pending`, with
+the day's lifetime counter readings (`build/snapshot_counters.py`), and it is held and leased the
+same way:
+
+- The run reads the branch's head with `build.proposals inspect` and, while it has an open pull
+  request, asks `build.proposals review-commits --kind asset-counters` for any commit other than the
+  workflow's own (`github-actions[bot]`, subject `chore(counters): record new lifetime counter
+  readings`).
+- **Unreviewed**, the branch is rebuilt from `main` with the branch's rows folded in by key, as
+  before.
+- **Reviewed** (a corrected or re-attributed row, a merge of `main`, any other commit), the branch is
+  never rebuilt. The run checks it out, captures on top of the review, and adds any new readings as
+  one more workflow commit. Readings are not held back, because the platform keeps only its latest
+  reading and a reading not recorded before the Sunday sweep is gone for good. A reading the review
+  deleted comes back while the platform still serves it, and one the review changed fails the run
+  as a conflicting reading, which `snapshot_counters` never resolves silently; either is the
+  reviewer's to settle before merging.
+- **Reviewed and labeled `proposals-supersede`**, the run rebuilds the branch from `main`, as if
+  unreviewed, and removes the label. It is the bridge's label, reused so one say-so covers every
+  rolling bot branch.
+- Every push is leased on the SHA the run read, with the same exit codes. The workflow pushes with
+  the checkout's workflow token, so there is no second token to fall back to.
 
 ## Adding a kind
 

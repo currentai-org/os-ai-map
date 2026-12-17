@@ -1,8 +1,9 @@
 # The proposals bridge (ruling R-2026-11-21-f). Reads the platform proposals table daily, applies
 # each kind with build/proposals.py, gates the result, and keeps one rolling pull request per kind,
-# labeled per ADR-004, which it leaves alone once someone has pushed a review to it. A proposal is
-# a request: the applier re-derives every change from its own fetch, so nothing a producer wrote
-# is copied into sources/. Only a person merges.
+# labeled per ADR-004, which it leaves alone once someone has pushed a review to it, carrying the
+# proposals it could not deliver meanwhile to the first run after. A proposal is a request: the
+# applier re-derives every change from its own fetch, so nothing a producer wrote is copied into
+# sources/. Only a person merges.
 #
 # Two kinds: `redate` (freshness, build/proposals.py) moves a score's verified date when a re-read
 # confirms it; `new-candidate` (build/candidates.py) appends a registry row for an artifact the
@@ -34,96 +35,154 @@ jobs:
     concurrency:
       group: proposals-${{ matrix.kind }}
       cancel-in-progress: false
+    env:
+      KIND: ${{ matrix.kind }}
+      # The label a person adds to a reviewed pull request to let the next run replace it.
+      SUPERSEDE_LABEL: proposals-supersede
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          # No stored credential: the repository is public and nothing before the last step
-          # fetches or pushes. The last step pushes with GH_FETCH_TOKEN, so the push comes from a
-          # person's token and the pull request's CI runs, where a push by github-actions[bot]
-          # to an open pull request waits for approval and shows no checks.
+          # No stored credential: the repository is public, so reading it needs none. The steps
+          # that push do so with GH_FETCH_TOKEN, so the push comes from a person's token and the
+          # pull request's CI runs, where a push by github-actions[bot] to an open pull request
+          # waits for approval and shows no checks.
           persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
       - run: uv sync --locked
-      - name: Apply the proposals
+      - name: Inspect the rolling branch and the carried proposals
+        env:
+          GH_TOKEN: ${{ secrets.GH_FETCH_TOKEN }}
+        # Before anything is applied, read the state every later mutation is checked against:
+        # the SHA of proposals/<kind> (empty if it does not exist) and of proposals-carry/<kind>.
+        # Every push and delete below is a --force-with-lease on exactly these values, so a
+        # review pushed while the run works is never overwritten and a branch that advanced is
+        # never deleted. A branch that cannot be read stops the run rather than reading as absent.
+        #
+        # The open pull request is held when its branch carries any commit the bridge did not
+        # make (a review's drops, ledger entries, renames, a merge of main), unless it carries
+        # the SUPERSEDE_LABEL, a person's say-so to replace it anyway.
+        run: |
+          BRANCH="proposals/$KIND"
+          CARRY="proposals-carry/$KIND"
+          EXPECTED="$(uv run python -m build.proposals inspect --branch "$BRANCH")"
+          CARRY_SHA="$(uv run python -m build.proposals inspect --branch "$CARRY")"
+          OPEN="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')"
+          HELD=""
+          SUPERSEDING=""
+          if [ -n "$OPEN" ] && [ -n "$EXPECTED" ]; then
+            REVIEW="$(uv run python -m build.proposals review-commits --kind "$KIND" \
+              --base origin/main --branch "$EXPECTED")"
+            if [ -n "$REVIEW" ]; then
+              printf '%s\n' "$REVIEW"
+              LABELS="$(gh pr view "$OPEN" --json labels --jq '.labels[].name')"
+              if grep -qxF "$SUPERSEDE_LABEL" <<< "$LABELS"; then
+                SUPERSEDING=1
+                echo "::notice::Pull request #$OPEN carries review commits and the $SUPERSEDE_LABEL label, so today's run treats it as unreviewed."
+              else
+                HELD=1
+              fi
+            fi
+          fi
+          if [ -n "$CARRY_SHA" ]; then
+            git show "$CARRY_SHA:carry.jsonl" > carry-in.jsonl
+          fi
+          {
+            echo "BRANCH=$BRANCH"
+            echo "CARRY=$CARRY"
+            echo "EXPECTED=$EXPECTED"
+            echo "CARRY_SHA=$CARRY_SHA"
+            echo "OPEN=$OPEN"
+            echo "HELD=$HELD"
+            echo "SUPERSEDING=$SUPERSEDING"
+          } >> "$GITHUB_ENV"
+      - name: Read the proposals, with any carried from held runs
         env:
           OSO_API_KEY: ${{ secrets.OSO_API_KEY }}
+        run: |
+          uv run python -m build.proposals read --kind "$KIND" \
+            --since-days "${{ inputs.since_days || 7 }}" --carry carry-in.jsonl --out read.jsonl
+      - name: Carry them behind the held pull request
+        if: env.HELD == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GH_FETCH_TOKEN }}
+          WORKFLOW_TOKEN: ${{ github.token }}
+        # A held run applies nothing and changes nothing on the pull request. It stores what it
+        # read, which includes what earlier held runs stored, on the carry branch, so a proposal
+        # outlives the read window and the table's retention for as long as the hold lasts. The
+        # first run that is not held replays it.
+        run: |
+          N="$(grep -c . read.jsonl || true)"
+          if [ "$N" -gt 0 ]; then
+            COMMIT="$(uv run python -m build.proposals carry-commit --kind "$KIND" \
+              --file read.jsonl --parent "$CARRY_SHA")"
+            uv run python -m build.proposals push --branch "$CARRY" --expect "$CARRY_SHA" \
+              --source "$COMMIT" --url "https://x-access-token:{token}@github.com/${{ github.repository }}.git" \
+              --token-env GH_TOKEN --token-env WORKFLOW_TOKEN
+          fi
+          echo "::notice::Held $BRANCH: pull request #$OPEN carries review commits, so today's run applied nothing and left it as it is. $N proposal(s) are carried on $CARRY and replayed by the first run after #$OPEN merges. Add the $SUPERSEDE_LABEL label to replace it instead."
+      - name: Apply the proposals
+        if: env.HELD != '1'
+        env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          uv run python -m build.proposals apply --kind "${{ matrix.kind }}" \
-            --since-days "${{ inputs.since_days || 7 }}" --report proposals-report.json --pace 1
+          uv run python -m build.proposals apply --kind "$KIND" \
+            --from-file read.jsonl --report proposals-report.json --pace 1
       - name: Keep the report whatever happens next
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: proposals-${{ matrix.kind }}
-          path: proposals-report.json
+          path: |
+            proposals-report.json
+            read.jsonl
           if-no-files-found: ignore
           retention-days: 30
       - name: Gates on the result
+        if: env.HELD != '1'
         # preflight runs what CI's validate workflow runs; check_redate asks every moved date for
         # the reading behind it. A run that fails here opens no pull request. The test suite is
         # left to the pull request's own CI, where the one failure ADR-004 item 3 expects of a
         # new-candidate batch (the identity pass fixture's tail rows) is visible to the reviewer.
         run: |
           uv run python -m build.preflight --skip-tests
-          if [ "${{ matrix.kind }}" = "redate" ]; then
+          if [ "$KIND" = "redate" ]; then
             uv run python -m build.check_redate --base origin/main
           fi
       - name: Update the one rolling pull request for this kind
+        if: env.HELD != '1'
         env:
           GH_TOKEN: ${{ secrets.GH_FETCH_TOKEN }}
           WORKFLOW_TOKEN: ${{ github.token }}
-          SUPERSEDE_LABEL: proposals-supersede
         # One branch per kind, rebuilt from main on every run, so the pull request always holds
         # today's reading and an unmerged one is replaced rather than stacked. A run that applies
         # nothing closes an open one: yesterday's re-dates that today's reading did not reproduce,
         # or whose proposals left the window, are not left mergeable.
         #
-        # Except a reviewed one. When the open pull request's branch carries any commit the
-        # bridge did not make (a review's drops, ledger entries, renames, a merge of main), the
-        # run neither pushes, edits nor closes it, and today's batch waits: its proposals stay
-        # in the table and apply again on a later run, after the reviewed one merges. The
-        # SUPERSEDE_LABEL on the pull request is a person's say-so to replace it anyway. A branch
-        # that cannot be read stops the run rather than being taken for an unreviewed one.
+        # Every push and delete is leased on the SHA the inspection read. A lease the remote
+        # refuses (exit 3) means someone pushed since: the run stops with a notice and changes
+        # nothing, and the next run inspects again and holds. Only a token the remote refuses
+        # falls back to the workflow token, under the same lease. The carry branch is deleted
+        # last, once its proposals have been delivered, so a run that stops early replays them.
         #
         # The ADR-004 review sheet is generated after the commit, because check_corpus_diff reads
         # the touched products from the committed diff, and a sheet that fails stops the run
         # before anything is pushed.
         run: |
-          KIND="${{ matrix.kind }}"
-          BRANCH="proposals/$KIND"
-          OPEN="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')"
-          SUPERSEDING=""
-          if [ -n "$OPEN" ]; then
-            git fetch --no-tags origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
-            REVIEW="$(uv run python -m build.proposals review-commits --kind "$KIND" \
-              --base origin/main --branch "origin/$BRANCH")"
-            if [ -n "$REVIEW" ]; then
-              LABELS="$(gh pr view "$OPEN" --json labels --jq '.labels[].name')"
-              if grep -qxF "$SUPERSEDE_LABEL" <<< "$LABELS"; then
-                SUPERSEDING=1
-                echo "::notice::Pull request #$OPEN carries review commits and the $SUPERSEDE_LABEL label, so today's run treats it as unreviewed."
-              else
-                if [ -n "$(git status --porcelain sources/)" ]; then
-                  TODAY="today's batch was not pushed; its proposals apply again on a run after #$OPEN merges, while they are inside the read window"
-                else
-                  TODAY="today's run applied nothing and left it open"
-                fi
-                echo "::notice::Held $BRANCH: pull request #$OPEN carries review commits, so $TODAY. Add the $SUPERSEDE_LABEL label to replace it instead."
-                printf '%s\n' "$REVIEW"
-                FIRST="$(git log --format=%ct "origin/main..origin/$BRANCH" | tail -n 1)"
-                DAYS=$(( ($(date -u +%s) - FIRST) / 86400 ))
-                if [ "$DAYS" -ge 5 ]; then
-                  W="${{ inputs.since_days || 7 }}"
-                  echo "::warning::The batch on #$OPEN was applied $DAYS days ago and is still under review. A proposal held behind it leaves the bridge's $W-day read window $W days after it was made; merge #$OPEN or add the $SUPERSEDE_LABEL label."
-                fi
-                exit 0
-              fi
+          URL="https://x-access-token:{token}@github.com/${{ github.repository }}.git"
+          # Exit 0 pushed, 3 the lease was refused (a notice is printed), anything else failed.
+          lease() {
+            uv run python -m build.proposals push --url "$URL" \
+              --token-env GH_TOKEN --token-env WORKFLOW_TOKEN "$@"
+          }
+          clear_carry() {
+            if [ -n "$CARRY_SHA" ]; then
+              lease --branch "$CARRY" --expect "$CARRY_SHA" --delete \
+                || echo "::warning::Could not delete $CARRY; its proposals replay on the next run, which is harmless."
             fi
-          fi
+          }
           if [ -z "$(git status --porcelain sources/)" ]; then
             if [ -n "$OPEN" ]; then
               {
@@ -133,11 +192,22 @@ jobs:
                 echo
                 uv run python -m build.proposals summarize proposals-report.json
               } > close-comment.md
-              gh pr close "$OPEN" --comment "$(cat close-comment.md)" --delete-branch
+              # Delete the branch first, leased on the inspected SHA: a branch that advanced is
+              # left, with its pull request open. Deleting it closes the pull request.
+              rc=0
+              lease --branch "$BRANCH" --expect "$EXPECTED" --delete || rc=$?
+              if [ "$rc" -eq 3 ]; then
+                exit 0
+              elif [ "$rc" -ne 0 ]; then
+                exit "$rc"
+              fi
+              gh pr comment "$OPEN" --body-file close-comment.md
+              gh pr close "$OPEN"
               echo "Closed pull request #$OPEN: nothing reproduced today."
             else
               echo "Nothing applied and no open pull request."
             fi
+            clear_carry
             exit 0
           fi
           LABEL="$(uv run python -m build.proposals label "$KIND")"
@@ -152,10 +222,12 @@ jobs:
             echo
             cat review-sheet.md
           } > pr-body.md
-          REPO_URL="github.com/${{ github.repository }}.git"
-          if ! git push --force "https://x-access-token:${GH_TOKEN}@${REPO_URL}" "$BRANCH"; then
-            echo "::warning::GH_FETCH_TOKEN could not push $BRANCH; pushed with the workflow token instead, so CI on an open pull request will wait for approval."
-            git push --force "https://x-access-token:${WORKFLOW_TOKEN}@${REPO_URL}" "$BRANCH"
+          rc=0
+          lease --branch "$BRANCH" --expect "$EXPECTED" --source HEAD || rc=$?
+          if [ "$rc" -eq 3 ]; then
+            exit 0
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
           fi
           if [ -n "$OPEN" ]; then
             gh pr edit "$OPEN" --body-file pr-body.md
@@ -168,3 +240,4 @@ jobs:
             gh pr create --head "$BRANCH" --title "chore(proposals): $KIND proposals from the platform" \
               --body-file pr-body.md --label "$LABEL"
           fi
+          clear_carry

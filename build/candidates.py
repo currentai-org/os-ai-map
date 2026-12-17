@@ -549,7 +549,8 @@ def summary_markdown(report: dict) -> str:
         "",
         "Each run rebuilds this pull request from `main` with that day's proposals. A run that "
         "applies none closes it. Once a commit other than the bridge's is pushed to this branch, "
-        "runs leave it as it is until it merges or carries the `proposals-supersede` label.",
+        "runs leave it as it is, and carry the proposals they read to the first run after it "
+        "merges, until it merges or carries the `proposals-supersede` label.",
     ]
     if report["rows"]:
         lines += ["", "## Rows added", "", "| Category | Slug | Type | Org | Artifacts |",

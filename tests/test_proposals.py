@@ -302,11 +302,23 @@ def test_a_branch_that_cannot_be_read_stops_the_run_rather_than_reading_as_unrev
         proposals.branch_commits("main", "origin/proposals/redate", cwd=tmp_path)
 
 
+def _job(workflow=WORKFLOW):
+    return yaml.safe_load(workflow.read_text())["jobs"]
+
+
+def _runs(job) -> str:
+    return "\n".join(step.get("run", "") for step in job["steps"])
+
+
 def test_the_workflow_checks_for_review_before_it_replaces_or_closes_anything():
-    run = yaml.safe_load(WORKFLOW.read_text())["jobs"]["bridge"]["steps"][-1]["run"]
+    job = _job()["bridge"]
+    run = _runs(job)
+    inspect = run.index('EXPECTED="$(uv run python -m build.proposals inspect --branch "$BRANCH")"')
     check = run.index("build.proposals review-commits")
-    assert run.index('git fetch --no-tags origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"') < check
-    for action in ("gh pr close", "git push --force", "gh pr edit", "gh pr create"):
+    assert inspect < check
+    assert '--branch "$EXPECTED"' in run[check:check + 200]
+    for action in ("gh pr close", "build.proposals push", "gh pr edit", "gh pr create",
+                   "build.proposals apply"):
         assert check < run.index(action), action
     # The commit the workflow makes is the one review_commits recognizes as the bridge's.
     assert f'git config user.email "{proposals.BRIDGE_EMAIL}"' in run
@@ -314,8 +326,8 @@ def test_the_workflow_checks_for_review_before_it_replaces_or_closes_anything():
 
 
 def test_the_supersede_label_is_the_one_the_runbook_documents():
-    step = yaml.safe_load(WORKFLOW.read_text())["jobs"]["bridge"]["steps"][-1]
-    label = step["env"]["SUPERSEDE_LABEL"]
+    job = _job()["bridge"]
+    label = job["env"]["SUPERSEDE_LABEL"]
     assert label == proposals.SUPERSEDE_LABEL
     assert f"`{label}`" in BRIDGE_DOC.read_text()
     # Both kinds' pull request bodies tell the reviewer the same.
@@ -324,4 +336,263 @@ def test_the_supersede_label_is_the_one_the_runbook_documents():
                                                             "rows": []})
     for body in (redate_body, candidate_body):
         assert f"carries the `{label}` label" in body
-    assert 'gh pr edit "$OPEN" --remove-label "$SUPERSEDE_LABEL"' in step["run"]
+    assert 'gh pr edit "$OPEN" --remove-label "$SUPERSEDE_LABEL"' in _runs(job)
+    # The asset-counters branch answers to the same label: one say-so for every rolling branch.
+    assert _job(COUNTERS)["capture"]["env"]["SUPERSEDE_LABEL"] == label
+
+
+# Lease-protected mutation. #1243 checked the branch for review, then spent minutes applying and
+# gating, then pushed with a bare --force: a review pushed in between was still overwritten, and
+# the no-changes path's `gh pr close --delete-branch` could delete a branch that had advanced.
+# Every push and delete now names the SHA the run inspected, and a refused lease is never retried
+# under another token.
+
+COUNTERS = proposals.ROOT / ".github" / "workflows" / "asset-counters.yml"
+
+
+@pytest.mark.parametrize("workflow", [WORKFLOW, COUNTERS], ids=["proposals", "asset-counters"])
+def test_no_rolling_branch_is_force_pushed_without_a_lease_or_deleted_unchecked(workflow):
+    run = _runs(next(iter(_job(workflow).values())))
+    assert "--force " not in run and "--force\n" not in run and "--delete-branch" not in run
+    assert "--force-with-lease" not in run          # one place builds the lease: build.proposals push
+    commands, current = [], ""
+    for line in run.splitlines():
+        current += line.strip() + " "
+        if not line.rstrip().endswith("\\"):
+            commands.append(current)
+            current = ""
+    mutations = [c for c in commands if ("build.proposals push" in c or c.startswith("lease --"))
+                 and '"$@"' not in c]
+    assert mutations
+    for command in mutations:
+        assert "--expect" in command, command
+
+
+def test_the_close_path_deletes_the_branch_under_the_lease_before_it_closes():
+    run = _runs(_job()["bridge"])
+    delete = run.index('lease --branch "$BRANCH" --expect "$EXPECTED" --delete')
+    assert delete < run.index('gh pr comment "$OPEN"') < run.index('gh pr close "$OPEN"')
+
+
+def test_the_asset_counters_workflow_holds_a_reviewed_branch():
+    job = _job(COUNTERS)["capture"]
+    run = _runs(job)
+    check = run.index("build.proposals review-commits --kind asset-counters")
+    assert run.index('LEASE="$(uv run python -m build.proposals inspect --branch "$BRANCH")"') < check
+    assert check < run.index("--union pending.csv")
+    assert 'git checkout -B "$BRANCH" "$LEASE"' in run       # a reviewed branch is built on, not rebuilt
+    assert 'git commit -m "chore(counters): record new lifetime counter readings"' in run
+    assert proposals.is_bridge_commit(
+        _commit(subject="chore(counters): record new lifetime counter readings"), "asset-counters")
+    # The whole history, or a shallow main would read as the branch's own commits.
+    assert job["steps"][0]["with"]["fetch-depth"] == 0
+
+
+def _remote(tmp_path):
+    """A bare remote with main and a bridge branch on it, and the bridge's clone of it."""
+    remote, bridge = tmp_path / "remote.git", tmp_path / "bridge"
+    _git(tmp_path, "init", "-q", "--bare", "-b", "main", str(remote))
+    _git(tmp_path, "clone", "-q", str(remote), str(bridge))
+    _git(bridge, "commit", "-q", "--allow-empty", "-m", "base", email="maintainer@example.org")
+    _git(bridge, "push", "-q", "origin", "HEAD:refs/heads/main")
+    _git(bridge, "commit", "-q", "--allow-empty", "-m",
+         "chore(proposals): apply new-candidate proposals 2026-12-16")
+    _git(bridge, "push", "-q", "origin", "HEAD:refs/heads/proposals/new-candidate")
+    _git(bridge, "reset", "-q", "--hard", "HEAD~1")
+    return remote, bridge
+
+
+def _head(remote, branch="proposals/new-candidate"):
+    import subprocess
+    out = subprocess.run(["git", "ls-remote", str(remote), f"refs/heads/{branch}"],
+                         capture_output=True, text=True, check=True).stdout
+    return out.split("\t")[0]
+
+
+def _review_lands(tmp_path, remote):
+    """A reviewer clones the branch and pushes a review commit, as during a bridge run."""
+    reviewer = tmp_path / "reviewer"
+    _git(tmp_path, "clone", "-q", "-b", "proposals/new-candidate", str(remote), str(reviewer))
+    _git(reviewer, "commit", "-q", "--allow-empty", "-m", "Drop two rows under the ledger",
+         email="reviewer@example.org")
+    _git(reviewer, "push", "-q", "origin", "HEAD:refs/heads/proposals/new-candidate")
+    return _head(remote)
+
+
+def _denied_then(url_ok):
+    """A runner that refuses the first token the way GitHub does and runs git for the rest."""
+    import subprocess
+
+    def run(cmd, **kw):
+        if "denied.invalid" in cmd[-2]:
+            return subprocess.CompletedProcess(cmd, 128, "", (
+                "remote: Permission to currentai-org/os-ai-map.git denied to someone.\n"
+                "fatal: unable to access 'https://github.com/currentai-org/os-ai-map.git/': "
+                "The requested URL returned error: 403\n"))
+        return subprocess.run(cmd, **kw)
+    return [("GH_TOKEN", "https://x-access-token:t0k@denied.invalid/r.git"), ("WORKFLOW_TOKEN", url_ok)], run
+
+
+def test_a_review_pushed_between_inspection_and_push_is_not_overwritten(tmp_path):
+    remote, bridge = _remote(tmp_path)
+    inspected = proposals.remote_head("proposals/new-candidate", str(remote), cwd=bridge)
+    assert proposals.review_commits(
+        proposals.branch_commits("main", inspected, cwd=bridge), "new-candidate") == []
+    reviewed = _review_lands(tmp_path, remote)
+    _git(bridge, "commit", "-q", "--allow-empty", "-m",
+         "chore(proposals): apply new-candidate proposals 2026-12-17")
+
+    status, _ = proposals.lease_push("proposals/new-candidate", inspected, "HEAD",
+                                     [("GH_TOKEN", str(remote))], cwd=bridge)
+    assert status == proposals.LEASE_REJECTED
+    assert _head(remote) == reviewed
+    # The workflow-token fallback cannot bypass the lease: a refused token moves on to the next
+    # one, and that one is refused by the lease too.
+    remotes, run = _denied_then(str(remote))
+    status, log = proposals.lease_push("proposals/new-candidate", inspected, "HEAD", remotes,
+                                       cwd=bridge, run=run)
+    assert status == proposals.LEASE_REJECTED
+    assert _head(remote) == reviewed
+    assert "t0k" not in "\n".join(log)
+
+
+def test_a_branch_that_advanced_is_not_deleted(tmp_path):
+    remote, bridge = _remote(tmp_path)
+    inspected = proposals.remote_head("proposals/new-candidate", str(remote), cwd=bridge)
+    reviewed = _review_lands(tmp_path, remote)
+    status, _ = proposals.lease_push("proposals/new-candidate", inspected, None,
+                                     [("GH_TOKEN", str(remote))], cwd=bridge)
+    assert status == proposals.LEASE_REJECTED
+    assert _head(remote) == reviewed
+    # Unmoved, the same delete goes through.
+    status, _ = proposals.lease_push("proposals/new-candidate", reviewed, None,
+                                     [("GH_TOKEN", str(remote))], cwd=bridge)
+    assert status == proposals.PUSHED and _head(remote) == ""
+
+
+def test_a_branch_created_after_an_inspection_that_found_none_is_not_overwritten(tmp_path):
+    remote, bridge = _remote(tmp_path)
+    assert proposals.remote_head("proposals/redate", str(remote), cwd=bridge) == ""
+    _git(bridge, "push", "-q", str(remote), "HEAD:refs/heads/proposals/redate")
+    created = _head(remote, "proposals/redate")
+    _git(bridge, "commit", "-q", "--allow-empty", "-m", "chore(proposals): apply redate proposals 2026-12-17")
+    status, _ = proposals.lease_push("proposals/redate", "", "HEAD", [("GH_TOKEN", str(remote))], cwd=bridge)
+    assert status == proposals.LEASE_REJECTED and _head(remote, "proposals/redate") == created
+
+
+def test_an_auth_failure_still_falls_back_to_the_next_token_under_the_lease(tmp_path, capsys):
+    remote, bridge = _remote(tmp_path)
+    inspected = proposals.remote_head("proposals/new-candidate", str(remote), cwd=bridge)
+    _git(bridge, "commit", "-q", "--allow-empty", "-m",
+         "chore(proposals): apply new-candidate proposals 2026-12-17")
+    remotes, run = _denied_then(str(remote))
+    status, log = proposals.lease_push("proposals/new-candidate", inspected, "HEAD", remotes,
+                                       cwd=bridge, run=run)
+    assert status == proposals.PUSHED
+    assert _head(remote) != inspected
+    assert any(line.endswith("under the same lease") for line in log)
+    assert all("t0k" not in line for line in log)
+
+
+def test_the_push_cli_exits_3_on_a_refused_lease_and_tries_no_other_token(tmp_path, capsys,
+                                                                          monkeypatch):
+    remote, bridge = _remote(tmp_path)
+    inspected = proposals.remote_head("proposals/new-candidate", str(remote), cwd=bridge)
+    _review_lands(tmp_path, remote)
+    args = ["push", "--branch", "proposals/new-candidate", "--expect", inspected, "--source", "HEAD",
+            "--url", str(remote)]
+    assert proposals.main(args, root=bridge) == 3
+    assert "::notice::Did not push proposals/new-candidate" in capsys.readouterr().out
+    # An unset token is a refused credential: with no token at all, nothing is pushed.
+    monkeypatch.delenv("GH_FETCH", raising=False)
+    args = ["push", "--branch", "proposals/new-candidate", "--expect", inspected, "--delete",
+            "--url", "https://x-access-token:{token}@example.invalid/r.git", "--token-env", "GH_FETCH"]
+    assert proposals.main(args, root=bridge) == 4
+
+
+@pytest.mark.parametrize("rc,out,err,expected", [
+    (0, "", "", proposals.PUSHED),
+    (1, "To r\n!\tHEAD:refs/heads/b\t[rejected] (stale info)\nDone\n", "", proposals.LEASE_REJECTED),
+    (1, "!\tHEAD:refs/heads/b\t[rejected] (fetch first)\n", "", proposals.LEASE_REJECTED),
+    (1, "!\t(delete):refs/heads/b\t[rejected] (stale info)\n", "", proposals.LEASE_REJECTED),
+    (1, "!\tHEAD:refs/heads/b\t[remote rejected] (cannot lock ref 'refs/heads/b': is at 1 but "
+        "expected 2)\n", "", proposals.LEASE_REJECTED),
+    (1, "!\tHEAD:refs/heads/b\t[remote rejected] (protected branch hook declined)\n", "",
+     proposals.PUSH_FAILED),
+    (128, "", "fatal: Authentication failed for 'https://github.com/o/r.git/'\n", proposals.AUTH_FAILED),
+    (128, "", "remote: Write access to repository not granted.\nfatal: unable to access: The "
+              "requested URL returned error: 403\n", proposals.AUTH_FAILED),
+    (128, "", "fatal: could not read Username for 'https://github.com': terminal prompts disabled\n",
+     proposals.AUTH_FAILED),
+    (128, "", "fatal: unable to access: Could not resolve host: github.com\n", proposals.PUSH_FAILED),
+], ids=["ok", "stale", "fetch-first", "stale-delete", "server-race", "hook", "auth", "403",
+        "no-credential", "network"])
+def test_a_push_is_classified_so_only_a_refused_credential_falls_back(rc, out, err, expected):
+    assert proposals.classify_push(rc, out, err, "refs/heads/b") == expected
+
+
+# Held proposals are carried. Before, a held run left its proposals in the table and warned from the
+# fifth day; the bridge reads seven days and the table keeps fourteen, and the new-candidate
+# producer proposes an artifact only on the day the feed first sees it, so a long hold lost them.
+
+def test_carried_proposals_outlive_the_read_window_and_replay_once_unheld(tmp_path, monkeypatch):
+    remote, bridge = _remote(tmp_path)
+    a = _proposal(proposal_id="redate:p:openness:2026-11-01", created_at="2026-11-01 09:00:00")
+    b = _proposal(proposal_id="redate:p:openness:2026-11-09", created_at="2026-11-09 09:00:00")
+    c = _proposal(proposal_id="redate:p:openness:2026-11-20", created_at="2026-11-20 09:00:00")
+    windows = iter([[a], [b, a], [c]])           # what the table holds inside each day's window
+    monkeypatch.setattr(proposals, "read_table", lambda table, kind, days: next(windows))
+    branch = "proposals-carry/redate"
+
+    def held_run(day):
+        sha = proposals.remote_head(branch, str(remote), cwd=bridge)
+        carry = tmp_path / "carry-in.jsonl"
+        if sha:
+            import subprocess
+            carry.write_text(subprocess.run(["git", "show", f"{sha}:carry.jsonl"], cwd=bridge,
+                                            capture_output=True, text=True, check=True).stdout)
+        out = tmp_path / "read.jsonl"
+        assert proposals.main(["read", "--kind", "redate", "--carry", str(carry), "--out", str(out)],
+                              root=bridge) == 0
+        commit = proposals.carry_commit(out, sha, "redate", date(2026, 11, day), cwd=bridge)
+        assert proposals.lease_push(branch, sha, commit, [("t", str(remote))], cwd=bridge)[0] == \
+            proposals.PUSHED
+        return out
+
+    held_run(2)
+    held_run(10)
+    # a has left the window by now; the carry still holds it, once.
+    sha = proposals.remote_head(branch, str(remote), cwd=bridge)
+    import subprocess
+    carried = subprocess.run(["git", "show", f"{sha}:carry.jsonl"], cwd=bridge, capture_output=True,
+                             text=True, check=True).stdout
+    (tmp_path / "carry-in.jsonl").write_text(carried)
+    out = tmp_path / "replay.jsonl"
+    assert proposals.main(["read", "--kind", "redate", "--carry", str(tmp_path / "carry-in.jsonl"),
+                           "--out", str(out)], root=bridge) == 0
+    replay = proposals.read_file(out)
+    assert [p["proposal_id"] for p in replay] == [a["proposal_id"], b["proposal_id"], c["proposal_id"]]
+    # Replayed through the applier, each is applied or found current from the corpus's own state.
+    root = _corpus(tmp_path / "corpus")
+    report = proposals.apply_redate(root, replay, TODAY, fetch=_same_bytes)
+    assert {o for _, o in _outcomes(report)} == {"applied"}
+    # Once delivered, the carry branch is deleted under its own lease.
+    assert proposals.lease_push(branch, sha, None, [("t", str(remote))], cwd=bridge)[0] == proposals.PUSHED
+    assert proposals.remote_head(branch, str(remote), cwd=bridge) == ""
+
+
+def test_the_workflow_carries_a_held_batch_and_clears_the_carry_only_after_delivery():
+    job = _job()["bridge"]
+    steps = {step.get("name"): step for step in job["steps"]}
+    carry = steps["Carry them behind the held pull request"]
+    assert carry["if"] == "env.HELD == '1'"
+    assert "build.proposals carry-commit" in carry["run"] and '--expect "$CARRY_SHA"' in carry["run"]
+    for name in ("Apply the proposals", "Gates on the result",
+                 "Update the one rolling pull request for this kind"):
+        assert steps[name]["if"] == "env.HELD != '1'", name
+    assert "--carry carry-in.jsonl" in steps["Read the proposals, with any carried from held runs"]["run"]
+    assert "--from-file read.jsonl" in steps["Apply the proposals"]["run"]
+    update = steps["Update the one rolling pull request for this kind"]["run"]
+    assert update.rstrip().endswith("clear_carry")
+    assert update.index('lease --branch "$BRANCH" --expect "$EXPECTED" --source HEAD') < \
+        update.rindex("clear_carry")
