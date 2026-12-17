@@ -1,7 +1,7 @@
 product: triposg
 openness:
-  score: 3
-  class: open_weights
+  score: 2
+  class: restricted
   components:
     weights:
       value: open
@@ -22,19 +22,16 @@ openness:
     - name: Tencent-Hunyuan-Community-License
       detail: the NOTICE says the software contains code derived from HunyuanDiT, which Tencent licenses
         under this license, without naming the files; it excludes the same three territories
-    context:
-      optional-preprocessing:
-        value: bria-rmbg-1.4
-        detail: the image-to-3D script downloads BRIA's RMBG-1.4 background remover, licensed for non-commercial
-          use, and runs it only on an input image without a usable alpha channel; a pre-segmented image
-          or another background remover does the same job, and the scribble script does not use it, so it
-          does not govern
+    - name: bria-rmbg-1.4
+      detail: BRIA's RMBG-1.4 background remover, which the image-to-3D script downloads and loads on every
+        run and calls on any input without a usable alpha channel; its card releases it for non-commercial
+        use only, with commercial use by separate agreement with BRIA
   confidence: high
-  note: The TripoSG weights are MIT-licensed and download freely, but the inference package they run in
-    is derived from Tencent's FlashVDM and HunyuanDiT and carries Tencent's community license, which does
-    not apply in the EU, the UK or South Korea. The image-to-3D script also fetches a background remover
-    licensed for non-commercial use, which an image with its background already removed never calls. Only
-    inference code is published and the training data is not released.
+  note: The TripoSG weights are MIT-licensed and download freely, but the image-to-3D script also downloads
+    and loads BRIA's RMBG-1.4 background remover, which may not be used commercially without a separate
+    agreement with BRIA. The inference package is derived from Tencent's FlashVDM and HunyuanDiT and carries
+    Tencent's community license, which does not apply in the EU, the UK or South Korea. Only inference code
+    is published and the training data is not released.
   raw: weights:open(TripoSG and TripoSG-scribble download from Hugging Face without a gate);data:described(the
     paper and README describe two million curated image-SDF pairs; none are released);code:partial(inference
     scripts only; no training code);license:MIT(the weights and the root of the repository)+Tencent-Hunyuan-FlashVDM-Community-License(triposg/LICENSE,
@@ -42,10 +39,10 @@ openness:
     the NOTICE says is derived from FlashVDM; excludes the EU, UK and South Korea, and a licensee above
     1 million monthly active users must ask Tencent)+Tencent-Hunyuan-Community-License(the NOTICE says the
     software contains code derived from HunyuanDiT, which Tencent licenses under this license, without naming
-    the files; it excludes the same three territories);optional-preprocessing:bria-rmbg-1.4(the image-to-3D
-    script downloads BRIA's RMBG-1.4 background remover, licensed for non-commercial use, and runs it only
-    on an input image without a usable alpha channel; a pre-segmented image or another background remover
-    does the same job, and the scribble script does not use it, so it does not govern)
+    the files; it excludes the same three territories)+bria-rmbg-1.4(BRIA's RMBG-1.4 background remover,
+    which the image-to-3D script downloads and loads on every run and calls on any input without a usable
+    alpha channel; its card releases it for non-commercial use only, with commercial use by separate agreement
+    with BRIA)
   last_verified: '2026-12-17'
   sources:
   - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/LICENSE
@@ -116,7 +113,8 @@ openness:
     - license
   - url: https://huggingface.co/briaai/RMBG-1.4/raw/main/README.md
     shows: 'Card metadata "license_name: bria-rmbg-1.4"; "RMBG v1.4 is available as a source-available model
-      for non-commercial use."'
+      for non-commercial use."; License: "The model is released under a Creative Commons license for non-commercial
+      use." and "Commercial use is subject to a commercial agreement with BRIA."'
     accessed: '2026-12-17'
     http_status: 200
     content_sha256: 3158f0a9d0505cfa844b636c520ebdb065257e755b82c4cb963490aca2403921

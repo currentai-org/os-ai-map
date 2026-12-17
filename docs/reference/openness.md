@@ -734,10 +734,15 @@ The cases it has settled:
   command fetches them with the weights. It scores 2/restricted, down from a hand score of 3.
 - **latentsync** is governed the same way: lip-syncing a video runs every frame through a face
   detector built on InsightFace models. 2/restricted, down from 3.
-- **open-sora** is governed by FLUX.1 [dev]'s non-commercial license. The README's only
-  download command fetches the whole checkpoint repository, `flux1-dev.safetensors` included,
-  and its text-to-video instructions lead with the pipeline that runs through FLUX. 2/restricted,
-  down from 3.
+- **triposg** is governed by BRIA's RMBG-1.4 background remover, whose card releases it for
+  non-commercial use only. The image-to-3D script downloads and loads it on every run, though it
+  only calls it on an input without a usable alpha channel. 2/restricted, down from 3.
+- **open-sora** is governed by the HunyuanVideo VAE that every text-to-video and image-to-video
+  config loads, under the territorially bounded Tencent Hunyuan Community License: 3/open_weights.
+  FLUX.1 [dev]'s non-commercial weights sit in the same checkpoint repository, which the README's
+  download command fetches, but only the optional text-to-image-to-video pipeline loads them and
+  the direct text-to-video configs load no FLUX weights, so they are recorded under `context` and
+  do not govern.
 - **detectron2** stays governed by its Apache-2.0 framework, because its CC-BY-SA-3.0 model zoo
   is optional output of training. **dlib** stays on BSL-1.0, because the non-commercial 68-point
   landmark model is a manual, optional download. **habitat** stays on MIT, because its CC

@@ -86,8 +86,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 - DarijaMMLU's openness moved from 5/open to 2/restricted: 14,575 of its 22,027 questions are Darija
   translations of ArabicMMLU, whose CC BY-NC license covers translations, so the card's MIT grant reaches
-  only the questions translated from MMLU. TripoSG's Tencent Hunyuan FlashVDM Community License is now
-  its own license part, and the license joins the model ladder's `use_bounded` tier; TripoSG stays 3
+  only the questions translated from MMLU. TripoSG's openness moved from 3/open_weights to 2/restricted:
+  its image-to-3D script downloads BRIA's non-commercial RMBG-1.4 background remover by default, and
+  its Tencent Hunyuan FlashVDM Community License is now its own license part. The two licenses join the
+  model ladder's `commercial_forbidden` and `use_bounded` tiers
   ([#1261](https://github.com/currentai-org/os-ai-map/pull/1261)).
 - In Image, video, 3D & music generation, the thirteen models on capability rung 1 for having no board
   entry were reassessed on other comparable evidence. SANA, YuE and TripoSG move from 1 to 2. The other ten
