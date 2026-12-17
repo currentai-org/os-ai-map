@@ -84,6 +84,14 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Capability `basis` now separates a benchmark of a product from a benchmark of a system that
+  uses it. `vllm` and `openhands` are `feature_matrix`, because AMD's MLPerf submissions measure
+  AMD's hardware and the OpenHands Index ranks the models driving the agent. `sglang` is
+  `benchmark`, read off a same-hardware head-to-head against vLLM. `tensorrt-llm` keeps
+  `benchmark` on that same run, and `megatron-lm` and `wildguard` keep `feature_matrix`, each
+  with a `basis_detail` that says why. Mistral Studio's capability axis is held pending a fresh
+  source review. No score moved
+  ([#1251](https://github.com/currentai-org/os-ai-map/pull/1251)).
 - Capability `basis` now names the instrument that set the band, not the strongest evidence
   cited, and `benchmark` means an empirical result measured on a workload, whoever reported it:
   a vendor's own published benchmark qualifies, a spec-sheet figure does not, and independence is
