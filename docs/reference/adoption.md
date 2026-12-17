@@ -461,6 +461,17 @@ a pass applies them.
   decline. A confirmed factual error is corrected by a person in either direction, with the evidence
   in the note, and a discontinued product keeps its place and records it in `lifecycle`
   (R-2026-12-07-a).
+- **The weekly reconciliation records every disagreement and says when one is due, never acts on
+  it.** Each disagreement is kept in the persistent disagreement queue
+  (`sources/snapshots/adoption_disagreements.yaml`) with when it was first and last seen and how
+  many weeks in a row. A higher band measured on two consecutive weeks is due for an upgrade
+  proposal; a lower band on the same instrument for eight consecutive weeks is due for an
+  investigation of the decline; a lower band for fewer weeks is recorded and nothing more; a
+  different instrument is a coverage question however long it lasts. Both thresholds are defaults,
+  to be calibrated. A due entry is a work item for a person, who re-reads the evidence and makes any
+  change in a pull request; the queue never re-bands an axis or removes a date, and a disagreement
+  that stops keeps its record, marked resolved
+  ([the operations runbook](../operations/deploy-evaluation.md#the-persistent-disagreement-queue)).
 - **A measured signal on an already-declared artifact beats a hand-set band.** The artifact was
   declared, so the count is the instrument the record already claims to have been read with, and
   the band follows the count. A person re-reading it re-bands, with the figure in the note, within

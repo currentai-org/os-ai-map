@@ -560,15 +560,19 @@ def remote_head(branch: str, remote: str = "origin", cwd: Path | None = None) ->
 #
 # The asset-counters workflow keeps its own carry the same way, `proposals-carry/asset-counters`,
 # holding every lifetime counter reading it captured that `main` does not have yet (see
-# `build.snapshot_counters`).
+# `build.snapshot_counters`). The weekly adoption reconciliation keeps the persistent disagreement
+# queue on `proposals-carry/adoption-disagreements` until `main` holds the same queue (see
+# `build.disagreement_queue`).
 
 #: The prefix of a carry branch, and the one file on it. Proposal kinds carry JSON Lines; the
 #: asset-counters workflow carries the readings not yet on `main`, as `build.snapshot_counters`
-#: writes them.
+#: writes them, and the adoption reconciliation carries its disagreement queue, as
+#: `build.disagreement_queue` writes it.
 CARRY_PREFIX = "proposals-carry/"
 CARRY_FILE = "carry.jsonl"
 COUNTERS = "asset-counters"
-CARRY_FILES: dict[str, str] = {COUNTERS: "asset_counters.csv"}
+DISAGREEMENTS = "adoption-disagreements"
+CARRY_FILES: dict[str, str] = {COUNTERS: "asset_counters.csv", DISAGREEMENTS: "adoption_disagreements.yaml"}
 
 #: The outcomes that settle a proposal for good: `main` already has it, or it is refused.
 SETTLED = (ALREADY_CURRENT, REJECTED)
@@ -580,9 +584,11 @@ def carry_file(kind: str) -> str:
 
 
 def carried_count(kind: str, text: str) -> int:
-    """How many proposals, or readings, a carry file holds (a CSV's header is not one)."""
+    """How many proposals, or readings, a carry file holds (a CSV's header is not one). For the
+    disagreement queue it is the file's lines: any queue at all is carried, and the workflow empties
+    the file to delete the branch once `main` holds the same queue."""
     lines = [line for line in text.splitlines() if line.strip()]
-    return max(len(lines) - 1, 0) if kind in CARRY_FILES else len(lines)
+    return max(len(lines) - 1, 0) if carry_file(kind).endswith(".csv") else len(lines)
 
 
 def merge_proposals(*batches: list[dict]) -> list[dict]:
@@ -633,9 +639,12 @@ def carry_commit(path: Path, parent: str, kind: str, today: date, cwd: Path | No
     blob = git("hash-object", "-w", "--", str(Path(path).resolve()))
     tree = git("mktree", stdin=f"100644 blob {blob}\t{carry_file(kind)}\n")
     count = carried_count(kind, Path(path).read_text())
-    message = (f"chore(counters): carry {count} lifetime counter readings {today.isoformat()}"
-               if kind == COUNTERS else
-               f"chore(proposals): carry {count} {kind} proposals {today.isoformat()}")
+    if kind == COUNTERS:
+        message = f"chore(counters): carry {count} lifetime counter readings {today.isoformat()}"
+    elif kind == DISAGREEMENTS:
+        message = f"chore(reconciliation): carry the adoption disagreement queue {today.isoformat()}"
+    else:
+        message = f"chore(proposals): carry {count} {kind} proposals {today.isoformat()}"
     return git("commit-tree", tree, *(["-p", parent] if parent else []), "-m", message)
 
 
@@ -792,14 +801,14 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
                              "tried only when the remote refuses the credential")
 
     carry_p = sub.add_parser("carry-commit", help="commit a carry file for a kind's carry branch")
-    carry_p.add_argument("--kind", required=True, choices=sorted([*HANDLERS, COUNTERS]))
+    carry_p.add_argument("--kind", required=True, choices=sorted([*HANDLERS, *CARRY_FILES]))
     carry_p.add_argument("--file", type=Path, required=True)
     carry_p.add_argument("--parent", default="", help="the carry branch's head, empty if none")
     carry_p.add_argument("--today", default=None)
 
     persist_p = sub.add_parser(
         "carry", help="make a carry branch hold a file, leased on the SHA the run read")
-    persist_p.add_argument("--kind", required=True, choices=sorted([*HANDLERS, COUNTERS]))
+    persist_p.add_argument("--kind", required=True, choices=sorted([*HANDLERS, *CARRY_FILES]))
     persist_p.add_argument("--file", type=Path, required=True,
                            help="what the branch should hold; nothing in it deletes the branch")
     persist_p.add_argument("--branch", required=True)

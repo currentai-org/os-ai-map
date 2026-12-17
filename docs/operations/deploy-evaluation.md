@@ -183,8 +183,9 @@ Once the tables exist on the platform:
 Publishing the tables is the maintainer's half. The repository half runs on its own:
 `.github/workflows/adoption-reconciliation.yml`, Monday 05:00 UTC, builds the reconciliation from
 a live read, dates every adoption axis whose route re-measured the recorded band, and writes the
-disagreements to the run summary as the tier-change queue. It opens one PR per run when a date
-moved, and exits quietly with the queue in the summary when none did. The summary and the PR both
+disagreements to the run summary as the tier-change queue and to the persistent disagreement
+queue (below). It opens one PR per run when a date moved or the persistent queue differs from
+`main`'s, and exits quietly with the queue in the summary when neither did. The summary and the PR both
 list every match the run did not date with its reason, such as a hold, a stored date newer than
 the observation, or a route that does not sum every download channel the record sums.
 
@@ -218,7 +219,7 @@ Expect a scheduled entry to start hours after its cron; GitHub delays them under
 Monday gates on this repo have been observed starting five to six hours late. The job's ordering
 constraint is the Sunday platform sweep, which that delay cannot reach.
 
-Three things to read on a green run, in this order:
+Four things to read on a green run, in this order:
 
 1. **The queue in the run summary.** A week that re-dates nothing and queues sixty products is
    the week the queue matters most, which is why it is written whether or not a PR opens.
@@ -239,6 +240,172 @@ Three things to read on a green run, in this order:
    ([AD-5](../architecture/data-architecture.md#ad-5-agreement-means-route-aware-reconciliation-not-equality)).
    The step is advisory and blocks nothing. A step that shows `failure` crashed or could not read
    its input; that is worth fixing, but it did not gate anything.
+4. **The persistent disagreement queue section** of the summary, and the same lines in the PR
+   body: how many disagreements are open by status, and each one due for a person (below).
+
+### The persistent disagreement queue
+
+The run summary expires and starts empty every week, so it cannot say whether a disagreement is a
+week old or two months old. `build/disagreement_queue.py` keeps every disagreement the run sees in
+`sources/snapshots/adoption_disagreements.yaml` instead, and the next run starts from it.
+
+**The file.** YAML with three keys, schema `docs/schemas/adoption_disagreements.schema.json`.
+`runs` lists each run that updated the queue (its platform run, when that run started, the
+observation snapshot it read, the date of the read). `disagreements` holds one line per
+disagreement: the product, `kind` (`tier_change` on the recorded instrument, `route_disagreement` on
+another), `direction` (`up` or `down`), the recorded level and instrument, the latest measured level,
+instrument, route and figure, `first_seen` and `last_seen`, `runs_seen`, `consecutive_runs`,
+`due_since`, the first and last run that saw it, and `status`. A disagreement is the same one while
+the product, its recorded band and instrument, the route, the route's instrument and the direction
+stay the same; its measured level may move within that direction.
+
+**Which runs count.** Only a read that could date an axis updates the queue: bound to one
+materialization whose run was `SCHEDULED`, succeeded, and is recent. Any other read leaves the file
+as it was, and the summary says why. A second read of the run or snapshot the queue already
+records changes nothing, so dispatching the workflow again counts no week twice.
+`consecutive_runs` counts weeks in a row: a counted run that measured nothing for the product sets
+it to 0 and leaves the entry open, and two counted runs whose materializations started more than
+ten days apart are not consecutive.
+
+**Status.** What each disagreement waits for, under the weekly thresholds in
+`docs/reference/adoption.md`:
+
+| Status | Meaning |
+|---|---|
+| `watching` | a tier change below its threshold: recorded, no work item |
+| `proposal_due` | a higher band on two consecutive weeks: an upgrade for a person to propose and merge |
+| `investigation_due` | a lower band on eight consecutive weeks: a sustained decline for a person to investigate and decide |
+| `coverage_question` | a different instrument from the recorded one: a question about measurement coverage, never evidence of decline |
+| `resolved` | no longer observed; `resolution` says why and `resolved_on` when |
+
+A due status stays until the entry resolves. A disagreement resolves as `measured_band_matched`,
+`recorded_band_changed` (a person re-banded it; a new entry opens if the route still disagrees),
+`superseded` (the route, its instrument or the direction changed; likewise), `product_ended` or
+`no_recorded_band`. A resolved entry stays in the file with its history; nothing is ever deleted
+from it.
+
+**What it never does.** The queue is the only file the step writes. No status opens a pull
+request, re-bands an axis, removes a date or releases a hold: a person acting on a `proposal_due`
+or `investigation_due` entry re-reads the evidence and changes the score in a pull request of
+their own (`docs/workflows/update-product.md`), and the next run resolves the entry as
+`recorded_band_changed`.
+
+**How it is carried.** Every PR that delivers the queue to `main` is a weekly re-dating PR, and
+those are sometimes closed unmerged or merged late, so `main`'s copy can lag. The newest queue is
+therefore kept on the branch `proposals-carry/adoption-disagreements` (one file,
+`adoption_disagreements.yaml`), the same convention as the proposals bridge's carry branches
+(`docs/operations/proposals-bridge.md`):
+
+- The run reads the carry's head with `build.proposals inspect`, then decides where to start
+  (`build.disagreement_queue start`). With no carry, it starts from `main`'s copy, or from nothing.
+  With a carry, it starts from the carry's queue, after checking it: a carry file that is not YAML
+  or fails `check` stops the queue part of the run (below) with that reason. If `main`'s copy is
+  the carry's, or one the carry held earlier (a re-dating PR that merged late), `main` only lags
+  and the carry is used as it is.
+- If `main`'s copy is one the carry never held, someone changed it by another route: a commit on a
+  re-dating PR before it merged, or a pull request of its own. The run then finds the carry version
+  that records the same runs as `main`'s copy, takes what `main` changed against it field by field,
+  and applies those changes to the carry's newer queue, so neither side loses anything. An entry
+  that is resolved on `main` is the exception: `main`'s record of it is taken whole, because a
+  resolved entry never changes once `main` has it. The carry's later sightings of it are not lost:
+  their runs stay in `runs`, and a run that still sees the disagreement opens a new entry for it,
+  as after any resolution. The step log lists each change it applied, and for a resolved entry
+  what the carry's own record had said. It refuses, rather than drop either side, when an edit and
+  the carry changed the same field of an open entry differently, when `main`'s copy removed an
+  entry or changed the `runs` list, or when no carry version records the runs `main`'s copy does.
+- The run then checks the queue it built, `check --base-ref origin/main` included, before it writes
+  anything: a queue that would fail the gates goes nowhere.
+- After the summary and before the gates and the PR, it writes the queue to the carry
+  (`build.proposals carry`), leased on the head it read, so a week whose gates or PR fail loses
+  nothing. A carry created from nothing first records `main`'s copy, so the carry's history always
+  holds the version `main` last received. When `main` already holds exactly this queue it deletes
+  the carry instead, under the same lease, and the next run starts from `main`.
+- A refused lease, or a carry push the remote declines, fails the run at that step, before the
+  gates and the re-dating PR, so that week's dates wait for the next run too. That is deliberate.
+  Only this workflow writes the carry, one run at a time, so a refused lease means someone
+  changed the carry while the run was working, and a declined push means the branch's protection
+  changed. Either way the run cannot know which queue is current, and opening a PR with its own
+  would put a second, competing copy in front of a reviewer. The next run starts from whatever the
+  carry then holds.
+- The re-dating PR commits the queue as the run left it. Closing a stale re-dating PR loses
+  nothing, because the next PR carries the newer queue.
+- These steps run only on `main`; a dispatch on another branch neither reads nor writes the carry.
+
+**When the queue cannot be updated.** A carry that does not check, an edit on `main` that cannot be
+merged, a queue that fails its own gate, or any other failure of the fold never holds up the dates. The run puts `main`'s copy of
+the file back, leaves the carry as it was, and goes on: the summary is written, its queue section
+starts `QUEUE NOT UPDATED this run` with the reason, and the re-dating PR opens with the dates
+and without the queue file. The last step then fails the run, so the sentinel opens with the
+reason. Fix the cause (correct the carry, or carry `main`'s edit over by hand as below) and
+dispatch the workflow; the read is counted then.
+
+**To repair a carry that every run refuses.** If the same reason comes back week after week, the
+carry holds a queue the run cannot build on: for example, it was rolled back by hand and has lost a
+week `main` already holds, so `check --base-ref origin/main` fails every queue built on it. Compare
+the two copies first:
+
+```bash
+git fetch origin "+refs/heads/main:refs/remotes/origin/main" \
+  "+refs/heads/proposals-carry/adoption-disagreements:refs/remotes/origin/proposals-carry/adoption-disagreements"
+git show origin/proposals-carry/adoption-disagreements:adoption_disagreements.yaml > q.yaml
+uv run python -m build.disagreement_queue check --queue q.yaml --base-ref origin/main
+```
+
+- If `main`'s copy holds everything worth keeping (every run, and every entry the carry has),
+  delete the carry: `git push origin --delete proposals-carry/adoption-disagreements`. The next run
+  starts from `main`'s copy and writes a new carry.
+- Otherwise fix `q.yaml` until that check passes: start from `main`'s copy and add what only the
+  carry recorded, keeping `runs` in order and every resolved entry as `main` has it. Then commit it
+  as `adoption_disagreements.yaml` on the carry branch and push without force, as for a bridge carry.
+  Either way, dispatch the workflow afterwards.
+
+**To correct an entry by hand,** edit the carry branch and push it, as for a bridge carry. The run
+reads the carry's head before it writes and leases its write on it, so a run in progress when you
+push fails without overwriting you, and the next run starts from your edit. With no carry branch,
+edit the file on `main` in a pull request. An edit that reaches `main` while a carry exists is
+merged onto the carry by the next run, as above, but editing the carry is the direct route: it
+cannot conflict with a week the carry already holds. Make the same edit on both when a re-dating PR
+is open, or merge that PR first. Each run re-reads an open entry's measurement (measured level and
+instrument, route, route authority, figure and its date) from the week's read, so a hand edit to
+those fields lasts only until the next run that measures the product; a correction meant to stay
+belongs in the route or the score, not the queue.
+
+`build.disagreement_queue check` checks the schema, one open entry per product, a status that
+follows from the entry, and dates and counts in order. It is a step of the `validate` workflow, so
+of `build.preflight`, and of the weekly run's gates. With `--base-ref REF` it also checks that the
+file only grew against `REF`'s copy: `REF`'s runs are the first runs here, no entry was removed,
+and no resolved entry changed; deleting a file `REF` has fails too, and so does a `REF` that is
+not a commit in the clone. The `validate` workflow runs that against the pull request's base, and
+the weekly run against `origin/main` before it writes the carry, so a pull request that resolves a
+conflict by taking an older copy of the file fails there. Locally:
+`uv run python -m build.disagreement_queue check --base-ref origin/main`.
+
+```bash
+git fetch origin "+refs/heads/proposals-carry/adoption-disagreements:refs/remotes/origin/proposals-carry/adoption-disagreements"
+git show origin/proposals-carry/adoption-disagreements:adoption_disagreements.yaml > q.yaml
+uv run python -m build.disagreement_queue show --queue q.yaml    # what is open and what is due
+uv run python -m build.disagreement_queue check --queue q.yaml
+```
+
+**The first run.** With neither a carry nor a file on `main`, the first counted run opens one entry
+for every tier change and route disagreement it measures, each seen once, `watching` or
+`coverage_question`, and nothing due: no earlier week was recorded, so none is counted. The
+second counted run is the first that can make a higher band `proposal_due`.
+
+**Known behavior.**
+
+- Each re-dating PR changes the file, so two weekly PRs open at once conflict on it. Merge the
+  newer one; the older one's queue is already inside it. Close the older PR, or resolve its
+  conflict by taking the newer copy (`check --base-ref` fails a resolution that takes the older one).
+- A same-day re-dispatch whose read is new (a newer materialization, so the week counts) updates the
+  carry, then fails when it pushes the day's `adoption-freshness/<date>` branch, which the earlier
+  run already created. Nothing is lost: the carry holds the newer queue, and the next day's run, or
+  the next week's, delivers it in its PR. The morning's PR still carries the earlier queue.
+- Renaming a route (a new `route_id` for the same measurement) supersedes every open entry on the
+  old route: each resolves as `superseded`, and a new entry opens on the new route with
+  `runs_seen` and `consecutive_runs` back at 1, so a streak toward `proposal_due` or
+  `investigation_due` starts again. Rename routes rarely, and check the queue's due entries before
+  one ships.
 
 ## Note on the current state
 
