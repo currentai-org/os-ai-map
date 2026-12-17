@@ -84,6 +84,11 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- DarijaMMLU's openness moved from 5/open to 2/restricted: 14,575 of its 22,027 questions are Darija
+  translations of ArabicMMLU, whose CC BY-NC license covers translations, so the card's MIT grant reaches
+  only the questions translated from MMLU. TripoSG's Tencent Hunyuan FlashVDM Community License is now
+  its own license part, and the license joins the model ladder's `use_bounded` tier; TripoSG stays 3
+  ([#1261](https://github.com/currentai-org/os-ai-map/pull/1261)).
 - Capability `basis` now names the instrument that sets each band for the anchors and mixed
   cases measured on systems. `vllm` is `feature_matrix`: it anchors `inference_code` on breadth,
   and AMD's MLPerf results corroborate it without setting it. `sglang` is `benchmark`, placed at
