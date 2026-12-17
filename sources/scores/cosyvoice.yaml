@@ -74,27 +74,53 @@ adoption:
     http_status: 200
     content_sha256: 9d4fd1f889fc515baacede44c0a86fe52465dd2e6c39c000953dc6c67c38258f
 capability:
-  score: 3
+  score: 2
   basis: benchmark
   basis_detail: self-reported Seed-TTS-eval zero-shot WER/CER and speaker similarity
-  value: The card reports zero-shot results on the Seed-TTS test-zh, test-en and test-hard sets against other systems;
-    the README lists 9 languages and 18+ Chinese dialects with instruction control.
+  value: The card reports zero-shot results on the Seed-TTS test-zh, test-en and test-hard sets beside other
+    systems, MiniMax-Speech among them; the README lists 9 languages and 18+ Chinese dialects with instruction
+    control.
   confidence: low
-  note: A leading open Chinese voice-cloning line with dialect coverage few peers match. It is not on the Artificial
-    Analysis TTS leaderboard, so it is placed on its own reported results on a shared public test set, level with
-    Kokoro, rather than on a blind listening test.
+  note: A leading open Chinese voice-cloning line with dialect coverage few peers match. Listeners have
+    not rated it, and on the shared Seed-TTS test sets it does not beat MiniMax-Speech, which they rate
+    above Kokoro, on both error rate and speaker similarity, so it sits level with Kokoro.
   relative_to: kokoro
   relation: at
-  last_verified: '2026-09-27'
+  comparison:
+    last_attested: '2026-12-16'
+    sources:
+    - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+      shows: Row 70 is "Kokoro 82M v1.0" at an Elo of 1060, "95% interval 1050 to 1070", flagged open weights;
+        "There are 20 open weights models out of 110 total." No open-weights CosyVoice row; the board files
+        "Qwen-Audio-3.1-TTS-Plus" and "Qwen-Audio-3.0-TTS-Plus" under "/text-to-speech/model-families/cosyvoice-tts".
+      accessed: '2026-12-16'
+      http_status: 200
+      content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
+  last_verified: '2026-12-16'
   sources:
   - url: https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/raw/main/README.md
-    shows: Results table columns "test-zh<br>CER (%) ↓" and "test-en<br>WER (%) ↓" on the Seed-TTS evaluation.
-    accessed: '2026-09-27'
+    shows: 'Seed-TTS results table: "| MiniMax-Speech | ❌ | - | 0.83 | 78.3 | 1.65 | 69.2 | - | - |" and
+      "| Fun-CosyVoice3-0.5B-2512 | ✅ | 0.5B | 1.21 | 78.0 | 2.24 | 71.8 | 6.71 | 75.8 |" (test-zh CER and
+      similarity, then test-en WER and similarity).'
+    accessed: '2026-12-16'
     http_status: 200
     content_sha256: d4ec0fe1342b60a424ce1cd8971c670d26be38068a96148bcb6a1b8a334c3088
   - url: https://raw.githubusercontent.com/QwenAudio/CosyVoice/HEAD/README.md
-    shows: '"Covers 9 common languages (Chinese, English, Japanese, Korean, German, Spanish, French, Italian, Russian),
-      18+ Chinese dialects/accents".'
-    accessed: '2026-09-27'
+    shows: '"Covers 9 common languages (Chinese, English, Japanese, Korean, German, Spanish, French, Italian,
+      Russian), 18+ Chinese dialects/accents".'
+    accessed: '2026-12-16'
     http_status: 200
-    content_sha256: 66436370172c2830ed98aa643b31898c65e16eee14ade68f00828d21fae602e0
+    content_sha256: 3ffb461b4bc6033f86f0cae37c7c0399384faa25687605b32ba8c10b15e1d9b2
+  - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+    shows: Row 51 is "Speech-02-HD" (MiniMax) at an Elo of 1099, "95% interval 1089 to 1109"; no open-weights
+      CosyVoice row. "There are 20 open weights models out of 110 total."
+    accessed: '2026-12-16'
+    http_status: 200
+    content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
+  - url: https://arxiv.org/html/2505.07916
+    shows: 'MiniMax-Speech paper: "We assessed the performance of MiniMax-Speech against the ElevenLabs
+      Multilingual v2 model in multilingual synthesis." and "The MiniMax-Speech model described in this
+      paper corresponds to the Speech-02-HD model in Artificial Arena."'
+    accessed: '2026-12-16'
+    http_status: 200
+    content_sha256: 86127d033a8f4182a0c0aa87ebdd290dfb62a1d31cc56f30e853de665281c6eb
