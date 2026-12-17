@@ -8,34 +8,37 @@ openness:
       detail: framework; isaaclab_mimic is Apache-2.0
     source:
       value: public
-      detail: the framework builds from the repo; it runs on Isaac Sim, whose runtime is proprietary
+      detail: the framework builds from the repo; workflows on Isaac Sim need its proprietary runtime, Kit-less
+        Newton workflows do not
     core-gated:
       value: ungated
       detail: no feature of the framework is withheld
   confidence: medium
-  note: 'The framework itself is BSD-3-Clause, with nothing set aside for a paid tier. It cannot run on its own,
-    though: it sits on Isaac Sim, whose Omniverse Kit runtime and 3D assets are proprietary NVIDIA software, and
-    the optional mimic extension needs the proprietary cuRobo.'
-  raw: license:BSD-3-Clause(framework; isaaclab_mimic is Apache-2.0);source:public(the framework builds from the
-    repo; it runs on Isaac Sim, whose runtime is proprietary);core-gated:ungated(no feature of the framework is
-    withheld)
-  last_verified: '2026-09-27'
+  note: The framework itself is BSD-3-Clause, with nothing set aside for a paid tier. Workflows built on
+    Isaac Sim also need its Omniverse Kit runtime and 3D assets, which are proprietary NVIDIA software,
+    while Kit-less workflows on the Newton engine run without it; the optional mimic extension needs the
+    proprietary cuRobo.
+  raw: license:BSD-3-Clause(framework; isaaclab_mimic is Apache-2.0);source:public(the framework builds
+    from the repo; workflows on Isaac Sim need its proprietary runtime, Kit-less Newton workflows do not);core-gated:ungated(no
+    feature of the framework is withheld)
+  last_verified: '2026-12-17'
   sources:
   - url: https://raw.githubusercontent.com/isaac-sim/IsaacLab/main/LICENSE
-    shows: 'LICENSE: "Copyright (c) 2022-2025, The Isaac Lab Project Developers ... SPDX-License-Identifier: BSD-3-Clause"
-      followed by the BSD 3-Clause text.'
-    accessed: '2026-09-27'
+    shows: 'LICENSE: "Copyright (c) 2022-2026, The Isaac Lab Project Developers" ... "SPDX-License-Identifier:
+      BSD-3-Clause" followed by the BSD 3-Clause text.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: df351ebfa8af317bf5a9ad83df63a8b68e4f5c04b71f30767cdb27aa434eac62
+    content_sha256: 932e8d7120d38062d68754314b8be64380bc8236eb012626f9c6c1353d6dc9df
     establishes:
     - license
   - url: https://raw.githubusercontent.com/isaac-sim/IsaacLab/main/README.md
-    shows: 'README License section: the framework is BSD-3, the isaaclab_mimic extension Apache 2.0; "Isaac Lab
-      requires Isaac Sim, which includes components under proprietary licensing terms", and isaaclab_mimic requires
-      cuRobo, "which has proprietary licensing terms".'
-    accessed: '2026-09-27'
+    shows: 'README License section: the framework is BSD-3, the isaaclab_mimic extension Apache 2.0; for
+      workflows that require Isaac Sim "it includes components under proprietary licensing terms. Kit-less
+      Newton workflows do not require Isaac Sim."; isaaclab_mimic requires cuRobo, "which has proprietary
+      licensing terms".'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: fa7bc112d6d65a4e156f444281e0b18579575ddddb8aa9c9e11d89b194ed45c5
+    content_sha256: 686e18aad89628b180eac4d3a229726400f91e7334042ffcafd921da2b4276f7
     establishes:
     - license
     - source
@@ -43,16 +46,17 @@ openness:
   - url: https://raw.githubusercontent.com/isaac-sim/IsaacLab/main/docs/licenses/dependencies/isaacsim-license.txt
     shows: 'Vendored Isaac Sim license: Isaac Sim''s code is Apache 2.0, but "building or using the software requires
       additional components licenced under other terms ... the Omniverse Kit SDK, as well as 3D models and textures".'
-    accessed: '2026-09-27'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: c43354cdc674d47195b77a88b08af27ecf9ca356e754f5040f281e46a9831d89
     establishes:
     - source
   - url: https://ungh.cc/repos/isaac-sim/IsaacLab/files/main
-    shows: Full listing of the main branch, 1,993 paths; no enterprise, ee or commercial path.
-    accessed: '2026-09-27'
+    shows: Full listing of the main branch, 4,648 paths, among them "source/isaaclab/docs/README.md"; no enterprise,
+      ee or commercial path.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 735290cad740928b5d034d7ec4758240bf06a45da913e9f59e3ec6f6e3f4ef82
+    content_sha256: 2ed31eb1af9cc0d546a5c3350d046d09f37a78d8961f930216ccab6c01fecd94
     establishes:
     - source
     - core-gated
@@ -86,32 +90,41 @@ capability:
   score: 5
   basis: feature_matrix
   basis_detail: simulation throughput and fidelity
-  value: GPU-parallel robot learning on Isaac Sim PhysX with RTX-rendered cameras, LIDAR and contact sensors; 30+
-    ready-to-train environments for RSL RL, SKRL, RL Games and Stable Baselines, multi-agent RL; an experimental
-    Newton (MuJoCo Warp) physics backend with sim-to-sim transfer configs for ANYmal-D, G1, Go2 and H1.
+  value: GPU-parallel robot learning on a multi-backend framework (Newton, OVRTX, OVPhysX and Isaac Sim)
+    with RTX-based cameras, LIDAR and contact sensors; 30+ ready-to-train environments for RSL RL, SKRL,
+    RL Games and Stable Baselines, multi-agent RL; sim-to-sim policy transfer between PhysX and Newton,
+    validated on Franka lift, G1 and ANYmal-D.
   confidence: medium
   note: 'Isaac Lab combines everything the other simulators here offer in part: parallel environments on the GPU,
     rendered cameras, LIDAR and contact sensors, a large set of ready-to-train tasks for common robots, and a second
     physics engine for checking a policy before it goes to hardware.'
-  last_verified: '2026-09-27'
+  last_verified: '2026-12-15'
   sources:
   - url: https://raw.githubusercontent.com/isaac-sim/IsaacLab/main/README.md
-    shows: 'README: "a GPU-accelerated, open-source framework designed to unify and simplify robotics research workflows,
-      such as reinforcement learning, imitation learning, and motion planning"; "more than 30 environments, which
-      can be trained with popular reinforcement learning frameworks such as RSL RL, SKRL, RL Games, or Stable Baselines";
-      sensors "cameras, LIDAR, or contact sensors".'
-    accessed: '2026-09-27'
+    shows: 'README: "such as reinforcement learning, imitation learning, and post-training"; "a multi-backend
+      framework supporting physics and rendering through Newton, OVRTX, OVPhysX" and Isaac Sim; "RTX-based
+      cameras, LIDAR, or contact sensors"; "more than 30 environments, which can be trained with popular
+      reinforcement learning frameworks such as RSL RL, SKRL, RL Games, or Stable Baselines"; "We also support
+      multi-agent reinforcement learning".'
+    accessed: '2026-12-15'
     http_status: 200
-    content_sha256: fa7bc112d6d65a4e156f444281e0b18579575ddddb8aa9c9e11d89b194ed45c5
+    content_sha256: 686e18aad89628b180eac4d3a229726400f91e7334042ffcafd921da2b4276f7
   - url: https://raw.githubusercontent.com/isaac-sim/IsaacSim/main/README.md
     shows: 'Isaac Sim README: "high-fidelity, GPU-accelerated physics engines to simulate accurate dynamics and
       support multi-sensor RTX rendering at scale".'
-    accessed: '2026-09-27'
+    accessed: '2026-12-15'
     http_status: 200
     content_sha256: 13b6ce1cc0b151ea4d2b4d670a4455e00e23dbadbad7ef801852f0f568c879e4
-  - url: https://raw.githubusercontent.com/isaac-sim/IsaacLab/main/docs/source/experimental-features/newton-physics-integration/index.rst
-    shows: 'Newton integration docs: available on the develop branch as part of Isaac Lab 3.0 Beta, focused on the
-      MuJoCo-Warp solver, with a limited set of locomotion examples.'
-    accessed: '2026-09-27'
+  - url: https://raw.githubusercontent.com/isaac-sim/IsaacLab/main/docs/source/concepts/physics-backends/newton.rst
+    shows: 'Newton backend page: "Newton is a Warp-native backend that can run without Isaac Sim. Its Isaac
+      Lab integration supports multiple solver families."; MJWarp is "the primary validated solver path".'
+    accessed: '2026-12-15'
     http_status: 200
-    content_sha256: 8abe809489407c75f3eb187e444fd87d4fbf345a89a98289981966d55ce527b7
+    content_sha256: e7addd762498f46cd7d688ee078deee0314f14b811189a80972897b3bf617a8d
+  - url: https://raw.githubusercontent.com/isaac-sim/IsaacLab/main/docs/source/how-to/transfer_policies_between_physx_and_newton.rst
+    shows: 'Transfer guide: "This guide covers both PhysX-trained policies deployed in Newton and Newton-trained
+      policies deployed in PhysX."; "The following tasks have been validated for cross-backend transfer":
+      "Isaac-Lift-Franka", "Isaac-Velocity-Rough-G1" and "Isaac-Velocity-Rough-AnymalD".'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: b54b4166aac49f4f22f2edc77af659b4feed916078766286f04b62fdcc5eeb6e
