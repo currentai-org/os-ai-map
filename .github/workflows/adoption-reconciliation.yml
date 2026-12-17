@@ -89,21 +89,37 @@ jobs:
             --json-out reconciliation.json | tee reconciliation.txt
       # Every disagreement the read saw, folded into the persistent queue. The run starts from the
       # carry branch when there is one, since main's copy lags it whenever a re-dating PR has not
-      # merged, and from main's copy otherwise. Only a bound read of a SCHEDULED run changes the
-      # queue, and a read of the run already recorded changes nothing, so a re-dispatch counts no
-      # week twice. Main only: a dispatch on another branch reads that branch's recorded bands.
-      # QUEUE_SHA is the carry head read here; the carry write below is leased on it.
+      # merged, and from main's copy otherwise; an edit that reached main's copy by another route
+      # is merged onto the carry's queue rather than overwritten (`disagreement_queue start`).
+      # Only a bound read of a SCHEDULED run changes the queue, and a read of the run already
+      # recorded changes nothing, so a re-dispatch counts no week twice. Main only: a dispatch on
+      # another branch reads that branch's recorded bands. QUEUE_SHA is the carry head read here;
+      # the carry write below is leased on it.
+      #
+      # A failure here never holds up the dates: the queue file goes back to main's copy, the
+      # summary and the re-dating PR go ahead without it, the carry is left as it was, and the
+      # last step fails the run (and so opens the sentinel) with the reason.
       - name: Fold the week's disagreements into the persistent queue
         if: github.ref == 'refs/heads/main'
         run: |
-          set -o pipefail
-          QUEUE_SHA="$(uv run python -m build.proposals inspect --branch "$QUEUE_CARRY")"
-          if [ -n "$QUEUE_SHA" ]; then
-            git show "$QUEUE_SHA:adoption_disagreements.yaml" > "$QUEUE"
+          fold() {
+            QUEUE_SHA="$(uv run python -m build.proposals inspect --branch "$QUEUE_CARRY")" || return 1
+            echo "QUEUE_SHA=$QUEUE_SHA" >> "$GITHUB_ENV"
+            uv run python -m build.disagreement_queue start --carry "$QUEUE_SHA" \
+              --main-ref origin/main --queue "$QUEUE" || return 1
+            uv run python -m build.disagreement_queue update --read reconciliation.json \
+              --queue "$QUEUE" || return 1
+          }
+          rc=0
+          fold > disagreements.txt 2>&1 || rc=$?
+          cat disagreements.txt
+          if [ "$rc" -ne 0 ]; then
+            git checkout -q origin/main -- "$QUEUE" 2>/dev/null || rm -f "$QUEUE"
+            echo "QUEUE_FAILED=1" >> "$GITHUB_ENV"
+            { echo "QUEUE NOT UPDATED this run; the carry branch is unchanged. Reason:"; cat disagreements.txt; } > queue-error.txt
+            mv queue-error.txt disagreements.txt
+            echo "::error::The persistent disagreement queue was not updated this run; the dates go ahead without it. See the step log."
           fi
-          uv run python -m build.disagreement_queue update --read reconciliation.json \
-            --queue "$QUEUE" | tee disagreements.txt
-          echo "QUEUE_SHA=$QUEUE_SHA" >> "$GITHUB_ENV"
       # The Phase 4 release gate (#410), report-only. It judges the read above, not a second read:
       # the binding and the rows come from reconciliation.json, and the fetcher runs are snapshotted
       # here, after that read completed, because §4.3 requires the run evidence to postdate the read
@@ -119,7 +135,9 @@ jobs:
           uv run python -m build.snapshot_source_runs --rows-only --out build/observations
           uv run python -m build.check_reconciliation --read reconciliation.json \
             --source-runs build/observations/source_runs.csv | tee release-gate.txt
+      # Always, so a failure above still leaves the week's disagreements in the summary.
       - name: The tier-change queue and the binding, whether or not a date moved
+        if: always()
         run: |
           {
             echo "## Adoption reconciliation"
@@ -129,13 +147,13 @@ jobs:
             echo "leaves every date where it is and produces the queue alone."
             echo
             echo '```'
-            head -4 reconciliation.txt
+            head -4 reconciliation.txt 2>/dev/null || echo "not produced: the reconciliation step did not finish"
             echo '```'
             echo
             echo "### Tier-change queue"
             echo
             echo '```'
-            cat tier-change-queue.md
+            cat tier-change-queue.md 2>/dev/null || echo "not produced: the reconciliation step did not finish"
             echo '```'
             echo
             echo "### Persistent disagreement queue"
@@ -157,7 +175,7 @@ jobs:
             echo "Each match the route measured but the run did not date, with the reason."
             echo
             echo '```'
-            cat matches-not-dated.md
+            cat matches-not-dated.md 2>/dev/null || echo "not produced: the reconciliation step did not finish"
             echo '```'
             echo
             echo "### Release gate (report-only, #410)"
@@ -175,25 +193,36 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       # Before the gates and the PR, either of which can fail: the queue goes to its carry branch,
       # leased on QUEUE_SHA, so a week whose PR fails, is closed, or never merges loses nothing.
-      # When main already holds this exact queue the carry is deleted, under the same lease, and
-      # the next run starts from main. A refused lease fails the run: only this workflow writes
-      # the carry, one run at a time, so it means someone edited it mid-run, and the next run
-      # starts from their edit.
+      # A carry created from nothing first records main's copy, so the carry's history always holds
+      # the version main last received, which is how the next run tells a lagging main from an
+      # edited one. When main already holds this exact queue the carry is deleted, under the same
+      # lease, and the next run starts from main. A refused lease fails the run: only this workflow
+      # writes the carry, one run at a time, so it means someone edited it mid-run, and the next run
+      # starts from their edit. Skipped when the fold failed, leaving the carry as it was.
       - name: Keep the queue on its carry branch until main has it
         if: github.ref == 'refs/heads/main'
         run: |
+          if [ -n "${QUEUE_FAILED:-}" ]; then
+            echo "The queue was not updated this run, so the carry branch is left as it was."
+            exit 0
+          fi
           git show "origin/main:$QUEUE" > queue-main.yaml 2>/dev/null || : > queue-main.yaml
           if [ -f "$QUEUE" ] && ! cmp -s "$QUEUE" queue-main.yaml; then
             cp "$QUEUE" queue-carry.yaml
           else
             : > queue-carry.yaml
           fi
+          if [ -z "$QUEUE_SHA" ] && [ -s queue-main.yaml ] && [ -s queue-carry.yaml ]; then
+            uv run python -m build.proposals carry --kind adoption-disagreements --file queue-main.yaml \
+              --branch "$QUEUE_CARRY" --expect "" --url origin --sha-out queue-seed.sha
+            QUEUE_SHA="$(cat queue-seed.sha)"
+          fi
           uv run python -m build.proposals carry --kind adoption-disagreements --file queue-carry.yaml \
             --branch "$QUEUE_CARRY" --expect "$QUEUE_SHA" --url origin
       - name: Gates on the result
         run: |
           uv run python -m build.validate
-          uv run python -m build.disagreement_queue check
+          uv run python -m build.disagreement_queue check --base-ref origin/main
           uv run python -m build.check_verification --verbose
           uv run python -m build.check_redate
           uv run python -m build.check_adoption --strict
@@ -213,7 +242,7 @@ jobs:
           # 192 trimmed lines uncommitted and failed test_hand_dated_adoption_ratchet.
           git add sources/scores/ sources/snapshots/observation_snapshots.yaml sources/verification_queue.yaml \
             sources/allowlists/hand_dated_adoption.txt
-          if [ -f "$QUEUE" ]; then
+          if [ -f "$QUEUE" ] && [ -z "${QUEUE_FAILED:-}" ]; then
             git add "$QUEUE"
           fi
           git commit -m "chore(freshness): re-date adoption where the route measured the recorded band"
@@ -245,3 +274,13 @@ jobs:
             echo '```'
           } > pr-body.md
           gh pr create --title "chore(freshness): adoption re-dated from the weekly reconciliation $(date -u +%F)" --body-file pr-body.md --label freshness
+      # A queue that could not be updated fails the run, after the dates and the summary are out,
+      # so the sentinel names it while nothing else waits on it.
+      - name: Fail the run if the disagreement queue was not updated
+        if: always()
+        run: |
+          if [ -n "${QUEUE_FAILED:-}" ]; then
+            cat disagreements.txt
+            echo "::error::The persistent disagreement queue was not updated this run (see above); the carry branch is unchanged."
+            exit 1
+          fi

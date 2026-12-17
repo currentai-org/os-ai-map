@@ -318,7 +318,8 @@ def test_the_workflow_names_the_queue_and_its_carry_the_modules_own_way():
     assert job["env"]["QUEUE"] == str(dq.QUEUE_PATH)
     assert job["env"]["QUEUE_CARRY"] == proposals.CARRY_PREFIX + proposals.DISAGREEMENTS
     run = "\n".join(step.get("run", "") for step in job["steps"])
-    assert f'"$QUEUE_SHA:{proposals.carry_file(proposals.DISAGREEMENTS)}"' in run
+    assert dq.CARRY_FILES[dq.DISAGREEMENTS] == proposals.carry_file(proposals.DISAGREEMENTS)
+    assert 'disagreement_queue start --carry "$QUEUE_SHA"' in run
     assert f"--kind {proposals.DISAGREEMENTS}" in run
 
 
@@ -327,3 +328,106 @@ def test_any_queue_is_carried_and_only_an_empty_file_deletes_the_carry(tmp_path)
     assert proposals.carried_count(proposals.DISAGREEMENTS, text) > 0
     assert proposals.carried_count(proposals.DISAGREEMENTS, "") == 0
     assert proposals.carried_count(proposals.COUNTERS, "source,product_slug\n") == 0
+
+
+# ── Nothing lost: the history gate, and main's edits merged rather than overwritten ──────────
+
+def _plain(doc):
+    return json.loads(json.dumps(doc))
+
+
+def test_a_queue_that_only_grew_keeps_its_history():
+    base = _plain(_runs([[_row(), _row("down", 4, 3)]] * 2))
+    later, _ = dq.update(base, _read([_row(measured=3), _row("down", 4, 3)], week=3))
+    later, _ = dq.update(later, _read([_row("down", 4, 3)], week=4))
+    assert dq.history_problems(base, _plain(later)) == []
+
+
+@pytest.mark.parametrize("mutate,expected", [
+    (lambda d: d["runs"].pop(), "the base's runs are not the first runs here"),
+    (lambda d: d["runs"][0].update(read_on="2026-01-01"), "the base's runs are not the first runs here"),
+    (lambda d: d["disagreements"].pop(0), "removed; a disagreement is marked resolved, never deleted"),
+    (lambda d: d["disagreements"][-1].update(resolution="superseded"), "a resolved disagreement changed"),
+])
+def test_the_history_gate_refuses_a_queue_that_lost_anything(mutate, expected):
+    base = _plain(_runs([[_row(), _row("down", 4, 3)]] * 2))
+    base, _ = dq.update(base, _read([_row(measured=3), _row("down", 4, 3)], week=3))
+    base = _plain(base)
+    new = copy.deepcopy(base)
+    mutate(new)
+    assert any(expected in line for line in dq.history_problems(base, new))
+
+
+def _repo(tmp_path, text):
+    import subprocess
+    queue = tmp_path / dq.QUEUE_PATH
+    queue.parent.mkdir(parents=True)
+    queue.write_text(text)
+    env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.org", "GIT_COMMITTER_NAME": "t",
+           "GIT_COMMITTER_EMAIL": "t@example.org", "HOME": str(tmp_path), "PATH": "/usr/bin:/bin"}
+    for args in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "base"]):
+        subprocess.run(["git", *args], cwd=tmp_path, env=env, check=True, capture_output=True)
+    return queue
+
+
+def test_check_against_a_base_ref_fails_a_copy_that_dropped_a_week(tmp_path):
+    two = _runs([[_row()]] * 2)
+    queue = _repo(tmp_path, dq.dump(two))
+    three, _ = dq.update(two, _read([_row()], week=3))
+    queue.write_text(dq.dump(three))
+    assert dq.main(["check", "--base-ref", "HEAD"], root=tmp_path) == 0
+    queue.write_text(dq.dump(_runs([[_row()]])))             # a conflict resolved to an older copy
+    assert dq.main(["check"], root=tmp_path) == 0             # sound on its own...
+    assert dq.main(["check", "--base-ref", "HEAD"], root=tmp_path) == 1   # ...but it lost a week
+
+
+def _resolved_on_main():
+    """A queue with one resolved and one open entry, as a run left it."""
+    doc = _runs([[_row(), _row("down", 4, 3)]] * 2)
+    doc, _ = dq.update(doc, _read([_row(measured=3), _row("down", 4, 3)], week=3))
+    return _plain(doc)
+
+
+def test_an_edit_made_on_main_is_merged_onto_the_newer_carry():
+    base = _resolved_on_main()
+    edited = copy.deepcopy(base)
+    edited["disagreements"][-1]["resolution"] = "recorded_band_changed"      # a person's correction
+    carry, _ = dq.update(base, _read([_row("down", 4, 3)], week=4))
+    merged, applied, conflicts = dq.merge_edits(base, edited, _plain(carry))
+    assert conflicts == [] and len(applied) == 1
+    assert [e["resolution"] for e in merged["disagreements"]] == [None, "recorded_band_changed"]
+    assert merged["runs"] == _plain(carry)["runs"]
+    assert _open(merged, "down")["runs_seen"] == 4                           # the carry's week stays
+
+
+@pytest.mark.parametrize("edit,expected", [
+    (lambda d: d["disagreements"].pop(), "removed it; a disagreement is never deleted"),
+    (lambda d: d["runs"].pop(), "changed the runs it records"),
+    (lambda d: d["disagreements"][0].update(due_since="2026-01-01"), "was set to"),
+])
+def test_an_edit_on_main_that_would_drop_either_side_is_a_conflict(edit, expected):
+    base = _resolved_on_main()
+    edited = copy.deepcopy(base)
+    edit(edited)
+    carry = _plain(dq.update(base, _read([_row("down", 4, 3)], week=4))[0])
+    carry["disagreements"][0]["due_since"] = "2026-02-02"                    # and on the carry, too
+    _, _, conflicts = dq.merge_edits(base, edited, carry)
+    assert any(expected in line for line in conflicts), conflicts
+
+
+def test_an_unbound_read_with_no_queue_anywhere_writes_no_file(tmp_path):
+    (tmp_path / "sources" / "products").mkdir(parents=True)
+    read = tmp_path / "read.json"
+    read.write_text(json.dumps(_read([_row()], binding_status="unbound", reason="the frozen baseline")))
+    assert dq.main(["update", "--read", str(read)], root=tmp_path) == 0
+    assert not (tmp_path / dq.QUEUE_PATH).exists()
+
+
+def test_a_renamed_route_supersedes_the_open_entry_and_starts_its_streak_again():
+    """Known behavior, documented in deploy-evaluation.md: the route is part of a disagreement."""
+    doc = _runs([[_row()]] * 2)
+    assert _open(doc)["status"] == "proposal_due"
+    doc, _ = dq.update(doc, _read([_row(route="pypi.downloads_30d_v2")], week=3))
+    old, new = _entries(doc)
+    assert (old["resolution"], old["runs_seen"]) == ("superseded", 2)
+    assert (new["runs_seen"], new["consecutive_runs"], new["status"]) == (1, 1, "watching")

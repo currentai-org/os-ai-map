@@ -24,6 +24,17 @@ evidence an agreement needs. Any other read leaves the queue as it was and says 
 still lists that week's disagreements. A read of the same run or the same observation snapshot as
 the last counted one changes nothing, so a re-dispatched run is never counted twice.
 
+## Where a run starts, and what it may never lose
+
+The newest queue lives on a carry branch until `main` holds it, because the re-dating PRs that
+deliver it are sometimes closed or merged late. A run starts from the carry, unless `main`'s copy
+was edited by another route (a reviewer's commit on a re-dating PR, a pull request of its own):
+then the edits are merged onto the carry's queue, field by field, against the version of the carry
+they were made to (`starting_queue`). An edit that conflicts with the carry, or a copy the carry
+never held a version of, stops the queue's part of the run rather than dropping either side. And
+the file only grows: `history_problems` fails a copy that lost a run, lost a disagreement, or
+changed a resolved one, against the copy it replaces.
+
 ## One entry per disagreement
 
 An entry is one disagreement: a product, its recorded band and instrument, the route's instrument,
@@ -66,7 +77,9 @@ request, re-bands an axis or removes a date. The rules are in `docs/reference/ad
 Usage:
     uv run python -m build.disagreement_queue update --read reconciliation.json \\
         --queue sources/snapshots/adoption_disagreements.yaml      # fold one run's read in
+    uv run python -m build.disagreement_queue start --carry <sha>   # the queue a run starts from
     uv run python -m build.disagreement_queue check                 # the file's own invariants
+    uv run python -m build.disagreement_queue check --base-ref origin/main   # and nothing lost
     uv run python -m build.disagreement_queue show                  # what is open and what is due
 """
 
@@ -75,6 +88,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import subprocess
 import sys
 from collections.abc import Collection, Mapping
 from pathlib import Path
@@ -90,6 +104,7 @@ from build.adoption_freshness import (
     binding_problems,
     verdict,
 )
+from build.proposals import CARRY_FILES, DISAGREEMENTS
 from build.vocabulary import ended_products
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -391,6 +406,160 @@ def render(doc: Mapping) -> str:
     return "\n".join(lines)
 
 
+def _key(entry: Mapping) -> tuple:
+    """What names one disagreement for good: its product, when it opened, and the run that opened it."""
+    return (entry.get("product_slug"), entry.get("first_seen"), entry.get("first_run_id"))
+
+
+def _label(key: tuple) -> str:
+    return f"{key[0]} (first seen {key[1]})"
+
+
+def history_problems(base: object, new: object) -> list[str]:
+    """What `new` lost of `base`: the queue only grows. Every run `base` records is still the first of
+    `new`'s, in order; every disagreement it records is still there; and every resolved one is
+    exactly as it was. An open entry may change, because the next counted run moves it."""
+    if not isinstance(base, Mapping) or not isinstance(new, Mapping):
+        return []
+    errors = []
+    old_runs, new_runs = list(base.get("runs") or []), list(new.get("runs") or [])
+    if new_runs[:len(old_runs)] != old_runs:
+        errors.append("runs: the base's runs are not the first runs here, unchanged and in order; "
+                      "a run once recorded is never removed or rewritten")
+    kept = {_key(e): e for e in new.get("disagreements") or []}
+    for entry in base.get("disagreements") or []:
+        key = _key(entry)
+        if key not in kept:
+            errors.append(f"{_label(key)}: removed; a disagreement is marked resolved, never deleted")
+        elif entry.get("resolution") and dict(kept[key]) != dict(entry):
+            errors.append(f"{_label(key)}: a resolved disagreement changed; its record is kept as it was")
+    return errors
+
+
+def merge_edits(base: Mapping, edited: Mapping, current: Mapping) -> tuple[dict, list[str], list[str]]:
+    """`current` with the edits that turned `base` into `edited` applied: a three-way merge, field
+    by field. Returns the merged queue, the edits applied, and the conflicts (a field both sides
+    changed to different values, a removed entry, a rewritten run). Used when `main`'s copy of the
+    queue was edited by a route other than the weekly run, so the carry, which is newer, does not
+    silently undo it."""
+    applied: list[str] = []
+    conflicts: list[str] = []
+    if list(edited.get("runs") or []) != list(base.get("runs") or []):
+        conflicts.append("runs: main's copy changed the runs it records")
+    before = {_key(e): e for e in base.get("disagreements") or []}
+    after = {_key(e): e for e in edited.get("disagreements") or []}
+    out = {_key(e): dict(e) for e in current.get("disagreements") or []}
+    for key in before.keys() - after.keys():
+        conflicts.append(f"{_label(key)}: main's copy removed it; a disagreement is never deleted")
+    for key, entry in after.items():
+        was = before.get(key)
+        if was is None:
+            if key not in out:
+                out[key] = dict(entry)
+                applied.append(f"{_label(key)}: added on main")
+            elif out[key] != dict(entry):
+                conflicts.append(f"{_label(key)}: added on main, and differently on the carry")
+            continue
+        if key not in out:
+            conflicts.append(f"{_label(key)}: on main but no longer on the carry")
+            continue
+        for field in sorted(set(entry) | set(was)):
+            if entry.get(field) == was.get(field):
+                continue
+            now = out[key].get(field)
+            if now in (was.get(field), entry.get(field)):
+                out[key][field] = entry.get(field)
+                applied.append(f"{_label(key)}: {field} {was.get(field)!r} -> {entry.get(field)!r}")
+            else:
+                conflicts.append(f"{_label(key)}: {field} was set to {entry.get(field)!r} on main "
+                                 f"and to {now!r} on the carry")
+    merged = {"version": VERSION, "runs": [dict(r) for r in current.get("runs") or []],
+              "disagreements": sorted(out.values(), key=lambda e: tuple(str(k) for k in _key(e)))}
+    return merged, applied, conflicts
+
+
+def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=False)
+
+
+def _show(root: Path, ref: str, path: str) -> str | None:
+    """A file's text at a ref, or `None` when the ref holds no such file."""
+    done = _git(root, "show", f"{ref}:{path}")
+    return done.stdout if done.returncode == 0 else None
+
+
+def _differences(a: Mapping, b: Mapping) -> int:
+    left = {_key(e): e for e in a.get("disagreements") or []}
+    right = {_key(e): e for e in b.get("disagreements") or []}
+    count = len(left.keys() ^ right.keys())
+    for key in left.keys() & right.keys():
+        count += sum(left[key].get(f) != right[key].get(f) for f in FIELDS)
+    return count
+
+
+class StartError(Exception):
+    """The run cannot tell which queue to start from without losing something."""
+
+
+def starting_queue(root: Path, carry_sha: str, main_ref: str) -> tuple[dict | None, list[str]]:
+    """The queue this week's run starts from, and what it did to get there.
+
+    With no carry branch it is `main`'s copy (or none). With one, it is the carry's, which is newer
+    whenever a re-dating PR has not merged, unless `main`'s copy was edited by another route: a
+    reviewer's commit on a re-dating PR, or a pull request of its own. Then `main`'s copy is not one
+    the carry ever held, and its edits are merged onto the carry's queue against the version of
+    the carry it was edited from (the one recording the same runs, closest to it). An edit that
+    conflicts with the carry, a removed entry, or a copy that matches no version of the carry raises
+    `StartError`, because going on would silently drop one side.
+    """
+    main_text = _show(root, main_ref, str(QUEUE_PATH))
+    main_doc = yaml.safe_load(main_text) if main_text and main_text.strip() else None
+    if not carry_sha:
+        return main_doc, ["no carry branch: starting from main's copy" if main_doc
+                          else "no carry branch and no queue on main: starting empty"]
+    carry_file = CARRY_FILES[DISAGREEMENTS]
+    carry_text = _show(root, carry_sha, carry_file)
+    if carry_text is None:
+        raise StartError(f"the carry branch's head {carry_sha[:12]} holds no {carry_file}")
+    try:
+        carry_doc = yaml.safe_load(carry_text)
+    except yaml.YAMLError as exc:
+        raise StartError(f"the carry branch's {carry_file} at {carry_sha[:12]} is not YAML: {exc}") from exc
+    bad = problems(carry_doc)
+    if bad:
+        raise StartError(f"the carry branch's {carry_file} at {carry_sha[:12]} fails its checks: "
+                         + "; ".join(bad[:5]))
+    if main_doc is None or main_text == carry_text:
+        return carry_doc, [f"starting from the carry branch at {carry_sha[:12]}"]
+    commits = _git(root, "rev-list", carry_sha).stdout.split()
+    versions = [t for t in (_show(root, c, carry_file) for c in commits) if t is not None]
+    if main_text in versions:
+        return carry_doc, [(f"starting from the carry branch at {carry_sha[:12]}; main holds an "
+                            f"earlier version of it")]
+    runs = [r.get("run_id") for r in main_doc.get("runs") or []]
+    candidates = [yaml.safe_load(t) for t in versions]
+    candidates = [d for d in candidates
+                  if [r.get("run_id") for r in d.get("runs") or []] == runs]
+    if not candidates:
+        raise StartError(
+            "main's copy of the queue was edited and matches no version of the carry branch: no "
+            "version records the same runs, so its edits cannot be told from the carry's newer "
+            "weeks. Apply the edit to the carry branch's file and push it there, then make main's "
+            "copy the same (docs/operations/deploy-evaluation.md, \"The persistent disagreement "
+            "queue\")")
+    base = min(candidates, key=lambda d: _differences(d, main_doc))
+    merged, applied, conflicts = merge_edits(base, main_doc, carry_doc)
+    if conflicts:
+        raise StartError("main's copy of the queue was edited, and the edits cannot be merged onto "
+                         "the carry branch's newer queue: " + "; ".join(conflicts[:10]))
+    bad = problems(json.loads(json.dumps(merged)))
+    if bad:
+        raise StartError("main's edits, merged onto the carry branch's queue, break its checks: "
+                         + "; ".join(bad[:5]))
+    return merged, [(f"starting from the carry branch at {carry_sha[:12]}, with "
+                     f"{len(applied)} edit(s) made on main applied:")] + [f"  {a}" for a in applied]
+
+
 def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -400,8 +569,15 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
                           help="the --json-out document of build.adoption_freshness")
     update_p.add_argument("--queue", type=Path, default=None,
                           help=f"the queue file, read and rewritten (default {QUEUE_PATH})")
+    start_p = sub.add_parser(
+        "start", help="write the queue this run starts from: the carry's, with main's edits merged")
+    start_p.add_argument("--carry", default="", help="the carry branch's head (empty: none)")
+    start_p.add_argument("--main-ref", default="origin/main")
+    start_p.add_argument("--queue", type=Path, default=None)
     check_p = sub.add_parser("check", help="exit 1 if the queue file breaks its schema or invariants")
     check_p.add_argument("--queue", type=Path, default=None)
+    check_p.add_argument("--base-ref", default=None,
+                         help="also fail if the file lost anything this ref's copy records")
     show_p = sub.add_parser("show", help="print what is open and what is due")
     show_p.add_argument("--queue", type=Path, default=None)
     args = parser.parse_args(argv)
@@ -417,15 +593,35 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
                 print(f"ERROR: {line}")
             return 1
         text = dump(doc)
+        if not path.exists() and doc == empty():
+            print("\n".join(log))
+            print("no queue anywhere and nothing to record: no file written")
+            return 0
         if not path.exists() or path.read_text() != text:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
         print("\n".join(log) if log else "no disagreement opened, moved or resolved")
         print(render(doc))
         return 0
+    if args.command == "start":
+        try:
+            doc, log = starting_queue(base, args.carry, args.main_ref)
+        except StartError as exc:
+            print(f"ERROR: {exc}")
+            return 1
+        print("\n".join(log))
+        if doc is not None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(dump(doc))
+        return 0
     doc = load(path)
     if args.command == "check":
         bad = problems(doc) if path.exists() else []
+        if args.base_ref and path.exists():
+            text = _show(base, args.base_ref, str(QUEUE_PATH))
+            if text and text.strip():
+                bad += [f"against {args.base_ref}: {line}"
+                        for line in history_problems(yaml.safe_load(text), doc)]
         for line in bad:
             print(f"ERROR: {line}")
         print(f"{path}: {len(bad)} problem(s)")

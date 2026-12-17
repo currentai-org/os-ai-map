@@ -14,8 +14,10 @@ step skips the rest. What a test cannot reach is stood in for, and nothing else:
 - `gh` keeps the pull requests in a JSON file (`GH_STATE`), and fails the subcommands named in
   `GH_FAIL`, the way a refused API call does. A pull request whose branch is gone reads as closed.
 - The weekly adoption reconciliation's read comes from the file `READ` names: `build.adoption_freshness`
-  writes it where the workflow asks and reports nothing else, and its own gates pass.
+  writes it where the workflow asks and reports nothing else (with `DATES`, it also appends a line
+  to the score file `DATES` names, as a re-dated axis would change it), and its own gates pass.
   `build.disagreement_queue` runs for real with the clone as its root, its `check` gate included.
+  `GATE_FAIL` makes the weekly run's gates fail (`build.check_verification`).
 - A pre-receive hook on the bare remote declines a branch while a marker file names it (`block`),
   the way a protected branch does. `RACE_CARRY` makes someone else push to the carry branch just
   before the run writes it, so the run's lease is refused.
@@ -236,11 +238,17 @@ def _uv(argv: list[str]) -> int:
         for flag in ("--queue", "--declined"):
             if flag in args:
                 Path(args[args.index(flag) + 1]).write_text("none\n")
+        if os.environ.get("DATES"):                    # a date moved: a score file changes
+            with (root / os.environ["DATES"]).open("a") as score:
+                score.write(f"# re-dated {os.environ.get('FAKE_DATE', '')}\n")
         print("reconciliation read from", os.environ["READ"])
         return 0
     if module == "build.disagreement_queue":
         from build import disagreement_queue
         return disagreement_queue.main(args, root=root)
+    if module == "build.check_verification" and os.environ.get("GATE_FAIL"):
+        print("a gate failed", file=sys.stderr)
+        return 1
     if module in ("build.preflight", "build.check_redate", "build.validate", "build.snapshot_source_runs",
                   "build.check_reconciliation", "build.check_verification", "build.check_adoption"):
         return 0

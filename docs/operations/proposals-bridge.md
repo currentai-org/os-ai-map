@@ -531,10 +531,13 @@ same queue. It is written with the same `build.proposals inspect` and `build.pro
 every write and delete is leased on the head the run read, one bot commit per change, and a refused
 lease fails the run. It has no rolling branch and no review hold of its own: the queue reaches
 `main` in the weekly re-dating pull request, which is a new branch each week and is never rebuilt
-over a review. Edit it by hand the way a bridge carry is edited. What the queue holds and when the
-carry is deleted are in `docs/operations/deploy-evaluation.md`, "The persistent disagreement queue".
+over a review. Edit it by hand the way a bridge carry is edited. Unlike a bridge kind, the run also
+reads `main`'s copy of the file, and merges an edit that reached `main` by another route onto the
+carry instead of overwriting it, or fails the queue part of the run when it cannot. What the queue
+holds, how that merge works, and when the carry is deleted are in `docs/operations/deploy-evaluation.md`, "The persistent disagreement queue".
 `tests/test_disagreement_queue_days.py` runs the workflow's own steps week after week against a bare
-remote, with a carry write declined and a carry edited mid-run.
+remote, with a carry write declined, a carry edited mid-run, a carry that does not parse, an edit
+on `main` merged and one refused, and runs that fail after the carry write.
 
 ## Adding a kind
 

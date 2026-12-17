@@ -84,6 +84,11 @@ PLAN: dict[str, tuple[str, str]] = {
         "its merge base. `uv run python -m build.goldens --check --strict` is the local "
         "equivalent and is worth running by hand whenever a change moves the golden.",
     ),
+    "Persistent disagreement queue keeps its history (against the base)": (
+        CI_ONLY,
+        "compares the queue file with the PR's base, which exists only in a pull_request run. The "
+        "local equivalent is `uv run python -m build.disagreement_queue check --base-ref origin/main`.",
+    ),
     "Semantic diff against the base (stage, gaps, tiers, untouched-row rewrites)": (
         CI_ONLY,
         "needs a base ref to diff against and a PR label to decide --allow-stage-move, neither "

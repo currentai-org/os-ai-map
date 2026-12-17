@@ -296,24 +296,56 @@ therefore kept on the branch `proposals-carry/adoption-disagreements` (one file,
 `adoption_disagreements.yaml`), the same convention as the proposals bridge's carry branches
 (`docs/operations/proposals-bridge.md`):
 
-- The run reads the carry's head with `build.proposals inspect` and starts from the carry's queue
-  when there is one, and from `main`'s copy otherwise.
+- The run reads the carry's head with `build.proposals inspect`, then decides where to start
+  (`build.disagreement_queue start`). With no carry, it starts from `main`'s copy, or from nothing.
+  With a carry, it starts from the carry's queue, after checking it: a carry file that is not YAML
+  or fails `check` stops the queue part of the run (below) with that reason. If `main`'s copy is
+  the carry's, or one the carry held earlier (a re-dating PR that merged late), `main` only lags
+  and the carry is used as it is.
+- If `main`'s copy is one the carry never held, someone changed it by another route: a commit on a
+  re-dating PR before it merged, or a pull request of its own. The run then finds the carry version
+  that records the same runs as `main`'s copy, takes what `main` changed against it field by field,
+  and applies those changes to the carry's newer queue, so neither side loses anything. The step
+  log lists each change it applied. It refuses, rather than drop either side, when an edit and the
+  carry changed the same field differently, when `main`'s copy removed an entry or changed the
+  `runs` list, or when no carry version records the runs `main`'s copy does.
 - After the summary and before the gates and the PR, it writes the queue to the carry
   (`build.proposals carry`), leased on the head it read, so a week whose gates or PR fail loses
-  nothing. When `main` already holds exactly this queue it deletes the carry instead, under the same
-  lease, and the next run starts from `main`. A refused lease fails the run, through the sentinel:
-  only this workflow writes the carry, one run at a time.
+  nothing. A carry created from nothing first records `main`'s copy, so the carry's history always
+  holds the version `main` last received. When `main` already holds exactly this queue it deletes
+  the carry instead, under the same lease, and the next run starts from `main`. A refused lease
+  fails the run, through the sentinel: only this workflow writes the carry, one run at a time.
 - The re-dating PR commits the queue as the run left it. Closing a stale re-dating PR loses
-  nothing, because the next PR carries the newer queue. Two open re-dating PRs both change the file;
-  merge the newer one's copy.
+  nothing, because the next PR carries the newer queue.
 - These steps run only on `main`; a dispatch on another branch neither reads nor writes the carry.
+
+**When the queue cannot be updated.** A carry that does not check, an edit on `main` that cannot be
+merged, or any other failure of the fold never holds up the dates. The run puts `main`'s copy of
+the file back, leaves the carry as it was, and goes on: the summary is written, its queue section
+starts `QUEUE NOT UPDATED this run` with the reason, and the re-dating PR opens with the dates
+and without the queue file. The last step then fails the run, so the sentinel opens with the
+reason. Fix the cause (correct the carry, or carry `main`'s edit over by hand as below) and
+dispatch the workflow; the read is counted then.
 
 **To correct an entry by hand,** edit the carry branch and push it, as for a bridge carry. The run
 reads the carry's head before it writes and leases its write on it, so a run in progress when you
 push fails without overwriting you, and the next run starts from your edit. With no carry branch,
-edit the file on `main` in a pull request. `build.disagreement_queue check` checks the schema, one
-open entry per product, a status that follows from the entry, and dates and counts in order. It is
-a step of the `validate` workflow, so of `build.preflight`, and of the weekly run's gates.
+edit the file on `main` in a pull request. An edit that reaches `main` while a carry exists is
+merged onto the carry by the next run, as above, but editing the carry is the direct route: it
+cannot conflict with a week the carry already holds. Make the same edit on both when a re-dating PR
+is open, or merge that PR first. Each run re-reads an open entry's measurement (measured level and
+instrument, route, route authority, figure and its date) from the week's read, so a hand edit to
+those fields lasts only until the next run that measures the product; a correction meant to stay
+belongs in the route or the score, not the queue.
+
+`build.disagreement_queue check` checks the schema, one open entry per product, a status that
+follows from the entry, and dates and counts in order. It is a step of the `validate` workflow, so
+of `build.preflight`, and of the weekly run's gates. With `--base-ref REF` it also checks that the
+file only grew against `REF`'s copy: `REF`'s runs are the first runs here, no entry was removed,
+and no resolved entry changed. The `validate` workflow runs that against the pull request's base,
+and the weekly gates against `origin/main`, so a pull request that resolves a conflict by taking an
+older copy of the file fails there. Locally:
+`uv run python -m build.disagreement_queue check --base-ref origin/main`.
 
 ```bash
 git fetch origin "+refs/heads/proposals-carry/adoption-disagreements:refs/remotes/origin/proposals-carry/adoption-disagreements"
@@ -326,6 +358,21 @@ uv run python -m build.disagreement_queue check --queue q.yaml
 for every tier change and route disagreement it measures, each seen once, `watching` or
 `coverage_question`, and nothing due: no earlier week was recorded, so none is counted. The
 second counted run is the first that can make a higher band `proposal_due`.
+
+**Known behavior.**
+
+- Each re-dating PR changes the file, so two weekly PRs open at once conflict on it. Merge the
+  newer one; the older one's queue is already inside it. Close the older PR, or resolve its
+  conflict by taking the newer copy (`check --base-ref` fails a resolution that takes the older one).
+- A same-day re-dispatch whose read is new (a newer materialization, so the week counts) updates the
+  carry, then fails when it pushes the day's `adoption-freshness/<date>` branch, which the earlier
+  run already created. Nothing is lost: the carry holds the newer queue, and the next day's run, or
+  the next week's, delivers it in its PR. The morning's PR still carries the earlier queue.
+- Renaming a route (a new `route_id` for the same measurement) supersedes every open entry on the
+  old route: each resolves as `superseded`, and a new entry opens on the new route with
+  `runs_seen` and `consecutive_runs` back at 1, so a streak toward `proposal_due` or
+  `investigation_due` starts again. Rename routes rarely, and check the queue's due entries before
+  one ships.
 
 ## Note on the current state
 

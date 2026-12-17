@@ -6,6 +6,10 @@ as a file. It asserts what the queue's carry branch, `main` and the re-dating pu
 after every run: a disagreement's history runs on across weeks whose pull request is closed, never
 merged, or never opened because the run failed; a run of the same read twice counts it once; a
 resolved disagreement stays in the file; and the carry is deleted only once `main` holds the queue.
+An edit that reached `main`'s copy by another route is merged onto the carry, never overwritten, and
+one that cannot be merged, or a carry that does not parse, fails the queue part loudly while the
+summary and the dates still go ahead. A run that fails after the carry write (the pull request, the
+gates, a same-day re-dispatch) keeps its week on the carry.
 The rules the queue applies are `tests/test_disagreement_queue.py`'s.
 """
 from __future__ import annotations
@@ -16,6 +20,7 @@ import shutil
 
 import yaml
 
+from build import disagreement_queue as dq
 from tests.bridge_harness import Remote, git
 
 WORKFLOW, JOB = "adoption-reconciliation.yml", "reconcile"
@@ -55,7 +60,7 @@ def _remote(tmp_path):
     return remote
 
 
-def _week(remote, week, rows, **env):
+def _week(remote, week, rows, binding=None, **env):
     """The run for `week` (1 is the first), reading `rows` from that week's materialization."""
     started = FIRST + datetime.timedelta(weeks=week - 1)
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -66,6 +71,7 @@ def _week(remote, week, rows, **env):
                         "run_trigger_type": "SCHEDULED", "run_status": "SUCCESS",
                         "run_started_at": started.isoformat()},
             "rows": rows}
+    read["binding"].update(binding or {})
     path = remote.tmp / f"read-{remote.day_no + 1}.json"
     path.write_text(json.dumps(read))
     env.setdefault("FAKE_DATE", (started + datetime.timedelta(days=1)).date().isoformat())
@@ -77,11 +83,30 @@ def _queue(text):
 
 
 def _main_files(remote):
-    return git(remote.bare, "ls-tree", "-r", "--name-only", remote.head("main")).splitlines()
+    return _files(remote, "main")
 
 
 def _carried(remote):
     return _queue(remote.show(CARRY, CARRY_FILE))
+
+
+def _files(remote, branch):
+    return git(remote.bare, "ls-tree", "-r", "--name-only", remote.head(branch)).splitlines()
+
+
+def _commit(remote, branch, path, text):
+    """A person commits `text` to `path` on `branch`, by a route other than the weekly run."""
+    work = remote.tmp / f"edit-{remote.head(branch)[:8]}"
+    git(remote.tmp, "clone", "-q", "-b", branch, str(remote.bare), str(work), env=remote.env)
+    (work / path).write_text(text)
+    git(work, "commit", "-qam", "A person's edit", env=remote.env)
+    git(work, "push", "-q", "origin", f"HEAD:refs/heads/{branch}", env=remote.env)
+
+
+def _edit_main(remote, edit):
+    doc = yaml.safe_load(remote.show("main", QUEUE))
+    edit(doc)
+    _commit(remote, "main", QUEUE, dq.dump(doc))
 
 
 def _pr_queue(remote, date):
@@ -165,3 +190,134 @@ def test_a_carry_edited_mid_run_is_never_overwritten_and_the_next_run_builds_on_
     assert ok, log
     assert remote.head(CARRY) != edited
     assert _carried(remote)[("climbing", "2026-11-02")]["status"] == "proposal_due"
+
+
+def _resolve_as_changed(doc):
+    """A reviewer's correction to a resolved entry: the recorded band moved, not the measurement."""
+    entry = next(e for e in doc["disagreements"] if e["product_slug"] == "settled")
+    entry["resolution"] = "recorded_band_changed"
+
+
+def test_an_edit_that_reached_main_by_another_route_is_kept_by_the_next_run(tmp_path):
+    remote = _remote(tmp_path)
+    for week, rows in ((1, [UP, DOWN, BACK]), (2, [UP, DOWN, _row("settled", 3, 3)])):
+        ok, log = _week(remote, week, rows)
+        assert ok, log
+    remote.merge("adoption-freshness/2026-11-09")
+    _edit_main(remote, _resolve_as_changed)                  # the carry still holds the old line
+
+    ok, log = _week(remote, 3, [UP, DOWN])
+    assert ok, log
+    assert "with 1 edit(s) made on main applied" in log, log
+    week3 = _carried(remote)
+    assert week3[("settled", "2026-11-02")]["resolution"] == "recorded_band_changed"
+    assert week3[("climbing", "2026-11-02")]["consecutive_runs"] == 3      # and the week counted
+    assert _queue(_pr_queue(remote, "2026-11-16")) == week3
+
+
+def test_an_edit_on_a_lagging_main_is_merged_onto_the_newer_carry(tmp_path):
+    remote = _remote(tmp_path)
+    for week, rows in ((1, [UP, DOWN, BACK]), (2, [UP, DOWN, _row("settled", 3, 3)])):
+        ok, log = _week(remote, week, rows)
+        assert ok, log
+        if week == 2:
+            remote.merge("adoption-freshness/2026-11-09")
+    ok, log = _week(remote, 3, [UP, DOWN])                    # week 3's PR is never merged
+    assert ok, log
+    _edit_main(remote, _resolve_as_changed)                   # main holds week 2, edited
+
+    ok, log = _week(remote, 4, [UP, DOWN])
+    assert ok, log
+    week4 = _carried(remote)
+    assert week4[("settled", "2026-11-02")]["resolution"] == "recorded_band_changed"
+    assert week4[("climbing", "2026-11-02")]["consecutive_runs"] == 4      # week 3 was not lost
+
+
+def test_an_edit_on_main_that_cannot_be_merged_fails_the_queue_but_not_the_dates(tmp_path):
+    remote = _remote(tmp_path)
+    ok, log = _week(remote, 1, [UP, DOWN])
+    assert ok, log
+    remote.merge("adoption-freshness/2026-11-02")
+    ok, log = _week(remote, 2, [UP, DOWN])                    # week 2's PR is never merged
+    assert ok, log
+    head = remote.head(CARRY)
+    _edit_main(remote, lambda doc: doc["disagreements"].pop())   # someone deleted an entry on main
+
+    ok, log = _week(remote, 3, [UP, DOWN], DATES="sources/scores/widget.yaml")
+    assert not ok, log
+    assert "QUEUE NOT UPDATED" in log and "never deleted" in log, log
+    assert remote.head(CARRY) == head                                      # the carry is untouched
+    branch = "adoption-freshness/2026-11-16"
+    assert branch in [pr["head"] for pr in remote.prs()]                   # the dates went ahead
+    assert remote.show(branch, "sources/scores/widget.yaml").endswith("# re-dated 2026-11-16")
+    assert remote.show(branch, QUEUE) == remote.show("main", QUEUE)        # without the queue
+    summary = (remote.tmp / "summary.md").read_text()
+    assert "QUEUE NOT UPDATED" in summary.split("### Persistent disagreement queue")[-1]
+
+
+def test_a_carry_that_does_not_parse_fails_the_queue_loudly_and_the_dates_go_ahead(tmp_path):
+    remote = _remote(tmp_path)
+    ok, log = _week(remote, 1, [UP, DOWN])
+    assert ok, log
+    _commit(remote, CARRY, CARRY_FILE, "version: 1\nruns: [unclosed\n")
+    head = remote.head(CARRY)
+
+    ok, log = _week(remote, 2, [UP, DOWN], DATES="sources/scores/widget.yaml")
+    assert not ok, log
+    assert f"the carry branch's {CARRY_FILE}" in log and "is not YAML" in log, log
+    assert remote.head(CARRY) == head
+    branch = "adoption-freshness/2026-11-09"
+    assert branch in [pr["head"] for pr in remote.prs()]
+    assert QUEUE not in _files(remote, branch)
+    assert "QUEUE NOT UPDATED" in (remote.tmp / "summary.md").read_text()
+
+
+def test_an_unbound_first_read_writes_no_queue_anywhere(tmp_path):
+    remote = _remote(tmp_path)
+    ok, log = _week(remote, 1, [UP, DOWN], binding={"binding_status": "unbound"})
+    assert ok, log
+    assert "no file written" in log, log
+    assert remote.head(CARRY) == "" and remote.prs() == []
+
+
+def test_a_week_whose_pull_request_or_gates_fail_after_the_carry_write_is_kept(tmp_path):
+    remote = _remote(tmp_path)
+    ok, log = _week(remote, 1, [UP, DOWN])
+    assert ok, log
+
+    ok, log = _week(remote, 2, [UP, DOWN], GH_FAIL="pr-create")
+    assert not ok and "gh pr create failed" in log, log
+    assert _carried(remote)[("climbing", "2026-11-02")]["consecutive_runs"] == 2
+
+    ok, log = _week(remote, 3, [UP, DOWN], GATE_FAIL="1")
+    assert not ok and "--- Gates on the result: exit 1" in log, log
+    assert "--- Open the re-dating PR" not in log
+    assert _carried(remote)[("climbing", "2026-11-02")]["consecutive_runs"] == 3
+
+    ok, log = _week(remote, 4, [UP, DOWN])
+    assert ok, log
+    climbing = _carried(remote)[("climbing", "2026-11-02")]
+    assert (climbing["consecutive_runs"], climbing["runs_seen"]) == (4, 4)
+    assert _queue(_pr_queue(remote, "2026-11-23")) == _carried(remote)
+
+
+def test_a_same_day_re_dispatch_fails_at_the_dates_push_and_keeps_its_week(tmp_path):
+    remote = _remote(tmp_path)
+    ok, log = _week(remote, 1, [UP, DOWN])
+    assert ok, log
+    ok, log = _week(remote, 2, [UP, DOWN])
+    assert ok, log
+    first = remote.head("adoption-freshness/2026-11-09")
+
+    # A newer read dispatched the same day: the carry takes it, then the push of the day's
+    # dates branch is refused because the morning's branch already holds a different commit.
+    ok, log = _week(remote, 3, [UP, DOWN], FAKE_DATE="2026-11-09")
+    assert not ok and "--- Open the re-dating PR: exit 1" in log and "rejected" in log, log
+    assert remote.head("adoption-freshness/2026-11-09") == first
+    assert _carried(remote)[("climbing", "2026-11-02")]["consecutive_runs"] == 3
+
+    # The next day's run counts nothing twice and delivers the newer queue.
+    ok, log = _week(remote, 3, [UP, DOWN], FAKE_DATE="2026-11-10")
+    assert ok, log
+    assert "already recorded" in log
+    assert _queue(_pr_queue(remote, "2026-11-10")) == _carried(remote)
