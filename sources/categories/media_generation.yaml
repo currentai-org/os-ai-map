@@ -24,13 +24,15 @@ scoring_recipe:
     \ the one maintainer license-rulings issue, and the product carrying it sits in `deferred:` with a hand-assigned\
     \ score until that ruling lands. None does now.\n\nCLOSED FRONTIER ON AN OPEN LINE (the #720 ruling, 2026-09-27). The current\
     \ release governs openness, as identity.md says; the API-only exclusion works across SKUs within a release,\
-    \ never across releases. wan (Wan 3.0 current and API-only; Wan 2.2 distributed, Apache-2.0), qwen-image (Qwen-Image\
-    \ 3.0 current and API-only; Qwen-Image-2.1 distributed, Qwen Research License) and hunyuan-3d (Hunyuan3D 3.0\
-    \ current and API-only; Hunyuan3D 2.1 distributed, Tencent Hunyuan 3D Community License) record the current\
-    \ release in `components` and `governing_release`, the prior distributed release under `components.context`\
-    \ and in their sources. They were held with `openness.score` null until #753 ruled that each is scored on its\
-    \ current release as the ladder computes it, 1/closed, with the older open release kept in context and named in\
-    \ the note. The open line trailing its vendor's closed frontier is a separate availability attribute, designed\
+    \ never across releases. qwen-image (Qwen-Image 3.0 current and API-only; Qwen-Image-2.1 distributed, Qwen\
+    \ Research License) records the current release in `components` and `governing_release`, the prior distributed\
+    \ release under `components.context` and in its sources. It, wan and hunyuan-3d were held with `openness.score`\
+    \ null until #753 ruled that each is scored on its current release as the ladder computes it, 1/closed, with\
+    \ the older open release kept in context and named in the note. On 2026-12-17 the maintainer split wan and\
+    \ hunyuan-3d, each into a downloadable product that keeps the slug and a hosted one (wan-hosted, tencent-hy-3d),\
+    \ because their hosted and downloadable releases differ in release identity, access terms and capability\
+    \ evidence: wan is now scored on Wan 2.2 (Apache-2.0) and hunyuan-3d on Hunyuan3D 2.1 (Tencent Hunyuan 3D\
+    \ Community License), and each hosted release governs only its hosted product. The open line trailing its vendor's closed frontier is a separate availability attribute, designed\
     \ under #727. Stage and gaps bucket on class, so scoring them moved neither. Tiers inside one release\
     \ are unaffected: Stable Audio 3 Large is an API-only SKU of a release whose other SKUs are distributed, so\
     \ the most restrictive DISTRIBUTED SKU still governs stable-audio. flux's openness is governed by FLUX 3 Image\
@@ -45,12 +47,14 @@ scoring_recipe:
     \ the public cannot obtain. An API-only SKU of a release whose other SKUs are distributed is outside that\
     \ boundary for capability as it is for openness: FLUX.2 [pro], [flex] and [max], FLUX 3 Image beside the\
     \ downloadable FLUX 3 Image Klein, and Stable Audio 3 Large. flux's boundary is its downloadable weights\
-    \ only, so the API-only FLUX 3.1 Image is outside it as well. wan, qwen-image, skyreels and hunyuan-3d are\
-    \ each defined as a vendor line whose current release is hosted-only and governs openness, so that release is\
-    \ inside the boundary: capability reads it where its board ranks it (Wan 3.0, Qwen-Image-3.0-Pro, SkyReels\
-    \ V4), and adoption counts the line's downloadable releases, the only channel that publishes a count, as a\
-    \ lower bound. The 3D board does not rank Hunyuan3D 3.0, so hunyuan-3d's band rests on its downloadable\
-    \ Hunyuan3D 2 models, and its records say so. A closed product is read on the models it serves. This follows\
+    \ only, so the API-only FLUX 3.1 Image is outside it as well. qwen-image and skyreels are each defined as a\
+    \ vendor line whose current release is hosted-only and governs openness, so that release is inside the\
+    \ boundary: capability reads it where its board ranks it (Qwen-Image-3.0-Pro, SkyReels V4), and adoption\
+    \ counts the line's downloadable releases, the only channel that publishes a count, as a lower bound. wan and\
+    \ hunyuan-3d are their vendors' downloadable lines only, read on Wan 2.2 and Hunyuan3D 2; their hosted\
+    \ releases are the separate products wan-hosted, read on Wan 3.0, and tencent-hy-3d, whose Hunyuan3D 3.0 and\
+    \ 3.1 no 3D board ranks, so its capability is held as unresolved. Neither hosted product counts the\
+    \ downloadable line's downloads. A closed product is read on the models it serves. This follows\
     \ the maintainer's rulings of 2026-12-15 on #1229, of 2026-12-16 extending it to the whole category, and of\
     \ 2026-12-17 on product boundaries; until 2026-12-15 each model was read by its best-placed SKU across all of\
     \ its releases, closed ones included. Boards: image on the Artificial Analysis Text to Image Arena overall board (163 entries when first\
@@ -76,7 +80,7 @@ scoring_recipe:
     \ thresholds above are not changed to improve the distribution.\nAnchors: gpt-image (image), minimax-hailuo (video),\
     \ suno (music) and trellis (3D) are the roots; three sit at 5 and minimax-hailuo at 3, since the 2026-12-17\
     \ read put MiniMax H3 11th of 48 on the without-audio board. Every other model records `relative_to` a peer\
-    \ in its own modality; wan sits one above minimax-hailuo, since the 2026-12-17 read put Wan 3.0 7th of 48,\
+    \ in its own modality; wan-hosted sits one above minimax-hailuo, since the 2026-12-17 read put Wan 3.0 7th of 48,\
     \ above every open-weights entry. Distribution over 43 models after the 2026-12-17 read: 4 at 5, 3 at 4, 8\
     \ at 3, 15 at 2, 13 at 1. The calibration review the maintainer\
     \ called for on #1229 on 2026-12-16 opened when rung 1 held 18 of 43 after the 2026-12-15 image read, and it\
@@ -137,6 +141,7 @@ products:
 - skyreels
 - ltx
 - wan
+- wan-hosted
 - hunyuan-video
 - mochi
 - open-sora
@@ -147,6 +152,7 @@ products:
 - trellis
 - meshy
 - hunyuan-3d
+- tencent-hy-3d
 - instantmesh
 - sam-3d
 - triposg
@@ -226,6 +232,8 @@ comments: 'Created preliminary 2026-09-26 under #603. Seed roster in sources/reg
   exists to show, that the open line is a generation behind its vendor''s closed frontier. These products keep evidence
   for both releases. #753 lifted their deferral: each is scored 1/closed on its current release, the older open release
   stays under components.context and in the note, and a separate availability attribute is designed under #727.
+  On 2026-12-17 wan and hunyuan-3d were each split into a downloadable product, which keeps the slug, and a hosted
+  one, wan-hosted and tencent-hy-3d, so of the three only qwen-image is still scored on a hosted current release.
 
 
   PROMOTED 2026-09-27 (first tranche of 30, from live fetches on 2026-09-26/27; research trail on the branch claude/research-media_generation
@@ -264,4 +272,5 @@ comments: 'Created preliminary 2026-09-26 under #603. Seed roster in sources/reg
   which is API and enterprise self-hosting only, Hailuo 02/2.3; FLUX 3 Video is hosted and FLUX 3 Action is a world-action
   model outside this category) are named in their product''s comments. Within a release they are simply API-only
   SKUs; across releases (Wan, Qwen-Image, Hunyuan3D) they are the current release, and those three products are
-  scored 1/closed on it under the #720 and #753 rulings.'
+  scored 1/closed on it under the #720 and #753 rulings, until wan and hunyuan-3d were split on 2026-12-17 into
+  downloadable and hosted products (wan-hosted, tencent-hy-3d).'
