@@ -18,29 +18,31 @@ openness:
       detail: 'the most restrictive license among the distributed checkpoints: FLUX.2 [dev] and the [klein] 9B models,
         alongside FLUX [dev] Non-Commercial License v2.0 and the FLUX.1 [dev] Non-Commercial License v1.1.1; revenue-generating
         use is excluded and a commercial license is sold separately'
-    - name: FLUX-Kommunity-License-1.0
-      detail: 'FLUX 3 Image Klein, the downloadable model the capability score reads: free for non-commercial and
-        non-production use; a licensee whose group revenue is under USD 5M may also use its outputs commercially
-        and run it in production to make them, while distribution and derivatives stay non-commercial, outputs may
-        not train competing models, and the license is revocable on notice'
     - name: Apache-2.0
       detail: FLUX.1 [schnell] and the FLUX.2 [klein] 4B models
+    context:
+      klein-license:
+      - name: FLUX-Kommunity-License-1.0
+        detail: 'FLUX 3 Image Klein, the downloadable model the capability score reads: free for non-commercial
+          and non-production use, and a licensee whose group revenue is under USD 5M may run it in production for
+          commercial output; distribution and derivatives stay non-commercial, outputs may not train competing models,
+          and the license is revocable on notice'
   confidence: high
-  note: FLUX.1 [dev], FLUX.2 [dev], the 9B [klein] models and FLUX 3 Image Klein may not be used commercially without
-    a paid license from Black Forest Labs, beyond a carve-out that lets small companies sell FLUX 3 Image Klein's
-    outputs; [schnell] and the [klein] 4B models are Apache 2.0. The API-only FLUX models are outside this reading,
-    only inference code is published, and the training data is not released.
+  note: FLUX.1 [dev], FLUX.2 [dev] and the 9B [klein] models may not be used commercially without a paid license
+    from Black Forest Labs, while [schnell] and the [klein] 4B models are Apache 2.0. FLUX 3 Image Klein, the downloadable
+    model the capability score reads, allows commercial production use only below a revenue threshold. Only inference
+    code is published, the training data is not, and the API-only FLUX models are outside this reading.
   raw: 'weights:open(fifteen downloadable image checkpoints across FLUX.1, FLUX.2 and FLUX 3 Image Klein; the [dev]-licensed
     ones and FLUX 3 Image Klein sit behind an automatically granted click-through on Hugging Face);data:closed(the
     model cards describe filtering of the pre-training data and release none of it);code:partial(the flux and flux2
     repositories carry minimal inference code; no training pipeline);license:FLUX-Non-Commercial-License-2.1(the
     most restrictive license among the distributed checkpoints: FLUX.2 [dev] and the [klein] 9B models, alongside
     FLUX [dev] Non-Commercial License v2.0 and the FLUX.1 [dev] Non-Commercial License v1.1.1; revenue-generating
-    use is excluded and a commercial license is sold separately)+FLUX-Kommunity-License-1.0(FLUX 3 Image Klein,
-    the downloadable model the capability score reads: free for non-commercial and non-production use; a licensee
-    whose group revenue is under USD 5M may also use its outputs commercially and run it in production to make them,
-    while distribution and derivatives stay non-commercial, outputs may not train competing models, and the license
-    is revocable on notice)+Apache-2.0(FLUX.1 [schnell] and the FLUX.2 [klein] 4B models)'
+    use is excluded and a commercial license is sold separately)+Apache-2.0(FLUX.1 [schnell] and the FLUX.2 [klein]
+    4B models);klein-license:FLUX-Kommunity-License-1.0(FLUX 3 Image Klein, the downloadable model the capability
+    score reads: free for non-commercial and non-production use, and a licensee whose group revenue is under USD
+    5M may run it in production for commercial output; distribution and derivatives stay non-commercial, outputs
+    may not train competing models, and the license is revocable on notice)'
   last_verified: '2026-12-17'
   sources:
   - url: https://cdn.jsdelivr.net/gh/black-forest-labs/flux2@main/model_licenses/LICENSE-FLUX-NON-COMMERICAL
@@ -135,8 +137,8 @@ adoption:
   reach: 1M-10M
   signal_type: usage_volume
   confidence: high
-  note: Adoption is measured as Hugging Face downloads summed across the fourteen FLUX.1 and FLUX.2 base checkpoints,
-    led by FLUX.1 [dev]. Quantized and LoRA repositories are left out.
+  note: Adoption is measured as Hugging Face downloads summed across the fifteen FLUX.1, FLUX.2 and FLUX 3 Image
+    Klein base checkpoints, led by FLUX.1 [dev]. Quantized and LoRA repositories are left out.
   last_verified: '2026-12-13'
   derived_from:
     observation_snapshot_id: 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864
