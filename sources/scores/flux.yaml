@@ -217,22 +217,24 @@ adoption:
   reach: 1M-10M
   signal_type: usage_volume
   confidence: high
-  note: Adoption is measured as Hugging Face downloads summed across the fifteen FLUX.1, FLUX.2 and FLUX 3 Image
-    Klein base checkpoints, led by FLUX.1 [dev]. Quantized and LoRA repositories are left out.
-  last_verified: '2026-12-13'
-  derived_from:
-    observation_snapshot_id: 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864
-    source_run_id: d9929f4a-cbf7-4005-9283-cdd46be227e2
-    route_id: huggingface_model.downloads_30d
-    measured_level: 4
-    measurement_as_of: '2026-12-13'
+  note: Adoption is measured as Hugging Face downloads summed across the sixteen FLUX.1, FLUX.2 and FLUX 3 Image
+    Klein checkpoints, distilled and base, led by the FLUX.2 [klein] 4B models. Quantized and LoRA repositories are
+    left out.
   sources:
   - url: https://huggingface.co/api/models?author=black-forest-labs&sort=downloads&direction=-1&limit=100
-    shows: 'Organization listing sorted by downloads: FLUX.1-dev 692264, FLUX.1-schnell 524812, FLUX.2-dev 406993,
-      FLUX.2-klein-4B 404007 and ten more checkpoints in the trailing 30 days.'
-    accessed: '2026-09-26'
+    shows: 'Organization listing sorted by trailing-30-day downloads: "black-forest-labs/FLUX.2-klein-base-4B" at
+      "downloads":601565, "black-forest-labs/FLUX.2-klein-4B" at "downloads":502806, "black-forest-labs/flux-3-image-klein"
+      at "downloads":118409 and "black-forest-labs/flux-3-image-klein-base" at "downloads":35338; the sixteen declared
+      checkpoints sum to 2,448,515.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: c863e519c6e02bfbfc662044281594cbedefb9dc47a5880ee6599c8aa9e41569
+    content_sha256: ff3ac246f09713a65eceffbda64b8be7edb31e0678ead321e32a5aa2506b7b5c
+  - url: https://huggingface.co/black-forest-labs/flux-3-image-klein-base/resolve/main/README.md
+    shows: '"# FLUX 3 Image Klein Base"; "This repository holds the undistilled base checkpoint, for fine-tuning, LoRA
+      training and research. You can find the distilled checkpoint here: [FLUX 3 Image Klein]".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 46f3dd7d4ccaa484489d6368f90d572811bf8e264c70e308cfee8d98b9f9c522
 capability:
   score: 3
   basis: benchmark

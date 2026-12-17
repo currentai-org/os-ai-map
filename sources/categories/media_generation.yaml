@@ -70,8 +70,8 @@ scoring_recipe:
     \ its own record cites it; every model has been re-read on its board between 2026-12-15 and 2026-12-17.\n  5  inside the overall top three of its modality's board,\
     \ closed models included.\n  4  not top three, but the highest-placed open-weights entry on the board, or a\
     \ closed entry placed above every open-weights entry.\n  3  in the upper half of the board overall.\n  2  on\
-    \ the board, in its lower half.\n  1  comparable evidence places it below the models its modality's board\
-    \ ranks.\nLeaderboard inclusion or exclusion is not itself a measure of capability, so a model's absence\
+    \ the board, in its lower half.\n  1  Comparable evidence establishes capability below the category's band-2\
+    \ threshold. Absence from a designated leaderboard is insufficient on its own.\nLeaderboard inclusion or exclusion is not itself a measure of capability, so a model's absence\
     \ from its board places it on no rung. Use current, comparable evidence wherever available. Where a\
     \ previously verified model loses its measurement source, preserve its last confirmed band and historical\
     \ evidence and hold the axis (docs/reference/capability.md, \"Weighing the evidence behind a band\"). For\
@@ -83,7 +83,8 @@ scoring_recipe:
     \ read put MiniMax H3 11th of 48 on the without-audio board. Every other model records `relative_to` a peer\
     \ in its own modality; wan-hosted sits one above minimax-hailuo, since the 2026-12-17 read put Wan 3.0 7th of 48,\
     \ above every open-weights entry. Distribution over 43 models after the 2026-12-17 read: 4 at 5, 3 at 4, 8\
-    \ at 3, 15 at 2, 13 at 1. The calibration review the maintainer\
+    \ at 3, 18 at 2, 10 at 1, once the rung-1 reassessment below moved three to 2. The calibration review the\
+    \ maintainer\
     \ called for on #1229 on 2026-12-16 opened when rung 1 held 18 of 43 after the 2026-12-15 image read, and it\
     \ moved no threshold. It found that the boards had dropped seven models that sat in their lower half when\
     \ last listed: stable-diffusion and midjourney (among 163 on 2026-09-26), hunyuan-image, glm-image and\
@@ -91,17 +92,27 @@ scoring_recipe:
     \ say why a model leaves, and they still list FLUX.1 [dev] and [schnell], released in 2024, so a dropped\
     \ model is not one a current read places behind. Those seven keep their last confirmed placement, 2, and\
     \ their axes are held in sources/verification_queue.yaml with that confirmation until a current comparable\
-    \ read settles them; rung 1 is not applied to them. Rung 1 now holds 13 of 43 (30%), under the trigger: eight\
-    \ do a job no board ranks (liveportrait, latentsync, ace-step, yue, diffrhythm, mmaudio, hunyuanvideo-foley,\
-    \ and triposg on the render board), and five are in scope and no read has found them on their board (sana,\
-    \ pixart, open-sora, stable-video-diffusion, cogvideo). Those thirteen were placed on rung 1 under its\
-    \ earlier wording, no entry on the board, which records missing evidence rather than capability; each awaits\
-    \ reassessment on its other admissible evidence, and a hold as unresolved where that evidence is insufficient.\
-    \ Rung 2 is the widest, at 15 of 43 (35%), just over\
-    \ the trigger, with its wording as written above. The products genuinely share it: all fifteen sat in the\
-    \ lower half of their board on the read that placed them, eight on the 2026-12-15 to 2026-12-17 boards\
-    \ (z-image, hidream, veo, ltx, triposr, stable-fast-3d, stable-audio, musicgen) and the seven held ones when\
-    \ last listed. The second tranche (2026-09-27) added triposr\
+    \ read settles them; rung 1 is not applied to them. Rung 1 held 13 of 43 under its earlier wording, no entry\
+    \ on the board, which records missing evidence rather than capability, and all thirteen were reassessed on\
+    \ 2026-12-17 on their other admissible evidence. Three are placed at 2 on comparable evidence: sana, whose\
+    \ authors' results on shared public test sets put SANA-1.5 level with or above FLUX.1 [dev] and [schnell],\
+    \ 85th and 86th of 86 on the image board; yue, which scores above MiniMax Music 3 and 2.6, 12th and 14th of 20\
+    \ on the instrumental board, on WildSongBench in its authors' run and in an independent re-run, though only\
+    \ the authors' run puts it above Suno v6; and triposg, which the 3D Arena ranks only on its topology board,\
+    \ above every model the render board places in its lower half. None is placed higher, because the evidence for\
+    \ an upper-half place is not consistent. The other ten keep 1 only as their last recorded value, with their\
+    \ axes held in sources/verification_queue.yaml naming what is missing: four do a job no board ranks and no\
+    \ published comparison relates them to a ranked model (liveportrait, latentsync, mmaudio, hunyuanvideo-foley);\
+    \ three video models are compared only with models no board ranks today (open-sora, stable-video-diffusion,\
+    \ cogvideo); pixart's comparison against FLUX.1 [dev] and [schnell] conflicts across measures; and ace-step\
+    \ and diffrhythm are compared with MiniMax Music on the same song benchmark, mixed for ace-step and below it\
+    \ for diffrhythm, without reaching the board's lowest entries. No model stands on rung 1 by a placement under\
+    \ its current wording. Rung 2 is the widest, at 18 of 43 (42%), over the trigger, with its wording as written\
+    \ above. The products genuinely share it: fifteen sat in the lower half of their board on the read that placed\
+    \ them, eight on the 2026-12-15 to 2026-12-17 boards (z-image, hidream, veo, ltx, triposr, stable-fast-3d,\
+    \ stable-audio, musicgen) and the seven held ones when last listed, and comparable evidence places the three\
+    \ reassessed models among lower-half entries without consistently reaching the upper half.\
+    \ The second tranche (2026-09-27) added triposr\
     \ at 2 (20th of 24 on the 3D render board) and four models at 1: open-sora and stable-video-diffusion, which\
     \ neither video board lists, latentsync, a lip-sync model beside liveportrait, and mmaudio, a video-to-audio\
     \ model the music board does not rank. Two readings to know: Midjourney was read on V7 while its V8 models had\
