@@ -137,15 +137,19 @@ Worth stating plainly, because the code makes them look alike and they behave op
   `benchmark_eval_data` is the category that reaches it whenever its capability recipe is live
   rather than abstaining. The shape is general, which is why it is documented rather than left to
   be rediscovered.
-- **An unresolved depth band abstains from the stage.** In `language_specific_eval_sets` the
-  capability band is computed by the depth ladder, and a set whose band does not stand publishes a
-  null with `capability.depth.status: unresolved` (R-2026-11-08-a). That null is not an editorial
-  judgment that the category lacks a capability signal; it says the evidence is not yet enough to
-  read one. So `_stage_score` drops the row from the stage the way a null adoption is dropped, and
-  the row takes no tier and is never `mature`. Its overall score is still published, on adoption
-  alone and labeled so. Without the exclusion FLEURS, fully open at adoption 4, would lift the
-  category from stage 2 to 3 on adoption alone. A null capability with no `depth` block keeps the
-  behavior above.
+- **An unresolved band abstains from the stage.** A capability band that does not stand publishes
+  a null marked unresolved: computed by the depth ladder in `language_specific_eval_sets`
+  (`capability.depth.status: unresolved`, R-2026-11-08-a), and recorded with a hold everywhere else
+  (`capability.status: unresolved`; capability.md, "An unresolved band"). That null is not an
+  editorial judgment that the product lacks capability or that the axis does not apply; it says the
+  evidence is not yet enough to read a band. So `_stage_score` drops the row from the stage the way
+  a null adoption is dropped, and the row takes no tier and is never `mature`. Its overall score is
+  still published, on adoption alone and labeled so. Without the exclusion FLEURS, fully open at
+  adoption 4, would lift `language_specific_eval_sets` from stage 2 to 3 on adoption alone; with
+  it, an unresolved row can neither lift nor lower a stage. Its null capability is read by neither
+  gap reading; its adoption, a verified fact, still counts where `_unreached_axes` asks whether any
+  fully open product has topped that axis, as a row with no adoption keeps its capability there. A
+  null capability with neither status, an abstention, keeps the behavior above.
 
 That fallback is right for the case it was written for. Most null-capability products
 are in `benchmark_eval_data`, where downloads plausibly *are* the quality signal — a corpus
