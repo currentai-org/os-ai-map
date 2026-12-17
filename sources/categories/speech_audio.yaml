@@ -101,12 +101,14 @@ scoring_recipe:
     rates, read on the set's intelligibility (WER or CER) and speaker-similarity summaries (the
     source's average, or the mean of its per-language rows where it gives none). Where it is ahead of
     that model on both, it takes the rung that model's arena rank gives, placed against the category
-    product that model belongs to. It need not lead on every set its source reports, but one favorable
-    result is not enough when the source's other comparable results against the same model contradict
-    it by putting it behind on either summary; with the evidence split that way it is placed as if it
-    had no favorable result. Without one it goes no higher than Kokoro, the rated open voice the
+    product that model belongs to. The evidence is weighed as docs/reference/capability.md ("Weighing
+    the evidence behind a band") says: it need not lead on every set its source reports, but a source's
+    other comparable results against the same model that put it behind on either summary conflict
+    materially with a favorable one, and until that is reconciled it is placed as if it had no
+    favorable result. Without one it goes no higher than Kokoro, the rated open voice the
     unrated ones are held against: level with Kokoro when it reports results on a shared public test
-    set, a rung below when it reports none.
+    set, a rung below when it reports none. On a multilingual set, an average lead counts only if it
+    still holds once the languages where the rated model fails outright are set aside.
 
     Engines are read on what they run and train. 5: trains as well as serves speech models across
     recognition and synthesis, including checkpoints at rung 4 or above. 4: serves more than one speech

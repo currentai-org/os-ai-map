@@ -5856,3 +5856,159 @@ rulings:
     executor: agent
     lands_in: []
     applied_in: []
+
+  - id: R-2026-12-17-n
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [P-2026-12-17-a, P-2026-12-17-g, P-2026-12-17-j, "#1215", "#1245", "#1248", "#1246", speech_audio,
+      indextts, kokoro, voxcpm, omnivoice, milvus, qdrant, pinecone, vllm, openhands, megatron-lm, sglang,
+      tensorrt-llm, wildguard, mistral-studio, amazon-nova, datatrove, dclm, nemo-curator, dolma-toolkit,
+      R-2026-12-16-a, R-2026-12-16-d]
+    question: >-
+      How is capability evidence weighed when a product's results against a comparator are mixed or
+      thin, which instrument does a capability block's `basis` name when it cites several kinds of
+      evidence, and when does a measurement of a larger system, or one its vendor reported, count as
+      a benchmark?
+    ruling: >-
+      A product need not outperform a comparator on every reported test. Assess relevance,
+      comparability, coverage, and consistency. Materially conflicting evidence must be reconciled
+      before supporting a promotion. Preserve the last defensible placement and hold the axis when
+      evidence is insufficient. The capability basis describes the instrument that determines the
+      band. A system-level benchmark qualifies when it supports a defensible inference about the
+      assessed product's capability. A controlled peer comparison is useful but not universally
+      required; an absolute measurement can establish a defined capability threshold. Vendor
+      reporting affects evidence confidence, not whether an empirical measurement qualifies as a
+      benchmark.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/capability.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1215",
+      "https://github.com/currentai-org/os-ai-map/pull/1245",
+      "https://github.com/currentai-org/os-ai-map/pull/1248"]
+
+  - id: R-2026-12-17-o
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [P-2026-12-17-b, P-2026-12-17-d, P-2026-12-17-e, P-2026-12-17-l, "#1242", "#1244", "#1246",
+      speech_audio, whisper, uma, zephyr, R-2026-12-16-e, R-2026-12-16-f, R-2026-10-17-b, R-2026-10-16-a]
+    question: >-
+      When the evidence behind a dated axis can no longer be read, or the artifacts its measurement
+      covered change, what happens to the date and the band? Which counts may an adoption band rest
+      on, which first-party artifacts does a product declare, and how are zephyr's optional
+      Gemma-licensed variant and its earlier derived adoption date recorded?
+    ruling: >-
+      Remove active verification dates when their evidence is no longer verifiable or their
+      measurement inventory has materially changed. Preserve historical dates, evidence, and
+      defensible bands in the corresponding holds. Use product-attributable adoption counts. Treat
+      incomplete measurement coverage as undercoverage, not necessarily as low adoption. Declare
+      canonical first-party artifacts by identity, independently of their popularity. Distinguish
+      artifact inventory, measurement coverage, and adoption calculation. Exclude intermediate
+      training artifacts that are not independently released models. Record Zephyr's optional
+      Gemma-licensed variant separately without changing its openness score. Verify all four
+      qualifying models before restoring its derived adoption date.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/evidence-and-freshness.md, docs/reference/adoption.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1242",
+      "https://github.com/currentai-org/os-ai-map/pull/1244"]
+
+  - id: R-2026-12-17-p
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [P-2026-12-17-c, P-2026-12-17-h, P-2026-12-17-i, "#1227", "#1246", afrivoice, darijammlu,
+      tulu-3-sft-mixture, naab, wura, trellis, R-2026-12-16-h, R-2026-11-13-d]
+    question: >-
+      Which components' license obligations determine a product's openness tier, how are optional
+      redistributions, variants and upstream restrictions read, and how are TRELLIS's noncommercial
+      components, Tulu-3-SFT-Mixture's noncommercial subset and web-crawled language corpora
+      resolved?
+    ruling: >-
+      Assess the license obligations of all substantive components necessary to obtain, use, or
+      reproduce the assessed product. Optional redistributions, formats, and variants do not
+      independently determine the openness tier where equivalent licensed functionality is
+      available. Record material licensing differences. Audit upstream restrictions without
+      assuming they automatically propagate or automatically disappear. Accept TRELLIS at
+      2/restricted if its representative advertised functionality requires the identified
+      noncommercial components. Accept the resulting stage movement. Accept Tulu-3-SFT-Mixture at 4
+      with per-component licensing. Document the restricted subset and its separability. Apply the
+      existing R-2026-11-13-d web-crawl requirements to language corpora. Missing evidence warrants
+      a hold, not an automatic downgrade.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/openness.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1227"]
+
+  - id: R-2026-12-17-q
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [P-2026-12-17-i, "#1246", "#1253", "#1255", media_generation, flux, wan, skyreels, qwen-image,
+      hunyuan-3d, R-2026-12-15-d, R-2026-12-16-b]
+    question: >-
+      Where a line ships both hosted-only and downloadable releases, which artifacts bound the
+      assessed product, and must its capability, openness and adoption read the same boundary? Does
+      FLUX keep its downloadable-only boundary, and what does #1255 need before it is approved?
+    ruling: >-
+      Establish the assessed product boundary before evaluating its axes. Capability, openness, and
+      adoption must describe a coherent product or product family. For downloadable model families,
+      assess capability using the strongest publicly obtainable artifact within that boundary. Do
+      not borrow capabilities from hosted-only releases outside it. For hosted services, assess the
+      publicly accessible service and its actual restrictions. Adoption may aggregate qualifying
+      releases and channels within the established boundary. Openness must describe the artifacts
+      supporting the assessed capability and their necessary components. Where hosted and
+      downloadable offerings materially diverge, consider whether they constitute distinct
+      products. Retain the existing downloadable-only FLUX boundary under R-2026-12-15-d. Verify
+      Klein's license against the openness rubric before approving #1255.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/identity.md]
+    applied_in: []
+
+  - id: R-2026-12-17-r
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [P-2026-12-17-m, "#1257", "#1246", media_generation, stable-diffusion, midjourney, hunyuan-image,
+      glm-image, omnigen, hunyuan-video, mochi, R-2026-12-16-c]
+    question: >-
+      media_generation's capability rung 1 read "released, with no entry on its modality's board",
+      so a model a board drops falls to 1. How is a model placed when the board that measured it
+      drops it, and when a board has never evaluated it, and what does rung 1 describe?
+    ruling: >-
+      Leaderboard inclusion or exclusion is not itself a measure of capability. Use current,
+      comparable evidence wherever available. Where a previously verified model loses its
+      measurement source, preserve its last confirmed band and historical evidence and hold the
+      axis. For models never evaluated on the designated leaderboard, assess other admissible
+      evidence. Record unresolved capability where evidence remains insufficient. Band 1 must
+      describe capability, not simply missing evidence. Do not change capability thresholds to
+      improve the distribution.
+    status: in-force
+    executor: agent
+    lands_in: [sources/categories/media_generation.yaml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1257"]
+
+  - id: R-2026-12-17-s
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [P-2026-12-17-f, P-2026-12-17-k, "#1249", "#1247", "#1145", "#1246", AD-5,
+      .github/workflows/proposals.yml, .github/workflows/asset-counters.yml, R-2026-12-07-c]
+    question: >-
+      Is the map of AD-5's six release-blocking conditions to the tests and hand checks that enforce
+      them approved, and are the five operational recommendations: the reviewed-branch protection
+      and exact-head concurrency safeguards of the proposals bridge for the asset-counters branch,
+      the validate check and a review that admits delegated reviewers on main, the existing
+      baseline-adjudication transition for missing provenance, the previous verification date and
+      its evidence kept in the hold, and a persistent disagreement queue?
+    ruling: >-
+      Approve the AD-5 mapping and all five operational recommendations. Distinguish automated
+      enforcement from manual authorization checks. Apply equivalent branch protection to proposals
+      and asset-counters. Preserve historical evidence and persistent disagreement records.
+    status: in-force
+    executor: agent
+    lands_in: [skills/publish-release/SKILL.md, docs/operations/proposals-bridge.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1249",
+      "https://github.com/currentai-org/os-ai-map/pull/1247"]
