@@ -60,9 +60,15 @@ scoring_recipe:
     \ wan, skyreels and hunyuan-3d, whose reading is open in the API-only review.\n  5  inside the overall top three of its modality's board,\
     \ closed models included.\n  4  not top three, but the highest-placed open-weights entry on the board, or a\
     \ closed entry placed above every open-weights entry.\n  3  in the upper half of the board overall.\n  2  on\
-    \ the board, in its lower half.\n  1  released, with no entry on its modality's board (portrait animation and\
-    \ lip-sync, song generation with vocals, video-to-audio sound effects, video models the video boards do not\
-    \ list, and a 3D model ranked only on the topology board).\nAnchors: gpt-image (image), minimax-hailuo (video),\
+    \ the board, in its lower half.\n  1  comparable evidence places it below the models its modality's board\
+    \ ranks.\nLeaderboard inclusion or exclusion is not itself a measure of capability, so a model's absence\
+    \ from its board places it on no rung. Use current, comparable evidence wherever available. Where a\
+    \ previously verified model loses its measurement source, preserve its last confirmed band and historical\
+    \ evidence and hold the axis (docs/reference/capability.md, \"Weighing the evidence behind a band\"). For\
+    \ models never evaluated on the designated leaderboard, assess other admissible evidence, such as a\
+    \ published comparison against models the board ranks, and record unresolved capability, a hold in\
+    \ sources/verification_queue.yaml naming what is missing, where evidence remains insufficient. The\
+    \ thresholds above are not changed to improve the distribution.\nAnchors: gpt-image (image), minimax-hailuo (video),\
     \ suno (music) and trellis (3D) are the roots; three sit at 5 and minimax-hailuo at 3, since the 2026-12-17\
     \ read put MiniMax H3 11th of 48 on the without-audio board. Every other model records `relative_to` a peer\
     \ in its own modality, except wan: its `at minimax-hailuo` edge cannot be expressed once that root sits two\
@@ -78,7 +84,10 @@ scoring_recipe:
     \ read settles them; rung 1 is not applied to them. Rung 1 now holds 13 of 43 (30%), under the trigger: eight\
     \ do a job no board ranks (liveportrait, latentsync, ace-step, yue, diffrhythm, mmaudio, hunyuanvideo-foley,\
     \ and triposg on the render board), and five are in scope and no read has found them on their board (sana,\
-    \ pixart, open-sora, stable-video-diffusion, cogvideo). Rung 2 is the widest, at 15 of 43 (35%), just over\
+    \ pixart, open-sora, stable-video-diffusion, cogvideo). Those thirteen were placed on rung 1 under its\
+    \ earlier wording, no entry on the board, which records missing evidence rather than capability; each awaits\
+    \ reassessment on its other admissible evidence, and a hold as unresolved where that evidence is insufficient.\
+    \ Rung 2 is the widest, at 15 of 43 (35%), just over\
     \ the trigger, with its wording as written above. The products genuinely share it: all fifteen sat in the\
     \ lower half of their board on the read that placed them, eight on the 2026-12-15 to 2026-12-17 boards\
     \ (z-image, hidream, veo, ltx, triposr, stable-fast-3d, stable-audio, musicgen) and the seven held ones when\

@@ -5,8 +5,8 @@ merge. Normative. When a rule here changes, change the guide first and make the 
 
 > Companion to `docs/reference/evidence-and-freshness.md`, which owns how a score earns its date, and
 > `docs/reference/openness.md`, which owns the ladders. This guide owns identity: the slug,
-> its aliases, a product's lifecycle (ending, ended), and the combine rules that apply when one
-> slug covers several releases.
+> its aliases, a product's lifecycle (ending, ended), the boundary of the assessed product, and
+> the combine rules that apply when one slug covers several releases.
 
 ## The slug is the identity
 
@@ -274,6 +274,20 @@ The ended row leaves the stage count, and lineage groups are still read over the
 member's `part_of` is its own record, so members of an ended suite go on counting once between
 them, and ending a product never raises its category's stage.
 
+## Establish the product boundary first
+
+Establish the assessed product boundary before evaluating its axes. Capability, openness, and
+adoption must describe a coherent product or product family.
+
+- For downloadable model families, assess capability using the strongest publicly obtainable
+  artifact within that boundary. Do not borrow capabilities from hosted-only releases outside it.
+- For hosted services, assess the publicly accessible service and its actual restrictions.
+- Adoption may aggregate qualifying releases and channels within the established boundary.
+- Openness must describe the artifacts supporting the assessed capability and their necessary
+  components (`docs/reference/openness.md`, "A compound license resolves on all of its parts").
+- Where hosted and downloadable offerings materially diverge, consider whether they constitute
+  distinct products.
+
 ## When one slug covers several releases
 
 Collapsing releases into a tier means one score describes several things. The combine rules:
@@ -281,7 +295,7 @@ Collapsing releases into a tier means one score describes several things. The co
 | axis | rule |
 |---|---|
 | adoption | **sum** across every declared artifact, every release included, then band |
-| capability | **max** across the tier's releases |
+| capability | **max** across the tier's publicly obtainable releases inside the boundary |
 | openness | **the current release governs** |
 
 Adoption sums because it measures how much the family is used now, and a trailing 30-day window
@@ -292,7 +306,8 @@ sum is taken on raw counts before banding, never across per-release bands, and w
 route only; `docs/reference/adoption.md` ("Sum across the family, not per artifact") has the
 mechanics and `sources/signal_routing.yaml` declares it as `sum_across_artifacts: true`.
 
-Capability takes the max because what a family can do is set by its best release.
+Capability takes the max because what a family can do is set by its best release that a user
+can obtain inside the boundary.
 
 Openness differs because it is a claim about what you can obtain, and what you can obtain is what
 ships now. A family whose previous release was Apache-2.0 and whose current one is not is not an

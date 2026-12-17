@@ -92,6 +92,16 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   `wildguard` keep their basis with a `basis_detail` that says what sets the band. Mistral
   Studio's capability axis is held because its peer comparison can no longer be re-read. No
   score moved ([#1251](https://github.com/currentai-org/os-ai-map/pull/1251)).
+- The maintainer's 2026-12-17 methodology decisions, recorded as six rulings in the log and stated
+  in their references: how capability evidence is weighed and
+  when a system-level or vendor-reported measurement is a benchmark (`capability.md`); a date whose
+  evidence lapses moves into its hold (`evidence-and-freshness.md`); attributable counts, and
+  artifact inventory, coverage and calculation kept apart (`adoption.md`); every substantive
+  component's license is assessed, and optional variants do not set the tier (`openness.md`); the
+  product boundary is set before any axis is read (`identity.md`); media_generation's capability
+  rung 1 now describes capability rather than an absent board entry, and its thirteen rung-1 models
+  await reassessment; and the AD-5 table separates automated enforcement from manual checks
+  ([#1246](https://github.com/currentai-org/os-ai-map/pull/1246)).
 - Adoption re-read on every channel each record sums: `x402` moved from 3 to 4 (PyPI plus npm)
   and `whisper` from 4 to 5 (PyPI plus all twelve of its Hub checkpoints, now declared), both dated
   from the reading. `zephyr` declares zephyr-7b-alpha and zephyr-7b-gemma beside its two models and
