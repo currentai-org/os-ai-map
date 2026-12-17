@@ -84,14 +84,14 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
-- Capability `basis` now separates a benchmark of a product from a benchmark of a system that
-  uses it. `vllm` and `openhands` are `feature_matrix`, because AMD's MLPerf submissions measure
-  AMD's hardware and the OpenHands Index ranks the models driving the agent. `sglang` is
-  `benchmark`, read off a same-hardware head-to-head against vLLM. `tensorrt-llm` keeps
-  `benchmark` on that same run, and `megatron-lm` and `wildguard` keep `feature_matrix`, each
-  with a `basis_detail` that says why. Mistral Studio's capability axis is held pending a fresh
-  source review. No score moved
-  ([#1251](https://github.com/currentai-org/os-ai-map/pull/1251)).
+- Capability `basis` now names the instrument that sets each band for the anchors and mixed
+  cases measured on systems. `vllm` is `feature_matrix`: it anchors `inference_code` on breadth,
+  and AMD's MLPerf results corroborate it without setting it. `sglang` is `benchmark`, placed at
+  vLLM by a same-hardware head-to-head. `openhands` keeps `benchmark` on SWE-bench Verified, the
+  measure its category places coding agents on, and `tensorrt-llm`, `megatron-lm` and
+  `wildguard` keep their basis with a `basis_detail` that says what sets the band. Mistral
+  Studio's capability axis is held because its peer comparison can no longer be re-read. No
+  score moved ([#1251](https://github.com/currentai-org/os-ai-map/pull/1251)).
 - Adoption re-read on every channel each record sums: `x402` moved from 3 to 4 (PyPI plus npm)
   and `whisper` from 4 to 5 (PyPI plus all twelve of its Hub checkpoints, now declared), both dated
   from the reading. `zephyr` declares zephyr-7b-alpha and zephyr-7b-gemma beside its two models and
