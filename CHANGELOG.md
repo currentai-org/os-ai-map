@@ -84,6 +84,12 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Nine capability records now name the instrument that set their band rather than the strongest
+  evidence they cite: `milvus`, `qdrant` and `pinecone` are `feature_matrix`, placed on the storage
+  rungs; `datatrove`, `dclm`, `nemo-curator` and `dolma-toolkit` are `training_value`, judged
+  through the models trained on the corpora they built; and `vllm` and `openhands` keep `benchmark`
+  with the measured result their band rests on stated in `basis_detail`. No score moved
+  ([#1248](https://github.com/currentai-org/os-ai-map/pull/1248)).
 - The weekly adoption reconciliation no longer dates a band match below the top band whose route
   sums only some of the download channels the record sums, or a channel the snapshot never
   observed, and names every match it did not date, with the reason, in the run summary and the
