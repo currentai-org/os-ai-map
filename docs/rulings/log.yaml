@@ -5856,3 +5856,144 @@ rulings:
     executor: agent
     lands_in: []
     applied_in: []
+
+  - id: R-2026-12-17-a
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [speech_audio, indextts, kokoro, "#1215", R-2026-12-16-d]
+    question: >-
+      Applying R-2026-12-16-d, the draft rule required an unrated synthesizer to lead a rated model
+      on every shared test set its source reports. IndexTTS leads Fish Audio S2 Pro on one such set
+      and not on another. Does one favorable set suffice?
+    ruling: >-
+      It does not need to lead on every test set, but one favorable result is insufficient if
+      comparable results on other relevant tests contradict it. Keep it at or below Kokoro until
+      the evidence supports a higher band.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-17-b
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [speech_audio, "#1242", R-2026-12-16-e]
+    question: >-
+      Holding the 14 axes that cite the inaccessible Open ASR results, and two placed against them,
+      requires removing their `last_verified` dates. Are the dates removed?
+    ruling: >-
+      Remove all 16 active verification dates. Preserve historical confirmation dates and evidence
+      in the verification queue.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-17-c
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [afrivoice, "#1227", R-2026-12-16-h]
+    question: >-
+      AfriVoice's licensed releases are CC-BY-4.0, and an ungated Swahili instruction-format copy
+      carries no license. Under R-2026-12-16-h, is every distributed copy a component?
+    ruling: >-
+      Assess every substantive component necessary to use the product, not every optional
+      redistribution or duplicate format. Investigate whether the unlicensed copy contains distinct
+      data before lowering the score.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-17-d
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [uma, "#1244", R-2026-12-16-f]
+    question: >-
+      The only count attributable to UMA is its gated Hugging Face repository, which does not see the
+      checkpoint fetches its documented loader makes; fairchem-core serves fifteen models, six of
+      them UMA. What does UMA's adoption read?
+    ruling: >-
+      Use the attributable Hub count as a lower bound. Do not assign the entire fairchem-core
+      package's adoption to UMA. Seek a better instrument.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-17-e
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [whisper, zephyr, "#1244", R-2026-10-17-b]
+    question: >-
+      whisper declares two of its twelve openai/whisper-* checkpoints and zephyr omits zephyr-7b-alpha
+      and its other variants, though R-2026-10-17-b asks for every canonical first-party checkpoint.
+      Are they declared, and what does adoption count?
+    ruling: >-
+      Declare all relevant first-party checkpoints, distinguishing artifact inventory from the
+      channels actually counted toward adoption.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-17-f
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [build/check_reconciliation.py, "#1147", R-2026-12-07-c]
+    question: >-
+      AD-5 names six conditions that block a release; check_reconciliation enforces one of them, and
+      nothing maps the rest to the gates that enforce them. Should they be mapped?
+    ruling: >-
+      Map all six release-blocking conditions to explicit tests or documented manual checks.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-17-g
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [milvus, qdrant, pinecone, vllm, openhands, datatrove, dclm, nemo-curator, dolma-toolkit, "#1245",
+      R-2026-12-16-a]
+    question: >-
+      Applying R-2026-12-16-a left mixed cases: storage products placed on feature rungs but labeled
+      `benchmark` by their recipe, category anchors labeled `benchmark` whose value is a feature list,
+      and data-curation tools whose evidence is downstream-model results. Which basis does each take?
+    ruling: >-
+      The basis describes the instrument used to determine the score, not simply the strongest
+      evidence cited in the record. Milvus, Qdrant and Pinecone use feature_matrix if their scores
+      are determined by feature rungs, and the storage recipe is updated accordingly. vLLM and
+      OpenHands retain benchmark only if an explicit, reproducible measured result establishes their
+      anchor position. DataTrove, DCLM, NeMo Curator and Dolma use training_value where downstream
+      model performance is the instrument used to establish their capability. In mixed cases,
+      determine which evidence actually drives the band, and keep ambiguous cases separate from the
+      six straightforward relabels.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-17-h
+    date: 2026-12-17
+    by: ccerv1
+    venue: pr-review
+    refs: [darijammlu, tulu-3-sft-mixture, naab, typhoon-s-sovereign-capability, indic-rag-suite, afrihate,
+      bibletts, wura, R-2026-12-16-h]
+    question: >-
+      Several records state one clean license while noting a part with other terms, such as source
+      datasets that keep their own licenses. Are they re-read under R-2026-12-16-h, and do they fall?
+    ruling: >-
+      Audit the other compound-license cases under R-2026-12-16-h, including darijammlu, but do not
+      automatically downgrade them solely because their source datasets have different licenses.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
