@@ -87,34 +87,41 @@ adoption:
     http_status: 200
     content_sha256: 4b8c241b9804fd4206504794b076d735b211f719ce76b398d3fb1323afa92c61
 capability:
-  score: 1
+  score: 2
   basis: benchmark
-  basis_detail: 3D Arena (Hugging Face), image-to-3D render board
-  value: '3D Arena, read 2026-12-17: TripoSG has no entry on the render board (25 models), the arena''s
-    default ranking; it places 10th of 23 (score 1230) on the separate topology board'
+  basis_detail: 3D Arena (Hugging Face), topology board, read against the image-to-3D render board
+  value: '3D Arena, read 2026-12-17: TripoSG has no entry on the render board (25 models). On the topology
+    board (23 models) it is 10th (score 1230), above every model the topology board shares with the render
+    board''s lower half: Pixal3D, SF3D, MeshFormer, Real3D, TRELLIS.2-4B, SPAR3D, TripoSR, UniLat3D-Mesh,
+    Meshy-5 and 3DTopia-XL (13th to 25th on render). It also sits above InstantMesh (render 12th, topology
+    17th) and below Hunyuan3D-2 and Hunyuan3D-2.1 (render 9th and 10th, topology 1st and 5th).'
   confidence: medium
-  relative_to: hunyuan-3d
-  relation: two_below
+  relative_to: triposr
+  relation: at
   comparison:
     last_attested: '2026-12-17'
     sources:
     - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
-      shows: 'Re-read of the peer: "Hunyuan3D-2" 9th (score 1289) and "Hunyuan3D-2.1" 10th of 25 on the
-        render board, in its upper half.'
+      shows: 'Re-read of the peer: render-board entry "TripoSR" (rank 21 of 25, score 1084, 11395 votes),
+        in its lower half.'
       accessed: '2026-12-17'
       http_status: 200
       content_sha256: bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b
-  note: TripoSG is not ranked on the image-to-3D arena's main board for rendered quality, where Hunyuan3D sits in
-    the upper half. It appears only on the arena's mesh-topology board, mid-table.
+  note: TripoSG is ranked only on the image-to-3D arena's mesh-topology board, where it sits in the top
+    half, above every model the arena's main render board places in its lower half. The two boards order
+    models differently, InstantMesh for one, so its topology standing is not read as an upper-half place
+    on the render board.
   last_verified: '2026-12-17'
   sources:
   - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
-    shows: The render board lists 25 models and no "TripoSG" entry.
+    shows: The render board lists 25 models, from "PicGen3D" (rank 1) to "3DTopia-XL" (rank 25), and no
+      TripoSG entry.
     accessed: '2026-12-17'
     http_status: 200
     content_sha256: bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b
   - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology
-    shows: Topology-board entry "TripoSG" (rank 10, score 1230, 838 votes).
+    shows: 'Topology board, 23 models: "TripoSG" (rank 10, score 1230, 838 votes), above "InstantMesh" (rank
+      17) and "TripoSR" (rank 22), below "Hunyuan3D-2" (rank 1) and "Hunyuan3D-2.1" (rank 5).'
     accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 10d55efeca7e65c257b40d8b9e17dbf69355a61b3e65f8beee6e89e0fc009cc6
+    content_sha256: e4d8e0309738589374fbc5755361bd57c8b13009e5b5f7f4ebf3002534f82d34
