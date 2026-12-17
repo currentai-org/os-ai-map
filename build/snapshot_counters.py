@@ -60,6 +60,8 @@ Usage:
     uv run python -m build.snapshot_counters --live     # read the warehouse and append new rows
     uv run python -m build.snapshot_counters --check    # validate the committed history, attribution included
     uv run python -m build.snapshot_counters --union other.csv   # fold another history in by key
+    uv run python -m build.snapshot_counters --carry carried.csv # fold the carry in; history wins
+    uv run python -m build.snapshot_counters --delta main.csv --out carry.csv   # rows main lacks
     uv run python -m build.snapshot_counters --increments   # print per-window increments as CSV
 """
 
@@ -170,6 +172,37 @@ def union(history: list[dict], other: list[dict]) -> tuple[list[dict], int]:
         rows, n = merge(rows, {source: source_rows}, captured_on="")
         added += n
     return rows, added
+
+
+def fold_carry(history: list[dict], carried: list[dict],
+               declared: dict[tuple[str, str], set[str]]) -> tuple[list[dict], int]:
+    """History plus the carried readings it does not hold yet. Returns (rows, added).
+
+    The carry (`proposals-carry/asset-counters`) holds readings captured while the pending PR was
+    held for review, and every reading not yet on `main`. Each is first moved to the product that
+    declares its artifact today, as a fresh reading is, because a review may have re-attributed it.
+    Where the history already holds the reading's key, the history wins: that reading was delivered,
+    and a value a review corrected is the one to keep, so it is neither added again nor a conflict.
+    Pure, so the tests can drive it."""
+    known = {tuple(r[k] for k in KEY) for r in history}
+    rows, added = list(history), 0
+    by_source: dict[str, list[dict]] = {}
+    for row in carried:
+        by_source.setdefault(row["source"], []).append(row)
+    for source, source_rows in by_source.items():
+        moved = [r for r in reattribute(source, source_rows, declared)
+                 if tuple(str(r[k]) for k in KEY) not in known]
+        rows, n = merge(rows, {source: moved}, captured_on="")
+        added += n
+    return rows, added
+
+
+def delta(history: list[dict], base: list[dict]) -> list[dict]:
+    """The rows of `history` whose reading key `base` does not hold: what the carry keeps, taken
+    against `main`. Empty once `main` has every reading. Pure, so the tests can drive it."""
+    known = {tuple(r[k] for k in KEY) for r in base}
+    return sorted((r for r in history if tuple(r[k] for k in KEY) not in known),
+                  key=lambda r: tuple(r[k] for k in KEY))
 
 
 def problems(rows: list[dict]) -> list[str]:
@@ -292,11 +325,19 @@ def main() -> int:
     parser.add_argument("--live", action="store_true", help="read the warehouse and append new rows")
     parser.add_argument("--check", action="store_true", help="validate the committed history")
     parser.add_argument("--union", type=Path, help="fold another history file in by reading key")
+    parser.add_argument("--carry", type=Path,
+                        help="fold a carried file in: re-attributed, and yielding to the history")
+    parser.add_argument("--delta", type=Path, metavar="BASE",
+                        help="write the rows BASE does not hold to --out (the carry)")
+    parser.add_argument("--out", type=Path, help="with --delta, the file to write")
     parser.add_argument("--increments", action="store_true",
                         help="print per-window increments as CSV, falling counters clamped and flagged")
     args = parser.parse_args()
-    if sum(bool(x) for x in (args.live, args.check, args.union, args.increments)) != 1:
-        parser.error("pass exactly one of --live, --check, --union and --increments")
+    if sum(bool(x) for x in (args.live, args.check, args.union, args.carry, args.delta,
+                             args.increments)) != 1:
+        parser.error("pass exactly one of --live, --check, --union, --carry, --delta and --increments")
+    if bool(args.delta) != bool(args.out):
+        parser.error("--delta and --out go together")
 
     history = read_history()
     if args.increments:
@@ -315,6 +356,20 @@ def main() -> int:
             return 1
         write_history(rows)
         print(f"folded in {added} row(s) from {args.union}; history now {len(rows)} rows")
+        return 0
+    if args.carry:
+        try:
+            rows, added = fold_carry(history, read_history(args.carry), declarations())
+        except ConflictingReading as exc:
+            print(f"  x {exc}", file=sys.stderr)
+            return 1
+        write_history(rows)
+        print(f"folded in {added} carried row(s) from {args.carry}; history now {len(rows)} rows")
+        return 0
+    if args.delta:
+        rows = delta(history, read_history(args.delta))
+        write_history(rows, args.out)
+        print(f"{len(rows)} row(s) not in {args.delta}, written to {args.out}")
         return 0
     if args.check:
         found = problems(history) + orphans(history, declarations())

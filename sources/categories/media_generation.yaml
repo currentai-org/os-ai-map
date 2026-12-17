@@ -2,9 +2,9 @@ name: media_generation
 display_name: Image, video, 3D & music generation
 description: Models that synthesize images, video, 3D assets, or music and sound effects from a prompt
   or condition, and the apps, engines and libraries built specifically to run, compose or serve them.
-strapline: 'Open weights reach the frontier in some media and not in others. On the public arenas an open model
-  sits among the three best for video (MiniMax H3) and for 3D (TRELLIS), while closed services hold the top
-  places for images and music. The licenses are the sharp edge: nineteen of the thirty-seven models ship under
+strapline: 'Open weights reach the frontier in 3D and trail it in the other media. On the public arenas an open
+  model sits among the three best for 3D (TRELLIS), while closed services hold the top places for images, video
+  and music. The licenses are the sharp edge: nineteen of the thirty-seven models ship under
   community, research or non-commercial terms the shared license scale does not yet name, or bundle components
   that do, three of them excluded from the EU entirely, and four open lines - Wan, Qwen-Image, Hunyuan3D and
   SkyReels - now keep their strongest release hosted-only. The software that runs these models is open source
@@ -36,27 +36,63 @@ scoring_recipe:
     \ SKUs are distributed, so the most restrictive DISTRIBUTED SKU still governs flux and stable-audio.\n\nCAPABILITY,\
     \ MODELS: ONE READING, WITHIN A MODALITY. No single quantity orders image, video, 3D and audio together: the\
     \ public arenas are separate per modality and an Elo in one is not commensurable with an Elo in another. Each\
-    \ model is read on its modality's board by its best-placed SKU across all of its releases, closed ones included,\
-    \ because capability combines as the max across a tier's releases (score.schema.json, `governing_release`) while\
-    \ openness follows the current release: image on the Artificial Analysis Text to Image Arena overall board (163\
-    \ entries); video on the Artificial Analysis Text to Video Arena without-audio board (86 entries, the wider\
-    \ of its two boards); music on AA-Music-Instrumental v1.1 (19 entries); 3D on the 3D Arena image-to-3D render\
-    \ board (24 entries), the only live 3D arena, vote-driven and undated, which the seed feared would be too thin\
-    \ and which instead lists every 3D product promoted here but one. All read 2026-09-26; the second tranche's\
-    \ five models re-read the same boards on 2026-09-27.\n  5  inside the overall top three of its modality's board,\
+    \ model is read on its modality's board by the strongest publicly obtainable SKU inside the product boundary\
+    \ its openness reads, taking the best of that boundary's releases, since capability combines as the max across\
+    \ a tier's releases (score.schema.json, `governing_release`). No model is placed on a release outside that\
+    \ boundary, or on one the public cannot obtain. An API-only SKU of a release whose other SKUs are distributed\
+    \ is outside that boundary for capability as it is for openness: FLUX.2 [pro], [flex] and [max], FLUX 3 Image\
+    \ beside the downloadable FLUX 3 Image Klein, and Stable Audio 3 Large. flux is scored on its downloadable\
+    \ weights only, so the API-only FLUX 3.1 Image is outside it as well. A closed current release that governs a\
+    \ product's openness, as Qwen-Image 3.0 governs qwen-image's, is inside the boundary and is read beside the\
+    \ downloadable releases the product declares, and a closed product is read on the models it serves. This\
+    \ follows the maintainer's ruling of 2026-12-15 on #1229 and its extension to the whole category on\
+    \ 2026-12-16; until then each model was read by its best-placed SKU across all of its releases, closed ones\
+    \ included. Boards: image on the Artificial Analysis Text to Image Arena overall board (163 entries when first\
+    \ read, 112 as served 2026-11-12, 87 as AA-Image-T2I v2.1 on 2026-12-15, and 86 on 2026-12-17); video on the\
+    \ Artificial Analysis Text to Video Arena without-audio board (86 entries when first read and 48 as\
+    \ AA-Video-T2V-Silent v2.1 on 2026-12-17, still the wider of its two boards); music on\
+    \ AA-Music-Instrumental v1.1 (19 entries, 20 on 2026-12-17); 3D on the 3D Arena image-to-3D render board (24\
+    \ entries, 25 on 2026-12-17), the only\
+    \ live 3D arena, vote-driven and undated, which the seed feared would be too thin and which instead lists\
+    \ every 3D product promoted here but one. All read 2026-09-26; the second tranche's five models re-read the\
+    \ same boards on 2026-09-27. Later re-reads are dated on each record, and a model is placed on the board as\
+    \ its own record cites it; every model has been re-read on its board between 2026-12-15 and 2026-12-17 except\
+    \ wan, skyreels and hunyuan-3d, whose reading is open in the API-only review.\n  5  inside the overall top three of its modality's board,\
     \ closed models included.\n  4  not top three, but the highest-placed open-weights entry on the board, or a\
     \ closed entry placed above every open-weights entry.\n  3  in the upper half of the board overall.\n  2  on\
     \ the board, in its lower half.\n  1  released, with no entry on its modality's board (portrait animation and\
     \ lip-sync, song generation with vocals, video-to-audio sound effects, video models the video boards do not\
     \ list, and a 3D model ranked only on the topology board).\nAnchors: gpt-image (image), minimax-hailuo (video),\
-    \ suno (music) and trellis (3D) are the roots at 5; every other model records `relative_to` a peer in its own\
-    \ modality. Distribution over 29 models: 6 at 5, 3 at 4, 7 at 3, 6 at 2, 7 at 1; the widest rungs are 3 and\
-    \ 1, at 7 of 29 (24%) each, under the one-third review trigger. The second tranche (2026-09-27) added triposr\
+    \ suno (music) and trellis (3D) are the roots; three sit at 5 and minimax-hailuo at 3, since the 2026-12-17\
+    \ read put MiniMax H3 11th of 48 on the without-audio board. Every other model records `relative_to` a peer\
+    \ in its own modality, except wan: its `at minimax-hailuo` edge cannot be expressed once that root sits two\
+    \ rungs below it, so it stands as its own root until its reading is settled. Distribution over 43 models\
+    \ after the 2026-12-17 read: 5 at 5, 2 at 4, 8 at 3, 15 at 2, 13 at 1. The calibration review the maintainer\
+    \ called for on #1229 on 2026-12-16 opened when rung 1 held 18 of 43 after the 2026-12-15 image read, and it\
+    \ moved no threshold. It found that the boards had dropped seven models that sat in their lower half when\
+    \ last listed: stable-diffusion and midjourney (among 163 on 2026-09-26), hunyuan-image, glm-image and\
+    \ omnigen (among 112 on 2026-11-12), and hunyuan-video and mochi (among 86 on 2026-09-26). The boards do not\
+    \ say why a model leaves, and they still list FLUX.1 [dev] and [schnell], released in 2024, so a dropped\
+    \ model is not one a current read places behind. Those seven keep their last confirmed placement, 2, and\
+    \ their axes are held in sources/verification_queue.yaml with that confirmation until a current comparable\
+    \ read settles them; rung 1 is not applied to them. Rung 1 now holds 13 of 43 (30%), under the trigger: eight\
+    \ do a job no board ranks (liveportrait, latentsync, ace-step, yue, diffrhythm, mmaudio, hunyuanvideo-foley,\
+    \ and triposg on the render board), and five are in scope and no read has found them on their board (sana,\
+    \ pixart, open-sora, stable-video-diffusion, cogvideo). Rung 2 is the widest, at 15 of 43 (35%), just over\
+    \ the trigger, with its wording as written above. The products genuinely share it: all fifteen sat in the\
+    \ lower half of their board on the read that placed them, eight on the 2026-12-15 to 2026-12-17 boards\
+    \ (z-image, hidream, veo, ltx, triposr, stable-fast-3d, stable-audio, musicgen) and the seven held ones when\
+    \ last listed. The second tranche (2026-09-27) added triposr\
     \ at 2 (20th of 24 on the 3D render board) and four models at 1: open-sora and stable-video-diffusion, which\
     \ neither video board lists, latentsync, a lip-sync model beside liveportrait, and mmaudio, a video-to-audio\
-    \ model the music board does not rank. Two readings to know: Midjourney's current V8 models had no arena entry,\
-    \ so it is read on V7; and a board position is a snapshot of a vote-driven ranking, which the next refresh re-reads\
-    \ rather than trusts.\n\nCAPABILITY, SOFTWARE: the breadth of what it can drive, as capabilities it has or has\
+    \ model the music board does not rank. Two readings to know: Midjourney was read on V7 while its V8 models had\
+    \ no arena entry, and with neither on the image board since 2026-12-15 it is held at that V7 placement;\
+    \ and a board position\
+    \ is a snapshot of a vote-driven ranking, which the next refresh re-reads\
+    \ rather than trusts. On the video board the leading open-weights entry is Hyperflow H3, a third-party\
+    \ model derived from MiniMax H3 and not on the map; the rung 4 wording counts it, so MiniMax H3 is not the\
+    \ highest-placed open-weights entry, and MiniMax H3 Max, credited to Fal with no open-weights link, is\
+    \ outside minimax-hailuo's boundary.\n\nCAPABILITY, SOFTWARE: the breadth of what it can drive, as capabilities it has or has\
     \ not.\n  5  runs image, video, audio and 3D generation models and composes them in one workflow graph.\n  4\
     \  runs three of those modalities.\n  3  runs two modalities (in practice image and video).\n  2  runs several\
     \ model families within one modality.\n  1  runs one model family.\nRoot comfyui (5). Distribution over 7: 1\

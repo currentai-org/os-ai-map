@@ -84,6 +84,15 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Adoption re-read on every channel each record sums: `x402` moved from 3 to 4 (PyPI plus npm)
+  and `whisper` from 4 to 5 (PyPI plus all twelve of its Hub checkpoints, now declared), both dated
+  from the reading. `zephyr` declares zephyr-7b-alpha and zephyr-7b-gemma beside its two models and
+  no longer cites its training datasets; the four models stay at level 2, held for a scheduled run
+  over all four, its supervised fine-tuning checkpoints left out as training stages; its openness
+  records the Gemma-licensed variant as an optional component, with the score unchanged. `uma` no longer declares `fairchem-core`, which also serves FAIR Chemistry's other
+  models, so it reads the gated facebook/UMA repository, an observed lower bound, and moved from 2
+  to 1, held for a reliable instrument
+  ([#1244](https://github.com/currentai-org/os-ai-map/pull/1244)).
 - Seven capability records now name the instrument that set their band rather than the strongest
   evidence they cite: `milvus`, `qdrant` and `pinecone` are `feature_matrix`, placed on the storage
   rungs, and `datatrove`, `dclm`, `nemo-curator` and `dolma-toolkit` are `training_value`, judged
