@@ -121732,6 +121732,7 @@
           "capability": {
             "score": 5,
             "basis": "feature_matrix",
+            "basis_detail": "category feature coverage, as the anchor the other frameworks here are banded against: composable data, tensor, pipeline, context, expert and fully sharded parallelism with FP16 to FP4 mixed precision. NVIDIA's scaling and per-GPU throughput measurements on its own H100 and GB300 systems corroborate it and are cited beside it; the category sets no measured threshold for them to establish",
             "value": "Parallelism: DP, TP, PP, CP, EP and Megatron-FSDP, composable; mixed precision FP16/BF16/FP8/FP4; NVIDIA reports weak scaling of GPT models from 2B to 462B parameters up to 6,144 H100 GPUs, near-linear strong scaling of a 177B GPT-3 from 96 to 4,608 H100 GPUs, and 1,648 TFLOPs/s per GPU for DeepSeek-V3 671B on 256 GB300 GPUs.",
             "confidence": "high",
             "note": "NVIDIA describes Megatron-LM as a reference training framework for Megatron Core, which composes data, tensor, pipeline, context, expert and fully sharded data parallelism with mixed precision down to FP8 and FP4. NVIDIA's published benchmarks cover GPT models up to 462 billion parameters on thousands of H100 GPUs and DeepSeek-V3 on 256 GB300 GPUs, measured under stated conditions such as force-balanced expert routing.",
@@ -128876,8 +128877,8 @@
           },
           "capability": {
             "score": 5,
-            "basis": "benchmark",
-            "basis_detail": "MLPerf Inference v6.1 (AMD Instinct MI355X submission, September 2026)",
+            "basis": "feature_matrix",
+            "basis_detail": "category feature coverage, as the anchor the other engines here are banded against: PagedAttention with continuous batching, prefix caching and chunked prefill, five composable parallelism modes, speculative decoding, quantization, multi-LoRA and 200+ model architectures. AMD's MLPerf Inference v6.1 results on Instinct MI355X, served by vLLM and scaling gpt-oss-120b to 72 GPUs at 94.9% efficiency, corroborate it and are cited beside it; the category sets no measured threshold for them to establish, and its one same-hardware engine comparison does not place vLLM above its peers",
             "value": "PagedAttention with continuous batching, prefix caching and chunked prefill; tensor, pipeline, data, expert and context parallelism for distributed inference; speculative decoding; FP8 and other quantization; multi-LoRA; an OpenAI-compatible API server; 200+ model architectures.",
             "confidence": "high",
             "note": "vLLM is the serving engine AMD tuned for its MLPerf Inference v6.1 Llama 2 70B and gpt-oss-120b results on Instinct MI355X, including a gpt-oss-120b run across 72 GPUs on nine nodes at about 95% scaling efficiency, and it supports more than 200 model architectures on Hugging Face. It is the reference point for capability in this category, against which the other engines here are described.",
@@ -129069,21 +129070,21 @@
           },
           "capability": {
             "score": 5,
-            "basis": "feature_matrix",
+            "basis": "benchmark",
             "relative_to": "vllm",
             "relation": "at",
             "value": null,
             "confidence": "high",
             "note": "An independent H100 benchmark on Llama-3.3-70B put SGLang and vLLM within a few percent of each other on throughput and latency. vLLM remains the broader-purpose default, while SGLang is the stronger choice for shared-prefix workloads.",
-            "basis_detail": "RadixAttention prefix-KV reuse, zero-overhead CPU scheduler, prefill-decode disaggregation, speculative decoding, structured outputs, and broad hardware support (NVIDIA/AMD/Intel/TPU/Ascend), corroborated by a 2026 third-party H100 benchmark against vLLM and TensorRT-LLM.",
+            "basis_detail": "Spheron's single-H100 head-to-head on Llama 3.3 70B Instruct at FP8 (2026): SGLang 1,920 output tok/s and 112 ms TTFT at 50 concurrent requests, against vLLM's 1,850 tok/s and 120 ms on the same hardware and model, which places it at vllm",
             "last_verified": "2026-09-29",
             "sources": [
               {
                 "url": "https://www.spheron.network/blog/vllm-vs-tensorrt-llm-vs-sglang-benchmarks/",
-                "shows": "Benchmark table: vLLM \"General use, broad model support\" at \"1,850 tok/s\" and \"120 ms\"; SGLang \"Shared-prefix workloads, low latency\" at \"1,920 tok/s\" and \"112 ms\".",
-                "accessed": "2026-09-29",
+                "shows": "Spheron \"ran all three on the same H100 80GB with Llama 3.3 70B Instruct at FP8 precision\". Its summary table gives vLLM \"1,850 tok/s\" and \"120 ms\" and SGLang \"1,920 tok/s\" and \"112 ms\", and the article says \"On our unique-prompt H100 run the two finished within a few percent of each other on throughput\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "9724bf6f025b33e3bd73f52eebe8f8a36659c1724c58cab63f41097fea537786"
+                "content_sha256": "c41e0395714c8176d5998c1984acc0d46baa5a3fbb78d1ba21e9295ed4340e77"
               },
               {
                 "url": "https://raw.githubusercontent.com/sgl-project/sglang/main/README.md",
@@ -129288,7 +129289,7 @@
           "capability": {
             "score": 5,
             "basis": "benchmark",
-            "basis_detail": "MLPerf",
+            "basis_detail": "Spheron's single-H100 head-to-head on Llama 3.3 70B Instruct at FP8 (2026): TensorRT-LLM 2,100 output tok/s and 105 ms TTFT at 50 concurrent requests, ahead of vLLM (1,850 tok/s) and SGLang (1,920 tok/s) at every concurrency level tested on the same hardware and model. NVIDIA's MLPerf Inference v4.0 results, in which TensorRT-LLM nearly tripled GPT-J throughput on the same H100, corroborate it",
             "value": null,
             "confidence": "high",
             "note": "NVIDIA's MLPerf Inference v4.0 recap credits TensorRT-LLM with nearly 3x more throughput on the GPT-J test than the prior round. An independent H100 benchmark on Llama 3.3 70B puts it ahead of vLLM and SGLang on raw throughput, though with a cold start of about 28 minutes against roughly a minute for the others.",
@@ -129310,10 +129311,10 @@
               },
               {
                 "url": "https://www.spheron.network/blog/vllm-vs-tensorrt-llm-vs-sglang-benchmarks/",
-                "shows": "The benchmark guide recommends TensorRT-LLM \"if you have a single model in long-term production and throughput is paramount\" and lists its engine build at \"~28 minutes (engine compilation)\"",
-                "accessed": "2026-09-29",
+                "shows": "Spheron \"ran all three on the same H100 80GB with Llama 3.3 70B Instruct at FP8 precision\". Its summary table gives TensorRT-LLM \"2,100 tok/s\" and \"105 ms\" against vLLM \"1,850 tok/s\" and SGLang \"1,920 tok/s\", the article says \"TensorRT-LLM leads at every concurrency level once the engine is compiled\", and it lists the engine build at \"~28 minutes (engine compilation)\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "9724bf6f025b33e3bd73f52eebe8f8a36659c1724c58cab63f41097fea537786"
+                "content_sha256": "c41e0395714c8176d5998c1984acc0d46baa5a3fbb78d1ba21e9295ed4340e77"
               }
             ]
           },
@@ -132678,7 +132679,6 @@
                 }
               ]
             },
-            "last_verified": "2026-10-13",
             "sources": [
               {
                 "url": "https://docs.mistral.ai/api",
@@ -132703,7 +132703,17 @@
           "mature": false,
           "freshness": {
             "date": "2026-10-13",
-            "basis": "verified"
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Held because the comparison that places the band can no longer be re-read: API coverage would place it above fireworks-inference, and the Artificial Analysis output-speed reading is what holds it at that peer. Last confirmed on 2026-10-13 from the Mistral API reference (content sha256 4e95b80bc8f5b38318a89c3f6de2a228a3883f0473fa73d108db23619214d562), the Artificial Analysis Mistral provider page (content sha256 41598f68e4ccd0291b25a875ff34fd74b714e3530e07a40cb73d60427526259d), which said \"Mistral offers 8 models\" with GLM-5.2 (max) fastest at 223 t/s, and the Fireworks provider page (content sha256 9b9e203e27506c9620438013da0a5e485fc37a4a756bbf6782117d2a14f6b22d), fastest at 419 t/s: the reading behind band 4, at fireworks-inference. The score stands as confirmed then. Re-read on 2026-12-17, the API reference still lists the same endpoint groups, but the Mistral page now says \"Mistral offers 11 models\" and the Fireworks page \"Fireworks offers 20 models\", and neither carries the fastest-models sentence the comparison quoted. A review that re-reads both providers and records which instrument places the band settles it."
+              }
+            ]
           },
           "version_note": "The ratings cover the model API. Studio's agent-building, workflow and evaluation tools sit on top of it and are not assessed here."
         },
@@ -152689,7 +152699,7 @@
           "capability": {
             "score": 5,
             "basis": "benchmark",
-            "basis_detail": "SWE-bench Verified",
+            "basis_detail": "SWE-bench Verified, the measure this category's coding agents are placed on. The OpenHands Index runs the OpenHands SDK at a fixed version and reaches 95.8 with the board's top closed model and 76.4 with the best open one. On a third-party coding-agent leaderboard, OpenHands with CodeAct v3 scores 68.4% on Claude Opus 4.6, within four points of the best proprietary scaffold on the same model",
             "value": "An autonomous coding agent that modifies code, runs commands, browses the web and calls APIs inside a sandboxed Docker runtime, model-agnostic with bring-your-own-key, driven from a GUI, a CLI or headless; its Agent Canvas control center also runs OpenHands, Claude Code, Codex, Gemini or any ACP-compatible agent across local, remote and cloud backends.",
             "confidence": "high",
             "note": "OpenHands is a sandboxed, model-agnostic coding agent that also runs other coding agents, including Claude Code, Codex and Gemini, through its Agent Canvas control center. Its maintainers publish the OpenHands Index, a public board scoring model configurations on SWE-bench and other tasks, but that board is run by the vendor rather than an independent party.",
@@ -152736,6 +152746,13 @@
                 "accessed": "2026-12-14",
                 "http_status": 200,
                 "content_sha256": "5180357ba165d726106536fb039e07a3de75da62f0b609cf451e52e35c3ad753"
+              },
+              {
+                "url": "https://awesomeagents.ai/leaderboards/swe-bench-coding-agent-leaderboard/",
+                "shows": "The SWE-bench Verified table lists \"Augment Code SWE-Agent\" on \"Claude Opus 4.6\" at \"72.0%\" and \"OpenHands + CodeAct v3\" on \"Claude Opus 4.6\" at \"68.4%\", and the write-up says \"OpenHands + CodeAct v3 at 68.4% is within 4 points of the best proprietary system\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "6c17da6a20f1b2a57952cb5b04b57a5f6ef9a05b10e4b9f25c52bfc7c3ef211e"
               }
             ]
           },
@@ -181255,7 +181272,7 @@
           "capability": {
             "score": 4,
             "basis": "feature_matrix",
-            "basis_detail": "joint detection + benchmarks",
+            "basis_detail": "category coverage: joint prompt-harm, response-harm and refusal detection across 13 risk subcategories, the scope that places the 4-band guardrail models here. The card's F1 lead over Llama Guard 2 and Aegis Guard is cited beside it",
             "value": "Joint prompt-harm, response-harm, and refusal detection across 13 risk subcategories; the card reports higher F1 than Llama Guard 2 and Aegis Guard on all three tasks, parity with GPT-4, and a lead over GPT-4 on adversarial prompts.",
             "confidence": "medium",
             "note": "WildGuard judges prompt harm, response harm and refusal in a single pass, and its card reports higher F1 than Llama Guard 2 and Aegis Guard on all three tasks. Refusal detection is what separates it from harm-only classifiers, and the card reports its widest lead there.",
