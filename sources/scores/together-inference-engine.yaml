@@ -15,40 +15,42 @@ openness:
       access:
         value: managed-cloud-API-only
   confidence: high
-  note: No self-hostable implementation of the Together Inference Engine exists; its dedicated and serverless
-    plans offer only managed cloud API access to "Together's proprietary inference engine." Its terms of
-    service grant just a non-sublicensable right to access the service, and its open-source research, such
-    as FlashAttention and ThunderKittens, is separate from the engine itself.
-  last_verified: '2026-09-23'
+  note: Together publishes no self-hostable implementation of the Together Inference Engine; its serverless
+    and dedicated plans run only on infrastructure Together manages, and a customer can bring its own model
+    weights but not the engine that serves them. Its terms of service grant just a non-sublicensable right
+    to access the service, and its open-source research, such as FlashAttention and ThunderKittens, is separate
+    from the engine itself.
+  last_verified: '2026-12-14'
   raw: engine:proprietary(Together Inference Engine);source:closed(though Together publishes OSS research
     e.g. FlashAttention/ThunderKittens separately);access:managed-cloud-API-only;license:Proprietary
   sources:
-  - url: https://www.together.ai/inference
-    shows: '"Pay-per-use access to 200+ open-source models across chat, image, video, code, and voice modalities.
-      OpenAI-compatible API, sub-second latency, adaptive speculative decoding, and batch processing at
-      up to 50% lower cost. No infrastructure to manage."'
-    accessed: '2026-09-23'
+  - url: https://www.together.ai/serverless-inference
+    shows: 'Serverless Inference page description: "The fastest way to run open-source models on demand.
+      Up to 2.75x faster serverless inference — no infrastructure to manage, no long-term commitments."
+      No self-host, BYOC or on-prem option appears.'
+    accessed: '2026-12-15'
     establishes:
     - source
     http_status: 200
-    content_sha256: 0552d796726a60e51e7be69c39c0f970dddb25a02c0fcad16ebc3a3e6dab7601
+    content_sha256: fb64984ea0624f66d643746a3752d34357dfda5721e44d32c841f9e6adbe1114
   - url: https://www.together.ai/dedicated-model-inference
-    shows: '"Reserved, isolated GPU endpoints running Together''s proprietary inference engine for production
-      workloads."'
-    accessed: '2026-09-23'
+    shows: 'FAQ: "Can I deploy my own model? Yes. Deploy custom or fine-tuned models from Hugging Face or
+      your own S3 storage via the UI or CLI, while Together AI manages the infrastructure." A customer may
+      supply model weights, never the serving engine.'
+    accessed: '2026-12-15'
     establishes:
     - source
     http_status: 200
-    content_sha256: aabd1db11ecc25fbaefdc5f9133b12dde9ff8d2f1c31fe9b56a9b0340f87cbb3
+    content_sha256: 9887dfc0426ffe3a5258c41e0588a32734f475646da19e5ce75f87c3f324aabe
   - url: https://www.together.ai/terms-of-service
     shows: '"the Company hereby grants you a non-exclusive, non-sublicensable right and license to use the
       Company IP as permitted by this Agreement. Company reserves all of its intellectual property and other
       proprietary rights not expressly granted to you herein."'
-    accessed: '2026-09-23'
+    accessed: '2026-12-14'
     establishes:
     - license
     http_status: 200
-    content_sha256: 65a29b0a6910b0d39587cd00fded1175ac8c774523e458d4bb1ee7b8b8033820
+    content_sha256: 71c91c51d678262d57842ed0536d71fdd5e5cfeb40a81fcc860231dd54f5487b
 adoption:
   level: 4
   signal_type: reported_traction
@@ -67,7 +69,7 @@ adoption:
     content_sha256: 32400bc09a5a0cee24e96bb3709f025c4cc3e16f55a0d0352b85350ec40efe5d
 capability:
   score: 4
-  basis: feature_matrix
+  basis: benchmark
   value: FlashAttention-4 is 1.1-1.3x faster than cuDNN 9.13 and 2.1-2.7x faster than Triton on B200/Blackwell
     (up to 1605 TFLOPs/s, 71% utilization); ATLAS delivers up to 4x faster LLM inference; serverless, batch,
     and dedicated serving across a large open-model catalog.
