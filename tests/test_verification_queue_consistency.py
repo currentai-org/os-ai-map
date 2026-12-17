@@ -11,6 +11,7 @@ state, per the "never both" rule in docs/workflows/refresh-category.md.
 
 from pathlib import Path
 
+import pytest
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
@@ -34,6 +35,28 @@ def test_no_axis_is_both_held_and_verified():
                     f"last_verified {axis_data['last_verified']!r} — a held axis is not confirmed"
                 )
     assert not problems, "held-and-verified contradictions:\n" + "\n".join(problems)
+
+
+def test_every_published_axis_is_dated_or_held():
+    """The other half of "never both": a published axis is confirmed or held, never neither.
+
+    Releasing a hold deletes its entry, so this is what makes a released hold leave a date behind,
+    and the dating gates then decide whether that date was earned: the invariant in
+    `build/check_verification.py`, which on a machine-routed adoption axis accepts only a date a
+    scheduled agreement derived. A hold released with no date fails here, and one released with a
+    date its condition did not earn fails there. `build/axis_assessments.py` owns the status
+    contract and fails closed on an axis that is neither; this runs it over the published corpus so
+    the failure names the axis.
+    """
+    from build import axis_assessments
+
+    try:
+        axis_assessments.axis_assessments(
+            *axis_assessments.load_inputs(REPO),
+            declaration_version_id="test-declaration-version", source_git_sha="test-git-sha",
+        )
+    except ValueError as breach:
+        pytest.fail(str(breach))
 
 
 def test_holds_on_ended_products_are_closed_as_ended_and_only_there():
