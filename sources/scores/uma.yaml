@@ -60,28 +60,28 @@ openness:
     establishes:
     - code
 adoption:
-  level: 2
-  reach: 10K-100K
+  level: 1
+  reach: <10K
   signal_type: usage_volume
-  confidence: high
-  banded_quantity: trailing-30-day PyPI downloads of fairchem-core, the declared package that installs UMA and fetches its checkpoints
-  note: Adoption is measured from PyPI downloads of fairchem-core, the declared package that installs UMA
-    and fetches its checkpoints, because a package that is the documented way to obtain the weights takes
-    precedence over the Hub. The gated facebook/UMA Hub repository reports far fewer downloads, since manual
-    approval suppresses its count.
-  last_verified: '2026-12-11'
-  derived_from:
-    observation_snapshot_id: 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864
-    source_run_id: d9929f4a-cbf7-4005-9283-cdd46be227e2
-    route_id: pypi.downloads_30d
-    measured_level: 2
-    measurement_as_of: '2026-12-11'
+  confidence: medium
+  banded_quantity: trailing-30-day Hugging Face downloads of facebook/UMA, an observed lower bound on UMA's use
+    rather than an estimate of it, since the Hub counts requests for config.json rather than the checkpoint
+    files the fairchem loader fetches
+  note: 'Adoption is read from Hugging Face downloads of the gated facebook/UMA repository, 230 over the trailing
+    30 days. That figure is an observed lower bound rather than an estimate of use: the Hub counts requests for the
+    repository''s config file, which the fairchem loader does not fetch, so it understates use.'
   sources:
   - url: https://huggingface.co/api/models/facebook/UMA
-    shows: 'downloads: 83; likes: 374; gated: manual — recorded so the superseded Hub signal stays visible.'
-    accessed: '2026-09-10'
+    shows: '"downloads":230 in the trailing 30 days; "gated":"manual"; siblings include config.json and
+      the checkpoints/uma-*.pt files.'
+    accessed: '2026-12-16'
     http_status: 200
-    content_sha256: 774114cf81953f1f4ec2928e48353f1ba2cbcabca2db6c9dd4fb970cb61ac207
+    content_sha256: 66db7f9d888c674d2dfa63f6b10ce45386d2f4b64089c038c03e3e3d24820e2b
+  - url: https://huggingface.co/docs/hub/models-download-stats
+    shows: '"By default, when no library is specified, the Hub uses config.json as the default query file."'
+    accessed: '2026-12-16'
+    http_status: 200
+    content_sha256: 6e984d8bec901547fde8d1cdcf76fc37d105bae55468371ef113ba08a2b9ab57
 capability:
   score: 3
   basis: feature_matrix
