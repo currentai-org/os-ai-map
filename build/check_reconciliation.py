@@ -1,7 +1,8 @@
 """The Phase 4 adoption gate (#410), report-first: what a release would be blocked on, and why.
 
 `data-architecture.md` §18 requires that a fresh authoritative adoption disagreement cannot enter
-a release silently. The warehouse cannot enforce that: `evaluation.adoption_reconciliation` has no
+a release silently. AD-5 makes that an integrity gate, not an agreement gate: a disagreement is
+reported for a person, and only an integrity failure blocks. The warehouse cannot enforce it: `evaluation.adoption_reconciliation` has no
 row-to-run binding, so every measured row there is `source_unavailable`, and for that table this
 is the settled state. The ruling on #410 (route 2) moved the gate repo-side, next to the binding
 that already exists, and this is that gate.
@@ -34,9 +35,13 @@ when the bands match, `override_required` when they differ. No structured overri
 (`sources/reconciliation_overrides.yaml` is added only once the baseline shows it is needed), so
 nothing is `explicit_override`. The §4.4 blocking rules then apply:
 
-  * `override_required` and `source_unavailable` would block;
+  * `source_unavailable` would block, so a failed or stale collector never passes as a
+    measurement;
+  * `override_required` does not block. It is a recorded disagreement between the measured and
+    the recorded band, a legitimate state that waits for a person (AD-5), so it is reported for
+    review, one row per line;
   * `route_mismatch` blocks only when inconsistent declarations cause it, and nothing here can
-    tell that cause from the others, so it is reported as review and does not block;
+    tell that cause from the others, so it is reported for review and does not block;
   * everything else does not block, and each row carries the explanation of why.
 
 `stale_measurement` is not assigned. §4.4 names no threshold for it and the gate would have to
@@ -44,10 +49,11 @@ invent one. A stale observation from a collector that failed is already caught b
 
 ## Report first
 
-§4.4 and §8.3 require reporting before blocking. This prints the census and every row it would
-block, and exits 0 whatever it finds. Blocking mode comes in a later change, once a few weekly
-runs have been read. Unreadable input is the exception: a report over input it could not read
-would be a report that checked nothing, so that exits 2.
+§4.4 and §8.3 require reporting before blocking. This prints the census, every row it would
+block and every row it queues for review, and exits 0 whatever it finds. Blocking mode comes in a
+later change, once a few weekly runs have been read, and blocks only on integrity conditions,
+never on a recorded disagreement (§8.3). Unreadable input is the exception: a report over input
+it could not read would be a report that checked nothing, so that exits 2.
 
 It reads two files and never the warehouse. Both come from the weekly reconciliation workflow:
 
@@ -86,9 +92,10 @@ FAILED = "failed"
 STALE = "stale"
 MISSING = "missing"
 
-#: §4.4: the statuses that block a release, and the one that goes to review instead.
-BLOCKING = frozenset({"override_required", "source_unavailable"})
-REVIEW = frozenset({"route_mismatch"})
+#: §4.4: the status that blocks a release (an integrity failure), and the ones that go to a
+#: person instead. A disagreement is never in `BLOCKING` (AD-5).
+BLOCKING = frozenset({"source_unavailable"})
+REVIEW = frozenset({"override_required", "route_mismatch"})
 
 #: Reconciliation statuses that carry no measurement to vouch for, so they pass through as-is.
 _UNMEASURED = frozenset({"abstained", "unmeasured"})
@@ -276,7 +283,8 @@ def judge(
         out.status = "override_required"
         out.explanation = (
             f"current ({found.reason}); measured level {row.get('measured_level')} against "
-            f"recorded {row.get('recorded_level')} on the same instrument, with no override"
+            f"recorded {row.get('recorded_level')} on the same instrument, with no override; "
+            f"queued for a person, not a release blocker (AD-5)"
         )
     else:
         # Unreachable from build.adoption_reconciliation today: a same-instrument row with both
@@ -368,7 +376,7 @@ def evaluate(
 
 
 def render(report: Report) -> str:
-    """The report as text: the evidence, the census, then every row it would block.
+    """The report as text: the evidence, the census, then every row it would block or review.
 
     `source_unavailable` rows are grouped by reason, since one failed collector or one unbound
     read accounts for every row it touches and repeating the reason per row buries the rest.

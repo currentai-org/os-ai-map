@@ -13,6 +13,11 @@
 #     run summary whether or not any date moved, because a week where nothing is re-dated and
 #     sixty products disagree is the week the queue matters most.
 #
+# A match the run declines to date is named with its reason in the run summary and in the PR
+# body, not only counted. One reason is a route that does not sum every download channel the
+# record sums, which is undercoverage rather than agreement (R-2026-10-16-a; ezkl and
+# supermemory were dated that way in #1217).
+#
 # Weekly, on the cadence the signal tables run on: the collectors recompute Sunday 01:00-03:00 UTC
 # and the `observations` dataset sweeps Sunday 03:30, so this slot reads a table the chain has
 # already rebuilt.
@@ -69,7 +74,8 @@ jobs:
         run: |
           set -o pipefail
           uv run python -m build.adoption_freshness --live --apply \
-            --queue tier-change-queue.md --json-out reconciliation.json | tee reconciliation.txt
+            --queue tier-change-queue.md --declined matches-not-dated.md \
+            --json-out reconciliation.json | tee reconciliation.txt
       # The Phase 4 release gate (#410), report-only. It judges the read above, not a second read:
       # the binding and the rows come from reconciliation.json, and the fetcher runs are snapshotted
       # here, after that read completed, because §4.3 requires the run evidence to postdate the read
@@ -104,9 +110,18 @@ jobs:
             cat tier-change-queue.md
             echo '```'
             echo
+            echo "### Matches not dated"
+            echo
+            echo "Each match the route measured but the run did not date, with the reason."
+            echo
+            echo '```'
+            cat matches-not-dated.md
+            echo '```'
+            echo
             echo "### Release gate (report-only, #410)"
             echo
-            echo "What a release would be blocked on under §4.3/§4.4. Nothing is blocked yet."
+            echo "What a release would be blocked on under §4.3/§4.4, and the disagreements queued for"
+            echo "review, which never block (AD-5). Nothing is blocked yet."
             echo
             echo '```'
             if [ -s release-gate.txt ]; then
@@ -146,6 +161,9 @@ jobs:
             echo "a product whose measured band differs keeps its date and appears in the queue"
             echo "below instead. A hold marked \`settled_by: scheduled_reconciliation\` is released"
             echo "in this PR when its axis is dated; every other held axis is left undated."
+            echo "Every match the run did not date is listed under \`matches not dated\` with its"
+            echo "reason, including one whose route does not sum every download channel the record"
+            echo "sums (R-2026-10-16-a)."
             echo
             echo '```'
             cat reconciliation.txt

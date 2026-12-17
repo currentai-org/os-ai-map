@@ -204,6 +204,35 @@ def artifact_id(kind: str, url: str) -> str | None:
     return None
 
 
+def product_artifact_rows(slug: str, product: dict) -> tuple[list[dict], list[str]]:
+    """One product's `product_artifacts` rows, and a warning per artifact URL that names nothing.
+
+    The one reading of a product file's artifact blocks. `build_registry` publishes these rows,
+    and `build/adoption_freshness.py` reads one product's declarations through this rather than
+    through the whole registry, so the planner and the routing tables cannot disagree about what
+    a product declares or which of its artifacts is `not_primary_channel`.
+    """
+    rows: list[dict] = []
+    warnings: list[str] = []
+    for kind in ARTIFACT_KINDS:
+        for url, not_primary_channel in _artifact_entries(product.get(kind)):
+            identifier = artifact_id(kind, url)
+            if identifier is None:
+                warnings.append(f"product '{slug}': {kind} url names no repo: {url}")
+                continue
+            rows.append(
+                {
+                    "product_slug": slug,
+                    "product_type": product.get("type", ""),
+                    "artifact_kind": kind,
+                    "artifact_id": identifier,
+                    "artifact_url": url,
+                    "not_primary_channel": not_primary_channel,
+                }
+            )
+    return rows, warnings
+
+
 def category_layers(taxonomy: dict) -> dict[str, tuple[str, str, str, str]]:
     """Map category slug -> (arc name, layer slug, group name, group slug).
 
@@ -370,22 +399,9 @@ def build_registry(sources: dict) -> tuple[dict[str, list[dict]], list[str], lis
                 "languages": ",".join(product.get("languages") or []),
             }
         )
-        for kind in ARTIFACT_KINDS:
-            for url, not_primary_channel in _artifact_entries(product.get(kind)):
-                identifier = artifact_id(kind, url)
-                if identifier is None:
-                    warnings.append(f"product '{slug}': {kind} url names no repo: {url}")
-                    continue
-                tables["product_artifacts"].append(
-                    {
-                        "product_slug": slug,
-                        "product_type": product.get("type", ""),
-                        "artifact_kind": kind,
-                        "artifact_id": identifier,
-                        "artifact_url": url,
-                        "not_primary_channel": not_primary_channel,
-                    }
-                )
+        rows, unaddressable = product_artifact_rows(slug, product)
+        tables["product_artifacts"].extend(rows)
+        warnings.extend(unaddressable)
         lineage = product.get("lineage")
         if isinstance(lineage, dict):
             for relation in LINEAGE_RELATIONS:
