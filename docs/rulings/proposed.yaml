@@ -1,9 +1,14 @@
-# Proposed rulings: reviewer recommendations awaiting the maintainer's assent.
+# Proposed rulings: reviewer recommendations put to the maintainer.
 #
-# Nothing here is in force. An entry is a recommendation a reviewer made on a PR or in a
-# session; it becomes a ruling only when the maintainer assents, and is then recorded in
-# log.yaml as a new R- entry, by the maintainer, in the maintainer's words. Until then an agent
-# may not cite a P- entry as authority for a change, and work that rests on one waits.
+# An entry is a recommendation a reviewer made on a PR or in a session. It is never in force: it
+# becomes a ruling only when the maintainer assents, and the ruling is then recorded in log.yaml
+# as a new R- entry, by the maintainer, in the maintainer's words. Until then an agent may not cite
+# a P- entry as authority for a change, and work that rests on one waits.
+#
+# `status` is `proposed` while the maintainer has not answered and `decided` once a ruling has
+# settled the entry; `resolved_by` then names the R- entry or entries that did. A decided entry
+# stays here as the record of what was put to the maintainer. It is still not authority: the
+# ruling is, in the maintainer's words, which may differ from the proposal's.
 #
 # `cited_as` is the R- id the entry was given before it was moved here. Commit messages and PR
 # bodies from 2026-12-17 cite those ids; they referred to these proposals, not to rulings.
@@ -23,7 +28,8 @@ proposed:
       It does not need to lead on every test set, but one favorable result is insufficient if
       comparable results on other relevant tests contradict it. Keep it at or below Kokoro until
       the evidence supports a higher band.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-n
     executor: agent
 
   - id: P-2026-12-17-b
@@ -38,7 +44,8 @@ proposed:
     proposal: >-
       Remove all 16 active verification dates. Preserve historical confirmation dates and evidence
       in the verification queue.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-o
     executor: agent
 
   - id: P-2026-12-17-c
@@ -54,7 +61,8 @@ proposed:
       Assess every substantive component necessary to use the product, not every optional
       redistribution or duplicate format. Investigate whether the unlicensed copy contains distinct
       data before lowering the score.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-p
     executor: agent
 
   - id: P-2026-12-17-d
@@ -70,7 +78,8 @@ proposed:
     proposal: >-
       Use the attributable Hub count as a lower bound. Do not assign the entire fairchem-core
       package's adoption to UMA. Seek a better instrument.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-o
     executor: agent
 
   - id: P-2026-12-17-e
@@ -86,7 +95,8 @@ proposed:
     proposal: >-
       Declare all relevant first-party checkpoints, distinguishing artifact inventory from the
       channels actually counted toward adoption.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-o
     executor: agent
 
   - id: P-2026-12-17-f
@@ -100,7 +110,8 @@ proposed:
       nothing maps the rest to the gates that enforce them. Should they be mapped?
     proposal: >-
       Map all six release-blocking conditions to explicit tests or documented manual checks.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-s
     executor: agent
 
   - id: P-2026-12-17-g
@@ -123,7 +134,8 @@ proposed:
       model performance is the instrument used to establish their capability. In mixed cases,
       determine which evidence actually drives the band, and keep ambiguous cases separate from the
       six straightforward relabels.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-n
     executor: agent
 
   - id: P-2026-12-17-h
@@ -139,7 +151,8 @@ proposed:
     proposal: >-
       Audit the other compound-license cases under R-2026-12-16-h, including darijammlu, but do not
       automatically downgrade them solely because their source datasets have different licenses.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-p
     executor: agent
 
   - id: P-2026-12-17-i
@@ -166,7 +179,8 @@ proposed:
       Settle the hosted-versus-downloadable boundary consistently across the category rather
       than through product-specific exceptions (FLUX, Wan, SkyReels, Qwen-Image, Hunyuan3D);
       capability, adoption and openness should refer to a coherent product boundary.
-    status: proposed
+    status: decided
+    resolved_by: [R-2026-12-17-p, R-2026-12-17-q]
     executor: agent
 
   - id: P-2026-12-17-j
@@ -191,7 +205,8 @@ proposed:
       benchmark if the measured result determines its band and the scope judgment merely establishes
       applicability. Amazon Nova: preserve the existing hold. TensorRT-LLM: require a relevant measured
       result or reclassify the basis.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-n
     executor: agent
 
   - id: P-2026-12-17-k
@@ -214,7 +229,8 @@ proposed:
       supporting evidence to remain recorded in the corresponding hold. Disagreement persistence:
       implement the persistent queue in #1145; Actions summaries are not a sufficiently durable audit
       trail.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-s
     executor: agent
 
   - id: P-2026-12-17-l
@@ -234,7 +250,8 @@ proposed:
       not a required component. Invalidate the earlier derived adoption verification date. Preserve
       the last confirmed band and historical evidence in the hold until a verification run covers
       all four qualifying models.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-o
     executor: agent
     note: >-
       The reviewer approved these three for zephyr and directed #1244 to apply them and merge. The
@@ -255,7 +272,8 @@ proposed:
       Leaderboard disappearance is not evidence of capability deterioration. Use current, comparable
       evidence wherever available. Otherwise, preserve the last confirmed band and historical evidence,
       and place the axis on hold.
-    status: proposed
+    status: decided
+    resolved_by: R-2026-12-17-r
     executor: agent
     note: >-
       Applied to the seven models in #1257 on the reviewer's direction. If the maintainer assents, the

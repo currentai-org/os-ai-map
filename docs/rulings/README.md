@@ -34,7 +34,9 @@ A recommendation a reviewer makes is not a ruling until the maintainer assents t
 is written down before then goes in `proposed.yaml`, with a `P-` id and `status: proposed`, and
 never in this log. Nothing may cite a `P-` entry as authority for a change. When the maintainer
 assents, the ruling is recorded here as a new `R-` entry, by the maintainer, in the maintainer's
-words.
+words, and the proposal moves to `status: decided` with `resolved_by` naming that entry. A decided
+proposal stays in `proposed.yaml` as the record of what was asked, and is still not authority:
+the ruling is, and its words may differ from the proposal's.
 
 ## An entry
 

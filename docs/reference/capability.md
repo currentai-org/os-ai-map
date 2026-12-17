@@ -48,24 +48,28 @@ The enum is what a checker reads, so it stays small and controlled while `basis_
 carries the prose. The five are not grades of the same thing; they are different kinds of
 evidence, and a checker that could not tell them apart could not route or gate the axis.
 
-`basis` names the instrument that determined the band, not the strongest evidence the block
-cites. A block often cites more than one kind: a benchmark table beside a feature list, or a
-feature list beside the models trained on a corpus. The label follows whichever of them set the
-band, and the rest stays in `note` and `sources` as context.
+The capability basis describes the instrument that determines the band, not the strongest
+evidence the block cites. A block often cites more than one kind: a benchmark table beside a
+feature list, or a feature list beside the models trained on a corpus. The label follows whichever
+of them set the band, and the rest stays in `note` and `sources` as context.
 
 - **`benchmark`** — a published empirical result: a number measured by running the product, or
   the model it serves, on a workload (a leaderboard placement, an eval score, throughput or
-  latency on a stated model and hardware). Who ran it does not decide the label, so a vendor's
-  own published benchmark qualifies as an independent board's does. The band, a category
+  latency on a stated model and hardware). Vendor reporting affects evidence confidence, not
+  whether an empirical measurement qualifies as a benchmark, so a vendor's own published
+  benchmark qualifies as an independent board's does: the note says who reported the figure,
+  and a category's `confidence_rule` may grade it, but `basis` does not encode it. A
+  system-level benchmark, one that measures a system the product is part of (a serving stack on
+  stated hardware, say), qualifies when it supports a defensible inference about the assessed
+  product's capability. A controlled peer comparison is useful but not universally required; an
+  absolute measurement can establish a defined capability threshold. The band, a category
   anchor's included, must rest on an explicit measured result: `value` or `basis_detail` states
   the figure and where it was published, so a reader can find the run and re-read it. A
   specification figure is not a measurement (peak FLOPS or TOPS, memory bandwidth, parameter
   count, a feature list), and neither is a placement made for want of one, so those bands are
-  `feature_matrix`. Independence is a separate question about how strong the evidence is, not
-  about which instrument it is: the note says who reported the figure, and a category's
-  `confidence_rule` may grade it, but `basis` does not encode it. Re-reading the number is the
-  confirmation; it is a property of a harness-plus-model pairing, not of the product alone, so
-  a benchmark band does not claim the benchmark was re-run.
+  `feature_matrix`. Re-reading the number is the confirmation; it is a property of a
+  harness-plus-model pairing, not of the product alone, so a benchmark band does not claim the
+  benchmark was re-run.
 - **`feature_matrix`** — a judgment over what the product does, and the basis most bands on
   the map carry. A placement on a category's feature rungs is `feature_matrix` even when the
   block also cites a benchmark, because the rungs set the band. `uv run python -m
@@ -82,6 +86,17 @@ band, and the rest stays in `note` and `sources` as context.
   that pairing today, so the corpus is not uniform (e.g. `lamini` carries `score: null` under
   `basis: feature_matrix`). Treat `score: null` + `basis: n/a` as the intended shape for an
   abstention until a gate enforces it.
+
+### Weighing the evidence behind a band
+
+A product need not outperform a comparator on every reported test. Assess relevance,
+comparability, coverage, and consistency. Materially conflicting evidence must be reconciled
+before supporting a promotion.
+
+Preserve the last defensible placement and hold the axis when evidence is insufficient: the band
+stays where its evidence last supported it, and the hold in `sources/verification_queue.yaml`
+names what is missing. What happens to the axis's date when its evidence lapses is in
+[`evidence-and-freshness.md`](evidence-and-freshness.md#a-date-whose-evidence-lapses-moves-into-its-hold).
 
 ## The real instrument is a peer comparison
 
@@ -971,7 +986,8 @@ re-opens the instrument, not just the band.**
 - [ ] `score` is 1-5 and comparable only within the category, or null with `basis: n/a`. In
       `language_specific_eval_sets` it is the computed band, or null when the band is unresolved,
       with `basis: evaluation_depth` and no `relative_to`.
-- [ ] `basis` names the instrument; `basis_detail` and `value` carry what it was and what it said.
+- [ ] `basis` describes the instrument that determines the band; `basis_detail` and `value` carry
+      what it was and what it said.
 - [ ] `basis_detail` names the instrument for THIS product - not one inherited from a cluster of
       peers, and not a harness the product is absent from.
 - [ ] A new or reworded rung was checked against its own distribution. A rung above a third of the

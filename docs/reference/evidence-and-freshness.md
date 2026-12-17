@@ -290,6 +290,19 @@ its finding into the score note, where the queue cannot see it — so a stale ho
 announce itself; it just sits there, contradicted by a note nobody re-read. Before adding an
 entry, read the axis's note and its source dates. Before trusting an existing one, do the same.
 
+### A date whose evidence lapses moves into its hold
+
+Remove an active verification date when its evidence has become unverifiable or its measurement
+inventory has materially changed: a source the band rests on that now refuses every read, or a
+derived adoption date whose run read fewer of the artifacts than the record now declares. Preserve
+historical dates, evidence, and defensible bands in the corresponding holds. The axis keeps the
+band its evidence last defensibly supported
+([`capability.md`](capability.md#weighing-the-evidence-behind-a-band) for capability), and the
+hold that now covers it records the date it lost, the evidence that date rested on, and what
+would settle it. The hold still claims only that the axis is unconfirmed now; the confirmation
+it records is the history behind that claim. A release reads it there
+(`skills/publish-release/SKILL.md`, "Dropped dates").
+
 ### An ended product is outside the window
 
 A product whose record declares `end_of_life.ended` has stopped, and its record stands as it was
