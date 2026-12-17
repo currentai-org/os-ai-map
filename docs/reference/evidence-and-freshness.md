@@ -830,7 +830,10 @@ against the band the score records, and each row reaches one of two outcomes:
 * **The measured band differs.** Nothing was confirmed. The stored date stays exactly where it
   is, and the product goes on the tier-change queue naming both levels and the route, for a
   person to settle. A run that disagrees with a score never writes to that score, and a date it
-  declines to move is the normal outcome rather than a failure.
+  declines to move is the normal outcome rather than a failure. The disagreement is also kept in
+  the persistent disagreement queue, which records when it was first and last observed, so a
+  product measured every week whose band is unresolved reads apart from one nobody has looked at
+  ([adoption](adoption.md#when-a-re-read-may-re-band-and-when-it-may-not)).
 
 **An earned date survives a later disagreement.** A confirmation holds for the observation it
 rests on. When a later run measures a different band, the axis keeps the date the last matching

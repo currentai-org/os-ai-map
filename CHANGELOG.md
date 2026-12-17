@@ -18,6 +18,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- A persistent adoption disagreement queue, `sources/snapshots/adoption_disagreements.yaml`. The
+  weekly reconciliation records each disagreement there, with when it was first and last seen, its
+  consecutive weeks and its status, and marks it resolved rather than deleting it. It re-bands nothing
+  ([#1265](https://github.com/currentai-org/os-ai-map/pull/1265)).
 - Wan (hosted) and Tencent HY 3D in Image, video, 3D & music generation, split from `wan` and
   `hunyuan-3d`, which now cover only the downloadable Wan 2.1/2.2 and Hunyuan3D models and are re-scored
   on them (openness 1 -> 3 for both, wan capability 4 -> 2, held); the hosted releases are scored on

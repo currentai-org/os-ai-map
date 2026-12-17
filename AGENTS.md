@@ -146,8 +146,11 @@ Bridge             proposals. Reads the platform proposals table, applies each k
                    until `retain` finds it settled (already current or rejected), `read` replays
                    it, and `push` leases every push and delete on the SHA the run inspected. The
                    asset-counters workflow holds a reviewed asset-counters/pending the same way and
-                   keeps every reading main lacks on proposals-carry/asset-counters.
-                   docs/operations/proposals-bridge.md.
+                   keeps every reading main lacks on proposals-carry/asset-counters, and the weekly
+                   adoption reconciliation keeps its persistent disagreement queue
+                   (disagreement_queue, sources/snapshots/adoption_disagreements.yaml) on
+                   proposals-carry/adoption-disagreements until main has it.
+                   docs/operations/proposals-bridge.md, docs/operations/deploy-evaluation.md.
 
 Releases           release_dataset stages, prints and commits a dataset release on the versioned
                    platform (maintainer-only). It sends history models forwards-only and commits

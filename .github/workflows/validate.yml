@@ -53,6 +53,22 @@ jobs:
       - name: Verification gates (invariant, digests, producible-pairs)
         run: uv run python -m build.check_verification --verbose
 
+      # The weekly reconciliation's persistent disagreement queue
+      # (sources/snapshots/adoption_disagreements.yaml): its schema and the invariants a schema
+      # cannot state. Passes when no run has delivered the file yet. Its own step rather than part
+      # of build.validate, which the registry serializers import and which would otherwise reach
+      # the reconciliation's modules. See docs/operations/deploy-evaluation.md §5.
+      - name: Persistent disagreement queue
+        run: uv run python -m build.disagreement_queue check
+      # The same file never loses history: against the PR's base, every run it records is still
+      # recorded, every disagreement is still there, and a resolved one is unchanged. Catches a
+      # conflict resolution between two weekly re-dating PRs that drops a week.
+      - name: Persistent disagreement queue keeps its history (against the base)
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags origin "+refs/heads/${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
+          uv run python -m build.disagreement_queue check --base-ref "origin/${{ github.base_ref }}"
+
       # Capability's own gate. Many bands on this map were placed against a named peer, and
       # until `relative_to` existed that comparison lived in a note where nothing could check
       # it. This requires the recorded relation to agree with the two recorded scores, and a
@@ -187,7 +203,7 @@ jobs:
         env:
           ALLOW: ${{ contains(github.event.pull_request.labels.*.name, 'stage-move') && '--allow-stage-move' || '' }}
         run: |
-          git fetch --no-tags origin "${{ github.base_ref }}"
+          git fetch --no-tags origin "+refs/heads/${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
           uv run python -m build.check_corpus_diff --base "origin/${{ github.base_ref }}" $ALLOW --sheet review-sheet.md
           cat review-sheet.md >> "$GITHUB_STEP_SUMMARY"
 
