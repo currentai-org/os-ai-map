@@ -13,14 +13,13 @@ openness:
       value: ungated
       detail: a nonprofit's free public API with no paid tier in its terms
   confidence: medium
-  note: The service behind the API is published under MIT in arXiv's arxiv-search repository, which describes it
-    as the replacement for the old export.arxiv.org service. The live endpoint returns feeds formatted the way that
-    code formats them, not the way the old service did, which is the evidence it is the code in production; arXiv
-    does not state it outright, hence medium confidence. arXiv is a nonprofit and its API terms name no paid tier.
+  note: arXiv published the code behind the API under MIT in its arxiv-search repository, which described
+    it as the replacement for the old export.arxiv.org service, and the live endpoint formats its feeds
+    the way that code does. That repository is no longer public, so whether the code serving the API is
+    still open is unconfirmed. arXiv is a nonprofit and its API terms name no paid tier.
   raw: license:MIT(OSI; the LICENSE body is MIT text for arXiv, Inc. and for Cornell University Library's earlier
     contributions);source:public(arxiv-search ships the classic API service, documented as the export.arxiv.org
     replacement);core-gated:ungated(a nonprofit's free public API with no paid tier in its terms)
-  last_verified: '2026-10-13'
   sources:
   - url: https://raw.githubusercontent.com/arXiv/arxiv-search/HEAD/LICENSE
     shows: 'The LICENSE body: MIT License, "Copyright (c) 2026 arXiv, Inc.", followed by "Contributions made on
@@ -89,14 +88,14 @@ adoption:
   note: arXiv publishes reports and institutional download statistics for papers, but no count of API requests or
     API users on the pages read. The API needs no key, account or client package, so there is no sign-up or download
     figure to count instead. No level is recorded.
-  last_verified: '2026-10-13'
+  last_verified: '2026-12-17'
   sources:
   - url: https://info.arxiv.org/about/reports/index.html
     shows: 'arXiv''s reports index: annual reports, budgets, roadmaps and "Annual Institutional Usage (Downloads)
       Statistics", with no API request or user count, which is why no level is recorded.'
-    accessed: '2026-10-13'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: a8d1db3718223b020b1feafd2f92a7347795be161d5599d7b8dfa0581a5ab4cf
+    content_sha256: 776fb591269104a340bafa6cf2aa7ba06dad0f955896508139a2d582a78866a8
 capability:
   score: 3
   basis: feature_matrix
@@ -112,22 +111,22 @@ capability:
     paper itself, so getting the text means a separate download and a PDF parser of the caller's own. Returning
     references without the content behind them puts it level with SearXNG. It composes no answer.
   comparison:
-    last_attested: '2026-10-13'
+    last_attested: '2026-12-17'
     sources:
     - url: https://docs.searxng.org/dev/search_api.html
-      shows: SearXNG's search API still documents `GET /search` and `POST /search` returning results in json, csv
-        or rss format, with parameters for query, categories, language, page, time range and safe search, and no
-        endpoint that fetches page content or composes an answer.
-      accessed: '2026-10-13'
+      shows: SearXNG's search API still documents `GET /search` and `POST /search` returning results in
+        json, csv or rss format, with parameters for query, categories, language, page, time range and safe
+        search, and no endpoint that fetches page content or composes an answer.
+      accessed: '2026-12-17'
       http_status: 200
-      content_sha256: 86521c7e3e817c0261fa6e3ce78d4bc17b5bf4499d2be8b465c73cefbd51c6b6
-  last_verified: '2026-10-13'
+      content_sha256: 6dfa4d7be74c16f7d6a228cda3e3062004e5375fc2d51e1553ba74698f57def5
+  last_verified: '2026-12-17'
   sources:
   - url: https://info.arxiv.org/help/api/user-manual.html
     shows: Field prefixes "ti Title au Author abs Abstract co Comment jr Journal Reference cat Subject Category
       rn Report Number id Id (use id_list instead) all All of the above"; sortBy "relevance", "lastUpdatedDate",
       "submittedDate"; max_results limited "to 30000 in slices of at most 2000 at a time"; "The <summary> element
       contains the abstract for the article"; entry links to the abstract page, the pdf and a resolved doi.
-    accessed: '2026-10-13'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: a4f8c339c191e35addd5a658114015f3a44000de89ec15ba633836a6c5db57b9
+    content_sha256: a60b302031cfeabe4538d804a6487b9f6ef71f1fcc7aeed38412ee182feff3a7

@@ -10,89 +10,84 @@ openness:
       value: public
     core-gated:
       value: gated
-      detail: Fire-engine is closed and its source is in no public repo - the tree ships only a client at
-        apps/api/src/scraper/scrapeURL/engines/fire-engine and .env.example calls FIRE_ENGINE_BETA_URL the
-        fire engine closed beta. Screenshots and page actions are unavailable in the self-hosted stack because
-        both require Fire-engine
+      detail: Fire-engine is closed and not in the public repo - the self-hosting guide says to run and
+        configure it separately because it is not included. Screenshots and page actions are unavailable
+        in the self-hosted stack because both require Fire-engine
     context:
       managed-cloud:
-        value: firecrawl.dev with 'additional features' beyond OSS = open-core split
+        value: firecrawl.dev, where Agent, Browser and Alexandria features run that the self-hosted stack
+          does not include
   confidence: high
-  note: Firecrawl's AGPL-3.0 core is open, but Fire-engine, its own scraping engine, is not available in
-    any public repository. The source tree includes only a client that connects to a separately provided
-    endpoint, and the self-hosting guide says that screenshots, page actions, agents, browser features and
-    specialty formats require either Fire-engine or Firecrawl Cloud. In other words, part of the product
-    itself is withheld from the published source. That is what makes Firecrawl open core; the managed cloud's
-    additional features would not be enough on their own.
-  raw: license:AGPL-3.0(OSI, self-host core);source:public;managed-cloud:firecrawl.dev with 'additional features'
-    beyond OSS = open-core split;core-gated:gated(Fire-engine is closed and its source is in no public repo
-    - the tree ships only a client at apps/api/src/scraper/scrapeURL/engines/fire-engine and .env.example calls
-    FIRE_ENGINE_BETA_URL the fire engine closed beta. Screenshots and page actions are unavailable in the self-hosted
-    stack because both require Fire-engine)
-  last_verified: '2026-09-28'
+  note: Firecrawl's AGPL-3.0 core is open, but Fire-engine, its own scraping engine, is not in the public
+    repository, and the self-hosting guide says it must be run and configured separately. Screenshots and
+    page actions require it, and agents, browser features and specialty formats need Firecrawl Cloud, so
+    part of the product itself is withheld from the published source. That is what makes Firecrawl open
+    core; the managed cloud's additional features would not be enough on their own.
+  raw: license:AGPL-3.0(OSI, self-host core);source:public;managed-cloud:firecrawl.dev, where Agent, Browser
+    and Alexandria features run that the self-hosted stack does not include;core-gated:gated(Fire-engine
+    is closed and not in the public repo - the self-hosting guide says to run and configure it separately
+    because it is not included. Screenshots and page actions are unavailable in the self-hosted stack because
+    both require Fire-engine)
+  last_verified: '2026-12-17'
   sources:
   - url: https://raw.githubusercontent.com/firecrawl/firecrawl/main/LICENSE
     shows: GNU AFFERO GENERAL PUBLIC LICENSE
-    accessed: '2026-09-28'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 9b4649365c4f29d8f41301f4cda1e5bd9da51cf1bbb19ab9d568ff57d56e3b33
     establishes:
     - license
   - url: https://www.firecrawl.dev/pricing
-    shows: 'Hobby: $19/month billed monthly, or $16/month billed annually'
-    accessed: '2026-09-28'
+    shows: 'Entry plan "Hobby: $19/month billed monthly, or $16/month billed annually, for 5,000 credits
+      per month".'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: cb3e3f61deb62e2b574d058940c8d545984d179e4212948f1f459a6358245329
+    content_sha256: a39a208a8da93e617d4cbf297f37c792041efc91b06b139b53e9de30361a2c6a
   - url: https://raw.githubusercontent.com/firecrawl/firecrawl/main/apps/api/.env.example
-    shows: '# set if you''d like to use the fire engine closed beta'
-    accessed: '2026-09-28'
+    shows: The example server configuration lists Playwright, LLM provider, self-hosted SearXNG search,
+      proxy and webhook settings, and no Fire-engine setting.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: e0bed43309c002fa6b46aafa8283b170e7bc203a87c23853d9a352eead680a8c
+    content_sha256: 607ed289bfeb3da9565ee1b8125a53845ca19d60289b0d0f56e8cf60f3d1ed37
     establishes:
     - core-gated
-  - url: https://api.github.com/repos/firecrawl/firecrawl/contents/apps/api/src/scraper/scrapeURL/engines/fire-engine
-    shows: 'The whole of Fire-engine in the public repo: branding-script, brandingScript.ts, checkStatus.ts,
-      delete.ts, index.ts, scrape.ts. A request/poll/delete client against a remote base URL. The engine
-      it calls is not in this repository or any other public one.'
-    accessed: '2026-08-12'
+  - url: https://api.github.com/repos/firecrawl/firecrawl/contents/apps/api/src/scraper/scrapeURL/engines
+    shows: 'The scraping engines in the public repository: document, fetch, pdf, playwright, utils and wikipedia,
+      plus index files. There is no fire-engine directory; the client that used to sit here has been removed,
+      and Fire-engine itself is not in the repository.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 651608abd6922ca3a67637b3f1bcb9529543ef52a74fd465fe3759f0b68b5444
+    content_sha256: 1e46cb61b614b389fde797acab501b7444bf7529419e704cd237bcfe7fba94d9
     establishes:
     - core-gated
   - url: https://docs.firecrawl.dev/contributing/self-host
-    shows: Not available in the default stack. Fetch and Playwright both report no support; both require
-      Fire-engine.
-    accessed: '2026-09-28'
+    shows: '"Fire-engine or its advanced anti-bot behavior Run and configure that service separately; it
+      is not included." "Screenshots or page actions Not available in the default stack. Fetch and Playwright
+      both report no support; both require Fire-engine." "Agent, Browser, interact, feedback, or specialized
+      product, menu, audio, and video formats Use Firecrawl Cloud".'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 2437c4c3ad445a0961fb349e91adb7c96a5d02941ec6da57179058fe8b6772ef
+    content_sha256: 5f731e7272c7db4d88bb2413588f09017b7efdcec1d0942329fe4f06532b0478
     establishes:
     - core-gated
   - url: https://api.github.com/repos/firecrawl/firecrawl
-    shows: 'Repo metadata: license spdx_id AGPL-3.0, default branch main, 165,882 stars, not archived. One
-      license across the tree - the carve-out is not a directory under other terms but an engine that is
-      absent from it.'
-    accessed: '2026-08-12'
+    shows: 'Repo metadata: license spdx_id AGPL-3.0, default branch main, 221,401 stars, not archived.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 9018a61ffa5df4cad738490beac65d1ba8cd6396a35864d08b93e6821d9a8250
+    content_sha256: 3428ecb8f7def24327adecfe7c6c868d97d9529b9d97ae72e37fc620440347f6
     establishes:
     - license
     - source
   - url: https://raw.githubusercontent.com/firecrawl/firecrawl/main/README.md
-    shows: 'Firecrawl is open source under the AGPL-3.0 license. The cloud version at [firecrawl.dev](https://firecrawl.dev)
-      includes additional features:'
-    accessed: '2026-09-28'
+    shows: '"This repo holds the code for Firecrawl Local and the self-hosted server"; "This project is
+      primarily licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). The SDKs and some
+      UI components are licensed under the MIT License."'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: a5c4aa0d637d739818486995f789bde3103e8b1e658c481f064c0020e9579543
+    content_sha256: dc2606a6655029ebfa907f9c04b464f0895a9b9af3306837725bb2c42f1c604a
     establishes:
     - source
     - license
-  - url: https://raw.githubusercontent.com/firecrawl/firecrawl/main/apps/api/src/scraper/scrapeURL/engines/fire-engine/scrape.ts
-    shows: config.FIRE_ENGINE_BETA_URL ?? "<mock-fire-engine-url>";
-    accessed: '2026-09-28'
-    http_status: 200
-    content_sha256: 1e7b548edb94a8ca65f2c1c7ab36aa7575d460fe0810e297da657c633a2cbdeb
-    establishes:
-    - core-gated
 adoption:
   level: 3
   reach: '>10K stars'
@@ -122,14 +117,21 @@ capability:
     batch scrape, crawl, map and browser-session endpoints on the same API'
   confidence: medium
   note: 'Firecrawl''s search endpoint finds and returns content in a single call: its own documentation
-    describes it as searching and optionally scraping the results. It does not compose an answer from what
-    it returns, so retrieval stops at handing back the raw content.'
-  last_verified: '2026-12-15'
+    describes it as searching and optionally scraping the results. Neither it nor the Agent endpoint, which
+    gathers structured data for a prompt, composes a cited answer, so retrieval stops at handing back content.'
+  last_verified: '2026-12-17'
   sources:
   - url: https://docs.firecrawl.dev/api-reference/endpoint/search
-    shows: 'The Firecrawl Search endpoint: "Search and optionally scrape search results", `POST https://api.firecrawl.dev/v2/search`
-      with query, limit, sources, categories and domain filters. The same reference lists Scrape, Batch Scrape,
-      Crawl, Map and Interact endpoints.'
-    accessed: '2026-12-15'
+    shows: 'The Firecrawl Search endpoint: "Search and optionally scrape search results", POST https://api.firecrawl.dev/v2/search
+      with query, limit, sources, categories and domain filters. The same reference lists Scrape, Batch
+      Scrape, Crawl, Map, Parse, Interact and Agent endpoints.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: aa79fd239acb5281f8da15ad88a1723ac4e7c1053fb40f1b2489ad7165879124
+    content_sha256: e25b7bc76c86308a920792a7a54df80762ecb40796f7cfc51a62ba0c20229ca8
+  - url: https://docs.firecrawl.dev/features/agent.md
+    shows: '"Agent replaces the legacy /extract endpoint"; "The only required parameter is prompt. Simply
+      describe what data you want to extract. For structured output, provide a JSON schema." Searched the
+      page for citation and cite: none, so the agent returns gathered data rather than a cited answer.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 11eba77f29087acb65ffa63643a1c05a4ced2153463b8c82ee08d86a40998ddd
