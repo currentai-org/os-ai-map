@@ -123,7 +123,9 @@ alike:
   `GH_FETCH_TOKEN`, falling back to `github-actions[bot]`; the asset-counters run as
   `github-actions[bot]` only; and a reviewer pushing review commits, which is what makes the run
   hold the branch. A restriction that admits all three adds nothing over write access, and one
-  that admits fewer breaks the hold.
+  that admits fewer breaks the hold. The weekly adoption reconciliation also writes one carry under
+  the same pattern, `proposals-carry/adoption-disagreements`, as `github-actions[bot]`, leased the
+  same way (`deploy-evaluation.md`, "The persistent disagreement queue").
 
 So the settings these branches need are none beyond what exists, kept identical across the two
 families. A protection added to one workflow's branches is made to both, in the workflows and here.
