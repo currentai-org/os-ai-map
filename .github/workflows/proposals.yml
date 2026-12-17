@@ -1,7 +1,8 @@
 # The proposals bridge (ruling R-2026-11-21-f). Reads the platform proposals table daily, applies
 # each kind with build/proposals.py, gates the result, and keeps one rolling pull request per kind,
-# labeled per ADR-004, which it leaves alone once someone has pushed a review to it, carrying the
-# proposals it could not deliver meanwhile to the first run after. A proposal is a request: the
+# labeled per ADR-004, which it leaves alone once someone has pushed a review to it. Every proposal
+# it reads is kept on a carry branch until main has it or it is refused, so neither a hold nor a
+# rebuilt pull request loses one that has left the read window. A proposal is a request: the
 # applier re-derives every change from its own fetch, so nothing a producer wrote is copied into
 # sources/. Only a person merges.
 #
@@ -104,25 +105,25 @@ jobs:
         run: |
           uv run python -m build.proposals read --kind "$KIND" \
             --since-days "${{ inputs.since_days || 7 }}" --carry carry-in.jsonl --out read.jsonl
-      - name: Carry them behind the held pull request
-        if: env.HELD == '1'
+      - name: Keep what was read on the carry branch
         env:
           GH_TOKEN: ${{ secrets.GH_FETCH_TOKEN }}
           WORKFLOW_TOKEN: ${{ github.token }}
-        # A held run applies nothing and changes nothing on the pull request. It stores what it
-        # read, which includes what earlier held runs stored, on the carry branch, so a proposal
-        # outlives the read window and the table's retention for as long as the hold lasts. The
-        # first run that is not held replays it.
+        # Before anything is applied or pushed, held or not, the run stores what it read (the
+        # window and the carry together) on the carry branch, leased on CARRY_SHA, so a proposal
+        # outlives the read window and the table's retention however the run ends: held, stopped
+        # by a refused lease, or failed. A carry lease refused here fails the run: only this job
+        # writes the carry, one run at a time, so it means something is wrong.
         run: |
-          N="$(grep -c . read.jsonl || true)"
-          if [ "$N" -gt 0 ]; then
-            COMMIT="$(uv run python -m build.proposals carry-commit --kind "$KIND" \
-              --file read.jsonl --parent "$CARRY_SHA")"
-            uv run python -m build.proposals push --branch "$CARRY" --expect "$CARRY_SHA" \
-              --source "$COMMIT" --url "https://x-access-token:{token}@github.com/${{ github.repository }}.git" \
-              --token-env GH_TOKEN --token-env WORKFLOW_TOKEN
+          uv run python -m build.proposals carry --kind "$KIND" --file read.jsonl \
+            --branch "$CARRY" --expect "$CARRY_SHA" \
+            --url "https://x-access-token:{token}@github.com/${{ github.repository }}.git" \
+            --token-env GH_TOKEN --token-env WORKFLOW_TOKEN --sha-out carry.sha
+          echo "CARRY_SHA=$(cat carry.sha)" >> "$GITHUB_ENV"
+          if [ "$HELD" = 1 ]; then
+            N="$(grep -c . read.jsonl || true)"
+            echo "::notice::Held $BRANCH: pull request #$OPEN carries review commits, so today's run applied nothing and left it as it is. $N proposal(s) are carried on $CARRY and replayed by the first run after #$OPEN merges. Add the $SUPERSEDE_LABEL label to replace it instead."
           fi
-          echo "::notice::Held $BRANCH: pull request #$OPEN carries review commits, so today's run applied nothing and left it as it is. $N proposal(s) are carried on $CARRY and replayed by the first run after #$OPEN merges. Add the $SUPERSEDE_LABEL label to replace it instead."
       - name: Apply the proposals
         if: env.HELD != '1'
         env:
@@ -164,8 +165,8 @@ jobs:
         # Every push and delete is leased on the SHA the inspection read. A lease the remote
         # refuses (exit 3) means someone pushed since: the run stops with a notice and changes
         # nothing, and the next run inspects again and holds. Only a token the remote refuses
-        # falls back to the workflow token, under the same lease. The carry branch is deleted
-        # last, once its proposals have been delivered, so a run that stops early replays them.
+        # falls back to the workflow token, under the same lease. The carry branch is not touched
+        # here; the next step trims it.
         #
         # The ADR-004 review sheet is generated after the commit, because check_corpus_diff reads
         # the touched products from the committed diff, and a sheet that fails stops the run
@@ -176,12 +177,6 @@ jobs:
           lease() {
             uv run python -m build.proposals push --url "$URL" \
               --token-env GH_TOKEN --token-env WORKFLOW_TOKEN "$@"
-          }
-          clear_carry() {
-            if [ -n "$CARRY_SHA" ]; then
-              lease --branch "$CARRY" --expect "$CARRY_SHA" --delete \
-                || echo "::warning::Could not delete $CARRY; its proposals replay on the next run, which is harmless."
-            fi
           }
           if [ -z "$(git status --porcelain sources/)" ]; then
             if [ -n "$OPEN" ]; then
@@ -207,7 +202,6 @@ jobs:
             else
               echo "Nothing applied and no open pull request."
             fi
-            clear_carry
             exit 0
           fi
           LABEL="$(uv run python -m build.proposals label "$KIND")"
@@ -240,4 +234,23 @@ jobs:
             gh pr create --head "$BRANCH" --title "chore(proposals): $KIND proposals from the platform" \
               --body-file pr-body.md --label "$LABEL"
           fi
-          clear_carry
+      - name: Carry on only what main does not have yet
+        if: env.HELD != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GH_FETCH_TOKEN }}
+          WORKFLOW_TOKEN: ${{ github.token }}
+        # A proposal leaves the carry only when it is settled: already current (main has it, or a
+        # reviewed batch merged it) or rejected (the schema, the handler's refusals, a resolution
+        # ledger ruling). One applied today stays until the pull request that holds it merges, so
+        # the next run, which rebuilds that pull request from main, still has it however old it
+        # is; one the applier could not confirm (a registry that did not answer, a source that did
+        # not load) stays to be tried again. With nothing left, the carry branch is deleted, under
+        # the lease. A trim that fails keeps more than it needs, which the next run trims.
+        run: |
+          uv run python -m build.proposals retain --file read.jsonl --report proposals-report.json \
+            --out carry-out.jsonl
+          uv run python -m build.proposals carry --kind "$KIND" --file carry-out.jsonl \
+            --branch "$CARRY" --expect "$CARRY_SHA" \
+            --url "https://x-access-token:{token}@github.com/${{ github.repository }}.git" \
+            --token-env GH_TOKEN --token-env WORKFLOW_TOKEN \
+            || echo "::warning::Could not trim $CARRY; it keeps proposals that are already settled, which the next run drops."

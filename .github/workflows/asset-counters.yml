@@ -11,9 +11,10 @@ name: asset-counters
 # job, any unrelated failure there would cost a week. Run daily, the capture is idempotent (a
 # reading already recorded adds nothing), so one success between sweeps is enough and a failed
 # day retries itself the next morning. New readings go to one rolling PR, which updates itself
-# until it merges. A reviewed one is never rebuilt: new readings are added on top of the review,
-# so a reading is still recorded before the sweep and the review is kept. See
-# docs/operations/proposals-bridge.md, "The asset-counters branch".
+# until it merges. A reviewed one is held, as the proposals bridge holds its own: the run does not
+# touch its branch, and keeps its readings on the carry branch instead, which holds every reading
+# not yet on main until main has it. See docs/operations/proposals-bridge.md, "The asset-counters
+# branch".
 
 on:
   schedule:
@@ -34,6 +35,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BRANCH: asset-counters/pending
+      # Every reading captured and not yet on main, kept until main has it. Same convention as the
+      # proposals bridge's carry branches; it has no pull request.
+      CARRY: proposals-carry/asset-counters
       # The same say-so the proposals bridge reads: a person's permission to rebuild a reviewed
       # branch from main.
       SUPERSEDE_LABEL: proposals-supersede
@@ -46,22 +50,24 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked
-      - name: Inspect the pending branch and fold in what it holds
+      - name: Inspect the pending branch and the carry, and fold in what they hold
         env:
           GH_TOKEN: ${{ github.token }}
         # The platform table only holds its latest reading, so rows captured into a PR that has
         # not merged yet exist nowhere else. A branch that is absent is fine; one that cannot be
         # read stops the run, because proceeding from main alone would wipe the pending history.
         #
-        # LEASE is the SHA read here, and the push at the end is leased on it, so a commit pushed
-        # to the branch while the run captures is never overwritten. When the open PR carries a
-        # commit the workflow did not make (a correction, a re-attribution, a merge of main), the
-        # branch is reviewed: the run captures on top of it (MODE=append) instead of rebuilding it
-        # from main, unless the PR carries the SUPERSEDE_LABEL.
+        # LEASE and CARRY_SHA are the SHAs read here, and every push and delete below is leased on
+        # them, so a commit pushed to either branch while the run captures is never overwritten.
+        # When the open PR carries a commit the workflow did not make (a correction, a
+        # re-attribution, a merge of main), it is held (HELD=1): the run neither rebuilds nor adds
+        # to it, unless the PR carries the SUPERSEDE_LABEL. A held branch is not folded in; the
+        # carry always is, yielding to main where main already holds a reading.
         run: |
           LEASE="$(uv run python -m build.proposals inspect --branch "$BRANCH")"
-          MODE=rebuild
+          CARRY_SHA="$(uv run python -m build.proposals inspect --branch "$CARRY")"
           OPEN=""
+          HELD=""
           SUPERSEDING=""
           if [ -z "$LEASE" ]; then
             echo "No pending branch."
@@ -76,22 +82,24 @@ jobs:
                   SUPERSEDING=1
                   echo "::notice::#$OPEN carries review commits and the $SUPERSEDE_LABEL label, so this run rebuilds it from main."
                 else
-                  MODE=append
-                  echo "::notice::#$OPEN carries review commits, so this run adds any new readings on top of them rather than rebuilding the branch. Add the $SUPERSEDE_LABEL label to rebuild it from main instead."
+                  HELD=1
                 fi
               fi
             fi
-            if [ "$MODE" = append ]; then
-              git checkout -B "$BRANCH" "$LEASE"
-            else
+            if [ -z "$HELD" ]; then
               git show "$LEASE:sources/snapshots/asset_counters.csv" > pending.csv
               uv run python -m build.snapshot_counters --union pending.csv
             fi
           fi
+          if [ -n "$CARRY_SHA" ]; then
+            git show "$CARRY_SHA:asset_counters.csv" > carry-in.csv
+            uv run python -m build.snapshot_counters --carry carry-in.csv
+          fi
           {
             echo "LEASE=$LEASE"
-            echo "MODE=$MODE"
+            echo "CARRY_SHA=$CARRY_SHA"
             echo "OPEN=$OPEN"
+            echo "HELD=$HELD"
             echo "SUPERSEDING=$SUPERSEDING"
           } >> "$GITHUB_ENV"
       - name: Capture any new readings
@@ -101,31 +109,49 @@ jobs:
           set -o pipefail
           uv run python -m build.snapshot_counters --live | tee counters.txt
           uv run python -m build.snapshot_counters --check
+      - name: Keep every reading not yet on main on the carry branch
+        # Before anything touches the pending branch, held or not: what main does not hold yet
+        # (the pending branch's rows, the carry's and today's) is written to the carry branch,
+        # leased on CARRY_SHA, so a run that stops on a refused lease, fails after this, or is
+        # held for weeks loses nothing at the Sunday sweep. The carry is deleted only when main
+        # holds every reading on it. A carry lease refused here fails the run: only this workflow
+        # writes the carry, one run at a time, so it means something is wrong.
+        run: |
+          git show HEAD:sources/snapshots/asset_counters.csv > main.csv
+          uv run python -m build.snapshot_counters --delta main.csv --out carry-out.csv
+          uv run python -m build.proposals carry --kind asset-counters --file carry-out.csv \
+            --branch "$CARRY" --expect "$CARRY_SHA" --url origin --sha-out carry.sha
+          echo "CARRY_SHA=$(cat carry.sha)" >> "$GITHUB_ENV"
+          if [ -n "$HELD" ]; then
+            echo "::notice::Held $BRANCH: #$OPEN carries review commits, so this run left it as it is. The readings main does not hold yet are kept on $CARRY and go into the first PR after #$OPEN merges. Add the $SUPERSEDE_LABEL label to rebuild it from main instead."
+          fi
       - name: Keep a copy whatever happens next
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: asset-counters
-          path: sources/snapshots/asset_counters.csv
+          path: |
+            sources/snapshots/asset_counters.csv
+            carry-out.csv
+          if-no-files-found: warn
           retention-days: 90
       - name: Update the one pending counters PR
+        if: env.HELD != '1'
         env:
           GH_TOKEN: ${{ secrets.GH_FETCH_TOKEN }}
-        # One rolling branch. Unreviewed, it is rebuilt from main plus the full history each run,
-        # so a later reading always reaches the open PR and a run that pushed but failed to open
-        # the PR is repaired by the next one. Reviewed, the new readings are one more commit on
-        # top. Either way the push is leased on the SHA the inspection read: if the branch moved
-        # since, nothing is pushed, and the next run starts again from the newer state.
+        # One rolling branch, rebuilt from main plus the pending branch, the carry and today's
+        # readings each run, so a later reading always reaches the open PR and a run that pushed
+        # but failed to open the PR is repaired by the next one. The push is leased on the SHA the
+        # inspection read: if the branch moved since, nothing is pushed (exit 3), and the next run
+        # inspects it again, holds it if it was reviewed, and still has every reading on the carry.
         run: |
           if git diff --quiet HEAD -- sources/snapshots/asset_counters.csv; then
-            echo "Nothing to record beyond the branch this run started from."
+            echo "Nothing to record beyond main."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$MODE" = rebuild ]; then
-            git checkout -B "$BRANCH"
-          fi
+          git checkout -B "$BRANCH"
           git add sources/snapshots/asset_counters.csv
           git commit -m "chore(counters): record new lifetime counter readings"
           rc=0
@@ -148,8 +174,9 @@ jobs:
             echo "New lifetime counter readings (release assets and Docker pulls), appended to"
             echo "sources/snapshots/asset_counters.csv. Raw readings only; nothing is banded."
             echo "This PR updates itself until it merges. Once a commit other than the workflow's"
-            echo "is pushed to it, new readings are added on top rather than rebuilt from main,"
-            echo "until it merges or carries the \`proposals-supersede\` label."
+            echo "is pushed to it, it is held: later runs leave it as it is and keep their readings"
+            echo "on the \`proposals-carry/asset-counters\` branch for the next PR, until it merges or"
+            echo "carries the \`proposals-supersede\` label."
             echo
             echo '```'
             cat counters.txt

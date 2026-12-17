@@ -142,9 +142,12 @@ Bridge             proposals. Reads the platform proposals table, applies each k
                    repo's own tooling (a `redate` proposal is re-read by reverify, never copied),
                    and writes the report the daily `proposals` workflow turns into one rolling,
                    labeled PR per kind; `review-commits` tells the workflow to hold a PR that
-                   carries a review, `read` replays the proposals held runs carried, and `push`
-                   leases every push and delete on the SHA the run inspected (asset-counters
-                   pushes through it too). docs/operations/proposals-bridge.md.
+                   carries a review, `carry` keeps every proposal read on proposals-carry/<kind>
+                   until `retain` finds it settled (already current or rejected), `read` replays
+                   it, and `push` leases every push and delete on the SHA the run inspected. The
+                   asset-counters workflow holds a reviewed asset-counters/pending the same way and
+                   keeps every reading main lacks on proposals-carry/asset-counters.
+                   docs/operations/proposals-bridge.md.
 
 Releases           release_dataset stages, prints and commits a dataset release on the versioned
                    platform (maintainer-only). It sends history models forwards-only and commits

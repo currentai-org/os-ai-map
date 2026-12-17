@@ -41,6 +41,10 @@ Usage:
     uv run python -m build.proposals push --branch proposals/redate --expect <sha> --source HEAD \
         --url 'https://x-access-token:{token}@github.com/<repo>.git' --token-env GH_TOKEN
     uv run python -m build.proposals read --kind redate --carry carry.jsonl --out read.jsonl
+    uv run python -m build.proposals carry --kind redate --file read.jsonl \
+        --branch proposals-carry/redate --expect <sha> --url <remote> --sha-out carry.sha
+    uv run python -m build.proposals retain --file read.jsonl --report proposals-report.json \
+        --out carry.jsonl                                               # what the carry keeps
 
 The table's columns, how a producer assigns `proposal_id`, and how to switch the bridge on are
 in `docs/operations/proposals-bridge.md`. The row shape is `docs/schemas/proposal.schema.json`.
@@ -381,10 +385,11 @@ def summary_markdown(report: dict) -> str:
         f"- **{counts[REJECTED]} rejected.** The row failed the schema, named no known product, or "
         "asked for an axis this kind may not touch.",
         "",
-        "Each run rebuilds this pull request from `main` with that day's reading. A run that "
-        "reproduces none of it closes the pull request. Once a commit other than the bridge's is "
-        "pushed to this branch, runs leave it as it is, and carry the proposals they read to the "
-        f"first run after it merges, until it merges or carries the `{SUPERSEDE_LABEL}` label.",
+        "Each run rebuilds this pull request from `main` with that day's reading of the window "
+        "and of every carried proposal that is not yet current or rejected. A run that reproduces "
+        "none of it closes the pull request. Once a commit other than the bridge's is pushed to "
+        "this branch, runs leave it as it is and carry the proposals they read to the first run "
+        f"after it merges, until it merges or carries the `{SUPERSEDE_LABEL}` label.",
     ]
     held = [p for p in proposals if p["outcome"] in (NOT_CONFIRMED, REJECTED)]
     if held:
@@ -543,16 +548,41 @@ def remote_head(branch: str, remote: str = "origin", cwd: Path | None = None) ->
                           capture_output=True, text=True).stdout.strip()
 
 
-# Held proposals are carried, not left to the read window. A run that finds the open pull request
-# reviewed applies nothing; it reads the window as usual and stores what it read, with what earlier
-# held runs stored, as `carry.jsonl` on `proposals-carry/<kind>`. The first run that is not held
-# reads the window and the carry together, and deletes the carry branch once it has delivered
-# them (pushed the pull request, or closed it, or found nothing to apply). Replaying is safe
-# because state is derived: whatever the reviewed batch merged comes back already current.
+# Proposals are carried until they are settled, not left to the read window. Every run, held or
+# not, first stores what it read (the window and the carry together) as `carry.jsonl` on
+# `proposals-carry/<kind>`, before it changes anything else, so a run that stops on a refused lease
+# or fails later has lost nothing. A held run stops there. A run that is not held applies the batch
+# and then keeps on the carry every proposal that is not yet settled (`retain`): one that was
+# applied stays until `main` has it and it comes back already current, one that could not be
+# confirmed stays to be tried again, and only an already-current or rejected one is dropped. So a
+# proposal that has aged out of the window is still in the next day's rebuilt pull request, and in
+# every one after, until that pull request merges. Replaying is safe because state is derived.
+#
+# The asset-counters workflow keeps its own carry the same way, `proposals-carry/asset-counters`,
+# holding every lifetime counter reading it captured that `main` does not have yet (see
+# `build.snapshot_counters`).
 
-#: The branch that holds a kind's carried proposals, and the one file on it.
+#: The prefix of a carry branch, and the one file on it. Proposal kinds carry JSON Lines; the
+#: asset-counters workflow carries the readings not yet on `main`, as `build.snapshot_counters`
+#: writes them.
 CARRY_PREFIX = "proposals-carry/"
 CARRY_FILE = "carry.jsonl"
+COUNTERS = "asset-counters"
+CARRY_FILES: dict[str, str] = {COUNTERS: "asset_counters.csv"}
+
+#: The outcomes that settle a proposal for good: `main` already has it, or it is refused.
+SETTLED = (ALREADY_CURRENT, REJECTED)
+
+
+def carry_file(kind: str) -> str:
+    """The one file on a kind's carry branch."""
+    return CARRY_FILES.get(kind, CARRY_FILE)
+
+
+def carried_count(kind: str, text: str) -> int:
+    """How many proposals, or readings, a carry file holds (a CSV's header is not one)."""
+    lines = [line for line in text.splitlines() if line.strip()]
+    return max(len(lines) - 1, 0) if kind in CARRY_FILES else len(lines)
 
 
 def merge_proposals(*batches: list[dict]) -> list[dict]:
@@ -569,9 +599,29 @@ def write_jsonl(path: Path, proposals_: list[dict]) -> None:
     path.write_text("".join(json.dumps(p, sort_keys=True) + "\n" for p in proposals_))
 
 
+def retain(proposals_: list[dict], report: dict) -> list[dict]:
+    """The proposals the carry keeps after a run that applied them: every one of the report's kind
+    whose outcome did not settle it. An applied one stays until `main` has it (it is in the open
+    pull request, which the next run rebuilds from `main`), and one that could not be confirmed
+    stays to be tried again. For `redate`, one proposal per product and axis is kept, the latest
+    observed: they share one reading, and a confirmed later one makes every earlier one current."""
+    outcome = {str(p["proposal_id"]): p["outcome"] for p in report["proposals"]}
+    kept = [p for p in proposals_ if isinstance(p, dict) and p.get("kind") == report["kind"]
+            and outcome.get(str(p.get("proposal_id"))) not in SETTLED]
+    if report["kind"] == "redate":
+        latest: dict[tuple[str, str], dict] = {}
+        for p in kept:
+            key = (str(p.get("product_slug")), str(p.get("axis")))
+            if key not in latest or str(p.get("observed_at")) >= str(latest[key].get("observed_at")):
+                latest[key] = p
+        kept = [p for p in kept if latest[(str(p.get("product_slug")), str(p.get("axis")))] is p]
+    return kept
+
+
 def carry_commit(path: Path, parent: str, kind: str, today: date, cwd: Path | None = None) -> str:
-    """A commit whose tree is `carry.jsonl` alone, on top of `parent` (the carry branch's head, or
-    "" for a new one), made as the bot. Built with plumbing, so the checkout is not touched."""
+    """A commit whose tree is the kind's carry file alone, on top of `parent` (the carry branch's
+    head, or "" for a new one), made as the bot. Built with plumbing, so the checkout is not
+    touched."""
     env = {**os.environ, "GIT_AUTHOR_NAME": "github-actions[bot]",
            "GIT_AUTHOR_EMAIL": BRIDGE_EMAIL, "GIT_COMMITTER_NAME": "github-actions[bot]",
            "GIT_COMMITTER_EMAIL": BRIDGE_EMAIL}
@@ -581,43 +631,100 @@ def carry_commit(path: Path, parent: str, kind: str, today: date, cwd: Path | No
                               capture_output=True, text=True).stdout.strip()
 
     blob = git("hash-object", "-w", "--", str(Path(path).resolve()))
-    tree = git("mktree", stdin=f"100644 blob {blob}\t{CARRY_FILE}\n")
-    count = sum(1 for line in Path(path).read_text().splitlines() if line.strip())
-    message = f"chore(proposals): carry {count} {kind} proposals held on {today.isoformat()}"
+    tree = git("mktree", stdin=f"100644 blob {blob}\t{carry_file(kind)}\n")
+    count = carried_count(kind, Path(path).read_text())
+    message = (f"chore(counters): carry {count} lifetime counter readings {today.isoformat()}"
+               if kind == COUNTERS else
+               f"chore(proposals): carry {count} {kind} proposals {today.isoformat()}")
     return git("commit-tree", tree, *(["-p", parent] if parent else []), "-m", message)
+
+
+UNCHANGED = "unchanged"
+
+
+def persist_carry(kind: str, path: Path, branch: str, expect: str, remotes: list[tuple[str, str]],
+                  today: date, *, cwd: Path | None = None, run=subprocess.run) -> tuple[str, str, list[str]]:
+    """Make the carry branch hold exactly `path`, leased on `expect` (the head the run read, or
+    the commit its last carry write made; "" for none). A file with nothing in it deletes the
+    branch; a file the branch already holds changes nothing. Returns (status, the branch's head
+    afterwards, the lines to log): UNCHANGED, or a `lease_push` status, with the head left at
+    `expect` unless the push went through."""
+    text = Path(path).read_text() if Path(path).exists() else ""
+    empty = carried_count(kind, text) == 0
+    if expect:
+        held = subprocess.run(["git", "show", f"{expect}:{carry_file(kind)}"], cwd=cwd,
+                              capture_output=True, text=True)
+        if held.returncode == 0 and (held.stdout == text or (empty and not held.stdout.strip())):
+            return UNCHANGED, expect, [f"{branch} already holds this carry"]
+    elif empty:
+        return UNCHANGED, "", [f"nothing to carry and no {branch}"]
+    if empty:
+        status, log = lease_push(branch, expect, None, remotes, cwd=cwd, run=run)
+        return status, "" if status == PUSHED else expect, log
+    commit = carry_commit(Path(path), expect, kind, today, cwd=cwd)
+    status, log = lease_push(branch, expect, commit, remotes, cwd=cwd, run=run)
+    return status, commit if status == PUSHED else expect, log
+
+
+def _remotes(args: argparse.Namespace) -> list[tuple[str, str]]:
+    """One (label, url) per --token-env when the url names a {token}, else the url alone."""
+    if "{token}" in args.url:
+        return [(name, args.url.replace("{token}", os.environ.get(name, "")))
+                for name in args.token_env]
+    return [("remote", args.url)]
+
+
+def _report_push(status: str, log: list[str], what: str, branch: str, expect: str) -> int:
+    """Print the log and the GitHub Actions annotation for a push's status; return its exit code."""
+    for line in log:
+        print(line)
+    expected = expect[:12] or "absent"
+    if status == PUSHED:
+        if any(line.endswith("under the same lease") for line in log):
+            print(f"::warning::The first token could not {what} {branch}; a later one did, "
+                  "so CI on an open pull request may wait for approval.")
+    elif status == LEASE_REJECTED:
+        print(f"::notice::Did not {what} {branch}: it is no longer at {expected}, the state "
+              "this run inspected, so someone pushed to it since. Nothing was overwritten; the next "
+              "run reads it again.")
+    elif status == AUTH_FAILED:
+        print(f"::error::No token could {what} {branch}.")
+    elif status != UNCHANGED:
+        print(f"::error::Could not {what} {branch}, for a reason other than the lease or a "
+              "credential; no other token was tried.")
+    return 0 if status == UNCHANGED else PUSH_EXIT[status]
 
 
 def _push_command(args: argparse.Namespace, root: Path) -> int:
     """`push`: one remote per token, in order, all under the lease. Prints the GitHub Actions
     annotations the workflows rely on, and exits with PUSH_EXIT[status]."""
-    if "{token}" in args.url:
-        remotes = [(name, args.url.replace("{token}", os.environ.get(name, "")))
-                   for name in args.token_env]
-        if not remotes:
-            print("::error::--url names a {token} but no --token-env was given")
-            return PUSH_EXIT[PUSH_FAILED]
-    else:
-        remotes = [("remote", args.url)]
-    what = "delete" if args.delete else "push"
+    remotes = _remotes(args)
+    if not remotes:
+        print("::error::--url names a {token} but no --token-env was given")
+        return PUSH_EXIT[PUSH_FAILED]
     status, log = lease_push(args.branch, args.expect, None if args.delete else args.source, remotes,
                              cwd=root)
-    for line in log:
-        print(line)
-    expected = args.expect[:12] or "absent"
-    if status == PUSHED:
-        if any(line.endswith("under the same lease") for line in log):
-            print(f"::warning::The first token could not {what} {args.branch}; a later one did, "
-                  "so CI on an open pull request may wait for approval.")
-    elif status == LEASE_REJECTED:
-        print(f"::notice::Did not {what} {args.branch}: it is no longer at {expected}, the state "
-              "this run inspected, so someone pushed to it since. Nothing was overwritten; the next "
-              "run reads it again.")
-    elif status == AUTH_FAILED:
-        print(f"::error::No token could {what} {args.branch}.")
-    else:
-        print(f"::error::Could not {what} {args.branch}, for a reason other than the lease or a "
-              "credential; no other token was tried.")
-    return PUSH_EXIT[status]
+    return _report_push(status, log, "delete" if args.delete else "push", args.branch, args.expect)
+
+
+def _carry_command(args: argparse.Namespace, root: Path) -> int:
+    """`carry`: make the carry branch hold the file, under the lease, and write the branch's head
+    afterwards to --sha-out, which the workflow leases its next carry write on."""
+    remotes = _remotes(args)
+    if not remotes:
+        print("::error::--url names a {token} but no --token-env was given")
+        return PUSH_EXIT[PUSH_FAILED]
+    today = parse_date(args.today) if args.today else date.today()
+    status, head, log = persist_carry(args.kind, args.file, args.branch, args.expect, remotes, today,
+                                      cwd=root)
+    code = _report_push(status, log, "update", args.branch, args.expect)
+    if code == 0:
+        if args.sha_out:
+            args.sha_out.write_text(head + "\n")
+        text = args.file.read_text() if args.file.exists() else ""
+        print(f"{args.branch}: {carried_count(args.kind, text)} carried"
+              + ("" if head else " (no branch)"))
+    return code
 
 
 def main(argv: list[str] | None = None, root: Path | None = None) -> int:
@@ -685,10 +792,30 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
                              "tried only when the remote refuses the credential")
 
     carry_p = sub.add_parser("carry-commit", help="commit a carry file for a kind's carry branch")
-    carry_p.add_argument("--kind", required=True, choices=sorted(HANDLERS))
+    carry_p.add_argument("--kind", required=True, choices=sorted([*HANDLERS, COUNTERS]))
     carry_p.add_argument("--file", type=Path, required=True)
     carry_p.add_argument("--parent", default="", help="the carry branch's head, empty if none")
     carry_p.add_argument("--today", default=None)
+
+    persist_p = sub.add_parser(
+        "carry", help="make a carry branch hold a file, leased on the SHA the run read")
+    persist_p.add_argument("--kind", required=True, choices=sorted([*HANDLERS, COUNTERS]))
+    persist_p.add_argument("--file", type=Path, required=True,
+                           help="what the branch should hold; nothing in it deletes the branch")
+    persist_p.add_argument("--branch", required=True)
+    persist_p.add_argument("--expect", required=True,
+                           help="the SHA `inspect` printed, or the last --sha-out; empty for none")
+    persist_p.add_argument("--url", required=True)
+    persist_p.add_argument("--token-env", action="append", default=[])
+    persist_p.add_argument("--sha-out", type=Path, default=None,
+                           help="write the branch's head afterwards here (empty if deleted)")
+    persist_p.add_argument("--today", default=None)
+
+    retain_p = sub.add_parser(
+        "retain", help="write the read proposals that a saved report did not settle, for the carry")
+    retain_p.add_argument("--file", type=Path, required=True, help="the proposals the run read")
+    retain_p.add_argument("--report", type=Path, required=True)
+    retain_p.add_argument("--out", type=Path, required=True)
 
     args = parser.parse_args(argv)
     if args.command == "summarize":
@@ -711,6 +838,14 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
         return 0
     if args.command == "push":
         return _push_command(args, root)
+    if args.command == "carry":
+        return _carry_command(args, root)
+    if args.command == "retain":
+        read = read_file(args.file) if args.file.exists() else []
+        kept = retain(read, json.loads(args.report.read_text()))
+        write_jsonl(args.out, kept)
+        print(f"carrying {len(kept)} of {len(read)} proposal(s): the rest are already current or rejected")
+        return 0
     if args.command == "read":
         window = (read_file(args.from_file) if args.from_file
                   else read_table(args.from_table, args.kind, args.since_days))
