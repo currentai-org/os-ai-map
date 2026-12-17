@@ -14,54 +14,121 @@ openness:
       detail: inference scripts only; no training code
     license:
     - name: MIT
-      detail: the weights and the root of the repository; the triposg/ code directory also carries the Tencent Hunyuan
-        FlashVDM Community License for code derived from FlashVDM
+      detail: the weights and the root of the repository
+    - name: Tencent-Hunyuan-FlashVDM-Community-License
+      detail: triposg/LICENSE, over the triposg/ package of pipelines, transformer and VAE that every inference
+        script imports, code the NOTICE says is derived from FlashVDM; excludes the EU, UK and South Korea,
+        and a licensee above 1 million monthly active users must ask Tencent
+    - name: Tencent-Hunyuan-Community-License
+      detail: the NOTICE says the software contains code derived from HunyuanDiT, which Tencent licenses
+        under this license, without naming the files; it excludes the same three territories
+    context:
+      optional-preprocessing:
+        value: bria-rmbg-1.4
+        detail: the image-to-3D script downloads BRIA's RMBG-1.4 background remover, licensed for non-commercial
+          use, and runs it only on an input image without a usable alpha channel; a pre-segmented image
+          or another background remover does the same job, and the scribble script does not use it, so it
+          does not govern
   confidence: high
-  note: The TripoSG weights are MIT-licensed and download freely, though part of the inference code is derived from
-    Tencent's FlashVDM and carries Tencent's regional license. Only inference code is published and the training
-    data is described but not released.
-  raw: weights:open(TripoSG and TripoSG-scribble download from Hugging Face without a gate);data:described(the paper
-    and README describe two million curated image-SDF pairs; none are released);code:partial(inference scripts only;
-    no training code);license:MIT(the weights and the root of the repository; the triposg/ code directory also carries
-    the Tencent Hunyuan FlashVDM Community License for code derived from FlashVDM)
-  last_verified: '2026-09-26'
+  note: The TripoSG weights are MIT-licensed and download freely, but the inference package they run in
+    is derived from Tencent's FlashVDM and HunyuanDiT and carries Tencent's community license, which does
+    not apply in the EU, the UK or South Korea. The image-to-3D script also fetches a background remover
+    licensed for non-commercial use, which an image with its background already removed never calls. Only
+    inference code is published and the training data is not released.
+  raw: weights:open(TripoSG and TripoSG-scribble download from Hugging Face without a gate);data:described(the
+    paper and README describe two million curated image-SDF pairs; none are released);code:partial(inference
+    scripts only; no training code);license:MIT(the weights and the root of the repository)+Tencent-Hunyuan-FlashVDM-Community-License(triposg/LICENSE,
+    over the triposg/ package of pipelines, transformer and VAE that every inference script imports, code
+    the NOTICE says is derived from FlashVDM; excludes the EU, UK and South Korea, and a licensee above
+    1 million monthly active users must ask Tencent)+Tencent-Hunyuan-Community-License(the NOTICE says the
+    software contains code derived from HunyuanDiT, which Tencent licenses under this license, without naming
+    the files; it excludes the same three territories);optional-preprocessing:bria-rmbg-1.4(the image-to-3D
+    script downloads BRIA's RMBG-1.4 background remover, licensed for non-commercial use, and runs it only
+    on an input image without a usable alpha channel; a pre-segmented image or another background remover
+    does the same job, and the scribble script does not use it, so it does not govern)
+  last_verified: '2026-12-17'
   sources:
   - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/LICENSE
     shows: 'Root LICENSE body: "MIT License / Copyright (c) 2025 VAST-AI-Research and contributors."'
-    accessed: '2026-09-26'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 0fc2acd0176b345d3da59f466861ad09b78698de4200739aeaa2ffc9ae7a6842
     establishes:
     - license
   - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/triposg/LICENSE
-    shows: 'triposg/LICENSE body: "TENCENT HUNYUAN FLASHVDM COMMUNITY LICENSE AGREEMENT".'
-    accessed: '2026-09-26'
+    shows: 'triposg/LICENSE body: "TENCENT HUNYUAN FLASHVDM  COMMUNITY LICENSE AGREEMENT"; "THIS LICENSE
+      AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KORE"; "\"Territory\" shall
+      mean the worldwide territory, excluding the territory of the European Union, United Kingdom and South
+      Korea."; section 4: "greater than 1 million monthly active users in the preceding calendar month,
+      You must request a license from Tencent".'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 45b0bfa2fc9a8a8182c953d67728b4bec2f348fb3629de7e75ceeebbfaa493f0
     establishes:
     - license
   - url: https://huggingface.co/api/models/VAST-AI/TripoSG?expand[]=downloads&expand[]=likes&expand[]=cardData&expand[]=gated&expand[]=lastModified&expand[]=createdAt&expand[]=private&expand[]=disabled&expand[]=siblings
     shows: 'Hugging Face API record: cardData license mit, gated false.'
-    accessed: '2026-12-12'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 2fb6d078c182a4f9e5201ec53335e9c8eb2b66cbde2aefea16014c004ee47fc0
+    content_sha256: 170d4ca105c8f96084f9e599cae3eb400e10e0988bc94887fc82ed938606f715
     establishes:
     - weights
   - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main
-    shows: 'Repository file list: inference_triposg.py, inference_triposg_scribble.py and inference_vae.py; no training
-      script.'
-    accessed: '2026-09-26'
+    shows: 'Repository file list: inference_triposg.py, inference_triposg_scribble.py and inference_vae.py;
+      no training script.'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: b37ba1213cb3eef6341b00502c3c3412ee5ec6421b8f0324e3b744eb6d9b5359
     establishes:
     - code
   - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/README.md
     shows: 'README: "Trained on 2 million meticulously curated Image-SDF pairs"; no dataset release.'
-    accessed: '2026-09-26'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 87024a832f6dc1e81ba3078485b282095fb31941898f81b1c6bfe02d5454288d
     establishes:
     - data
+  - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/NOTICE
+    shows: 'NOTICE: "This software contains code derived from FlashVDM (https://github.com/Tencent/FlashVDM).
+      Notice: Tencent Hunyuan FlashVDM is licensed under the Tencent Hunyuan FlashVDM  Community License
+      Agreement"; the same for HunyuanDiT under "the Tencent Hunyuan Community License Agreement"; RMBG
+      "License: bria-rmbg-1.4".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: b2a2b68a04f338d53fa7676c2033acb5dd165d0ce6324be0fa14894ee0bb0f39
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/scripts/inference_triposg.py
+    shows: '"from triposg.pipelines.pipeline_triposg import TripoSGPipeline"; "snapshot_download(repo_id=\"briaai/RMBG-1.4\",
+      local_dir=rmbg_weights_dir)"; "# init rmbg model for background removal".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 0a7f80a90851cf087ec24f7665605009baf929ea870f9ac11b35c9cac80c8e34
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/scripts/image_process.py
+    shows: load_image keeps a four-channel image's alpha when is_valid_alpha passes, and calls rmbg only
+      under "if alpha is None:" ("# seg from rmbg").
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: d724e7c22b00c4972535a8fd1b5404d263b6407a0cb86b779852e89a0cfa3f42
+    establishes:
+    - license
+  - url: https://huggingface.co/briaai/RMBG-1.4/raw/main/README.md
+    shows: 'Card metadata "license_name: bria-rmbg-1.4"; "RMBG v1.4 is available as a source-available model
+      for non-commercial use."'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 3158f0a9d0505cfa844b636c520ebdb065257e755b82c4cb963490aca2403921
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/VAST-AI/TripoSG-scribble
+    shows: 'Hugging Face API record: "gated":false, cardData license mit.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 1f6c775bd7fb7423ad99e6cddf5d44ddb7c8518495a9a2debdc95188f5d1b8ca
+    establishes:
+    - weights
 adoption:
   level: 1
   reach: <10K

@@ -279,7 +279,8 @@ cap who may use the artifact, or at what scale — not on the license family's r
   it and embedding it in a product.
 - **Bounded community licenses** land in `use_bounded`: the Stability AI Community
   License, the LTX-2 and LTXV licenses, LFM Open, the Moondream Model License 1.0, and the
-  territorially bounded Tencent Hunyuan, Tencent Hunyuan 3D and MiniMax H3 community licenses.
+  territorially bounded Tencent Hunyuan, Tencent Hunyuan 3D, Tencent Hunyuan FlashVDM and MiniMax H3
+  community licenses.
   The FLUX Kommunity License 1.0 (FLUX 3 Image Klein) is one too: a licensee under USD 5M in
   revenue may run the model in production for commercial output. Distributing the model or a
   derivative stays non-commercial, which does not change the 3/2 answer, and unlike the Higgs
