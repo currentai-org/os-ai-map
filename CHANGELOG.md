@@ -84,6 +84,17 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- The maintainer's second round of 2026-12-17 decisions, recorded as rulings R-2026-12-17-t to -v:
+  identity.md now says a hosted service of an equivalent downloadable model is a distribution
+  channel, not a second product, and a newer hosted-only release does not automatically govern a
+  separately assessed downloadable product; media_generation's capability rung 1 takes the approved
+  wording; a removed verification date stays in its hold as historical evidence; and a maintainer
+  runbook documents the branch protection `main` and the bot branches need
+  ([#1262](https://github.com/currentai-org/os-ai-map/pull/1262)).
+- In Image, video, 3D & music generation, the thirteen models on capability rung 1 for having no board
+  entry were reassessed on other comparable evidence. SANA, YuE and TripoSG move from 1 to 2. The other ten
+  keep 1 as their last recorded value, with the axis held until evidence settles it
+  ([#1260](https://github.com/currentai-org/os-ai-map/pull/1260)).
 - Capability `basis` now names the instrument that sets each band for the anchors and mixed
   cases measured on systems. `vllm` is `feature_matrix`: it anchors `inference_code` on breadth,
   and AMD's MLPerf results corroborate it without setting it. `sglang` is `benchmark`, placed at
