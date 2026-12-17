@@ -19,6 +19,9 @@ from build.vocabulary import (axes, country_codes, is_iso_date, language_codes,
 from build.rubrics import dimension_vocabulary
 from build.taxonomy import category_entry, category_statuses
 
+# The holds file, read for the unresolved-capability check; a seam on validate_sources for tests.
+QUEUE = Path(__file__).resolve().parents[1] / "sources" / "verification_queue.yaml"
+
 # Maps each sources/ subdir to its docs/schemas/<name>.schema.json basename.
 _SCHEMA_FOR_DIR = {
     "organizations": "organization",
@@ -300,11 +303,14 @@ def end_of_life_errors(slug: str, eol: object, today: date) -> list[str]:
     return errors
 
 
-def validate_sources(data: dict, *, ledger_path: Path = LEDGER) -> list[str]:
+def validate_sources(data: dict, *, ledger_path: Path = LEDGER,
+                     queue_path: Path = QUEUE) -> list[str]:
     """`ledger_path` is a seam for tests: it lets a test point every resolution-ledger check at
     a temp file instead of the real `sources/resolution_ledger.yaml`, which this function
-    otherwise reads unconditionally."""
+    otherwise reads unconditionally. `queue_path` is the same seam for
+    `sources/verification_queue.yaml`, which the unresolved-capability check reads."""
     errors: list[str] = []
+    held = _load_optional_yaml(queue_path, {}).get("held") or {}
     orgs, cats, prods, scores = (data["organizations"], data["categories"],
                                  data["products"], data["scores"])
     taxonomy = data["taxonomy"]
@@ -738,6 +744,7 @@ def validate_sources(data: dict, *, ledger_path: Path = LEDGER) -> list[str]:
         cap = sc.get("capability", {})
         if cap.get("score") is not None and not cap.get("sources"):
             errors.append(f"score {slug!r}: non-null capability needs >=1 source")
+        errors.extend(unresolved_capability_errors(slug, cap, held.get(slug) or {}))
         errors.extend(language_coverage_errors(slug, prods[slug], cap))
         errors.extend(own_components_errors(slug, cap))
 
@@ -1066,6 +1073,37 @@ def model_family_overlap_warnings(model_families: dict) -> list[str]:
 
 # The key that names one unit of per-language evidence (R-2026-11-01-c), in sort order.
 COVERAGE_KEY = ("language", "task", "component", "split")
+
+
+def unresolved_capability_errors(slug: str, capability: dict, holds: dict) -> list[str]:
+    """A recorded unresolved capability must be held, and must not read as an abstention.
+
+    `capability.status: unresolved` says a person assessed the axis and the evidence supports no
+    band; the payload then shows "unresolved" and leaves the row out of its category's stage. That
+    is only honest while the axis is held in `sources/verification_queue.yaml` with what is
+    missing, so an unresolved capability with no capability hold is refused: it would be a null
+    nobody is working to settle. The schema requires the null score, the reason code and a basis
+    other than `n/a`; this check adds the hold and refuses a `relative_to`, since an unresolved
+    band is placed against no peer. A null with no `status` is an abstention and is not read here.
+    docs/reference/capability.md, "An unresolved band", is normative.
+    """
+    if not isinstance(capability, dict) or "status" not in capability:
+        return []
+    prefix = f"score {slug!r}: capability"
+    errors = []
+    if "capability" not in (holds or {}):
+        errors.append(
+            f"{prefix} is recorded as unresolved, but sources/verification_queue.yaml holds no "
+            f"capability axis for it. Add the hold that says what is missing, or record the band "
+            f"the evidence supports"
+        )
+    if capability.get("relative_to"):
+        errors.append(
+            f"{prefix} is recorded as unresolved, but places itself against "
+            f"{capability['relative_to']!r}. An unresolved band has no peer spacing; move the "
+            f"comparison into the hold"
+        )
+    return errors
 
 
 def language_coverage_errors(slug: str, product: dict, capability: dict) -> list[str]:

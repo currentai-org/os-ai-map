@@ -55,8 +55,12 @@ BASIS = "evaluation_depth"
 
 LADDER = ((6400, 5), (1600, 4), (400, 3), (100, 2), (1, 1))
 
-# Why a set's band does not stand, as a published code and its plain reading. The code is derived
-# from the entries' own statuses (`unresolved_reason`), never written by hand.
+# Why a capability band does not stand, as a published code and its plain reading. The first six
+# are the depth ladder's: derived from a set's entries' own statuses (`unresolved_reason`), never
+# written by hand. The last three are recorded by hand on a score record outside the ladder, as
+# `capability.unresolved_reason`, whose enum in docs/schemas/score.schema.json lists exactly them
+# (tests/test_unresolved_capability.py holds the two together). docs/reference/capability.md,
+# "An unresolved band", is normative.
 UNRESOLVED_REASONS: dict[str, str] = {
     "no_measurement_model": "no approved measurement model for its task family",
     "no_official_split": "official evaluation split size not established",
@@ -64,6 +68,9 @@ UNRESOLVED_REASONS: dict[str, str] = {
     "review_scope_unstated": "human-review scope not established",
     "unit_not_countable": "no measurement model reads its unit",
     "evidence_incomplete": "too few target languages measured for the median to stand",
+    "no_designated_board": "no designated board ranks the task it does",
+    "no_comparable_evidence": "no comparable evidence places it against its peers",
+    "evidence_inconclusive": "the comparable evidence does not settle its band",
 }
 
 
