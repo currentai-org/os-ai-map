@@ -337,7 +337,10 @@ the file back, leaves the carry as it was, and goes on: the summary is written, 
 starts `QUEUE NOT UPDATED this run` with the reason, and the re-dating PR opens with the dates
 and without the queue file. The last step then fails the run, so the sentinel opens with the
 reason. Fix the cause (correct the carry, or carry `main`'s edit over by hand as below) and
-dispatch the workflow; the read is counted then.
+dispatch the workflow; the read is counted then. Dispatch it before the next scheduled
+materialization: a dispatch after that reads the new week, so the failed week is never recorded,
+and a streak whose next counted run starts more than ten days after its last one is not
+consecutive.
 
 **To repair a carry that every run refuses.** If the same reason comes back week after week, the
 carry holds a queue the run cannot build on: for example, it was rolled back by hand and has lost a
