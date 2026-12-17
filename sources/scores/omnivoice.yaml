@@ -106,22 +106,44 @@ capability:
   basis: benchmark
   basis_detail: self-reported Seed-TTS-eval zero-shot WER/CER and speaker similarity
   value: The paper reports zero-shot results on Seed-TTS test-en and test-zh, LibriSpeech-PC, MiniMax-Multilingual-24
-    and FLEURS-Multilingual-102; OmniVoice is not on the Artificial Analysis TTS leaderboard.
+    and FLEURS-Multilingual-102. On MiniMax-Multilingual-24 it averages 2.85 WER and 0.830 speaker similarity,
+    against 10.95 and 0.655 for ElevenLabs Multilingual v2.
   confidence: low
-  note: The broadest language coverage of any open voice-cloning model. It has no arena rating, so it is placed on its
-    own results on the shared Seed-TTS test sets, level with Kokoro.
-  relative_to: kokoro
-  relation: at
-  last_verified: '2026-09-27'
+  note: The broadest language coverage of any open voice-cloning model. Listeners have not rated it, but
+    on a shared 24-language test set it beats ElevenLabs Multilingual v2, which they place mid-table in
+    the Artificial Analysis arena, on both intelligibility and speaker similarity, so it sits with that
+    voice, below ElevenLabs' current models.
+  relative_to: elevenlabs-tts
+  relation: two_below
+  comparison:
+    last_attested: '2026-12-16'
+    sources:
+    - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+      shows: Row 2 is "Eleven v4 Turbo" at an Elo of 1345, "95% interval 1331 to 1359"; row 56 is ElevenLabs'
+        "Multilingual v2" at 1090, "95% interval 1080 to 1100". "There are 20 open weights models out of
+        110 total."
+      accessed: '2026-12-16'
+      http_status: 200
+      content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
+  last_verified: '2026-12-16'
   sources:
   - url: https://arxiv.org/html/2604.00688
-    shows: 'Paper: "We evaluate OmniVoice on four benchmarks"; "A bilingual (Chinese/English) zero-shot benchmark." for
-      Seed-TTS'
-    accessed: '2026-09-27'
+    shows: 'Paper: "We evaluate OmniVoice on four benchmarks"; Table 3, "Evaluation on the MiniMax-Multilingual-24
+      test set", averages "2.850" and "10.950" WER and "0.830" and "0.655" SIM-o for OmniVoice and ElevenLabs;
+      "OmniVoice clearly outperforms leading commercial systems (ElevenLabs Multilingual v2 and MiniMax-Speech)
+      in both average SIM-o and WER".'
+    accessed: '2026-12-16'
     http_status: 200
-    content_sha256: 4e12f086164ef9a758835bead664ae7238df4835106a05f9806da63dc39033e7
+    content_sha256: fd471686a1cfbcb5cedbdea7c3e8e05f2b05d3ce5c3fdb5c01fb771957f6e0f5
   - url: https://huggingface.co/k2-fsa/OmniVoice/raw/main/README.md
-    shows: 'Card: "OmniVoice is a massively multilingual zero-shot text-to-speech (TTS) model supporting over 600 languages."'
-    accessed: '2026-09-27'
+    shows: 'Card: "OmniVoice is a massively multilingual zero-shot text-to-speech (TTS) model supporting
+      over 600 languages."'
+    accessed: '2026-12-16'
     http_status: 200
     content_sha256: b5d645a1874baa96a460a0e3a7d5a262811d682d04ce235878a16d5fed287fd3
+  - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+    shows: The board has no OmniVoice row; row 56 is ElevenLabs' "Multilingual v2", "95% interval 1080 to
+      1100". "There are 20 open weights models out of 110 total."
+    accessed: '2026-12-16'
+    http_status: 200
+    content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006

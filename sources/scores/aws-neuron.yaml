@@ -8,49 +8,52 @@ openness:
     source:
       value: partial
       detail: aws-neuron-sdk is a documentation and issue-tracker repo carrying no Runtime or Compiler source,
-        while the kernel driver, NKI kernel library, vLLM-for-Neuron and NKI samples do ship as source
+        while a kernel driver, a kernel library, vLLM integrations and samples do ship as source
     context:
       runtime:
         value: proprietary
         detail: Neuron Runtime+Compiler not open sourced
       open-glue:
         value: Linux kernel driver
-        detail: GPL-2.0),vLLM-Neuron integration(Apache-2.0,vllm-project org),NKI library,samples(MIT-0
+        detail: GPL-2.0),vLLM-Neuron integration(Apache-2.0,vllm-project org),vLLM Omni Neuron,TorchTitan
+          Neuron(BSD-3-Clause),NKI library,samples(MIT-0
       hardware-lock:
         value: AWS-Inferentia/Trainium-only
   confidence: high
   note: 'AWS Neuron installs and runs on the customer''s own EC2 instances, but the Neuron Runtime and Compiler
-    are not published: AWS''s own open-source catalog lists six public repositories, and neither appears
-    among them. An open kernel driver, kernel library and vLLM integration surround that closed core, rather
+    are not published: AWS''s own open-source catalog excludes both from its list of public repositories.
+    An open kernel driver, kernel library, vLLM integrations and samples surround that closed core, rather
     than the whole SDK being closed.'
-  last_verified: '2026-09-23'
+  last_verified: '2026-12-14'
   raw: license:mixed/proprietary-core;source:partial(aws-neuron-sdk is a documentation and issue-tracker
-    repo carrying no Runtime or Compiler source, while the kernel driver, NKI kernel library, vLLM-for-Neuron
-    and NKI samples do ship as source);runtime:proprietary(Neuron Runtime+Compiler not open sourced);open-glue:Linux
-    kernel driver(GPL-2.0),vLLM-Neuron integration(Apache-2.0,vllm-project org),NKI library,samples(MIT-0);hardware-lock:AWS-Inferentia/Trainium-only
+    repo carrying no Runtime or Compiler source, while a kernel driver, a kernel library, vLLM integrations
+    and samples do ship as source);runtime:proprietary(Neuron Runtime+Compiler not open sourced);open-glue:Linux
+    kernel driver(GPL-2.0),vLLM-Neuron integration(Apache-2.0,vllm-project org),vLLM Omni Neuron,TorchTitan
+    Neuron(BSD-3-Clause),NKI library,samples(MIT-0);hardware-lock:AWS-Inferentia/Trainium-only
   sources:
   - url: https://awsdocs-neuron.readthedocs-hosted.com/en/latest/general/oss/index.html
     shows: AWS Neuron provides open source code and samples for some of its components, libraries, and tools
       under the Apache 2.0 license, and lists the public repositories open to contribution. The URL redirects
-      to /about-neuron/oss/index.html, where the catalog lists exactly six public repositories -- TorchNeuron
-      PyTorch Extension, Neuron Agentic Development, Neuron Explorer CDK, Neuron Kernel Library, vLLM for
-      Neuron, NKI Samples -- and neither the Neuron Runtime nor the Neuron Compiler appears among them.
-    accessed: '2026-09-23'
+      to /about-neuron/oss/index.html, where the catalog lists seven public repositories -- TorchNeuron
+      PyTorch Extension, TorchTitan Neuron, Neuron Agentic Development, Neuron Kernel Library, vLLM for
+      Neuron, vLLM Omni for Neuron, NKI Samples -- and neither the Neuron Runtime nor the Neuron Compiler
+      appears among them.
+    accessed: '2026-12-14'
     establishes:
     - license
     - source
     http_status: 200
-    content_sha256: 2665575807c9796d2b0148d1a110affc7564661f909e62f44ab5ff8fa70d80fa
+    content_sha256: bfaead517080ed9415882a145b7ae0891e4a72f8fc6209736613958334346691
   - url: https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/what-is-neuron.html
     shows: 'Neuron Compiler and Neuron Runtime entries in the ''AWS Neuron Core Components'' list carry
       no ''Open Source'' bullet, unlike the Native PyTorch entry (''Open Source : Released as an open source
       package on GitHub under Apache 2.0'') and the vLLM entry (''Open Source : Source code released under
       the vLLM project organization with source code on GitHub'').'
-    accessed: '2026-09-23'
+    accessed: '2026-12-14'
     establishes:
     - license
     http_status: 200
-    content_sha256: b04ce793b1c474499f58f1950e6d5e424db41efbd02286a9b58113291eaa5652
+    content_sha256: aae9a55c17130becda81916c7fbd6f2c26cb369b4f90ff645036dbea0ac4da3e
   - url: https://github.com/aws-neuron/aws-neuron-sdk
     shows: '"path":"LICENSE-DOCUMENTATION","preferredFileType":"license","tabName":"License" alongside "path":"LICENSE-SAMPLECODE",..."tabName":"MIT-0"
       -- repo carries a generic, GitHub-unclassified license for docs and a separate MIT-0 license for sample
@@ -59,33 +62,33 @@ openness:
       setup and tools -- the "compiler" and "neuron-runtime" directories hold documentation for those components,
       not their source. The repo points readers at the hosted Neuron SDK documentation site and carries
       an open issue tracker.'
-    accessed: '2026-08-11'
+    accessed: '2026-12-14'
     establishes:
     - license
     - source
     http_status: 200
-    content_sha256: 078aca323c5731e013b9f241d89be23809990a687dffbf12177892ed53b84c62
+    content_sha256: e57e27776383954293dce30403845ba04f222fb2ecc7a1ce48f13486c82d3dcc
   - url: https://github.com/aws-neuron/aws-neuron-driver
     shows: '"license":{"spdxId":"GPL-2.0","name":"GNU General Public License v2.0"}'
-    accessed: '2026-08-09'
+    accessed: '2026-12-14'
     establishes:
     - license
     http_status: 200
-    content_sha256: 28e017d3cb07cc812b54af9ff4d91f57a86c119cfea87bc9f514b24f9b293ec6
+    content_sha256: 80868e6812b606cac7be1ea4abec04a5358399e6745d6c39f5e928f54b475e03
   - url: https://raw.githubusercontent.com/aws-neuron/aws-neuron-driver/master/LICENSE
     shows: GNU GENERAL PUBLIC LICENSE Version 2, June 1991
-    accessed: '2026-09-23'
+    accessed: '2026-12-14'
     establishes:
     - license
     http_status: 200
     content_sha256: 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
   - url: https://github.com/vllm-project/vllm-neuron
     shows: '"license":{"spdxId":"Apache-2.0","name":"Apache License 2.0"}'
-    accessed: '2026-08-09'
+    accessed: '2026-12-14'
     establishes:
     - license
     http_status: 200
-    content_sha256: 88a0b7479101f9e12b3c38e88dd3dbbba15c48c7f0fb70359d61bd807e186ff9
+    content_sha256: 72d950c55984cf644b9fc45a32d27c25929bd000593909e7fea2719e327d0f40
 adoption:
   level: 3
   signal_type: reported_traction
