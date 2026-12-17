@@ -522,6 +522,19 @@ that everything is delivered on the first day publication succeeds and is still 
 request the day after, and that the carry empties only once the pull request merges or a proposal
 is definitively rejected.
 
+## The adoption disagreement queue's carry
+
+The weekly adoption reconciliation keeps a third kind of carry, `proposals-carry/adoption-disagreements`,
+holding the persistent disagreement queue (`adoption_disagreements.yaml`) until `main` holds the
+same queue. It is written with the same `build.proposals inspect` and `build.proposals carry`, so
+every write and delete is leased on the head the run read, one bot commit per change, and a refused
+lease fails the run. It has no rolling branch and no review hold of its own: the queue reaches
+`main` in the weekly re-dating pull request, which is a new branch each week and is never rebuilt
+over a review. Edit it by hand the way a bridge carry is edited. What the queue holds and when the
+carry is deleted are in `docs/operations/deploy-evaluation.md`, "The persistent disagreement queue".
+`tests/test_disagreement_queue_days.py` runs the workflow's own steps week after week against a bare
+remote, with a carry write declined and a carry edited mid-run.
+
 ## Adding a kind
 
 A kind needs four things in one pull request: the value in the schema's `kind` enum, a handler in

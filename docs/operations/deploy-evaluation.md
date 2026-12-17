@@ -183,8 +183,9 @@ Once the tables exist on the platform:
 Publishing the tables is the maintainer's half. The repository half runs on its own:
 `.github/workflows/adoption-reconciliation.yml`, Monday 05:00 UTC, builds the reconciliation from
 a live read, dates every adoption axis whose route re-measured the recorded band, and writes the
-disagreements to the run summary as the tier-change queue. It opens one PR per run when a date
-moved, and exits quietly with the queue in the summary when none did. The summary and the PR both
+disagreements to the run summary as the tier-change queue and to the persistent disagreement
+queue (below). It opens one PR per run when a date moved or the persistent queue differs from
+`main`'s, and exits quietly with the queue in the summary when neither did. The summary and the PR both
 list every match the run did not date with its reason, such as a hold, a stored date newer than
 the observation, or a route that does not sum every download channel the record sums.
 
@@ -218,7 +219,7 @@ Expect a scheduled entry to start hours after its cron; GitHub delays them under
 Monday gates on this repo have been observed starting five to six hours late. The job's ordering
 constraint is the Sunday platform sweep, which that delay cannot reach.
 
-Three things to read on a green run, in this order:
+Four things to read on a green run, in this order:
 
 1. **The queue in the run summary.** A week that re-dates nothing and queues sixty products is
    the week the queue matters most, which is why it is written whether or not a PR opens.
@@ -239,6 +240,92 @@ Three things to read on a green run, in this order:
    ([AD-5](../architecture/data-architecture.md#ad-5-agreement-means-route-aware-reconciliation-not-equality)).
    The step is advisory and blocks nothing. A step that shows `failure` crashed or could not read
    its input; that is worth fixing, but it did not gate anything.
+4. **The persistent disagreement queue section** of the summary, and the same lines in the PR
+   body: how many disagreements are open by status, and each one due for a person (below).
+
+### The persistent disagreement queue
+
+The run summary expires and starts empty every week, so it cannot say whether a disagreement is a
+week old or two months old. `build/disagreement_queue.py` keeps every disagreement the run sees in
+`sources/snapshots/adoption_disagreements.yaml` instead, and the next run starts from it.
+
+**The file.** YAML with three keys, schema `docs/schemas/adoption_disagreements.schema.json`.
+`runs` lists each run that updated the queue (its platform run, when that run started, the
+observation snapshot it read, the date of the read). `disagreements` holds one line per
+disagreement: the product, `kind` (`tier_change` on the recorded instrument, `route_disagreement` on
+another), `direction` (`up` or `down`), the recorded level and instrument, the latest measured level,
+instrument, route and figure, `first_seen` and `last_seen`, `runs_seen`, `consecutive_runs`,
+`due_since`, the first and last run that saw it, and `status`. A disagreement is the same one while
+the product, its recorded band and instrument, the route, the route's instrument and the direction
+stay the same; its measured level may move within that direction.
+
+**Which runs count.** Only a read that could date an axis updates the queue: bound to one
+materialization whose run was `SCHEDULED`, succeeded, and is recent. Any other read leaves the file
+as it was, and the summary says why. A second read of the run or snapshot the queue already
+records changes nothing, so dispatching the workflow again counts no week twice.
+`consecutive_runs` counts weeks in a row: a counted run that measured nothing for the product sets
+it to 0 and leaves the entry open, and two counted runs whose materializations started more than
+ten days apart are not consecutive.
+
+**Status.** What each disagreement waits for, under the weekly thresholds in
+`docs/reference/adoption.md`:
+
+| Status | Meaning |
+|---|---|
+| `watching` | a tier change below its threshold: recorded, no work item |
+| `proposal_due` | a higher band on two consecutive weeks: an upgrade for a person to propose and merge |
+| `investigation_due` | a lower band on eight consecutive weeks: a sustained decline for a person to investigate and decide |
+| `coverage_question` | a different instrument from the recorded one: a question about measurement coverage, never evidence of decline |
+| `resolved` | no longer observed; `resolution` says why and `resolved_on` when |
+
+A due status stays until the entry resolves. A disagreement resolves as `measured_band_matched`,
+`recorded_band_changed` (a person re-banded it; a new entry opens if the route still disagrees),
+`superseded` (the route, its instrument or the direction changed; likewise), `product_ended` or
+`no_recorded_band`. A resolved entry stays in the file with its history; nothing is ever deleted
+from it.
+
+**What it never does.** The queue is the only file the step writes. No status opens a pull
+request, re-bands an axis, removes a date or releases a hold: a person acting on a `proposal_due`
+or `investigation_due` entry re-reads the evidence and changes the score in a pull request of
+their own (`docs/workflows/update-product.md`), and the next run resolves the entry as
+`recorded_band_changed`.
+
+**How it is carried.** Every PR that delivers the queue to `main` is a weekly re-dating PR, and
+those are sometimes closed unmerged or merged late, so `main`'s copy can lag. The newest queue is
+therefore kept on the branch `proposals-carry/adoption-disagreements` (one file,
+`adoption_disagreements.yaml`), the same convention as the proposals bridge's carry branches
+(`docs/operations/proposals-bridge.md`):
+
+- The run reads the carry's head with `build.proposals inspect` and starts from the carry's queue
+  when there is one, and from `main`'s copy otherwise.
+- After the summary and before the gates and the PR, it writes the queue to the carry
+  (`build.proposals carry`), leased on the head it read, so a week whose gates or PR fail loses
+  nothing. When `main` already holds exactly this queue it deletes the carry instead, under the same
+  lease, and the next run starts from `main`. A refused lease fails the run, through the sentinel:
+  only this workflow writes the carry, one run at a time.
+- The re-dating PR commits the queue as the run left it. Closing a stale re-dating PR loses
+  nothing, because the next PR carries the newer queue. Two open re-dating PRs both change the file;
+  merge the newer one's copy.
+- These steps run only on `main`; a dispatch on another branch neither reads nor writes the carry.
+
+**To correct an entry by hand,** edit the carry branch and push it, as for a bridge carry. The run
+reads the carry's head before it writes and leases its write on it, so a run in progress when you
+push fails without overwriting you, and the next run starts from your edit. With no carry branch,
+edit the file on `main` in a pull request. `build.disagreement_queue check` checks the schema, one
+open entry per product, a status that follows from the entry, and dates and counts in order. It is
+a step of the `validate` workflow, so of `build.preflight`, and of the weekly run's gates.
+
+```bash
+git fetch origin "+refs/heads/proposals-carry/adoption-disagreements:refs/remotes/origin/proposals-carry/adoption-disagreements"
+git show origin/proposals-carry/adoption-disagreements:adoption_disagreements.yaml > q.yaml
+uv run python -m build.disagreement_queue show --queue q.yaml    # what is open and what is due
+uv run python -m build.disagreement_queue check --queue q.yaml
+```
+
+**The first run.** With neither a carry nor a file on `main`, the first counted run opens one entry
+for every tier change and route disagreement it measures, each seen once, `watching` or
+`coverage_question`, and nothing due: no earlier week was recorded, so none is counted. The
+second counted run is the first that can make a higher band `proposal_due`.
 
 ## Note on the current state
 

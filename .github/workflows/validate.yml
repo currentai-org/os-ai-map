@@ -53,6 +53,14 @@ jobs:
       - name: Verification gates (invariant, digests, producible-pairs)
         run: uv run python -m build.check_verification --verbose
 
+      # The weekly reconciliation's persistent disagreement queue
+      # (sources/snapshots/adoption_disagreements.yaml): its schema and the invariants a schema
+      # cannot state. Passes when no run has delivered the file yet. Its own step rather than part
+      # of build.validate, which the registry serializers import and which would otherwise reach
+      # the reconciliation's modules. See docs/operations/deploy-evaluation.md §5.
+      - name: Persistent disagreement queue
+        run: uv run python -m build.disagreement_queue check
+
       # Capability's own gate. Many bands on this map were placed against a named peer, and
       # until `relative_to` existed that comparison lived in a note where nothing could check
       # it. This requires the recorded relation to agree with the two recorded scores, and a

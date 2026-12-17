@@ -13,6 +13,9 @@ step skips the rest. What a test cannot reach is stood in for, and nothing else:
   clone's history, with `--live` reading the day's readings from `FRESH`.
 - `gh` keeps the pull requests in a JSON file (`GH_STATE`), and fails the subcommands named in
   `GH_FAIL`, the way a refused API call does. A pull request whose branch is gone reads as closed.
+- The weekly adoption reconciliation's read comes from the file `READ` names: `build.adoption_freshness`
+  writes it where the workflow asks and reports nothing else, and its own gates pass.
+  `build.disagreement_queue` runs for real with the clone as its root, its `check` gate included.
 - A pre-receive hook on the bare remote declines a branch while a marker file names it (`block`),
   the way a protected branch does. `RACE_CARRY` makes someone else push to the carry branch just
   before the run writes it, so the run's lease is refused.
@@ -227,7 +230,19 @@ def _uv(argv: list[str]) -> int:
             return 0
         sys.argv = ["snapshot_counters", *args]
         return sc.main()
-    if module in ("build.preflight", "build.check_redate"):
+    if module == "build.adoption_freshness":
+        read = Path(os.environ["READ"]).read_text()
+        Path(args[args.index("--json-out") + 1]).write_text(read)
+        for flag in ("--queue", "--declined"):
+            if flag in args:
+                Path(args[args.index(flag) + 1]).write_text("none\n")
+        print("reconciliation read from", os.environ["READ"])
+        return 0
+    if module == "build.disagreement_queue":
+        from build import disagreement_queue
+        return disagreement_queue.main(args, root=root)
+    if module in ("build.preflight", "build.check_redate", "build.validate", "build.snapshot_source_runs",
+                  "build.check_reconciliation", "build.check_verification", "build.check_adoption"):
         return 0
     if module == "build.check_corpus_diff":
         Path(args[args.index("--sheet") + 1]).write_text("review sheet\n")
@@ -262,7 +277,9 @@ def _gh(argv: list[str]) -> int:
         for label in find(argv[2])["labels"]:
             print(label)
     elif sub == "create":
-        state["prs"].append({"number": state["next"], "head": opt("--head"), "state": "open",
+        head = opt("--head") or subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"],
+                                               capture_output=True, text=True, check=True).stdout.strip()
+        state["prs"].append({"number": state["next"], "head": head, "state": "open",
                              "labels": [opt("--label")] if opt("--label") else []})
         state["next"] += 1
     elif sub == "edit":

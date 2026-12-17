@@ -55,6 +55,7 @@ PLAN: dict[str, tuple[str, str]] = {
     "Validate sources (schema + cross-file invariants)": (RUN, ""),
     "Run tests": (RUN, ""),
     "Verification gates (invariant, digests, producible-pairs)": (RUN, ""),
+    "Persistent disagreement queue": (RUN, ""),
     "Capability gate (recorded comparisons hold)": (RUN, ""),
     "Recipe gate (structure, deferral completeness, discarded evidence)": (RUN, ""),
     "Components gate (a structured mapping matches its raw string)": (RUN, ""),
