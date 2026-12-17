@@ -47860,22 +47860,208 @@
           "org_slug": "alibaba-cloud",
           "org": "Alibaba Cloud",
           "type": "model",
-          "description": "Wan is Alibaba's family of video generation models. Its current release, Wan 3.0, generates clips of up to 30 seconds with sound from text and up to 20 reference assets and supports instruction-based editing, and is served only through Alibaba Cloud Model Studio. The earlier Wan 2.1 and 2.2 releases, from a 1.3B model to a 27B mixture-of-experts at up to 720p, remain downloadable.",
+          "description": "Wan is Alibaba's family of open video generation models. The Wan 2.1 and 2.2 releases, from a 1.3B model to a 27B mixture-of-experts at up to 720p, generate video from text or an image, with variants for first-and-last-frame control, all-in-one editing, speech-driven video and character animation.",
+          "openness": {
+            "score": 3,
+            "class": "open_weights",
+            "components": "weights:open(every Wan 2.1 and 2.2 checkpoint, from the 1.3B and 5B models to the 14B and A14B mixture-of-experts models, downloads from the Hub without a gate, with its umT5 text encoder and VAE);data:described(the Wan 2.2 README describes its curated training images and videos; no training set is released);code:partial(inference code for every task; no training code is published in the Wan repositories, and full and LoRA training come from the third-party DiffSynth-Studio);license:Apache-2.0(the Wan 2.1 and 2.2 code and every Wan-AI checkpoint)",
+            "governing_release": "Wan 2.2",
+            "confidence": "medium",
+            "note": "Alibaba publishes the weights of every Wan 2.1 and Wan 2.2 model under the Apache license, together with inference code. The training data is described but not released and no training code is published, which keeps Wan short of a fully open model.",
+            "last_verified": "2026-12-17",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/Wan-AI/Wan2.2-T2V-A14B?expand[]=downloads&expand[]=likes&expand[]=cardData&expand[]=gated&expand[]=lastModified&expand[]=createdAt&expand[]=siblings&expand[]=private&expand[]=disabled",
+                "shows": "Hugging Face API record for Wan-AI/Wan2.2-T2V-A14B: license apache-2.0, gated false, private false, disabled false; high- and low-noise expert safetensors, the umT5-xxl text encoder and the Wan2.1 VAE.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "06f6072b2e061786241e0e9fad187eba93bb6f60c178c61bdb4ea2c545d903b5",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models?author=Wan-AI&sort=downloads&direction=-1&limit=100",
+                "shows": "Hugging Face listing of the Wan-AI account: 27 public repositories, the Wan 2.1 and 2.2 checkpoints, their Diffusers builds and Wan-Dancer-14B, each tagged license:apache-2.0.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "f8443f6b11f0ddd515186ad79e695f44dce356e7caa718db8a73b209574aba35",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/LICENSE.txt",
+                "shows": "Wan 2.2 LICENSE.txt body: \"Apache License / Version 2.0, January 2004\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.1/main/LICENSE.txt",
+                "shows": "Wan 2.1 LICENSE.txt body: \"Apache License / Version 2.0, January 2004\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/README.md",
+                "shows": "README: \"Wan2.2 is trained on a significantly larger data, with +65.6% more images and +83.2% more videos\", with no dataset linked; the Todo list ticks inference code and checkpoints for each task, and \"DiffSynth-Studio provides comprehensive support for Wan 2.2, including ... LoRA training, full training\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "40222cb3a66cc89aa1cd84589d1fa696806c93c09cf1c4383b3994139202dfa1",
+                "establishes": [
+                  "data",
+                  "code"
+                ]
+              }
+            ],
+            "bucket": "open-ish",
+            "components_parts": [
+              {
+                "key": "weights",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "every Wan 2.1 and 2.2 checkpoint, from the 1.3B and 5B models to the 14B and A14B mixture-of-experts models, downloads from the Hub without a gate, with its umT5 text encoder and VAE"
+                  }
+                ]
+              },
+              {
+                "key": "data",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "described",
+                    "detail": "the Wan 2.2 README describes its curated training images and videos; no training set is released"
+                  }
+                ]
+              },
+              {
+                "key": "code",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "partial",
+                    "detail": "inference code for every task; no training code is published in the Wan repositories, and full and LoRA training come from the third-party DiffSynth-Studio"
+                  }
+                ]
+              },
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "the Wan 2.1 and 2.2 code and every Wan-AI checkpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 4,
+            "reach": "1M-10M",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Adoption is measured as Hugging Face downloads across the Wan 2.1 and 2.2 checkpoints, most of them for the Diffusers-format builds.",
+            "last_verified": "2026-12-13",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models?author=Wan-AI&sort=downloads&direction=-1&limit=100",
+                "shows": "Organization listing sorted by downloads: Wan2.1-T2V-1.3B-Diffusers 264951, Wan2.2-TI2V-5B-Diffusers 159486, Wan2.2-I2V-A14B-Diffusers 143218 in the trailing 30 days.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "203ac94ecc3432957dea1e31962431de7f4df2cd58b41631f6ac48639ed480d4"
+              }
+            ]
+          },
+          "capability": {
+            "score": 2,
+            "basis": "benchmark",
+            "basis_detail": "Artificial Analysis Text to Video Arena, without-audio board; best-placed downloadable release when last listed, Wan 2.2 A14B",
+            "value": "Artificial Analysis Text to Video Arena, without-audio board read 2026-09-26: the downloadable Wan 2.2 A14B 53rd of 86 at an Elo of 1116, in the lower half. On the 2026-12-17 read neither AA-Video-T2V-Silent v2.1 (48 entries) nor AA-Video-I2V-Silent v2.1 (51) lists a Wan 2.1 or 2.2 model.",
+            "confidence": "medium",
+            "relative_to": "minimax-hailuo",
+            "relation": "one_below",
+            "note": "The downloadable Wan 2.2 placed in the lower half of the video arena when the board last listed it, a step below MiniMax H3. The current boards list no Wan 2.1 or 2.2 model, and no newer comparable reading has placed one.",
+            "sources": [
+              {
+                "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+                "shows": "Leaderboard entry \"Wan 2.2 A14B\" (rank 53, Elo 1116.1) on the without-audio board of 86 models.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9"
+              },
+              {
+                "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+                "shows": "Board \"AA-Video-T2V-Silent v2.1\", 48 entries: no \"Wan 2.2\" or \"Wan 2.1\" entry; the Wan family entries are \"Wan 3.0\" (7th) and \"Wan2.7-260612\" (29th), both without open weights.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "0d3d383ec3a46fca093fc9a0bbee74b9914f5cd1914ee696e851547fc9512b47"
+              },
+              {
+                "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+                "shows": "Board \"AA-Video-I2V-Silent v2.1\", 51 entries: no \"Wan 2.2\" or \"Wan 2.1\" entry.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "bcb55dd3cc5184705d02187787ace9c2c30f0ad6fb73ba622c6a21f979b532fc"
+              }
+            ]
+          },
+          "overall_score": 2.8,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.8,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-13",
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-17",
+            "unconfirmed_axes": [
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Preserved at its last defensible placement. On 2026-09-26 the Artificial Analysis text-to-video without-audio board as served that day (content sha256 0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9) showed the downloadable \"Wan 2.2 A14B\" 53rd of 86, in the lower half: the reading behind band 2, one below minimax-hailuo, whose MiniMax H3 sat above the lower half then and does now. That placement was confirmed on this record that day, when its band read the hosted Wan 3.0, which is now the separate product wan-hosted. On 2026-12-17 neither AA-Video-T2V-Silent v2.1 (48 models, content sha256 0d3d383ec3a46fca093fc9a0bbee74b9914f5cd1914ee696e851547fc9512b47) nor AA-Video-I2V-Silent v2.1 (51, content sha256 bcb55dd3cc5184705d02187787ace9c2c30f0ad6fb73ba622c6a21f979b532fc) lists a Wan 2.1 or 2.2 model. A board that stops listing a model has not placed it behind, so the band stands as confirmed then. A current comparable read of a Wan 2.1 or 2.2 model settles it."
+              }
+            ]
+          },
+          "version_note": "Scored on the downloadable Wan 2.1 and 2.2 releases. Alibaba's hosted Wan models, Wan 3.0 among them, are the separate Wan (hosted) entry, split from this one."
+        },
+        {
+          "slug": "wan-hosted",
+          "product": "Wan (hosted)",
+          "org_slug": "alibaba-cloud",
+          "org": "Alibaba Cloud",
+          "type": "model",
+          "description": "Alibaba's hosted Wan video generation models, served through the Alibaba Cloud Model Studio API and the wan.video creative platform. Wan 3.0 generates videos of up to 30 seconds with sound at up to 1080p from text, images, audio, video and documents, and edits existing videos from instructions or references.",
           "openness": {
             "score": 1,
             "class": "closed",
-            "components": "weights:closed(Wan 3.0 is served only through Alibaba Cloud Model Studio; the AlibabaCloud-Official/Wan3.0 repository calls it open-source but holds only a LICENSE and a README, with no weights);data:closed(nothing is published for Wan 3.0);code:closed(no code is published for Wan 3.0);license:Proprietary(Wan 3.0 is available only under Model Studio API terms);prior-release:distributed(Wan 2.2 (and 2.1): all checkpoints downloadable under Apache-2.0, with inference code only and training data described but not released)",
+            "components": "weights:closed(Wan 3.0 is served only through Alibaba Cloud Model Studio and wan.video; the AlibabaCloud-Official/Wan3.0 repository holds only a LICENSE and a README, and the Wan-AI Hugging Face account has no repository for it);data:closed(nothing is published for Wan 3.0);code:closed(no code is published for Wan 3.0);license:Proprietary(Wan 3.0 is available only under Model Studio API terms)",
             "governing_release": "Wan 3.0",
             "confidence": "medium",
-            "note": "Wan 3.0, the current release, can only be used through Alibaba Cloud's API, and no weights have been published for it. The previous generation, Wan 2.2, remains downloadable under Apache 2.0. The open line trails the vendor's closed release. A separate availability attribute that would record that gap is tracked in #727.",
-            "last_verified": "2026-09-26",
+            "note": "Wan 3.0 can only be used through Alibaba Cloud's API and its wan.video platform, and no weights, code or training data have been published for it. Alibaba's downloadable Wan 2.1 and 2.2 models are a separate entry.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://help.aliyun.com/en/model-studio/wan3-video-generation-api-reference",
-                "shows": "Model Studio API reference: \"wan3.0-video-prime\" and \"wan3.0-video\" as API model names, \"Currently in preview\".",
-                "accessed": "2026-09-26",
+                "shows": "Model Studio API reference: \"wan3.0-video-prime\" and \"wan3.0-video\" as the valid model names, called on regional Model Studio endpoints with an API key; \"It can generate videos up to 30 seconds long at a frame rate of 30 fps.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "cf6111402dfe11c3b5a9a33f0c7678e3c869de88c2ee29530866b95862cb8361",
+                "content_sha256": "249140577a2bc8e6ccc91c9f81d1132c61690f61a1341331dc29a2f828e8a07f",
                 "establishes": [
                   "weights",
                   "license"
@@ -47883,10 +48069,10 @@
               },
               {
                 "url": "https://www.alibabacloud.com/blog/wan3-0-30-second-ai-video-generation-from-any-input_603452",
-                "shows": "\"Wan3.0 is the new generation of Alibaba's Wan video generation model family, now available on Alibaba Cloud Model Studio\", with per-second API pricing.",
-                "accessed": "2026-09-26",
+                "shows": "\"Wan3.0 is the new generation of Alibaba's Wan video generation model family, now available on Alibaba Cloud Model Studio\", with API pricing from \"$0.05/second (480P)\" and \"Availability Alibaba Cloud Model Studio\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "cc24a42d0fb3390233fc15008ae7a8b951c9102577d79431a48030d11f7e07eb",
+                "content_sha256": "7fd1bb64e0c8f1bae671e50a8899b5f220d1783edeb16dfb0ea3d05768d3a8ae",
                 "establishes": [
                   "weights",
                   "data",
@@ -47896,7 +48082,7 @@
               {
                 "url": "https://ungh.cc/repos/AlibabaCloud-Official/Wan3.0/files/main",
                 "shows": "File list of AlibabaCloud-Official/Wan3.0: LICENSE and README.md only; no weights or code.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "e6cb44a0350856802be63b889625d6127a7a9e56d6ef9704c08de13f2cde4ac8",
                 "establishes": [
@@ -47906,8 +48092,8 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/AlibabaCloud-Official/Wan3.0/main/README.md",
-                "shows": "README: \"Wan 3.0 is a state-of-the-art AI video generation model powered by Alibaba Cloud\", linking the hosted wan.video site and Model Studio; no download.",
-                "accessed": "2026-09-26",
+                "shows": "README: \"Wan 3.0 is a state-of-the-art AI video generation model powered by Alibaba Cloud\", linking the hosted wan.video site and its Wan Explore gallery; it offers no download.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "9b97703d31d99ebd885b0ad7b44ec3c784404aca48250860410c4107ab94e1fc",
                 "establishes": [
@@ -47916,22 +48102,12 @@
               },
               {
                 "url": "https://huggingface.co/api/models?author=Wan-AI&sort=downloads&direction=-1&limit=100",
-                "shows": "Hugging Face listing of the Wan-AI organization: the Wan 2.1 and 2.2 checkpoints, all public and apache-2.0; no Wan 2.5, 2.6, 2.7 or 3.0 repository.",
-                "accessed": "2026-09-26",
+                "shows": "Hugging Face listing of the Wan-AI account: 27 public repositories, the Wan 2.1 and 2.2 checkpoints, their Diffusers builds and Wan-Dancer-14B; no Wan 2.5, 2.6, 2.7 or 3.0 repository.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "203ac94ecc3432957dea1e31962431de7f4df2cd58b41631f6ac48639ed480d4",
+                "content_sha256": "f8443f6b11f0ddd515186ad79e695f44dce356e7caa718db8a73b209574aba35",
                 "establishes": [
                   "weights"
-                ]
-              },
-              {
-                "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/LICENSE.txt",
-                "shows": "Wan 2.2 LICENSE.txt body: \"Apache License / Version 2.0, January 2004\", covering the prior, still-distributed release.",
-                "accessed": "2026-09-26",
-                "http_status": 200,
-                "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-                "establishes": [
-                  "license"
                 ]
               }
             ],
@@ -47943,7 +48119,7 @@
                 "parts": [
                   {
                     "value": "closed",
-                    "detail": "Wan 3.0 is served only through Alibaba Cloud Model Studio; the AlibabaCloud-Official/Wan3.0 repository calls it open-source but holds only a LICENSE and a README, with no weights"
+                    "detail": "Wan 3.0 is served only through Alibaba Cloud Model Studio and wan.video; the AlibabaCloud-Official/Wan3.0 repository holds only a LICENSE and a README, and the Wan-AI Hugging Face account has no repository for it"
                   }
                 ]
               },
@@ -47976,41 +48152,38 @@
                     "detail": "Wan 3.0 is available only under Model Studio API terms"
                   }
                 ]
-              },
-              {
-                "key": "prior-release",
-                "context": true,
-                "parts": [
-                  {
-                    "value": "distributed",
-                    "detail": "Wan 2.2 (and 2.1): all checkpoints downloadable under Apache-2.0, with inference code only and training data described but not released"
-                  }
-                ]
               }
             ]
           },
           "adoption": {
-            "level": 4,
-            "reach": "1M-10M",
-            "signal_type": "usage_volume",
-            "confidence": "high",
-            "note": "Adoption is measured as Hugging Face downloads across the Wan 2.1 and 2.2 checkpoints, most of them for the Diffusers-format builds.",
-            "last_verified": "2026-12-13",
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Alibaba publishes no user, request or generation count for its hosted Wan models, and a hosted model has no download count. The Hugging Face downloads of the open Wan 2.1 and 2.2 models belong to the separate Wan entry and are not counted here.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
-                "url": "https://huggingface.co/api/models?author=Wan-AI&sort=downloads&direction=-1&limit=100",
-                "shows": "Organization listing sorted by downloads: Wan2.1-T2V-1.3B-Diffusers 264951, Wan2.2-TI2V-5B-Diffusers 159486, Wan2.2-I2V-A14B-Diffusers 143218 in the trailing 30 days.",
-                "accessed": "2026-09-26",
+                "url": "https://www.alibabacloud.com/blog/wan3-0-30-second-ai-video-generation-from-any-input_603452",
+                "shows": "Launch post for Wan 3.0, read for a usage figure: specifications, use cases and per-second API pricing, with no count of users, requests or videos generated.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "203ac94ecc3432957dea1e31962431de7f4df2cd58b41631f6ac48639ed480d4"
+                "content_sha256": "7fd1bb64e0c8f1bae671e50a8899b5f220d1783edeb16dfb0ea3d05768d3a8ae"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/AlibabaCloud-Official/Wan3.0/main/README.md",
+                "shows": "README of the Wan 3.0 repository, read for a usage figure: features and creative modes, with no count of users or generations.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "9b97703d31d99ebd885b0ad7b44ec3c784404aca48250860410c4107ab94e1fc"
               }
             ]
           },
           "capability": {
             "score": 4,
             "basis": "benchmark",
-            "basis_detail": "Artificial Analysis Text to Video Arena, without-audio board (AA-Video-T2V-Silent v2.1); best-placed release, the hosted Wan 3.0",
-            "value": "AA-Video-T2V-Silent v2.1, the without-audio text-to-video board, read 2026-12-17: Wan 3.0 (the current, hosted release) 7th of 48 at an Elo of 1140, above every open-weights entry, the first of which, Hyperflow H3, is 9th. Wan2.7-260612 is 29th. No Wan 2.2 or 2.1 model has an entry; on the 2026-09-26 read the downloadable Wan 2.2 A14B was 53rd of 86.",
+            "basis_detail": "Artificial Analysis Text to Video Arena, without-audio board (AA-Video-T2V-Silent v2.1); best-placed release, Wan 3.0",
+            "value": "AA-Video-T2V-Silent v2.1, the without-audio text-to-video board, read 2026-12-17: Wan 3.0 7th of 48 at an Elo of 1140, above every open-weights entry, the first of which, Hyperflow H3, is 9th. Wan2.7-260612 is 29th. On the image-to-video board, AA-Video-I2V-Silent v2.1, Wan 3.0 is 21st of 51.",
             "confidence": "medium",
             "relative_to": "minimax-hailuo",
             "relation": "one_above",
@@ -48019,43 +48192,42 @@
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"MiniMax H3 (768p)\" is 11th at an Elo of 1127.51, in the upper half, below \"Wan 3.0\" at 7th.",
+                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"MiniMax H3 (768p)\" is 11th at an Elo of 1128, in the upper half, below \"Wan 3.0\" at 7th.",
                   "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
+                  "content_sha256": "0d3d383ec3a46fca093fc9a0bbee74b9914f5cd1914ee696e851547fc9512b47"
                 }
               ]
             },
-            "note": "Wan 3.0 places just outside the top three of the silent video arena and above every model with open weights, one step above MiniMax H3. It is the hosted current release that also governs Wan's openness. The downloadable Wan 2.2 and 2.1 are not ranked on the current boards.",
+            "note": "Wan 3.0 places just outside the top three of the silent video arena and above every model with open weights, a step above MiniMax H3.",
             "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                "shows": "Board \"AA-Video-T2V-Silent v2.1\", 48 entries: \"Wan 3.0\" rank 7 (Elo 1139.55, no open weights); \"Hyperflow H3\" rank 9 (1136.44, open weights at huggingface.co/videorebirth/hyperflow); \"Wan2.7-260612\" rank 29; no \"Wan 2.2\" or \"Wan 2.1\" entry. FAQ: \"Hyperflow H3 currently leads among open weights models on AA-Video-T2V-Silent v2.1 with an Elo score of 1136\".",
+                "shows": "Board \"AA-Video-T2V-Silent v2.1\", 48 entries: \"Wan 3.0\" rank 7 (Elo 1140, no open weights), linked to the Wan model family; \"Hyperflow H3\" rank 9 (1136, open weights at huggingface.co/videorebirth/hyperflow); \"Wan2.7-260612\" rank 29; no entry ranked above Wan 3.0 links open weights.",
                 "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
+                "content_sha256": "0d3d383ec3a46fca093fc9a0bbee74b9914f5cd1914ee696e851547fc9512b47"
               },
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-                "shows": "Board \"AA-Video-I2V-Silent v2.1\", 51 entries: \"Wan 3.0\" rank 21 (Elo 1087.7, no open weights); no \"Wan 2.2\" or \"Wan 2.1\" entry.",
+                "shows": "Board \"AA-Video-I2V-Silent v2.1\", 51 entries: \"Wan 3.0\" rank 21 (Elo 1088, no open weights).",
                 "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431"
+                "content_sha256": "bcb55dd3cc5184705d02187787ace9c2c30f0ad6fb73ba622c6a21f979b532fc"
               }
             ]
           },
-          "overall_score": 4.0,
-          "overall_basis": "adoption_and_capability",
-          "tier": "strong",
-          "maturity": 4.0,
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-26",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-17"
+            "date": "2026-12-17",
+            "basis": "verified"
           },
-          "version_note": "The current release, Wan 3.0, is hosted-only, while Wan 2.2 and 2.1 remain downloadable under Apache 2.0. It scores 1/closed on the current release, and the older open line trails it. A separate availability attribute that would record that gap is tracked in #727."
+          "version_note": "Scored as the hosted service. The downloadable Wan 2.1 and 2.2 models are the separate Wan entry, from which this one was split, and their Hugging Face downloads count there."
         },
         {
           "slug": "hunyuan-video",
@@ -49926,59 +50098,101 @@
           "org_slug": "tencent",
           "org": "Tencent",
           "type": "model",
-          "description": "Hunyuan3D is Tencent's family of image-to-3D models that generate a shape with one diffusion model and paint its texture with a second. Its current release, Hunyuan3D 3.0, is served only through Tencent Cloud and the Hunyuan3D site. The downloadable releases run from Hunyuan3D 2.0 and its mini and multi-view variants to Hunyuan3D 2.1, which adds a physically based material model and releases its training code.",
+          "description": "Hunyuan3D is Tencent's family of open image-to-3D models that generate a shape with one diffusion model and paint its texture with a second. The releases run from Hunyuan3D 2.0 and its mini and multi-view variants to Hunyuan3D 2.1, which adds a physically based material model and releases its training code.",
           "openness": {
-            "score": 1,
-            "class": "closed",
-            "components": "weights:closed(Hunyuan3D 3.0 is offered only through the Tencent Cloud Hunyuan 3D API and the Hunyuan3D site; no 2.5 or 3.x repository exists on Hugging Face);data:closed(nothing is published for Hunyuan3D 3.0);code:closed(no code is published for Hunyuan3D 3.0);license:Proprietary(Hunyuan3D 3.0 is available only under Tencent Cloud service terms);prior-release:distributed(Hunyuan3D 2.1 (and 2.0): downloadable under the Tencent Hunyuan 3D Community License, which excludes the European Union, the United Kingdom and South Korea, with training code published for 2.1)",
-            "governing_release": "Hunyuan3D 3.0",
+            "score": 3,
+            "class": "open_weights",
+            "components": "weights:open(Hunyuan3D 2.0, its mini and multi-view variants, 2.1 and Omni download from the Hub without a gate);data:closed(no training data is released for any Hunyuan3D model);code:open(Hunyuan3D 2.1 publishes its shape and texture training code with the inference code);license:Tencent-Hunyuan-3D-Community-License(the Hunyuan3D 2.0 and 2.1 weights and the Omni card: does not apply in the European Union, the United Kingdom or South Korea)+BSD-3-Clause(the Real-ESRGAN upscaler the Hunyuan3D 2.1 texture pipeline downloads at install)",
+            "governing_release": "Hunyuan3D 2.1",
             "confidence": "medium",
-            "note": "Hunyuan3D 3.0, the current release, can only be used through Tencent Cloud, with no weights published. The previous downloadable release, Hunyuan3D 2.1, carries a regional community license that excludes the European Union, the United Kingdom and South Korea. The open line trails the vendor's closed release. A separate availability attribute that would record that gap is tracked in #727. Capability is read on the downloadable Hunyuan3D 2 models, because the 3D arena does not rank Hunyuan3D 3.0.",
-            "last_verified": "2026-09-26",
+            "note": "Hunyuan3D's weights download freely and Hunyuan3D 2.1 publishes its training code, but Tencent's community license does not apply in the European Union, the United Kingdom or South Korea. A license that leaves out whole territories still allows commercial use everywhere else, so Hunyuan3D sits with the open-weight models rather than the fully open ones.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
-                "url": "https://www.tencent.com/en-us/articles/2202235.html",
-                "shows": "Tencent release: \"models such as Hunyuan 3D 3.0\" offered to \"enterprise users plugged into the Hunyuan 3D Model API via Tencent Cloud\".",
-                "accessed": "2026-09-26",
+                "url": "https://huggingface.co/api/models/tencent/Hunyuan3D-2.1?expand[]=downloads&expand[]=likes&expand[]=cardData&expand[]=gated&expand[]=lastModified&expand[]=createdAt&expand[]=siblings&expand[]=private&expand[]=disabled",
+                "shows": "Hugging Face API record for tencent/Hunyuan3D-2.1: gated false, private false, disabled false, license_name tencent-hunyuan-community; the hunyuan3d-dit-v2-1 shape model and the hunyuan3d-paintpbr-v2-1 texture model.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "db431c0bd8bf5e533e08c6bf3d23582ad36b8dd474fb9379bd4988c41c308f0a",
+                "content_sha256": "6c4f30145fc883e3c78c8cc10fbae3aac7cf8cb7c021e66d7741b6f8ecb95518",
                 "establishes": [
                   "weights",
-                  "license",
-                  "data",
-                  "code"
+                  "license"
                 ]
               },
               {
                 "url": "https://huggingface.co/api/models?search=Hunyuan3D&author=tencent&sort=downloads&direction=-1&limit=100",
-                "shows": "Hugging Face listing of tencent Hunyuan3D repositories: 2, 2.1, 2mini, 2mv, Omni, Part and 1; no 2.5 or 3.x repository.",
-                "accessed": "2026-09-26",
+                "shows": "Hugging Face listing of tencent Hunyuan3D repositories: Hunyuan3D-2, 2.1, 2mini, 2mv, Part, Omni and 1, all public; no dataset repository and none for Hunyuan3D 2.5 or 3.x.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "964b0acfc90c58f55635b7da3a77d64afe3383da63f8d230839febd79cb9c574",
+                "content_sha256": "742b7eed1dab41162831f0908a961123831171ea6cc2b75ddd8d0e750a9a8a01",
                 "establishes": [
-                  "weights"
+                  "weights",
+                  "data"
                 ]
               },
               {
                 "url": "https://huggingface.co/tencent/Hunyuan3D-2.1/raw/main/LICENSE",
                 "shows": "Hunyuan3D 2.1 license body: \"TENCENT HUNYUAN 3D 2.1 COMMUNITY LICENSE AGREEMENT\"; \"THIS LICENSE AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KOREA\".",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "5bd08f93b2d280bb26ff3eed5d3996fe47a9698b5f7785163928668d7fd578c6",
                 "establishes": [
                   "license"
                 ]
+              },
+              {
+                "url": "https://huggingface.co/tencent/Hunyuan3D-2/raw/main/LICENSE",
+                "shows": "Hunyuan3D 2.0 license body: \"TENCENT HUNYUAN 3D 2.0 COMMUNITY LICENSE AGREEMENT\"; \"THIS LICENSE AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KOREA\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "eca02cc10abaf520d85c3c523aef0b88f36b935b85635f1e34370688e93da3dd",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/tencent/Hunyuan3D-Omni?expand[]=cardData&expand[]=gated&expand[]=siblings&expand[]=private&expand[]=disabled",
+                "shows": "Hugging Face API record for tencent/Hunyuan3D-Omni: license_name tencent-hunyuan-community, extra_gated_eu_disallowed true, with model, condition-encoder and VAE weights.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "57758bc4990911cc1a7a94abb40c71769cf44f2d4d52ac1e8ca4e9149eebec3a",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/main/README.md",
+                "shows": "README: \"For the first time, the system releases full model weights and training code\"; the install steps download \"RealESRGAN_x4plus.pth\" into hy3dpaint/ckpt. No training dataset is linked.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "35479a9741c38cf6ebc7693bb0c58a6fa447659b3b9f1d60ba01e21098d0af20",
+                "establishes": [
+                  "code",
+                  "data",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/xinntao/Real-ESRGAN/master/LICENSE",
+                "shows": "Real-ESRGAN LICENSE body: \"BSD 3-Clause License\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "4a699ec4863d96a91fc265948a0c90033f7e8735d515524dcf3444736406e0c2",
+                "establishes": [
+                  "license"
+                ]
               }
             ],
-            "bucket": "closed",
+            "bucket": "open-ish",
             "components_parts": [
               {
                 "key": "weights",
                 "context": false,
                 "parts": [
                   {
-                    "value": "closed",
-                    "detail": "Hunyuan3D 3.0 is offered only through the Tencent Cloud Hunyuan 3D API and the Hunyuan3D site; no 2.5 or 3.x repository exists on Hugging Face"
+                    "value": "open",
+                    "detail": "Hunyuan3D 2.0, its mini and multi-view variants, 2.1 and Omni download from the Hub without a gate"
                   }
                 ]
               },
@@ -49988,7 +50202,7 @@
                 "parts": [
                   {
                     "value": "closed",
-                    "detail": "nothing is published for Hunyuan3D 3.0"
+                    "detail": "no training data is released for any Hunyuan3D model"
                   }
                 ]
               },
@@ -49997,8 +50211,8 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "closed",
-                    "detail": "no code is published for Hunyuan3D 3.0"
+                    "value": "open",
+                    "detail": "Hunyuan3D 2.1 publishes its shape and texture training code with the inference code"
                   }
                 ]
               },
@@ -50007,18 +50221,12 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "Proprietary",
-                    "detail": "Hunyuan3D 3.0 is available only under Tencent Cloud service terms"
-                  }
-                ]
-              },
-              {
-                "key": "prior-release",
-                "context": true,
-                "parts": [
+                    "value": "Tencent-Hunyuan-3D-Community-License",
+                    "detail": "the Hunyuan3D 2.0 and 2.1 weights and the Omni card: does not apply in the European Union, the United Kingdom or South Korea"
+                  },
                   {
-                    "value": "distributed",
-                    "detail": "Hunyuan3D 2.1 (and 2.0): downloadable under the Tencent Hunyuan 3D Community License, which excludes the European Union, the United Kingdom and South Korea, with training code published for 2.1"
+                    "value": "BSD-3-Clause",
+                    "detail": "the Real-ESRGAN upscaler the Hunyuan3D 2.1 texture pipeline downloads at install"
                   }
                 ]
               }
@@ -50044,8 +50252,8 @@
           "capability": {
             "score": 3,
             "basis": "benchmark",
-            "basis_detail": "3D Arena (Hugging Face), image-to-3D render board; best-placed release with an entry, the downloadable Hunyuan3D-2",
-            "value": "3D Arena image-to-3D render board, read 2026-12-17: Hunyuan3D-2 9th of 25 (score 1289) and Hunyuan3D-2.1 10th (1277), both in the upper half; on the topology board Hunyuan3D-2 is 1st of 23. The hosted current release, Hunyuan3D 3.0, has no entry on either board.",
+            "basis_detail": "3D Arena (Hugging Face), image-to-3D render board; best-placed release, Hunyuan3D-2",
+            "value": "3D Arena image-to-3D render board, read 2026-12-17: Hunyuan3D-2 9th of 25 (score 1289) and Hunyuan3D-2.1 10th (1277), both in the upper half; on the topology board Hunyuan3D-2 is 1st of 23.",
             "confidence": "medium",
             "relative_to": "trellis",
             "relation": "two_below",
@@ -50061,22 +50269,22 @@
                 }
               ]
             },
-            "note": "Hunyuan3D places in the upper half of the image-to-3D arena for rendered quality and leads its separate board for mesh topology. TRELLIS and Meshy rate higher on rendered quality, the arena's main board. Those placements belong to the downloadable Hunyuan3D 2 models; the hosted Hunyuan3D 3.0 is not ranked there.",
+            "note": "Hunyuan3D places in the upper half of the image-to-3D arena for rendered quality and leads its separate board for mesh topology. TRELLIS and Meshy rate higher on rendered quality, the arena's main board.",
             "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                "shows": "Render board, 25 entries: \"Hunyuan3D-2\" rank 9 (score 1289) and \"Hunyuan3D-2.1\" rank 10 (1277), below \"TRELLIS-3DGS\" (1404) and \"Meshy-6\" (1350); no Hunyuan3D 2.5 or 3.0 entry.",
+                "shows": "Render board, 25 entries: \"Hunyuan3D-2\" rank 9 (score 1289) and \"Hunyuan3D-2.1\" rank 10 (1277), below \"TRELLIS-3DGS\" (1404) and \"Meshy-6\" (1350).",
                 "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
               },
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology",
-                "shows": "Topology board, 23 entries: \"Hunyuan3D-2\" rank 1 (score 1365); no Hunyuan3D 2.5 or 3.0 entry.",
+                "shows": "Topology board, 23 entries: \"Hunyuan3D-2\" rank 1 (score 1366).",
                 "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "10d55efeca7e65c257b40d8b9e17dbf69355a61b3e65f8beee6e89e0fc009cc6"
+                "content_sha256": "e4d8e0309738589374fbc5755361bd57c8b13009e5b5f7f4ebf3002534f82d34"
               }
             ]
           },
@@ -50086,11 +50294,166 @@
           "maturity": 3.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-26",
+            "date": "2026-12-13",
             "basis": "verified",
             "latest_axis_confirmation": "2026-12-17"
           },
-          "version_note": "The current release, Hunyuan3D 3.0, is hosted-only, and Hunyuan3D 2.5 was released as a technical report without weights; Hunyuan3D 2.1 remains downloadable under Tencent's regional community license. It scores 1/closed on the current release, and the older open line trails it. A separate availability attribute that would record that gap is tracked in #727."
+          "version_note": "Scored on the downloadable releases; Hunyuan3D 2.5 was published as a technical report without weights. Tencent's hosted 3D generation API is the separate Tencent HY 3D entry, split from this one."
+        },
+        {
+          "slug": "tencent-hy-3d",
+          "product": "Tencent HY 3D",
+          "org_slug": "tencent",
+          "org": "Tencent",
+          "type": "model",
+          "description": "Tencent HY 3D is Tencent Cloud's hosted 3D generation API, built on the Hunyuan3D 3.0 and 3.1 models. It generates textured or untextured meshes from a text prompt, an image, several views or a sketch, with options for physically based materials and low-poly output with automatic topology.",
+          "openness": {
+            "score": 1,
+            "class": "closed",
+            "components": "weights:closed(Hunyuan3D 3.0 and 3.1 are offered only through the Tencent HY 3D API on Tencent Cloud; no Hunyuan3D 2.5 or 3.x repository exists on Hugging Face);data:closed(nothing is published for Hunyuan3D 3.0 or 3.1);code:closed(no code is published for Hunyuan3D 3.0 or 3.1);license:Proprietary(available only under Tencent Cloud service terms, billed per credit)",
+            "governing_release": "Hunyuan3D 3.1",
+            "confidence": "medium",
+            "note": "Tencent HY 3D's models, Hunyuan3D 3.0 and 3.1, can only be used through Tencent Cloud's paid API, and no weights, code or training data are published for them. Tencent's downloadable Hunyuan3D models are a separate entry.",
+            "last_verified": "2026-12-17",
+            "sources": [
+              {
+                "url": "https://cloud.tencent.com/product/ai3d",
+                "shows": "Tencent Cloud product page for \"腾讯混元生3D（Tencent HY 3D）\": \"为开发者提供专业、高效的3D内容生成API服务\" (a 3D generation API service for developers), sold as credit packs or pay-as-you-go; its FAQ gives the service form as \"提供 API 技术服务\" (an API service).",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "5775b1e06b5ac1fef4d1905720f28d9647e5a657d37e07055fa9de0ff6441f46",
+                "establishes": [
+                  "weights",
+                  "license",
+                  "data",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://cloud.tencent.com/document/api/1804/123447",
+                "shows": "SubmitHunyuanTo3DProJob reference: the Model parameter, \"混元生3D生成模型版本，默认为3.0，可选项：3.0，3.1\" (model version, default 3.0, options 3.0 and 3.1).",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "55ba29d5d732d9b2c838a81c2b5e6610e7babc1d07e1b030fbc534f0d2db9eef",
+                "establishes": [
+                  "weights"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models?search=Hunyuan3D&author=tencent&sort=downloads&direction=-1&limit=100",
+                "shows": "Hugging Face listing of tencent Hunyuan3D repositories: Hunyuan3D-2, 2.1, 2mini, 2mv, Part, Omni and 1; none for Hunyuan3D 2.5 or 3.x.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "742b7eed1dab41162831f0908a961123831171ea6cc2b75ddd8d0e750a9a8a01",
+                "establishes": [
+                  "weights"
+                ]
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "weights",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "closed",
+                    "detail": "Hunyuan3D 3.0 and 3.1 are offered only through the Tencent HY 3D API on Tencent Cloud; no Hunyuan3D 2.5 or 3.x repository exists on Hugging Face"
+                  }
+                ]
+              },
+              {
+                "key": "data",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "closed",
+                    "detail": "nothing is published for Hunyuan3D 3.0 or 3.1"
+                  }
+                ]
+              },
+              {
+                "key": "code",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "closed",
+                    "detail": "no code is published for Hunyuan3D 3.0 or 3.1"
+                  }
+                ]
+              },
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Proprietary",
+                    "detail": "available only under Tencent Cloud service terms, billed per credit"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Tencent publishes no user or generation count for Tencent HY 3D, and a hosted API has no download count. The Hugging Face downloads of the open Hunyuan3D models belong to the separate Hunyuan3D entry and are not counted here.",
+            "last_verified": "2026-12-17",
+            "sources": [
+              {
+                "url": "https://cloud.tencent.com/product/ai3d",
+                "shows": "Product page, read for a usage figure: features, credit-pack pricing and documentation links, with no count of users, customers or models generated.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "5775b1e06b5ac1fef4d1905720f28d9647e5a657d37e07055fa9de0ff6441f46"
+              }
+            ]
+          },
+          "capability": {
+            "score": null,
+            "basis": "n/a",
+            "value": null,
+            "confidence": "low",
+            "note": "Neither 3D Arena board ranks Hunyuan3D 3.0 or 3.1, and no published comparison of either against the models the arena ranks was found, so its capability is unresolved. The arena's placements of the downloadable Hunyuan3D 2 models belong to a separate entry and say nothing about the hosted ones.",
+            "sources": [
+              {
+                "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
+                "shows": "Render board, 25 entries: \"Hunyuan3D-2\" rank 9 and \"Hunyuan3D-2.1\" rank 10, both open source; no Hunyuan3D 2.5, 3.0 or 3.1 entry.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
+              },
+              {
+                "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology",
+                "shows": "Topology board, 23 entries: \"Hunyuan3D-2\" rank 1 and \"Hunyuan3D-2.1\" rank 5; no Hunyuan3D 2.5, 3.0 or 3.1 entry.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "e4d8e0309738589374fbc5755361bd57c8b13009e5b5f7f4ebf3002534f82d34"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-17",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Unresolved. Neither 3D Arena board lists Hunyuan3D 2.5, 3.0 or 3.1: the render board read 2026-12-17 has 25 entries (content sha256 bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b) and the topology board 23 (content sha256 e4d8e0309738589374fbc5755361bd57c8b13009e5b5f7f4ebf3002534f82d34). No published comparison of Hunyuan3D 3.0 or 3.1 against models the arena ranks was found; the Hunyuan3D 2.5 technical report (arXiv 2506.16504) describes a release the API no longer offers, whose Model parameter takes 3.0 or 3.1 (content sha256 55ba29d5d732d9b2c838a81c2b5e6610e7babc1d07e1b030fbc534f0d2db9eef). The downloadable Hunyuan3D 2 placements belong to hunyuan-3d and are not read for this product. Settled by an arena entry for Hunyuan3D 3.0 or 3.1, or a published comparison of either against models the arena ranks."
+              }
+            ]
+          },
+          "version_note": "Scored as the hosted service. Tencent's downloadable Hunyuan3D models are the separate Hunyuan3D entry, from which this one was split, and their Hugging Face downloads count there."
         },
         {
           "slug": "instantmesh",
@@ -240299,6 +240662,7 @@
         "qwen3guard",
         "rtp-llm",
         "wan",
+        "wan-hosted",
         "z-image",
         "zvec"
       ]
@@ -248118,7 +248482,8 @@
         "hunyuan-video",
         "hunyuanvideo-foley",
         "instantmesh",
-        "ncnn"
+        "ncnn",
+        "tencent-hy-3d"
       ]
     },
     "tencent-ai-lab": {
@@ -249527,8 +249892,8 @@
       "google-deepmind": "google"
     }
   },
-  "n_total": 1344,
-  "n_active": 1342,
+  "n_total": 1346,
+  "n_active": 1344,
   "generated": "2026-12-17",
   "version": "0.6.0",
   "released": "2026-11-12",
@@ -249541,8 +249906,8 @@
       "total": 88427,
       "matched": 1746,
       "overlap": 846,
-      "scored": 1344,
-      "scored_outside": 498,
+      "scored": 1346,
+      "scored_outside": 500,
       "uncategorized": 86681
     },
     "top": [
