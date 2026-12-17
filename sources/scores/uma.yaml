@@ -64,11 +64,12 @@ adoption:
   reach: <10K
   signal_type: usage_volume
   confidence: medium
-  banded_quantity: trailing-30-day Hugging Face downloads of facebook/UMA, which count requests for its
-    config.json rather than the checkpoint files the fairchem loader fetches
-  note: Adoption is measured as Hugging Face downloads of the gated facebook/UMA repository. The Hub counts
-    requests for the repository's config file, which the fairchem loader does not fetch, so the figure understates
-    use. The fairchem-core package is not counted, because it also installs FAIR Chemistry's other models.
+  banded_quantity: trailing-30-day Hugging Face downloads of facebook/UMA, an observed lower bound on UMA's use
+    rather than an estimate of it, since the Hub counts requests for config.json rather than the checkpoint
+    files the fairchem loader fetches
+  note: 'Adoption is read from Hugging Face downloads of the gated facebook/UMA repository, 230 over the trailing
+    30 days. That figure is an observed lower bound rather than an estimate of use: the Hub counts requests for the
+    repository''s config file, which the fairchem loader does not fetch, so it understates use.'
   sources:
   - url: https://huggingface.co/api/models/facebook/UMA
     shows: '"downloads":230 in the trailing 30 days; "gated":"manual"; siblings include config.json and
@@ -81,18 +82,6 @@ adoption:
     accessed: '2026-12-16'
     http_status: 200
     content_sha256: 6e984d8bec901547fde8d1cdcf76fc37d105bae55468371ef113ba08a2b9ab57
-  - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/packages/fairchem-core/src/fairchem/core/calculate/pretrained_models.json
-    shows: 'Fifteen pretrained models: six such as "uma-s-1p2p1" with "repo_id": "facebook/UMA", and nine
-      such as "esen-md-direct-all-omol" with "repo_id": "facebook/OMol25", "facebook/OC25" or "facebook/ODAC25".'
-    accessed: '2026-12-16'
-    http_status: 200
-    content_sha256: ada86d66fd97dc436705cc6d7c50ca577c3559d6a460827fbb9a75d092c924e7
-  - url: https://pypi.org/pypi/fairchem-core/json
-    shows: 'summary: "Machine learning models for chemistry and materials science by the FAIR Chemistry
-      team".'
-    accessed: '2026-12-16'
-    http_status: 200
-    content_sha256: a0893472fcc0f684388c1a71520241ab406a9550943d63c990925c0260d7797c
 capability:
   score: 3
   basis: feature_matrix
