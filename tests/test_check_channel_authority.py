@@ -242,6 +242,13 @@ def test_the_prose_leg_holds_at_its_known_count():
     Compose stack, and its note now says the cumulative pull count understates the current pace of
     use, the same admission `langflow` and `n8n` make about the same kind of figure. There is no
     monthly pull channel to relabel it to, so it sits here with them.
+
+    17 -> 18 with uma's adoption re-band: fairchem-core also installs FAIR Chemistry's other
+    models, so its downloads are not UMA's and the package is no longer declared. The band now
+    reads the gated facebook/UMA Hub repository, and its note says the figure understates use:
+    with no library tag the Hub counts config.json requests, which the fairchem loader never
+    makes. The checkpoints have no other count attributable to UMA, so it sits here with
+    tesseract until one exists.
     """
     # Census now lives in tests/goldens/corpus.json; see build/goldens.py.
     findings = under_coverage()
@@ -249,7 +256,7 @@ def test_the_prose_leg_holds_at_its_known_count():
         "faiss", "gvisor", "ktransformers", "langflow", "llm-d",
         "mistral-large", "mistral-rs", "n8n", "ragflow",
         "mcp-registry", "ollama", "perplexica", "promptfoo", "qualcomm-ai-hub-models", "searxng",
-        "tesseract", "uzu",
+        "tesseract", "uma", "uzu",
     }
 
 
