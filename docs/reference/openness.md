@@ -225,7 +225,7 @@ Two things worth knowing about the shape of it:
 - **A full open recipe does not lift a capped license.** `tulu` releases its post-training
   data, code and RLVR recipe under Apache-2.0 and still scores 3, because the license rung
   fires ahead of the data and code rungs. The recipe is credited where it lives —
-  `tulu-3-sft-mixture` is 5/open in `training_synthetic_datasets`, and the same recipe produces
+  `tulu-3-sft-mixture` is 4/open in `training_synthetic_datasets`, and the same recipe produces
   `olmo-3-instruct` at 5/open_source on an open base.
 - **The dataset class vocabulary carries `restricted`** for this reason. It is otherwise the
   only product type with no word between `open` and `gated`, which is how a non-commercial corpus
