@@ -104,7 +104,7 @@ adoption:
     content_sha256: 7b134af53c6d2f8bd948fd000267ba3c53382d2180c5c9e6f869150fbcb69063
 capability:
   score: 5
-  basis: feature_matrix
+  basis: benchmark
   relative_to: vllm
   relation: at
   value: null
@@ -112,9 +112,11 @@ capability:
   note: An independent H100 benchmark on Llama-3.3-70B put SGLang and vLLM within a few percent of each
     other on throughput and latency. vLLM remains the broader-purpose default, while SGLang is the stronger
     choice for shared-prefix workloads.
-  basis_detail: RadixAttention prefix-KV reuse, zero-overhead CPU scheduler, prefill-decode disaggregation,
-    speculative decoding, structured outputs, and broad hardware support (NVIDIA/AMD/Intel/TPU/Ascend),
-    corroborated by a 2026 third-party H100 benchmark against vLLM and TensorRT-LLM.
+  basis_detail: 'Spheron''s single-H100 head-to-head on Llama 3.3 70B Instruct at FP8 (2026): SGLang 1,920
+    output tok/s and 112 ms TTFT at 50 concurrent requests, against vLLM''s 1,850 tok/s and 120 ms on the
+    same hardware and model, which places it at vllm. RadixAttention prefix-KV reuse, a zero-overhead CPU
+    scheduler, prefill-decode disaggregation, speculative decoding and broad hardware support are cited
+    beside it'
   last_verified: '2026-09-29'
   sources:
   - url: https://www.spheron.network/blog/vllm-vs-tensorrt-llm-vs-sglang-benchmarks/
