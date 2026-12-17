@@ -115,7 +115,10 @@ adoption:
 capability:
   score: 5
   basis: benchmark
-  basis_detail: MLPerf
+  basis_detail: 'Spheron''s single-H100 head-to-head on Llama 3.3 70B Instruct at FP8 (2026): TensorRT-LLM
+    2,100 output tok/s and 105 ms TTFT at 50 concurrent requests, ahead of vLLM (1,850 tok/s) and SGLang
+    (1,920 tok/s) at every concurrency level tested on the same hardware and model. NVIDIA''s MLPerf Inference
+    v4.0 results, in which TensorRT-LLM nearly tripled GPT-J throughput on the same H100, corroborate it'
   value: null
   confidence: high
   note: NVIDIA's MLPerf Inference v4.0 recap credits TensorRT-LLM with nearly 3x more throughput on the
@@ -137,8 +140,10 @@ capability:
     http_status: 200
     content_sha256: f7bc63f9e94ee59dbdeb4ea02d0d20df757d49282cb6f7f22826d45f8a79ae3e
   - url: https://www.spheron.network/blog/vllm-vs-tensorrt-llm-vs-sglang-benchmarks/
-    shows: The benchmark guide recommends TensorRT-LLM "if you have a single model in long-term production
-      and throughput is paramount" and lists its engine build at "~28 minutes (engine compilation)"
-    accessed: '2026-09-29'
+    shows: Spheron "ran all three on the same H100 80GB with Llama 3.3 70B Instruct at FP8 precision". Its
+      summary table gives TensorRT-LLM "2,100 tok/s" and "105 ms" against vLLM "1,850 tok/s" and SGLang
+      "1,920 tok/s", the article says "TensorRT-LLM leads at every concurrency level once the engine is
+      compiled", and it lists the engine build at "~28 minutes (engine compilation)".
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 9724bf6f025b33e3bd73f52eebe8f8a36659c1724c58cab63f41097fea537786
+    content_sha256: c41e0395714c8176d5998c1984acc0d46baa5a3fbb78d1ba21e9295ed4340e77

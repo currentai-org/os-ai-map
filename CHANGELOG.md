@@ -84,6 +84,14 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Capability `basis` now names the instrument that sets each band for the anchors and mixed
+  cases measured on systems. `vllm` is `feature_matrix`: it anchors `inference_code` on breadth,
+  and AMD's MLPerf results corroborate it without setting it. `sglang` is `benchmark`, placed at
+  vLLM by a same-hardware head-to-head. `openhands` keeps `benchmark` on SWE-bench Verified, the
+  measure its category places coding agents on, and `tensorrt-llm`, `megatron-lm` and
+  `wildguard` keep their basis with a `basis_detail` that says what sets the band. Mistral
+  Studio's capability axis is held because its peer comparison can no longer be re-read. No
+  score moved ([#1251](https://github.com/currentai-org/os-ai-map/pull/1251)).
 - The maintainer's 2026-12-17 methodology decisions, recorded as six rulings in the log and stated
   in their references: how capability evidence is weighed and
   when a system-level or vendor-reported measurement is a benchmark (`capability.md`); a date whose
