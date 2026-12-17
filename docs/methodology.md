@@ -91,7 +91,7 @@ We recognize that adoption metrics can be gamed or manipulated, and welcome comm
 
 #### Axis 3: Capability
 
-Capability is graded 1–5, and each grade records its basis: a community benchmark where one exists, a structured feature grid where none does, or null where capability is not a meaningful axis for the product type.
+Capability is graded 1–5, and each grade records its basis: the kind of instrument that set the grade, such as a measured benchmark result, a structured feature grid, or the performance of models trained on a dataset, or null where capability is not a meaningful axis for the product type. [The capability reference](reference/capability.md) defines each basis and when it applies.
 
 Capability means different things for a model, a tool, and a dataset, so capability grades are comparable *within* a category and not across categories. Benchmark evidence is drawn from Artificial Analysis (its Intelligence Index), LMArena / Chatbot Arena, Epoch AI (including FrontierMath, GPQA Diamond, and SWE-bench), Scale's SEAL leaderboards, Vals AI, LLM-Stats, and the EleutherAI evaluation-harness lineage behind the Open LLM Leaderboard. For specialized categories we use domain benchmarks (for example ANN-Benchmarks and Qdrant's published figures for vector databases, and SWE-bench aggregators for coding agents), and in some cases we return to the original arXiv papers for methodology and reported results.
 

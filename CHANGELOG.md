@@ -84,9 +84,11 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
-- Capability `basis: benchmark` now means an empirical result measured on a workload, whoever
-  reported it: a vendor's own published benchmark qualifies, a spec-sheet figure does not, and
-  independence is assessed separately. Six records were relabeled to match; no score moved
+- Capability `basis` now names the instrument that set the band, not the strongest evidence
+  cited, and `benchmark` means an empirical result measured on a workload, whoever reported it:
+  a vendor's own published benchmark qualifies, a spec-sheet figure does not, and independence is
+  assessed separately. Six records were relabeled to match; no score moved. The methodology
+  now points to the capability reference for what each basis means
   ([#1245](https://github.com/currentai-org/os-ai-map/pull/1245)).
 - The weekly adoption reconciliation no longer dates a band match below the top band whose route
   sums only some of the download channels the record sums, or a channel the snapshot never
