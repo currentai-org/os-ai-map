@@ -23818,21 +23818,21 @@
           "org_slug": "voyage-ai",
           "org": "Voyage AI",
           "type": "model",
-          "description": "Voyage AI's text embedding line, currently the Voyage 4 series: voyage-4-large, voyage-4, voyage-4-lite and voyage-4-nano. All four share one embedding space, so a corpus embedded with the flagship can be queried with a cheaper sibling. Voyage describes voyage-4-large as the first production embedding model built on a mixture-of-experts architecture. The models are sold through Voyage's own API and natively through the MongoDB Atlas Embedding and Reranking API.",
+          "description": "Voyage Embeddings is Voyage AI's hosted text embedding service, currently the Voyage 4 series: voyage-4-large, voyage-4 and voyage-4-lite. Their vectors share one embedding space, so a corpus embedded with the flagship can be queried with a cheaper sibling. Voyage describes voyage-4-large as the first production embedding model built on a mixture-of-experts architecture. The models are sold through Voyage's own API and natively through the MongoDB Atlas Embedding and Reranking API.",
           "openness": {
-            "score": 3,
-            "class": "open_weights",
-            "components": "weights:open(voyage-4-nano ships model.safetensors on the Hub, ungated and public; voyage-4-large, voyage-4 and voyage-4-lite are API-only and their Hub repos carry tokenizer and config files only);data:closed(training corpus not released or described for any SKU);code:closed(no training pipeline; the nano repo ships a modeling file for inference and the paid tiers ship client SDKs only);license:Apache-2.0(governs voyage-4-nano, the only SKU whose weights are distributed; multi_sku_rule excludes the API-only tiers)",
+            "score": 1,
+            "class": "closed",
+            "components": "weights:closed(voyage-4-large, voyage-4 and voyage-4-lite are served only through the Voyage API and the MongoDB Atlas Embedding and Reranking API; their Hub repositories hold a tokenizer and config, no weight file);data:closed(training corpus not released or described);code:closed(no training or inference implementation; client SDKs only);license:proprietary(hosted API under Voyage AI's Terms of Service, billed per token to an account's API key; the Apache-2.0 tag on the Hub repositories covers their tokenizer and config files, not the models)",
             "confidence": "high",
-            "note": "Of the four Voyage 4 models, only voyage-4-nano ships Apache-2.0 weights on the Hub; voyage-4-large, voyage-4 and voyage-4-lite are API-only, with Hub repositories that hold a tokenizer and config but no weight file. Training data and training code remain undisclosed for every tier, including voyage-4-nano's.",
-            "last_verified": "2026-11-16",
+            "note": "Voyage sells voyage-4-large, voyage-4 and voyage-4-lite only as a hosted service, through its own API and MongoDB Atlas, with no weights, training data or code published. The open-weight voyage-4-nano is a separate entry. The capability result is voyage-4-large's, one of the hosted models scored here.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
-                "url": "https://huggingface.co/api/models/MongoDB/voyage-4-nano",
-                "shows": "The voyage-4-nano Hub record, under the MongoDB organization the voyageai path redirects to, shows \"gated\":false, \"private\":false, \"license:apache-2.0\", and model.safetensors and LICENSE.txt in the file list.",
-                "accessed": "2026-12-11",
+                "url": "https://docs.voyageai.com/docs/embeddings",
+                "shows": "\"Voyage currently provides the following text embedding models\": voyage-4-large, voyage-4 and voyage-4-lite, reached through the voyageai client and an API key. voyage-4-nano is listed apart, under \"Voyage also provides the following open-weight embedding models\", as an \"Open-weight model available on\" Hugging Face. No weight download is offered for the hosted models.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "be0b13cea82e5093ef2d074610d9501c9985c2eb11074757dced1457d102967f",
+                "content_sha256": "b441329ce1cfb242845379059c339e8d9305a4d3742df410a3c72fa387c11fde",
                 "establishes": [
                   "weights",
                   "license"
@@ -23841,36 +23841,55 @@
               {
                 "url": "https://huggingface.co/api/models/MongoDB/voyage-4-large",
                 "shows": "The voyage-4-large Hub record, under the MongoDB organization the voyageai path redirects to, shows \"gated\":false and a file list of .gitattributes, README.md, config.json, merges.txt, tokenizer.json, tokenizer_config.json and vocab.json: tokenizer and config only, no weight file.",
-                "accessed": "2026-12-11",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "9c9337f4369b1cd7ea410fd73085b2b5c3417299673ff400c22ffcfa8f58b74e",
+                "content_sha256": "530d85c0349e1aac880b8b5549d7a1d48b3906cb05e2633e0cd2e2dbd471adef",
                 "establishes": [
                   "weights"
                 ]
               },
               {
-                "url": "https://blog.voyageai.com/2026/01/15/voyage-4/",
-                "shows": "The Voyage 4 announcement describes voyage-4-nano as an \"open-weight model, freely available on\" Hugging Face \"under the Apache 2.0 license\"; it describes no training corpus or training pipeline for any of the four models.",
-                "accessed": "2026-11-16",
+                "url": "https://docs.voyageai.com/docs/pricing",
+                "shows": "Voyage \"model pricing is usage-based, with charges billed to the account linked to the API key used for access\"; the first 200 million tokens for voyage-4-large, voyage-4 and voyage-4-lite \"are free for every account\". No price or tier is listed for voyage-4-nano.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b181fb65c272cba41d271dc8760c5ae89b172217e262ec58d971e465af897e78",
+                "content_sha256": "1e1fcc8a96adbe014b0fb9e9ccb1f24b820703cc6263fb57bca49b00306ad0ee",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://www.voyageai.com/tos",
+                "shows": "Voyage AI Terms of Service: \"The Service is owned and operated by Voyage AI Innovations, Inc.\", and \"In order to use the Service you may be required to create a Service account\". The terms grant no license to the models themselves.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "cb433872129c98049c9aa0c42e5c501471667f6ff67e6e3c03190a119f73bf42",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://blog.voyageai.com/2026/01/15/voyage-4/",
+                "shows": "The Voyage 4 announcement says voyage-4-large, voyage-4 and voyage-4-lite \"are available today via the Voyage API\" and through MongoDB Atlas; it describes no training corpus or training pipeline for any of the models.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "84489b6480ecd0e4269fc59f36aea16a34299fbde1a109b5ee9618a2bac99f76",
                 "establishes": [
                   "weights",
                   "data",
-                  "code",
-                  "license"
+                  "code"
                 ]
               }
             ],
-            "bucket": "open-ish",
+            "bucket": "closed",
             "components_parts": [
               {
                 "key": "weights",
                 "context": false,
                 "parts": [
                   {
-                    "value": "open",
-                    "detail": "voyage-4-nano ships model.safetensors on the Hub, ungated and public; voyage-4-large, voyage-4 and voyage-4-lite are API-only and their Hub repos carry tokenizer and config files only"
+                    "value": "closed",
+                    "detail": "voyage-4-large, voyage-4 and voyage-4-lite are served only through the Voyage API and the MongoDB Atlas Embedding and Reranking API; their Hub repositories hold a tokenizer and config, no weight file"
                   }
                 ]
               },
@@ -23880,7 +23899,7 @@
                 "parts": [
                   {
                     "value": "closed",
-                    "detail": "training corpus not released or described for any SKU"
+                    "detail": "training corpus not released or described"
                   }
                 ]
               },
@@ -23890,7 +23909,7 @@
                 "parts": [
                   {
                     "value": "closed",
-                    "detail": "no training pipeline; the nano repo ships a modeling file for inference and the paid tiers ship client SDKs only"
+                    "detail": "no training or inference implementation; client SDKs only"
                   }
                 ]
               },
@@ -23899,8 +23918,8 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "Apache-2.0",
-                    "detail": "governs voyage-4-nano, the only SKU whose weights are distributed; multi_sku_rule excludes the API-only tiers"
+                    "value": "proprietary",
+                    "detail": "hosted API under Voyage AI's Terms of Service, billed per token to an account's API key; the Apache-2.0 tag on the Hub repositories covers their tokenizer and config files, not the models"
                   }
                 ]
               }
@@ -23909,23 +23928,16 @@
           "adoption": {
             "level": 3,
             "signal_type": "reported_traction",
-            "banded_quantity": "MongoDB Atlas platform reach (tens of thousands of customers), plus 118,355 Hugging Face downloads over the trailing 30 days of voyage-4-nano (MongoDB/voyage-4-nano) — one SKU of four, and the only open one — rather than a usage figure for the line",
+            "banded_quantity": "MongoDB Atlas platform reach (tens of thousands of customers), through which the hosted models are sold natively, rather than a usage figure for the models",
             "confidence": "medium",
-            "note": "Voyage publishes no usage figure for its flagship tiers, which are API-only, and the only Hugging Face download count covers voyage-4-nano alone. Adoption is read instead from native distribution inside MongoDB Atlas, which acquired Voyage AI and now serves these models through its own Embedding and Reranking API.",
+            "note": "Voyage publishes no usage figure for its hosted models. Adoption is read instead from native distribution inside MongoDB Atlas, which acquired Voyage AI and serves these models through its own Embedding and Reranking API. Downloads of the open-weight voyage-4-nano count toward its own entry, not this one.",
             "sources": [
               {
                 "url": "https://www.mongodb.com/company/blog/product-release-announcements/introducing-the-embedding-and-reranking-api-on-mongodb-atlas",
                 "shows": "\"Voyage AI’s models are now natively available on MongoDB Atlas via the new Embedding and Reranking API\"; the platform is \"already trusted by tens of thousands of customers, including over 75% of Fortune 100 companies\". The customer figure is Atlas's, not the models'.",
-                "accessed": "2026-11-16",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "40bee0f8f709a3ba96028e649ef9add65e69015765db680964a2be6d620e60bf"
-              },
-              {
-                "url": "https://huggingface.co/api/models/MongoDB/voyage-4-nano",
-                "shows": "MongoDB/voyage-4-nano, where the voyageai/voyage-4-nano repository now redirects, records 118,355 downloads over the trailing 30 days and 153 likes.",
-                "accessed": "2026-11-16",
-                "http_status": 200,
-                "content_sha256": "e65cfa3fdf995aa753f792999b575f835c522e929d3f6e0111870fbd790e03a9"
+                "content_sha256": "0aec8bccad6d2a4f4ca63719a85d655c290780af600c603f5071e1ceb2c30c3e"
               }
             ]
           },
@@ -23937,7 +23949,7 @@
             "relative_to": "harrier-oss",
             "relation": "one_below",
             "confidence": "medium",
-            "note": "Voyage reports voyage-4-large ahead on RTEB, but RTEB is Voyage's own benchmark, run against publisher-chosen baselines, rather than an independent public leaderboard. Harrier-OSS reports 74.3 on MMTEB v2, a different benchmark, and Voyage's numbers describe the flagship tier, not the open voyage-4-nano checkpoint.",
+            "note": "Voyage reports voyage-4-large ahead on RTEB in its own run, against baselines it chose, rather than on an independent public leaderboard. Harrier-OSS reports 74.3 on MMTEB v2, a different benchmark. The result is the hosted flagship's and says nothing about the separately listed open-weight voyage-4-nano.",
             "last_verified": "2026-11-16",
             "sources": [
               {
@@ -23964,6 +23976,7 @@
           "freshness": {
             "date": "2026-11-16",
             "basis": "partial",
+            "latest_axis_confirmation": "2026-12-17",
             "unconfirmed_axes": [
               "adoption"
             ],
@@ -23971,10 +23984,197 @@
               {
                 "axis": "adoption",
                 "since": "2026-11-16",
-                "reason": "Level 3 rests on reported traction: native distribution through MongoDB Atlas, whose customer figure is Atlas's rather than the models'. The banded_quantity now carries a fresh measurement of the open SKU, MongoDB/voyage-4-nano (where voyageai/voyage-4-nano redirects), at 118,355 downloads over the trailing 30 days, read 2026-11-16; it covers one SKU of four and does not replace the reported-traction instrument. Settles with a usage figure for the Voyage line itself, or a ruling that Atlas distribution supports level 3."
+                "reason": "Level 3 rests on reported traction: native distribution through MongoDB Atlas, whose customer figure is Atlas's rather than the models'. On 2026-12-17 the open-weight voyage-4-nano was split into its own product, voyage-nano, and its Hugging Face downloads (118,355 over the trailing 30 days, read 2026-11-16, which the banded_quantity carried until then) moved with it, so they no longer stand beside the Atlas reach here. The hosted channels, the Voyage API and the Atlas Embedding and Reranking API, publish no usage figure: that is undercoverage, not evidence of low adoption, so the level is kept and the axis stays undated. Settles with a usage figure for the hosted models, or a ruling that Atlas distribution supports level 3."
               }
             ]
-          }
+          },
+          "version_note": "Scored as the hosted service. The open-weight voyage-4-nano, which shares the embedding space, is the separate Voyage 4 Nano entry, split from this one, and its downloads are counted there."
+        },
+        {
+          "slug": "voyage-nano",
+          "product": "Voyage 4 Nano",
+          "org_slug": "voyage-ai",
+          "org": "Voyage AI",
+          "type": "model",
+          "description": "Voyage 4 Nano (voyage-4-nano) is Voyage AI's open-weight text embedding model, a multilingual encoder of about 340 million parameters with a 32,000-token context. Its vectors share one embedding space with the hosted Voyage 4 models, so documents indexed locally can be queried through the Voyage API, or the other way around. Matryoshka training lets it emit 2,048-, 1,024-, 512- or 256-dimensional vectors, and official GGUF builds run it under llama.cpp and Ollama.",
+          "openness": {
+            "score": 3,
+            "class": "open_weights",
+            "components": "weights:open(voyage-4-nano ships model.safetensors on the Hub, ungated and public, with official F16 and Q8_0 GGUF builds in a second repository);data:closed(training corpus not released or described);code:closed(no training pipeline; the repository ships a modeling file for inference only);license:Apache-2.0(governs the checkpoint and both GGUF builds; the NOTICE file records the Qwen3 base it was trained from as Apache-2.0 too)",
+            "confidence": "high",
+            "note": "The voyage-4-nano weights download from Hugging Face under Apache-2.0, with no gate, and the official GGUF builds carry the same license. Voyage describes neither the training data nor the training code. The Qwen3 model it was trained from is also Apache-2.0, so nothing upstream narrows the terms.",
+            "last_verified": "2026-12-17",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/MongoDB/voyage-4-nano",
+                "shows": "The voyage-4-nano Hub record, under the MongoDB organization the voyageai path redirects to, shows \"gated\":false, \"private\":false, \"license:apache-2.0\", and model.safetensors, modeling_qwen3_bidirectional.py and LICENSE.txt in the file list.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "bd4a7c86aa4e45898b11864b76ec38eb253d74eaac60091c4c0f4b69d42f35c7",
+                "establishes": [
+                  "weights",
+                  "code",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/MongoDB/voyage-4-nano-GGUF",
+                "shows": "The GGUF repository record shows \"gated\":false, \"license:apache-2.0\", \"base_model:quantized:voyageai/voyage-4-nano\", and voyage-4-nano-F16.gguf and voyage-4-nano-Q8_0.gguf in the file list.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "cff8ce5f16909254555d2807c602a807992cc0c6ae4c87ec042448858417d02b",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/MongoDB/voyage-4-nano/raw/main/NOTICE.txt",
+                "shows": "The NOTICE file names Qwen 3 as the original work, \"Originally licensed under the Apache License, Version 2.0.\", and says \"The modifications and additional training for the embedding functionality were performed by MongoDB, Inc.\"",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "f30cf8ced2476cbd4ddea495156f33deaf1c2245c5bed0ea46dab895c3aa59d5",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://blog.voyageai.com/2026/01/15/voyage-4/",
+                "shows": "The Voyage 4 announcement calls voyage-4-nano an \"open-weight model, freely available on\" Hugging Face \"under the Apache 2.0 license\"; it describes no training corpus or training pipeline for any of the four models.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "84489b6480ecd0e4269fc59f36aea16a34299fbde1a109b5ee9618a2bac99f76",
+                "establishes": [
+                  "weights",
+                  "data",
+                  "code",
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open-ish",
+            "components_parts": [
+              {
+                "key": "weights",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "voyage-4-nano ships model.safetensors on the Hub, ungated and public, with official F16 and Q8_0 GGUF builds in a second repository"
+                  }
+                ]
+              },
+              {
+                "key": "data",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "closed",
+                    "detail": "training corpus not released or described"
+                  }
+                ]
+              },
+              {
+                "key": "code",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "closed",
+                    "detail": "no training pipeline; the repository ships a modeling file for inference only"
+                  }
+                ]
+              },
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "governs the checkpoint and both GGUF builds; the NOTICE file records the Qwen3 base it was trained from as Apache-2.0 too"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 3,
+            "reach": "100K-1M",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Hugging Face downloads summed across the voyage-4-nano checkpoint and its official GGUF builds, nearly all of them for the checkpoint.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/MongoDB/voyage-4-nano",
+                "shows": "\"downloads\":233008 for MongoDB/voyage-4-nano, the trailing 30-day count the Hub API reports.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "bd4a7c86aa4e45898b11864b76ec38eb253d74eaac60091c4c0f4b69d42f35c7"
+              },
+              {
+                "url": "https://huggingface.co/api/models/MongoDB/voyage-4-nano-GGUF",
+                "shows": "\"downloads\":2011 for MongoDB/voyage-4-nano-GGUF, the trailing 30-day count the Hub API reports.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "cff8ce5f16909254555d2807c602a807992cc0c6ae4c87ec042448858417d02b"
+              }
+            ]
+          },
+          "capability": {
+            "score": null,
+            "basis": "n/a",
+            "value": "Unresolved: no comparable retrieval measurement of voyage-4-nano against models outside Voyage's own line.",
+            "confidence": "low",
+            "note": "No public result sets voyage-4-nano beside other publishers' models. Voyage's RTEB comparison covers only its three hosted models, and its own spreadsheet sets the nano against Voyage models alone, slightly below voyage-4-lite. The MTEB results repository holds a partial run that shares almost no tasks with its peers. The map shows no capability score for now; the hosted flagship's results are not this model's.",
+            "sources": [
+              {
+                "url": "https://blog.voyageai.com/2026/01/15/voyage-4/",
+                "shows": "The evaluation uses \"all 29 datasets in the comprehensive\" RTEB and evaluates voyage-4-large, voyage-4 and voyage-4-lite \"alongside Gemini Embedding 001, Cohere Embed v4, and OpenAI v3 Large\"; voyage-4-nano appears only in the asymmetric charts, retrieving documents embedded with voyage-4-large.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "84489b6480ecd0e4269fc59f36aea16a34299fbde1a109b5ee9618a2bac99f76"
+              },
+              {
+                "url": "https://docs.google.com/spreadsheets/d/1d-06Fh_LqAGBEEIbHN95OxccXcMWYq5uJ0e9LFKaPI8/export?format=csv",
+                "shows": "Voyage's evaluation spreadsheet, linked from the model card, averages NDCG@10 over its own medical, code, web, finance, tech, long-context, conversation and law datasets: voyage-4-nano 76.41%, voyage-3.5-lite 75.15%, voyage-4-lite 77.19%, voyage-4 79.60%. It lists no model from another publisher.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "2b64717ea4a318025623f56cb391405c399e83fdaa0b519d8207621fdadccf3c"
+              },
+              {
+                "url": "https://api.github.com/repos/embeddings-benchmark/results/contents/results/mongodb__voyage-4-nano/29e841f72aa70c2802a92aff8c6eeb23229591b0",
+                "shows": "The MTEB results repository holds one run for mongodb/voyage-4-nano, with 28 task files such as \"MIRACLRetrieval.json\", \"XNLI.json\" and \"WongnaiReviewsClassification.json\"; none of the RTEB tasks in the voyage-4-large run, such as AILACasedocs or FinanceBenchRetrieval, is among them.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "c6b464e9be507f13b4c51501f6661396a49806553f71d9724899e446c82f2412"
+              }
+            ]
+          },
+          "overall_score": 3.0,
+          "overall_basis": "adoption_only",
+          "tier": null,
+          "maturity": 3.0,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-17",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption",
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-17",
+                "reason": "The initial level was set on 2026-12-17 from a hand-read count of Hugging Face downloads of MongoDB/voyage-4-nano and MongoDB/voyage-4-nano-GGUF (235,019 over the trailing 30 days), which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level over both models. That run's re-dating PR dates the axis and releases this hold."
+              },
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Unresolved. When the product was split from voyage-embeddings on 2026-12-17, the band of 4 that record carried stayed with the hosted line, because it rests on voyage-4-large's RTEB result and the hosted flagship is outside this boundary. No comparable measurement of voyage-4-nano was found: Voyage's RTEB comparison covers only its three hosted models; Voyage's evaluation spreadsheet (content sha256 2b64717ea4a318025623f56cb391405c399e83fdaa0b519d8207621fdadccf3c) sets it on Voyage's own domain datasets against Voyage models alone, at 76.41% NDCG@10 beside voyage-4-lite at 77.19%; and the MTEB results repository holds a partial run of 28 tasks that does not include RTEB or the MMTEB v2 suite the category's peers report. The rungs carry no numeric threshold an absolute figure could meet, so the score is null rather than a band the evidence does not support. Settles with an MTEB, MMTEB or RTEB result for voyage-4-nano that sets it beside a peer in this category, or a third-party comparison on a shared instrument."
+              }
+            ]
+          },
+          "version_note": "Scored as the downloadable model alone. The API-only Voyage 4 models are the separate Voyage Embeddings entry, from which this one was split."
         },
         {
           "slug": "voyage-rerank",
@@ -50839,15 +51039,15 @@
           "openness": {
             "score": 3,
             "class": "open_weights",
-            "components": "weights:open(TripoSG and TripoSG-scribble download from Hugging Face without a gate);data:described(the paper and README describe two million curated image-SDF pairs; none are released);code:partial(inference scripts only; no training code);license:MIT(the weights and the root of the repository; the triposg/ code directory also carries the Tencent Hunyuan FlashVDM Community License for code derived from FlashVDM)",
+            "components": "weights:open(TripoSG and TripoSG-scribble download from Hugging Face without a gate);data:described(the paper and README describe two million curated image-SDF pairs; none are released);code:partial(inference scripts only; no training code);license:MIT(the weights and the root of the repository)+Tencent-Hunyuan-FlashVDM-Community-License(triposg/LICENSE, over the triposg/ package of pipelines, transformer and VAE that every inference script imports, code the NOTICE says is derived from FlashVDM; excludes the EU, UK and South Korea, and a licensee above 1 million monthly active users must ask Tencent)+Tencent-Hunyuan-Community-License(the NOTICE says the software contains code derived from HunyuanDiT, which Tencent licenses under this license, without naming the files; it excludes the same three territories);optional-preprocessing:bria-rmbg-1.4(BRIA's RMBG-1.4 background remover, licensed for non-commercial use; the image-to-3D script downloads and loads it on every run but calls it only on an input without a usable alpha channel. An image already cut out with a permissively licensed remover such as BiRefNet (MIT) or rembg (MIT) skips it, and the scribble script does not use it, so it does not govern)",
             "confidence": "high",
-            "note": "The TripoSG weights are MIT-licensed and download freely, though part of the inference code is derived from Tencent's FlashVDM and carries Tencent's regional license. Only inference code is published and the training data is described but not released.",
-            "last_verified": "2026-09-26",
+            "note": "The TripoSG weights are MIT-licensed and download freely, but the inference package they run in is derived from Tencent's FlashVDM and HunyuanDiT and carries Tencent's community license, which does not apply in the EU, the UK or South Korea. The image-to-3D script also loads a background remover licensed for non-commercial use, which an image already cut out with a permissively licensed tool never calls. Only inference code is published and the training data is not released.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/LICENSE",
                 "shows": "Root LICENSE body: \"MIT License / Copyright (c) 2025 VAST-AI-Research and contributors.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "0fc2acd0176b345d3da59f466861ad09b78698de4200739aeaa2ffc9ae7a6842",
                 "establishes": [
@@ -50856,8 +51056,8 @@
               },
               {
                 "url": "https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/triposg/LICENSE",
-                "shows": "triposg/LICENSE body: \"TENCENT HUNYUAN FLASHVDM COMMUNITY LICENSE AGREEMENT\".",
-                "accessed": "2026-09-26",
+                "shows": "triposg/LICENSE body: \"TENCENT HUNYUAN FLASHVDM  COMMUNITY LICENSE AGREEMENT\"; \"THIS LICENSE AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KORE\"; \"\\\"Territory\\\" shall mean the worldwide territory, excluding the territory of the European Union, United Kingdom and South Korea.\"; section 4: \"greater than 1 million monthly active users in the preceding calendar month, You must request a license from Tencent\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "45b0bfa2fc9a8a8182c953d67728b4bec2f348fb3629de7e75ceeebbfaa493f0",
                 "establishes": [
@@ -50867,9 +51067,9 @@
               {
                 "url": "https://huggingface.co/api/models/VAST-AI/TripoSG?expand[]=downloads&expand[]=likes&expand[]=cardData&expand[]=gated&expand[]=lastModified&expand[]=createdAt&expand[]=private&expand[]=disabled&expand[]=siblings",
                 "shows": "Hugging Face API record: cardData license mit, gated false.",
-                "accessed": "2026-12-12",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "2fb6d078c182a4f9e5201ec53335e9c8eb2b66cbde2aefea16014c004ee47fc0",
+                "content_sha256": "170d4ca105c8f96084f9e599cae3eb400e10e0988bc94887fc82ed938606f715",
                 "establishes": [
                   "weights"
                 ]
@@ -50877,7 +51077,7 @@
               {
                 "url": "https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main",
                 "shows": "Repository file list: inference_triposg.py, inference_triposg_scribble.py and inference_vae.py; no training script.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "b37ba1213cb3eef6341b00502c3c3412ee5ec6421b8f0324e3b744eb6d9b5359",
                 "establishes": [
@@ -50887,11 +51087,101 @@
               {
                 "url": "https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/README.md",
                 "shows": "README: \"Trained on 2 million meticulously curated Image-SDF pairs\"; no dataset release.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "87024a832f6dc1e81ba3078485b282095fb31941898f81b1c6bfe02d5454288d",
                 "establishes": [
                   "data"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/NOTICE",
+                "shows": "NOTICE: \"This software contains code derived from FlashVDM (https://github.com/Tencent/FlashVDM). Notice: Tencent Hunyuan FlashVDM is licensed under the Tencent Hunyuan FlashVDM  Community License Agreement\"; the same for HunyuanDiT under \"the Tencent Hunyuan Community License Agreement\"; RMBG \"License: bria-rmbg-1.4\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "b2a2b68a04f338d53fa7676c2033acb5dd165d0ce6324be0fa14894ee0bb0f39",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/scripts/inference_triposg.py",
+                "shows": "\"from triposg.pipelines.pipeline_triposg import TripoSGPipeline\"; \"snapshot_download(repo_id=\\\"briaai/RMBG-1.4\\\", local_dir=rmbg_weights_dir)\"; \"# init rmbg model for background removal\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "0a7f80a90851cf087ec24f7665605009baf929ea870f9ac11b35c9cac80c8e34",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/scripts/image_process.py",
+                "shows": "load_image keeps a four-channel image's alpha when is_valid_alpha passes, and calls rmbg only under \"if alpha is None:\" (\"# seg from rmbg\").",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "d724e7c22b00c4972535a8fd1b5404d263b6407a0cb86b779852e89a0cfa3f42",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/briaai/RMBG-1.4/raw/main/README.md",
+                "shows": "Card metadata \"license_name: bria-rmbg-1.4\"; \"RMBG v1.4 is available as a source-available model for non-commercial use.\"; License: \"The model is released under a Creative Commons license for non-commercial use.\" and \"Commercial use is subject to a commercial agreement with BRIA.\"",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "3158f0a9d0505cfa844b636c520ebdb065257e755b82c4cb963490aca2403921",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/VAST-AI/TripoSG-scribble",
+                "shows": "Hugging Face API record: \"gated\":false, cardData license mit.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "1f6c775bd7fb7423ad99e6cddf5d44ddb7c8518495a9a2debdc95188f5d1b8ca",
+                "establishes": [
+                  "weights"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/ZhengPeng7/BiRefNet/raw/main/README.md",
+                "shows": "BiRefNet card metadata \"license: mit\"; the usage example ends with \"image.putalpha(mask)\", returning the image with its background removed as alpha.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "ceac4a1bb69b807eac5510bff80ff5599f606ef7458bee3b54b68d866e868532",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/ZhengPeng7/BiRefNet/files/main/LICENSE",
+                "shows": "BiRefNet LICENSE body: \"MIT License / Copyright (c) 2024 ZhengPeng\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "92a7089e0915fc32bc40067560b398f1e6a7a5958abd7d04eda393629a5acefb",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/danielgatis/rembg/files/main/LICENSE.txt",
+                "shows": "rembg LICENSE body: \"MIT License / Copyright (c) 2020 Daniel Gatis\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "90a3215072968fd304669c5389f04f1274a587abdd0507d99dead0f5511f8999",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/danielgatis/rembg/files/main/README.md",
+                "shows": "rembg README: \"rembg i path/to/input.png path/to/output.png\" writes the image with its background removed; the models it names include \"birefnet-general\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "31a8c8f5f32358ce30c5c8db8f332f9e24d1cb21967a6b619de26da18f6c4646",
+                "establishes": [
+                  "license"
                 ]
               }
             ],
@@ -50933,7 +51223,25 @@
                 "parts": [
                   {
                     "value": "MIT",
-                    "detail": "the weights and the root of the repository; the triposg/ code directory also carries the Tencent Hunyuan FlashVDM Community License for code derived from FlashVDM"
+                    "detail": "the weights and the root of the repository"
+                  },
+                  {
+                    "value": "Tencent-Hunyuan-FlashVDM-Community-License",
+                    "detail": "triposg/LICENSE, over the triposg/ package of pipelines, transformer and VAE that every inference script imports, code the NOTICE says is derived from FlashVDM; excludes the EU, UK and South Korea, and a licensee above 1 million monthly active users must ask Tencent"
+                  },
+                  {
+                    "value": "Tencent-Hunyuan-Community-License",
+                    "detail": "the NOTICE says the software contains code derived from HunyuanDiT, which Tencent licenses under this license, without naming the files; it excludes the same three territories"
+                  }
+                ]
+              },
+              {
+                "key": "optional-preprocessing",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "bria-rmbg-1.4",
+                    "detail": "BRIA's RMBG-1.4 background remover, licensed for non-commercial use; the image-to-3D script downloads and loads it on every run but calls it only on an input without a usable alpha channel. An image already cut out with a permissively licensed remover such as BiRefNet (MIT) or rembg (MIT) skips it, and the scribble script does not use it, so it does not govern"
                   }
                 ]
               }
@@ -51008,7 +51316,7 @@
           "maturity": 1.6,
           "mature": false,
           "freshness": {
-            "date": "2026-09-26",
+            "date": "2026-10-25",
             "basis": "verified",
             "latest_axis_confirmation": "2026-12-17"
           },
@@ -84988,15 +85296,15 @@
           "openness": {
             "score": 5,
             "class": "open",
-            "components": "license:cc-by-sa-4.0(OpenSLR resource page; the GitHub repository has no LICENSE file);access:public(direct .tgz downloads from OpenSLR mirrors);dataset_card:present(OpenSLR page and paper describe contents and alignment)",
+            "components": "license:cc-by-sa-4.0(OpenSLR resource page; the GitHub repository has no LICENSE file. The sources it derives from, the open.bible audio and text editions of Biblica's Open Contemporary Bible in each of the six languages, are each CC BY-SA 4.0);access:public(direct .tgz downloads from OpenSLR mirrors);dataset_card:present(OpenSLR page and paper describe contents and alignment)",
             "confidence": "high",
-            "note": "The six aligned languages download directly from OpenSLR under a share-alike license that allows commercial use. The recordings are a derivative of Biblica's open.bible project rather than new recordings.",
-            "last_verified": "2026-12-14",
+            "note": "The six aligned languages download directly from OpenSLR under a share-alike license that allows commercial use. The recordings and transcripts come from Biblica's open.bible audio and text editions, which carry the same license.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://www.openslr.org/129/",
                 "shows": "License: \"Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)\"; downloads akuapem-twi.tgz, asante-twi.tgz, ewe.tgz, hausa.tgz, lingala.tgz, yoruba.tgz.",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "5aa83fa974cc6414fdf47e4738b019539cc149bb4acdea998e2df9197090c687",
                 "establishes": [
@@ -85008,7 +85316,7 @@
               {
                 "url": "https://raw.githubusercontent.com/masakhane-io/bibleTTS/gh-pages/README.md",
                 "shows": "README links the project website, paper, alignment code and Coqui TTS training; no license stated.",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "75c0d0839ec17e2e9d81d3726f1ced942c982e66a4b40e349b7cc2853b72b765",
                 "establishes": [
@@ -85018,11 +85326,131 @@
               {
                 "url": "https://arxiv.org/abs/2207.03546",
                 "shows": "Abstract: \"a derivative work of Bible recordings made and released by the open.bible project from Biblica\"; \"released under a commercial-friendly CC-BY-SA license\".",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "e4c0c17721d87a5a96a7647a9ade12f824da9fad3544b4a86757bfe49cecdcfe",
                 "establishes": [
                   "documentation",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-open-akuapem-twi-contemporary-bible-audio-edition.md",
+                "shows": "\"Twi: Biblica® Open Akuapem Twi Contemporary Bible™, Audio Edition\"; Rights holder: Davar Audio Bibles; Content types: audio; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "862e1e80778c2a9071a6598c3487c636c8142d2fbaa412bd54ac75ac467a8b84",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-open-akuapem-twi-contemporary-bible-2020.md",
+                "shows": "\"Twi: Biblica® Open Akuapem Twi Contemporary Bible 2020\"; Rights holder: Biblica, Inc.; Content types: text; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "a34ec0b51d0ea6d775db27db94902278cfd5cd80b8459ac797499d607d9927f6",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-open-asante-twi-contemporary-bible-audio-edition.md",
+                "shows": "\"Twi: Biblica® Open Asante Twi Contemporary Bible™, Audio Edition\"; Rights holder: Davar Audio Bibles; Content types: audio; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "b4faf01367289e7e215ca1bb9f7e8b11e851da172787f40ee03756a36809694a",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-open-asante-twi-contemporary-bible-2020.md",
+                "shows": "\"Twi: Biblica® Open Asante Twi Contemporary Bible 2020\"; Rights holder: Biblica, Inc.; Content types: text; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "09e12196851908816b398dfef55a450a74731621d0ded533b52490bf7846b9db",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-se-aɖeke-mebla-biblia-zazã-o-agbenya-la-audio-edition.md",
+                "shows": "\"Ewe: Biblica® Open Ewe Contemporary Scriptures™, Audio Edition\"; Rights holder: Davar Audio Bibles; Content types: audio; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "59d998de1cfa3794254b0566da751db3fcffffbeeba8449da13f3e0771b35282",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-open-ewe-contemporary-scriptures-2020.md",
+                "shows": "\"Éwé: Biblica® Open Ewe Contemporary Scriptures 2020\"; Rights holder: Biblica, Inc.; Content types: text; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "e24f6ef02f9b0c9c8c56cb6426ccd7ae4b24f38cbff72628cf7dd30393377c41",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-open-hausa-contemporary-bible-audio-edition.md",
+                "shows": "\"Hausa: Biblica® Open Hausa Contemporary Bible™, Audio Edition\"; Rights holder: Davar Audio Bibles; Content types: audio; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "95ded4d1f8784dbd30d6308db54256d7042b1d3fe95031bfc0e3823146a65fef",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-open-hausa-contemporary-bible-2020.md",
+                "shows": "\"Hausa: Biblica® Open Hausa Contemporary Bible 2020\"; Rights holder: Biblica, Inc.; Content types: text; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "539d8b5c40c73e1168cb46c4feeb5199ef54e2789aa1c0bcc334c7cb84986cca",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-open-lingala-contemporary-bible-audio-edition.md",
+                "shows": "\"Lingala: Biblica® Open Lingala Contemporary Bible™, Audio Edition\"; Rights holder: Davar Audio Bibles; Content types: audio; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "a6b82c67a54e3854bc8dd6c2f6ba3d5dd6fdd427da1805cd4683b181248fd02f",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-open-lingala-contemporary-bible-2020.md",
+                "shows": "\"Lingala: Biblica® Open Lingala Contemporary Bible 2020\"; Rights holder: Biblica, Inc.; Content types: text; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "bcefa5ce88dee743636c7f31cebcbc03d8fcd9f44b607ff8067379f7f81e97c4",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-open-yoruba-contemporary-bible-audio-edition.md",
+                "shows": "\"Yoruba: Biblica® Open Yoruba Contemporary Bible™, Audio Edition\"; Rights holder: Biblica, Inc.; Content types: audio; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "ef761928121ce23744d46d2a343f3b6ffad6227fc5dbcfd683852a8c74da3b2e",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://open.bible/bibles/biblica-open-yoruba-contemporary-bible-2017.md",
+                "shows": "\"Yoruba: Biblica® Open Yoruba Contemporary Bible 2017\"; Rights holder: Biblica, Inc.; Content types: text; Licenses: \"[CC-BY-SA](http://creativecommons.org/licenses/by-sa/4.0)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "08b86e7fd74bb9aee89a7f693907110ed15d76a69c579a816175442235a1501a",
+                "establishes": [
                   "license"
                 ]
               }
@@ -85035,7 +85463,7 @@
                 "parts": [
                   {
                     "value": "cc-by-sa-4.0",
-                    "detail": "OpenSLR resource page; the GitHub repository has no LICENSE file"
+                    "detail": "OpenSLR resource page; the GitHub repository has no LICENSE file. The sources it derives from, the open.bible audio and text editions of Biblica's Open Contemporary Bible in each of the six languages, are each CC BY-SA 4.0"
                   }
                 ]
               },
@@ -85120,7 +85548,7 @@
           "freshness": {
             "date": "2026-11-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "There is no Hugging Face copy; the data is distributed through OpenSLR resource 129."
         },
@@ -102419,17 +102847,17 @@
           ],
           "description": "DarijaMMLU tests language models on 22,027 multiple-choice questions in Moroccan Darija across 44 subjects. The questions are selected subsets of MMLU and ArabicMMLU, machine-translated into Darija with Claude 3.5 Sonnet and then manually reviewed and adapted, with technical and culturally inappropriate topics left out. MBZUAI-Paris built it as part of the Atlas-Chat evaluation suite.",
           "openness": {
-            "score": 5,
-            "class": "open",
-            "components": "license:mit(card metadata; Licensing Information links MMLU's LICENSE, although part of the questions come from ArabicMMLU, released for noncommercial use);access:public(ungated on the Hub);dataset_card:present(card describes sources, translation model and review)",
+            "score": 2,
+            "class": "restricted",
+            "components": "license:mit(card metadata; the Licensing Information links MMLU's MIT LICENSE. It covers the 7,452 questions translated from MMLU (source value mmlu, 23 subjects))+cc-by-nc-4.0(ArabicMMLU's license on the Hub (its GitHub README gives CC BY-NC-SA 4.0), under which a translation may be shared for non-commercial purposes only. It covers the 14,575 questions translated from ArabicMMLU, two thirds of the rows (source value arabic_mmlu, 21 subjects); the card does not mention it);access:public(ungated on the Hub);dataset_card:present(card describes sources, translation model and review)",
             "confidence": "medium",
-            "note": "The questions download freely and the card states where each one came from and how it was translated. Whether the permissive grant can cover the ArabicMMLU-derived questions is unclear, since the source benchmark forbids commercial use.",
-            "last_verified": "2026-12-15",
+            "note": "The questions download freely, but two thirds of them are Darija translations of ArabicMMLU, whose license lets translations be shared for non-commercial use only. The MIT grant on the card can cover only the questions translated from MMLU, which commercial users can keep by filtering on each row's source field, at the cost of 21 of the 44 subjects.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/MBZUAI-Paris/DarijaMMLU/raw/main/README.md",
                 "shows": "Card metadata \"license: mit\"; Licensing Information: \"[MIT License](https://github.com/hendrycks/test/blob/master/LICENSE)\"; each row has a \"source\" field (MMLU or ArabicMMLU).",
-                "accessed": "2026-12-15",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "a8fc1cad343e5f3bc627875aaa17b4e6df608af5c873ba1a07f9d6bb053e8fd3",
                 "establishes": [
@@ -102440,15 +102868,75 @@
               {
                 "url": "https://huggingface.co/api/datasets/MBZUAI-Paris/DarijaMMLU",
                 "shows": "API JSON: \"gated\": false, \"private\": false.",
-                "accessed": "2026-12-15",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "828bd0a331a6fba0831bd35af36efc0dcc4f200a54796115854c4ff09c3cb196",
+                "content_sha256": "26369f9c109ba30533343b427c51184bb7dbe3056109c6970f4b8cd6bc7b734c",
                 "establishes": [
                   "availability"
                 ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/MBZUAI/ArabicMMLU/raw/main/README.md",
+                "shows": "Card metadata \"license: cc-by-nc-4.0\"; \"Our data comprises 40 tasks and 14,575 multiple-choice questions in Modern Standard Arabic (MSA)\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "898f444b923bd933f1030c76238d0fe008a4667fb21e30a3f7d5cb79af86e939",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/mbzuai-nlp/ArabicMMLU/files/main/README.md",
+                "shows": "ArabicMMLU repository README, License: \"The ArabicMMLU dataset is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "9280990c19279487cd01cfff2bfbee6813e92aafdea1174995e852e9cde7b439",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en",
+                "shows": "CC BY-NC 4.0, Section 1: \"Adapted Material means material ... in which the Licensed Material is translated, altered, arranged, transformed, or otherwise modified\"; Section 2(a)(1): \"produce, reproduce, and Share Adapted Material for NonCommercial purposes only\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "82f2eeac1128ce305c97ce0638c6ab5fd2a6c523ad9247abaf94c3fe52924b28",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://arxiv.org/html/2409.17912",
+                "shows": "Atlas-Chat paper, Appendix C.4: \"From ArabicMMLU, the subjects adopted into DarijaMMLU are: Islamic Studies, Driving Test, Natural Science, History, General Knowledge, Law, Physics, Social Science, Management, Arabic Language, Political Science, Philosophy, Accounting, Computer Science, Geography, Mathematics, Biology, Economics, Arabic Language (General), Arabic Language (Grammar), and Civics.\"",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "eb1879217fcf050587034ac290e0248996f990f2ed480962eb5cb3088978dedb",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://datasets-server.huggingface.co/info?dataset=MBZUAI-Paris/DarijaMMLU",
+                "shows": "num_examples for the dev and test splits of all 44 configurations, 22,027 rows in all; the 21 configurations for the ArabicMMLU subjects (islamic_studies, driving_test, management_ar, philosophy_ar and the rest) hold 14,575 of them.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "0df5a17dc485a9a10f8fc785bb2c0a2f9b8064bae8168af0197db783a6285299",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://datasets-server.huggingface.co/statistics?dataset=MBZUAI-Paris/DarijaMMLU&config=islamic_studies&split=test",
+                "shows": "Column statistics for islamic_studies, test split: source \"frequencies\":{\"arabic_mmlu\":2210}.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "ccf53e77f3604a099ef2933f5fdc582065e9632a96c5ddf0a2004e922b9199a3",
+                "establishes": [
+                  "license"
+                ]
               }
             ],
-            "bucket": "open",
+            "bucket": "closed",
             "components_parts": [
               {
                 "key": "license",
@@ -102456,7 +102944,11 @@
                 "parts": [
                   {
                     "value": "mit",
-                    "detail": "card metadata; Licensing Information links MMLU's LICENSE, although part of the questions come from ArabicMMLU, released for noncommercial use"
+                    "detail": "card metadata; the Licensing Information links MMLU's MIT LICENSE. It covers the 7,452 questions translated from MMLU (source value mmlu, 23 subjects)"
+                  },
+                  {
+                    "value": "cc-by-nc-4.0",
+                    "detail": "ArabicMMLU's license on the Hub (its GitHub README gives CC BY-NC-SA 4.0), under which a translation may be shared for non-commercial purposes only. It covers the 14,575 questions translated from ArabicMMLU, two thirds of the rows (source value arabic_mmlu, 21 subjects); the card does not mention it"
                   }
                 ]
               },
@@ -102575,7 +103067,7 @@
           "freshness": {
             "date": "2026-11-08",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -249289,6 +249781,7 @@
       "country": "US",
       "products": [
         "voyage-embeddings",
+        "voyage-nano",
         "voyage-rerank"
       ]
     },
@@ -249892,8 +250385,8 @@
       "google-deepmind": "google"
     }
   },
-  "n_total": 1346,
-  "n_active": 1344,
+  "n_total": 1347,
+  "n_active": 1345,
   "generated": "2026-12-17",
   "version": "0.6.0",
   "released": "2026-11-12",
@@ -249906,8 +250399,8 @@
       "total": 88427,
       "matched": 1746,
       "overlap": 846,
-      "scored": 1346,
-      "scored_outside": 500,
+      "scored": 1347,
+      "scored_outside": 501,
       "uncategorized": 86681
     },
     "top": [
