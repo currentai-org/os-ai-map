@@ -1,57 +1,66 @@
 product: trellis
 openness:
-  score: 5
-  class: open_source
+  score: 2
+  class: restricted
   components:
     weights:
       value: open
       detail: the TRELLIS image and text models and TRELLIS.2-4B download from Hugging Face without a gate
     data:
       value: open
-      detail: TRELLIS-500K is published as metadata over its public source collections with the toolkits to rebuild
-        it, and the TRELLIS.2 card states that the dataset is publicly released
+      detail: TRELLIS-500K is published as metadata over its public source collections with the toolkits
+        to rebuild it, and the TRELLIS.2 card states that the dataset is publicly released
     code:
       value: open
       detail: both repositories publish full training code (train.py and the trainers)
     license:
     - name: MIT
-      detail: OSI; the models and the majority of the code; a few rendering submodules carry their own licenses
+      detail: OSI; the TRELLIS and TRELLIS.2 models and most of the code
+    - name: NVIDIA-Source-Code-License
+      detail: nvdiffrast, which the GLB export in both repositories imports and both README install commands
+        fetch; non-commercial use only. The gaussian and radiance-field renderers, TRELLIS's own gaussian_render.py
+        and the diffoctreerast and mip-splatting packages its install command fetches, carry Inria's research-only
+        license as well
   confidence: high
-  note: 'TRELLIS publishes everything needed to reproduce it: MIT-licensed weights, the full training code, and
-    the TRELLIS-500K training set with the tools to rebuild it from its public sources. Only a few third-party rendering
-    submodules sit under other licenses.'
-  raw: weights:open(the TRELLIS image and text models and TRELLIS.2-4B download from Hugging Face without a gate);data:open(TRELLIS-500K
-    is published as metadata over its public source collections with the toolkits to rebuild it, and the TRELLIS.2
-    card states that the dataset is publicly released);code:open(both repositories publish full training code (train.py
-    and the trainers));license:MIT(OSI; the models and the majority of the code; a few rendering submodules carry
-    their own licenses)
-  last_verified: '2026-09-26'
+  note: TRELLIS publishes MIT-licensed weights, the full training code, and the TRELLIS-500K training set
+    with the tools to rebuild it. Turning a generation into a textured mesh, the output both versions advertise,
+    runs through NVIDIA's nvdiffrast, which the install commands fetch and whose license permits research
+    and evaluation use only, so the pipeline as published is limited to non-commercial use.
+  raw: weights:open(the TRELLIS image and text models and TRELLIS.2-4B download from Hugging Face without
+    a gate);data:open(TRELLIS-500K is published as metadata over its public source collections with the
+    toolkits to rebuild it, and the TRELLIS.2 card states that the dataset is publicly released);code:open(both
+    repositories publish full training code (train.py and the trainers));license:MIT(OSI; the TRELLIS and
+    TRELLIS.2 models and most of the code)+NVIDIA-Source-Code-License(nvdiffrast, which the GLB export in
+    both repositories imports and both README install commands fetch; non-commercial use only. The gaussian
+    and radiance-field renderers, TRELLIS's own gaussian_render.py and the diffoctreerast and mip-splatting
+    packages its install command fetches, carry Inria's research-only license as well)
+  last_verified: '2026-12-17'
   sources:
   - url: https://ungh.cc/repos/microsoft/TRELLIS/files/main/LICENSE
     shows: 'LICENSE body: "MIT License / Copyright (c) Microsoft Corporation."'
-    accessed: '2026-09-26'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
     establishes:
     - license
   - url: https://ungh.cc/repos/microsoft/TRELLIS.2/files/main/LICENSE
     shows: 'TRELLIS.2 LICENSE body: "MIT License / Copyright (c) Microsoft Corporation."'
-    accessed: '2026-09-26'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb
     establishes:
     - license
   - url: https://huggingface.co/api/models?search=TRELLIS&author=microsoft&sort=downloads&direction=-1&limit=100
     shows: 'Hugging Face listing: the five TRELLIS and TRELLIS.2 checkpoints, license mit, public.'
-    accessed: '2026-09-26'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: ad91779cf489b46757f7bed5631015e566d7b25d09ac5394143efafbbcc4fa9d
+    content_sha256: da55af2910aa149e8c4973e717af52ad3eb6840560e3b11a5fe5f5b75dbc49d6
     establishes:
     - weights
   - url: https://ungh.cc/repos/microsoft/TRELLIS/files/main/README.md
     shows: 'README: "We provide TRELLIS-500K, a large-scale dataset containing 500K 3D assets curated from Objaverse(XL),
       ABO, 3D-FUTURE, HSSD, and Toys4k"; "Release training code"; "The training code is centered around train.py".'
-    accessed: '2026-09-26'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 675a1bab7837d22972a776dec8e2a2eb01f9211bd40b4c57112a8335ccb9ec3e
     establishes:
@@ -60,7 +69,7 @@ openness:
   - url: https://huggingface.co/microsoft/TRELLIS.2-4B/raw/main/README.md
     shows: 'TRELLIS.2 card: "This model is released under the MIT License. The code and dataset are publicly released
       to facilitate reproduction and further research."'
-    accessed: '2026-09-26'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: ab08bd7f555372317d166220dbd2c17c73b5a238d45da018ef301c1e32aec8a8
     establishes:
@@ -69,11 +78,69 @@ openness:
   - url: https://ungh.cc/repos/microsoft/TRELLIS.2/files/main/README.md
     shows: 'TRELLIS.2 README: "We provide the full training codebase, enabling users to train TRELLIS.2 from scratch
       or fine-tune it on custom datasets."'
-    accessed: '2026-09-26'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: adc985d5a71fda0a5cb7287f58b6baa7de8db1568c4483ac210f3447b786552b
     establishes:
     - code
+  - url: https://ungh.cc/repos/microsoft/TRELLIS/files/main/README.md
+    shows: Install command ". ./setup.sh --new-env --basic --xformers --flash-attn --diffoctreerast --spconv
+      --mipgaussian --kaolin --nvdiffrast"; "TRELLIS models and the majority of the code are licensed under
+      the"; "The following submodules may have different licenses".
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 675a1bab7837d22972a776dec8e2a2eb01f9211bd40b4c57112a8335ccb9ec3e
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/microsoft/TRELLIS.2/files/main/README.md
+    shows: Install command ". ./setup.sh --new-env --basic --flash-attn --nvdiffrast --nvdiffrec --cumesh
+      --o-voxel --flexgemm"; nvdiffrast is "Utilized for rendering generated 3D assets. This package is
+      governed by its own".
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: adc985d5a71fda0a5cb7287f58b6baa7de8db1568c4483ac210f3447b786552b
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/microsoft/TRELLIS/files/main/trellis/utils/postprocessing_utils.py
+    shows: 'TRELLIS GLB export: "import nvdiffrast.torch as dr" at the top of the module that defines "def
+      to_glb(".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 34c5b9711cebd2991236c4913e6f653dfe5ffbb8ce31f7464bde334d46785a6e
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/microsoft/TRELLIS.2/files/main/o-voxel/o_voxel/postprocess.py
+    shows: 'TRELLIS.2 GLB export: "import nvdiffrast.torch as dr" at the top of the module that defines
+      "def to_glb(".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: ef51a1ba0f2748ffb4c265b47d382cee956f23c6a52d0f3587e6d8beccb7e54a
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/NVlabs/nvdiffrast/files/main/LICENSE.txt
+    shows: '"Nvidia Source Code License (1-Way Commercial)"; "3.3 Use Limitation. The Work and any derivative
+      works thereof only may be used or intended for use non-commercially."'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: ce20436c2730611757d3c7ed2b4d9bef8315a8a0af0540ff8baa5dce7a94f5da
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/microsoft/TRELLIS/files/main/trellis/renderers/gaussian_render.py
+    shows: 'Header: "Copyright (C) 2023, Inria"; "This software is free for non-commercial, research and
+      evaluation use".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 80f2e7ce8ae64a0f9a08207ceed250657ccf943c803054318f5776a6123dbbc3
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/JeffreyXiang/diffoctreerast/files/master/LICENSE
+    shows: '"This *Software* is a derivative work of the *Original Software*"; "The *Software* may be used
+      "non-commercially", i.e., for research and/or evaluation purposes only."'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: a455ed304a209a3cfa38148b3fe15103a43d397962a89d5108c3175a86373a39
+    establishes:
+    - license
 adoption:
   level: 4
   reach: 1M-10M
