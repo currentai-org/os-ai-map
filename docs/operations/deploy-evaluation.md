@@ -184,7 +184,9 @@ Publishing the tables is the maintainer's half. The repository half runs on its 
 `.github/workflows/adoption-reconciliation.yml`, Monday 05:00 UTC, builds the reconciliation from
 a live read, dates every adoption axis whose route re-measured the recorded band, and writes the
 disagreements to the run summary as the tier-change queue. It opens one PR per run when a date
-moved, and exits quietly with the queue in the summary when none did.
+moved, and exits quietly with the queue in the summary when none did. The summary and the PR both
+list every match the run did not date with its reason, such as a hold, a stored date newer than
+the observation, or a route that does not sum every download channel the record sums.
 
 It runs behind the observations it reads. `observations` sweeps Sunday 03:30 UTC, so the Monday
 slot reads a table the chain recomputed the day before.
@@ -231,10 +233,12 @@ Three things to read on a green run, in this order:
    snapshots the fetcher runs (`build.snapshot_source_runs --rows-only`, which leaves the committed
    receipt alone) and `build.check_reconciliation` judges the same read against them under the
    `data-architecture.md` §4.3 conditions. It lists each dataset's authoritative scheduled fetch,
-   the census by status, and every row a release would be blocked on: `override_required` one per
-   line, `source_unavailable` grouped by reason. The step is advisory and blocks nothing. A step
-   that shows `failure` crashed or could not read its input; that is worth fixing, but it did not
-   gate anything.
+   the census by status, every row a release would be blocked on (`source_unavailable`, grouped
+   by reason), and every row queued for review, one per line. An `override_required` row is
+   reported for review and is never blocking: the gate checks integrity, not agreement
+   ([AD-5](../architecture/data-architecture.md#ad-5-agreement-means-route-aware-reconciliation-not-equality)).
+   The step is advisory and blocks nothing. A step that shows `failure` crashed or could not read
+   its input; that is worth fixing, but it did not gate anything.
 
 ## Note on the current state
 
