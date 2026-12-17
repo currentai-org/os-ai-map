@@ -94,7 +94,8 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   category's stage. LivePortrait, LatentSync, MMAudio, HunyuanVideo-Foley, PixArt, Open-Sora, Stable
   Video Diffusion, CogVideo, ACE-Step and DiffRhythm (capability 1 -> unresolved), Voyage 4 Nano and
   Tencent HY 3D publish that way, their last recorded bands and evidence kept in their holds; no
-  category's stage, gaps or tiers move (R-2026-12-17-w).
+  category's stage, gaps or tiers move (R-2026-12-17-w)
+  ([#1266](https://github.com/currentai-org/os-ai-map/pull/1266)).
 - DarijaMMLU's openness moved from 5/open to 2/restricted: 14,575 of its 22,027 questions are Darija
   translations of ArabicMMLU, whose CC BY-NC license covers translations, so the card's MIT grant reaches
   only the questions translated from MMLU. TripoSG stays 3/open_weights with its Tencent Hunyuan
