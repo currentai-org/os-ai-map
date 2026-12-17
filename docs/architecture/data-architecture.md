@@ -128,6 +128,10 @@ A measured band and a recorded assessment are not automatically comparable. Reco
 
 A disagreement on a non-authoritative fallback is a review signal. A disagreement on a fresh authoritative route without an accepted explanation is queued for a person. It is a legitimate state of the system, not a release failure. The release gate checks integrity, not agreement: it blocks on invalid or missing provenance, a band change no person authorized, an unearned verification date, a hold released without its condition met, lost historical evidence, and a material disagreement that was not recorded (R-2026-12-07-c).
 
+Which test, gate or release-time hand check enforces each of the six is mapped in
+`skills/publish-release/SKILL.md` ("What blocks a release (AD-5)"), and
+`tests/test_release_conditions.py` holds that table to the sentence above.
+
 ### AD-6: Recompute the score corpus completely
 
 At the current scale, deterministic score evaluation is cheap. Every relevant declaration change should recompute the complete published corpus.

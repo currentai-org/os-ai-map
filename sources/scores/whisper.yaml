@@ -60,25 +60,34 @@ openness:
     establishes:
     - code
 adoption:
-  level: 4
-  reach: 1M-10M
+  level: 5
+  reach: '>10M'
   signal_type: usage_volume
   confidence: high
-  note: 'Read from PyPI, the route that leads for a product declaring a package: installs of openai-whisper, the
-    reference implementation. The Hugging Face checkpoints are a second channel, used mostly through transformers,
-    and are not added to this count.'
+  note: Adoption sums installs of openai-whisper, the reference implementation on PyPI, with Hugging Face downloads
+    of all twelve openai/whisper checkpoints, from tiny.en to large-v3-turbo, which are used mostly through
+    transformers. The package fetches its weights from OpenAI's own storage rather than the Hub, so no download is
+    counted on both channels.
+  last_verified: '2026-12-17'
   sources:
   - url: https://pypistats.org/api/packages/openai-whisper/recent
-    shows: '"last_month":5190666 for openai-whisper.'
-    accessed: '2026-09-27'
+    shows: '"last_month":7836106 for openai-whisper.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 155cc2b3c589e52b568b9ec8dff4185b1705015914295c9f06da253ae5995c73
+    content_sha256: 53e6ac68937b9b24019545e1917854843caa5630d34ae8b9be8f126ac8387351
   - url: https://huggingface.co/api/models?author=openai&search=whisper
-    shows: Twelve openai/whisper-* repositories; downloads include openai/whisper-large-v3-turbo 6,477,272 and openai/whisper-large-v3
-      4,600,554 in the trailing 30 days.
-    accessed: '2026-09-27'
+    shows: Twelve openai/whisper-* repositories with trailing-30-day downloads summing to 20,079,068, among them
+      "openai/whisper-small" at "downloads":5485657, "openai/whisper-base" at "downloads":4839155,
+      "openai/whisper-large-v3-turbo" at "downloads":4385520 and "openai/whisper-large-v3" at "downloads":3180592.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: effe45e94c857f78fd4d0176ff8d14b815033ff7923d1b9f5eb372285f4f8daf
+    content_sha256: 0559c60944fe52f8840bbeaa6293ade5e4f23496cf24e3216a15cd3074832db8
+  - url: https://raw.githubusercontent.com/openai/whisper/main/whisper/__init__.py
+    shows: The _MODELS table maps each checkpoint, from "tiny.en" to "turbo", to a URL under
+      "https://openaipublic.azureedge.net/main/whisper/models/".
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 79ecbed714783b6230931a3dba6d5da6d386e2d44f9fc27256e4fc72751e1f62
 capability:
   score: 3
   basis: benchmark
@@ -90,7 +99,6 @@ capability:
     open leaders, Qwen3-ASR among them, transcribe with markedly fewer errors.
   relative_to: qwen-asr
   relation: two_below
-  last_verified: '2026-09-27'
   sources:
   - url: https://huggingface.co/datasets/hf-audio/open-asr-leaderboard-results/resolve/d2c5b384deccdb82834f41aeaffcc618c00efa2f/english_short_latest.csv
     shows: Results CSV rows "openai/whisper-large-v3,5.78" and "openai/whisper-large-v3-turbo,6.3575"; both list

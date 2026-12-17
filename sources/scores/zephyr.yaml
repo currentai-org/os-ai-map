@@ -21,15 +21,28 @@ openness:
         value: open
         detail: zephyr-orpo-141b-A35b-v0.1, a separately released ORPO checkpoint, ships under Apache-2.0;
           this score describes zephyr-7b-beta and does not cover it
+      gemma-variant:
+        value: Gemma-Terms-of-Use
+        detail: 'zephyr-7b-gemma-v0.1, an optional variant on the Gemma 7B base, ships under the Gemma Terms
+          of Use, not MIT: use is bound by the Gemma Prohibited Use Policy, which Google may enforce by
+          restricting usage, and any redistribution must carry those use restrictions as an enforceable
+          term, a copy of the terms and a Notice file; this score describes zephyr-7b-beta and does not
+          cover it'
   confidence: high
   note: 'Genuinely fully open: MIT weights, both DPO training datasets public and MIT-licensed, and end-to-end
     training code (the alignment handbook) under Apache-2.0 that reproduces zephyr-7b-beta. One caveat that
     does not change the class: the upstream UltraChat and UltraFeedback sets were partly generated with
-    OpenAI model outputs, though the released Hugging Face artifacts are themselves open and MIT.'
-  raw: weights:open(MIT;base Mistral-7B Apache-2.0);data:open(UltraChat_200k + UltraFeedback_binarized,
+    OpenAI model outputs, though the released Hugging Face artifacts are themselves open and MIT. The optional
+    zephyr-7b-gemma variant is the exception: it ships under the Gemma Terms of Use, with their use restrictions,
+    and is not needed to use zephyr-7b-beta.'
+  raw: 'weights:open(MIT;base Mistral-7B Apache-2.0);data:open(UltraChat_200k + UltraFeedback_binarized,
     both MIT, ungated);code:open(alignment-handbook DPO recipe, Apache-2.0);license:MIT(OSI);orpo-checkpoint:open(zephyr-orpo-141b-A35b-v0.1,
     a separately released ORPO checkpoint, ships under Apache-2.0; this score describes zephyr-7b-beta and
-    does not cover it)
+    does not cover it);gemma-variant:Gemma-Terms-of-Use(zephyr-7b-gemma-v0.1, an optional variant on the
+    Gemma 7B base, ships under the Gemma Terms of Use, not MIT: use is bound by the Gemma Prohibited Use
+    Policy, which Google may enforce by restricting usage, and any redistribution must carry those use restrictions
+    as an enforceable term, a copy of the terms and a Notice file; this score describes zephyr-7b-beta and
+    does not cover it)'
   last_verified: '2026-09-29'
   sources:
   - url: https://huggingface.co/HuggingFaceH4/zephyr-7b-beta
@@ -64,6 +77,20 @@ openness:
     accessed: '2026-09-29'
     http_status: 200
     content_sha256: 87152050f96d5592fcf94c26321544370594f7eea333788ee47c6b3f7666d689
+  - url: https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1
+    shows: 'The model record for the Gemma variant lists "license:other" with "license_name":"gemma-terms-of-use"
+      and "license_link":"https://ai.google.dev/gemma/terms", so it ships under the Gemma terms rather than MIT.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: ea50aaa92415eab98bd57876b8bceb1db4ac2a81371050db5ce7faaf40aba06c
+  - url: https://ai.google.dev/gemma/terms
+    shows: 'The Gemma Terms of Use bar use "for the restricted uses set forth in the Gemma Prohibited Use Policy",
+      let Google "restrict (remotely or otherwise) usage", and require a redistributor to "include the use restrictions
+      referenced in Section 3.2 as an enforceable provision", give recipients "a copy of this Agreement" and ship a
+      "Notice" text file.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 9296cfd65baa0f25d3f96330942aaab57659a8fe8ad0dbfe776d57a5ddd08069
   - url: https://raw.githubusercontent.com/huggingface/alignment-handbook/main/README.md
     shows: The alignment-handbook README announces "We release all the training code to replicate Zephyr-7b-β"
       and points to the recipe instructions to "Replicate Zephyr-7b-β by following the" recipe; its citation
@@ -94,37 +121,26 @@ adoption:
   reach: 10K-100K
   signal_type: usage_volume
   confidence: high
-  note: Adoption is measured as Hugging Face downloads of the two declared Zephyr models, almost all of
-    it for the 7B flagship; the 141B ORPO variant sees negligible use. The UltraChat and UltraFeedback alignment
-    datasets the product also declares are not added to the model figure.
-  last_verified: '2026-12-13'
-  derived_from:
-    observation_snapshot_id: 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864
-    source_run_id: d9929f4a-cbf7-4005-9283-cdd46be227e2
-    route_id: huggingface_model.downloads_30d
-    measured_level: 2
-    measurement_as_of: '2026-12-13'
+  note: Adoption sums Hugging Face downloads of the line's four released models, zephyr-7b-alpha, zephyr-7b-beta,
+    zephyr-7b-gemma and the 141B ORPO model, almost all of them for zephyr-7b-beta. The supervised fine-tuning
+    checkpoints the 7B models were trained from are left out as training stages rather than releases of the line.
+    The UltraChat and UltraFeedback datasets the product declares are separate artifacts with users of their own,
+    so their downloads are not counted.
   sources:
-  - url: https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-beta
-    shows: 87,178 downloads in the trailing 30 days for HuggingFaceH4/zephyr-7b-beta
-    accessed: '2026-10-07'
+  - url: https://huggingface.co/api/models?author=HuggingFaceH4&search=zephyr
+    shows: Trailing-30-day downloads of "HuggingFaceH4/zephyr-7b-alpha" at "downloads":7067, "HuggingFaceH4/zephyr-7b-beta"
+      at "downloads":51716, "HuggingFaceH4/zephyr-7b-gemma-v0.1" at "downloads":254 and "HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1"
+      at "downloads":408, which sum to 59,445; "HuggingFaceH4/zephyr-7b-gemma-sft-v0.1" at "downloads":213 is the
+      supervised fine-tuning stage and is not counted.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: bfe633b7e71f758600caf129c5b3d9286bef353ecc7068f70d27b88207644fcb
-  - url: https://huggingface.co/api/models/HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1
-    shows: 224 downloads in the trailing 30 days for HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1
-    accessed: '2026-10-07'
+    content_sha256: af83fd394ab92b4cac79330801ca96bb7029358a2f2051444c9eab61f56057a5
+  - url: https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/raw/main/README.md
+    shows: '"Zephyr is a series of language models that are trained to act as helpful assistants. Zephyr 7B Gemma is
+      the third model in the series"; front matter "base_model: HuggingFaceH4/zephyr-7b-gemma-sft-v0.1".'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 22c16429393f7977a3683b8c5ba8995ca1776bafca3d3fafd4692c727d249612
-  - url: https://huggingface.co/api/datasets/HuggingFaceH4/ultrachat_200k
-    shows: 73,327 downloads in the trailing 30 days for HuggingFaceH4/ultrachat_200k
-    accessed: '2026-08-13'
-    http_status: 200
-    content_sha256: 4e919d43fdc08e40082d432ea506c07f839e5a991c46a904a1a7001a3236be1e
-  - url: https://huggingface.co/api/datasets/HuggingFaceH4/ultrafeedback_binarized
-    shows: 16,375 downloads in the trailing 30 days for HuggingFaceH4/ultrafeedback_binarized
-    accessed: '2026-08-13'
-    http_status: 200
-    content_sha256: d881aa403109378f86edb6b91e66d6062204fb84e7a93d8831a47b3da99a5dd6
+    content_sha256: 1fe05ef4a896c5937795d364db23b65107c1cf48fcccee072355a2a275d15e85
 capability:
   score: 2
   basis: benchmark
