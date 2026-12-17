@@ -448,9 +448,23 @@ What it may not do:
 These are curation rules and no gate enforces them; `docs/workflows/refresh-category.md` is where
 a pass applies them.
 
+- **A band moves on evidence in either direction, but automation never lowers one.** A product
+  stays on the map however far its use declines: ADR-004's "never demoted" is about membership,
+  not the band. The band describes current adoption, not the highest it ever reached, so a band a
+  sustained decline has overtaken is corrected. The bar for lowering is much higher than for
+  raising. One lower weekly measurement is recorded and changes nothing. Lowering needs a decline
+  that holds across weeks on the same instrument over the same declared artifacts, and a person who
+  re-reads the evidence makes the change. In the weekly reconciliation, a measurement on a different
+  instrument than the recorded one is a coverage question and never counts as a decline:
+  `stars_fallback` is capped at level 3, so it cannot confirm a usage band of 4 or 5. A person
+  moving a `stars_fallback` band onto a download signal that now exists (below) is a re-read, not a
+  decline. A confirmed factual error is corrected by a person in either direction, with the evidence
+  in the note, and a discontinued product keeps its place and records it in `lifecycle`
+  (R-2026-12-07-a).
 - **A measured signal on an already-declared artifact beats a hand-set band.** The artifact was
   declared, so the count is the instrument the record already claims to have been read with, and
-  the band follows the count. Re-band, and put the figure in the note.
+  the band follows the count. A person re-reading it re-bands, with the figure in the note, within
+  the limits of the bullet above.
 - **...but only when the declaration covers the product.** A count on two checkpoints of a
   family that ships fourteen, or on the one channel the route sums when the product ships through
   two, is a precise reading of a partial channel, and a partial channel is undercoverage ("The

@@ -4660,6 +4660,25 @@ rulings:
     lands_in: [tests/test_depth_ladder.py, sources/categories/language_specific_eval_sets.yaml]
     applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1105']
 
+  - id: R-2026-11-18-e
+    date: 2026-11-18
+    by: ccerv1
+    venue: session
+    refs: ["#1098", "#1101", indicxtreme, indiccopa, indicqa, indicsentiment, indicxparaphrase, language_specific_eval_sets, R-2026-11-18-a, R-2026-11-07-b]
+    question: >-
+      IndicXTREME's members IndicCOPA, IndicQA, IndicSentiment and IndicXParaphrase are also published on
+      their own and pass language_specific_eval_sets' inclusion criteria. Do they join the roster as rows
+      linked to their suite?
+    ruling: >-
+      Yes, under the general rule in R-2026-11-18-a: one named membership ruling per suite. IndicCOPA,
+      IndicQA, IndicSentiment and IndicXParaphrase join language_specific_eval_sets as rows linked to
+      IndicXTREME. The suite and its members count once toward ecosystem maturity, and shared evidence
+      cannot serve as independent corroboration.
+    status: in-force
+    executor: agent
+    lands_in: [tests/test_depth_ladder.py, sources/categories/language_specific_eval_sets.yaml, docs/reference/capability.md]
+    applied_in: ['https://github.com/currentai-org/os-ai-map/pull/1101']
+
   - id: R-2026-11-18-f
     date: 2026-11-18
     by: ccerv1
@@ -5260,6 +5279,107 @@ rulings:
     lands_in: []
     applied_in: []
 
+  - id: R-2026-12-07-a
+    date: 2026-12-07
+    by: ccerv1
+    venue: session
+    refs: [ADR-004, "#1141", "#1145", "#1146"]
+    question: >-
+      Does ADR-004's "head products fade but are never demoted" mean a recorded adoption band can
+      never be lowered, and does a later measurement that disagrees cancel the date an earlier run
+      earned?
+    ruling: >-
+      Keep three things apart. Head membership is persistent: a product stays on the map however
+      far its use declines, and a discontinued one records it in lifecycle. The adoption band is an
+      evidence-based assessment: it can move in either direction, but no automation ever lowers it,
+      and lowering needs sustained, comparable evidence and a person's re-read. Freshness is the
+      time since the band was last confirmed: a confirmation that was valid when earned stays
+      valid, whatever later measurements show. Never demote automatically, never remove
+      automatically, and never suppress contradictory evidence.
+    reasoning: >-
+      A band that can only go up turns adoption into a high-water mark and biases category maturity
+      upward, because improvement is recognized and decline never is. The map should be stable
+      without losing the ability to reflect reality.
+    status: in-force
+    executor: agent
+    lands_in: [docs/reference/adoption.md, docs/reference/evidence-and-freshness.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1146"]
+
+  - id: R-2026-12-07-b
+    date: 2026-12-07
+    by: ccerv1
+    venue: session
+    refs: ["#1145", "#1141"]
+    question: >-
+      What may the weekly adoption reconciliation do when the measured band disagrees with the
+      recorded one?
+    ruling: >-
+      Adopt an asymmetric policy. A match on a comparable instrument re-dates automatically. A
+      higher band on two consecutive weeks becomes an upgrade proposal for a person to merge. A
+      lower band in one week is recorded only. A lower band sustained for eight weeks opens an
+      investigation of the decline, which a person decides. A different instrument is a coverage
+      question, never evidence of decline. A confirmed factual error is proposed for correction in
+      either direction. The two- and eight-week thresholds are defaults, to be calibrated. Track
+      last observed apart from last verified, so a product measured every week whose band is
+      unresolved does not read as unmonitored.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-07-c
+    date: 2026-12-07
+    by: ccerv1
+    venue: session
+    refs: ["#410", "#1145"]
+    question: >-
+      Should the release gate in #410 block a release when recorded and measured adoption disagree?
+    ruling: >-
+      No. Replace the agreement gate with an integrity gate. A disagreement is a legitimate state of
+      the system, not a release failure. The gate blocks on invalid or missing provenance, a band
+      change no person authorized, an unearned verification date, a hold released without its
+      condition met, lost historical evidence, and a material disagreement that was not recorded.
+    status: in-force
+    executor: agent
+    lands_in: [docs/architecture/data-architecture.md]
+    applied_in: []
+
+  - id: R-2026-12-07-d
+    date: 2026-12-07
+    by: ccerv1
+    venue: session
+    refs: ["#1144", "#1150", R-2026-11-21-f]
+    question: >-
+      Should the proposals bridge carry new tail candidates drawn from the platform's weekly product
+      lists (Hugging Face model universe, GoodAI List catalog, OpenRouter models)?
+    ruling: >-
+      Yes. Proceed with a candidate kind on the proposals bridge, opening tail-batch pull requests
+      that only a person merges. The retrieval cutoff, how a candidate gets its category, and
+      whether the platform or the bridge writes the proposal rows are settled with the
+      implementation in #1150.
+    status: in-force
+    executor: agent
+    lands_in: [docs/operations/proposals-bridge.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1150"]
+
+  - id: R-2026-12-07-e
+    date: 2026-12-07
+    by: ccerv1
+    venue: session
+    refs: ["#1124", "#1132", "#1143", "#409", "#770"]
+    question: >-
+      How are unsolicited product suggestions handled, such as a batch of self-nominated projects
+      filed by their maintainer?
+    ruling: >-
+      Products enter the map through the systematic discovery and evaluation process. A batch of
+      unsolicited self-nominations is closed together, without a review of each. A single
+      suggestion that discloses the submitter's affiliation and links evidence of use beyond the
+      maintainers is read like any other.
+    status: in-force
+    executor: agent
+    lands_in: [CONTRIBUTING.md, .github/ISSUE_TEMPLATE/suggest-a-product.yml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1143"]
+
   - id: R-2026-12-13-a
     date: 2026-12-13
     by: ccerv1
@@ -5518,3 +5638,221 @@ rulings:
       docs/reference/gap-analysis.md, docs/reference/evidence-and-freshness.md,
       docs/schemas/product.schema.json]
     applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1213"]
+
+  - id: R-2026-12-15-a
+    date: 2026-12-15
+    by: ccerv1
+    venue: pr-review
+    refs: ["#1147", R-2026-12-07-b]
+    question: >-
+      #1147 back-fills R-2026-12-07-b, the historical ruling on how the weekly adoption
+      reconciliation treats a disagreement. Its draft carried an escalation clause that the
+      2026-12-07 session record does not show. Does the clause stay in the historical entry?
+    ruling: >-
+      Remove the escalation clause from the historical ruling unless the session record confirms
+      it. Consider it prospectively instead.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1147"]
+
+  - id: R-2026-12-15-b
+    date: 2026-12-15
+    by: ccerv1
+    venue: pr-review
+    refs: [language_specific_eval_sets, indicqa, indicxparaphrase, "#1101"]
+    question: >-
+      #1101 adds the IndicXTREME member rows, and with them language_specific_eval_sets closes its
+      capability gap, so its gaps move from capability and adoption to adoption alone. A stage move
+      needs the maintainer's stage-move label. Is the gap closure approved?
+    ruling: >-
+      Approve the gap closure and the stage-move label once the evidence and the merge conflict are
+      resolved.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1101"]
+
+  - id: R-2026-12-15-c
+    date: 2026-12-15
+    by: ccerv1
+    venue: pr-review
+    refs: [spellbreaker, finetuning_code, "#1224"]
+    question: >-
+      The 2026-12-15 tail batch proposed Spellbreaker, a tool whose purpose is removing refusal
+      behavior from model weights, as a finetuning_code candidate. Is narrow refusal-removal
+      tooling general-purpose fine-tuning infrastructure?
+    ruling: >-
+      Drop Spellbreaker. Its narrow purpose does not warrant inclusion as general-purpose
+      fine-tuning infrastructure.
+    status: in-force
+    executor: agent
+    lands_in: [sources/resolution_ledger.yaml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1224"]
+
+  - id: R-2026-12-15-d
+    date: 2026-12-15
+    by: ccerv1
+    venue: pr-review
+    refs: [flux, media_generation, "#1229", "#753"]
+    question: >-
+      #1229 banded flux's capability on FLUX releases that ship only through the API, while its
+      openness reads the downloadable checkpoints. Which product boundary does flux's capability
+      read, and is FLUX 3 Image Klein inside it?
+    ruling: >-
+      Score FLUX on downloadable artifacts only. Add FLUX 3 Image Klein after verifying its
+      availability and assign band 3. Openness and capability should describe the same product
+      boundary.
+    status: in-force
+    executor: agent
+    lands_in: [sources/categories/media_generation.yaml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1229"]
+
+  - id: R-2026-12-15-e
+    date: 2026-12-15
+    by: ccerv1
+    venue: pr-review
+    refs: [kokoro, speech_audio, "#1215"]
+    question: >-
+      #1215 re-reads the speech arena, where Kokoro now ranks in the lower half, and ten speech
+      products are placed relative to Kokoro. Does Kokoro move to band 2, do its dependents move
+      with it, and does the recipe's band edge change to keep them where they are?
+    ruling: >-
+      Move Kokoro to band 2. Reassess its ten dependent relationships individually rather than
+      automatically lowering their scores. Do not change the rubric opportunistically.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1215"]
+
+  - id: R-2026-12-16-a
+    date: 2026-12-16
+    by: ccerv1
+    venue: pr-review
+    refs: [google-cloud-tpu-inference, together-inference-engine, "#1231"]
+    question: >-
+      Vendor-reported benchmark figures are labeled `basis: feature_matrix` on some capability
+      blocks and `basis: benchmark` on others; google-cloud-tpu-inference and together-inference-engine
+      chose feature_matrix because no independent benchmark exists. Does a vendor-reported empirical
+      benchmark count as `benchmark`?
+    ruling: >-
+      Vendor-reported empirical benchmarks can qualify as `benchmark`. Independence is a separate
+      evidence-quality consideration. Apply consistently across the corpus.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-16-b
+    date: 2026-12-16
+    by: ccerv1
+    venue: pr-review
+    refs: [media_generation, flux, wan, qwen-image, hunyuan-3d, skyreels, "#1229", R-2026-12-15-d]
+    question: >-
+      R-2026-12-15-d scored FLUX's capability on its downloadable artifacts only. Other open media
+      lines are scored on API-only current releases. Which artifact does a media model's
+      capability read?
+    ruling: >-
+      Score capability against the strongest publicly obtainable artifact within the assessed
+      product's openness boundary. Do not borrow capabilities from inaccessible commercial
+      releases.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-16-c
+    date: 2026-12-16
+    by: ccerv1
+    venue: pr-review
+    refs: [media_generation, "#1229"]
+    question: >-
+      After the 2026-12-15 board read, media models at capability band 1 are 18 of 43, above the
+      recipe's one-third review trigger, largely because the Artificial Analysis image board dropped
+      older models. What follows?
+    ruling: >-
+      Trigger a category-wide calibration review. Do not change thresholds simply to improve the
+      distribution.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-16-d
+    date: 2026-12-16
+    by: ccerv1
+    venue: pr-review
+    refs: [speech_audio, kokoro, cosyvoice, f5-tts, omnivoice, voxcpm, zonos, "#1215", R-2026-12-15-e]
+    question: >-
+      With Kokoro at band 2, five synthesizers absent from the speech arena sit at band 3 under the
+      recipe's rule for absent synthesizers, above the rated open voice. May an unrated synthesizer
+      sit above a rated one?
+    ruling: >-
+      Absence of listener ratings is not evidence of superior capability. Require comparable
+      evidence before placing unrated products above Kokoro.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-16-e
+    date: 2026-12-16
+    by: ccerv1
+    venue: pr-review
+    refs: [speech_audio, whisper, higgs-audio, "#1215"]
+    question: >-
+      The hf-audio/open-asr-leaderboard-results dataset, the only source for every recognizer read on
+      the Open ASR board, now returns 401. What happens to the scores that cite it?
+    ruling: >-
+      Preserve existing scores, flag the evidence as inaccessible, and find a reproducible
+      replacement.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-16-f
+    date: 2026-12-16
+    by: ccerv1
+    venue: pr-review
+    refs: [zephyr, uma, "#1221"]
+    question: >-
+      zephyr's adoption sources cite download figures for two training datasets it does not sum, and
+      uma bands on the fairchem-core PyPI package while citing only the facebook/UMA Hub repository.
+      Which counts may an adoption band rest on?
+    ruling: >-
+      Require counts attributable to the assessed product rather than its broader publisher or
+      ecosystem.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-16-g
+    date: 2026-12-16
+    by: ccerv1
+    venue: pr-review
+    refs: [x402, whisper, "#1221"]
+    question: >-
+      Summing every channel their records cite, x402 measures adoption level 4 against a recorded 3
+      and whisper level 5 against a recorded 4. How are the higher levels taken up?
+    ruling: >-
+      Process as normal evidence-backed promotions, not routine freshness updates.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
+
+  - id: R-2026-12-16-h
+    date: 2026-12-16
+    by: ccerv1
+    venue: pr-review
+    refs: [afrivoice, "#1227"]
+    question: >-
+      AfriVoice is released under a compound license whose parts differ. How is its openness read?
+    ruling: >-
+      Assess the license obligations of each component necessary to use the product.
+    status: in-force
+    executor: agent
+    lands_in: []
+    applied_in: []
