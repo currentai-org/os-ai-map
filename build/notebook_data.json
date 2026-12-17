@@ -129517,7 +129517,6 @@
             "confidence": "medium",
             "note": "SambaNova's own SN40L benchmarks and Artificial Analysis's independent measurements both show strong per-token throughput across the models it serves. Its served-model catalog is narrower than the largest multi-tenant inference clouds, which is the constraint keeping it a step behind them.",
             "basis_detail": "Vendor SN40L throughput benchmark against named competitor silicon, corroborated by Artificial Analysis' independent, currently-live ranking across the models SambaNova now serves. No capability ladder exists for this category and no peer comparison is recorded for this product; score reflects specialized-hardware throughput leadership offset by a narrower served-model breadth than the largest multi-tenant inference clouds.",
-            "last_verified": "2026-09-29",
             "sources": [
               {
                 "url": "https://sambanova.ai/blog/sn40l-chip-best-inference-solution",
@@ -129542,8 +129541,18 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-11",
+            "unconfirmed_axes": [
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Held because the independent reading behind band 4 can no longer be re-read. Last confirmed on 2026-09-29 from the Artificial Analysis SambaNova provider page (content sha256 f0d3d0c25c89be75fab7a64e404e73cef1de1134a96ce8c4869f682b0c998e0a), which said SambaNova served 9 models and \"the fastest models are gpt-oss-120b (low) (727 t/s), gpt-oss-120b (high) (709 t/s), and MiniMax-M2.7 (397 t/s)\", with Llama 3.3 70B at 278 output tokens/s, corroborating the vendor's September 2024 SN40L figures. The score stands as confirmed then. Re-read on 2026-12-17, the page (content sha256 596c237d07da6054d307cb9273d6d925b0117ee977463aba1cb8b5d3f1a1c0bc) says \"SambaNova offers 7 models\" and carries no 727 t/s sentence and no Llama 3.3 70B row. The inference_code category has no capability recipe that names an instrument (proposal P-2026-12-17-n), so this product stays held with the five other hosted providers. A capability recipe for the category, and a re-read of this product on the instrument it names, settles it."
+              }
+            ]
           }
         },
         {
@@ -234739,7 +234748,7 @@
             "class": "source_available",
             "components": "license:proprietary(hosted service; server source not published);source:partial(the dataset viewer's backend is published under Apache-2.0, and the Hub's server and web frontend, the viewer's frontend included, are not);dataset-viewer:Apache-2.0(huggingface/dataset-viewer, the backend that serves the dataset viewer and its public API for every dataset on the Hub)",
             "confidence": "high",
-            "note": "The Hub is a service Hugging Face operates, and most of its code, the server and the web frontend among it, is not published. The backend behind the dataset viewer and its public API is open source under Apache-2.0, so one real part of the Hub is public. The open libraries that talk to the Hub are separate products and do not count toward it.",
+            "note": "The Hub is a service Hugging Face operates, and most of its code, the server and the web frontend among it, is not published. Only the backend behind the dataset viewer and its public API is open source, under Apache-2.0, and the open client libraries are separate products that do not count toward the Hub.",
             "last_verified": "2026-12-13",
             "sources": [
               {
@@ -234826,28 +234835,28 @@
             "confidence": "medium",
             "banded_quantity": "Hub-served downloads of individual model repositories over 30 days and the number of public model repositories, not a count of users",
             "note": "Hugging Face counts every file download the Hub serves, and the busiest single model repositories draw well over ten million downloads a month on their own. That is platform traffic rather than a count of people, and no total across all repositories is published.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://huggingface.co/api/models?sort=downloads&limit=5",
-                "shows": "Top five models by downloads; sentence-transformers/all-MiniLM-L6-v2 shows downloads 245656284 and cross-encoder/ms-marco-MiniLM-L6-v2 87160224, fetched 2026-09-27.",
-                "accessed": "2026-09-27",
+                "shows": "Top five models by downloads; sentence-transformers/all-MiniLM-L6-v2 shows downloads 146274392 and autogluon/chronos-2 128766339, fetched 2026-12-17.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "434a985fec7faf26516581bb82193af63898ca63e7b0a5b31af3221ddbd072ff"
+                "content_sha256": "4ac8cc0e54de4626f58a39c1347bb7348310e26a438acf1cf45d9dde6abd5e69"
               },
               {
                 "url": "https://huggingface.co/docs/huggingface_hub/package_reference/hf_api",
                 "shows": "\"downloads (int) — Number of downloads of the model over the last 30 days.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "1d85547a398c46f3572f9c534119133624c1892421577f9bd6efdbe8e934c99f"
+                "content_sha256": "28f0df838dc2b8e100ae82765a48b5ae1f4a19082922d95047065f60d1fed7ce"
               },
               {
                 "url": "https://huggingface.co/models",
-                "shows": "\"Models 3,098,427\" on the public model listing, 2026-09-27.",
-                "accessed": "2026-09-27",
+                "shows": "\"Models 3,338,738\" on the public model listing, 2026-12-17.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ff2a15ee8cf0ca320f1fb0b29762337844725f315f523a77022aa986b9da36f8"
+                "content_sha256": "8a98d2975bf60ed47ebbf512561463810aa538465828b4229f60aada6ef32e7e"
               }
             ]
           },
@@ -234857,35 +234866,35 @@
             "value": "open upload by any account to user or organization namespaces; models, datasets and Spaces all stored as Git repositories with commits, branches and tags; full-text search over cards; HTTP API with an OpenAPI spec for listing, creating and downloading repos, plus git clone",
             "confidence": "high",
             "note": "Anyone with an account can publish, every model, dataset and app is a Git repository with its own history, branches and tags, and the same repositories are reachable by git and by a documented HTTP API. That covers publishing, versioning, discovery and retrieval for three kinds of artifact, which is the most complete registry in the category.",
-            "last_verified": "2026-12-14",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://huggingface.co/docs/hub/repositories",
                 "shows": "\"Models, Spaces, and Datasets are hosted on the Hugging Face Hub as Git repositories, which means that version control and collaboration are core elements of the Hub.\"",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ee1684ed633509dbbb915913ce8bdbb09ac37c66b537b0cec3996c197b6a2cc6"
+                "content_sha256": "aacacb4993c06ce878f906224419616fcffe75d4460291a44afcfa9f9cecac18"
               },
               {
                 "url": "https://huggingface.co/docs/hub/models-uploading",
                 "shows": "\"To upload models to the Hub, you'll need to create an account at Hugging Face.\" Models are \"Git-based repositories, which give you versioning, branches, discoverability and sharing features\".",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "2ef7840453c46d4b89a3ad11822d0cfe541e2e3ef61c59a05bde02c6fd40c9a8"
+                "content_sha256": "81f30c9f1563f14cba69ee5b71d3053c0237d182b6f79dcf9f668caa095ec2ea"
               },
               {
                 "url": "https://huggingface.co/docs/hub/api",
                 "shows": "\"We have open endpoints that you can use to retrieve information from the Hub as well as perform certain actions such as creating model, dataset or Space repos.\" The OpenAPI spec is at /.well-known/openapi.json.",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "98d4dc4b8ac138bc1ccd0895e7dcefd2095745e1a2d33e5eceaf02bb92429c46"
+                "content_sha256": "c2810cdd60d8c4ffbf61c7442e49f115eaf7c71c515cf3581fd36ac314633237"
               },
               {
                 "url": "https://huggingface.co/docs/hub/search",
                 "shows": "\"We index model cards, dataset cards, and Spaces app.py files.\" for full-text search.",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ad3546729edad4f195e668278f1345a5f0d225814820cf10a1daf3257e4b9323"
+                "content_sha256": "f582c745a69845ce835cc203b1d556fe0a3d25ac3bda3f3f3bad5d8db0f488b6"
               }
             ]
           },
@@ -234895,9 +234904,9 @@
           "maturity": 5.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-13",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Scored as the hosted Hub. The huggingface_hub Python client is a separate entry in ML frameworks, and Spaces, the app-hosting surface, is a separate entry in deployment."
         },
@@ -234968,35 +234977,35 @@
             "confidence": "low",
             "banded_quantity": "hosted repository totals and cumulative per-model download counters from the public OpenAPI, not a monthly or user count",
             "note": "The hub's public API reports how many models, datasets and apps it hosts and a cumulative download counter per repository, and its most-downloaded models, speech models from Alibaba's own lab, are in the hundreds of millions. ModelScope publishes no platform-wide or monthly figure, so the reading is a judgment from those counters rather than a count of users.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://www.modelscope.cn/openapi/v1/models?page_size=1",
-                "shows": "\"total_count\":259537 in the public models listing, 2026-09-27.",
-                "accessed": "2026-09-27",
+                "shows": "\"total_count\":309390 in the public models listing, 2026-12-17.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "c10f9a439b302e9bc82f828df16625b66f73bf74c84c15f77b6b33a607122074"
+                "content_sha256": "698a8cca4f6a19dca0f40dfec6dc2d935710dc44497666a39456ba68c7fa3a5b"
               },
               {
                 "url": "https://www.modelscope.cn/openapi/v1/datasets?page_size=1",
-                "shows": "\"total_count\":43062 in the public datasets listing, 2026-09-27.",
-                "accessed": "2026-09-27",
+                "shows": "\"total_count\":53251 in the public datasets listing, 2026-12-17.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "400c80b4dbf497830c0ec6326079bdda8d1ac651a4219790473aa0052dd6d321"
+                "content_sha256": "7da0855c44a34b79d9143f17cddbf4a6ae40457a21fbb940b904c3a1b80a30f9"
               },
               {
                 "url": "https://www.modelscope.cn/openapi/v1/studios?page_size=1",
-                "shows": "\"total_count\":16347 in the public studios listing, 2026-09-27.",
-                "accessed": "2026-09-27",
+                "shows": "\"total_count\":4874 in the public studios listing, 2026-12-17.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "d2ed106119ab411f6356665e72b44487325c8a39069cc9882137fe4f84f8fc65"
+                "content_sha256": "728201a737f31c9a176beb952b3d0a197d84ec40883470ebb4cf41335c3f5c7c"
               },
               {
                 "url": "https://www.modelscope.cn/openapi/v1/models?page_size=3&sort=downloads",
-                "shows": "Sorted by downloads: iic/speech_fsmn_vad_zh-cn-16k-common-pytorch \"downloads\":283264119, then 171184552 and 117069748 for the next two, 2026-09-27.",
-                "accessed": "2026-09-27",
+                "shows": "Sorted by downloads: iic/speech_fsmn_vad_zh-cn-16k-common-pytorch \"downloads\":304384344, then 184778115 and 123002141 for the next two, 2026-12-17.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "a78202f2e1882b589e180bb1691c4ebbad8680a77df3ccba08b2cf1647ef467e"
+                "content_sha256": "95e78acfc49edf58fdc16cf913808a06f8198c0de160090a412018952e60606d"
               }
             ]
           },
@@ -235008,35 +235017,35 @@
             "relative_to": "huggingface-hub-platform",
             "relation": "at",
             "note": "ModelScope covers the same cycle as Hugging Face Hub: account holders create repositories for models, datasets and apps, version them by branch, tag and commit, and pull them over git or an API other tools call. Its documentation pages render only in a browser, so the reading comes from the official client's reference and the hub's own API.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://pypi.org/pypi/modelscope-hub/json",
                 "shows": "Connects \"models, datasets, Studio spaces, skills, and MCP servers\"; \"ms-hub create my-org/my-model --repo-type model --visibility private\"; \"--revision REV ... Branch, tag, or commit hash\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "32c76f1edb8557e0796adedf0fd1050dac52402629129203904540a0277ebe1e"
+                "content_sha256": "142bb80fe37394347c979615d861c0c3707bfe04f2ca8c44664ebb9d390ae358"
               },
               {
                 "url": "https://raw.githubusercontent.com/modelscope/modelscope/HEAD/modelscope/hub/constants.py",
                 "shows": "\"REPO_TYPE_DATASET, REPO_TYPE_MODEL, REPO_TYPE_STUDIO\" and public, internal and private visibility constants.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "aa256c7512c1faa478f29795f491a26f7119e936651874ae8cc6d672fc3051bf"
               },
               {
                 "url": "https://raw.githubusercontent.com/modelscope/modelscope/HEAD/README.md",
                 "shows": "\"Most models on ModelScope are public and can be downloaded directly from the website\" \"with api provided by modelscope library or git.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b25eed73ab6136ceeb5749d8e891d682045511c9bce1fb1271aa9fdcc11ea4a8"
+                "content_sha256": "1a1fb293656c4907e801f9e058439e50e7793bfc390288ebd7e70aef4fc8f1d5"
               },
               {
                 "url": "https://www.modelscope.cn/openapi/v1/studios?page_size=1",
                 "shows": "The public studios endpoint returns app entries such as \"sdk_type\":\"gradio\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "d2ed106119ab411f6356665e72b44487325c8a39069cc9882137fe4f84f8fc65"
+                "content_sha256": "728201a737f31c9a176beb952b3d0a197d84ec40883470ebb4cf41335c3f5c7c"
               }
             ]
           },
@@ -235046,9 +235055,9 @@
           "maturity": 4.7,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Scored as the hosted hub. The open modelscope library and modelscope-hub client connect to it; neither contains the hub's server."
         },
@@ -235158,14 +235167,14 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "CSGHub is installed privately and reports no install or user count. The model total on OpenCSG's hosted instance counts one deployment's contents, and GitHub stars would count interest rather than use, so no reading was recorded.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://hub.opencsg.com/api/v1/models?page=1&per=1",
-                "shows": "\"total\":207286 models on the OpenCSG-hosted instance, a count for that one deployment.",
-                "accessed": "2026-09-27",
+                "shows": "\"total\":196942 models on the OpenCSG-hosted instance, a count for that one deployment.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "5f54c257aaff9e9e4bb26adb6beb782e2ebf33232e778905751a7c7476494f77"
+                "content_sha256": "9b9fc914883de8a0299d39829b815cd59628b356e6eaaeebc8ab12574ceee1b5"
               }
             ]
           },
@@ -235177,26 +235186,26 @@
             "relative_to": "huggingface-hub-platform",
             "relation": "at",
             "note": "CSGHub reproduces the Hugging Face Hub model inside a private deployment: users publish models, datasets and app Spaces as Git repositories with LFS, keep their history, and pull them with Hugging Face's own libraries. It adds prompt, code and MCP repositories, so its registry covers at least as many kinds of artifact as Hugging Face Hub.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://opencsg.com/docs/en/csghub/101/introduction",
                 "shows": "\"Centrally manage model files, datasets, code repositories, and application Spaces.\" \"Compatible with Hugging Face SDK.\" \"Supports Git, Web UI, CLI, and Python SDK workflows.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "53f35716289138e678c37d24896fd7df3aece44a0c47379f24b1389d7784ddb9"
+                "content_sha256": "9b1d7d454e24a684334b12cea7d44749f2ee972a58bc50cd3470b4cb871a2d63"
               },
               {
                 "url": "https://raw.githubusercontent.com/OpenCSGs/csghub/HEAD/docs/detailed_intro_en.md",
                 "shows": "\"CSGHub integrates Git server with Git LFS protocol and Object Storage Service to create a reliable storage system.\" \"Keep track of all model versions automatically\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "1632b7c5b3fc7e4a43f74910af82a8f2a58a5adbe745bffb12695888af33868a"
               },
               {
                 "url": "https://raw.githubusercontent.com/OpenCSGs/csghub-server/HEAD/README.md",
                 "shows": "\"It focuses on management of models、datasets and other LLM assets through REST API\"; \"Search for users, organizations, models, and data\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "21fa68b2c5bfb8752c3544d5833909ff105a13c84e8254a7cdab3ad5a0658c77"
               }
@@ -235208,9 +235217,9 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Scored as the self-hosted software, frontend and server together. OpenCSG also runs a hosted instance, which is not what this entry measures."
         },
@@ -235279,21 +235288,21 @@
             "confidence": "low",
             "banded_quantity": "cumulative pulls shown per model on ollama.com/library, not a monthly or user count",
             "note": "Ollama shows a running pull count on every library model, and the most-pulled models are in the tens of millions. Those counters are cumulative and cover only the official library page, so they show the registry is heavily used without giving a monthly figure.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://ollama.com/library",
-                "shows": "Library listing: \"llama3.1 ... 119.9M Pulls 93 Tags\", \"nomic-embed-text ... 87.2M Pulls\", fetched 2026-09-27.",
-                "accessed": "2026-09-27",
+                "shows": "Library listing: llama3.1 at \"121.9M Pulls\" and nomic-embed-text at \"101.2M Pulls\", fetched 2026-12-17.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ef3e21360c267b6576f6050992c3af10a410b906c2cfbb8b12bfc61859ea4fd7"
+                "content_sha256": "49bf25cf5009bf632ce3220166b73b84e1a2db3ff5f74294a0dbadc38c12ff7e"
               },
               {
                 "url": "https://ollama.com/library/llama3.1",
-                "shows": "\"llama3.1 119.9M Downloads\" on the model page, 2026-09-27.",
-                "accessed": "2026-09-27",
+                "shows": "\"llama3.1 121.9M Downloads\" on the model page, 2026-12-17.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b28cc54b6fc676a575f71e4fe7a834b2ec193d029518396b9bfab127ba84683f"
+                "content_sha256": "68b8439a2eff8ce9ed95c54b221e701613c0334ab50548fa4f393f18c4e241b5"
               }
             ]
           },
@@ -235305,35 +235314,35 @@
             "relative_to": "huggingface-hub-platform",
             "relation": "one_below",
             "note": "Anyone who registers a key can push a model to their own namespace, each tag pins a version, and the runner pulls by name from the registry's API. It hosts one kind of artifact, packaged models, with no datasets or apps and no Git history behind a tag, which keeps it a step below Hugging Face Hub.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/ollama/ollama/HEAD/docs/import.mdx",
                 "shows": "\"You can share any model you have created by pushing it to ollama.com so that other users can try it out.\" \"ollama push myuser/mymodel\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "04803f9359d7dba109972a9d524f3e0f2bb09662bfc7b258646a64a1a01272b2"
               },
               {
                 "url": "https://raw.githubusercontent.com/ollama/ollama/HEAD/docs/api.md",
                 "shows": "\"Model names follow a model:tag format, where model can have an optional namespace\" and \"The tag is used to identify a specific version.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "3be0d384b9236c3f1d5be35e988221e7810546772a85d74854a288b4aa82ff23"
+                "content_sha256": "ff5b0825397597bc07dc6c8e3ba3b23a0b658afa61e4f415d246694b6825eff2"
               },
               {
                 "url": "https://ollama.com/huihui_ai",
                 "shows": "A third-party namespace on ollama.com listing its own models, e.g. \"gemma-4-abliterated\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "0fb5cb00c2905ac34f9ccf29b18134fd679377b511d4a37527c0d1ce427e93f8"
+                "content_sha256": "830d6fb3ea350538578c73f3216e019664405e2cdc54b4b4b6f160fd6e9680e3"
               },
               {
                 "url": "https://ollama.com/library/llama3.1/tags",
                 "shows": "\"Name 93 models\" on the tags page, each tag such as \"llama3.1:405b\" a separate version.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "2c1c13702d2a8cecf5cd2a820a73d07dcf306a85da71e3195d3956384361767b"
+                "content_sha256": "d4d0e499d8fd9ddfa1a14e3ebb72ce1acf0aa0a79e6a446f326ab945871e3749"
               }
             ]
           },
@@ -235343,9 +235352,9 @@
           "maturity": 4.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Scored as the registry service. The MIT-licensed runner is a separate entry in deployment and contains the client side of push and pull, not the registry server."
         },
@@ -235355,19 +235364,19 @@
           "org_slug": "civitai",
           "org": "Civitai",
           "type": "software",
-          "description": "Community hub at civitai.com where users upload and download image-generation model files: checkpoints, LoRAs, textual inversions, VAEs, ControlNets and upscalers, each published as a model with one or more versions. A public REST API lists and searches models and resolves versions by file hash without a token. Civit AI publishes the site's Next.js code under Apache-2.0.",
+          "description": "Community hub at civitai.com where users upload and download image-generation model files: checkpoints, LoRAs, textual inversions, VAEs, ControlNets and upscalers, each published as a model with one or more versions. A public REST API lists and searches models and resolves versions by file hash without a token. Civit AI publishes the site's Next.js code.",
           "openness": {
             "score": 4,
             "class": "open_core",
             "components": "license:Apache-2.0(OSI);source:public(github.com/civitai/civitai);core-gated:gated(Buzz, signals and generation/training orchestration ship as private images)",
             "confidence": "medium",
             "note": "The site's code is public under Apache-2.0, but the README says the Buzz and signals services come from private images that only work for internal members, and generation, training, chat and notifications do not run outside Civitai. Paid memberships are built on those services, so part of the product people use is not in the published code.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/civitai/civitai/HEAD/LICENSE",
                 "shows": "Apache License Version 2.0, January 2004, full text.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "73a4bdee5ef076649d84f16b102a5ff1e3d7a04b011242b0256cd0c805121ce4",
                 "establishes": [
@@ -235377,9 +235386,9 @@
               {
                 "url": "https://raw.githubusercontent.com/civitai/civitai/HEAD/README.md",
                 "shows": "\"The extra services in docker-compose.yml (signals, buzz) come from private ghcr.io images, so they only work for internal members\". Orchestration (Generation, Training), Signals and Buzz \"will currently not work locally\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "7e2cc1e517912fc68ae4a9d4aaaea333d64c7ce73a472de2aa02b2afc4b38165",
+                "content_sha256": "e93b3e9b0dd9326eca20d718f39c01ba7383765109ee52f1f883a8e22a44da06",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -235388,9 +235397,9 @@
               {
                 "url": "https://civitai.com/pricing",
                 "shows": "Memberships at $10, $25 and $50 a month granting Buzz, \"3 Private Models\" and model monetization.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "c27d3bb93c8cca0c3e3a07594bfd8478cb7fe4529ef7c7548e2384e5586422de",
+                "content_sha256": "9282ae6dfc57e0754cc6c6dd2e9b62efe90c5e3fffe048bb8747559e160df3b6",
                 "establishes": [
                   "core-gated"
                 ]
@@ -235437,14 +235446,14 @@
             "confidence": "low",
             "banded_quantity": "all-time download counters of the most-downloaded models in the public API, not a monthly or user count",
             "note": "Civitai's API exposes an all-time download counter on each model, and the most-downloaded checkpoints are in the low millions. The counters are cumulative, cover only downloads through the site, and no platform total is published, so the reading reflects a large community inside image generation rather than a measured monthly figure.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://civitai.com/api/v1/models?limit=3&sort=Most%20Downloaded",
-                "shows": "Most downloaded: Realistic Vision V6.0 B1 \"downloadCount\":2330206, DreamShaper 1684175, Juggernaut XL 1650374; no total count in the metadata.",
-                "accessed": "2026-09-27",
+                "shows": "Most downloaded: Realistic Vision V6.0 B1 \"downloadCount\":2394935, DreamShaper 1719064, majicMIX realistic 1278164; no total count in the metadata.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ef912a4ac50ffe329ddd4287fa58e7ed3fb5f0086c47e184e93799fec1a871d7"
+                "content_sha256": "a68c2d962aaf5154b6b194b9aeb3809a80ad20284ae3b6ceddfd5ae48d4dfadc"
               }
             ]
           },
@@ -235456,28 +235465,28 @@
             "relative_to": "huggingface-hub-platform",
             "relation": "one_below",
             "note": "Users create accounts and upload models, each with numbered versions holding the files, and the public API lists, searches and resolves them without a key. Everything it hosts is one class of artifact, image-generation weights and adapters, with no datasets, apps or Git history, so it sits a step below Hugging Face Hub.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://developer.civitai.com/site/reference/models",
-                "shows": "\"A model represents a trained AI resource published on Civitai — a checkpoint, LoRA, textual inversion, VAE, ControlNet, upscaler, etc. Each model has one or more model versions containing the actual files.\"",
-                "accessed": "2026-09-27",
+                "shows": "\"A model represents a trained AI resource published on Civitai — a checkpoint, LoRA, textual inversion, VAE, ControlNet, upscaler, etc. Each model has one or more model versions containing the actual files.\" GET /api/v1/models/{id} is marked \"Auth: Public\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "df7d2816cf9598bb0113d8d1b373ac9a7f77d572f623af58c1ec8bec60ddf774"
+                "content_sha256": "0136579049c5cd7bd54f9fd3b624af34971f799ecfe5ec6c8bce9a32cde75c89"
               },
               {
                 "url": "https://developer.civitai.com/site/reference/",
-                "shows": "\"All endpoints below live under https://civitai.com/api/v1/\"; models and model versions, including \"GET /model-versions/by-hash/{hash}\", are \"Public — no token required.\"",
-                "accessed": "2026-09-27",
+                "shows": "Endpoints \"live under https://civitai.com/api/v1/\", including \"GET /model-versions/by-hash/{hash}\"; the models listing is \"Mixed — works without a token, but some parameters or response fields require one.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ac848cf2467185f90fbe5492c36564f03d0bf243daf5affdb97f6704c66778da"
+                "content_sha256": "b5715dc981fd649d25f4838b34a5f62ab71f1a25bd457ec82240def66f93ea6f"
               },
               {
                 "url": "https://raw.githubusercontent.com/civitai/civitai/HEAD/README.md",
                 "shows": "\"The platform allows users to create an account, upload their models, and browse models that have been shared by others.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "7e2cc1e517912fc68ae4a9d4aaaea333d64c7ce73a472de2aa02b2afc4b38165"
+                "content_sha256": "e93b3e9b0dd9326eca20d718f39c01ba7383765109ee52f1f883a8e22a44da06"
               }
             ]
           },
@@ -235487,7 +235496,7 @@
           "maturity": 3.7,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-17",
             "basis": "verified"
           },
           "version_note": "Scored on the published site code. Whether civitai.com runs exactly that code was not verified, and the README says several services it depends on are private."
@@ -235554,12 +235563,12 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "Kaggle's model listing API and pages served a browser challenge on every attempt, and the CLI documentation describes paged results with no total. No usage figure could be read, and the download counts of the kagglehub client would measure a client rather than the hub.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/Kaggle/kaggle-api/HEAD/docs/models.md",
                 "shows": "The models list command pages with \"--page-token\" and sorts by \"downloadCount\" among others; no total count is documented.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "a5aa6248b4a98630a65076dafb6b3d9a63a3a7cdef4b42ab7bf0b6da5d921b29"
               }
@@ -235573,33 +235582,33 @@
             "relative_to": "huggingface-hub-platform",
             "relation": "one_below",
             "note": "Any user or organization can publish a model, split it into variations by framework, and add versioned snapshots that kagglehub downloads by handle. The hub holds models only, with datasets and notebooks living elsewhere on Kaggle and no Git history, so it sits a step below Hugging Face Hub.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/Kaggle/kaggle-api/HEAD/docs/models_metadata.md",
-                "shows": "\"1. The model 2. The variations 3. The variation versions\"; \"ownerSlug: the slug of the user or organization\"; frameworks \"tensorFlow1, tensorFlow2, tfLite, tfJs, pyTorch, jax, coral, ...\".",
-                "accessed": "2026-09-27",
+                "shows": "\"1. The model 2. The variations 3. The variation versions\"; \"ownerSlug: the slug of the user or organization\"; the variation framework options list tensorFlow1, tensorFlow2, tfLite, tfJs, pyTorch, jax and coral.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "7e1c77cbf6596d62d5e26feaf6e8d546555f65791be2f110d6f2379666056539"
               },
               {
                 "url": "https://raw.githubusercontent.com/Kaggle/kagglehub/HEAD/README.md",
                 "shows": "\"kagglehub.model_download('google/bert/tensorFlow2/answer-equivalence-bem/1')\" and \"kagglehub.model_upload(handle, local_model_dir, version_notes='improved accuracy')\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "fd82f2c5522be2502e7b251e59f7918cc1633dfff0276f3a1effb11cb22b1a3b"
               },
               {
                 "url": "https://raw.githubusercontent.com/Kaggle/kaggle-api/HEAD/docs/model_variations_versions.md",
                 "shows": "\"Each version represents a snapshot of the model variation files at a point in time.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "d0f040edca38081245f6c1aa868ec417ce6639cc5242e38ac0ea041e66d7927b"
               },
               {
                 "url": "https://raw.githubusercontent.com/tensorflow/hub/HEAD/README.md",
                 "shows": "\"TensorFlow Hub has moved to Kaggle Models\" and \"Starting November 15th 2023, links to tfhub.dev redirect to their counterparts on Kaggle Models.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "295f31d8d73c76f40192c204dce65b5ba2f9f59170cb55563b2eef534f102902"
               }
@@ -235611,7 +235620,7 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-17",
             "basis": "partial",
             "unconfirmed_axes": [
               "openness"
@@ -235620,7 +235629,7 @@
               {
                 "axis": "openness",
                 "since": "2026-10-08",
-                "reason": "The kagglehub and Kaggle CLI READMEs no longer establish source, because a client repository says nothing about where the hosted catalog's own code lives. No other citation establishes it, and every kaggle.com page tried on 2026-10-08 (terms, docs, robots.txt) served a bot-challenge page instead of the document. Settling it needs a first-party Kaggle page, such as its terms of service, fetched and quoted for the closed source."
+                "reason": "The kagglehub and Kaggle CLI READMEs no longer establish source, because a client repository says nothing about where the hosted catalog's own code lives. No other citation establishes it, and every kaggle.com page tried on 2026-10-08 (terms, docs, robots.txt) and again on 2026-12-17 (terms, docs/models, models) served a bot-challenge page instead of the document. Settling it needs a first-party Kaggle page, such as its terms of service, fetched and quoted for the closed source."
               }
             ]
           },
@@ -235713,14 +235722,14 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "MatrixHub runs only as private installations and publishes no install or user count; its adopters page names one organization. GitHub stars would count interest rather than use, so no reading was recorded.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://matrixhub.ai/docs/adoption/",
                 "shows": "The adopters list, \"organizations that have agreed to be named publicly\", with DaoCloud's Token Factory as its entry.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "7f94145f15acb54c0c2f70e880a780d6a407345842e6886457e4feec83ee356c"
+                "content_sha256": "abeabbe3e1455f92c619756b67491ee9497090caec17b5e2de9a79a8f23219a0"
               }
             ]
           },
@@ -235732,28 +235741,28 @@
             "relative_to": "huggingface-hub-platform",
             "relation": "one_below",
             "note": "Users create model repositories, version and release them, and push or pull them with the same clients they would use against Hugging Face Hub, over Git or HTTP. It holds models only, with dataset support still on the roadmap and no app hosting, so it sits a step below Hugging Face Hub.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://matrixhub.ai/docs/overview/",
                 "shows": "\"Create and manage model repositories.\" \"Point HF_ENDPOINT to MatrixHub to use hf download and hf upload\" \"Access repositories through Git, Git LFS, and HTTP.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "4e9b1751875d0e7b3095a55c4a46ab800a7f2da814f1804ceeb6bcf29521be86"
+                "content_sha256": "1936f4e82dc5f4d600474e148599edb2c107df9af50045b135f6948279cb4380"
               },
               {
                 "url": "https://raw.githubusercontent.com/matrixhub-ai/matrixhub/HEAD/ROADMAP.md",
                 "shows": "\"Dataset support\" is listed under Phase 3, and \"A public community model-sharing platform\" under Non-Goals.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "7ae1b2340f2782cc249ddefebd9718bbee6b0421284c67119299d59beb7b85dd"
               },
               {
                 "url": "https://raw.githubusercontent.com/matrixhub-ai/matrixhub/HEAD/README.md",
                 "shows": "\"It serves as a drop-in private replacement for Hugging Face, purpose-built to accelerate vLLM and SGLang workloads.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "6994900ba21414eb7dc53405fbbb49e68660dd44767197e6fb6dd3bcb77e7602"
+                "content_sha256": "0959f516013b7cb2817a6a9688d68644136c0a3096bf170a1c718d4092d385d5"
               }
             ]
           },
@@ -235763,9 +235772,9 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -235782,12 +235791,12 @@
             "components": "license:Apache-2.0(OSI);source:public(github.com/kubeflow/hub);core-gated:ungated(a component of Kubeflow, a CNCF graduated project)",
             "confidence": "high",
             "note": "The registry and catalog are Apache-2.0 and install standalone or with Kubeflow. Red Hat drives its development, but the repository carries no enterprise code or license check.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/kubeflow/hub/HEAD/LICENSE",
                 "shows": "Apache License Version 2.0, January 2004, full text.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
                 "establishes": [
@@ -235796,10 +235805,10 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/kubeflow/hub/HEAD/README.md",
-                "shows": "\"Kubeflow Hub is an umbrella project including the Model Registry ... and the Catalog\"; \"Red Hat drives the project's development through Open Source principles, ensuring transparency, sustainability, and community ownership.\"",
-                "accessed": "2026-09-27",
+                "shows": "\"Kubeflow Hub is an umbrella project including the Model Registry\" and \"the Catalog\"; \"Red Hat drives the project's development through Open Source principles, ensuring transparency, sustainability, and community ownership.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "529ceb289af934be5982e3eeaa178c4b0a8eb70ea8de8d37d9822a031702f1b4",
+                "content_sha256": "047f5735be3979ccddcfc304fc09f29fdbff40b610a424c71a65b6324da8dc37",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -235808,9 +235817,19 @@
               {
                 "url": "https://www.kubeflow.org/docs/components/model-registry/overview/",
                 "shows": "\"Kubeflow is now a CNCF graduated project\"; \"© 2026 The Kubeflow Authors.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "4831a767986e6b7e4ad17d4ee7f7123ab505ecd5713837b7906d4bb5b4e3661d",
+                "content_sha256": "5e26be96ab767bdc43700181577a314061365e00a7c13366c5bd6447dfc10049",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/kubeflow/hub/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree of the default branch, 2,679 paths, \"truncated\":false. Grepped for ee/, enterprise and licens: the hits are LICENSE, the catalog's license_names.go and license_transform.go, scripts/gen_license_names.sh and a demo catalog overlay, dev-enterprise-agents.yaml; no license-check or enterprise-edition code.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "6fc2309388d13596513cbe33141f2c63e47d33f295a1b85412e1ab6077e2b92c",
                 "establishes": [
                   "core-gated"
                 ]
@@ -235856,14 +235875,14 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "Kubeflow Hub runs inside each organization's own cluster, and no install or user count is published. Downloads of its Python client would measure a client rather than the registry, so no reading was recorded.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/kubeflow/hub/HEAD/README.md",
                 "shows": "\"This Kubeflow component has alpha status with limited support.\" No usage or install figure in the README.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "529ceb289af934be5982e3eeaa178c4b0a8eb70ea8de8d37d9822a031702f1b4"
+                "content_sha256": "047f5735be3979ccddcfc304fc09f29fdbff40b610a424c71a65b6324da8dc37"
               }
             ]
           },
@@ -235875,28 +235894,28 @@
             "relative_to": "huggingface-hub-platform",
             "relation": "one_below",
             "note": "Team members register models, versions and artifacts through a documented API, and the client uploads the files to the deployment's own object store or OCI registry as it registers them. It tracks models only and keeps weights in the storage it points to rather than serving them itself, which keeps it a step below Hugging Face Hub.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/kubeflow/hub/HEAD/docs/logical_model.md",
                 "shows": "RegisteredModel \"Represent logically a given ML model\", ModelVersion \"a specific version\", ModelArtifact \"the ML model artifact\"; \"`uri` can be used as a general mechanism to locate the model artifact/file on storage.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "aeb797b944621461401593d8e5b2bf785f1730bf6c547b5c7e22b3ec9febe19b"
+                "content_sha256": "a6e9482297e211e88d484da0d590bc73c6fcd5846049725f8c24e9f4f8cf838a"
               },
               {
                 "url": "https://model-registry.readthedocs.io/en/latest/",
                 "shows": "\"To both upload and register a model, use the convenience method upload_artifact_and_register_model. This method supports both s3-based storage (via boto3) as well as OCI-based image registries\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "66598e7d0ad089014cad20777f9f3014b818f4a65ef54e7de2d52e82b9a19d79"
               },
               {
                 "url": "https://www.kubeflow.org/docs/components/model-registry/overview/",
                 "shows": "\"a metadata store where teams register, version, and track their own models\"; the catalog \"does not store model weights or artifacts\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "4831a767986e6b7e4ad17d4ee7f7123ab505ecd5713837b7906d4bb5b4e3661d"
+                "content_sha256": "5e26be96ab767bdc43700181577a314061365e00a7c13366c5bd6447dfc10049"
               }
             ]
           },
@@ -235906,7 +235925,7 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-17",
             "basis": "verified"
           }
         },
@@ -235923,14 +235942,14 @@
             "components": "license:proprietary(hosted service; server source not published);source:closed(managed Google Cloud service)",
             "confidence": "high",
             "note": "Model Garden is part of Google Cloud's managed AI platform and has no self-hostable form. Many of the models it lists are open, but the catalog and the deployment service around them are Google's.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models",
-                "shows": "\"Serving generative AI models can be difficult—Gemini Enterprise Agent Platform handles model deployment and serving for you\"; open models are billed for \"the compute resources used to deploy the model to an endpoint.\"",
-                "accessed": "2026-09-27",
+                "shows": "\"Serving generative AI models can be difficult. The Gemini platform handles model deployment and serving for you\"; open models are billed for \"the compute resources used to deploy the model to an endpoint.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "f647978e7a2c36e66a153d4cc4729cb6adee7c1ce96d0812b611d493f4d34a0c",
+                "content_sha256": "dd857f768aa9ef89a01efaa963ba45b519873fef91c791b47c8729ef1b4f5cfe",
                 "establishes": [
                   "license",
                   "source"
@@ -235967,14 +235986,14 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "Google publishes the size of the catalog, not how many customers use it or how often its models are deployed. A catalog count measures what is offered, so no reading was recorded.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://cloud.google.com/model-garden",
                 "shows": "\"Our curated set of 200+ available models are best in class for their category\"; no usage figure on the page.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "6d77fe042fe6c9e3a7c8112ca5ebc11696fb649d12b8551416e4cb9050d1fa08"
+                "content_sha256": "3e04beef8d778d027c9da8d0cf6badf1bc8a6ceb61ccb89ee7876b0978468945"
               }
             ]
           },
@@ -235986,35 +236005,35 @@
             "relative_to": "huggingface-hub-platform",
             "relation": "two_below",
             "note": "Model Garden gathers models from Google, partners and the open ecosystem into one catalog and deploys any of them to a managed endpoint. Google decides what is listed, and a customer's own weights stay in that customer's project rather than being published for others, so it is a curated catalog rather than an open registry like Hugging Face Hub.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models",
-                "shows": "\"Model Garden is an AI/ML model library that helps you discover, test, customize, and deploy models and assets from Google and Google partners.\" \"Deploy and serve open source model using Python SDK, CLI, REST API, or console\"",
-                "accessed": "2026-09-27",
+                "shows": "\"The Gemini platform's model garden is an AI/ML model library that helps you discover, test, customize, and deploy models and assets from Google and Google partners.\" \"Deploy and serve open source model using Python SDK, CLI, REST API, or console\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "f647978e7a2c36e66a153d4cc4729cb6adee7c1ce96d0812b611d493f4d34a0c"
+                "content_sha256": "dd857f768aa9ef89a01efaa963ba45b519873fef91c791b47c8729ef1b4f5cfe"
               },
               {
                 "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-hugging-face-models",
-                "shows": "\"We automatically add the latest, most popular Hugging Face models to Model Garden.\"",
-                "accessed": "2026-09-27",
+                "shows": "\"We automatically add the latest, most popular Hugging Face models to the model garden.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "f0b0b9360bc4da0671ce6bdc01fbe7a99ca9954baf454cc09b0888b97585209b"
+                "content_sha256": "2adf51f382651af59af768c0f4419095f880a2ab643fce045297476e0023f66c"
               },
               {
                 "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-model-garden",
-                "shows": "\"you can deploy the model to a Gemini Enterprise Agent Platform Endpoint by using one-click deployment.\"",
-                "accessed": "2026-09-27",
+                "shows": "\"you can deploy the model to a Gemini platform Endpoint by using one-click deployment.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ad79334cbb0edf89667ea47a41dea3bfff5c845655ee2ebb7428e60bc93a2860"
+                "content_sha256": "88c3b45749a0b2893539c2087e137add6f8032717b64cb216fc3e36df4790c7e"
               },
               {
                 "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/deploy-models-with-custom-weights",
                 "shows": "\"You can deploy your custom models using the custom weights import by uploading your model artifacts to a Cloud Storage bucket in your project\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "719224441b79c26ff94bdc8d3a20ba93e7cf1f4d6f400479d91aa42e0851f5a3"
+                "content_sha256": "c512bad40343ada75d5367103acb40da7453f3e7680ba6e3364e7de8ee23ab5d"
               }
             ]
           },
@@ -236024,7 +236043,7 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-17",
             "basis": "verified"
           },
           "version_note": "Kept under its Vertex AI slug. Google's pages now call the platform Gemini Enterprise Agent Platform and the catalog Model Garden, and the old Vertex AI documentation URLs redirect there."
@@ -236086,14 +236105,14 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "Microsoft states how many models the catalog lists, not how many customers deploy them. A catalog count measures what is offered, so no reading was recorded.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview",
                 "shows": "\"The catalog includes over 10,000 models, with approximately 50 new models published each month.\" A catalog size; no usage figure on the page.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "493f4f4626502fd74085be35aaa37e2d4afbfb3b87fd202e1511701ceb9ea723"
+                "content_sha256": "df1abf99d095f9aba4b59341615226f368831b012cd0f9cb39b97203e6d80551"
               }
             ]
           },
@@ -236105,28 +236124,28 @@
             "relative_to": "huggingface-hub-platform",
             "relation": "two_below",
             "note": "The catalog lists models from many providers, tracks their versions and lifecycle, and deploys any of them from the same page. Microsoft and its partners choose what appears, and a customer's own models are shared only inside that organization's registry, so it is a curated catalog rather than an open registry like Hugging Face Hub.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview",
                 "shows": "\"The model catalog is organized into two main categories: Foundry Models sold by Azure Foundry Models from partners and community\"; \"Request that Microsoft add a model to the model catalog\"; \"The model catalog offers two distinct options to deploy models\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "493f4f4626502fd74085be35aaa37e2d4afbfb3b87fd202e1511701ceb9ea723"
+                "content_sha256": "df1abf99d095f9aba4b59341615226f368831b012cd0f9cb39b97203e6d80551"
               },
               {
                 "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
                 "shows": "\"Models sold by Azure are also hosted by Azure and operated by Azure as part of the Foundry Models service.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "197b3ffb1b1c9e74a1cff5b665163ac2867627afe662f2cac594658449b0d0de"
+                "content_sha256": "2087a7c14122df2ce3f6269ca328b2093f94784f4272205920c90cc4ba7a11c6"
               },
               {
                 "url": "https://learn.microsoft.com/en-us/azure/machine-learning/how-to-share-models-pipelines-across-workspaces-with-registries",
                 "shows": "\"Using registries, you can share models, components, and environments\" across workspaces \"within your organization.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "8ac9cbf5a8ab5661b85913dee205f5998e85a561ef4312ab36e7d55767fea1bd"
+                "content_sha256": "6599016ccb572df6b2ca0df1777a4fedcbdbb6b8678c331d686e44777031c13a"
               }
             ]
           },
@@ -236136,9 +236155,9 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "This entry is the model catalog only; Foundry's observability surface is a separate entry. The older ai-foundry documentation path now redirects to a Foundry (classic) page. It also absorbs the retired Azure AI Model Inference entry: Microsoft's model inference overview now redirects into the Foundry Models documentation, which describes the same access to models from many providers through a single endpoint and set of credentials as a Foundry Models feature."
         },
@@ -236199,14 +236218,14 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "AWS describes the catalog as hundreds of models and publishes no count of customers or deployments. Neither figure would measure use, so no reading was recorded.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html",
                 "shows": "\"Amazon SageMaker JumpStart provides access to hundreds of publicly available and proprietary foundation models from third-party sources and partners.\" No usage figure on the page.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "14669e8fe31f2ba58a9bbfac3cc0d8104f72db65fc83833eca8f46f19c06c4b4"
+                "content_sha256": "ae2470226460938853e9ea730312282982d017ec560a37ff00bad4c58411babb"
               }
             ]
           },
@@ -236218,35 +236237,35 @@
             "relative_to": "huggingface-hub-platform",
             "relation": "two_below",
             "note": "JumpStart lists open and proprietary models from dozens of providers, versions them, and deploys them to SageMaker endpoints from the catalog. AWS decides what enters the public hub, and custom models live only in an organization's private hub, so it is a curated catalog rather than an open registry like Hugging Face Hub.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
                 "shows": "\"explore models in the SageMakerPublicHub, models in Private Hubs or Curated Hubs, and customized models\"; \"choose Fine-tune, Customize, Deploy, or Evaluate\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "69cfe9a0cbbb0cd7f22a737b9bc85e41e8ae1a71b0f386b0513b5d7eefa371c7"
+                "content_sha256": "d77a16c89b3a38e9893c8e443af1e011a785f8596487f45ee6ca60223734eb81"
               },
               {
                 "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-curated-hubs-update.html",
                 "shows": "\"The resources that you can update include model references to Amazon SageMaker JumpStart models, custom models, notebooks, datasets, and JsonDoc.\" \"use the ListHubContentVersions API.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "3540ba0bb0e816bf41ccec9d35194d77b5afa3eeaaff3c47e5807d711faf7f44"
+                "content_sha256": "3922f12168d2334a5b4aa5eda5984f8158169dd23c73a5074b935aa0d2ebb6f6"
               },
               {
                 "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-curated-hubs.html",
                 "shows": "\"Administrators can create private hubs that include subsets of models tailored to different teams, use cases, or security requirements.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "337770de9e026225451963b3c225622eba2be0df7fce04e91e7e7ae9f05effe2"
+                "content_sha256": "bb0e8b3cda90632923cd210ce44f4bb5424a618e26da225b176e7b3629802830"
               },
               {
                 "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/amazon-bedrock-marketplace.html",
                 "shows": "Bedrock Marketplace: \"you can subscribe to it and deploy it to an endpoint managed by SageMaker AI.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "afff146e4bdc9c79ca73f0ff0c2afc5a3a6d42902b411649cfee91d99e0d4e09"
+                "content_sha256": "473f3fb323c52a92a3bb0a8d8f0932b70bec35f36e381d1b00f1cf2c89930569"
               }
             ]
           },
@@ -236256,9 +236275,9 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Bedrock Marketplace deploys onto SageMaker endpoints and is read as the same registry behind a second storefront, so it has no entry of its own."
         },
@@ -236275,14 +236294,14 @@
             "components": "license:proprietary(hosted service; server source not published);source:closed(hosted NVIDIA service)",
             "confidence": "high",
             "note": "The NGC catalog and its private registry are services NVIDIA hosts, with no self-hostable version. Entries carry their own licenses, and some are available only to NVIDIA AI Enterprise subscribers.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.nvidia.com/ngc/gpu-cloud/ngc-catalog-user-guide/index.html",
-                "shows": "\"The NGC Catalog is a curated set of GPU-optimized software for AI, HPC, and Visualization.\" \"Enterprise-only software ... only available for users with an NVIDIA AI Enterprise subscription.\"",
-                "accessed": "2026-09-27",
+                "shows": "\"The NGC Catalog is a curated set of GPU-optimized software for AI, HPC, and visualization.\" \"Enterprise-only software\" is what is \"only available for users with an NVIDIA AI Enterprise subscription.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b0b5e94b5d8174fe78c91a8810a393c19b27b30e11edd56fc1f1dccac0dbe72c",
+                "content_sha256": "0c316c5016cb55e9cf4aed4c4ed60e62bbe3e4b7522bb2cb084b708cc9e179a4",
                 "establishes": [
                   "license",
                   "source"
@@ -236291,9 +236310,9 @@
               {
                 "url": "https://docs.nvidia.com/ngc/gpu-cloud/ngc-private-registry-user-guide/index.html",
                 "shows": "\"The NGC Private Registry is available to DGX and NVIDIA AI Enterprise customers.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b37569812514a6262f87dd5204d1a4a21bf5a51e59b0093be4e2d38dab0ebe95",
+                "content_sha256": "c641a4a7cd0196ac659278ff342c4e69c2dfe5be2042c91d8e9feb47617436f4",
                 "establishes": [
                   "source"
                 ]
@@ -236329,14 +236348,14 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "NVIDIA shows how many entries of each kind the catalog holds but no download or user totals. A catalog count measures what is offered, so no reading was recorded.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://catalog.ngc.nvidia.com/models",
-                "shows": "\"Container ( 1233 ) Collection ( 178 ) Model ( 903 ) Resource ( 597 ) Helm Chart ( 301 )\" on the search page; no usage figure.",
-                "accessed": "2026-09-27",
+                "shows": "\"Container (1387) Collection (241) Model (861) Resource (623) Helm Chart (333)\" on the search page; no usage figure.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "07121c08bf897c2f3db25d227249285aad38af4863e306fb9f8a5d58c5d1e6c9"
+                "content_sha256": "66614ee121111555811c0b1b76ebd986222a93ab6ddb5507e1f2c70f0592211e"
               }
             ]
           },
@@ -236348,28 +236367,28 @@
             "relative_to": "sagemaker-jumpstart",
             "relation": "one_below",
             "note": "NGC hosts the files, versions them and serves them to anyone through the CLI or API, but only NVIDIA and vendors it admits publish to the public catalog. Unlike SageMaker JumpStart, it does not deploy a listed model onto managed serving; users pull the artifact and run it themselves.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.nvidia.com/ngc/gpu-cloud/ngc-catalog-user-guide/index.html",
-                "shows": "\"The content provided by NVIDIA and third-party ISVs\"; \"The NGC Catalog consists of containers, pre-trained models, Helm charts\"; \"pulling public software from the NGC Catalog does not require sign-in\".",
-                "accessed": "2026-09-27",
+                "shows": "\"NVIDIA and third-party independent software vendors (ISVs) provide content\"; \"The NGC Catalog includes containers, pretrained models, resources, Helm charts\"; \"Pulling public software from the NGC Catalog does not require sign-in.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b0b5e94b5d8174fe78c91a8810a393c19b27b30e11edd56fc1f1dccac0dbe72c"
+                "content_sha256": "0c316c5016cb55e9cf4aed4c4ed60e62bbe3e4b7522bb2cb084b708cc9e179a4"
               },
               {
                 "url": "https://docs.ngc.nvidia.com/cli/cmd_registry.html",
                 "shows": "\"Download a model version.\" \"Upload a model version.\" \"Publish a collection from the NGC private registry to catalog.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "de06cd705add9107a7562024b86562aa98912dd397dd426cbee0067d57b6b38a"
+                "content_sha256": "e065a59f8699a04d36f58c7c24109b0715d36ed42734cc4421e9f5942b2f956c"
               },
               {
                 "url": "https://catalog.ngc.nvidia.com/models",
-                "shows": "Publisher facet over the models: \"Nvidia 621\", \"Meta 23\", \"Google 10\", \"Mistral ai 9\", \"Microsoft 6\".",
-                "accessed": "2026-09-27",
+                "shows": "Publisher facet over the models: \"Nvidia 743\", \"Meta 23\", \"Google 10\", \"Mistral ai 9\", \"Microsoft 6\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "07121c08bf897c2f3db25d227249285aad38af4863e306fb9f8a5d58c5d1e6c9"
+                "content_sha256": "66614ee121111555811c0b1b76ebd986222a93ab6ddb5507e1f2c70f0592211e"
               }
             ]
           },
@@ -236379,7 +236398,7 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-17",
             "basis": "verified"
           }
         },
@@ -236396,12 +236415,12 @@
             "components": "license:BSD-3-Clause(OSI);source:public(github.com/qualcomm/ai-hub-models);core-gated:gated(compilation, on-device profiling and cloud-device inference need the closed AI Hub Workbench and an API token)",
             "confidence": "medium",
             "note": "The catalog code is BSD-3-Clause and its demos run locally, but compilation, on-device profiling and cloud-device inference go through Qualcomm's closed AI Hub Workbench with an API token. Workbench is free today, yet those features cannot be built from the published source.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/qualcomm/ai-hub-models/HEAD/LICENSE",
                 "shows": "BSD 3-Clause text, \"Copyright 2025 Qualcomm Technologies, Inc. and/or its subsidiaries.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "1935f1927570e99e49d0f2f48b3d1e918c1a78d65d4d6f00e89c7c0bf9d4ddaf",
                 "establishes": [
@@ -236410,10 +236429,10 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/qualcomm/ai-hub-models/HEAD/README.md",
-                "shows": "\"Many features of AI Hub Models (such as model compilation, on-device profiling, etc.) require access to Qualcomm® AI Hub Workbench\"; \"All end-to-end demos can also run locally via PyTorch\".",
-                "accessed": "2026-09-27",
+                "shows": "\"All models in our directory can be compiled and profiled on a hosted Qualcomm® device\", which needs \"AI Hub Workbench Access\" and an \"API token\"; demos also run with \"Local Inference on CPU / GPU via PyTorch\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "710fe73872ce983566a5c75e9af616958cb3292dc958c7157e288e7f0cb9c9eb",
+                "content_sha256": "e482352e5fad37d98b1a2596ced777879016914eefcbd6be47ccdffbe469b5ca",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -236422,9 +236441,9 @@
               {
                 "url": "https://workbench.aihub.qualcomm.com/docs/hub/faq.html",
                 "shows": "\"Qualcomm® AI Hub Workbench, our platform, is currently completely free to use.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "00e35d24674fc37add46f9fcb070784da614e608980e14d7926ab7730fc72e14",
+                "content_sha256": "7b90b5d0835efa04a0f25ffa82bfa591e3493c42a4a421617d50528aa4a5ed72",
                 "establishes": [
                   "core-gated"
                 ]
@@ -236510,28 +236529,28 @@
             "relative_to": "nvidia-ngc-catalog",
             "relation": "at",
             "note": "Like the NGC catalog, it hosts ready-to-run assets and serves them by name, with a CLI and API to browse and fetch them. Only Qualcomm publishes, and new models need internal legal approval, so it is an operator's own collection rather than an open registry.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/qualcomm/ai-hub-models/HEAD/README.md",
                 "shows": "\"qai-hub-models models # browse the catalog\" and \"qai-hub-models fetch mobilenet_v2 --runtime tflite --precision float # download a deployable asset\"; \"The CLI also offers a Python API.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "710fe73872ce983566a5c75e9af616958cb3292dc958c7157e288e7f0cb9c9eb"
+                "content_sha256": "e482352e5fad37d98b1a2596ced777879016914eefcbd6be47ccdffbe469b5ca"
               },
               {
                 "url": "https://raw.githubusercontent.com/qualcomm/ai-hub-models/HEAD/CONTRIBUTING.md",
                 "shows": "\"Legal approval is required before publishing new models. Submit a request at go/genairequest.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "45d3dc978213390ba4710161842cdb163fd2eeb3273e4c42526fbf9d989cfc6a"
+                "content_sha256": "28f720f15f9a0d04a04566447755049ce93d690f5663667a2e5cd55f7a699152"
               },
               {
                 "url": "https://aihub.qualcomm.com/models",
-                "shows": "\"All Models Optimized and Validated by Qualcomm\"; \"541 model variants (235 models)\".",
-                "accessed": "2026-09-27",
+                "shows": "\"All Models Optimized and Validated by Qualcomm\"; \"731 variants · 282 models\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "f02a64504890679e22602a30e7b92161e02cd78785a2b0f0e300c185a6d58f79"
+                "content_sha256": "7a9cd6ef5322ce18bf4fd55609a1c556830d135d265bce6bd3be6748caa95588"
               }
             ]
           },
@@ -236541,9 +236560,9 @@
           "maturity": 1.7,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Qualcomm AI Hub Workbench, the hosted compile and profiling service, has no entry of its own; the features that depend on it are why the openness reading is open core. The package metadata still links quic/ai-hub-models, an earlier name of the same repository."
         },
@@ -236633,14 +236652,14 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "Most bundle versions are hosted on NVIDIA's NGC, which publishes no download counts, and the remainder on Project MONAI's Hugging Face organization, whose counters would cover only part of the zoo. No reading was recorded.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/Project-MONAI/model-zoo/HEAD/models/model_info.json",
                 "shows": "Index of released bundle versions and their download sources, e.g. \"source\": \"https://api.ngc.nvidia.com/v2/models/nvidia/monaihosting/spleen_ct_segmentation/versions/0.1.0/files/...\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b1f8b15ef896e121bd89a730722c8b4b80e1caf2932d4c54813a19e16283b9a9"
+                "content_sha256": "c8c495dbab1902368ce5a30caa6c24913427b1accf98f46192e8c92587f8676a"
               }
             ]
           },
@@ -236652,28 +236671,28 @@
             "relative_to": "nvidia-ngc-catalog",
             "relation": "at",
             "note": "Like the NGC catalog, the zoo hosts versioned packages under its operator's own accounts and serves them by name through a download API. Contributors cannot publish directly; each bundle arrives by a pull request the maintainers review, so it is a curated collection rather than an open registry.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/Project-MONAI/model-zoo/HEAD/CONTRIBUTING.md",
                 "shows": "\"All code changes to the dev branch must be done via pull requests.\" \"Wait for reviews; if there are reviews, make point-to-point responses\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "afb6678093fc4e1dce9e2852af135fa83d45b7e8d97defb17aff1a42a9f7e8a4"
               },
               {
                 "url": "https://raw.githubusercontent.com/Project-MONAI/model-zoo/HEAD/README.md",
                 "shows": "\"for each distinct version of a bundle, it will be archived as a .zip file ... and stored in Releases.\" \"python -m monai.bundle download \"spleen_ct_segmentation\" --bundle_dir \"bundles/\"\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "21d14ec7c5e9e57b69b97cf66fd2c6e7edf3b5eb1ca85f54544b5ee30666ab69"
               },
               {
                 "url": "https://raw.githubusercontent.com/Project-MONAI/model-zoo/HEAD/models/model_info.json",
                 "shows": "Per-version sources on NGC (\"api.ngc.nvidia.com/v2/models/nvidia/monaihosting/...\") and Hugging Face (\"https://huggingface.co/MONAI/vista3d/tree/0.5.11\").",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b1f8b15ef896e121bd89a730722c8b4b80e1caf2932d4c54813a19e16283b9a9"
+                "content_sha256": "c8c495dbab1902368ce5a30caa6c24913427b1accf98f46192e8c92587f8676a"
               }
             ]
           },
@@ -236683,9 +236702,9 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -236699,17 +236718,17 @@
             "score": 2,
             "class": "source_available",
             "components": "license:none-declared(no LICENSE file in the 146-path tree and no license field in package.json; CONTRIBUTING.md points at a root LICENSE that does not exist);source:public(github.com/pytorch/hub, model pages and CI scripts)",
-            "governing_release": "pytorch/hub master at c7895df (last push 2024-04-15); the repository cuts no releases",
+            "governing_release": "pytorch/hub master at c3beaae (2026-10-03, a CI runner change; the commit before it, c7895df, is from 2024-04-15); the repository cuts no releases",
             "confidence": "high",
-            "note": "The model pages, tag list and test scripts are all public, but the repository grants no license, and its contributing guide points at a LICENSE file that does not exist. All rights stay with the authors, so the hub can be read but not freely reused. No license is declared anywhere the publisher could declare one, so the license tier is unstated.",
-            "last_verified": "2026-09-27",
+            "note": "The model pages, tag list and test scripts are all public, but the repository declares no license anywhere, and its contributing guide points at a LICENSE file that does not exist. All rights therefore stay with the authors, so the hub can be read but not freely reused.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://ungh.cc/repos/pytorch/hub/files/master",
-                "shows": "Full file listing of pytorch/hub master (sha c7895df), 146 paths; no LICENSE, COPYING or LICENSES/ path",
-                "accessed": "2026-09-27",
+                "shows": "Full file listing of pytorch/hub master (sha c3beaae), 146 paths; no LICENSE, COPYING or LICENSES/ path",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "621faf201994486958373f90e5edc262da0425b58cbeb51a414003e3742b7438",
+                "content_sha256": "01bec9ec6f8e2c6625b149c653b4f92194c741e0f8549aa83bf860451ae321c3",
                 "establishes": [
                   "license",
                   "source"
@@ -236718,7 +236737,7 @@
               {
                 "url": "https://ungh.cc/repos/pytorch/hub/files/master/CONTRIBUTING.md",
                 "shows": "\"By contributing to hub, you agree that your contributions will be licensed under the LICENSE file in the root directory of this source tree.\" No such file exists in the listing.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "506c14ac8766098f36ed491883ff59f4ef143129be7cffe307f0ebc3833104f8",
                 "establishes": [
@@ -236728,7 +236747,7 @@
               {
                 "url": "https://ungh.cc/repos/pytorch/hub/files/master/package.json",
                 "shows": "package.json lists four front-end dependencies and no license field",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "38c43f28302c7c0d3e9e21982a46ee3027b2eaf56a34f9dfe951e82d05aa93df",
                 "establishes": [
@@ -236737,13 +236756,20 @@
               },
               {
                 "url": "https://ungh.cc/repos/pytorch/hub",
-                "shows": "pytorch/hub: \"Submission to https://pytorch.org/hub/\", default branch master, pushedAt 2024-04-15, 1,435 stars, 247 forks",
-                "accessed": "2026-09-27",
+                "shows": "pytorch/hub: \"Submission to https://pytorch.org/hub/\", default branch master, pushedAt 2026-10-03, 1,446 stars, 250 forks",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "fd99768569cbdd0917a7c832ea89f0d1ae1caae41b657fa219ffeda2810cd558",
+                "content_sha256": "57ed079988edc4bc75009b7fbf31bb009ca30a3803e37bd96e9c170866e967ca",
                 "establishes": [
                   "source"
                 ]
+              },
+              {
+                "url": "https://api.github.com/repos/pytorch/hub/commits?sha=master&per_page=5",
+                "shows": "Newest master commit c3beaae, 2026-10-03, \"Run TorchHub on an OSDC runner (#361)\"; the one before it, c7895df, is from 2024-04-15.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "202bfe356775d03a98507b3a662c5c6d59838daa22aa2f7d472ed5b819241d9c"
               }
             ],
             "bucket": "open-ish",
@@ -236776,14 +236802,14 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "The index publishes no load or download counts, and torch.hub ships inside every PyTorch install, so PyTorch's own downloads measure the framework rather than the hub. No reading was recorded.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://pytorch.org/hub/",
                 "shows": "Model index grouped by type (Audio 8, Generative 2, Nlp 3, Scriptable 21, Vision 41) with no download, pull or usage counters on the page",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "6b89527bd68e2ee40b3e575e2b9886209abd6ee42d1771b66ec34e6f58602097"
+                "content_sha256": "dcf802af868754f7a2c3fa4228b959edf1eae53c930a9fe7c227167053b0a971"
               }
             ]
           },
@@ -236796,32 +236822,32 @@
             "relation": "one_below",
             "note": "Like the MONAI zoo, entries arrive by a reviewed pull request, but the hub keeps only a page per model: the code stays in the publisher's repository and the README says the hub does not host pretrained weights. That makes it an index over other people's hosting rather than a collection it stores and serves, which is the least any hub in this category does.",
             "comparison": {
-              "last_attested": "2026-09-27",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://ungh.cc/repos/Project-MONAI/model-zoo/files/dev/README.md",
                   "shows": "MONAI zoo README still says each bundle version \"will be archived as a .zip file ... and stored in Releases\" and is fetched with \"python -m monai.bundle download\"; same content hash as the copy its capability axis cites",
-                  "accessed": "2026-09-27",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
                   "content_sha256": "21d14ec7c5e9e57b69b97cf66fd2c6e7edf3b5eb1ca85f54544b5ee30666ab69"
                 }
               ]
             },
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://ungh.cc/repos/pytorch/hub/files/master/README.md",
                 "shows": "\"We accept submission to PyTorch hub through PR in `hub` repo.\" \"Add a `hubconf.py` in your repo\". \"Currently we don't support hosting pretrained weights, users with pretrained weights need to host them properly themselves.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "ae7bd7ee0ab39cb094ee1d0e5cd60f5d198e847bfd927140e074ea8cf19bfd51"
               },
               {
                 "url": "https://pytorch.org/hub/",
                 "shows": "\"Discover and publish models to a pre-trained model repository designed for research exploration.\" \"This is a beta release\"; 75 type tags across the listed models",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "6b89527bd68e2ee40b3e575e2b9886209abd6ee42d1771b66ec34e6f58602097"
+                "content_sha256": "dcf802af868754f7a2c3fa4228b959edf1eae53c930a9fe7c227167053b0a971"
               }
             ]
           },
@@ -236831,10 +236857,10 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
+            "date": "2026-12-17",
             "basis": "verified"
           },
-          "version_note": "The submission repository has had no push since April 2024 and the site still calls the hub a beta release. The repository carries no license grant, so its pages can be read but not freely reused; the torch.hub loader is part of pytorch."
+          "version_note": "The submission repository's only commit since April 2024 moved its CI to another runner, and the site still calls the hub a beta release. The repository carries no license grant, so its pages can be read but not freely reused; the torch.hub loader is part of pytorch."
         }
       ]
     },
