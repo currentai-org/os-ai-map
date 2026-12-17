@@ -44491,11 +44491,12 @@
       "group": "Models",
       "group_slug": "models",
       "stage": {
-        "num": 4,
-        "name": "Competitive Open Ecosystem"
+        "num": 3,
+        "name": "Viable Alternatives"
       },
       "gaps": [
-        "resiliency"
+        "adoption",
+        "openness"
       ],
       "products": [
         {
@@ -49443,17 +49444,17 @@
           "type": "model",
           "description": "TRELLIS is Microsoft's family of 3D asset generation models built on structured 3D latents. The original models turn a text or image prompt into radiance fields, 3D Gaussians or textured meshes; TRELLIS.2, a 4B model, generates meshes with PBR materials from a single image at voxel resolutions up to 1536 cubed and can texture an existing mesh from a reference image.",
           "openness": {
-            "score": 5,
-            "class": "open_source",
-            "components": "weights:open(the TRELLIS image and text models and TRELLIS.2-4B download from Hugging Face without a gate);data:open(TRELLIS-500K is published as metadata over its public source collections with the toolkits to rebuild it, and the TRELLIS.2 card states that the dataset is publicly released);code:open(both repositories publish full training code (train.py and the trainers));license:MIT(OSI; the models and the majority of the code; a few rendering submodules carry their own licenses)",
+            "score": 2,
+            "class": "restricted",
+            "components": "weights:open(the TRELLIS image and text models and TRELLIS.2-4B download from Hugging Face without a gate);data:open(TRELLIS-500K is published as metadata over its public source collections with the toolkits to rebuild it, and the TRELLIS.2 card states that the dataset is publicly released);code:open(both repositories publish full training code (train.py and the trainers));license:MIT(OSI; the TRELLIS and TRELLIS.2 models and most of the code)+NVIDIA-Source-Code-License(nvdiffrast, which the GLB export in both repositories imports and both README install commands fetch; non-commercial use only. The gaussian and radiance-field renderers, TRELLIS's own gaussian_render.py and the diffoctreerast and mip-splatting packages its install command fetches, carry Inria's research-only license as well)",
             "confidence": "high",
-            "note": "TRELLIS publishes everything needed to reproduce it: MIT-licensed weights, the full training code, and the TRELLIS-500K training set with the tools to rebuild it from its public sources. Only a few third-party rendering submodules sit under other licenses.",
-            "last_verified": "2026-09-26",
+            "note": "TRELLIS publishes MIT-licensed weights, the full training code, and the TRELLIS-500K training set with the tools to rebuild it. Turning a generation into a textured mesh, the output both versions advertise, runs through NVIDIA's nvdiffrast, which the install commands fetch and whose license permits research and evaluation use only, so the pipeline as published is limited to non-commercial use.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://ungh.cc/repos/microsoft/TRELLIS/files/main/LICENSE",
                 "shows": "LICENSE body: \"MIT License / Copyright (c) Microsoft Corporation.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
                 "establishes": [
@@ -49463,7 +49464,7 @@
               {
                 "url": "https://ungh.cc/repos/microsoft/TRELLIS.2/files/main/LICENSE",
                 "shows": "TRELLIS.2 LICENSE body: \"MIT License / Copyright (c) Microsoft Corporation.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
                 "establishes": [
@@ -49473,9 +49474,9 @@
               {
                 "url": "https://huggingface.co/api/models?search=TRELLIS&author=microsoft&sort=downloads&direction=-1&limit=100",
                 "shows": "Hugging Face listing: the five TRELLIS and TRELLIS.2 checkpoints, license mit, public.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ad91779cf489b46757f7bed5631015e566d7b25d09ac5394143efafbbcc4fa9d",
+                "content_sha256": "da55af2910aa149e8c4973e717af52ad3eb6840560e3b11a5fe5f5b75dbc49d6",
                 "establishes": [
                   "weights"
                 ]
@@ -49483,7 +49484,7 @@
               {
                 "url": "https://ungh.cc/repos/microsoft/TRELLIS/files/main/README.md",
                 "shows": "README: \"We provide TRELLIS-500K, a large-scale dataset containing 500K 3D assets curated from Objaverse(XL), ABO, 3D-FUTURE, HSSD, and Toys4k\"; \"Release training code\"; \"The training code is centered around train.py\".",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "675a1bab7837d22972a776dec8e2a2eb01f9211bd40b4c57112a8335ccb9ec3e",
                 "establishes": [
@@ -49494,7 +49495,7 @@
               {
                 "url": "https://huggingface.co/microsoft/TRELLIS.2-4B/raw/main/README.md",
                 "shows": "TRELLIS.2 card: \"This model is released under the MIT License. The code and dataset are publicly released to facilitate reproduction and further research.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "ab08bd7f555372317d166220dbd2c17c73b5a238d45da018ef301c1e32aec8a8",
                 "establishes": [
@@ -49505,15 +49506,105 @@
               {
                 "url": "https://ungh.cc/repos/microsoft/TRELLIS.2/files/main/README.md",
                 "shows": "TRELLIS.2 README: \"We provide the full training codebase, enabling users to train TRELLIS.2 from scratch or fine-tune it on custom datasets.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "adc985d5a71fda0a5cb7287f58b6baa7de8db1568c4483ac210f3447b786552b",
                 "establishes": [
                   "code"
                 ]
+              },
+              {
+                "url": "https://ungh.cc/repos/microsoft/TRELLIS/files/main/README.md",
+                "shows": "Install command \". ./setup.sh --new-env --basic --xformers --flash-attn --diffoctreerast --spconv --mipgaussian --kaolin --nvdiffrast\"; the example lists its output \"`sample.glb`: a GLB file containing the extracted textured mesh\"; \"TRELLIS models and the majority of the code are licensed under the\"; \"The following submodules may have different licenses\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "675a1bab7837d22972a776dec8e2a2eb01f9211bd40b4c57112a8335ccb9ec3e",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/microsoft/TRELLIS.2/files/main/README.md",
+                "shows": "Install command \". ./setup.sh --new-env --basic --flash-attn --nvdiffrast --nvdiffrec --cumesh --o-voxel --flexgemm\"; the example lists its output \"`sample.glb`: The extracted PBR-ready 3D asset in GLB format.\"; nvdiffrast is \"Utilized for rendering generated 3D assets. This package is governed by its own\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "adc985d5a71fda0a5cb7287f58b6baa7de8db1568c4483ac210f3447b786552b",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/microsoft/TRELLIS/files/main/trellis/utils/postprocessing_utils.py",
+                "shows": "TRELLIS GLB export: \"import nvdiffrast.torch as dr\" at the top of the module that defines \"def to_glb(\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "34c5b9711cebd2991236c4913e6f653dfe5ffbb8ce31f7464bde334d46785a6e",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/microsoft/TRELLIS.2/files/main/o-voxel/o_voxel/postprocess.py",
+                "shows": "TRELLIS.2 GLB export: \"import nvdiffrast.torch as dr\" at the top of the module that defines \"def to_glb(\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "ef51a1ba0f2748ffb4c265b47d382cee956f23c6a52d0f3587e6d8beccb7e54a",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/microsoft/TRELLIS/files/main/setup.sh",
+                "shows": "The --nvdiffrast step runs \"git clone https://github.com/NVlabs/nvdiffrast.git /tmp/extensions/nvdiffrast\" and \"pip install /tmp/extensions/nvdiffrast\"; the --mipgaussian step runs \"pip install /tmp/extensions/mip-splatting/submodules/diff-gaussian-rasterization/\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "e536f1152eb8243dc59d818d3db9eddc1818486a1c4823657331165fbd2ca553",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/microsoft/TRELLIS.2/files/main/setup.sh",
+                "shows": "The --nvdiffrast step runs \"git clone -b v0.4.0 https://github.com/NVlabs/nvdiffrast.git /tmp/extensions/nvdiffrast\" and \"pip install /tmp/extensions/nvdiffrast --no-build-isolation\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "76ae48346aa8596be366baf8f3e801ed90bbe352404052f912ce6dd4d9ec5ef6",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/NVlabs/nvdiffrast/files/main/LICENSE.txt",
+                "shows": "\"Nvidia Source Code License (1-Way Commercial)\"; \"3.3 Use Limitation. The Work and any derivative works thereof only may be used or intended for use non-commercially.\"",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "ce20436c2730611757d3c7ed2b4d9bef8315a8a0af0540ff8baa5dce7a94f5da",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/microsoft/TRELLIS/files/main/trellis/renderers/gaussian_render.py",
+                "shows": "Header: \"Copyright (C) 2023, Inria\"; \"This software is free for non-commercial, research and evaluation use\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "80f2e7ce8ae64a0f9a08207ceed250657ccf943c803054318f5776a6123dbbc3",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://ungh.cc/repos/JeffreyXiang/diffoctreerast/files/master/LICENSE",
+                "shows": "\"This *Software* is a derivative work of the *Original Software*\"; \"The *Software* may be used \"non-commercially\", i.e., for research and/or evaluation purposes only.\"",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "a455ed304a209a3cfa38148b3fe15103a43d397962a89d5108c3175a86373a39",
+                "establishes": [
+                  "license"
+                ]
               }
             ],
-            "bucket": "open",
+            "bucket": "closed",
             "components_parts": [
               {
                 "key": "weights",
@@ -49551,7 +49642,11 @@
                 "parts": [
                   {
                     "value": "MIT",
-                    "detail": "OSI; the models and the majority of the code; a few rendering submodules carry their own licenses"
+                    "detail": "OSI; the TRELLIS and TRELLIS.2 models and most of the code"
+                  },
+                  {
+                    "value": "NVIDIA-Source-Code-License",
+                    "detail": "nvdiffrast, which the GLB export in both repositories imports and both README install commands fetch; non-commercial use only. The gaussian and radiance-field renderers, TRELLIS's own gaussian_render.py and the diffoctreerast and mip-splatting packages its install command fetches, carry Inria's research-only license as well"
                   }
                 ]
               }
@@ -49610,9 +49705,9 @@
           "overall_basis": "adoption_and_capability",
           "tier": "leading",
           "maturity": 4.6,
-          "mature": true,
+          "mature": false,
           "freshness": {
-            "date": "2026-09-26",
+            "date": "2026-12-13",
             "basis": "verified",
             "latest_axis_confirmation": "2026-12-17"
           }
@@ -64943,19 +65038,19 @@
           ],
           "description": "Supervised fine-tuning dataset of roughly 939,000 samples combining 18 data sources, created by the Allen Institute for AI for its Tulu 3 post-training recipe. It covers conversation, instruction-following, math, code, safety and multilingual data across more than 70 languages, and underpins the Tulu 3 model family.",
           "openness": {
-            "score": 5,
+            "score": 4,
             "class": "open",
-            "components": "license:odc-by(mixed subset licenses incl CC-BY-NC);access:ungated;dataset_card:present",
+            "components": "license:odc-by(the mixture as a whole; the card states that different licenses apply to its subsets and that some portions are non-commercial)+per-component(each subset keeps its source's license; No Robots (9,500 rows, source value ai2-adapt-dev/no_robots_converted) is CC-BY-NC-4.0, and the card names no license for the FLAN v2 subset);access:ungated;dataset_card:present",
             "confidence": "high",
-            "note": "ODC-BY licensed and ungated with a full dataset card, though some subsets carry non-commercial licenses.",
-            "last_verified": "2026-12-11",
+            "note": "The mixture is released under ODC-BY and downloads without a gate, but each subset keeps its own license and one of them, No Robots, is non-commercial. Every row names its subset in the source field, so commercial users can drop the rows whose source is ai2-adapt-dev/no_robots_converted. The card gives no license for the FLAN v2 subset, which can be filtered the same way.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/allenai/tulu-3-sft-mixture",
                 "shows": "The dataset page is publicly served with a card that says \"The Tulu 3 SFT mixture was used to train the\" Tulu 3 model series.",
-                "accessed": "2026-12-11",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "242e35d951e8f414cbadbe2e49f312db0fce73b2344a8f912a5a22e1453161b4",
+                "content_sha256": "7f4970563174edbbb27f314e79e70d6b678b8eed7ff33b4b6441b29b7dacdc1c",
                 "establishes": [
                   "availability",
                   "documentation",
@@ -64964,8 +65059,8 @@
               },
               {
                 "url": "https://huggingface.co/datasets/allenai/tulu-3-sft-mixture/raw/main/README.md",
-                "shows": "The raw dataset card gives the license as \"license: odc-by\", and its note says \"different licenses apply to subsets of the data. Some portions of the dataset are non-commercial.\"",
-                "accessed": "2026-12-11",
+                "shows": "The raw dataset card gives the license as \"license: odc-by\", and its note says \"different licenses apply to subsets of the data. Some portions of the dataset are non-commercial.\" It lists \"[No Robots](https://huggingface.co/datasets/HuggingFaceH4/no_robots) (CC-BY-NC-4.0), 9,500 prompts\", lists \"[`ai2-adapt-dev/flan_v2_converted`](https://huggingface.co/datasets/ai2-adapt-dev/flan_v2_converted), 89,982 prompts\" with no license, and documents the field \"`source` (str): the source dataset for the given sample\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "1b6fff37d3f206b70086d9d65015a75dfb98b603a99af7330b0d44cd198464d6",
                 "establishes": [
@@ -64976,11 +65071,21 @@
               {
                 "url": "https://huggingface.co/api/datasets/allenai/tulu-3-sft-mixture",
                 "shows": "The Hub API metadata is public and ungated (a gated field set to false), with tags including \"license:odc-by\" and \"multilinguality:multilingual\".",
-                "accessed": "2026-12-11",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "7724c759ed4d1e6d7a7a6dedd304cb8fc6d0212797ad8ab78794014befcf16ba",
+                "content_sha256": "9d28f078d2ba85ea76da4ffa4b1b74c5c51401c680a351b247f84f8f6b8899f3",
                 "establishes": [
                   "availability",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://datasets-server.huggingface.co/statistics?dataset=allenai/tulu-3-sft-mixture&config=default&split=train",
+                "shows": "Column statistics for the train split: the source column has 19 values, among them \"ai2-adapt-dev/no_robots_converted\":9500 of \"num_examples\":939343.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "dcb80774a7687712c9bfa84e877e1b0d63d1ed6019e2a64bddf03f00dd64325f",
+                "establishes": [
                   "license"
                 ]
               }
@@ -64993,7 +65098,11 @@
                 "parts": [
                   {
                     "value": "odc-by",
-                    "detail": "mixed subset licenses incl CC-BY-NC"
+                    "detail": "the mixture as a whole; the card states that different licenses apply to its subsets and that some portions are non-commercial"
+                  },
+                  {
+                    "value": "per-component",
+                    "detail": "each subset keeps its source's license; No Robots (9,500 rows, source value ai2-adapt-dev/no_robots_converted) is CC-BY-NC-4.0, and the card names no license for the FLAN v2 subset"
                   }
                 ]
               },
@@ -65069,7 +65178,7 @@
           "freshness": {
             "date": "2026-09-29",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Some constituent subsets carry terms narrower than the mixture's own, which the card documents.",
           "lineage": {
