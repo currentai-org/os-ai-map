@@ -704,13 +704,14 @@ abstains when its list shows no data files. A model's cut-off list with no weigh
 as no weights, which the check does not yet guard against.
 
 One kind of model record is not read against the claim at all. A product can cite, under
-`weights`, the record of a tier it does not distribute, to show that the tier ships no weights:
-voyage-embeddings cites voyage-4-large's tokenizer-and-config repository beside voyage-4-nano's
-weights. When the source's own `shows` records the absence ("no weight file", "only a LoRA
-adapter"), the record was cited for that absence. Its file list then neither disagrees with
-`weights: open` nor confirms it, so the check abstains, and byte identity or the `shows` match
-decides. Only the source's `shows` counts here, not the component's detail, and quoting a file
-name such as `adapter_model.safetensors` is not a statement that weights are absent.
+`weights`, the record of a tier it does not distribute, to show that the tier ships no weights,
+beside the record of a tier whose weights it does distribute: a tokenizer-and-config repository
+for an API-only tier, cited next to an open checkpoint. When the source's own `shows` records the
+absence ("no weight file", "only a LoRA adapter"), the record was cited for that absence. Its
+file list then neither disagrees with `weights: open` nor confirms it, so the check abstains, and
+byte identity or the `shows` match decides. Only the source's `shows` counts here, not the
+component's detail, and quoting a file name such as `adapter_model.safetensors` is not a
+statement that weights are absent.
 
 A byte-identical body does not bypass this. The fields are read on an unchanged record too,
 because a record that contradicted its claim when it was recorded still contradicts it, and
