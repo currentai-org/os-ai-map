@@ -167,3 +167,40 @@ def test_no_window_in_the_committed_history_is_negative():
     windows = SC.increments(SC.read_history())
     assert all(w["increment"] >= 0 for w in windows)
     assert all(w["reset"] == (w["to_counter"] < w["from_counter"]) for w in windows)
+
+
+def test_a_carried_reading_main_already_holds_yields_to_main_and_is_no_conflict():
+    """The carry keeps readings until main has them. Main's copy wins, so a value a review
+    corrected is kept, and a reading delivered since is not added again."""
+    main_rows, _ = SC.merge([], {"github_release": [_gh("a", "o/a", "2026-12-06 00:00:00", 10, 1)],
+                                 "docker": []}, "2026-12-07")
+    carried, _ = SC.merge([], {"github_release": [_gh("a", "o/a", "2026-12-06 00:00:00", 11, 1),
+                                                  _gh("a", "o/a", "2026-12-13 00:00:00", 15, 1)],
+                               "docker": []}, "2026-12-14")
+    rows, added = SC.fold_carry(main_rows, carried, {})
+    assert added == 1
+    assert [(r["observed_at"], r["counter"]) for r in rows] == [
+        ("2026-12-06 00:00:00", "10"), ("2026-12-13 00:00:00", "15")]
+
+
+def test_a_carried_reading_follows_a_reattribution_main_merged():
+    """A review moved o/x from old to new and merged; the carry still names old. Folded in, the
+    reading moves to the declaring product, where main holds it already."""
+    main_rows, _ = SC.merge([], {"github_release": [_gh("new", "o/x", "2026-12-06 00:00:00", 7, 1)],
+                                 "docker": []}, "2026-12-07")
+    carried, _ = SC.merge([], {"github_release": [_gh("old", "o/x", "2026-12-06 00:00:00", 7, 1),
+                                                  _gh("old", "o/x", "2026-12-13 00:00:00", 9, 1)],
+                               "docker": []}, "2026-12-14")
+    declared = {("github_release", "o/x"): {"new"}}
+    rows, added = SC.fold_carry(main_rows, carried, declared)
+    assert added == 1 and SC.orphans(rows, declared) == []
+    assert {r["product_slug"] for r in rows} == {"new"}
+
+
+def test_the_delta_is_what_main_lacks_and_empty_once_main_has_it():
+    main_rows, _ = SC.merge([], {"github_release": [_gh("a", "o/a", "2026-12-06 00:00:00", 1, 1)],
+                                 "docker": []}, "2026-12-07")
+    later, _ = SC.merge(main_rows, {"github_release": [_gh("a", "o/a", "2026-12-13 00:00:00", 2, 1)],
+                                    "docker": []}, "2026-12-14")
+    assert [r["observed_at"] for r in SC.delta(later, main_rows)] == ["2026-12-13 00:00:00"]
+    assert SC.delta(later, later) == []
