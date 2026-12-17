@@ -277,6 +277,10 @@ cap who may use the artifact, or at what scale — not on the license family's r
   (higgs-audio). The Higgs license's Creator Use Grant does not lift it: the grant lets creators
   publish and monetize content made with the model, and excludes hosting the model, redistributing
   it and embedding it in a product.
+  The FLUX Kommunity License 1.0 (FLUX 3 Image Klein) sits here for the same reason. Its one
+  commercial right lets a licensee under USD 5M in group revenue use the outputs commercially and
+  run the model in production to make them, while distributing the model or a derivative stays
+  non-commercial; the rest of the grant is non-commercial and non-production use.
 - **Bounded community licenses** land in `use_bounded`: the Stability AI Community
   License, the LTX-2 and LTXV licenses, LFM Open, the Moondream Model License 1.0, and the
   territorially bounded Tencent Hunyuan, Tencent Hunyuan 3D and MiniMax H3 community licenses.

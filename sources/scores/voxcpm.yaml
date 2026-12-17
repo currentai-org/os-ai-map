@@ -70,25 +70,52 @@ capability:
   score: 3
   basis: benchmark
   basis_detail: self-reported Seed-TTS-eval WER and speaker similarity
-  value: 2B parameters, 30 languages, 48 kHz output, voice design and controllable voice cloning; the README reports
-    Seed-TTS-eval WER and speaker similarity against other systems.
+  value: 2B parameters, 30 languages, 48 kHz output, voice design and controllable voice cloning. On the
+    README's 24-language MiniMax test its per-language rows average about 6.8 WER and 82.3 speaker similarity,
+    against 11.0 and 65.5 for ElevenLabs.
   confidence: low
-  note: The widest language coverage of the open TTS models here. It is not on the Artificial Analysis TTS leaderboard,
-    so it is placed on its own reported results on a shared public test set, level with Kokoro, rather than on a
-    blind listening test.
-  relative_to: kokoro
-  relation: at
-  last_verified: '2026-09-27'
+  note: A multilingual open model with voice design as well as cloning. Listeners have not rated it, but
+    on a shared 24-language test set it beats ElevenLabs Multilingual v2, which they place mid-table in
+    the Artificial Analysis arena, on average intelligibility and speaker similarity, so it sits with that
+    voice, below ElevenLabs' current models.
+  relative_to: elevenlabs-tts
+  relation: two_below
+  comparison:
+    last_attested: '2026-12-16'
+    sources:
+    - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+      shows: Row 2 is "Eleven v4 Turbo" at an Elo of 1345, "95% interval 1331 to 1359"; row 56 is ElevenLabs'
+        "Multilingual v2" at 1090, "95% interval 1080 to 1100". "There are 20 open weights models out of
+        110 total."
+      accessed: '2026-12-16'
+      http_status: 200
+      content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
+  last_verified: '2026-12-16'
   sources:
   - url: https://huggingface.co/openbmb/VoxCPM2/raw/main/README.md
     shows: '"**VoxCPM2** is a tokenizer-free, diffusion autoregressive Text-to-Speech model — **2B parameters**,
       **30 languages**, **48kHz** audio output".'
-    accessed: '2026-09-27'
+    accessed: '2026-12-16'
     http_status: 200
-    content_sha256: c18d2ffbfb2f0aec770481c967842aee6c200cde65f6b033efd892a849986fda
+    content_sha256: feb850b390aa5051b81cbdc73b048361273552f003dd386b4da9c39ec9b6f055
   - url: https://raw.githubusercontent.com/OpenBMB/VoxCPM/HEAD/README.md
-    shows: README section "### Seed-TTS-eval" with a "Seed-TTS-eval WER(⬇)&SIM(⬆) Results" table comparing VoxCPM
-      with other systems.
-    accessed: '2026-09-27'
+    shows: 'README "### MiniMax-Multilingual-Test": "Minimax-MLS-test WER(⬇) Results" and "Minimax-MLS-test
+      SIM(⬆) Results" tables with columns Minimax, ElevenLabs, Qwen3-TTS, FishAudio S2 and VoxCPM2 over
+      24 languages, e.g. "| Thai       | 2.701     | 73.936     |".'
+    accessed: '2026-12-16'
     http_status: 200
-    content_sha256: f670fdf5f3faea03a71f717d25057b3bc100742edd9feb24d375443b091cc61f
+    content_sha256: 823003ba8b67b44610ec5029bf5231b18c5cd299f0210d7936a34fc2791a76ac
+  - url: https://arxiv.org/html/2505.07916
+    shows: 'Table 2, "Objective Evaluation Metrics on the Multilingual Test Set", compares MiniMax-Speech
+      with ElevenLabs Multilingual v2 per language, with the figures the VoxCPM README repeats (Thai WER
+      2.701 and 73.936): "We assessed the performance of MiniMax-Speech against the ElevenLabs Multilingual
+      v2 model in multilingual synthesis."'
+    accessed: '2026-12-16'
+    http_status: 200
+    content_sha256: 86127d033a8f4182a0c0aa87ebdd290dfb62a1d31cc56f30e853de665281c6eb
+  - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+    shows: The board has no VoxCPM row; row 56 is ElevenLabs' "Multilingual v2", "95% interval 1080 to 1100".
+      "There are 20 open weights models out of 110 total."
+    accessed: '2026-12-16'
+    http_status: 200
+    content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006

@@ -93,27 +93,53 @@ adoption:
     http_status: 200
     content_sha256: 32ecfed076898e4b5b24ddabff987ca2ac4d73335bf28838d279813dbe3080b0
 capability:
-  score: 3
+  score: 2
   basis: benchmark
   basis_detail: self-reported seed-tts eval results for ZONOS2; Zonos v0.1 on the Artificial Analysis TTS leaderboard
-  value: ZONOS2, the current release, is not on the Artificial Analysis TTS leaderboard; Zyphra's announcement reports
-    its seed-tts eval and ZTTS1-Eval results in charts. The superseded Zonos-v0.1 ranks 74th of 91 at an Elo of 1000.
+  value: ZONOS2, the current release, is not on the Artificial Analysis TTS leaderboard. Its technical report's
+    ZTTS1-Eval tables set it beside Fish S2 Pro, Cartesia Sonic 3.5, ElevenLabs V3 and Inworld TTS 2. In Quality
+    Mode it leads Inworld TTS 2 on both word error rate and speaker similarity on the in-the-wild set (about 5.8
+    and 64.8 against 6.4 and 59.7 over the 14 languages both report) but trails it on word error rate on the
+    clean set (5.58 against 4.56), and it beats none of the others on both. The superseded Zonos-v0.1 ranks
+    92nd of 110, where the board fixes its Elo scale at 1000.
   confidence: low
-  note: The new ZONOS2 has no listener rating yet, so it is placed on its own results on the shared Seed-TTS test set,
-    level with Kokoro. Its predecessor sits in the lower part of the arena, and a rating for ZONOS2 would replace this
-    reading.
+  note: The new ZONOS2 has no listener rating yet. In its own report it beats Inworld's commercial voice on
+    both intelligibility and speaker similarity in one test but trails it on intelligibility in another, and
+    outscores none of the other rated voices on both, so it sits level with Kokoro. Its predecessor sits in
+    the lower part of the arena.
   relative_to: kokoro
   relation: at
-  last_verified: '2026-09-27'
+  comparison:
+    last_attested: '2026-12-16'
+    sources:
+    - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+      shows: Row 70 is "Kokoro 82M v1.0" at an Elo of 1060, "95% interval 1050 to 1070", flagged open weights;
+        "There are 20 open weights models out of 110 total."
+      accessed: '2026-12-16'
+      http_status: 200
+      content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
+  last_verified: '2026-12-16'
   sources:
   - url: https://artificialanalysis.ai/text-to-speech/leaderboard
-    shows: Leaderboard entry "name":"Zonos-v0.1" (creator Zyphra) with "openWeights":true.
-    accessed: '2026-09-27'
+    shows: Row 92 is "Zonos-v0.1" (creator Zyphra), flagged open weights, its Elo "Fixed at 1000 as the
+      reference point for this board's Elo scale."; no ZONOS2 row. "There are 20 open weights models out
+      of 110 total."
+    accessed: '2026-12-16'
     http_status: 200
-    content_sha256: c47830eae772fcda4c6de3faa98098076879d26d710125ad4d0223c748619205
+    content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
   - url: https://www.zyphra.com/our-work/zonos2
-    shows: 'Announcement: "competitive with leading open-source TTS models on widely used open benchmarks such as seed-tts
-      eval".'
-    accessed: '2026-09-27'
+    shows: 'Announcement: "competitive with leading open-source TTS models on widely used open benchmarks
+      such as" "seed-tts eval".'
+    accessed: '2026-12-16'
     http_status: 200
-    content_sha256: 8e08da3e7c10447b78154cd5dde944bb8f452243fbb6ba8fdd290e2c8e510ec6
+    content_sha256: a24a2b0ded3e771df5e9192c22637e503d1b401fed20be914af3ec7d79120c3e
+  - url: https://arxiv.org/html/2606.24320
+    shows: 'Technical report, Table III: "ZTTS1-Eval Clean zero-shot results across WER, MSR-UTMOS and speaker
+      similarity", with rows for ZONOS2 8B, "Fish S2 Pro", "Cartesia Sonic 3.5" and "Eleven Labs V3"; Fish
+      S2 Pro averages 4.87 WER and 79.0 similarity against 5.58 and 76.4 for ZONOS2 Quality Mode, and "Inworld
+      TTS 2" averages 4.56 WER. Table IV, "ZTTS1-Eval In-the-wild zero-shot results across WER, MSR-UTMOS, and
+      speaker similarity", has the same rows; over the 14 languages both report, ZONOS2 Quality Mode averages
+      about 5.8 WER and 64.8 similarity against 6.4 and 59.7 for Inworld TTS 2.'
+    accessed: '2026-12-16'
+    http_status: 200
+    content_sha256: 21692523252213cca7031da55d4391e2e314fd0aadd382598a337287559ec4ae
