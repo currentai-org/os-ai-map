@@ -8,8 +8,8 @@ openness:
       detail: the mixture as a whole; the card states that different licenses apply to its subsets and that
         some portions are non-commercial
     - name: per-component
-      detail: each subset keeps its source's license; No Robots (9,500 rows, source value
-        ai2-adapt-dev/no_robots_converted) is CC-BY-NC-4.0
+      detail: each subset keeps its source's license; No Robots (9,500 rows, source value ai2-adapt-dev/no_robots_converted)
+        is CC-BY-NC-4.0, and the card names no license for the FLAN v2 subset
     access:
       value: ungated
     dataset_card:
@@ -17,10 +17,12 @@ openness:
   confidence: high
   note: The mixture is released under ODC-BY and downloads without a gate, but each subset keeps its own
     license and one of them, No Robots, is non-commercial. Every row names its subset in the source field,
-    so commercial users can drop the rows whose source is ai2-adapt-dev/no_robots_converted.
+    so commercial users can drop the rows whose source is ai2-adapt-dev/no_robots_converted. The card gives
+    no license for the FLAN v2 subset, which can be filtered the same way.
   raw: license:odc-by(the mixture as a whole; the card states that different licenses apply to its subsets
-    and that some portions are non-commercial)+per-component(each subset keeps its source's license; No Robots
-    (9,500 rows, source value ai2-adapt-dev/no_robots_converted) is CC-BY-NC-4.0);access:ungated;dataset_card:present
+    and that some portions are non-commercial)+per-component(each subset keeps its source's license; No
+    Robots (9,500 rows, source value ai2-adapt-dev/no_robots_converted) is CC-BY-NC-4.0, and the card names
+    no license for the FLAN v2 subset);access:ungated;dataset_card:present
   last_verified: '2026-12-17'
   sources:
   - url: https://huggingface.co/datasets/allenai/tulu-3-sft-mixture
@@ -36,8 +38,9 @@ openness:
   - url: https://huggingface.co/datasets/allenai/tulu-3-sft-mixture/raw/main/README.md
     shows: 'The raw dataset card gives the license as "license: odc-by", and its note says "different licenses
       apply to subsets of the data. Some portions of the dataset are non-commercial." It lists "[No Robots](https://huggingface.co/datasets/HuggingFaceH4/no_robots)
-      (CC-BY-NC-4.0), 9,500 prompts" and documents the field "`source` (str): the source dataset for the given
-      sample".'
+      (CC-BY-NC-4.0), 9,500 prompts", lists "[`ai2-adapt-dev/flan_v2_converted`](https://huggingface.co/datasets/ai2-adapt-dev/flan_v2_converted),
+      89,982 prompts" with no license, and documents the field "`source` (str): the source dataset for the
+      given sample".'
     accessed: '2026-12-17'
     http_status: 200
     content_sha256: 1b6fff37d3f206b70086d9d65015a75dfb98b603a99af7330b0d44cd198464d6
