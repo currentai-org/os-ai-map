@@ -99,31 +99,56 @@ adoption:
 capability:
   score: 4
   basis: benchmark
-  basis_detail: RTEB, the Retrieval Embedding Benchmark, all 29 datasets
-  value: voyage-4-large is the top-performing model across all 29 RTEB datasets, ahead of voyage-4 by
-    1.87%, voyage-4-lite by 4.80%, Gemini Embedding 001 by 3.87%, Cohere Embed v4 by 8.20% and OpenAI
-    v3 Large by 14.05%; first production embedding model on a mixture-of-experts architecture, at 40%
-    lower serving cost than comparable dense models.
-  relative_to: harrier-oss
-  relation: one_below
-  confidence: medium
-  note: Voyage reports voyage-4-large ahead on RTEB in its own run, against baselines it chose, rather than
-    on an independent public leaderboard. Harrier-OSS reports 74.3 on MMTEB v2, a different benchmark. The
-    result is the hosted flagship's and says nothing about the separately listed open-weight voyage-4-nano.
-  last_verified: '2026-11-16'
+  basis_detail: RTEB(beta), mean nDCG@10 over its 17 public and 13 private tasks, from the leaderboard export
+    NVIDIA reports in arXiv 2612.02850 (Table 2); Voyage's own run over all 29 RTEB datasets alongside
+  value: voyage-4-large at 2048 dimensions averages 73.15 nDCG@10 on the 17 public RTEB(beta) tasks and
+    84.85 on the 13 private ones, against 74.57 and 86.13 for Nemotron-3-Embed-8B and 69.37 and 78.38 for
+    Qwen3-Embedding-8B, and 74.61 on the public tasks with evolved prompts; in Voyage's own run over all
+    29 RTEB datasets it leads voyage-4 by 1.87%, voyage-4-lite by 4.80%, Gemini Embedding 001 by 3.87%,
+    Cohere Embed v4 by 8.20% and OpenAI v3 Large by 14.05%; first production embedding model on a mixture-of-experts
+    architecture, at 40% lower serving cost than comparable dense models.
+  relative_to: embeddinggemma
+  relation: one_above
+  confidence: high
+  note: 'On the RTEB leaderboard, voyage-4-large is a step above EmbeddingGemma and ahead of Qwen3-Embedding-8B,
+    and within a point and a half of Nemotron Embed''s 8B model on both the public and the private tasks.
+    It does not lead the board: Octen-Embedding-8B is ahead on the public tasks and Nemotron Embed on the
+    private ones.'
+  comparison:
+    last_attested: '2026-12-17'
+    sources:
+    - url: https://arxiv.org/pdf/2612.02850
+      shows: 'Table 2, RTEB(beta) nDCG@10 averaged over 17 public and 13 private tasks from leaderboard
+        scores exported on November 30, 2026: "voyage-4-large (2048) – 73.15 84.85" beside "EmbeddingGemma-300M
+        308M 60.92 –", a public-task average with no private-task figure for EmbeddingGemma-300M, a checkpoint
+        embeddinggemma declares.'
+      accessed: '2026-12-17'
+      http_status: 200
+      content_sha256: 59eeb7f7b12008e82ac2f83915546a63e3c9bd7a5a5b8bb27fbda3bb4431170b
+  last_verified: '2026-12-17'
   sources:
+  - url: https://arxiv.org/pdf/2612.02850
+    shows: 'NVIDIA''s Nemotron 3.5 Embed and Rerank report, Table 2: RTEB(beta) nDCG@10 averaged separately
+      over 17 public and 13 private tasks, combining "leaderboard scores exported on November 30, 2026"
+      with NVIDIA''s own runs of open-weight models; rows "voyage-4-large (2048, evolved prompts) – 74.61",
+      "voyage-4-large (2048) – 73.15 84.85", "Qwen3-Embedding-8B 7.57B 69.37 78.38", "EmbeddingGemma-300M
+      308M 60.92" and "Octen-Embedding-8B 7.57B 75.36 81.57".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 59eeb7f7b12008e82ac2f83915546a63e3c9bd7a5a5b8bb27fbda3bb4431170b
   - url: https://blog.voyageai.com/2026/01/15/voyage-4/
     shows: '"is the top-performing model, surpassing" the other Voyage 4 models, Gemini Embedding 001, Cohere
       Embed v4 and OpenAI v3 Large "by an average of 1.87%, 4.80%, 3.87%, 8.20%, and 14.05%, respectively"
       over "all 29 datasets in the comprehensive" RTEB; voyage-4-large is described as the first production-grade
       embedding model that uses a mixture-of-experts architecture, with "serving costs 40% lower than comparable
       dense models".'
-    accessed: '2026-11-16'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: b181fb65c272cba41d271dc8760c5ae89b172217e262ec58d971e465af897e78
+    content_sha256: eafed1ed132cea4ca2cf1227136cf7727f78748071509a2c979b57c856c7950b
   - url: https://docs.voyageai.com/docs/embeddings
-    shows: The Voyage embeddings docs list voyage-4-large, voyage-4 and voyage-4-lite as current text embedding
-      models, with voyage-3 and voyage-2 families labeled "Previous generation".
-    accessed: '2026-11-16'
+    shows: The Voyage embeddings docs list voyage-4-large, voyage-4 and voyage-4-lite as the current text
+      embedding models, "All embeddings created with the 4 series are compatible with each other", and describe
+      voyage-3.5 as "Previous generation of text embeddings".
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: ffb200c6bb83b7b8de6c1849fdd4cf1e3869ab37c452eb04149ccacb134040c5
+    content_sha256: 9d7d4287e7e8cc5440141d188ad136ff707605db92d8f1d89509bef37c021f48
