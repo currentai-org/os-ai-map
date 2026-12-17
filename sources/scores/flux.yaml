@@ -1,48 +1,60 @@
 product: flux
 openness:
-  score: 2
-  class: restricted
+  score: 3
+  class: open_weights
   components:
     weights:
       value: open
-      detail: fifteen downloadable image checkpoints across FLUX.1, FLUX.2 and FLUX 3 Image Klein; the [dev]-licensed
-        ones and FLUX 3 Image Klein sit behind an automatically granted click-through on Hugging Face
+      detail: the FLUX 3 Image Klein checkpoint, with FP8 and NVFP4 variants, its text encoder and autoencoder,
+        downloads from Hugging Face behind an automatically granted click-through
     data:
       value: closed
-      detail: the model cards describe filtering of the pre-training data and release none of it
+      detail: the FLUX 3 Image Klein model card describes no training data and releases none
     code:
       value: partial
-      detail: the flux and flux2 repositories carry minimal inference code; no training pipeline
+      detail: reference inference code with prompt upsampling in the flux-3-image-klein repository; no training
+        pipeline, and fine-tuning is pointed at the Klein Base checkpoint
     license:
-    - name: FLUX-Non-Commercial-License-2.1
-      detail: 'the most restrictive license among the distributed checkpoints: FLUX.2 [dev] and the [klein] 9B models,
-        alongside FLUX [dev] Non-Commercial License v2.0 and the FLUX.1 [dev] Non-Commercial License v1.1.1; revenue-generating
-        use is excluded and a commercial license is sold separately'
+    - name: FLUX-Kommunity-License-1.0
+      detail: 'FLUX 3 Image Klein: free for non-commercial and non-production use, and a licensee whose group revenue
+        is under USD 5M may run it in production for commercial output; distribution and derivatives stay non-commercial,
+        outputs may not train competing models, and the license is revocable on notice'
     - name: Apache-2.0
-      detail: FLUX.1 [schnell] and the FLUX.2 [klein] 4B models
+      detail: the Qwen3-VL-4B-Instruct text encoder in the repository, the flux-3-image-klein-pup prompt upsampler
+        the reference code and Diffusers run by default, and the safety classifier the reference CLI loads
     context:
-      klein-license:
-      - name: FLUX-Kommunity-License-1.0
-        detail: 'FLUX 3 Image Klein, the downloadable model the capability score reads: free for non-commercial
-          and non-production use, and a licensee whose group revenue is under USD 5M may run it in production for
-          commercial output; distribution and derivatives stay non-commercial, outputs may not train competing models,
-          and the license is revocable on notice'
+      prior-release-licenses:
+      - name: FLUX-Non-Commercial-License-2.1
+        detail: 'the most restrictive license among the distributed checkpoints: FLUX.2 [dev] and the [klein] 9B
+          models, alongside FLUX [dev] Non-Commercial License v2.0 and the FLUX.1 [dev] Non-Commercial License v1.1.1;
+          revenue-generating use is excluded and a commercial license is sold separately'
+      - name: Apache-2.0
+        detail: FLUX.1 [schnell] and the FLUX.2 [klein] 4B models
+      prior-release:
+        value: distributed
+        detail: 'FLUX.1 and FLUX.2: fourteen checkpoints still downloadable, the [dev]-licensed ones behind an automatically
+          granted click-through, with minimal inference code and pre-training data filtered and not released'
+  governing_release: FLUX 3 Image Klein
   confidence: high
-  note: FLUX.1 [dev], FLUX.2 [dev] and the 9B [klein] models may not be used commercially without a paid license
-    from Black Forest Labs, while [schnell] and the [klein] 4B models are Apache 2.0. FLUX 3 Image Klein, the downloadable
-    model the capability score reads, allows commercial production use only below a revenue threshold. Only inference
-    code is published, the training data is not, and the API-only FLUX models are outside this reading.
-  raw: 'weights:open(fifteen downloadable image checkpoints across FLUX.1, FLUX.2 and FLUX 3 Image Klein; the [dev]-licensed
-    ones and FLUX 3 Image Klein sit behind an automatically granted click-through on Hugging Face);data:closed(the
-    model cards describe filtering of the pre-training data and release none of it);code:partial(the flux and flux2
-    repositories carry minimal inference code; no training pipeline);license:FLUX-Non-Commercial-License-2.1(the
+  note: FLUX 3 Image Klein, the current downloadable release, is free for non-commercial use, and smaller companies
+    below the license's revenue threshold may also run it in production for commercial output; redistributing it
+    stays non-commercial. Only inference code is published and the training data is not, and the older FLUX.1 and
+    FLUX.2 [dev] weights stay under non-commercial licenses.
+  raw: 'weights:open(the FLUX 3 Image Klein checkpoint, with FP8 and NVFP4 variants, its text encoder and autoencoder,
+    downloads from Hugging Face behind an automatically granted click-through);data:closed(the FLUX 3 Image Klein
+    model card describes no training data and releases none);code:partial(reference inference code with prompt upsampling
+    in the flux-3-image-klein repository; no training pipeline, and fine-tuning is pointed at the Klein Base checkpoint);license:FLUX-Kommunity-License-1.0(FLUX
+    3 Image Klein: free for non-commercial and non-production use, and a licensee whose group revenue is under USD
+    5M may run it in production for commercial output; distribution and derivatives stay non-commercial, outputs
+    may not train competing models, and the license is revocable on notice)+Apache-2.0(the Qwen3-VL-4B-Instruct
+    text encoder in the repository, the flux-3-image-klein-pup prompt upsampler the reference code and Diffusers
+    run by default, and the safety classifier the reference CLI loads);prior-release-licenses:FLUX-Non-Commercial-License-2.1(the
     most restrictive license among the distributed checkpoints: FLUX.2 [dev] and the [klein] 9B models, alongside
     FLUX [dev] Non-Commercial License v2.0 and the FLUX.1 [dev] Non-Commercial License v1.1.1; revenue-generating
     use is excluded and a commercial license is sold separately)+Apache-2.0(FLUX.1 [schnell] and the FLUX.2 [klein]
-    4B models);klein-license:FLUX-Kommunity-License-1.0(FLUX 3 Image Klein, the downloadable model the capability
-    score reads: free for non-commercial and non-production use, and a licensee whose group revenue is under USD
-    5M may run it in production for commercial output; distribution and derivatives stay non-commercial, outputs
-    may not train competing models, and the license is revocable on notice)'
+    4B models);prior-release:distributed(FLUX.1 and FLUX.2: fourteen checkpoints still downloadable, the [dev]-licensed
+    ones behind an automatically granted click-through, with minimal inference code and pre-training data filtered
+    and not released)'
   last_verified: '2026-12-17'
   sources:
   - url: https://cdn.jsdelivr.net/gh/black-forest-labs/flux2@main/model_licenses/LICENSE-FLUX-NON-COMMERICAL
@@ -131,6 +143,35 @@ openness:
     content_sha256: 0e9624cc8e07b44027ea082facf83e5c2905ca9ab0f7cd7e2c633ce70c31ac8c
     establishes:
     - weights
+    - license
+  - url: https://huggingface.co/black-forest-labs/flux-3-image-klein/resolve/main/README.md
+    shows: 'FLUX 3 Image Klein model card: "FLUX 3 Image Klein is a 5.6B open weights model designed for image editing";
+      "Inference code, prompt upsampling and the bounding box format: [black-forest-labs/flux-3-image-klein](https://github.com/black-forest-labs/flux-3-image-klein)
+      on GitHub"; "For fine-tuning, LoRA training and research, use [FLUX 3 Image Klein Base]"; "The Qwen3-VL-4B-Instruct
+      text encoder is under [Apache-2.0](text_encoder/LICENSE)"; the reference CLI notes "# safety classifier, always
+      loaded" (Falconsai/nsfw_image_detection) and "# required prompt upsampler (18.8 GB), on by default".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: feff00b5b7ad53e1ed51931520757df517b15ade573eaa2282ad3edb0654a14e
+    establishes:
+    - weights
+    - data
+    - code
+    - license
+  - url: https://huggingface.co/api/models/black-forest-labs/flux-3-image-klein-pup?expand[]=cardData&expand[]=gated&expand[]=siblings
+    shows: 'Hugging Face API record for "black-forest-labs/flux-3-image-klein-pup": "license":"apache-2.0", "base_model":["Qwen/Qwen3.5-9B"],
+      "gated":false.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 571d53506df873828ec908b2ebbb813fa74303880e6ff01c20ae1f22a47b968b
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/Falconsai/nsfw_image_detection?expand[]=cardData
+    shows: 'Hugging Face API record for "Falconsai/nsfw_image_detection": "license":"apache-2.0".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: a171e0a0e937ba12fc55df847530bb7045301ff0aacb1bdba3f1704a5c12ddc7
+    establishes:
     - license
 adoption:
   level: 4
