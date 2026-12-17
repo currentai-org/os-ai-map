@@ -286,7 +286,27 @@ adoption must describe a coherent product or product family.
 - Openness must describe the artifacts supporting the assessed capability and their necessary
   components (`docs/reference/openness.md`, "A compound license resolves on all of its parts").
 - Where hosted and downloadable offerings materially diverge, consider whether they constitute
-  distinct products.
+  distinct products, on the test below.
+
+Hosting an equivalent downloadable model is a distribution channel, not a reason to split: a
+hosted service that serves the same model a user can download is one product reached two ways,
+and no rule makes hosted and downloadable offerings separate products. A split is appropriate
+only when the offerings have materially different functionality, release identities, or access
+conditions that prevent a coherent assessment across all three axes, and only once each offering
+is confirmed to be independently identifiable and materially different from the other.
+
+Where a line is assessed as one product, its boundary includes its hosted release, and all three
+axes read that one boundary under the combine rules in "When one slug covers several releases".
+Where it is split, each product is assessed within its own boundary:
+
+- Each has a clear identity and its own artifact inventory.
+- Capability, adoption and openness are each read inside that product's boundary. A newer
+  hosted-only release does not automatically govern a separately assessed downloadable product.
+- Adoption is counted once. An artifact's measurement belongs to one of the two products, never
+  to both (`product_membership` in "Rulings are typed by relation").
+- The historical evidence and the identity lineage of the record that covered both are kept,
+  not discarded, and the split is recorded in `sources/resolution_ledger.yaml`.
+- The category's resulting distribution, stage and gaps are reviewed with the split.
 
 ## When one slug covers several releases
 
@@ -296,7 +316,7 @@ Collapsing releases into a tier means one score describes several things. The co
 |---|---|
 | adoption | **sum** across every declared artifact, every release included, then band |
 | capability | **max** across the tier's publicly obtainable releases inside the boundary |
-| openness | **the current release governs** |
+| openness | **the current release inside the boundary governs** |
 
 Adoption sums because it measures how much the family is used now, and a trailing 30-day window
 already makes it a measure of now: someone still downloading last year's release this month is a
@@ -355,11 +375,16 @@ as the current release, so the TTS model governs and the Apache-2.0 speech-to-te
 released weeks earlier in a collection of their own, are the separate line. Which line governs is
 a reading of what the row tracks, and the note says which.
 
-**A closed current release still governs.** When a vendor ships its newest release hosted-only
-while an older one stays downloadable (`wan`, `qwen-image`, `hunyuan-3d`, `qwen-omni`), the row is
-scored on the current release, 1/closed, and the older open release is recorded under
-`components.context` and named in the note. How far the open line trails is an availability
+**A closed current release governs only inside its own boundary.** When a vendor ships its
+newest release hosted-only while an older one stays downloadable, the boundary decides which
+release governs ("Establish the product boundary first"). Where the line is assessed as one
+product (`skyreels`, `qwen-image`, `qwen-omni`), its boundary includes the hosted release, so the
+row is scored on that current release, 1/closed, and the older open release is recorded under
+`components.context` and named in the note. How far the open line trails is then an availability
 question, not an openness one, and belongs to a separate attribute rather than to the score.
+Where the hosted and downloadable offerings are split into separately assessed products, the
+newer hosted-only release governs the hosted product only. It does not automatically govern the
+downloadable product, whose openness is read on the current release inside its own boundary.
 
 Genuinely different named licenses across the SKUs of one product are rare — `gemma` (Gemma and
 Apache-2.0), `hermes` (Apache-2.0 and Llama-3) and `zephyr` (Apache-2.0 and MIT) are the shape.
