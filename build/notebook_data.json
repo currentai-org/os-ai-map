@@ -24121,7 +24121,10 @@
           },
           "capability": {
             "score": null,
-            "basis": "n/a",
+            "status": "unresolved",
+            "unresolved_reason": "no_comparable_evidence",
+            "basis": "benchmark",
+            "basis_detail": "RTEB, the Retrieval Embedding Benchmark, and MTEB retrieval results",
             "value": "Unresolved: no comparable retrieval measurement of voyage-4-nano against models outside Voyage's own line.",
             "confidence": "low",
             "note": "No public result sets voyage-4-nano beside other publishers' models. Voyage's RTEB comparison covers only its three hosted models, and its own spreadsheet sets the nano against Voyage models alone, slightly below voyage-4-lite. The MTEB results repository holds a partial run that shares almost no tasks with its peers. The map shows no capability score for now; the hosted flagship's results are not this model's.",
@@ -24147,7 +24150,8 @@
                 "http_status": 200,
                 "content_sha256": "c6b464e9be507f13b4c51501f6661396a49806553f71d9724899e446c82f2412"
               }
-            ]
+            ],
+            "unresolved_reason_text": "no comparable evidence places it against its peers"
           },
           "overall_score": 3.0,
           "overall_basis": "adoption_only",
@@ -46368,25 +46372,13 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": null,
+            "status": "unresolved",
+            "unresolved_reason": "evidence_inconclusive",
             "basis": "feature_matrix",
             "value": "released text-to-image weights up to 2K (PixArt-Σ); no PixArt entry on the Artificial Analysis Text to Image Arena overall board, AA-Image-T2I v2.1, 86 models as served 2026-12-17",
             "confidence": "medium",
-            "relative_to": "flux",
-            "relation": "two_below",
-            "comparison": {
-              "last_attested": "2026-12-17",
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                  "shows": "Re-read of the peer: board \"AA-Image-T2I v2.1\", 86 entries; \"FLUX 3 Image Klein\", the best-placed downloadable FLUX model, is 33rd at an Elo of 1037.51, in its upper half.",
-                  "accessed": "2026-12-17",
-                  "http_status": 200,
-                  "content_sha256": "c918c6079c3248e79815a6d520f35ddddfaa7c6dbee0176a31cd1a89552be805"
-                }
-              ]
-            },
-            "note": "PixArt has no placement on the public text-to-image arena, while FLUX 3 Image Klein, the best-placed FLUX model with downloadable weights, sits in its upper half.",
+            "note": "PixArt has no placement on the public text-to-image arena. Published results set PixArt-Σ against FLUX.1, near the foot of that arena, where it trails on prompt following and leads on one image-quality measure, so its capability is unresolved.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
@@ -46395,12 +46387,13 @@
                 "http_status": 200,
                 "content_sha256": "66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd"
               }
-            ]
+            ],
+            "unresolved_reason_text": "the comparable evidence does not settle its band"
           },
-          "overall_score": 1.4,
-          "overall_basis": "adoption_and_capability",
+          "overall_score": 2.0,
+          "overall_basis": "adoption_only",
           "tier": null,
-          "maturity": 1.4,
+          "maturity": 2.0,
           "mature": false,
           "freshness": {
             "date": "2026-12-06",
@@ -46413,7 +46406,7 @@
               {
                 "axis": "capability",
                 "since": "2026-12-17",
-                "reason": "Placed at 1 on 2026-11-12 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability, so the 1 stands only as the last recorded value. The axis was last dated 2026-12-17 from AA-Image-T2I v2.1 (content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd), which lists no PixArt entry. Reassessed on 2026-12-17: in the SANA paper's comparison (arXiv 2410.10629, content sha256 d72fba2666d591798d7d2d60eb743903b82a98997717ad242631ed8e37adc851) PixArt-Sigma trails FLUX.1 [dev] and [schnell], which the board ranks 85th and 86th of 86, on GenEval (0.54 against 0.67 and 0.71) and DPG-Bench (80.5 against 84.0 and 84.8), but beats both on FID (6.15 against 10.15 and 7.94). Its own paper (arXiv 2403.04692, content sha256 8e9c2a0184deff7108524e6dfdd24266b00b8803ca3593227f453dc85a39bfab) reports human and GPT-4V preference over SDXL and Playground v2, which the board no longer ranks. The evidence conflicts at the board's foot, so it establishes neither band 2 nor capability below its threshold. Settled by a preference comparison against a model the board ranks, or an arena entry."
+                "reason": "Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-11-12 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability. The axis was last dated 2026-12-17 from AA-Image-T2I v2.1 (content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd), which lists no PixArt entry. Reassessed on 2026-12-17: in the SANA paper's comparison (arXiv 2410.10629, content sha256 d72fba2666d591798d7d2d60eb743903b82a98997717ad242631ed8e37adc851) PixArt-Sigma trails FLUX.1 [dev] and [schnell], which the board ranks 85th and 86th of 86, on GenEval (0.54 against 0.67 and 0.71) and DPG-Bench (80.5 against 84.0 and 84.8), but beats both on FID (6.15 against 10.15 and 7.94). Its own paper (arXiv 2403.04692, content sha256 8e9c2a0184deff7108524e6dfdd24266b00b8803ca3593227f453dc85a39bfab) reports human and GPT-4V preference over SDXL and Playground v2, which the board no longer ranks. The evidence conflicts at the board's foot, so it establishes neither band 2 nor capability below its threshold. Its record placed that 1 two below flux, attested on 2026-12-17 from https://artificialanalysis.ai/image/leaderboard/text-to-image (content sha256 c918c6079c3248e79815a6d520f35ddddfaa7c6dbee0176a31cd1a89552be805), which showed board \"AA-Image-T2I v2.1\", 86 entries; \"FLUX 3 Image Klein\", the best-placed downloadable FLUX model, is 33rd at an Elo of 1037.51, in its upper half. Settled by a preference comparison against a model the board ranks, or an arena entry."
               }
             ]
           },
@@ -48914,25 +48907,13 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": null,
+            "status": "unresolved",
+            "unresolved_reason": "no_comparable_evidence",
             "basis": "feature_matrix",
             "value": "released text-to-video and image-to-video weights (Open-Sora 2.0, 11B, up to 768px); no Open-Sora entry on the Artificial Analysis text-to-video boards (48 and 45 entries) or image-to-video boards (47 and 51 entries), read 2026-12-17",
             "confidence": "medium",
-            "relative_to": "ltx",
-            "relation": "one_below",
-            "comparison": {
-              "last_attested": "2026-12-17",
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"LTX-2.5 Fast\" is 38th at an Elo of 923.63 and \"LTX-2.5 Pro\" 39th, in the lower half.",
-                  "accessed": "2026-12-17",
-                  "http_status": 200,
-                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
-                }
-              ]
-            },
-            "note": "Open-Sora does not appear on the public video arenas, where LTX-2.5 places in the lower half of the text-to-video board. Its own report compares it with HunyuanVideo, but the map reads one public board per modality.",
+            "note": "Open-Sora does not appear on the public video arenas. Its own report compares it with HunyuanVideo, CogVideoX and closed services that the arenas do not rank, so its capability is unresolved.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
@@ -48948,10 +48929,11 @@
                 "http_status": 200,
                 "content_sha256": "dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431"
               }
-            ]
+            ],
+            "unresolved_reason_text": "no comparable evidence places it against its peers"
           },
           "overall_score": 1.0,
-          "overall_basis": "adoption_and_capability",
+          "overall_basis": "adoption_only",
           "tier": null,
           "maturity": 1.0,
           "mature": false,
@@ -48966,7 +48948,7 @@
               {
                 "axis": "capability",
                 "since": "2026-12-17",
-                "reason": "Placed at 1 on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability, so the 1 stands only as the last recorded value. The axis was last dated 2026-12-17 from the Artificial Analysis text-to-video and image-to-video pages (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a; content sha256 dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431), neither with an Open-Sora entry. Reassessed on 2026-12-17: the Open-Sora 2.0 report (arXiv 2503.09642, content sha256 fbba71d509293eb6aa4e10740386d7dd7d8ce2c1e01971e2e98ed04ca933f240) compares it by human preference with Runway Gen-3 Alpha, Luma Ray2, HunyuanVideo and Step-Video-T2V, and by VBench with HunyuanVideo and CogVideoX1.5, none of which the without-audio board ranks. Nothing places it above or below band 2's threshold. Settled by a comparison against a model the board ranks, such as an LTX-2.3 or LTX-2.5 release, or an arena entry."
+                "reason": "Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability. The axis was last dated 2026-12-17 from the Artificial Analysis text-to-video and image-to-video pages (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a; content sha256 dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431), neither with an Open-Sora entry. Reassessed on 2026-12-17: the Open-Sora 2.0 report (arXiv 2503.09642, content sha256 fbba71d509293eb6aa4e10740386d7dd7d8ce2c1e01971e2e98ed04ca933f240) compares it by human preference with Runway Gen-3 Alpha, Luma Ray2, HunyuanVideo and Step-Video-T2V, and by VBench with HunyuanVideo and CogVideoX1.5, none of which the without-audio board ranks. Nothing places it above or below band 2's threshold. Its record placed that 1 one below ltx, attested on 2026-12-17 from https://artificialanalysis.ai/video/leaderboard/text-to-video (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which showed on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"LTX-2.5 Fast\" is 38th at an Elo of 923.63 and \"LTX-2.5 Pro\" 39th, in the lower half. Settled by a comparison against a model the board ranks, such as an LTX-2.3 or LTX-2.5 release, or an arena entry."
               }
             ]
           },
@@ -49143,25 +49125,13 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": null,
+            "status": "unresolved",
+            "unresolved_reason": "no_comparable_evidence",
             "basis": "feature_matrix",
             "value": "released image-to-video weights (14 and 25 frames at 576x1024); no Stable Video Diffusion entry on the Artificial Analysis text-to-video boards (48 and 45 entries) or image-to-video boards (47 and 51 entries), read 2026-12-17",
             "confidence": "medium",
-            "relative_to": "ltx",
-            "relation": "one_below",
-            "comparison": {
-              "last_attested": "2026-12-17",
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"LTX-2.5 Fast\" is 38th at an Elo of 923.63 and \"LTX-2.5 Pro\" 39th, in the lower half.",
-                  "accessed": "2026-12-17",
-                  "http_status": 200,
-                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
-                }
-              ]
-            },
-            "note": "Stable Video Diffusion generates only from an image and has no entry on either public video arena. It sits below LTX-2.5, which places on the text-to-video board.",
+            "note": "Stable Video Diffusion generates only from an image and has no entry on either public video arena. Its only published comparison is a user study against releases the arenas no longer rank, so its capability is unresolved.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
@@ -49184,12 +49154,13 @@
                 "http_status": 200,
                 "content_sha256": "0513cc8b8da0aff30c91dbc899babe4d411e2d0ac68b8a0aff40103e1489c6b1"
               }
-            ]
+            ],
+            "unresolved_reason_text": "no comparable evidence places it against its peers"
           },
-          "overall_score": 1.8,
-          "overall_basis": "adoption_and_capability",
+          "overall_score": 3.0,
+          "overall_basis": "adoption_only",
           "tier": null,
-          "maturity": 1.8,
+          "maturity": 3.0,
           "mature": false,
           "freshness": {
             "date": "2026-09-27",
@@ -49202,7 +49173,7 @@
               {
                 "axis": "capability",
                 "since": "2026-12-17",
-                "reason": "Placed at 1 on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability, so the 1 stands only as the last recorded value. The axis was last dated 2026-12-17 from the Artificial Analysis text-to-video and image-to-video pages (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a; content sha256 dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431), neither with a Stable Video Diffusion entry, and the card (content sha256 0513cc8b8da0aff30c91dbc899babe4d411e2d0ac68b8a0aff40103e1489c6b1). Reassessed on 2026-12-17: the card's only comparison is a 2023 user study against GEN-2 and PikaLabs, releases neither video board ranks today (it ranks Runway Gen-4.5 and Pika 2.5), and the model generates only from an image, which the designated text-to-video board does not measure. Nothing places it above or below band 2's threshold. Settled by a comparison against a model the image-to-video or text-to-video board ranks, or an arena entry."
+                "reason": "Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability. The axis was last dated 2026-12-17 from the Artificial Analysis text-to-video and image-to-video pages (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a; content sha256 dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431), neither with a Stable Video Diffusion entry, and the card (content sha256 0513cc8b8da0aff30c91dbc899babe4d411e2d0ac68b8a0aff40103e1489c6b1). Reassessed on 2026-12-17: the card's only comparison is a 2023 user study against GEN-2 and PikaLabs, releases neither video board ranks today (it ranks Runway Gen-4.5 and Pika 2.5), and the model generates only from an image, which the designated text-to-video board does not measure. Nothing places it above or below band 2's threshold. Its record placed that 1 one below ltx, attested on 2026-12-17 from https://artificialanalysis.ai/video/leaderboard/text-to-video (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which showed on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"LTX-2.5 Fast\" is 38th at an Elo of 923.63 and \"LTX-2.5 Pro\" 39th, in the lower half. Settled by a comparison against a model the image-to-video or text-to-video board ranks, or an arena entry."
               }
             ]
           },
@@ -49361,25 +49332,13 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": null,
+            "status": "unresolved",
+            "unresolved_reason": "no_comparable_evidence",
             "basis": "feature_matrix",
             "value": "released text-to-video and image-to-video weights (CogVideoX1.5, 5B, up to 1360x768 and 10 seconds); no CogVideoX entry on the Artificial Analysis text-to-video boards (48 and 45 entries) or image-to-video boards (47 and 51 entries), read 2026-12-17",
             "confidence": "medium",
-            "relative_to": "open-sora",
-            "relation": "at",
-            "comparison": {
-              "last_attested": "2026-12-17",
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                  "shows": "Re-read of the peer: neither \"AA-Video-T2V-Silent v2.1\" (48 entries) nor \"AA-Video-T2V v2.1\" (45 entries) lists an Open-Sora model, so the peer remains unranked, level with CogVideoX.",
-                  "accessed": "2026-12-17",
-                  "http_status": 200,
-                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
-                }
-              ]
-            },
-            "note": "CogVideoX does not appear on the public video arenas and sits level with Open-Sora, another open video line with no placement there.",
+            "note": "CogVideoX does not appear on the public video arenas. The published comparisons set it against an earlier Kling release and against Open-Sora, neither of which an arena ranks, so its capability is unresolved.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
@@ -49402,12 +49361,13 @@
                 "http_status": 200,
                 "content_sha256": "46a3174c0d1ad976d71eff1eb4c0724c2c1dc008c7b0b7fcf355ed39fd1878b1"
               }
-            ]
+            ],
+            "unresolved_reason_text": "no comparable evidence places it against its peers"
           },
-          "overall_score": 1.4,
-          "overall_basis": "adoption_and_capability",
+          "overall_score": 2.0,
+          "overall_basis": "adoption_only",
           "tier": null,
-          "maturity": 1.4,
+          "maturity": 2.0,
           "mature": false,
           "freshness": {
             "date": "2026-11-12",
@@ -49420,7 +49380,7 @@
               {
                 "axis": "capability",
                 "since": "2026-12-17",
-                "reason": "Placed at 1 on 2026-11-12 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability, so the 1 stands only as the last recorded value. The axis was last dated 2026-12-17 from the Artificial Analysis text-to-video and image-to-video pages (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a; content sha256 dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431), neither with a CogVideoX entry, and the CogVideoX1.5-5B card (content sha256 46a3174c0d1ad976d71eff1eb4c0724c2c1dc008c7b0b7fcf355ed39fd1878b1). Reassessed on 2026-12-17: the CogVideoX paper (arXiv 2408.06072, content sha256 b557d7f37dbac9aa0a63d3d8430caebfb8c3db62ddfc867e3b58ccdcc29c40d7) reports human preference over Kling as of July 2024, a release the board no longer ranks, and the Open-Sora 2.0 report (content sha256 fbba71d509293eb6aa4e10740386d7dd7d8ce2c1e01971e2e98ed04ca933f240) puts CogVideoX1.5-5B below Open-Sora 2.0 on VBench, which no board ranks either. Nothing places it above or below band 2's threshold. Settled by a comparison against a model the board ranks, or an arena entry."
+                "reason": "Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-11-12 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability. The axis was last dated 2026-12-17 from the Artificial Analysis text-to-video and image-to-video pages (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a; content sha256 dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431), neither with a CogVideoX entry, and the CogVideoX1.5-5B card (content sha256 46a3174c0d1ad976d71eff1eb4c0724c2c1dc008c7b0b7fcf355ed39fd1878b1). Reassessed on 2026-12-17: the CogVideoX paper (arXiv 2408.06072, content sha256 b557d7f37dbac9aa0a63d3d8430caebfb8c3db62ddfc867e3b58ccdcc29c40d7) reports human preference over Kling as of July 2024, a release the board no longer ranks, and the Open-Sora 2.0 report (content sha256 fbba71d509293eb6aa4e10740386d7dd7d8ce2c1e01971e2e98ed04ca933f240) puts CogVideoX1.5-5B below Open-Sora 2.0 on VBench, which no board ranks either. Nothing places it above or below band 2's threshold. Its record placed that 1 level with open-sora, attested on 2026-12-17 from https://artificialanalysis.ai/video/leaderboard/text-to-video (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which showed neither \"AA-Video-T2V-Silent v2.1\" (48 entries) nor \"AA-Video-T2V v2.1\" (45 entries) lists an Open-Sora model, so the peer remains unranked, level with CogVideoX. Settled by a comparison against a model the board ranks, or an arena entry."
               }
             ]
           },
@@ -49568,25 +49528,13 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": null,
+            "status": "unresolved",
+            "unresolved_reason": "no_designated_board",
             "basis": "feature_matrix",
             "value": "released weights for portrait animation (image plus driving video to video, humans and animals, real-time on one GPU); portrait animation has no entry on the Artificial Analysis text-to-video boards, read 2026-12-17, which rank text-to-video generation",
             "confidence": "medium",
-            "relative_to": "ltx",
-            "relation": "one_below",
-            "comparison": {
-              "last_attested": "2026-12-17",
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"LTX-2.5 Fast\" is 38th at an Elo of 923.63 and \"LTX-2.5 Pro\" 39th, in the lower half.",
-                  "accessed": "2026-12-17",
-                  "http_status": 200,
-                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
-                }
-              ]
-            },
-            "note": "LivePortrait animates a still portrait from a driving video rather than generating video from a prompt, and no public arena ranks that task. It sits below LTX-2.5, which at least places on the text-to-video arena.",
+            "note": "LivePortrait animates a still portrait from a driving video rather than generating video from a prompt, and no public arena ranks that task. Its paper compares it only with face-reenactment methods that no arena ranks either, so its capability is unresolved.",
             "sources": [
               {
                 "url": "https://ungh.cc/repos/KlingAIResearch/LivePortrait/files/main/readme.md",
@@ -49602,12 +49550,13 @@
                 "http_status": 200,
                 "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
               }
-            ]
+            ],
+            "unresolved_reason_text": "no designated board ranks the task it does"
           },
-          "overall_score": 1.4,
-          "overall_basis": "adoption_and_capability",
+          "overall_score": 2.0,
+          "overall_basis": "adoption_only",
           "tier": null,
-          "maturity": 1.4,
+          "maturity": 2.0,
           "mature": false,
           "freshness": {
             "date": "2026-12-13",
@@ -49620,7 +49569,7 @@
               {
                 "axis": "capability",
                 "since": "2026-12-17",
-                "reason": "Placed at 1 on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability, so the 1 stands only as the last recorded value. The axis was last dated 2026-12-17 from the README (content sha256 ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878) and the Artificial Analysis text-to-video page (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which lists no LivePortrait entry. Reassessed on 2026-12-17: no public board ranks portrait animation, and the LivePortrait paper (arXiv 2407.03168, content sha256 f9d78621d3545ddc7549dcda4c5373841e45bf7063a8358d6afc61b1e6108dd2) compares it with face-reenactment methods (FOMM, Face Vid2vid, AniPortrait, X-Portrait), none of which a video board ranks (its text searched for the names the boards rank; none found). Nothing places it above or below band 2's threshold. Settled by a published comparison against a model the text-to-video board ranks, or a board that ranks portrait animation."
+                "reason": "Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability. The axis was last dated 2026-12-17 from the README (content sha256 ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878) and the Artificial Analysis text-to-video page (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which lists no LivePortrait entry. Reassessed on 2026-12-17: no public board ranks portrait animation, and the LivePortrait paper (arXiv 2407.03168, content sha256 f9d78621d3545ddc7549dcda4c5373841e45bf7063a8358d6afc61b1e6108dd2) compares it with face-reenactment methods (FOMM, Face Vid2vid, AniPortrait, X-Portrait), none of which a video board ranks (its text searched for the names the boards rank; none found). Nothing places it above or below band 2's threshold. Its record placed that 1 one below ltx, attested on 2026-12-17 from https://artificialanalysis.ai/video/leaderboard/text-to-video (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which showed on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"LTX-2.5 Fast\" is 38th at an Elo of 923.63 and \"LTX-2.5 Pro\" 39th, in the lower half. Settled by a published comparison against a model the text-to-video board ranks, or a board that ranks portrait animation."
               }
             ]
           }
@@ -49821,25 +49770,13 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": null,
+            "status": "unresolved",
+            "unresolved_reason": "no_designated_board",
             "basis": "feature_matrix",
             "value": "released lip-sync weights (video plus audio to lip-synced video, 512x512); no lip-sync entry on the Artificial Analysis text-to-video boards, read 2026-12-17, which rank text-to-video generation",
             "confidence": "medium",
-            "relative_to": "liveportrait",
-            "relation": "at",
-            "comparison": {
-              "last_attested": "2026-12-17",
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                  "shows": "Re-read of the peer: neither text-to-video board (48 and 45 entries) lists a LivePortrait entry, so the peer remains a released model with no board entry, level with LatentSync.",
-                  "accessed": "2026-12-17",
-                  "http_status": 200,
-                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
-                }
-              ]
-            },
-            "note": "LatentSync re-renders a speaker's mouth to match new audio rather than generating video from a prompt, and no public arena ranks lip-sync. It sits level with LivePortrait, the other face-animation model here.",
+            "note": "LatentSync re-renders a speaker's mouth to match new audio rather than generating video from a prompt, and no public arena ranks lip-sync. Its paper compares it only with lip-sync models that no arena ranks either, so its capability is unresolved.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
@@ -49855,12 +49792,13 @@
                 "http_status": 200,
                 "content_sha256": "9967f2c10bdca4678ee4488bef578a034587b9d405944fe52a68398ee9132e27"
               }
-            ]
+            ],
+            "unresolved_reason_text": "no designated board ranks the task it does"
           },
-          "overall_score": 1.8,
-          "overall_basis": "adoption_and_capability",
+          "overall_score": 3.0,
+          "overall_basis": "adoption_only",
           "tier": null,
-          "maturity": 1.8,
+          "maturity": 3.0,
           "mature": false,
           "freshness": {
             "date": "2026-09-27",
@@ -49873,7 +49811,7 @@
               {
                 "axis": "capability",
                 "since": "2026-12-17",
-                "reason": "Placed at 1 on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability, so the 1 stands only as the last recorded value. The axis was last dated 2026-12-17 from the Artificial Analysis text-to-video page (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which lists no LatentSync entry, and the paper's abstract page (content sha256 9967f2c10bdca4678ee4488bef578a034587b9d405944fe52a68398ee9132e27). Reassessed on 2026-12-17: no public board ranks lip sync, and the paper (arXiv 2412.09262, content sha256 48254552df2dc3dc0e95f105d4e345b1170a130ebfe150b835b256eae4b639b3) compares it with Wav2Lip, VideoReTalking, MuseTalk and Diff2Lip, none of which a video board ranks (its text searched for the names the boards rank; none found). Nothing places it above or below band 2's threshold. Settled by a published comparison against a model the text-to-video board ranks, or a board that ranks lip sync."
+                "reason": "Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability. The axis was last dated 2026-12-17 from the Artificial Analysis text-to-video page (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which lists no LatentSync entry, and the paper's abstract page (content sha256 9967f2c10bdca4678ee4488bef578a034587b9d405944fe52a68398ee9132e27). Reassessed on 2026-12-17: no public board ranks lip sync, and the paper (arXiv 2412.09262, content sha256 48254552df2dc3dc0e95f105d4e345b1170a130ebfe150b835b256eae4b639b3) compares it with Wav2Lip, VideoReTalking, MuseTalk and Diff2Lip, none of which a video board ranks (its text searched for the names the boards rank; none found). Nothing places it above or below band 2's threshold. Its record placed that 1 level with liveportrait, attested on 2026-12-17 from https://artificialanalysis.ai/video/leaderboard/text-to-video (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which showed neither text-to-video board (48 and 45 entries) lists a LivePortrait entry, so the peer remains a released model with no board entry, level with LatentSync. Settled by a published comparison against a model the text-to-video board ranks, or a board that ranks lip sync."
               }
             ]
           },
@@ -50613,7 +50551,10 @@
           },
           "capability": {
             "score": null,
-            "basis": "n/a",
+            "status": "unresolved",
+            "unresolved_reason": "no_comparable_evidence",
+            "basis": "benchmark",
+            "basis_detail": "3D Arena (Hugging Face), image-to-3D render board",
             "value": null,
             "confidence": "low",
             "note": "Neither 3D Arena board ranks Hunyuan3D 3.0 or 3.1, and no published comparison of either against the models the arena ranks was found, so its capability is unresolved. The arena's placements of the downloadable Hunyuan3D 2 models belong to a separate entry and say nothing about the hosted ones.",
@@ -50632,7 +50573,8 @@
                 "http_status": 200,
                 "content_sha256": "e4d8e0309738589374fbc5755361bd57c8b13009e5b5f7f4ebf3002534f82d34"
               }
-            ]
+            ],
+            "unresolved_reason_text": "no comparable evidence places it against its peers"
           },
           "overall_score": null,
           "overall_basis": null,
@@ -52414,25 +52356,13 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": null,
+            "status": "unresolved",
+            "unresolved_reason": "evidence_inconclusive",
             "basis": "feature_matrix",
             "value": "released song-generation weights with vocals and lyrics conditioning; no ACE-Step entry on AA-Music-Instrumental v1.1 (20 models) or AA-Music-Vocal v1.1 (16 models), read 2026-12-17. The vocal board's ACE Music v1, 2nd and credited to ACE Studio, is not identified there as an ACE-Step model.",
             "confidence": "medium",
-            "relative_to": "musicgen",
-            "relation": "one_below",
-            "comparison": {
-              "last_attested": "2026-12-17",
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                  "shows": "Re-read of the peer: \"MusicGen\" 20th of 20 on \"AA-Music-Instrumental v1.1\" at an Elo of 861.08, in its lower half.",
-                  "accessed": "2026-12-17",
-                  "http_status": 200,
-                  "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
-                }
-              ]
-            },
-            "note": "ACE-Step generates complete songs with vocals, but it has no placement on the public music arenas, where MusicGen at least appears. That leaves its quality against the closed services unmeasured.",
+            "note": "ACE-Step generates complete songs with vocals, but it has no placement on the public music arenas. On a shared song benchmark it trails MiniMax Music, which sits in the lower half of the instrumental arena, on quality and leads it on prompt adherence, so its capability is unresolved.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
@@ -52455,12 +52385,13 @@
                 "http_status": 200,
                 "content_sha256": "69d69b89e313706b93b420b13aa6232259b207a1cd19b0b70358d166e8e451a0"
               }
-            ]
+            ],
+            "unresolved_reason_text": "the comparable evidence does not settle its band"
           },
-          "overall_score": 1.8,
-          "overall_basis": "adoption_and_capability",
+          "overall_score": 3.0,
+          "overall_basis": "adoption_only",
           "tier": null,
-          "maturity": 1.8,
+          "maturity": 3.0,
           "mature": false,
           "freshness": {
             "date": "2026-09-26",
@@ -52473,7 +52404,7 @@
               {
                 "axis": "capability",
                 "since": "2026-12-17",
-                "reason": "Placed at 1 on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability, so the 1 stands only as the last recorded value. The axis was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0) and AA-Music-Vocal v1.1 (content sha256 b9fac0ac71e7564c222b15209cc5b4136ec0d8dadd66d622d1a738e4abafd839), neither with an ACE-Step entry, and the ACE-Step 1.5 card (content sha256 69d69b89e313706b93b420b13aa6232259b207a1cd19b0b70358d166e8e451a0). Reassessed on 2026-12-17 on WildSongBench as the YuE2-3B card reports it (content sha256 469ac88a01ef1be99a60ece8fdf1f3b81221e7c6943048782ed7487e06d159f0): ACE-Step 1.5 trails MiniMax Music 3 and 2.6, which the instrumental board ranks 12th and 14th of 20, on song quality (SongBench average 6.0118 against 6.2830 and 6.3222) and leads both on prompt adherence (MuLan 0.4372 against 0.3928 and 0.4251). The evidence is split against two lower-half entries and no comparison reaches the board's lowest entries, so it places the model neither on band 2 nor below its threshold, and ACE-Step 1.5 XL, the strongest released model, is not on the benchmark. Settled by a comparison of ACE-Step 1.5 XL against models the music board ranks that reconciles quality and adherence, or an arena entry."
+                "reason": "Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability. The axis was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0) and AA-Music-Vocal v1.1 (content sha256 b9fac0ac71e7564c222b15209cc5b4136ec0d8dadd66d622d1a738e4abafd839), neither with an ACE-Step entry, and the ACE-Step 1.5 card (content sha256 69d69b89e313706b93b420b13aa6232259b207a1cd19b0b70358d166e8e451a0). Reassessed on 2026-12-17 on WildSongBench as the YuE2-3B card reports it (content sha256 469ac88a01ef1be99a60ece8fdf1f3b81221e7c6943048782ed7487e06d159f0): ACE-Step 1.5 trails MiniMax Music 3 and 2.6, which the instrumental board ranks 12th and 14th of 20, on song quality (SongBench average 6.0118 against 6.2830 and 6.3222) and leads both on prompt adherence (MuLan 0.4372 against 0.3928 and 0.4251). The evidence is split against two lower-half entries and no comparison reaches the board's lowest entries, so it places the model neither on band 2 nor below its threshold, and ACE-Step 1.5 XL, the strongest released model, is not on the benchmark. Its record placed that 1 one below musicgen, attested on 2026-12-17 from https://artificialanalysis.ai/music/leaderboard/instrumental (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which showed \"MusicGen\" 20th of 20 on \"AA-Music-Instrumental v1.1\" at an Elo of 861.08, in its lower half. Settled by a comparison of ACE-Step 1.5 XL against models the music board ranks that reconciles quality and adherence, or an arena entry."
               }
             ]
           }
@@ -52840,25 +52771,13 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": null,
+            "status": "unresolved",
+            "unresolved_reason": "evidence_inconclusive",
             "basis": "feature_matrix",
             "value": "released song-generation weights with vocals, conditioned on lyrics and a style prompt or reference audio; no DiffRhythm entry on the Artificial Analysis music boards (instrumental, 20 models; vocals, 16 models) read 2026-12-17",
             "confidence": "medium",
-            "relative_to": "musicgen",
-            "relation": "one_below",
-            "comparison": {
-              "last_attested": "2026-12-17",
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                  "shows": "Re-read of the peer: \"MusicGen\" 20th of 20 on \"AA-Music-Instrumental v1.1\" at an Elo of 861.08, in its lower half.",
-                  "accessed": "2026-12-17",
-                  "http_status": 200,
-                  "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
-                }
-              ]
-            },
-            "note": "DiffRhythm 2 generates full songs with vocals but has no placement on the public music arenas, where MusicGen at least appears.",
+            "note": "DiffRhythm 2 generates full songs with vocals but has no placement on the public music arenas. On a shared song benchmark it scores below MiniMax Music, which sits in the lower half of the instrumental arena, but no comparison reaches the arena's lowest entries, so its capability is unresolved.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
@@ -52881,10 +52800,11 @@
                 "http_status": 200,
                 "content_sha256": "90875639b9d6054afde143b0e0abdc666234ef092edda7a846f4fe04d6d20905"
               }
-            ]
+            ],
+            "unresolved_reason_text": "the comparable evidence does not settle its band"
           },
           "overall_score": 1.0,
-          "overall_basis": "adoption_and_capability",
+          "overall_basis": "adoption_only",
           "tier": null,
           "maturity": 1.0,
           "mature": false,
@@ -52899,7 +52819,7 @@
               {
                 "axis": "capability",
                 "since": "2026-12-17",
-                "reason": "Placed at 1 on 2026-11-12 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability, so the 1 stands only as the last recorded value. The axis was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0) and AA-Music-Vocal v1.1 (content sha256 b9fac0ac71e7564c222b15209cc5b4136ec0d8dadd66d622d1a738e4abafd839), neither with a DiffRhythm entry, and the DiffRhythm 2 README (content sha256 90875639b9d6054afde143b0e0abdc666234ef092edda7a846f4fe04d6d20905). Reassessed on 2026-12-17 on WildSongBench as the YuE2-3B card reports it (content sha256 469ac88a01ef1be99a60ece8fdf1f3b81221e7c6943048782ed7487e06d159f0): DiffRhythm 2 scores below MiniMax Music 3 and 2.6, which the instrumental board ranks 12th and 14th of 20, on every quality and adherence measure (SongBench average 5.2428 against 6.2830 and 6.3222). Both sit in the lower half, and no comparison reaches the entries below them, down to MusicGen at 20th, so the evidence does not establish capability below band 2's threshold. Settled by a comparison against the lowest entries the music board ranks, or an arena entry."
+                "reason": "Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-11-12 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability. The axis was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0) and AA-Music-Vocal v1.1 (content sha256 b9fac0ac71e7564c222b15209cc5b4136ec0d8dadd66d622d1a738e4abafd839), neither with a DiffRhythm entry, and the DiffRhythm 2 README (content sha256 90875639b9d6054afde143b0e0abdc666234ef092edda7a846f4fe04d6d20905). Reassessed on 2026-12-17 on WildSongBench as the YuE2-3B card reports it (content sha256 469ac88a01ef1be99a60ece8fdf1f3b81221e7c6943048782ed7487e06d159f0): DiffRhythm 2 scores below MiniMax Music 3 and 2.6, which the instrumental board ranks 12th and 14th of 20, on every quality and adherence measure (SongBench average 5.2428 against 6.2830 and 6.3222). Both sit in the lower half, and no comparison reaches the entries below them, down to MusicGen at 20th, so the evidence does not establish capability below band 2's threshold. Its record placed that 1 one below musicgen, attested on 2026-12-17 from https://artificialanalysis.ai/music/leaderboard/instrumental (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which showed \"MusicGen\" 20th of 20 on \"AA-Music-Instrumental v1.1\" at an Elo of 861.08, in its lower half. Settled by a comparison against the lowest entries the music board ranks, or an arena entry."
               }
             ]
           },
@@ -53053,25 +52973,13 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": null,
+            "status": "unresolved",
+            "unresolved_reason": "no_designated_board",
             "basis": "feature_matrix",
             "value": "released video-to-audio and text-to-audio weights (sound effects synchronized to video); no entry on AA-Music-Instrumental v1.1, read 2026-12-17, which ranks music generation, and no public arena ranks video-to-audio",
             "confidence": "medium",
-            "relative_to": "musicgen",
-            "relation": "one_below",
-            "comparison": {
-              "last_attested": "2026-12-17",
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                  "shows": "Re-read of the peer: \"MusicGen\" 20th of 20 on \"AA-Music-Instrumental v1.1\" at an Elo of 861.08, in its lower half.",
-                  "accessed": "2026-12-17",
-                  "http_status": 200,
-                  "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
-                }
-              ]
-            },
-            "note": "MMAudio generates sound effects to match a video rather than music, and no public arena ranks that task. It sits below MusicGen, which at least places on the music arena.",
+            "note": "MMAudio generates sound effects to match a video rather than music, and no public arena ranks that task. Its paper compares it only with other video-to-audio models that no arena ranks, so its capability is unresolved.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
@@ -53087,10 +52995,11 @@
                 "http_status": 200,
                 "content_sha256": "96a18fa3f4cd7eba88d69b0c888d126ebd9e76f5a2648a0b14c0765a5f505bef"
               }
-            ]
+            ],
+            "unresolved_reason_text": "no designated board ranks the task it does"
           },
           "overall_score": 1.0,
-          "overall_basis": "adoption_and_capability",
+          "overall_basis": "adoption_only",
           "tier": null,
           "maturity": 1.0,
           "mature": false,
@@ -53105,7 +53014,7 @@
               {
                 "axis": "capability",
                 "since": "2026-12-17",
-                "reason": "Placed at 1 on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability, so the 1 stands only as the last recorded value. The axis was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which ranks music and lists no MMAudio entry, and the paper's abstract page (content sha256 96a18fa3f4cd7eba88d69b0c888d126ebd9e76f5a2648a0b14c0765a5f505bef). Reassessed on 2026-12-17: no public board ranks video-to-audio, and the paper (arXiv 2412.15322, content sha256 32218f78a4b4c9a69c8cb4d0cd7a84f49a2bfaf73e1b3c766d325d2799eafb81) compares it with video-to-audio methods (Frieren, V-AURA, FoleyCrafter, Seeing and Hearing), none of which a music board ranks (its text searched for the names the boards rank; none found). Nothing places it above or below band 2's threshold. Settled by a board that ranks video-to-audio generation, or a published comparison against a model the music board ranks."
+                "reason": "Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability. The axis was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which ranks music and lists no MMAudio entry, and the paper's abstract page (content sha256 96a18fa3f4cd7eba88d69b0c888d126ebd9e76f5a2648a0b14c0765a5f505bef). Reassessed on 2026-12-17: no public board ranks video-to-audio, and the paper (arXiv 2412.15322, content sha256 32218f78a4b4c9a69c8cb4d0cd7a84f49a2bfaf73e1b3c766d325d2799eafb81) compares it with video-to-audio methods (Frieren, V-AURA, FoleyCrafter, Seeing and Hearing), none of which a music board ranks (its text searched for the names the boards rank; none found). Nothing places it above or below band 2's threshold. Its record placed that 1 one below musicgen, attested on 2026-12-17 from https://artificialanalysis.ai/music/leaderboard/instrumental (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which showed \"MusicGen\" 20th of 20 on \"AA-Music-Instrumental v1.1\" at an Elo of 861.08, in its lower half. Settled by a board that ranks video-to-audio generation, or a published comparison against a model the music board ranks."
               }
             ]
           },
@@ -53272,25 +53181,13 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": null,
+            "status": "unresolved",
+            "unresolved_reason": "no_designated_board",
             "basis": "feature_matrix",
             "value": "released video-to-audio and text-video-to-audio weights (48 kHz sound effects synchronized to video); no entry on the Artificial Analysis music boards read 2026-12-17, which rank music generation, and no public arena ranks video-to-audio",
             "confidence": "medium",
-            "relative_to": "mmaudio",
-            "relation": "at",
-            "comparison": {
-              "last_attested": "2026-12-17",
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                  "shows": "Re-read of the peer: the \"AA-Music-Instrumental v1.1\" board lists 20 music models and still no MMAudio entry, so the peer remains unranked, level with HunyuanVideo-Foley.",
-                  "accessed": "2026-12-17",
-                  "http_status": 200,
-                  "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
-                }
-              ]
-            },
-            "note": "HunyuanVideo-Foley does the same job as MMAudio, sound for silent video, and like it has no public arena to rank on.",
+            "note": "HunyuanVideo-Foley does the same job as MMAudio, sound for silent video, and like it has no public arena to rank on. Its paper reports it ahead of MMAudio and other video-to-audio models, none of which an arena ranks, so its capability is unresolved.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
@@ -53306,10 +53203,11 @@
                 "http_status": 200,
                 "content_sha256": "01dba873b2dfcef41eb81aa2de925ee5db0038e7be4255b1132fa02ae533f966"
               }
-            ]
+            ],
+            "unresolved_reason_text": "no designated board ranks the task it does"
           },
           "overall_score": 1.0,
-          "overall_basis": "adoption_and_capability",
+          "overall_basis": "adoption_only",
           "tier": null,
           "maturity": 1.0,
           "mature": false,
@@ -53324,7 +53222,7 @@
               {
                 "axis": "capability",
                 "since": "2026-12-17",
-                "reason": "Placed at 1 on 2026-11-12 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability, so the 1 stands only as the last recorded value. The axis was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which ranks music and lists no HunyuanVideo-Foley entry, and the paper's abstract page (content sha256 01dba873b2dfcef41eb81aa2de925ee5db0038e7be4255b1132fa02ae533f966). Reassessed on 2026-12-17: no public board ranks video-to-audio. The paper (arXiv 2508.16930, content sha256 1d2e8e61d41d34c8cd5684f35303b3a4c5b4e8e43a4bd15d4da706e98dc614c4) reports it ahead of MMAudio, FoleyCrafter and Stable Audio Open on Kling-Audio-Eval, VGGSound-Test and MovieGen-Audio-Bench, but none of those is ranked on a music board, so nothing places it above or below band 2's threshold. Settled by a board that ranks video-to-audio generation, or a published comparison against a model the music board ranks."
+                "reason": "Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-11-12 under rung 1's earlier wording, no entry on its modality's board, which records missing evidence rather than capability. The axis was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which ranks music and lists no HunyuanVideo-Foley entry, and the paper's abstract page (content sha256 01dba873b2dfcef41eb81aa2de925ee5db0038e7be4255b1132fa02ae533f966). Reassessed on 2026-12-17: no public board ranks video-to-audio. The paper (arXiv 2508.16930, content sha256 1d2e8e61d41d34c8cd5684f35303b3a4c5b4e8e43a4bd15d4da706e98dc614c4) reports it ahead of MMAudio, FoleyCrafter and Stable Audio Open on Kling-Audio-Eval, VGGSound-Test and MovieGen-Audio-Bench, but none of those is ranked on a music board, so nothing places it above or below band 2's threshold. Its record placed that 1 level with mmaudio, attested on 2026-12-17 from https://artificialanalysis.ai/music/leaderboard/instrumental (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which showed the \"AA-Music-Instrumental v1.1\" board lists 20 music models and still no MMAudio entry, so the peer remains unranked, level with HunyuanVideo-Foley. Settled by a board that ranks video-to-audio generation, or a published comparison against a model the music board ranks."
               }
             ]
           },
