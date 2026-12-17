@@ -84,6 +84,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- In Image, video, 3D & music generation, the thirteen models on capability rung 1 for having no board
+  entry were reassessed on other comparable evidence. SANA, YuE and TripoSG move from 1 to 2. The other ten
+  keep 1 as their last recorded value, with the axis held until evidence settles it
+  ([#1260](https://github.com/currentai-org/os-ai-map/pull/1260)).
 - Capability `basis` now names the instrument that sets each band for the anchors and mixed
   cases measured on systems. `vllm` is `feature_matrix`: it anchors `inference_code` on breadth,
   and AMD's MLPerf results corroborate it without setting it. `sglang` is `benchmark`, placed at
