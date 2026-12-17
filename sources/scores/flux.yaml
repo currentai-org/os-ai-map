@@ -217,24 +217,33 @@ adoption:
   reach: 1M-10M
   signal_type: usage_volume
   confidence: high
-  note: Adoption is measured as Hugging Face downloads summed across the sixteen FLUX.1, FLUX.2 and FLUX 3 Image
-    Klein checkpoints, distilled and base, led by the FLUX.2 [klein] 4B models. Quantized and LoRA repositories are
-    left out.
+  note: Adoption is measured as Hugging Face downloads summed across the seventeen FLUX.1, FLUX.2 and FLUX
+    3 Image Klein repositories, distilled and base, including Black Forest Labs' own ComfyUI packaging of
+    Klein, whose BF16 files are the original checkpoints. Repositories that hold only a quantized build,
+    and LoRA repositories, are left out.
   sources:
   - url: https://huggingface.co/api/models?author=black-forest-labs&sort=downloads&direction=-1&limit=100
-    shows: 'Organization listing sorted by trailing-30-day downloads: "black-forest-labs/FLUX.2-klein-base-4B" at
-      "downloads":601565, "black-forest-labs/FLUX.2-klein-4B" at "downloads":502806, "black-forest-labs/flux-3-image-klein"
-      at "downloads":118409 and "black-forest-labs/flux-3-image-klein-base" at "downloads":35338; the sixteen declared
-      checkpoints sum to 2,448,515.'
+    shows: 'Organization listing sorted by trailing-30-day downloads: "black-forest-labs/flux-3-image-klein-comfy"
+      at "downloads":971235, "black-forest-labs/FLUX.2-klein-base-4B" at "downloads":601565, "black-forest-labs/FLUX.2-klein-4B"
+      at "downloads":502806, "black-forest-labs/flux-3-image-klein" at "downloads":118409 and "black-forest-labs/flux-3-image-klein-base"
+      at "downloads":35338; the seventeen declared repositories sum to 3,419,750. The quantized-only "black-forest-labs/FLUX.2-klein-4b-fp8"
+      ("downloads":793370) is not declared.'
     accessed: '2026-12-17'
     http_status: 200
-    content_sha256: ff3ac246f09713a65eceffbda64b8be7edb31e0678ead321e32a5aa2506b7b5c
+    content_sha256: eed72c4452a52887b5782277312ee812c3b199b4b023a6a4fa3f87c71efe080b
   - url: https://huggingface.co/black-forest-labs/flux-3-image-klein-base/resolve/main/README.md
     shows: '"# FLUX 3 Image Klein Base"; "This repository holds the undistilled base checkpoint, for fine-tuning, LoRA
       training and research. You can find the distilled checkpoint here: [FLUX 3 Image Klein]".'
     accessed: '2026-12-17'
     http_status: 200
     content_sha256: 46f3dd7d4ccaa484489d6368f90d572811bf8e264c70e308cfee8d98b9f9c522
+  - url: https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/README.md
+    shows: '"# FLUX 3 Image Klein for ComfyUI"; "This repository holds the model files repackaged for [ComfyUI](https://github.com/comfyanonymous/ComfyUI):
+      the distilled and base transformers in BF16, int8 and NVFP4"; "The BF16 transformer and the autoencoder
+      are the same files as `model.safetensors` and `ae.safetensors` on the original repositories."'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: ee12ef05c8b7b6fc5370094cff8ae5af2f33747e30745218ec76d5246189d66f
 capability:
   score: 3
   basis: benchmark
