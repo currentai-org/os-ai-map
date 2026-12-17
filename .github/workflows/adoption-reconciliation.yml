@@ -96,9 +96,9 @@ jobs:
       # another branch reads that branch's recorded bands. QUEUE_SHA is the carry head read here;
       # the carry write below is leased on it.
       #
-      # A failure here never holds up the dates: the queue file goes back to main's copy, the
-      # summary and the re-dating PR go ahead without it, the carry is left as it was, and the
-      # last step fails the run (and so opens the sentinel) with the reason.
+      # A failure here, the queue's gate included, never holds up the dates: the queue file goes
+      # back to main's copy, the summary and the re-dating PR go ahead without it, the carry is
+      # left as it was, and the last step fails the run (and so opens the sentinel) with the reason.
       - name: Fold the week's disagreements into the persistent queue
         if: github.ref == 'refs/heads/main'
         run: |
@@ -108,6 +108,10 @@ jobs:
             uv run python -m build.disagreement_queue start --carry "$QUEUE_SHA" \
               --main-ref origin/main --queue "$QUEUE" || return 1
             uv run python -m build.disagreement_queue update --read reconciliation.json \
+              --queue "$QUEUE" || return 1
+            # The queue's own gate, before the carry is written: a queue that would fail it in the
+            # gates below goes nowhere, so the carry never holds one that can never pass.
+            uv run python -m build.disagreement_queue check --base-ref origin/main \
               --queue "$QUEUE" || return 1
           }
           rc=0

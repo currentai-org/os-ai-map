@@ -192,45 +192,177 @@ def test_a_carry_edited_mid_run_is_never_overwritten_and_the_next_run_builds_on_
     assert _carried(remote)[("climbing", "2026-11-02")]["status"] == "proposal_due"
 
 
-def _resolve_as_changed(doc):
-    """A reviewer's correction to a resolved entry: the recorded band moved, not the measurement."""
-    entry = next(e for e in doc["disagreements"] if e["product_slug"] == "settled")
-    entry["resolution"] = "recorded_band_changed"
+def _resolve_fading(resolved_on):
+    """A person resolves the open `fading` entry by hand: the recorded band was changed."""
+    def edit(doc):
+        entry = next(e for e in doc["disagreements"]
+                     if e["product_slug"] == "fading" and e["resolution"] is None)
+        entry.update(resolution="recorded_band_changed", resolved_on=resolved_on, status="resolved")
+    return edit
 
 
-def test_an_edit_that_reached_main_by_another_route_is_kept_by_the_next_run(tmp_path):
+def _passes_the_pull_request_gates(before, after):
+    """What `validate.yml` checks on a pull request that changes the queue from `before`."""
+    assert dq.problems(json.loads(json.dumps(after))) == []
+    assert dq.history_problems(before, after) == []
+
+
+def _delivered_in_full(remote, date):
+    """The run's PR carries the carry's queue, and that queue keeps everything main has."""
+    delivered = _pr_queue(remote, date)
+    assert _queue(delivered) == _carried(remote)
+    assert dq.history_problems(yaml.safe_load(remote.show("main", QUEUE)), yaml.safe_load(delivered)) == []
+
+
+def test_a_reviewers_resolution_on_a_weekly_pull_request_merged_late_is_kept(tmp_path):
     remote = _remote(tmp_path)
-    for week, rows in ((1, [UP, DOWN, BACK]), (2, [UP, DOWN, _row("settled", 3, 3)])):
-        ok, log = _week(remote, week, rows)
+    for week in (1, 2):                                   # week 1's PR stays open; the carry moves on
+        ok, log = _week(remote, week, [UP, DOWN])
         assert ok, log
-    remote.merge("adoption-freshness/2026-11-09")
-    _edit_main(remote, _resolve_as_changed)                  # the carry still holds the old line
+    branch = "adoption-freshness/2026-11-02"
+    doc = yaml.safe_load(remote.show(branch, QUEUE))
+    _resolve_fading("2026-11-03")(doc)                    # a reviewer's commit on week 1's PR
+    _passes_the_pull_request_gates(None, doc)             # main has no queue yet
+    _commit(remote, branch, QUEUE, dq.dump(doc))
+    remote.merge(branch)
+    resolved = _queue(remote.show("main", QUEUE))[("fading", "2026-11-02")]
 
-    ok, log = _week(remote, 3, [UP, DOWN])
+    for week, date in ((3, "2026-11-16"), (4, "2026-11-23")):
+        ok, log = _week(remote, week, [UP, DOWN], DATES="sources/scores/widget.yaml")
+        assert ok, log
+        carried = _carried(remote)
+        assert carried[("fading", "2026-11-02")] == resolved          # main's record, whole
+        assert carried[("fading", "2026-11-16")]["runs_seen"] == week - 2   # the decline, seen again
+        assert carried[("climbing", "2026-11-02")]["consecutive_runs"] == week   # no week lost
+        _delivered_in_full(remote, date)
+
+
+def test_an_open_entry_resolved_on_main_while_the_carry_is_ahead_is_kept(tmp_path):
+    remote = _remote(tmp_path)
+    ok, log = _week(remote, 1, [UP, DOWN])
     assert ok, log
-    assert "with 1 edit(s) made on main applied" in log, log
+    remote.merge("adoption-freshness/2026-11-02")
+    ok, log = _week(remote, 2, [UP, DOWN])                 # week 2's PR open: the carry is ahead
+    assert ok, log
+    before = yaml.safe_load(remote.show("main", QUEUE))
+    after = yaml.safe_load(remote.show("main", QUEUE))
+    _resolve_fading("2026-11-12")(after)                  # a person's own pull request to main
+    _passes_the_pull_request_gates(before, after)
+    _edit_main(remote, _resolve_fading("2026-11-12"))
+    resolved = _queue(remote.show("main", QUEUE))[("fading", "2026-11-02")]
+
+    ok, log = _week(remote, 3, [UP, DOWN], DATES="sources/scores/widget.yaml")
+    assert ok, log
+    assert "fading (first seen 2026-11-02): taken whole from main" in log, log
+    assert "the carry had" in log and "runs_seen 2" in log, log    # what the carry's record said
+    for week, date in ((3, "2026-11-16"), (4, "2026-11-23")):
+        if week == 4:
+            ok, log = _week(remote, week, [UP, DOWN], DATES="sources/scores/widget.yaml")
+            assert ok, log
+        carried = _carried(remote)
+        assert carried[("fading", "2026-11-02")] == resolved
+        assert carried[("climbing", "2026-11-02")]["consecutive_runs"] == week
+        _delivered_in_full(remote, date)
+
+
+def test_a_late_resolution_on_main_is_recovered_from_run_after_run_with_no_hand_repair(tmp_path):
+    """A reviewer re-bands `fading` and resolves its entry on week 1's PR, which merges after week 2
+    ran, so the carry is ahead of main. The next run reconciles the two and passes its gates; later
+    evidence that `fading` disagrees again opens a fresh entry and leaves the resolved one alone;
+    every run succeeds, and every merge keeps the history main had."""
+    remote = _remote(tmp_path)
+    prs = lambda: sorted(pr["head"] for pr in remote.prs())          # noqa: E731
+    pr_of = "adoption-freshness/{}".format
+    first = ("fading", "2026-11-02")
+
+    def merge(date):
+        before = yaml.safe_load(remote.show("main", QUEUE)) if QUEUE in _main_files(remote) else None
+        remote.merge(pr_of(date))
+        assert dq.history_problems(before, yaml.safe_load(remote.show("main", QUEUE))) == []
+
+    # Weeks 1 and 2: `fading` reads a band below its recorded 4, and week 1's PR waits for review.
+    for week, date in ((1, "2026-11-02"), (2, "2026-11-09")):
+        ok, log = _week(remote, week, [UP, DOWN])
+        assert ok, log
+        assert prs() == [pr_of(d) for d in ("2026-11-02", "2026-11-09")[:week]]
+        assert _carried(remote)[first]["runs_seen"] == week
+    assert QUEUE not in _main_files(remote)
+
+    # The reviewer re-bands `fading` to 3 and resolves its entry on week 1's PR, which then merges.
+    doc = yaml.safe_load(remote.show(pr_of("2026-11-02"), QUEUE))
+    _resolve_fading("2026-11-10")(doc)
+    _passes_the_pull_request_gates(None, doc)
+    _commit(remote, pr_of("2026-11-02"), QUEUE, dq.dump(doc))
+    merge("2026-11-02")
+    resolved = _queue(remote.show("main", QUEUE))[first]
+    assert _carried(remote)[first]["resolution"] is None and _carried(remote)[first]["runs_seen"] == 2
+
+    # Week 3: the route now measures the new recorded band. The run takes main's resolution whole
+    # over the carry's open entry, passes its gates, and delivers the queue.
+    ok, log = _week(remote, 3, [UP, _row("fading", 3, 3)], DATES="sources/scores/widget.yaml")
+    assert ok, log
+    assert "fading (first seen 2026-11-02): taken whole from main" in log, log
     week3 = _carried(remote)
-    assert week3[("settled", "2026-11-02")]["resolution"] == "recorded_band_changed"
-    assert week3[("climbing", "2026-11-02")]["consecutive_runs"] == 3      # and the week counted
-    assert _queue(_pr_queue(remote, "2026-11-16")) == week3
+    assert week3[first] == resolved
+    assert [k for k in week3 if k[0] == "fading"] == [first]                 # nothing open for it
+    assert week3[("climbing", "2026-11-02")]["consecutive_runs"] == 3         # week 2 kept
+    assert prs() == [pr_of("2026-11-09"), pr_of("2026-11-16")]
+    _delivered_in_full(remote, "2026-11-16")
+    merge("2026-11-16")                     # week 2's PR is stale; the newer one merges (runbook)
 
-
-def test_an_edit_on_a_lagging_main_is_merged_onto_the_newer_carry(tmp_path):
-    remote = _remote(tmp_path)
-    for week, rows in ((1, [UP, DOWN, BACK]), (2, [UP, DOWN, _row("settled", 3, 3)])):
-        ok, log = _week(remote, week, rows)
+    # Weeks 4 and 5: `fading` reads below its new band. A fresh entry opens and runs on; the
+    # resolved one is never reopened or changed.
+    for week, date in ((4, "2026-11-23"), (5, "2026-11-30")):
+        ok, log = _week(remote, week, [UP, _row("fading", 3, 2)], DATES="sources/scores/widget.yaml")
         assert ok, log
-        if week == 2:
-            remote.merge("adoption-freshness/2026-11-09")
-    ok, log = _week(remote, 3, [UP, DOWN])                    # week 3's PR is never merged
-    assert ok, log
-    _edit_main(remote, _resolve_as_changed)                   # main holds week 2, edited
+        carried = _carried(remote)
+        assert carried[first] == resolved
+        fresh = carried[("fading", "2026-11-23")]
+        assert (fresh["recorded_level"], fresh["measured_level"], fresh["direction"]) == (3, 2, "down")
+        assert (fresh["runs_seen"], fresh["consecutive_runs"], fresh["status"]) == (week - 3, week - 3, "watching")
+        assert fresh["resolution"] is None and fresh["first_run_id"] == "run-4"
+        assert carried[("climbing", "2026-11-02")]["consecutive_runs"] == week
+        assert pr_of(date) in prs()
+        _delivered_in_full(remote, date)
+        merge(date)
 
+    # With main holding the newest queue, the same read again counts nothing and the carry goes.
+    ok, log = _week(remote, 5, [UP, _row("fading", 3, 2)], FAKE_DATE="2026-12-01")
+    assert ok, log
+    assert "already recorded" in log
+    assert remote.head(CARRY) == "" and pr_of("2026-12-01") not in prs()
+    final = _queue(remote.show("main", QUEUE))
+    assert final[first] == resolved and final[("fading", "2026-11-23")]["runs_seen"] == 2
+
+
+def test_a_queue_that_would_fail_its_gate_goes_nowhere_and_the_dates_go_ahead(tmp_path):
+    remote = _remote(tmp_path)
+    ok, log = _week(remote, 1, [UP, DOWN])
+    assert ok, log
+    week1 = remote.show(CARRY, CARRY_FILE)
+    ok, log = _week(remote, 2, [UP, DOWN])
+    assert ok, log
+    remote.merge("adoption-freshness/2026-11-09")
+    _commit(remote, CARRY, CARRY_FILE, week1 + "\n")     # someone rolls the carry back a week by hand
+    head = remote.head(CARRY)
+
+    ok, log = _week(remote, 3, [UP, DOWN], DATES="sources/scores/widget.yaml")
+    assert not ok, log
+    assert "QUEUE NOT UPDATED" in log and "against origin/main: runs:" in log, log
+    assert remote.head(CARRY) == head                                      # left as it was
+    branch = "adoption-freshness/2026-11-16"
+    assert branch in [pr["head"] for pr in remote.prs()]                   # the dates went ahead
+    assert remote.show(branch, QUEUE) == remote.show("main", QUEUE)        # without the queue
+    assert log.rstrip().endswith("the carry branch is unchanged.")
+
+    # The repair the runbook gives: main holds everything, so the carry is deleted by hand.
+    git(remote.bare, "update-ref", "-d", f"refs/heads/{CARRY}", env=remote.env)
     ok, log = _week(remote, 4, [UP, DOWN])
     assert ok, log
-    week4 = _carried(remote)
-    assert week4[("settled", "2026-11-02")]["resolution"] == "recorded_band_changed"
-    assert week4[("climbing", "2026-11-02")]["consecutive_runs"] == 4      # week 3 was not lost
+    climbing = _carried(remote)[("climbing", "2026-11-02")]
+    assert (climbing["runs_seen"], climbing["consecutive_runs"]) == (3, 1)   # week 3 never counted
+    assert [r["run_id"] for r in yaml.safe_load(remote.show(CARRY, CARRY_FILE))["runs"]] == [
+        "run-1", "run-2", "run-4"]
 
 
 def test_an_edit_on_main_that_cannot_be_merged_fails_the_queue_but_not_the_dates(tmp_path):

@@ -30,7 +30,7 @@ The newest queue lives on a carry branch until `main` holds it, because the re-d
 deliver it are sometimes closed or merged late. A run starts from the carry, unless `main`'s copy
 was edited by another route (a reviewer's commit on a re-dating PR, a pull request of its own):
 then the edits are merged onto the carry's queue, field by field, against the version of the carry
-they were made to (`starting_queue`). An edit that conflicts with the carry, or a copy the carry
+they were made to (`starting_queue`), and an entry resolved on `main` is taken whole from it. An edit that conflicts with the carry, or a copy the carry
 never held a version of, stops the queue's part of the run rather than dropping either side. And
 the file only grows: `history_problems` fails a copy that lost a run, lost a disagreement, or
 changed a resolved one, against the copy it replaces.
@@ -453,6 +453,17 @@ def merge_edits(base: Mapping, edited: Mapping, current: Mapping) -> tuple[dict,
         conflicts.append(f"{_label(key)}: main's copy removed it; a disagreement is never deleted")
     for key, entry in after.items():
         was = before.get(key)
+        if entry.get("resolution") or (was is not None and was.get("resolution")):
+            # Resolved on main: main's record wins whole, as the history gate against main requires.
+            # Sightings the carry recorded after it are not lost from the runs list, and a run that
+            # still sees the disagreement opens a new entry, as any resolved entry's would.
+            if key in out and out[key] != dict(entry):
+                applied.append(f"{_label(key)}: taken whole from main, which resolved it as "
+                               f"{entry.get('resolution')!r}" + _replaced(out[key], entry))
+            elif key not in out:
+                applied.append(f"{_label(key)}: added on main, resolved")
+            out[key] = dict(entry)
+            continue
         if was is None:
             if key not in out:
                 out[key] = dict(entry)
@@ -478,14 +489,38 @@ def merge_edits(base: Mapping, edited: Mapping, current: Mapping) -> tuple[dict,
     return merged, applied, conflicts
 
 
+def _replaced(carry_entry: Mapping, main_entry: Mapping) -> str:
+    """What the carry's own record of an entry said, where main's resolved record replaces it."""
+    fields = [f for f in ("status", "last_seen", "runs_seen", "consecutive_runs", "resolution")
+              if carry_entry.get(f) != main_entry.get(f)]
+    if not fields:
+        return ""
+    return "; the carry had " + ", ".join(f"{f} {carry_entry.get(f)!r}" for f in fields)
+
+
+class StartError(Exception):
+    """Why a run cannot start the queue without dropping one side, or reading the wrong one."""
+
+
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=False)
 
 
 def _show(root: Path, ref: str, path: str) -> str | None:
-    """A file's text at a ref, or `None` when the ref holds no such file."""
+    """A file's text at a ref, or `None` when the ref is a commit here that holds no such file.
+    A ref that is not a commit here (unfetched, misspelled) raises `StartError`: reading it as "no
+    file" would let a check pass, or a run start, against nothing."""
+    if _git(root, "rev-parse", "--verify", "-q", f"{ref}^{{commit}}").returncode != 0:
+        raise StartError(f"{ref} is not a commit in this clone; fetch it before comparing against it")
+    listed = _git(root, "ls-tree", "--name-only", ref, "--", path)
+    if listed.returncode != 0:
+        raise StartError(f"could not list {path} at {ref}: {listed.stderr.strip()}")
+    if not listed.stdout.strip():
+        return None
     done = _git(root, "show", f"{ref}:{path}")
-    return done.stdout if done.returncode == 0 else None
+    if done.returncode != 0:
+        raise StartError(f"could not read {path} at {ref}: {done.stderr.strip()}")
+    return done.stdout
 
 
 def _differences(a: Mapping, b: Mapping) -> int:
@@ -497,8 +532,6 @@ def _differences(a: Mapping, b: Mapping) -> int:
     return count
 
 
-class StartError(Exception):
-    """The run cannot tell which queue to start from without losing something."""
 
 
 def starting_queue(root: Path, carry_sha: str, main_ref: str) -> tuple[dict | None, list[str]]:
@@ -617,9 +650,15 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     doc = load(path)
     if args.command == "check":
         bad = problems(doc) if path.exists() else []
-        if args.base_ref and path.exists():
-            text = _show(base, args.base_ref, str(QUEUE_PATH))
-            if text and text.strip():
+        if args.base_ref:
+            try:
+                text = _show(base, args.base_ref, str(QUEUE_PATH))
+            except StartError as exc:
+                text, bad = None, [*bad, str(exc)]
+            if text and text.strip() and not path.exists():
+                bad.append(f"against {args.base_ref}: the queue file was deleted; {args.base_ref} "
+                           "has it, and a disagreement is marked resolved, never deleted")
+            elif text and text.strip():
                 bad += [f"against {args.base_ref}: {line}"
                         for line in history_problems(yaml.safe_load(text), doc)]
         for line in bad:

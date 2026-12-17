@@ -66,7 +66,7 @@ jobs:
       - name: Persistent disagreement queue keeps its history (against the base)
         if: github.event_name == 'pull_request'
         run: |
-          git fetch --no-tags origin "${{ github.base_ref }}"
+          git fetch --no-tags origin "+refs/heads/${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
           uv run python -m build.disagreement_queue check --base-ref "origin/${{ github.base_ref }}"
 
       # Capability's own gate. Many bands on this map were placed against a named peer, and
@@ -203,7 +203,7 @@ jobs:
         env:
           ALLOW: ${{ contains(github.event.pull_request.labels.*.name, 'stage-move') && '--allow-stage-move' || '' }}
         run: |
-          git fetch --no-tags origin "${{ github.base_ref }}"
+          git fetch --no-tags origin "+refs/heads/${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
           uv run python -m build.check_corpus_diff --base "origin/${{ github.base_ref }}" $ALLOW --sheet review-sheet.md
           cat review-sheet.md >> "$GITHUB_STEP_SUMMARY"
 

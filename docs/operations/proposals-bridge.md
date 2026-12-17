@@ -536,8 +536,9 @@ reads `main`'s copy of the file, and merges an edit that reached `main` by anoth
 carry instead of overwriting it, or fails the queue part of the run when it cannot. What the queue
 holds, how that merge works, and when the carry is deleted are in `docs/operations/deploy-evaluation.md`, "The persistent disagreement queue".
 `tests/test_disagreement_queue_days.py` runs the workflow's own steps week after week against a bare
-remote, with a carry write declined, a carry edited mid-run, a carry that does not parse, an edit
-on `main` merged and one refused, and runs that fail after the carry write.
+remote, with a carry write declined, a carry edited mid-run, a carry that does not parse, an entry
+resolved on `main` while the carry is ahead, an edit on `main` refused, a queue that would fail its
+gate, and runs that fail after the carry write.
 
 ## Adding a kind
 

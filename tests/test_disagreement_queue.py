@@ -370,6 +370,27 @@ def _repo(tmp_path, text):
     return queue
 
 
+def test_check_against_a_base_ref_fails_a_deleted_file_and_a_ref_it_cannot_read(tmp_path, capsys):
+    queue = _repo(tmp_path, dq.dump(_runs([[_row()]] * 2)))
+    queue.unlink()                                            # a pull request deletes the queue
+    assert dq.main(["check"], root=tmp_path) == 0             # no file is sound on its own...
+    assert dq.main(["check", "--base-ref", "HEAD"], root=tmp_path) == 1   # ...but the base has one
+    assert "the queue file was deleted" in capsys.readouterr().out
+    queue.write_text(dq.dump(_runs([[_row()]] * 2)))
+    assert dq.main(["check", "--base-ref", "origin/nowhere"], root=tmp_path) == 1   # fails closed
+    assert "origin/nowhere is not a commit in this clone" in capsys.readouterr().out
+
+
+def test_a_ref_without_the_file_reads_as_no_file_and_a_missing_ref_raises(tmp_path):
+    _repo(tmp_path, "x: 1\n")
+    assert dq._show(tmp_path, "HEAD", "no/such/file.yaml") is None
+    assert dq._show(tmp_path, "HEAD", str(dq.QUEUE_PATH)) == "x: 1\n"
+    with pytest.raises(dq.StartError, match="not a commit"):
+        dq._show(tmp_path, "refs/heads/missing", str(dq.QUEUE_PATH))
+    with pytest.raises(dq.StartError, match="not a commit"):
+        dq.starting_queue(tmp_path, "", "origin/main")       # an unfetched main is not "no queue"
+
+
 def test_check_against_a_base_ref_fails_a_copy_that_dropped_a_week(tmp_path):
     two = _runs([[_row()]] * 2)
     queue = _repo(tmp_path, dq.dump(two))
@@ -431,3 +452,22 @@ def test_a_renamed_route_supersedes_the_open_entry_and_starts_its_streak_again()
     old, new = _entries(doc)
     assert (old["resolution"], old["runs_seen"]) == ("superseded", 2)
     assert (new["runs_seen"], new["consecutive_runs"], new["status"]) == (1, 1, "watching")
+
+
+def test_an_open_entry_resolved_on_main_is_taken_whole_while_the_carry_moved_on():
+    base = _plain(_runs([[_row(), _row("down", 4, 3)]]))
+    edited = copy.deepcopy(base)
+    entry = next(e for e in edited["disagreements"] if e["product_slug"] == "down")
+    entry.update(resolution="recorded_band_changed", resolved_on="2026-11-12", status="resolved")
+    assert dq.problems(edited) == [] and dq.history_problems(base, edited) == []
+    carry = _plain(dq.update(base, _read([_row(), _row("down", 4, 3)], week=2))[0])
+
+    merged, applied, conflicts = dq.merge_edits(base, edited, carry)
+    assert conflicts == []
+    assert any("taken whole from main" in line and "runs_seen 2" in line for line in applied), applied
+    assert dq.problems(merged) == [] and dq.history_problems(edited, merged) == []
+    later, _ = dq.update(merged, _read([_row(), _row("down", 4, 3)], week=3))
+    later = _plain(later)
+    assert dq.history_problems(edited, later) == []           # the weekly gate holds after the run
+    assert _open(later, "down")["runs_seen"] == 1             # seen again: a new entry
+    assert _open(later)["consecutive_runs"] == 3              # and nothing else lost

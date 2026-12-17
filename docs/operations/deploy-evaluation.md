@@ -305,27 +305,59 @@ therefore kept on the branch `proposals-carry/adoption-disagreements` (one file,
 - If `main`'s copy is one the carry never held, someone changed it by another route: a commit on a
   re-dating PR before it merged, or a pull request of its own. The run then finds the carry version
   that records the same runs as `main`'s copy, takes what `main` changed against it field by field,
-  and applies those changes to the carry's newer queue, so neither side loses anything. The step
-  log lists each change it applied. It refuses, rather than drop either side, when an edit and the
-  carry changed the same field differently, when `main`'s copy removed an entry or changed the
-  `runs` list, or when no carry version records the runs `main`'s copy does.
+  and applies those changes to the carry's newer queue, so neither side loses anything. An entry
+  that is resolved on `main` is the exception: `main`'s record of it is taken whole, because a
+  resolved entry never changes once `main` has it. The carry's later sightings of it are not lost:
+  their runs stay in `runs`, and a run that still sees the disagreement opens a new entry for it,
+  as after any resolution. The step log lists each change it applied, and for a resolved entry
+  what the carry's own record had said. It refuses, rather than drop either side, when an edit and
+  the carry changed the same field of an open entry differently, when `main`'s copy removed an
+  entry or changed the `runs` list, or when no carry version records the runs `main`'s copy does.
+- The run then checks the queue it built, `check --base-ref origin/main` included, before it writes
+  anything: a queue that would fail the gates goes nowhere.
 - After the summary and before the gates and the PR, it writes the queue to the carry
   (`build.proposals carry`), leased on the head it read, so a week whose gates or PR fail loses
   nothing. A carry created from nothing first records `main`'s copy, so the carry's history always
   holds the version `main` last received. When `main` already holds exactly this queue it deletes
-  the carry instead, under the same lease, and the next run starts from `main`. A refused lease
-  fails the run, through the sentinel: only this workflow writes the carry, one run at a time.
+  the carry instead, under the same lease, and the next run starts from `main`.
+- A refused lease, or a carry push the remote declines, fails the run at that step, before the
+  gates and the re-dating PR, so that week's dates wait for the next run too. That is deliberate.
+  Only this workflow writes the carry, one run at a time, so a refused lease means someone
+  changed the carry while the run was working, and a declined push means the branch's protection
+  changed. Either way the run cannot know which queue is current, and opening a PR with its own
+  would put a second, competing copy in front of a reviewer. The next run starts from whatever the
+  carry then holds.
 - The re-dating PR commits the queue as the run left it. Closing a stale re-dating PR loses
   nothing, because the next PR carries the newer queue.
 - These steps run only on `main`; a dispatch on another branch neither reads nor writes the carry.
 
 **When the queue cannot be updated.** A carry that does not check, an edit on `main` that cannot be
-merged, or any other failure of the fold never holds up the dates. The run puts `main`'s copy of
+merged, a queue that fails its own gate, or any other failure of the fold never holds up the dates. The run puts `main`'s copy of
 the file back, leaves the carry as it was, and goes on: the summary is written, its queue section
 starts `QUEUE NOT UPDATED this run` with the reason, and the re-dating PR opens with the dates
 and without the queue file. The last step then fails the run, so the sentinel opens with the
 reason. Fix the cause (correct the carry, or carry `main`'s edit over by hand as below) and
 dispatch the workflow; the read is counted then.
+
+**To repair a carry that every run refuses.** If the same reason comes back week after week, the
+carry holds a queue the run cannot build on: for example, it was rolled back by hand and has lost a
+week `main` already holds, so `check --base-ref origin/main` fails every queue built on it. Compare
+the two copies first:
+
+```bash
+git fetch origin "+refs/heads/main:refs/remotes/origin/main" \
+  "+refs/heads/proposals-carry/adoption-disagreements:refs/remotes/origin/proposals-carry/adoption-disagreements"
+git show origin/proposals-carry/adoption-disagreements:adoption_disagreements.yaml > q.yaml
+uv run python -m build.disagreement_queue check --queue q.yaml --base-ref origin/main
+```
+
+- If `main`'s copy holds everything worth keeping (every run, and every entry the carry has),
+  delete the carry: `git push origin --delete proposals-carry/adoption-disagreements`. The next run
+  starts from `main`'s copy and writes a new carry.
+- Otherwise fix `q.yaml` until that check passes: start from `main`'s copy and add what only the
+  carry recorded, keeping `runs` in order and every resolved entry as `main` has it. Then commit it
+  as `adoption_disagreements.yaml` on the carry branch and push without force, as for a bridge carry.
+  Either way, dispatch the workflow afterwards.
 
 **To correct an entry by hand,** edit the carry branch and push it, as for a bridge carry. The run
 reads the carry's head before it writes and leases its write on it, so a run in progress when you
@@ -342,9 +374,10 @@ belongs in the route or the score, not the queue.
 follows from the entry, and dates and counts in order. It is a step of the `validate` workflow, so
 of `build.preflight`, and of the weekly run's gates. With `--base-ref REF` it also checks that the
 file only grew against `REF`'s copy: `REF`'s runs are the first runs here, no entry was removed,
-and no resolved entry changed. The `validate` workflow runs that against the pull request's base,
-and the weekly gates against `origin/main`, so a pull request that resolves a conflict by taking an
-older copy of the file fails there. Locally:
+and no resolved entry changed; deleting a file `REF` has fails too, and so does a `REF` that is
+not a commit in the clone. The `validate` workflow runs that against the pull request's base, and
+the weekly run against `origin/main` before it writes the carry, so a pull request that resolves a
+conflict by taking an older copy of the file fails there. Locally:
 `uv run python -m build.disagreement_queue check --base-ref origin/main`.
 
 ```bash
