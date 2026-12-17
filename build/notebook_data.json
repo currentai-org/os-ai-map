@@ -12452,14 +12452,14 @@
           "org_slug": "hugging-face",
           "org": "Hugging Face",
           "type": "model",
-          "description": "Hugging Face H4's open chat model line. The flagship zephyr-7b-beta is a DPO fine-tune of Mistral 7B trained with the open alignment-handbook recipe on the public UltraChat and UltraFeedback datasets, making the whole run reproducible. The line also includes a 141B mixture-of-experts ORPO variant.",
+          "description": "Hugging Face H4's open chat model line. The flagship zephyr-7b-beta is a DPO fine-tune of Mistral 7B trained with the open alignment-handbook recipe on the public UltraChat and UltraFeedback datasets, making the whole run reproducible. The line also includes the earlier zephyr-7b-alpha, zephyr-7b-gemma, built on Gemma 7B, and a 141B mixture-of-experts ORPO variant.",
           "openness": {
             "score": 5,
             "class": "open_source",
             "governing_release": "zephyr-7b-beta",
-            "components": "weights:open(MIT;base Mistral-7B Apache-2.0);data:open(UltraChat_200k + UltraFeedback_binarized, both MIT, ungated);code:open(alignment-handbook DPO recipe, Apache-2.0);license:MIT(OSI);orpo-checkpoint:open(zephyr-orpo-141b-A35b-v0.1, a separately released ORPO checkpoint, ships under Apache-2.0; this score describes zephyr-7b-beta and does not cover it)",
+            "components": "weights:open(MIT;base Mistral-7B Apache-2.0);data:open(UltraChat_200k + UltraFeedback_binarized, both MIT, ungated);code:open(alignment-handbook DPO recipe, Apache-2.0);license:MIT(OSI);orpo-checkpoint:open(zephyr-orpo-141b-A35b-v0.1, a separately released ORPO checkpoint, ships under Apache-2.0; this score describes zephyr-7b-beta and does not cover it);gemma-variant:Gemma-Terms-of-Use(zephyr-7b-gemma-v0.1, an optional variant on the Gemma 7B base, ships under the Gemma Terms of Use, not MIT: use is bound by the Gemma Prohibited Use Policy, which Google may enforce by restricting usage, and any redistribution must carry those use restrictions as an enforceable term, a copy of the terms and a Notice file; this score describes zephyr-7b-beta and does not cover it)",
             "confidence": "high",
-            "note": "Genuinely fully open: MIT weights, both DPO training datasets public and MIT-licensed, and end-to-end training code (the alignment handbook) under Apache-2.0 that reproduces zephyr-7b-beta. One caveat that does not change the class: the upstream UltraChat and UltraFeedback sets were partly generated with OpenAI model outputs, though the released Hugging Face artifacts are themselves open and MIT.",
+            "note": "Genuinely fully open: MIT weights, both DPO training datasets public and MIT-licensed, and end-to-end training code (the alignment handbook) under Apache-2.0 that reproduces zephyr-7b-beta. One caveat that does not change the class: the upstream UltraChat and UltraFeedback sets were partly generated with OpenAI model outputs, though the released Hugging Face artifacts are themselves open and MIT. The optional zephyr-7b-gemma variant is the exception: it ships under the Gemma Terms of Use, with their use restrictions, and is not needed to use zephyr-7b-beta.",
             "last_verified": "2026-09-29",
             "sources": [
               {
@@ -12499,6 +12499,20 @@
                 "accessed": "2026-09-29",
                 "http_status": 200,
                 "content_sha256": "87152050f96d5592fcf94c26321544370594f7eea333788ee47c6b3f7666d689"
+              },
+              {
+                "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1",
+                "shows": "The model record for the Gemma variant lists \"license:other\" with \"license_name\":\"gemma-terms-of-use\" and \"license_link\":\"https://ai.google.dev/gemma/terms\", so it ships under the Gemma terms rather than MIT.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "ea50aaa92415eab98bd57876b8bceb1db4ac2a81371050db5ce7faaf40aba06c"
+              },
+              {
+                "url": "https://ai.google.dev/gemma/terms",
+                "shows": "The Gemma Terms of Use bar use \"for the restricted uses set forth in the Gemma Prohibited Use Policy\", let Google \"restrict (remotely or otherwise) usage\", and require a redistributor to \"include the use restrictions referenced in Section 3.2 as an enforceable provision\", give recipients \"a copy of this Agreement\" and ship a \"Notice\" text file.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "9296cfd65baa0f25d3f96330942aaab57659a8fe8ad0dbfe776d57a5ddd08069"
               },
               {
                 "url": "https://raw.githubusercontent.com/huggingface/alignment-handbook/main/README.md",
@@ -12582,6 +12596,16 @@
                     "detail": "zephyr-orpo-141b-A35b-v0.1, a separately released ORPO checkpoint, ships under Apache-2.0; this score describes zephyr-7b-beta and does not cover it"
                   }
                 ]
+              },
+              {
+                "key": "gemma-variant",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "Gemma-Terms-of-Use",
+                    "detail": "zephyr-7b-gemma-v0.1, an optional variant on the Gemma 7B base, ships under the Gemma Terms of Use, not MIT: use is bound by the Gemma Prohibited Use Policy, which Google may enforce by restricting usage, and any redistribution must carry those use restrictions as an enforceable term, a copy of the terms and a Notice file; this score describes zephyr-7b-beta and does not cover it"
+                  }
+                ]
               }
             ]
           },
@@ -12590,36 +12614,21 @@
             "reach": "10K-100K",
             "signal_type": "usage_volume",
             "confidence": "high",
-            "note": "Adoption is measured as Hugging Face downloads of the two declared Zephyr models, almost all of it for the 7B flagship; the 141B ORPO variant sees negligible use. The UltraChat and UltraFeedback alignment datasets the product also declares are not added to the model figure.",
-            "last_verified": "2026-12-13",
+            "note": "Adoption sums Hugging Face downloads of the line's four released models, zephyr-7b-alpha, zephyr-7b-beta, zephyr-7b-gemma and the 141B ORPO model, almost all of them for zephyr-7b-beta. The supervised fine-tuning checkpoints the 7B models were trained from are left out as training stages rather than releases of the line. The UltraChat and UltraFeedback datasets the product declares are separate artifacts with users of their own, so their downloads are not counted.",
             "sources": [
               {
-                "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-beta",
-                "shows": "87,178 downloads in the trailing 30 days for HuggingFaceH4/zephyr-7b-beta",
-                "accessed": "2026-10-07",
+                "url": "https://huggingface.co/api/models?author=HuggingFaceH4&search=zephyr",
+                "shows": "Trailing-30-day downloads of \"HuggingFaceH4/zephyr-7b-alpha\" at \"downloads\":7067, \"HuggingFaceH4/zephyr-7b-beta\" at \"downloads\":51716, \"HuggingFaceH4/zephyr-7b-gemma-v0.1\" at \"downloads\":254 and \"HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1\" at \"downloads\":408, which sum to 59,445; \"HuggingFaceH4/zephyr-7b-gemma-sft-v0.1\" at \"downloads\":213 is the supervised fine-tuning stage and is not counted.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "bfe633b7e71f758600caf129c5b3d9286bef353ecc7068f70d27b88207644fcb"
+                "content_sha256": "af83fd394ab92b4cac79330801ca96bb7029358a2f2051444c9eab61f56057a5"
               },
               {
-                "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1",
-                "shows": "224 downloads in the trailing 30 days for HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1",
-                "accessed": "2026-10-07",
+                "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/raw/main/README.md",
+                "shows": "\"Zephyr is a series of language models that are trained to act as helpful assistants. Zephyr 7B Gemma is the third model in the series\"; front matter \"base_model: HuggingFaceH4/zephyr-7b-gemma-sft-v0.1\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "22c16429393f7977a3683b8c5ba8995ca1776bafca3d3fafd4692c727d249612"
-              },
-              {
-                "url": "https://huggingface.co/api/datasets/HuggingFaceH4/ultrachat_200k",
-                "shows": "73,327 downloads in the trailing 30 days for HuggingFaceH4/ultrachat_200k",
-                "accessed": "2026-08-13",
-                "http_status": 200,
-                "content_sha256": "4e919d43fdc08e40082d432ea506c07f839e5a991c46a904a1a7001a3236be1e"
-              },
-              {
-                "url": "https://huggingface.co/api/datasets/HuggingFaceH4/ultrafeedback_binarized",
-                "shows": "16,375 downloads in the trailing 30 days for HuggingFaceH4/ultrafeedback_binarized",
-                "accessed": "2026-08-13",
-                "http_status": 200,
-                "content_sha256": "d881aa403109378f86edb6b91e66d6062204fb84e7a93d8831a47b3da99a5dd6"
+                "content_sha256": "1fe05ef4a896c5937795d364db23b65107c1cf48fcccee072355a2a275d15e85"
               }
             ]
           },
@@ -12648,8 +12657,17 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-17",
+                "reason": "The 2026-12-13 date was derived from a scheduled run over the two models the product then declared, zephyr-7b-beta and the 141B ORPO model (run d9929f4a-cbf7-4005-9283-cdd46be227e2, observation snapshot 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864, route huggingface_model.downloads_30d), which measured level 2, the band last confirmed. On 2026-12-17 the product also declared zephyr-7b-alpha and zephyr-7b-gemma, so that run read part of what the record now sums. Read by hand on 2026-12-17, the four models drew 59,445 Hugging Face downloads over the trailing 30 days, level 2 as recorded. A hand-read count sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level over all four. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           }
         },
         {
@@ -29735,20 +29753,26 @@
             ]
           },
           "adoption": {
-            "level": 2,
-            "reach": "10K-100K",
+            "level": 1,
+            "reach": "<10K",
             "signal_type": "usage_volume",
-            "confidence": "high",
-            "banded_quantity": "trailing-30-day PyPI downloads of fairchem-core, the declared package that installs UMA and fetches its checkpoints",
-            "note": "Adoption is measured from PyPI downloads of fairchem-core, the declared package that installs UMA and fetches its checkpoints, because a package that is the documented way to obtain the weights takes precedence over the Hub. The gated facebook/UMA Hub repository reports far fewer downloads, since manual approval suppresses its count.",
-            "last_verified": "2026-12-11",
+            "confidence": "medium",
+            "banded_quantity": "trailing-30-day Hugging Face downloads of facebook/UMA, an observed lower bound on UMA's use rather than an estimate of it, since the Hub counts requests for config.json rather than the checkpoint files the fairchem loader fetches",
+            "note": "Adoption is read from Hugging Face downloads of the gated facebook/UMA repository, 230 over the trailing 30 days. That figure is an observed lower bound rather than an estimate of use: the Hub counts requests for the repository's config file, which the fairchem loader does not fetch, so it understates use.",
             "sources": [
               {
                 "url": "https://huggingface.co/api/models/facebook/UMA",
-                "shows": "downloads: 83; likes: 374; gated: manual — recorded so the superseded Hub signal stays visible.",
-                "accessed": "2026-09-10",
+                "shows": "\"downloads\":230 in the trailing 30 days; \"gated\":\"manual\"; siblings include config.json and the checkpoints/uma-*.pt files.",
+                "accessed": "2026-12-16",
                 "http_status": 200,
-                "content_sha256": "774114cf81953f1f4ec2928e48353f1ba2cbcabca2db6c9dd4fb970cb61ac207"
+                "content_sha256": "66db7f9d888c674d2dfa63f6b10ce45386d2f4b64089c038c03e3e3d24820e2b"
+              },
+              {
+                "url": "https://huggingface.co/docs/hub/models-download-stats",
+                "shows": "\"By default, when no library is specified, the Hub uses config.json as the default query file.\"",
+                "accessed": "2026-12-16",
+                "http_status": 200,
+                "content_sha256": "6e984d8bec901547fde8d1cdcf76fc37d105bae55468371ef113ba08a2b9ab57"
               }
             ]
           },
@@ -29791,15 +29815,25 @@
               }
             ]
           },
-          "overall_score": 2.7,
+          "overall_score": 2.4,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 2.7,
+          "maturity": 2.4,
           "mature": false,
           "freshness": {
             "date": "2026-11-11",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-11-16",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-16",
+                "reason": "Re-banded on 2026-12-16 from level 2 to 1. The level had been read from PyPI downloads of fairchem-core, and a scheduled run dated it on that package on 2026-12-11, but the package also installs FAIR Chemistry's eSEN and AllScAIP models, so its count is not UMA's alone. The package is no longer declared, and the level is read from Hugging Face downloads of facebook/UMA, 230 over the trailing 30 days. That figure is an observed lower bound, not an estimate of use, since the Hub counts requests for a config file the fairchem loader does not fetch, so a scheduled run that measures the same figure would confirm nothing more. Settled by an instrument that counts UMA's own use reliably, or by separately supported evidence of its traction."
+              }
+            ]
           },
           "version_note": "Access is gated on manual approval and requires registering a full legal name and organization, which is a conduct and identity condition rather than a commercial bound."
         },
@@ -36502,25 +36536,33 @@
             ]
           },
           "adoption": {
-            "level": 4,
-            "reach": "1M-10M",
+            "level": 5,
+            "reach": ">10M",
             "signal_type": "usage_volume",
             "confidence": "high",
-            "note": "Read from PyPI, the route that leads for a product declaring a package: installs of openai-whisper, the reference implementation. The Hugging Face checkpoints are a second channel, used mostly through transformers, and are not added to this count.",
+            "note": "Adoption sums installs of openai-whisper, the reference implementation on PyPI, with Hugging Face downloads of all twelve openai/whisper checkpoints, from tiny.en to large-v3-turbo, which are used mostly through transformers. The package fetches its weights from OpenAI's own storage rather than the Hub, so no download is counted on both channels.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://pypistats.org/api/packages/openai-whisper/recent",
-                "shows": "\"last_month\":5190666 for openai-whisper.",
-                "accessed": "2026-09-27",
+                "shows": "\"last_month\":7836106 for openai-whisper.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "155cc2b3c589e52b568b9ec8dff4185b1705015914295c9f06da253ae5995c73"
+                "content_sha256": "53e6ac68937b9b24019545e1917854843caa5630d34ae8b9be8f126ac8387351"
               },
               {
                 "url": "https://huggingface.co/api/models?author=openai&search=whisper",
-                "shows": "Twelve openai/whisper-* repositories; downloads include openai/whisper-large-v3-turbo 6,477,272 and openai/whisper-large-v3 4,600,554 in the trailing 30 days.",
-                "accessed": "2026-09-27",
+                "shows": "Twelve openai/whisper-* repositories with trailing-30-day downloads summing to 20,079,068, among them \"openai/whisper-small\" at \"downloads\":5485657, \"openai/whisper-base\" at \"downloads\":4839155, \"openai/whisper-large-v3-turbo\" at \"downloads\":4385520 and \"openai/whisper-large-v3\" at \"downloads\":3180592.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "effe45e94c857f78fd4d0176ff8d14b815033ff7923d1b9f5eb372285f4f8daf"
+                "content_sha256": "0559c60944fe52f8840bbeaa6293ade5e4f23496cf24e3216a15cd3074832db8"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/openai/whisper/main/whisper/__init__.py",
+                "shows": "The _MODELS table maps each checkpoint, from \"tiny.en\" to \"turbo\", to a URL under \"https://openaipublic.azureedge.net/main/whisper/models/\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "79ecbed714783b6230931a3dba6d5da6d386e2d44f9fc27256e4fc72751e1f62"
               }
             ]
           },
@@ -36543,24 +36585,19 @@
               }
             ]
           },
-          "overall_score": 3.4,
+          "overall_score": 3.8,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 3.4,
+          "maturity": 3.8,
           "mature": false,
           "freshness": {
             "date": "2026-09-27",
             "basis": "partial",
+            "latest_axis_confirmation": "2026-12-17",
             "unconfirmed_axes": [
-              "adoption",
               "capability"
             ],
             "verification_holds": [
-              {
-                "axis": "adoption",
-                "since": "2026-12-15",
-                "reason": "The record's sources cite the openai-whisper figure on PyPI and a Hugging Face listing of the openai/whisper checkpoints, two of which the product declares, but the scheduled reconciliation's route reads PyPI alone, and the 2026-12-11 date rested on that one channel. Read on 2026-12-15, openai-whisper drew 7,869,336 PyPI downloads over the last month, and openai/whisper-large-v3-turbo and openai/whisper-large-v3 drew 4,422,702 and 3,171,462 on the Hub over the trailing 30 days. The three sum to 15,463,500, which is level 5 against the recorded 4. A precise count from a partial channel is undercoverage (R-2026-10-16-a), so the route's level cannot date the axis. Settled by an update-product pass that reads every channel the record sums, re-bands the axis and dates it from that reading, since no route sums PyPI and the Hub together."
-              },
               {
                 "axis": "capability",
                 "since": "2026-12-16",
@@ -36568,7 +36605,7 @@
               }
             ]
           },
-          "version_note": "The large-v3 checkpoints carry Apache-2.0 on the Hub and large-v3-turbo carries MIT, the same license as the openai/whisper code. OpenAI's hosted transcription models are a separate product, openai-speech."
+          "version_note": "The large-v3 and earlier checkpoints carry Apache-2.0 on the Hub and large-v3-turbo carries MIT, the same license as the openai/whisper code. OpenAI's hosted transcription models are a separate product, openai-speech."
         },
         {
           "slug": "qwen-asr",
@@ -45455,34 +45492,43 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": 2,
             "basis": "benchmark",
             "basis_detail": "Artificial Analysis Text to Image Arena, overall board",
-            "value": "Artificial Analysis Text to Image Arena, overall board as served 2026-12-15 (AA-Image-T2I v2.1, 87 entries): no Stable Diffusion model has an entry.",
+            "value": "Artificial Analysis Text to Image Arena, overall board read 2026-09-26: Stable Diffusion 3.5 Large, the best-placed Stable Diffusion model, 128th of 163 at an Elo of 839; SDXL 1.0 159th and Stable Diffusion 1.5 last, 163rd.",
             "confidence": "medium",
             "relative_to": "flux",
-            "relation": "two_below",
-            "note": "No Stable Diffusion model is ranked on the public text-to-image arena, while FLUX 3 Image Klein, the best-placed FLUX model with downloadable weights, sits in its upper half.",
-            "last_verified": "2026-12-15",
+            "relation": "one_below",
+            "note": "Stable Diffusion 3.5 Large sits in the lower half of the text-to-image arena, well behind FLUX.2 [dev] and Qwen-Image among open models. It is placed and compared there, which newer entrants with no arena presence are not.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                "shows": "Board \"AA-Image-T2I v2.1\" as served lists 87 entries and no Stable Diffusion entry.",
-                "accessed": "2026-12-15",
+                "shows": "Arena leaderboard entries \"Stable Diffusion 3.5 Large\" (rank 128, Elo 838.8), \"Stable Diffusion XL 1.0\" (rank 159) and \"Stable Diffusion 1.5\" (rank 163).",
+                "accessed": "2026-09-26",
                 "http_status": 200,
-                "content_sha256": "3500208c8e0d5f0f33f3455618dff48ffb645b6ac568d4b6e3436d86b70835b6"
+                "content_sha256": "d21dc3f75a506b5cbf4ccae601dcc91335e7d3c9eaaf9fc1b823c578152d53c4"
               }
             ]
           },
-          "overall_score": 2.2,
+          "overall_score": 2.8,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 2.2,
+          "maturity": 2.8,
           "mature": false,
           "freshness": {
             "date": "2026-09-26",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-13",
+            "unconfirmed_axes": [
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Last confirmed on 2026-09-26 from the Artificial Analysis text-to-image board as served that day (content sha256 d21dc3f75a506b5cbf4ccae601dcc91335e7d3c9eaaf9fc1b823c578152d53c4), which showed \"Stable Diffusion 3.5 Large\" 128th of 163, in the lower half: the reading behind band 2, one below flux. The board as served 2026-12-15 (87 models) and on 2026-12-17 (AA-Image-T2I v2.1, 86 models, content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd) lists no Stable Diffusion entry. A board that stops listing a model has not placed it behind, so the score stands as confirmed then rather than moving to the no-entry rung. A current comparable read of a Stable Diffusion model settles it."
+              }
+            ]
           },
           "version_note": "The original Stable Diffusion 1.x checkpoints now live on third-party mirror accounts, so they are not counted here."
         },
@@ -45585,22 +45631,21 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": 2,
             "basis": "benchmark",
             "basis_detail": "Artificial Analysis Text to Image Arena, overall board",
-            "value": "Artificial Analysis Text to Image Arena, overall board as served 2026-12-15 (AA-Image-T2I v2.1, 87 entries): no Midjourney model has an entry, neither V7 nor the current V8 models.",
+            "value": "Artificial Analysis Text to Image Arena, overall board read 2026-09-26: Midjourney v7 Alpha 110th of 163 at an Elo of 878, Midjourney v6 112th; the current V8 models have no entry.",
             "confidence": "medium",
             "relative_to": "stable-diffusion",
             "relation": "at",
-            "note": "No Midjourney model is ranked on the public text-to-image arena, and no Stable Diffusion model is either, so neither can be placed against the image models that are.",
-            "last_verified": "2026-12-15",
+            "note": "The Midjourney models on the text-to-image arena place in its lower half, close to Stable Diffusion 3.5. The arena has not yet ranked Midjourney's current V8 models, which may place higher.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                "shows": "Board \"AA-Image-T2I v2.1\" as served lists 87 entries and no Midjourney entry.",
-                "accessed": "2026-12-15",
+                "shows": "Leaderboard entries \"Midjourney v7 Alpha\" (rank 110, Elo 877.5), \"Midjourney v6\" (rank 112) and \"Midjourney v6.1\" (rank 123); no V8 entry.",
+                "accessed": "2026-09-26",
                 "http_status": 200,
-                "content_sha256": "3500208c8e0d5f0f33f3455618dff48ffb645b6ac568d4b6e3436d86b70835b6"
+                "content_sha256": "d21dc3f75a506b5cbf4ccae601dcc91335e7d3c9eaaf9fc1b823c578152d53c4"
               }
             ]
           },
@@ -45611,8 +45656,17 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-26",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Last confirmed on 2026-09-26 from the Artificial Analysis text-to-image board as served that day (content sha256 d21dc3f75a506b5cbf4ccae601dcc91335e7d3c9eaaf9fc1b823c578152d53c4), which showed \"Midjourney v7 Alpha\" 110th of 163, in the lower half: the reading behind band 2, level with stable-diffusion. The board as served 2026-12-15 (87 models) and on 2026-12-17 (AA-Image-T2I v2.1, 86 models, content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd) lists no Midjourney entry. A board that stops listing a model has not placed it behind, so the score stands as confirmed then rather than moving to the no-entry rung. A current comparable read of a Midjourney model settles it."
+              }
+            ]
           },
           "version_note": "The arena lists Midjourney's V6 and V7 models; its newer V8 models had no arena entry when read."
         },
@@ -45816,7 +45870,7 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released text-to-image weights up to 4K and text-to-video weights at 720p; no SANA entry on the Artificial Analysis Text to Image board (112 models) or the Text to Video and Image to Video boards, as served 2026-11-12",
+            "value": "released text-to-image weights up to 4K and text-to-video weights at 720p; no SANA entry on the Artificial Analysis text-to-image board (86 models), text-to-video boards (48 and 45) or image-to-video boards (47 and 51), as served 2026-12-17",
             "confidence": "medium",
             "relative_to": "flux",
             "relation": "two_below",
@@ -45833,28 +45887,28 @@
               ]
             },
             "note": "No SANA model is ranked on the public image or video arenas, while FLUX 3 Image Klein, the best-placed FLUX model with downloadable weights, sits in the upper half of the image board. SANA's emphasis is speed and size rather than top-end quality.",
-            "last_verified": "2026-11-12",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                "shows": "The overall text-to-image board as served lists 112 models and no SANA entry.",
-                "accessed": "2026-11-12",
+                "shows": "The overall text-to-image board \"AA-Image-T2I v2.1\" lists 86 models and no SANA entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "1f6e2a0192d6c62534963b5de393708dd04de6c6baa7497472369fd5f3be4806"
+                "content_sha256": "66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd"
               },
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                "shows": "The text-to-video page serves lists of 34 and 39 models, neither with a SANA-Video entry.",
-                "accessed": "2026-11-12",
+                "shows": "The text-to-video page serves boards of 48 and 45 models, neither with a SANA-Video entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ef368bb4b8db80e1e6ae7b7c0848f034c6355713c07775de24160c9f72282a48"
+                "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
               },
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-                "shows": "The image-to-video page serves lists of 35 and 40 models, neither with a SANA-Video entry.",
-                "accessed": "2026-11-12",
+                "shows": "The image-to-video page serves boards of 47 and 51 models, neither with a SANA-Video entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "4390e1eb559e74cb0e0c45ff649ce347717005d26399416c7b3d50381d0132a1"
+                "content_sha256": "dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431"
               }
             ]
           },
@@ -45866,7 +45920,7 @@
           "freshness": {
             "date": "2026-11-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-11-22"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "SANA-WM, the family's camera-controlled world model, belongs with world models and is not part of this entry, and the repository's Sol engine branch, which accelerates other vendors' video models, is not scored here either. The code base moved to Apache 2.0 in January 2025. Every SANA model uses Google's Gemma 2 2B as its text encoder, and SANA-Video 2.0 decodes with the LTX-2.3 video autoencoder."
         },
@@ -45996,7 +46050,7 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released text-to-image weights up to 2K (PixArt-Σ); no PixArt entry on the Artificial Analysis Text to Image Arena overall board, 112 models as served 2026-11-12",
+            "value": "released text-to-image weights up to 2K (PixArt-Σ); no PixArt entry on the Artificial Analysis Text to Image Arena overall board, AA-Image-T2I v2.1, 86 models as served 2026-12-17",
             "confidence": "medium",
             "relative_to": "flux",
             "relation": "two_below",
@@ -46012,15 +46066,15 @@
                 }
               ]
             },
-            "note": "PixArt has no placement on the public text-to-image arena, which now lists only current models, while FLUX 3 Image Klein, the best-placed FLUX model with downloadable weights, sits in its upper half.",
-            "last_verified": "2026-11-12",
+            "note": "PixArt has no placement on the public text-to-image arena, while FLUX 3 Image Klein, the best-placed FLUX model with downloadable weights, sits in its upper half.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                "shows": "The overall text-to-image board as served lists 112 models, from GPT Image 2.6 Sunburst first to Bagel 112th, and no PixArt entry.",
-                "accessed": "2026-11-12",
+                "shows": "The overall text-to-image board \"AA-Image-T2I v2.1\" lists 86 models and no PixArt entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "1f6e2a0192d6c62534963b5de393708dd04de6c6baa7497472369fd5f3be4806"
+                "content_sha256": "66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd"
               }
             ]
           },
@@ -46030,9 +46084,9 @@
           "maturity": 1.4,
           "mature": false,
           "freshness": {
-            "date": "2026-11-12",
+            "date": "2026-12-06",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Dormant: no release since the PixArt-Σ 2K checkpoint of April 2024, and both repositories were last updated in October 2024. Diffusers supports the models natively."
         },
@@ -46174,46 +46228,55 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": 2,
             "basis": "benchmark",
-            "basis_detail": "Artificial Analysis Text to Image Arena, overall board",
-            "value": "Artificial Analysis Text to Image Arena, overall board as served 2026-12-15 (AA-Image-T2I v2.1, 87 entries): no HunyuanImage 3.0 entry, hosted or downloadable; Tencent's hosted HunyuanImage 3.5 (Preview), not part of this entry, is 76th.",
+            "basis_detail": "Artificial Analysis Text to Image Arena, overall board; best-placed HunyuanImage 3.0 entry, Tencent's hosted HunyuanImage 3.0",
+            "value": "Artificial Analysis Text to Image Arena, overall board as served 2026-11-12: HunyuanImage 3.0 (Tencent Cloud) 58th of 112 at an Elo of 994, the best-placed HunyuanImage 3.0 entry; HunyuanImage 3.0 Instruct 64th and the downloadable HunyuanImage 3.0 78th",
             "confidence": "medium",
             "relative_to": "flux",
-            "relation": "two_below",
+            "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-12-15",
+              "last_attested": "2026-11-12",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                  "shows": "Re-read of the peer: board \"AA-Image-T2I v2.1\", 87 entries; \"FLUX 3 Image Klein\", the best-placed downloadable FLUX model, is 34th at an Elo of 1037.51, in its upper half.",
-                  "accessed": "2026-12-15",
+                  "shows": "Re-read of the peer: the overall board as served lists 112 models; \"FLUX.2 [dev]\", the best-placed downloadable FLUX model, is 52nd at an Elo of 1000, in its upper half.",
+                  "accessed": "2026-11-12",
                   "http_status": 200,
-                  "content_sha256": "3500208c8e0d5f0f33f3455618dff48ffb645b6ac568d4b6e3436d86b70835b6"
+                  "content_sha256": "96acf724465d0dbb6c88c74e77368d7bb9256cd604ecb617c7ec1ba8b6c55fd7"
                 }
               ]
             },
-            "note": "No HunyuanImage 3.0 model is ranked on the public text-to-image arena, while FLUX 3 Image Klein, the best-placed FLUX model with downloadable weights, sits in its upper half. Tencent's hosted HunyuanImage 3.5 Preview places in the lower half of the board but is not part of this entry.",
-            "last_verified": "2026-12-15",
+            "note": "Every HunyuanImage 3.0 model on the public image arena sits in the lower half of the board, the hosted 3.0 highest. FLUX.2 [dev] places above all of them, in the upper half.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                "shows": "Board \"AA-Image-T2I v2.1\", 87 entries: no HunyuanImage 3.0 entry; \"HunyuanImage 3.5 (Preview)\" rank 76 (Elo 969.02), with no open weights.",
-                "accessed": "2026-12-15",
+                "shows": "Overall board as served (112 models): \"HunyuanImage 3.0 (Tencent Cloud)\" 58th, Elo 994; \"HunyuanImage 3.0 Instruct\" 64th, Elo 987; \"HunyuanImage 3.0\" 78th, Elo 935. The hosted \"HunyuanImage 3.5 (Preview)\" is 71st, Elo 973.",
+                "accessed": "2026-11-12",
                 "http_status": 200,
-                "content_sha256": "3500208c8e0d5f0f33f3455618dff48ffb645b6ac568d4b6e3436d86b70835b6"
+                "content_sha256": "96acf724465d0dbb6c88c74e77368d7bb9256cd604ecb617c7ec1ba8b6c55fd7"
               }
             ]
           },
-          "overall_score": 1.4,
+          "overall_score": 2.0,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 1.4,
+          "maturity": 2.0,
           "mature": false,
           "freshness": {
             "date": "2026-11-15",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-11",
+            "unconfirmed_axes": [
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Last confirmed on 2026-11-12 from the Artificial Analysis text-to-image board as served that day (content sha256 96acf724465d0dbb6c88c74e77368d7bb9256cd604ecb617c7ec1ba8b6c55fd7), which showed \"HunyuanImage 3.0 (Tencent Cloud)\" 58th and the downloadable \"HunyuanImage 3.0\" 78th of 112, both in the lower half: the reading behind band 2, one below flux. The board as served 2026-12-15 (87 models) and on 2026-12-17 (AA-Image-T2I v2.1, 86 models, content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd) lists no HunyuanImage 3.0 entry. A board that stops listing a model has not placed it behind, so the score stands as confirmed then rather than moving to the no-entry rung. A current comparable read of HunyuanImage 3.0 settles it."
+              }
+            ]
           },
           "version_note": "Scored on HunyuanImage 3.0. Tencent's hosted HunyuanImage 3.5 Preview is not yet established as its successor, so it is left for a later review. The earlier HunyuanImage 2.1 remains on the Hub; HunyuanVideo, Hunyuan3D and HunyuanVideo-Foley are separate entries."
         },
@@ -46367,7 +46430,7 @@
             "score": 2,
             "basis": "benchmark",
             "basis_detail": "Artificial Analysis Text to Image Arena, overall board; best-placed HiDream-O1-Image entry",
-            "value": "Artificial Analysis Text to Image Arena, overall board as served 2026-11-12: HiDream-O1-Image 68th of 112 at an Elo of 979 and HiDream-O1-Image-Dev 108th; no HiDream-I1 entry",
+            "value": "Artificial Analysis Text to Image Arena, overall board AA-Image-T2I v2.1 as served 2026-12-17: HiDream-O1-Image 72nd of 86 at an Elo of 979; no HiDream-I1 entry",
             "confidence": "medium",
             "relative_to": "flux",
             "relation": "one_below",
@@ -46384,14 +46447,14 @@
               ]
             },
             "note": "HiDream-O1-Image places in the lower half of the public image arena, below FLUX 3 Image Klein, the best-placed FLUX model with downloadable weights, in the upper half. HiDream's earlier I1 models are not on the board.",
-            "last_verified": "2026-11-12",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                "shows": "Overall board as served (112 models): \"HiDream-O1-Image\" 68th, Elo 979; \"HiDream-O1-Image-Dev\" 108th, Elo 812; no HiDream-I1 entry. The hosted \"HiDream-O1-Image-1.5\" is 44th, Elo 1020.",
-                "accessed": "2026-11-12",
+                "shows": "Board \"AA-Image-T2I v2.1\" (86 models): \"HiDream-O1-Image\" 72nd, Elo 979.08, with open weights at huggingface.co/HiDream-ai/HiDream-O1-Image; the hosted \"HiDream-O1-Image-1.5\" is 46th, Elo 1020.09; no HiDream-I1 entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "96acf724465d0dbb6c88c74e77368d7bb9256cd604ecb617c7ec1ba8b6c55fd7"
+                "content_sha256": "66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd"
               }
             ]
           },
@@ -46401,9 +46464,9 @@
           "maturity": 2.0,
           "mature": false,
           "freshness": {
-            "date": "2026-11-12",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Scored on HiDream-O1-Image, the most recent release HiDream.ai has published with weights. Its hosted HiDream-O1-Image-1.5 is not yet established as a successor, so it is left for a later review. HiDream.ai's video and 3D research releases are not part of this entry."
         },
@@ -46541,46 +46604,55 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": 2,
             "basis": "benchmark",
             "basis_detail": "Artificial Analysis Text to Image Arena, overall board",
-            "value": "Artificial Analysis Text to Image Arena, overall board as served 2026-12-15 (AA-Image-T2I v2.1, 87 entries): GLM-Image has no entry.",
+            "value": "Artificial Analysis Text to Image Arena, overall board as served 2026-11-12: GLM-Image 93rd of 112 at an Elo of 893",
             "confidence": "medium",
             "relative_to": "flux",
-            "relation": "two_below",
+            "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-12-15",
+              "last_attested": "2026-11-12",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                  "shows": "Re-read of the peer: board \"AA-Image-T2I v2.1\", 87 entries; \"FLUX 3 Image Klein\", the best-placed downloadable FLUX model, is 34th at an Elo of 1037.51, in its upper half.",
-                  "accessed": "2026-12-15",
+                  "shows": "Re-read of the peer: the overall board as served lists 112 models; \"FLUX.2 [dev]\", the best-placed downloadable FLUX model, is 52nd at an Elo of 1000, in its upper half.",
+                  "accessed": "2026-11-12",
                   "http_status": 200,
-                  "content_sha256": "3500208c8e0d5f0f33f3455618dff48ffb645b6ac568d4b6e3436d86b70835b6"
+                  "content_sha256": "0690d423feb34fc7989a06e4d3319d8e1637309b93cc61f1a0e7a99b92723456"
                 }
               ]
             },
-            "note": "GLM-Image is not ranked on the public text-to-image arena, while FLUX 3 Image Klein, the best-placed FLUX model with downloadable weights, sits in its upper half. GLM-Image's strengths, text rendering and knowledge-heavy layouts, are a narrower slice than the arena's general prompts.",
-            "last_verified": "2026-12-15",
+            "note": "GLM-Image places in the lower half of the public image arena, below FLUX.2 [dev]. Its strengths, text rendering and knowledge-heavy layouts, are a narrower slice than the arena's general prompts.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                "shows": "Board \"AA-Image-T2I v2.1\" as served lists 87 entries and no GLM-Image entry.",
-                "accessed": "2026-12-15",
+                "shows": "Overall board (112 models): \"GLM-Image\" 93rd, Elo 893, from Z AI, with an open-weights link to zai-org/GLM-Image.",
+                "accessed": "2026-11-12",
                 "http_status": 200,
-                "content_sha256": "3500208c8e0d5f0f33f3455618dff48ffb645b6ac568d4b6e3436d86b70835b6"
+                "content_sha256": "0690d423feb34fc7989a06e4d3319d8e1637309b93cc61f1a0e7a99b92723456"
               }
             ]
           },
-          "overall_score": 1.4,
+          "overall_score": 2.0,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 1.4,
+          "maturity": 2.0,
           "mature": false,
           "freshness": {
             "date": "2026-12-13",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-14",
+            "unconfirmed_axes": [
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Last confirmed on 2026-11-12 from the Artificial Analysis text-to-image board as served that day (content sha256 0690d423feb34fc7989a06e4d3319d8e1637309b93cc61f1a0e7a99b92723456), which showed \"GLM-Image\" 93rd of 112, in the lower half: the reading behind band 2, one below flux. The board as served 2026-12-15 (87 models) and on 2026-12-17 (AA-Image-T2I v2.1, 86 models, content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd) lists no GLM-Image entry. A board that stops listing a model has not placed it behind, so the score stands as confirmed then rather than moving to the no-entry rung. A current comparable read of GLM-Image settles it."
+              }
+            ]
           },
           "version_note": "The weights are MIT-licensed and the repository code Apache 2.0; the vision tokenizer and encoder weights it carries come from X-Omni under Apache 2.0. Z.ai also serves GLM-Image through its API. CogView, Z.ai's earlier image line, is not part of this entry."
         },
@@ -46749,46 +46821,55 @@
             ]
           },
           "capability": {
-            "score": 1,
+            "score": 2,
             "basis": "benchmark",
             "basis_detail": "Artificial Analysis Text to Image Arena, overall board",
-            "value": "Artificial Analysis Text to Image Arena, overall board as served 2026-12-15 (AA-Image-T2I v2.1, 87 entries): OmniGen2 has no entry.",
+            "value": "Artificial Analysis Text to Image Arena, overall board as served 2026-11-12: OmniGen V2 111th of 112 at an Elo of 703",
             "confidence": "medium",
             "relative_to": "flux",
-            "relation": "two_below",
+            "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-12-15",
+              "last_attested": "2026-11-12",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                  "shows": "Re-read of the peer: board \"AA-Image-T2I v2.1\", 87 entries; \"FLUX 3 Image Klein\", the best-placed downloadable FLUX model, is 34th at an Elo of 1037.51, in its upper half.",
-                  "accessed": "2026-12-15",
+                  "shows": "Re-read of the peer: the overall board as served lists 112 models; \"FLUX.2 [dev]\", the best-placed downloadable FLUX model, is 52nd at an Elo of 1000, in its upper half.",
+                  "accessed": "2026-11-12",
                   "http_status": 200,
-                  "content_sha256": "3500208c8e0d5f0f33f3455618dff48ffb645b6ac568d4b6e3436d86b70835b6"
+                  "content_sha256": "0690d423feb34fc7989a06e4d3319d8e1637309b93cc61f1a0e7a99b92723456"
                 }
               ]
             },
-            "note": "OmniGen2 is not ranked on the public text-to-image arena, which scores text-to-image only and not the editing and subject-driven generation the model was built for. FLUX 3 Image Klein, the best-placed FLUX model with downloadable weights, sits in the upper half of that board.",
-            "last_verified": "2026-12-15",
+            "note": "OmniGen2 is near the bottom of the public image arena, which scores text-to-image only and not the editing and subject-driven generation the model was built for. FLUX.2 [dev] places well above it.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-                "shows": "Board \"AA-Image-T2I v2.1\" as served lists 87 entries and no OmniGen entry.",
-                "accessed": "2026-12-15",
+                "shows": "Overall board (112 models): \"OmniGen V2\" 111th, Elo 703, from VectorSpaceLab, with an open-weights link to OmniGen2/OmniGen2.",
+                "accessed": "2026-11-12",
                 "http_status": 200,
-                "content_sha256": "3500208c8e0d5f0f33f3455618dff48ffb645b6ac568d4b6e3436d86b70835b6"
+                "content_sha256": "0690d423feb34fc7989a06e4d3319d8e1637309b93cc61f1a0e7a99b92723456"
               }
             ]
           },
-          "overall_score": 1.0,
+          "overall_score": 1.6,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 1.0,
+          "maturity": 1.6,
           "mature": false,
           "freshness": {
             "date": "2026-11-12",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-13",
+            "unconfirmed_axes": [
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Last confirmed on 2026-11-12 from the Artificial Analysis text-to-image board as served that day (content sha256 0690d423feb34fc7989a06e4d3319d8e1637309b93cc61f1a0e7a99b92723456), which showed \"OmniGen V2\" 111th of 112, in the lower half: the reading behind band 2, one below flux. The board as served 2026-12-15 (87 models) and on 2026-12-17 (AA-Image-T2I v2.1, 86 models, content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd) lists no OmniGen entry. A board that stops listing a model has not placed it behind, so the score stands as confirmed then rather than moving to the no-entry rung. A current comparable read of OmniGen2 settles it."
+              }
+            ]
           },
           "version_note": "OmniGen v1 (October 2024, MIT) sits on a separate Hub account, Shitao/OmniGen-v1, and is not counted here. OmniGen2's own transformer and code are Apache 2.0, but the checkpoint bundles Qwen2.5-VL-3B-Instruct under Alibaba's Qwen Research License, which allows research and evaluation only. The EditScore reward models from the same team are not part of this entry."
         },
@@ -46902,32 +46983,32 @@
             ]
           },
           "capability": {
-            "score": 5,
+            "score": 3,
             "basis": "benchmark",
-            "basis_detail": "Artificial Analysis Text to Video Arena, overall board without audio",
-            "value": "Artificial Analysis Text to Video Arena, without-audio board read 2026-09-26: MiniMax H3 3rd of 86 at an Elo of 1302, behind the closed Wan 3.0 and Gemini Omni Flash and first among open-weights entries; on the with-audio board it is 4th and again first among open weights.",
+            "basis_detail": "Artificial Analysis Text to Video Arena, without-audio board (AA-Video-T2V-Silent v2.1)",
+            "value": "AA-Video-T2V-Silent v2.1, the without-audio text-to-video board, read 2026-12-17: MiniMax H3 (768p) 11th of 48 at an Elo of 1128, in the upper half and second among open-weights entries, behind Hyperflow H3 (9th), a derived model based on MiniMax H3. MiniMax H3 Max (10th) is credited to Fal with no open-weights link and is not read. On the with-audio board MiniMax H3 (768p) is 7th of 45 and first among open weights.",
             "confidence": "medium",
-            "note": "MiniMax H3 is among the three strongest video models on the arena, closed models included, and the strongest with downloadable weights. Only two hosted models place above it.",
-            "last_verified": "2026-09-26",
+            "note": "MiniMax H3 places in the upper half of the silent video arena, below the hosted leaders and below Hyperflow H3, an open-weights model built on it. On the arena's board for video with audio it still leads the downloadable models.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                "shows": "Arena FAQ: \"The top Text to Video models without audio by Elo rating are: 1. Wan 3.0 (Elo 1335), 2. Gemini Omni Flash (Elo 1332), 3. MiniMax H3 (Elo 1302)\".",
-                "accessed": "2026-09-26",
+                "shows": "Board \"AA-Video-T2V-Silent v2.1\", 48 entries: \"MiniMax H3 (768p)\" rank 11 (Elo 1127.51, open weights at huggingface.co/MiniMaxAI/MiniMax-H3); FAQ: \"Hyperflow H3 currently leads among open weights models on AA-Video-T2V-Silent v2.1 with an Elo score of 1136, followed by MiniMax H3 (768p) (Elo 1128)\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9"
+                "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
               }
             ]
           },
-          "overall_score": 4.6,
+          "overall_score": 3.4,
           "overall_basis": "adoption_and_capability",
-          "tier": "leading",
-          "maturity": 4.6,
+          "tier": null,
+          "maturity": 3.4,
           "mature": false,
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "The Hugging Face download count for MiniMax H3 is unusually high for a model released weeks earlier; it was re-read and is recorded as published."
         },
@@ -47032,20 +47113,32 @@
           "capability": {
             "score": 3,
             "basis": "benchmark",
-            "basis_detail": "Artificial Analysis Text to Video Arena, overall board without audio",
-            "value": "Artificial Analysis Text to Video Arena, without-audio board read 2026-09-26: Dreamina Seedance 2.0 720p 6th of 86 at an Elo of 1259, below the open-weights MiniMax H3 (3rd); Seedance 2.5 had no entry.",
+            "basis_detail": "Artificial Analysis Text to Video Arena, without-audio board (AA-Video-T2V-Silent v2.1)",
+            "value": "AA-Video-T2V-Silent v2.1, read 2026-12-17: Dreamina Seedance 2.5 14th of 48 at an Elo of 1107, in the upper half and below the open-weights Hyperflow H3 (9th) and MiniMax H3 (11th); Seedance 2.0 is 21st and Seedance 2.5 Flash (720p) 22nd.",
             "confidence": "medium",
-            "relative_to": "ltx",
+            "relative_to": "minimax-hailuo",
             "relation": "at",
-            "note": "Seedance 2.0 places near the top of the video arena, though behind the downloadable MiniMax H3. Its newer 2.5 release had not yet been ranked there.",
-            "last_verified": "2026-09-26",
+            "comparison": {
+              "last_attested": "2026-12-17",
+              "sources": [
+                {
+                  "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"MiniMax H3 (768p)\" is 11th at an Elo of 1127.51, in the upper half, below \"Hyperflow H3\" (9th), the leading open-weights entry.",
+                  "accessed": "2026-12-17",
+                  "http_status": 200,
+                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
+                }
+              ]
+            },
+            "note": "Seedance 2.5 places in the upper half of the silent video arena, a few places below MiniMax H3 and Hyperflow H3, two downloadable models, and well below the hosted leaders.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                "shows": "Without-audio leaderboard entry \"Dreamina Seedance 2.0 720p\" (rank 6, Elo 1258.8).",
-                "accessed": "2026-09-26",
+                "shows": "Board \"AA-Video-T2V-Silent v2.1\", 48 entries: \"Dreamina Seedance 2.5\" rank 14 (Elo 1107.11), \"Dreamina Seedance 2.0\" rank 21, \"Dreamina Seedance 2.5 Flash (720p)\" rank 22.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9"
+                "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
               }
             ]
           },
@@ -47057,7 +47150,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -47160,22 +47253,34 @@
             ]
           },
           "capability": {
-            "score": 3,
+            "score": 2,
             "basis": "benchmark",
-            "basis_detail": "Artificial Analysis Text to Video Arena, overall board without audio",
-            "value": "Artificial Analysis Text to Video Arena, without-audio board read 2026-09-26: Veo 3.1 Lite 17th of 86 at an Elo of 1215 and Veo 3.1 20th, below the open-weights MiniMax H3 (3rd).",
+            "basis_detail": "Artificial Analysis Text to Video Arena, without-audio board (AA-Video-T2V-Silent v2.1)",
+            "value": "AA-Video-T2V-Silent v2.1, read 2026-12-17: Veo 3.1 35th of 48 at an Elo of 957, Veo 3.1 Fast 36th and Veo 3.1 Lite 37th, all in the lower half; Gemini Omni Flash 1.2, which this entry does not include, is 13th.",
             "confidence": "medium",
             "relative_to": "ltx",
             "relation": "at",
-            "note": "Veo 3.1 places in the upper half of the video arena, level with LTX-2.5 on the silent board. Google's newer Gemini Omni Flash and the downloadable MiniMax H3 both place well above it.",
-            "last_verified": "2026-09-26",
+            "comparison": {
+              "last_attested": "2026-12-17",
+              "sources": [
+                {
+                  "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"LTX-2.5 Fast\" is 38th at an Elo of 923.63 and \"LTX-2.5 Pro\" 39th, in the lower half.",
+                  "accessed": "2026-12-17",
+                  "http_status": 200,
+                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
+                }
+              ]
+            },
+            "note": "Veo 3.1 places in the lower half of the silent video arena, just above LTX-2.5. Google's Gemini Omni Flash, a separate model family, and the downloadable MiniMax H3 both place well above it.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                "shows": "Without-audio leaderboard entries \"Veo 3.1 Lite\" (rank 17, Elo 1215.0) and \"Veo 3.1\" (rank 20).",
-                "accessed": "2026-09-26",
+                "shows": "Board \"AA-Video-T2V-Silent v2.1\", 48 entries: \"Veo 3.1\" rank 35 (Elo 956.76), \"Veo 3.1 Fast\" rank 36, \"Veo 3.1 Lite\" rank 37; \"Gemini Omni Flash 1.2\" rank 13.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9"
+                "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
               }
             ]
           },
@@ -47186,7 +47291,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-26",
-            "basis": "verified"
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Gemini Omni Flash, which Google presents as a separate Gemini model family and its default for video in the Gemini API, is not part of this entry."
         },
@@ -47366,16 +47472,16 @@
             "value": "Artificial Analysis Text to Video Arena, without-audio list as served 2026-11-12: SkyReels V4 11th of 39 at an Elo of 1104, below MiniMax H3 (768p), an open-weights entry, at 6th; on the image-to-video without-audio list it is 6th of 40",
             "confidence": "medium",
             "relative_to": "minimax-hailuo",
-            "relation": "two_below",
+            "relation": "at",
             "comparison": {
-              "last_attested": "2026-11-12",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                  "shows": "Re-read of the peer: on the without-audio list as served (39 models) \"MiniMax H3 Max\" is 2nd at an Elo of 1139, inside the top three.",
-                  "accessed": "2026-11-12",
+                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"MiniMax H3 (768p)\" is 11th at an Elo of 1127.51 and \"SkyReels V4\" 16th, both in the upper half.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "ef368bb4b8db80e1e6ae7b7c0848f034c6355713c07775de24160c9f72282a48"
+                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
                 }
               ]
             },
@@ -47576,34 +47682,46 @@
             ]
           },
           "capability": {
-            "score": 3,
+            "score": 2,
             "basis": "benchmark",
-            "basis_detail": "Artificial Analysis Text to Video Arena, overall board without audio",
-            "value": "Artificial Analysis Text to Video Arena, without-audio board read 2026-09-26: LTX-2.5 Fast 16th of 86 at an Elo of 1218, second among open-weights entries behind MiniMax H3; on the with-audio board LTX-2.5 Fast is also the second open-weights entry.",
+            "basis_detail": "Artificial Analysis Text to Video Arena, without-audio board (AA-Video-T2V-Silent v2.1)",
+            "value": "AA-Video-T2V-Silent v2.1, read 2026-12-17: LTX-2.5 Fast 38th of 48 at an Elo of 924 and LTX-2.5 Pro 39th, in the lower half and fourth among open-weights entries, behind Hyperflow H3, MiniMax H3 and Pika H3 Flex; LTX-2.3 Fast and Pro are 44th and 45th.",
             "confidence": "medium",
             "relative_to": "minimax-hailuo",
-            "relation": "two_below",
-            "note": "LTX-2.5 places in the upper half of the video arena, ahead of Veo 3.1 on the silent board and second only to MiniMax H3 among downloadable models. MiniMax H3 sits among the three leaders overall, well above it.",
-            "last_verified": "2026-09-26",
+            "relation": "one_below",
+            "comparison": {
+              "last_attested": "2026-12-17",
+              "sources": [
+                {
+                  "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"MiniMax H3 (768p)\" is 11th at an Elo of 1127.51, in the upper half, below \"Hyperflow H3\" (9th), the leading open-weights entry.",
+                  "accessed": "2026-12-17",
+                  "http_status": 200,
+                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
+                }
+              ]
+            },
+            "note": "LTX-2.5 places in the lower half of the silent video arena, a step below MiniMax H3 in its upper half. Two other downloadable models, Hyperflow H3 and Pika H3 Flex, also place above it.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                "shows": "Arena FAQ: \"MiniMax H3 currently leads among open weights Text to Video models with audio ... followed by LTX-2.5 Fast (Elo 1055)\"; without-audio leaderboard entry \"LTX-2.5 Fast\" (rank 16, Elo 1217.6).",
-                "accessed": "2026-09-26",
+                "shows": "Board \"AA-Video-T2V-Silent v2.1\", 48 entries: \"LTX-2.5 Fast\" rank 38 (Elo 923.63) and \"LTX-2.5 Pro\" rank 39, both with open weights at huggingface.co/Lightricks/LTX-2.5; \"Pika H3 Flex\" rank 18.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9"
+                "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
               }
             ]
           },
-          "overall_score": 3.4,
+          "overall_score": 2.8,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 3.4,
+          "maturity": 2.8,
           "mature": false,
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -47764,8 +47882,6 @@
             "basis_detail": "Artificial Analysis Text to Video Arena, overall board without audio; best-placed release, the API-only Wan 3.0",
             "value": "Artificial Analysis Text to Video Arena, without-audio board read 2026-09-26: Wan 3.0 (the current, API-only release) 1st of 86 at an Elo of 1335; the downloadable Wan 2.2 A14B 53rd at 1116.",
             "confidence": "medium",
-            "relative_to": "minimax-hailuo",
-            "relation": "at",
             "note": "Wan 3.0 leads the video arena outright, ahead of Gemini Omni Flash and MiniMax H3, but it is a hosted model. The downloadable Wan 2.2 places in the lower half of the same board.",
             "last_verified": "2026-09-26",
             "sources": [
@@ -47905,10 +48021,9 @@
             "basis_detail": "Artificial Analysis Text to Video Arena, overall board without audio",
             "value": "Artificial Analysis Text to Video Arena, without-audio board read 2026-09-26: HunyuanVideo-1.5 (served by Fal) 67th of 86 at an Elo of 1020; the original HunyuanVideo 74th.",
             "confidence": "medium",
-            "relative_to": "ltx",
+            "relative_to": "minimax-hailuo",
             "relation": "one_below",
-            "note": "HunyuanVideo 1.5 places in the lower half of the video arena, a step below LTX-2.5 and below the downloadable Wan 2.2. MiniMax H3 leads the downloadable video models.",
-            "last_verified": "2026-09-26",
+            "note": "HunyuanVideo 1.5 places in the lower half of the video arena, a step below MiniMax H3 and below the downloadable Wan 2.2.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
@@ -47926,8 +48041,18 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-26",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-10-25"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-10-25",
+            "unconfirmed_axes": [
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Last confirmed on 2026-09-26 from the Artificial Analysis text-to-video without-audio board as served that day (content sha256 0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9), which showed \"HunyuanVideo-1.5 (Fal)\" 67th of 86, in the lower half: the reading behind band 2. Its edge moved from one below ltx to one below minimax-hailuo because ltx now reads 2; MiniMax H3 sat above the lower half then and does now. On 2026-12-17 neither AA-Video-T2V-Silent v2.1 (48 models) nor AA-Video-T2V v2.1 (45) lists a HunyuanVideo entry (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a). A board that stops listing a model has not placed it behind, so the score stands as confirmed then rather than moving to the no-entry rung. A current comparable read of HunyuanVideo settles it."
+              }
+            ]
           }
         },
         {
@@ -48045,10 +48170,9 @@
             "basis_detail": "Artificial Analysis Text to Video Arena, overall board without audio",
             "value": "Artificial Analysis Text to Video Arena, without-audio board read 2026-09-26: Mochi 1 73rd of 86 at an Elo of 1000.",
             "confidence": "medium",
-            "relative_to": "ltx",
+            "relative_to": "minimax-hailuo",
             "relation": "one_below",
-            "note": "Mochi 1 places in the lower half of the video arena, below the downloadable Wan 2.2 and HunyuanVideo. It sits a step below LTX-2.5, which places in the upper half.",
-            "last_verified": "2026-09-26",
+            "note": "Mochi 1 places in the lower half of the video arena, below the downloadable Wan 2.2 and HunyuanVideo. It sits a step below MiniMax H3, which places in the upper half.",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
@@ -48066,8 +48190,18 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-26",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-11-22"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-11-22",
+            "unconfirmed_axes": [
+              "capability"
+            ],
+            "verification_holds": [
+              {
+                "axis": "capability",
+                "since": "2026-12-17",
+                "reason": "Last confirmed on 2026-09-26 from the Artificial Analysis text-to-video without-audio board as served that day (content sha256 0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9), which showed \"Mochi 1\" 73rd of 86, in the lower half: the reading behind band 2. Its edge moved from one below ltx to one below minimax-hailuo because ltx now reads 2; MiniMax H3 sat above the lower half then and does now. On 2026-12-17 neither AA-Video-T2V-Silent v2.1 (48 models) nor AA-Video-T2V v2.1 (45) lists a Mochi entry (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a). A board that stops listing a model has not placed it behind, so the score stands as confirmed then rather than moving to the no-entry rung. A current comparable read of Mochi 1 settles it."
+              }
+            ]
           }
         },
         {
@@ -48259,38 +48393,38 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released text-to-video and image-to-video weights (Open-Sora 2.0, 11B, up to 768px); no Open-Sora entry on the Artificial Analysis Text to Video or Image to Video arenas, read 2026-09-27",
+            "value": "released text-to-video and image-to-video weights (Open-Sora 2.0, 11B, up to 768px); no Open-Sora entry on the Artificial Analysis text-to-video boards (48 and 45 entries) or image-to-video boards (47 and 51 entries), read 2026-12-17",
             "confidence": "medium",
-            "relative_to": "mochi",
+            "relative_to": "ltx",
             "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-09-27",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                  "shows": "Re-read of the peer: \"Mochi 1\" still on the without-audio text-to-video board (rank 73 of 86, Elo 1000), in its lower half; Open-Sora has no entry, so it sits one level below.",
-                  "accessed": "2026-09-27",
+                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"LTX-2.5 Fast\" is 38th at an Elo of 923.63 and \"LTX-2.5 Pro\" 39th, in the lower half.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "ecc78a74fae549c9280921dd649d3e57a26b799673ef84c10e677d24d6b8408f"
+                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
                 }
               ]
             },
-            "note": "Open-Sora does not appear on the public video arena, where Mochi 1 places in the lower half. Its own report compares it with HunyuanVideo, but the map reads one public board per modality.",
-            "last_verified": "2026-09-27",
+            "note": "Open-Sora does not appear on the public video arenas, where LTX-2.5 places in the lower half of the text-to-video board. Its own report compares it with HunyuanVideo, but the map reads one public board per modality.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                "shows": "The text-to-video leaderboard lists no Open-Sora entry; \"Mochi 1\" (rank 73, Elo 1000) is on it.",
-                "accessed": "2026-09-27",
+                "shows": "Boards \"AA-Video-T2V-Silent v2.1\" (48 entries) and \"AA-Video-T2V v2.1\" (45 entries): no Open-Sora entry on either.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ecc78a74fae549c9280921dd649d3e57a26b799673ef84c10e677d24d6b8408f"
+                "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
               },
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-                "shows": "The image-to-video leaderboard lists no Open-Sora entry.",
-                "accessed": "2026-09-27",
+                "shows": "Boards \"AA-Video-I2V v2.1\" (47 entries) and \"AA-Video-I2V-Silent v2.1\" (51 entries): no Open-Sora entry on either.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "796a94a6f5baae531f35af327e5dd966c7ed34456f556e68482e7623023512ff"
+                "content_sha256": "dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431"
               }
             ]
           },
@@ -48302,7 +48436,7 @@
           "freshness": {
             "date": "2026-09-27",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Gap fill: the video models here are either closed or ship weights with at most inference or fine-tuning code; Open-Sora is the one video line that publishes its Apache-2.0 checkpoints together with the pretraining code. The training data itself is not released. Adoption is thin (under 4K Hub downloads a month across the family) despite 29.8K GitHub stars. The Open-Sora-v2 repository also redistributes, under their own licenses, the HunyuanVideo VAE every generation config loads and the FLUX.1 [dev] weights used only by the optional text-to-image-to-video pipeline. HPC-AI Tech's hosted Video Ocean product says it runs on \"a superior model\"; no newer Open-Sora release is named, so 2.0 is taken as current."
         },
@@ -48479,43 +48613,43 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released image-to-video weights (14 and 25 frames at 576x1024); no Stable Video Diffusion entry on the Artificial Analysis Text to Video or Image to Video arenas, read 2026-09-27",
+            "value": "released image-to-video weights (14 and 25 frames at 576x1024); no Stable Video Diffusion entry on the Artificial Analysis text-to-video boards (48 and 45 entries) or image-to-video boards (47 and 51 entries), read 2026-12-17",
             "confidence": "medium",
-            "relative_to": "mochi",
+            "relative_to": "ltx",
             "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-09-27",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                  "shows": "Re-read of the peer: \"Mochi 1\" still on the without-audio text-to-video board (rank 73 of 86, Elo 1000), in its lower half; Stable Video Diffusion has no entry, so it sits one level below.",
-                  "accessed": "2026-09-27",
+                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"LTX-2.5 Fast\" is 38th at an Elo of 923.63 and \"LTX-2.5 Pro\" 39th, in the lower half.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "ecc78a74fae549c9280921dd649d3e57a26b799673ef84c10e677d24d6b8408f"
+                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
                 }
               ]
             },
-            "note": "Stable Video Diffusion generates only from an image and has no entry on either public video arena. It sits below Mochi 1, which places on the text-to-video board.",
-            "last_verified": "2026-09-27",
+            "note": "Stable Video Diffusion generates only from an image and has no entry on either public video arena. It sits below LTX-2.5, which places on the text-to-video board.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                "shows": "The text-to-video leaderboard lists no Stable Video Diffusion entry; \"Mochi 1\" (rank 73) is on it.",
-                "accessed": "2026-09-27",
+                "shows": "Boards \"AA-Video-T2V-Silent v2.1\" (48 entries) and \"AA-Video-T2V v2.1\" (45 entries): no Stable Video Diffusion entry on either.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ecc78a74fae549c9280921dd649d3e57a26b799673ef84c10e677d24d6b8408f"
+                "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
               },
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-                "shows": "The image-to-video leaderboard lists no Stable Video Diffusion entry.",
-                "accessed": "2026-09-27",
+                "shows": "Boards \"AA-Video-I2V v2.1\" (47 entries) and \"AA-Video-I2V-Silent v2.1\" (51 entries): no Stable Video Diffusion entry on either.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "796a94a6f5baae531f35af327e5dd966c7ed34456f556e68482e7623023512ff"
+                "content_sha256": "dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431"
               },
               {
                 "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt/raw/main/README.md",
                 "shows": "Card: \"trained to generate 25 frames at resolution 576x1024\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "0513cc8b8da0aff30c91dbc899babe4d411e2d0ac68b8a0aff40103e1489c6b1"
               }
@@ -48529,7 +48663,7 @@
           "freshness": {
             "date": "2026-09-27",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Stable Video 3D (SV3D) and Stable Video 4D (SV4D, SV4D 2.0 of May 2025) are built on SVD but generate orbital and multi-view video of an object rather than a clip from an image, so they are not part of this entry; the category already treats Stability AI's 3D models as separate products. The generative-models repository is shared with Stable Diffusion and publishes SVD inference only. Dormant: no SVD release since February 2024, but the two 2023 checkpoints still draw about 330K downloads a month."
         },
@@ -48688,43 +48822,43 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released text-to-video and image-to-video weights (CogVideoX1.5, 5B, up to 1360x768 and 10 seconds); no CogVideoX entry on the Artificial Analysis Text to Video or Image to Video arenas, read 2026-11-12",
+            "value": "released text-to-video and image-to-video weights (CogVideoX1.5, 5B, up to 1360x768 and 10 seconds); no CogVideoX entry on the Artificial Analysis text-to-video boards (48 and 45 entries) or image-to-video boards (47 and 51 entries), read 2026-12-17",
             "confidence": "medium",
             "relative_to": "open-sora",
             "relation": "at",
             "comparison": {
-              "last_attested": "2026-11-12",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                  "shows": "Re-read of the peer: neither the with-audio list (34 models) nor the without-audio list (39 models) served on this page has an Open-Sora entry, so the peer still has no placement.",
-                  "accessed": "2026-11-12",
+                  "shows": "Re-read of the peer: neither \"AA-Video-T2V-Silent v2.1\" (48 entries) nor \"AA-Video-T2V v2.1\" (45 entries) lists an Open-Sora model, so the peer remains unranked, level with CogVideoX.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "ef368bb4b8db80e1e6ae7b7c0848f034c6355713c07775de24160c9f72282a48"
+                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
                 }
               ]
             },
-            "note": "CogVideoX does not appear on the public video arenas, which now list only current models, and sits level with Open-Sora, another open video line with no placement there.",
-            "last_verified": "2026-11-12",
+            "note": "CogVideoX does not appear on the public video arenas and sits level with Open-Sora, another open video line with no placement there.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                "shows": "The text-to-video page serves a with-audio list of 34 models and a without-audio list of 39; neither has a CogVideoX entry.",
-                "accessed": "2026-11-12",
+                "shows": "Boards \"AA-Video-T2V-Silent v2.1\" (48 entries) and \"AA-Video-T2V v2.1\" (45 entries): no CogVideoX entry on either.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ef368bb4b8db80e1e6ae7b7c0848f034c6355713c07775de24160c9f72282a48"
+                "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
               },
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-                "shows": "The image-to-video page serves a with-audio list of 35 models and a without-audio list of 40; neither has a CogVideoX entry.",
-                "accessed": "2026-11-12",
+                "shows": "Boards \"AA-Video-I2V v2.1\" (47 entries) and \"AA-Video-I2V-Silent v2.1\" (51 entries): no CogVideoX entry on either.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "4390e1eb559e74cb0e0c45ff649ce347717005d26399416c7b3d50381d0132a1"
+                "content_sha256": "dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431"
               },
               {
                 "url": "https://huggingface.co/zai-org/CogVideoX1.5-5B/raw/main/README.md",
                 "shows": "CogVideoX1.5-5B card: video resolution 1360 * 768, 5 or 10 seconds at 16 frames per second.",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "46a3174c0d1ad976d71eff1eb4c0724c2c1dc008c7b0b7fcf355ed39fd1878b1"
               }
@@ -48738,7 +48872,7 @@
           "freshness": {
             "date": "2026-11-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "No CogVideo model has followed CogVideoX1.5, and the repository was last updated in November 2025. CogVideoX-2B is Apache 2.0; every 5B checkpoint, including both CogVideoX1.5 models, ships under the CogVideoX License, which allows free commercial use after registering with Z.ai, up to one million visits a month."
         },
@@ -48886,26 +49020,38 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released weights for portrait animation (image plus driving video to video, humans and animals, real-time on one GPU); portrait animation has no entry on the Artificial Analysis Text to Video Arena, which ranks text-to-video generation",
+            "value": "released weights for portrait animation (image plus driving video to video, humans and animals, real-time on one GPU); portrait animation has no entry on the Artificial Analysis text-to-video boards, read 2026-12-17, which rank text-to-video generation",
             "confidence": "medium",
-            "relative_to": "mochi",
+            "relative_to": "ltx",
             "relation": "one_below",
-            "note": "LivePortrait animates a still portrait from a driving video rather than generating video from a prompt, and no public arena ranks that task. It sits below Mochi, which at least places on the text-to-video arena.",
-            "last_verified": "2026-09-26",
+            "comparison": {
+              "last_attested": "2026-12-17",
+              "sources": [
+                {
+                  "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+                  "shows": "Re-read of the peer: on \"AA-Video-T2V-Silent v2.1\" (48 entries) \"LTX-2.5 Fast\" is 38th at an Elo of 923.63 and \"LTX-2.5 Pro\" 39th, in the lower half.",
+                  "accessed": "2026-12-17",
+                  "http_status": 200,
+                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
+                }
+              ]
+            },
+            "note": "LivePortrait animates a still portrait from a driving video rather than generating video from a prompt, and no public arena ranks that task. It sits below LTX-2.5, which at least places on the text-to-video arena.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://ungh.cc/repos/KlingAIResearch/LivePortrait/files/main/readme.md",
                 "shows": "README: \"the official PyTorch implementation of our paper LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control\", with image-driven and video-to-video modes.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878"
               },
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                "shows": "The text-to-video leaderboard lists no LivePortrait entry.",
-                "accessed": "2026-09-26",
+                "shows": "Boards \"AA-Video-T2V-Silent v2.1\" (48 entries) and \"AA-Video-T2V v2.1\" (45 entries): no LivePortrait entry on either.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9"
+                "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
               }
             ]
           },
@@ -48915,9 +49061,9 @@
           "maturity": 1.4,
           "mature": false,
           "freshness": {
-            "date": "2026-09-26",
+            "date": "2026-12-13",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -49118,38 +49264,38 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released lip-sync weights (video plus audio to lip-synced video, 512x512); no lip-sync entry on the Artificial Analysis Text to Video Arena, read 2026-09-27, which ranks text-to-video generation",
+            "value": "released lip-sync weights (video plus audio to lip-synced video, 512x512); no lip-sync entry on the Artificial Analysis text-to-video boards, read 2026-12-17, which rank text-to-video generation",
             "confidence": "medium",
             "relative_to": "liveportrait",
             "relation": "at",
             "comparison": {
-              "last_attested": "2026-09-27",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                  "shows": "Re-read of the peer: the text-to-video board still lists no LivePortrait entry, so liveportrait remains a released model with no board entry, the same level as LatentSync.",
-                  "accessed": "2026-09-27",
+                  "shows": "Re-read of the peer: neither text-to-video board (48 and 45 entries) lists a LivePortrait entry, so the peer remains a released model with no board entry, level with LatentSync.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "ecc78a74fae549c9280921dd649d3e57a26b799673ef84c10e677d24d6b8408f"
+                  "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
                 }
               ]
             },
             "note": "LatentSync re-renders a speaker's mouth to match new audio rather than generating video from a prompt, and no public arena ranks lip-sync. It sits level with LivePortrait, the other face-animation model here.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-                "shows": "The text-to-video leaderboard lists no LatentSync entry.",
-                "accessed": "2026-09-27",
+                "shows": "Boards \"AA-Video-T2V-Silent v2.1\" (48 entries) and \"AA-Video-T2V v2.1\" (45 entries): no LatentSync entry on either.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ecc78a74fae549c9280921dd649d3e57a26b799673ef84c10e677d24d6b8408f"
+                "content_sha256": "62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a"
               },
               {
                 "url": "https://arxiv.org/abs/2412.09262",
                 "shows": "Paper title: \"LatentSync: Taming Audio-Conditioned Latent Diffusion Models for Lip Sync with SyncNet Supervision\".",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "c713ca18d73daeb66a4c1f4db431fead6d6db64f778f4f5d089b058c1260c13f"
+                "content_sha256": "9967f2c10bdca4678ee4488bef578a034587b9d405944fe52a68398ee9132e27"
               }
             ]
           },
@@ -49161,7 +49307,7 @@
           "freshness": {
             "date": "2026-09-27",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Lip-sync had no head product: LivePortrait animates a portrait from a driving video, while LatentSync edits an existing video to match new speech. The code is Apache-2.0; the Hub checkpoints carry only an openrail++ tag in their card metadata, with no license file."
         },
@@ -49308,24 +49454,31 @@
             "score": 5,
             "basis": "benchmark",
             "basis_detail": "3D Arena (Hugging Face), image-to-3D render board",
-            "value": "3D Arena image-to-3D render board, read 2026-09-26: TRELLIS-3DGS 2nd of 24 with a score of 1399 and TRELLIS 5th; TRELLIS.2-4B 18th on few votes. TRELLIS is 2nd of 21 on the topology board.",
+            "value": "3D Arena image-to-3D render board, read 2026-12-17: TRELLIS-3DGS 2nd of 25 with a score of 1404 and TRELLIS 6th; TRELLIS.2-4B 19th. TRELLIS is 3rd of 23 on the topology board.",
             "confidence": "medium",
             "note": "TRELLIS is among the three highest-rated models on the public image-to-3D arena, closed services included, and the highest-rated with open weights. It places level with Meshy's hosted models there.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                "shows": "Render-board entries \"TRELLIS-3DGS\" (score 1399, open_source true), \"Meshy-6\" (1359) and \"TRELLIS\" (1304).",
-                "accessed": "2026-09-26",
+                "shows": "Render-board entries \"TRELLIS-3DGS\" (score 1404, open_source true), \"Meshy-6\" (1350) and \"TRELLIS\" (1309), below \"PicGen3D\" (1421).",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "851c701579171a41e52e65f1ac76d3920a9de594250befcbad250b0e2151465c"
+                "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
               },
               {
                 "url": "https://huggingface.co/spaces/3d-arena/3d-arena/raw/main/src/routes/About.svelte",
                 "shows": "3D Arena About page: \"The 3D Arena leaderboard evaluates leading generative 3D models\"; models take image inputs and produce mesh or splat outputs.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "82311358e6ae29b160df2b7a8cfdfe58562640dce3280d815884187a9ea9dd3c"
+              },
+              {
+                "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology",
+                "shows": "Topology-board entry \"TRELLIS\" rank 3 of 23 (score 1340).",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "10d55efeca7e65c257b40d8b9e17dbf69355a61b3e65f8beee6e89e0fc009cc6"
               }
             ]
           },
@@ -49337,7 +49490,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -49443,19 +49596,26 @@
             "score": 5,
             "basis": "benchmark",
             "basis_detail": "3D Arena (Hugging Face), image-to-3D render board",
-            "value": "3D Arena image-to-3D render board, read 2026-09-26: Meshy-6 3rd of 24 (score 1359) and Meshy-7 6th, on few votes; Meshy-6 is also 3rd of 21 on the topology board.",
+            "value": "3D Arena image-to-3D render board, read 2026-12-17: Meshy-6 3rd of 25 (score 1350) and Meshy-7 5th; Meshy-6 is also 2nd of 23 on the topology board.",
             "confidence": "medium",
             "relative_to": "trellis",
             "relation": "at",
             "note": "Meshy is among the three highest-rated services on the public image-to-3D arena, level with TRELLIS. Only one hosted model and TRELLIS place above it.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                "shows": "Render-board entries \"Meshy-6\" (score 1359, open_source false) and \"Meshy-7\" (1302), below \"PicGen3D\" (1416) and \"TRELLIS-3DGS\" (1399).",
-                "accessed": "2026-09-26",
+                "shows": "Render-board entries \"Meshy-6\" (score 1350, open_source false) and \"Meshy-7\" (1330), below \"PicGen3D\" (1421) and \"TRELLIS-3DGS\" (1404).",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "851c701579171a41e52e65f1ac76d3920a9de594250befcbad250b0e2151465c"
+                "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
+              },
+              {
+                "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology",
+                "shows": "Topology-board entry \"Meshy-6\" rank 2 of 23 (score 1345).",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "10d55efeca7e65c257b40d8b9e17dbf69355a61b3e65f8beee6e89e0fc009cc6"
               }
             ]
           },
@@ -49466,7 +49626,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-26",
-            "basis": "verified"
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -49786,38 +49947,38 @@
             "score": 3,
             "basis": "benchmark",
             "basis_detail": "3D Arena (Hugging Face), image-to-3D render board",
-            "value": "3D Arena render board, read 2026-11-12: InstantMesh 10th of 24 (score 1269); 16th of 22 on the topology board (score 1100)",
+            "value": "3D Arena render board, read 2026-12-17: InstantMesh 12th of 25 (score 1273); 17th of 23 on the topology board (score 1101)",
             "confidence": "medium",
             "relative_to": "hunyuan-3d",
             "relation": "at",
             "comparison": {
-              "last_attested": "2026-11-12",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                  "shows": "Re-read of the peer: \"Hunyuan3D-2\" 8th and \"Hunyuan3D-2.1\" 9th of 24 on the render board, still in its upper half.",
-                  "accessed": "2026-11-12",
+                  "shows": "Re-read of the peer: \"Hunyuan3D-2\" 9th (score 1289) and \"Hunyuan3D-2.1\" 10th of 25 on the render board, in its upper half.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "dd518f12af8433c53835e8bf850dcd26ea93005c26d6d68771dfd99acc07ce33"
+                  "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
                 }
               ]
             },
-            "note": "InstantMesh places in the upper half of the image-to-3D arena for rendered quality, just behind Hunyuan3D-2 and 2.1, and in the lower half of the board that rates mesh topology.",
-            "last_verified": "2026-11-12",
+            "note": "InstantMesh places in the upper half of the image-to-3D arena for rendered quality, behind Hunyuan3D-2 and 2.1 and level on score with SAM 3D Objects, and in the lower half of the board that rates mesh topology.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                "shows": "Render board of 24 entries: \"InstantMesh\" rank 10, score 1269, 11616 votes; \"Hunyuan3D-2\" rank 8, \"Hunyuan3D-2.1\" rank 9.",
-                "accessed": "2026-11-12",
+                "shows": "Render board of 25 entries: \"InstantMesh\" rank 12, score 1273, 11619 votes; \"Hunyuan3D-2\" rank 9, \"Hunyuan3D-2.1\" rank 10.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "dd518f12af8433c53835e8bf850dcd26ea93005c26d6d68771dfd99acc07ce33"
+                "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
               },
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology",
-                "shows": "Topology board of 22 entries: \"InstantMesh\" rank 16, score 1100.",
-                "accessed": "2026-11-12",
+                "shows": "Topology board of 23 entries: \"InstantMesh\" rank 17, score 1101.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "5722c5d5a3f976234d6b4b699ada81f125f23fc29837a0c431bd73ad354d0da9"
+                "content_sha256": "10d55efeca7e65c257b40d8b9e17dbf69355a61b3e65f8beee6e89e0fc009cc6"
               }
             ]
           },
@@ -49827,9 +49988,9 @@
           "maturity": 2.6,
           "mature": false,
           "freshness": {
-            "date": "2026-11-12",
+            "date": "2026-11-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Released April 2024; the repository was last updated in January 2025 and no later InstantMesh release exists. The multi-view stage is a fine-tuned Zero123++ v1.2, whose base pipeline the inference script downloads from SUDO AI's Hugging Face account."
         },
@@ -49956,38 +50117,38 @@
             "score": 3,
             "basis": "benchmark",
             "basis_detail": "3D Arena (Hugging Face), image-to-3D render board",
-            "value": "3D Arena render board, read 2026-11-12: SAM-3D-Objects-3DGS 11th of 24 (score 1268); no entry on the topology board",
+            "value": "3D Arena render board, read 2026-12-17: SAM-3D-Objects-3DGS 11th of 25 (score 1273); no entry on the topology board",
             "confidence": "medium",
             "relative_to": "hunyuan-3d",
             "relation": "at",
             "comparison": {
-              "last_attested": "2026-11-12",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                  "shows": "Re-read of the peer: \"Hunyuan3D-2\" 8th and \"Hunyuan3D-2.1\" 9th of 24 on the render board, still in its upper half.",
-                  "accessed": "2026-11-12",
+                  "shows": "Re-read of the peer: \"Hunyuan3D-2\" 9th (score 1289) and \"Hunyuan3D-2.1\" 10th of 25 on the render board, in its upper half.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "dd518f12af8433c53835e8bf850dcd26ea93005c26d6d68771dfd99acc07ce33"
+                  "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
                 }
               ]
             },
             "note": "SAM 3D Objects places in the upper half of the image-to-3D arena, level with InstantMesh and just behind Hunyuan3D-2 and 2.1. It is ranked only as a Gaussian-splat output, so the topology board does not list it.",
-            "last_verified": "2026-11-12",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                "shows": "Render board of 24 entries: \"SAM-3D-Objects-3DGS\" rank 11, score 1268, 1423 votes; \"Hunyuan3D-2\" rank 8.",
-                "accessed": "2026-11-12",
+                "shows": "Render board of 25 entries: \"SAM-3D-Objects-3DGS\" rank 11, score 1273, 1443 votes; \"Hunyuan3D-2\" rank 9.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "dd518f12af8433c53835e8bf850dcd26ea93005c26d6d68771dfd99acc07ce33"
+                "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
               },
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology",
-                "shows": "Topology board of 22 entries; no SAM 3D entry.",
-                "accessed": "2026-11-12",
+                "shows": "Topology board of 23 entries; no SAM 3D entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "5722c5d5a3f976234d6b4b699ada81f125f23fc29837a0c431bd73ad354d0da9"
+                "content_sha256": "10d55efeca7e65c257b40d8b9e17dbf69355a61b3e65f8beee6e89e0fc009cc6"
               }
             ]
           },
@@ -49997,9 +50158,9 @@
           "maturity": 2.2,
           "mature": false,
           "freshness": {
-            "date": "2026-11-12",
+            "date": "2026-12-06",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "SAM 3D Body recovers human body meshes, which is reconstruction rather than generation, so it is not part of this entry; the Segment Anything segmentation models are a separate product. Encoder weights were added in June 2026."
         },
@@ -50141,26 +50302,38 @@
             "score": 1,
             "basis": "benchmark",
             "basis_detail": "3D Arena (Hugging Face), image-to-3D render board",
-            "value": "3D Arena, read 2026-09-26: TripoSG has no entry on the render board, the arena's default ranking; it places 9th of 21 (score 1224) on the separate topology board",
+            "value": "3D Arena, read 2026-12-17: TripoSG has no entry on the render board (25 models), the arena's default ranking; it places 10th of 23 (score 1230) on the separate topology board",
             "confidence": "medium",
             "relative_to": "hunyuan-3d",
             "relation": "two_below",
+            "comparison": {
+              "last_attested": "2026-12-17",
+              "sources": [
+                {
+                  "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
+                  "shows": "Re-read of the peer: \"Hunyuan3D-2\" 9th (score 1289) and \"Hunyuan3D-2.1\" 10th of 25 on the render board, in its upper half.",
+                  "accessed": "2026-12-17",
+                  "http_status": 200,
+                  "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
+                }
+              ]
+            },
             "note": "TripoSG is not ranked on the image-to-3D arena's main board for rendered quality, where Hunyuan3D sits in the upper half. It appears only on the arena's mesh-topology board, mid-table.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                "shows": "The render board lists 24 models and no \"TripoSG\" entry.",
-                "accessed": "2026-09-26",
+                "shows": "The render board lists 25 models and no \"TripoSG\" entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "851c701579171a41e52e65f1ac76d3920a9de594250befcbad250b0e2151465c"
+                "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
               },
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology",
-                "shows": "Topology-board entry \"TripoSG\" (score 1224, 807 votes).",
-                "accessed": "2026-09-26",
+                "shows": "Topology-board entry \"TripoSG\" (rank 10, score 1230, 838 votes).",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "740825f79e09b85c6805bb32f884aac9bd9cdc49dce994530c55abb8d3762ba5"
+                "content_sha256": "10d55efeca7e65c257b40d8b9e17dbf69355a61b3e65f8beee6e89e0fc009cc6"
               }
             ]
           },
@@ -50172,7 +50345,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-10-25"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "The repository's triposg directory carries code derived from Tencent's FlashVDM under Tencent's own community license, beside the MIT root license."
         },
@@ -50309,38 +50482,38 @@
             "score": 2,
             "basis": "benchmark",
             "basis_detail": "3D Arena (Hugging Face), image-to-3D render board",
-            "value": "3D Arena render board, read 2026-09-27: TripoSR 20th of 24 (score 1081); 20th of 21 on the topology board (score 981)",
+            "value": "3D Arena render board, read 2026-12-17: TripoSR 21st of 25 (score 1084); 22nd of 23 on the topology board (score 981)",
             "confidence": "medium",
             "relative_to": "hunyuan-3d",
             "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-09-27",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                  "shows": "Re-read of the peer: \"Hunyuan3D-2\" rank 9 and \"Hunyuan3D-2.1\" rank 10 of 24 on the render board, still in its upper half; TripoSR is 20th, in the lower half.",
-                  "accessed": "2026-09-27",
+                  "shows": "Re-read of the peer: \"Hunyuan3D-2\" 9th (score 1289) and \"Hunyuan3D-2.1\" 10th of 25 on the render board, in its upper half.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "3791f781e96b4b1962c123ebd03555801d28c83528686949612dfb06222334b8"
+                  "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
                 }
               ]
             },
             "note": "TripoSR places in the lower half of the image-to-3D arena, below Hunyuan3D-2 and 2.1 in its upper half and well below TRELLIS near the top. It trades quality for speed, reconstructing a mesh in under a second.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                "shows": "Render board of 24 entries: \"TripoSR\" rank 20, score 1081, 11388 votes; \"Hunyuan3D-2\" rank 9, \"Hunyuan3D-2.1\" rank 10.",
-                "accessed": "2026-09-27",
+                "shows": "Render board of 25 entries: \"TripoSR\" rank 21, score 1084, 11395 votes; \"Hunyuan3D-2\" rank 9, \"Hunyuan3D-2.1\" rank 10.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "3791f781e96b4b1962c123ebd03555801d28c83528686949612dfb06222334b8"
+                "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
               },
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology",
-                "shows": "Topology board of 21 entries: \"TripoSR\" rank 20, score 981.",
-                "accessed": "2026-09-27",
+                "shows": "Topology board of 23 entries: \"TripoSR\" rank 22, score 981.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "d3dceaac17f16c5b4ac2811d9bda228c1040f7407353a908b04c3fa0f3ad9296"
+                "content_sha256": "10d55efeca7e65c257b40d8b9e17dbf69355a61b3e65f8beee6e89e0fc009cc6"
               }
             ]
           },
@@ -50352,7 +50525,7 @@
           "freshness": {
             "date": "2026-09-27",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "The weights are hosted on Stability AI's Hugging Face account and the code on VAST's GitHub account; the map attributes the model to VAST, whose research group wrote it. TripoSR fills the permissive image-to-3D slot beside TripoSG, its MIT-licensed successor from the same group. Released March 2024; no later TripoSR release exists."
         },
@@ -50480,38 +50653,38 @@
             "score": 2,
             "basis": "benchmark",
             "basis_detail": "3D Arena (Hugging Face), image-to-3D render board",
-            "value": "3D Arena render board, read 2026-11-12: SF3D 15th of 24 (score 1175); 17th of 22 on the topology board (score 1061)",
+            "value": "3D Arena render board, read 2026-12-17: SF3D 16th of 25 (score 1179); 18th of 23 on the topology board (score 1066)",
             "confidence": "medium",
             "relative_to": "triposr",
             "relation": "at",
             "comparison": {
-              "last_attested": "2026-11-12",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                  "shows": "Re-read of the peer: \"TripoSR\" 20th of 24 on the render board (score 1081), still in its lower half.",
-                  "accessed": "2026-11-12",
+                  "shows": "Re-read of the peer: \"TripoSR\" 21st of 25 on the render board (score 1084), in its lower half.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "dd518f12af8433c53835e8bf850dcd26ea93005c26d6d68771dfd99acc07ce33"
+                  "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
                 }
               ]
             },
             "note": "Stable Fast 3D places in the lower half of the image-to-3D arena, above TripoSR, the model it builds on, and below InstantMesh and SAM 3D Objects.",
-            "last_verified": "2026-11-12",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
-                "shows": "Render board of 24 entries: \"SF3D\" rank 15, score 1175, 8037 votes; \"TripoSR\" rank 20.",
-                "accessed": "2026-11-12",
+                "shows": "Render board of 25 entries: \"SF3D\" rank 16, score 1179, 8042 votes; \"TripoSR\" rank 21.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "dd518f12af8433c53835e8bf850dcd26ea93005c26d6d68771dfd99acc07ce33"
+                "content_sha256": "bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b"
               },
               {
                 "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology",
-                "shows": "Topology board of 22 entries: \"SF3D\" rank 17, score 1061.",
-                "accessed": "2026-11-12",
+                "shows": "Topology board of 23 entries: \"SF3D\" rank 18, score 1066.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "5722c5d5a3f976234d6b4b699ada81f125f23fc29837a0c431bd73ad354d0da9"
+                "content_sha256": "10d55efeca7e65c257b40d8b9e17dbf69355a61b3e65f8beee6e89e0fc009cc6"
               }
             ]
           },
@@ -50523,7 +50696,7 @@
           "freshness": {
             "date": "2026-11-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-11-29"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Released July 2024; the repository was last updated in January 2025. SPAR3D, Stability's later point-cloud-guided image-to-3D model, is a separate product. The weights sit behind an automatically approved click-through on Hugging Face."
         },
@@ -50630,24 +50803,24 @@
             "score": 5,
             "basis": "benchmark",
             "basis_detail": "Artificial Analysis Music Arena, instrumental and vocal boards",
-            "value": "Artificial Analysis Music Arena, read 2026-09-26: Suno v6 1st of 19 on AA-Music-Instrumental v1.1 (Elo 1143) and 1st of 13 on AA-Music-Vocal v1.1; Suno v6-mini 2nd on both.",
+            "value": "Artificial Analysis Music Arena, read 2026-12-17: Suno v6 1st of 20 on AA-Music-Instrumental v1.1 (Elo 1145), narrowly ahead of Mureka V9.6 (1144), with Suno v6-mini 3rd; on AA-Music-Vocal v1.1 Suno v6 is 3rd of 16.",
             "confidence": "high",
-            "note": "Suno holds the top two places on both public music arenas, for instrumental tracks and for songs with vocals. It sets the frontier for music generation.",
-            "last_verified": "2026-09-26",
+            "note": "Suno v6 leads the public instrumental music arena, narrowly ahead of Mureka V9.6, with Suno v6-mini third. On the board for songs with vocals it places third.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                "shows": "Leaderboard \"AA-Music-Instrumental v1.1\": \"Suno v6\" rank 1 (Elo 1142.7), \"Suno v6-mini\" rank 2.",
-                "accessed": "2026-09-26",
+                "shows": "Leaderboard \"AA-Music-Instrumental v1.1\", 20 entries: \"Suno v6\" rank 1 (Elo 1144.56), \"Mureka V9.6\" rank 2 (1144.42), \"Suno v6-mini\" rank 3.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "bf0b4602c881de5a29bdff7d49a1ba6a0ac879ecf6e5c6b6b1cc235164110688"
+                "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
               },
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/vocals",
-                "shows": "Leaderboard \"AA-Music-Vocal v1.1\": \"Suno v6\" rank 1, \"Suno v6-mini\" rank 2.",
-                "accessed": "2026-09-26",
+                "shows": "Leaderboard \"AA-Music-Vocal v1.1\", 16 entries: \"Mureka V9.6\" rank 1, \"ACE Music v1\" rank 2, \"Suno v6\" rank 3.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "5be3ef3116e9ea38c0a8367c36619d8dced2aaa50e1b502faf610a2bab147bab"
+                "content_sha256": "b9fac0ac71e7564c222b15209cc5b4136ec0d8dadd66d622d1a738e4abafd839"
               }
             ]
           },
@@ -50658,7 +50831,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-26",
-            "basis": "verified"
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -50773,19 +50947,26 @@
             "score": 4,
             "basis": "benchmark",
             "basis_detail": "Artificial Analysis Music Arena, instrumental board",
-            "value": "Artificial Analysis Music Arena, AA-Music-Instrumental v1.1, read 2026-09-26: Lyria 3 Pro 4th of 19 (Elo 1082) and Lyria 3.5 6th, above every downloadable model; on AA-Music-Vocal v1.1 Lyria 3.5 is 5th of 13.",
+            "value": "AA-Music-Instrumental v1.1, read 2026-12-17: Lyria 3 Pro 6th of 20 (Elo 1071) and Lyria 3.5 7th, above every downloadable model; on AA-Music-Vocal v1.1 Lyria 3.5 is 8th of 16.",
             "confidence": "medium",
             "relative_to": "suno",
             "relation": "one_below",
-            "note": "Lyria places just below the top three on the instrumental music arena and above every downloadable model. Suno holds the two places above it on both boards.",
-            "last_verified": "2026-09-26",
+            "note": "Lyria places below the top three on the instrumental music arena and above every downloadable model. Suno and Mureka hold the places above it.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                "shows": "Leaderboard entries \"Lyria 3 Pro\" (rank 4, Elo 1081.9) and \"Lyria 3.5\" (rank 6); the downloadable \"Stable Audio 3 Medium\" is rank 13.",
-                "accessed": "2026-09-26",
+                "shows": "Leaderboard entries \"Lyria 3 Pro\" (rank 6, Elo 1071.09) and \"Lyria 3.5\" (rank 7); the downloadable \"Stable Audio 3 Medium\" is rank 15.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "bf0b4602c881de5a29bdff7d49a1ba6a0ac879ecf6e5c6b6b1cc235164110688"
+                "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
+              },
+              {
+                "url": "https://artificialanalysis.ai/music/leaderboard/vocals",
+                "shows": "Leaderboard \"AA-Music-Vocal v1.1\", 16 entries: \"Lyria 3.5\" rank 8, \"Lyria 3 Pro\" rank 9.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "b9fac0ac71e7564c222b15209cc5b4136ec0d8dadd66d622d1a738e4abafd839"
               }
             ]
           },
@@ -50796,7 +50977,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-26",
-            "basis": "verified"
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Magenta RealTime, which Google describes as its open Lyria model, is a separate open-weight release and is not part of this entry."
         },
@@ -51261,31 +51443,43 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released song-generation weights with vocals and lyrics conditioning; no entry on the Artificial Analysis music arena boards (instrumental or vocals) read 2026-09-26",
+            "value": "released song-generation weights with vocals and lyrics conditioning; no ACE-Step entry on AA-Music-Instrumental v1.1 (20 models) or AA-Music-Vocal v1.1 (16 models), read 2026-12-17. The vocal board's ACE Music v1, 2nd and credited to ACE Studio, is not identified there as an ACE-Step model.",
             "confidence": "medium",
             "relative_to": "musicgen",
             "relation": "one_below",
+            "comparison": {
+              "last_attested": "2026-12-17",
+              "sources": [
+                {
+                  "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
+                  "shows": "Re-read of the peer: \"MusicGen\" 20th of 20 on \"AA-Music-Instrumental v1.1\" at an Elo of 861.08, in its lower half.",
+                  "accessed": "2026-12-17",
+                  "http_status": 200,
+                  "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
+                }
+              ]
+            },
             "note": "ACE-Step generates complete songs with vocals, but it has no placement on the public music arenas, where MusicGen at least appears. That leaves its quality against the closed services unmeasured.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                "shows": "The \"AA-Music-Instrumental v1.1\" leaderboard lists 19 models and no ACE-Step entry.",
-                "accessed": "2026-09-26",
+                "shows": "The \"AA-Music-Instrumental v1.1\" leaderboard lists 20 models and no ACE-Step entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "bf0b4602c881de5a29bdff7d49a1ba6a0ac879ecf6e5c6b6b1cc235164110688"
+                "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
               },
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/vocals",
-                "shows": "The \"AA-Music-Vocal v1.1\" leaderboard lists 13 models and no ACE-Step entry.",
-                "accessed": "2026-09-26",
+                "shows": "The \"AA-Music-Vocal v1.1\" leaderboard lists 16 models, with \"ACE Music v1\" (ACE Studio) 2nd, and no entry named ACE-Step.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "5be3ef3116e9ea38c0a8367c36619d8dced2aaa50e1b502faf610a2bab147bab"
+                "content_sha256": "b9fac0ac71e7564c222b15209cc5b4136ec0d8dadd66d622d1a738e4abafd839"
               },
               {
                 "url": "https://huggingface.co/ACE-Music/Ace-Step1.5/raw/main/README.md",
                 "shows": "Card describing song generation from lyrics and tags, with editing and LoRA training.",
-                "accessed": "2026-12-11",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "69d69b89e313706b93b420b13aa6232259b207a1cd19b0b70358d166e8e451a0"
               }
@@ -51299,7 +51493,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -51448,43 +51642,43 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released song-generation weights with vocals, lyrics and score conditioning; no YuE entry on the Artificial Analysis music boards (instrumental, 19 models; vocals, 14 models) read 2026-11-12",
+            "value": "released song-generation weights with vocals, lyrics and score conditioning; no YuE entry on the Artificial Analysis music boards (instrumental, 20 models; vocals, 16 models) read 2026-12-17",
             "confidence": "medium",
             "relative_to": "musicgen",
             "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-11-12",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                  "shows": "Re-read of the peer: \"MusicGen\" still on the AA-Music-Instrumental v1.1 board, 19th of 19 at an Elo of 868, in its lower half; YuE has no entry on it, so it sits one level below.",
-                  "accessed": "2026-11-12",
+                  "shows": "Re-read of the peer: \"MusicGen\" 20th of 20 on \"AA-Music-Instrumental v1.1\" at an Elo of 861.08, in its lower half.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "8310a4a08fea24fcedcd76f904ba3697404c0f94de96fe6eca0df81f4a5f91de"
+                  "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
                 }
               ]
             },
             "note": "YuE2 writes complete songs with vocals, and its authors report results level with Suno on their own benchmark, but it has no placement on the public music arenas, where MusicGen at least appears.",
-            "last_verified": "2026-11-12",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                "shows": "The \"AA-Music-Instrumental v1.1\" board lists 19 models, from \"Suno v6\" first to \"MusicGen\" 19th, and no YuE entry.",
-                "accessed": "2026-11-12",
+                "shows": "The \"AA-Music-Instrumental v1.1\" board lists 20 models, from \"Suno v6\" first to \"MusicGen\" 20th, and no YuE entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "8310a4a08fea24fcedcd76f904ba3697404c0f94de96fe6eca0df81f4a5f91de"
+                "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
               },
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/vocals",
-                "shows": "The \"AA-Music-Vocal v1.1\" board lists 14 models, from \"ACE Music v1\" first to \"Melodia v3\" 14th, and no YuE entry.",
-                "accessed": "2026-11-12",
+                "shows": "The \"AA-Music-Vocal v1.1\" board lists 16 models, from \"Mureka V9.6\" first to \"Melodia v3\" 16th, and no YuE entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "f733bf0b98e3f3dfd79b766f654fa027167859e44be45f71313bee57f68656bf"
+                "content_sha256": "b9fac0ac71e7564c222b15209cc5b4136ec0d8dadd66d622d1a738e4abafd839"
               },
               {
                 "url": "https://huggingface.co/m-a-p/YuE2-3B/raw/main/README.md",
                 "shows": "Card: \"Turn lyrics and a style prompt into a complete song with vocals and accompaniment\"; \"48 kHz stereo songs on a 24GB GPU\"; on the authors' WildSongBench, best-of-8 YuE2 scores 6.9632 against 6.8721 for Suno v5.",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "469ac88a01ef1be99a60ece8fdf1f3b81221e7c6943048782ed7487e06d159f0"
               }
@@ -51498,7 +51692,7 @@
           "freshness": {
             "date": "2026-11-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "YuE2 is the current release. The original YuE of January 2025, a 7B and 1B two-stage pair, stays on the Hub and on the repository's YuE-v1 branch. The YuE2 weights are licensed CC BY-NC 4.0 with an added permission that lets individual creators sell what they make; a company needs a separate commercial license. The code is Apache 2.0."
         },
@@ -51658,43 +51852,43 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released song-generation weights with vocals, conditioned on lyrics and a style prompt or reference audio; no DiffRhythm entry on the Artificial Analysis music boards (instrumental, 19 models; vocals, 14 models) read 2026-11-12",
+            "value": "released song-generation weights with vocals, conditioned on lyrics and a style prompt or reference audio; no DiffRhythm entry on the Artificial Analysis music boards (instrumental, 20 models; vocals, 16 models) read 2026-12-17",
             "confidence": "medium",
             "relative_to": "musicgen",
             "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-11-12",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                  "shows": "Re-read of the peer: \"MusicGen\" is still on the AA-Music-Instrumental v1.1 board, 19th of 19 at an Elo of 868, in its lower half.",
-                  "accessed": "2026-11-12",
+                  "shows": "Re-read of the peer: \"MusicGen\" 20th of 20 on \"AA-Music-Instrumental v1.1\" at an Elo of 861.08, in its lower half.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "c675cfb45e25c7b4ffcb8da0bc8b922729abcc98419ee057e4b6557d7b111196"
+                  "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
                 }
               ]
             },
             "note": "DiffRhythm 2 generates full songs with vocals but has no placement on the public music arenas, where MusicGen at least appears.",
-            "last_verified": "2026-11-12",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                "shows": "The \"AA-Music-Instrumental v1.1\" board lists 19 models, from \"Suno v6\" first to \"MusicGen\" 19th, and no DiffRhythm entry.",
-                "accessed": "2026-11-12",
+                "shows": "The \"AA-Music-Instrumental v1.1\" board lists 20 models, from \"Suno v6\" first to \"MusicGen\" 20th, and no DiffRhythm entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "c675cfb45e25c7b4ffcb8da0bc8b922729abcc98419ee057e4b6557d7b111196"
+                "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
               },
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/vocals",
-                "shows": "The \"AA-Music-Vocal v1.1\" board lists 14 models, from \"ACE Music v1\" first to \"Melodia v3\" 14th, and no DiffRhythm entry.",
-                "accessed": "2026-11-12",
+                "shows": "The \"AA-Music-Vocal v1.1\" board lists 16 models, from \"Mureka V9.6\" first to \"Melodia v3\" 16th, and no DiffRhythm entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "6d08b91c8840e901c5235953fa6838fd3ac5b433eda13079662cbd08f8777afb"
+                "content_sha256": "b9fac0ac71e7564c222b15209cc5b4136ec0d8dadd66d622d1a738e4abafd839"
               },
               {
                 "url": "https://raw.githubusercontent.com/ASLP-lab/DiffRhythm2/main/README.md",
                 "shows": "README: DiffRhythm 2 \"is capable of generating full-length songs with precise lyric alignment and coherent musical structures\".",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "90875639b9d6054afde143b0e0abdc666234ef092edda7a846f4fe04d6d20905"
               }
@@ -51708,7 +51902,7 @@
           "freshness": {
             "date": "2026-11-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "The first DiffRhythm (March 2025) and its 1.2 update remain on the Hub with training code. DiffRhythm 2 was developed with Xiaomi and ships inference code only; it loads the separately published MuQ-MuLan style encoder."
         },
@@ -51862,38 +52056,38 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released video-to-audio and text-to-audio weights (sound effects synchronized to video); no entry on AA-Music-Instrumental v1.1, read 2026-09-27, which ranks music generation, and no public arena ranks video-to-audio",
+            "value": "released video-to-audio and text-to-audio weights (sound effects synchronized to video); no entry on AA-Music-Instrumental v1.1, read 2026-12-17, which ranks music generation, and no public arena ranks video-to-audio",
             "confidence": "medium",
             "relative_to": "musicgen",
             "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-09-27",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                  "shows": "Re-read of the peer: \"MusicGen\" still on the 19-entry instrumental board (rank 19, Elo 882), in its lower half; MMAudio has no entry.",
-                  "accessed": "2026-09-27",
+                  "shows": "Re-read of the peer: \"MusicGen\" 20th of 20 on \"AA-Music-Instrumental v1.1\" at an Elo of 861.08, in its lower half.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "951bfb88a04d8cbc316ec8417aa21072b0941100522b6803cfaeb218ae1bc462"
+                  "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
                 }
               ]
             },
             "note": "MMAudio generates sound effects to match a video rather than music, and no public arena ranks that task. It sits below MusicGen, which at least places on the music arena.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                "shows": "The 19-entry instrumental board lists no MMAudio entry; \"MusicGen\" is on it.",
-                "accessed": "2026-09-27",
+                "shows": "The 20-entry instrumental board lists no MMAudio entry; \"MusicGen\" is on it.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "951bfb88a04d8cbc316ec8417aa21072b0941100522b6803cfaeb218ae1bc462"
+                "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
               },
               {
                 "url": "https://arxiv.org/abs/2412.15322",
                 "shows": "Abstract: \"MMAudio achieves new video-to-audio state-of-the-art among public models ... and just 157M parameters.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "c6a7c99d376c08356075027fe938941a4807996c2855b5064248f120cbca9c3f"
+                "content_sha256": "96a18fa3f4cd7eba88d69b0c888d126ebd9e76f5a2648a0b14c0765a5f505bef"
               }
             ]
           },
@@ -51905,7 +52099,7 @@
           "freshness": {
             "date": "2026-09-27",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Gap fill: video-to-audio (Foley and sound-effect) generation had no head product; the music models here generate songs and instrumentals from text, not sound synchronized to picture. MMAudio is the most-starred of the four seeded sound-effect rows (ThinkSound, HunyuanVideo-Foley and FoleyCrafter stay in the registry). Its adoption signal is thin: the Hub reports zero downloads for a repository that holds .pth files without a config.json, which the Hub's download counter does not count. The code is MIT; the checkpoints are CC-BY-NC 4.0."
         },
@@ -52072,36 +52266,36 @@
           "capability": {
             "score": 1,
             "basis": "feature_matrix",
-            "value": "released video-to-audio and text-video-to-audio weights (48 kHz sound effects synchronized to video); no entry on the Artificial Analysis music boards read 2026-11-12, which rank music generation, and no public arena ranks video-to-audio",
+            "value": "released video-to-audio and text-video-to-audio weights (48 kHz sound effects synchronized to video); no entry on the Artificial Analysis music boards read 2026-12-17, which rank music generation, and no public arena ranks video-to-audio",
             "confidence": "medium",
             "relative_to": "mmaudio",
             "relation": "at",
             "comparison": {
-              "last_attested": "2026-11-12",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                  "shows": "Re-read of the peer: the AA-Music-Instrumental v1.1 board as served lists 19 music models and still has no MMAudio entry, so the peer remains unranked, level with HunyuanVideo-Foley.",
-                  "accessed": "2026-11-12",
+                  "shows": "Re-read of the peer: the \"AA-Music-Instrumental v1.1\" board lists 20 music models and still no MMAudio entry, so the peer remains unranked, level with HunyuanVideo-Foley.",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "c675cfb45e25c7b4ffcb8da0bc8b922729abcc98419ee057e4b6557d7b111196"
+                  "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
                 }
               ]
             },
             "note": "HunyuanVideo-Foley does the same job as MMAudio, sound for silent video, and like it has no public arena to rank on.",
-            "last_verified": "2026-11-12",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-                "shows": "The \"AA-Music-Instrumental v1.1\" board lists 19 music models and no HunyuanVideo-Foley entry.",
-                "accessed": "2026-11-12",
+                "shows": "The \"AA-Music-Instrumental v1.1\" board lists 20 music models and no HunyuanVideo-Foley entry.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "c675cfb45e25c7b4ffcb8da0bc8b922729abcc98419ee057e4b6557d7b111196"
+                "content_sha256": "98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0"
               },
               {
                 "url": "https://arxiv.org/abs/2508.16930",
                 "shows": "Paper abstract: \"an end-to-end text-video-to-audio framework that synthesizes high-fidelity audio precisely aligned with visual dynamics and semantic context\".",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "01dba873b2dfcef41eb81aa2de925ee5db0038e7be4255b1132fa02ae533f966"
               }
@@ -52115,7 +52309,7 @@
           "freshness": {
             "date": "2026-11-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Released under the Tencent Hunyuan Community License, which does not apply in the European Union, the United Kingdom or South Korea and needs a separate license above 100 million monthly active users. It loads Google's SigLIP 2 and LAION's CLAP encoders, both Apache 2.0. HunyuanVideo, Tencent's video generation line, is a separate entry."
         },
@@ -163416,25 +163610,26 @@
             ]
           },
           "adoption": {
-            "level": 3,
-            "reach": "100K-1M",
+            "level": 4,
+            "reach": "1M-10M",
             "signal_type": "usage_volume",
             "confidence": "medium",
-            "note": "Adoption is read from PyPI downloads of the x402 Python SDK over the trailing month. The TypeScript packages on npm draw considerably more downloads and are not part of this figure, so it shows the Python side of the protocol's use.",
+            "note": "Adoption sums the trailing month's downloads of the reference SDKs on PyPI and npm, x402 and @x402/core, most of them for the TypeScript package. The Go SDK is not counted, since Go modules publish no download figures.",
+            "last_verified": "2026-12-16",
             "sources": [
               {
                 "url": "https://pypistats.org/api/packages/x402/recent",
-                "shows": "last_month 204,765 downloads for x402 (last_week 69,291, last_day 12,434).",
-                "accessed": "2026-11-12",
+                "shows": "\"last_month\":349164 downloads for x402 on PyPI (last_week 103,503, last_day 20,245).",
+                "accessed": "2026-12-16",
                 "http_status": 200,
-                "content_sha256": "1552d8eb6c98bceeb44a172df16f6dcaecb5af373fc719d8211d14ad8f27d257"
+                "content_sha256": "3fae726ffc45fc9cffab481745a0a188d5c81eb2d47b9dec092bc4199dbc102c"
               },
               {
                 "url": "https://api.npmjs.org/downloads/point/last-month/@x402/core",
-                "shows": "npm downloads point API: 1,979,394 downloads for @x402/core over 2026-10-12 to 2026-11-10.",
-                "accessed": "2026-11-12",
+                "shows": "\"downloads\":3139637 for @x402/core from 2026-11-16 to 2026-12-15.",
+                "accessed": "2026-12-16",
                 "http_status": 200,
-                "content_sha256": "20a417e29bbf1017de7bbac939771724305a6af2592fec3fee777e5ce7f1d1c0"
+                "content_sha256": "add0d5e36255420a55a2dec8c0c48898941c8a1c0881ca007cc6afb9e550dd64"
               }
             ]
           },
@@ -163462,24 +163657,15 @@
               }
             ]
           },
-          "overall_score": 3.0,
+          "overall_score": 4.0,
           "overall_basis": "adoption_only",
-          "tier": null,
-          "maturity": 3.0,
+          "tier": "strong",
+          "maturity": 4.0,
           "mature": false,
           "freshness": {
             "date": "2026-11-12",
-            "basis": "partial",
-            "unconfirmed_axes": [
-              "adoption"
-            ],
-            "verification_holds": [
-              {
-                "axis": "adoption",
-                "since": "2026-12-15",
-                "reason": "The record's sources cite the x402 figure on PyPI and the @x402/core figure on npm, both declared channels, but the scheduled reconciliation's route reads PyPI alone, and the 2026-12-11 date rested on that one channel. Read on 2026-12-15, @x402/core drew 3,060,696 npm downloads from 2026-11-15 to 2026-12-14, which is level 4 by itself, and x402 drew 335,076 PyPI downloads over the last month; the two sum to 3,395,772, level 4 against the recorded 3. A precise count from a partial channel is undercoverage (R-2026-10-16-a), so the route's level cannot date the axis. Settled by an update-product pass that reads every channel the record sums, re-bands the axis and dates it from that reading, since no route sums PyPI and npm together."
-              }
-            ]
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-16"
           },
           "version_note": "The protocol has no package of its own, so its reference SDKs are declared as the channels adoption is read from: x402 on PyPI and @x402/core on npm."
         }
