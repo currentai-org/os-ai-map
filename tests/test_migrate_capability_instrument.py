@@ -1,5 +1,5 @@
-"""`build/migrate_capability_instrument.py`: only the basis, its detail and one named `shows` move,
-and a rerun is a no-op."""
+"""`build/migrate_capability_instrument.py`: only the basis and its detail move, and a rerun is a
+no-op."""
 
 from __future__ import annotations
 
@@ -49,16 +49,6 @@ def test_moves_only_the_basis_and_its_detail():
     ]
 
 
-def test_rewrites_one_named_shows_and_nothing_else_in_the_source():
-    edit = Edit("benchmark", "benchmark", "a measured figure", "the figure",
-                ("https://example.org/paper", {"shows": "better-performing LLMs, and 64% MMLU"}))
-    out = migrate_text(RECORD, edit)
-    source = yaml.safe_load(out)["capability"]["sources"][0]
-    assert source == {**yaml.safe_load(RECORD)["capability"]["sources"][0],
-                      "shows": "better-performing LLMs, and 64% MMLU"}
-    assert migrate_text(out, edit) is None
-
-
 def test_rerun_is_a_no_op():
     once = migrate_text(RECORD, TO_TRAINING_VALUE)
     assert migrate_text(once, TO_TRAINING_VALUE) is None
@@ -77,6 +67,15 @@ def test_every_entry_names_a_known_instrument_and_its_evidence():
         if edit.new == "training_value":
             # docs/reference/capability.md: basis_detail names the kind of training evidence.
             assert edit.detail in {"ablation", "superseded"}, slug
+
+
+def test_lists_exactly_the_seven_unambiguous_relabels():
+    # The benchmark anchors (vllm, openhands) are decided separately, under the product-versus-
+    # system standard; this pass must not touch them.
+    assert set(EDITS) == {
+        "milvus", "qdrant", "pinecone", "datatrove", "dclm", "nemo-curator", "dolma-toolkit",
+    }
+    assert all(edit.old != edit.new for edit in EDITS.values())
 
 
 def test_plan_reads_the_listed_files(tmp_path):
