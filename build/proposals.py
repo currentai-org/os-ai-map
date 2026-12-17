@@ -35,6 +35,8 @@ Usage:
     uv run python -m build.proposals apply --kind redate --from-file proposals.jsonl --dry-run
     uv run python -m build.proposals summarize proposals-report.json   # the PR body
     uv run python -m build.proposals label redate                      # the PR's one label
+    uv run python -m build.proposals review-commits --kind redate \
+        --base origin/main --branch origin/proposals/redate              # hold a reviewed branch
 
 The table's columns, how a producer assigns `proposal_id`, and how to switch the bridge on are
 in `docs/operations/proposals-bridge.md`. The row shape is `docs/schemas/proposal.schema.json`.
@@ -45,6 +47,7 @@ import argparse
 import json
 import math
 import re
+import subprocess
 import sys
 import tempfile
 from dataclasses import dataclass
@@ -68,6 +71,10 @@ TABLE = "currentai.proposals.proposals"
 #: The ADR-004 label each kind's pull request carries. A kind with no label here cannot be
 #: applied: ADR-004 allows a bot PR exactly one label, from a closed list.
 KIND_LABELS: dict[str, str] = {"redate": "freshness", candidates.KIND: candidates.LABEL}
+
+#: The label a person puts on a reviewed proposals pull request to let the next run replace it.
+#: The workflow's SUPERSEDE_LABEL and the runbook name the same one (tests/test_proposals.py).
+SUPERSEDE_LABEL = "proposals-supersede"
 
 #: The columns a kind reads beyond the common ones. The table adds a column for every kind that
 #: needs one, NULL in the other kinds' rows; reading a kind's own columns only means a column
@@ -370,7 +377,9 @@ def summary_markdown(report: dict) -> str:
         "asked for an axis this kind may not touch.",
         "",
         "Each run rebuilds this pull request from `main` with that day's reading. A run that "
-        "reproduces none of it closes the pull request.",
+        "reproduces none of it closes the pull request. Once a commit other than the bridge's is "
+        f"pushed to this branch, runs leave it as it is until it merges or carries the "
+        f"`{SUPERSEDE_LABEL}` label.",
     ]
     held = [p for p in proposals if p["outcome"] in (NOT_CONFIRMED, REJECTED)]
     if held:
@@ -390,6 +399,44 @@ def summary_markdown(report: dict) -> str:
         lines += _capped([line for p in proposals for line in _evidence_lines(p)])
         lines += ["```", "", "</details>"]
     return "\n".join(lines) + "\n"
+
+
+#: Who the workflow commits as. The bridge's one commit on `proposals/<kind>` is authored and
+#: committed by this address with the subject below; any other commit on the branch is review.
+BRIDGE_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
+_FIELD = "\x1f"
+
+
+def is_bridge_commit(commit: dict, kind: str) -> bool:
+    """True for the commit the workflow itself makes: one parent, the bot as author and
+    committer, and the subject `chore(proposals): apply <kind> proposals <date>`. A merge of
+    `main`, a commit made in the web editor, a cherry-pick or a rebase by a person all fail it."""
+    pattern = rf"chore\(proposals\): apply {re.escape(kind)} proposals \d{{4}}-\d{{2}}-\d{{2}}"
+    subject = re.fullmatch(pattern, commit["subject"])
+    return (len(commit["parents"]) == 1 and subject is not None
+            and commit["author_email"] == BRIDGE_EMAIL and commit["committer_email"] == BRIDGE_EMAIL)
+
+
+def review_commits(commits: list[dict], kind: str) -> list[dict]:
+    """The commits on the branch that are not the bridge's own: a person's or an agent's review.
+
+    The workflow holds the branch when this is not empty, because rebuilding it from `main`
+    would throw the review away (it did on 2026-12-16, to #1224)."""
+    return [c for c in commits if not is_bridge_commit(c, kind)]
+
+
+def branch_commits(base: str, branch: str, cwd: Path | None = None) -> list[dict]:
+    """Every commit reachable from `branch` and not from `base`, newest first. A ref that does
+    not resolve raises, so a branch the run could not read is never taken for an unreviewed one."""
+    fmt = _FIELD.join(["%H", "%P", "%ae", "%ce", "%s"])
+    out = subprocess.run(["git", "log", f"--format={fmt}", f"{base}..{branch}", "--"],
+                         cwd=cwd, check=True, capture_output=True, text=True).stdout
+    commits = []
+    for line in out.splitlines():
+        sha, parents, author, committer, subject = line.split(_FIELD, 4)
+        commits.append({"sha": sha, "parents": parents.split(), "author_email": author,
+                        "committer_email": committer, "subject": subject})
+    return commits
 
 
 def main(argv: list[str] | None = None, root: Path | None = None) -> int:
@@ -417,12 +464,23 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     label_p = sub.add_parser("label", help="print the ADR-004 label a kind's PR carries")
     label_p.add_argument("kind", choices=sorted(KIND_LABELS))
 
+    review_p = sub.add_parser(
+        "review-commits",
+        help="print the commits on a kind's branch that the bridge did not make (none: safe to rebuild)")
+    review_p.add_argument("--kind", required=True, choices=sorted(KIND_LABELS))
+    review_p.add_argument("--base", required=True, help="the base ref, e.g. origin/main")
+    review_p.add_argument("--branch", required=True, help="the fetched branch, e.g. origin/proposals/redate")
+
     args = parser.parse_args(argv)
     if args.command == "summarize":
         print(summary_markdown(json.loads(args.report.read_text())), end="")
         return 0
     if args.command == "label":
         print(KIND_LABELS[args.kind])
+        return 0
+    if args.command == "review-commits":
+        for c in review_commits(branch_commits(args.base, args.branch, cwd=root), args.kind):
+            print(f"{c['sha'][:10]} {c['author_email']}: {c['subject']}")
         return 0
 
     proposals = (read_file(args.from_file) if args.from_file

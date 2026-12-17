@@ -283,13 +283,23 @@ uv run python -m build.proposals summarize r.json
 `--from-file` reads JSON Lines in the schema's nested shape, which is how to test a producer's
 output before it is wired into the table.
 
+```bash
+git fetch origin "+refs/heads/proposals/new-candidate:refs/remotes/origin/proposals/new-candidate"
+uv run python -m build.proposals review-commits --kind new-candidate \
+  --base origin/main --branch origin/proposals/new-candidate
+```
+
+prints the commits that would make the next run hold the branch, and nothing if it would rebuild
+it.
+
 ## The pull request
 
 One branch per kind, `proposals/<kind>`, rebuilt from `main` on every run and force-pushed, so the
 open pull request always holds that day's reading and an unmerged one is replaced rather than
 stacked. A run that applies nothing closes an open pull request, with that day's report as the
 closing comment: a re-date that today's reading did not reproduce, or whose proposal left the
-window, is not left mergeable.
+window, is not left mergeable. Both hold only while the branch carries nothing but the bridge's
+own commit; a reviewed pull request is left alone (below).
 
 The run gates the result with `build.preflight --skip-tests` and, for `redate`, `build.check_redate`,
 commits it, and generates the ADR-004 review sheet with `build.check_corpus_diff --base origin/main`
@@ -307,6 +317,44 @@ tracks head products and stage moves; the rows are in the description's table.
 A failed scheduled run opens a sentinel issue through `report-failure.yml` and leaves an open pull
 request as it was, so read the sentinel before merging one. The bridge is not on its retry list,
 because it pushes and opens pull requests.
+
+### A reviewed pull request is held
+
+A review is done on the pull request's branch: rows dropped, ledger entries added, rows renamed or
+moved, `main` merged in. On 2026-12-16 the daily run rebuilt `proposals/new-candidate` from `main`
+over such a review on #1224, and the review had to be done again. So before it replaces, edits or
+closes anything, the run fetches the open pull request's branch and asks
+`build.proposals review-commits` for every commit on it that is not on `main` and is not the
+bridge's own. The bridge's own commit is the one the workflow makes: a single parent,
+`github-actions[bot]` as author and committer, and the subject
+`chore(proposals): apply <kind> proposals <date>`. Anything else counts as review, including a
+merge of `main`, a commit made in the web editor, and the bridge's commit rebased by a person. A
+branch the run cannot fetch or read stops the run, through the sentinel, rather than being taken
+for an unreviewed one.
+
+When there is review, the run pushes nothing, does not edit the description, and does not close
+the pull request, even if it applied nothing that day. It logs a `::notice::` naming the pull
+request and lists the review commits. Today's batch is not lost: the proposals behind it stay in
+the table, and every run reads them again. Once the reviewed pull request merges,
+the next run starts from `main` again: what the review kept is on `main` and comes back **already
+current**, what it dropped into the resolution ledger comes back **rejected**, and the proposals
+made during the hold are applied and open a new pull request. The common case, a branch holding only
+the bridge's commit, runs exactly as before.
+
+The limit is the read window. The bridge reads proposals created in the last seven days, and the
+table holds at most fourteen days of them. A `redate` proposal held longer than that is made again
+when the product's sources are next checked and still confirm. A `new-candidate` proposal is not:
+the producer proposes an artifact only on the day the discovery feed first sees it. So merge a
+reviewed batch, or supersede it, within the week. From the fifth day of a hold the run logs a
+`::warning::`. A proposal that has left the seven-day window but is still in the table can be read
+back by a manual dispatch with `since_days` up to 14.
+
+**To replace a reviewed pull request anyway,** add the `proposals-supersede` label to it. The next
+run then treats it as unreviewed: it rebuilds the branch from `main`, force-pushes it, rewrites the
+description and removes the label, or, if it applied nothing, closes the pull request as before. The
+label is a one-time say-so: a review pushed after that run is held again. Like `stage-move`, it is
+added by a person and is not the pull request's ADR-004 label. The label has to exist in the
+repository before anyone can add it to a pull request.
 
 ## Adding a kind
 

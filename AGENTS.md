@@ -141,7 +141,8 @@ Proposers          propose_arxiv, propose_artifacts.
 Bridge             proposals. Reads the platform proposals table, applies each kind with the
                    repo's own tooling (a `redate` proposal is re-read by reverify, never copied),
                    and writes the report the daily `proposals` workflow turns into one rolling,
-                   labeled PR per kind. docs/operations/proposals-bridge.md.
+                   labeled PR per kind; `review-commits` tells the workflow to hold a PR that
+                   carries a review. docs/operations/proposals-bridge.md.
 
 Releases           release_dataset stages, prints and commits a dataset release on the versioned
                    platform (maintainer-only). It sends history models forwards-only and commits
