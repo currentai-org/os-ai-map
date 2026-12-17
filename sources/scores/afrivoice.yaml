@@ -5,59 +5,114 @@ openness:
   components:
     license:
     - name: cc-by-4.0
-      detail: card metadata on eight repositories; the Swahili instruction-format copy states none
+      detail: card metadata on all eight gated repositories, whose release cards license "All datasets", the
+        recordings, transcriptions and prompt images they ship
     access:
       value: auto
-      detail: eight repositories behind an automatic Hugging Face gate; the instruction-format copy is ungated
+      detail: eight repositories behind an automatic Hugging Face gate that asks only to share the account's
+        information; the instruction-format copy is ungated
     dataset_card:
       value: present
       detail: current releases describe domains, hours and fields; the Kinyarwanda old version is a placeholder
+    context:
+      instruction-format-copy:
+        value: unlicensed
+        detail: an ungated Swahili copy with no license or card prose that repackages part of the licensed
+          Swahili release as transcription instructions paired with its transcriptions, holding fewer clips in
+          every domain and no recordings of its own, so it is not needed to use the data
   confidence: medium
-  note: Most repositories open after an automatic click-through on Hugging Face, and their metadata carries
-    an attribution-only license. The Swahili instruction-format copy has neither a license nor a card.
-  raw: license:cc-by-4.0(card metadata on eight repositories; the Swahili instruction-format copy states none);access:auto(eight
-    repositories behind an automatic Hugging Face gate; the instruction-format copy is ungated);dataset_card:present(current
-    releases describe domains, hours and fields; the Kinyarwanda old version is a placeholder)
-  last_verified: '2026-09-24'
+  note: Every current release opens after an automatic Hugging Face click-through that asks only for the
+    account's details, and its card licenses all of its contents, the recordings, transcriptions and prompt
+    images, for reuse with attribution. An ungated Swahili copy carries no license, but it repackages part
+    of the licensed Swahili release, pairing its recordings and transcriptions with prompts to write down
+    what is said, and adds no speech of its own, so using the data never depends on it.
+  raw: license:cc-by-4.0(card metadata on all eight gated repositories, whose release cards license "All
+    datasets", the recordings, transcriptions and prompt images they ship);access:auto(eight repositories
+    behind an automatic Hugging Face gate that asks only to share the account's information; the instruction-format
+    copy is ungated);dataset_card:present(current releases describe domains, hours and fields; the Kinyarwanda
+    old version is a placeholder);instruction-format-copy:unlicensed(an ungated Swahili copy with no license
+    or card prose that repackages part of the licensed Swahili release as transcription instructions paired
+    with its transcriptions, holding fewer clips in every domain and no recordings of its own, so it is not
+    needed to use the data)
+  last_verified: '2026-12-17'
   sources:
   - url: https://huggingface.co/api/datasets/DigitalUmuganda/Afrivoice
     shows: '"gated": "auto"; cardData license "cc-by-4.0".'
-    accessed: '2026-09-24'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 2ec9f37a5a63ead1f864cf72157264cc9fea1453a2d61c3445dbcc601eb0ab62
+    content_sha256: 3b215e566c581ecb6cfa66b882f8e0b57feac28f5cddaeff48c25d4227a74fbe
     establishes:
     - availability
     - license
   - url: https://huggingface.co/api/datasets/DigitalUmuganda/Afrivoice_Swahili-Voice_Instruct_Format
     shows: '"gated": false; no license in cardData.'
-    accessed: '2026-09-24'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 332501b10b83bf4ad04d361e80c89ea2ab0f790fcd2b841def7387bc46102843
+    content_sha256: 93471f3e623a72a3cdb47aace197c101691beddc2f1a31f0cc8b888bc445cdd4
+    establishes:
+    - availability
+    - license
+  - url: https://huggingface.co/datasets/DigitalUmuganda/Afrivoice_Swahili-Voice_Instruct_Format/raw/main/README.md
+    shows: 'The card is YAML metadata only, dataset_info and configs: audio, duration, instruction and answer
+      fields in five configs, agriculture, education, financial, government and health. No license field and
+      no prose.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: f05cb966cd3df7bcf15fb3e2f82be4b164df4275453c204ca2edf20887e34471
+    establishes:
+    - license
+    - documentation
+  - url: https://huggingface.co/datasets/DigitalUmuganda/Afrivoice_Kinyarwanda
+    shows: '"You need to agree to share your Hugging Face information to access this dataset"; "Each datapoint
+      in this dataset consists of a JPEG image, a corresponding audio Webm file describing the image, and when
+      available, the transcription"; "All datasets are licensed under the Creative Commons license (CC-BY-4)."'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: e18829e1fb2415278713c8901502db8f97ea588c00c361f08889c8203037cbf2
     establishes:
     - availability
     - license
   - url: https://huggingface.co/datasets/DigitalUmuganda/Afrivoice_Kinyarwanda_old_version
     shows: Card sections read "[need more information]"; "All datasets are licensed under the Creative Commons
       license (CC-BY-4)."
-    accessed: '2026-09-24'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 14b71cd283d842f88508d2521fec0955beaaa924a1bfa52c23cad7c62ac63a09
+    content_sha256: 1c0ec01bc0920bb9e31bb919ec8c0f6b800bc56c85316d6b2f0809f1d5611347
     establishes:
     - documentation
     - license
   - url: https://huggingface.co/datasets/DigitalUmuganda/Afrivoice_Swahili
-    shows: 'Card: "an image prompt ASR dataset for Swahili... collected on 5 domains"; per-domain hours, fields
-      and loading instructions.'
-    accessed: '2026-09-24'
+    shows: 'Card: "an image prompt ASR dataset for Swahili... collected on 5 domains"; total row 3,217.56 hours,
+      3,096.87 transcribed, 561,139 clips; example normalized_transcription "...na pia kuna cskatonics karibu
+      nao...".'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 2353640e7efcde0936a74625255ad1cad572903d9935c528843e2b95ff668030
+    content_sha256: 1ccab66e852d6ed47dfd021e9b65611d88ad70faab4c4440a51454187b66bfe8
     establishes:
     - documentation
+    - license
+  - url: https://datasets-server.huggingface.co/size?dataset=DigitalUmuganda/Afrivoice_Swahili-Voice_Instruct_Format
+    shows: '"num_rows":348675 across agriculture 96,460, education 49,985, financial 78,195, government 67,586
+      and health 56,449.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 3444a732c911f3f577e25a6ec64776c203dd248030f0d4dc22ceda49f1b10f8c
+    establishes:
+    - license
+  - url: https://datasets-server.huggingface.co/statistics?dataset=DigitalUmuganda/Afrivoice_Swahili-Voice_Instruct_Format&config=health&split=train
+    shows: 'Over the first 8,020 health training rows, "instruction" has 11 distinct values, among them "Tafadhali
+      andika kwa maandishi kile kinachosemwa." and "Andika kile kilichosemwa."; "answer" is "string_text";
+      clips run 8.88 to 32.4 seconds.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 441fb8c1522f6657dbaac6c1bf77918b88dd7155ae422ac29bbd09196b2474fa
+    establishes:
+    - license
   - url: https://huggingface.co/datasets/google/WaxalNLP
     shows: 'Dataset Curation table: "Digital Umuganda AfriVoice CC-BY-SA 4.0".'
-    accessed: '2026-09-24'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: d3aaf7e5c72d0a8a939a4c7e7458f3dd49c49d6c3faf6699358535ce33c07c11
+    content_sha256: 8270be33aed024e164d7750fe2e68ebd221b98a4bbbe3df19eb3b5a9fd0c1e7b
     establishes:
     - license
 adoption:

@@ -173,6 +173,23 @@ def test_a_bound_match_takes_the_observation_date(tmp_path):
     }
 
 
+def test_the_writer_writes_the_date_and_its_derivation_and_nothing_else(tmp_path):
+    """A run confirms a band and never sets one: only a person moves `level` (adoption.md). So the
+    score after a write differs from the one before in the adoption date and its `derived_from`
+    alone, and the level a person recorded is the level it still records."""
+    root = _corpus(tmp_path, {"widget": {"last_verified": "2026-08-01", "sources": []}})
+    path = root / "sources" / "scores" / "widget.yaml"
+    before = yaml.safe_load(path.read_text())
+    changes, _ = af.plan([_row()], BOUND, root=root)
+    assert af.apply(changes, root=root) == 1
+    after = yaml.safe_load(path.read_text())
+    assert after["adoption"]["last_verified"] == "2026-08-20"
+    for document in (before, after):
+        document["adoption"].pop("last_verified", None)
+        document["adoption"].pop(af.DERIVATION_FIELD, None)
+    assert after == before
+
+
 def test_the_date_is_the_observation_not_the_run(tmp_path):
     """The run executes today; the figure it read was observed in August."""
     root = _corpus(tmp_path, {"widget": {"last_verified": "2026-08-01", "sources": []}})
