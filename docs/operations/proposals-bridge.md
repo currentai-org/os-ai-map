@@ -260,11 +260,17 @@ The workflow needs no new credential. It reads the table with `OSO_API_KEY`, and
 and opens or updates the pull request with `GH_FETCH_TOKEN`, so CI runs on it. Both matter because
 the branch is replaced inside a pull request that is often already open: a push by
 `github-actions[bot]` to an open pull request leaves its CI waiting for approval, with no checks
-shown. The checkout keeps no credential, so the token is present only in the steps that push. If
-the remote refuses `GH_FETCH_TOKEN` itself (an authentication or permission failure, or the secret
-is not set), the push is tried again with the workflow token, under the same lease, and the run
-logs a warning; CI on that run's push then waits for a person to approve it. Any other failure,
-a refused lease above all, is never retried with another token ("Every push is leased", below).
+shown. The checkout keeps no credential, so the token is present only in the steps that use it.
+`GH_FETCH_TOKEN` must be set: the inspection reads the open pull request and its labels with it
+through `gh`, so a run without it stops there, through the sentinel, before it reads, carries or
+pushes anything. If the remote refuses `GH_FETCH_TOKEN` on a push (an authentication or permission
+failure), the push is tried again with the workflow token, under the same lease, and the run logs a
+warning; CI on that run's push then waits for a person to approve it. Any other failure, a refused
+lease above all, is never retried with another token ("Every push is leased", below).
+
+The job always checks out `main`, whatever ref a dispatch names, so what is applied, what counts as
+already current and what the pull request is rebuilt from are all `main`. The asset-counters
+workflow does the same.
 
 ## Running it by hand
 
@@ -433,6 +439,27 @@ identify, one the ledger holds as unresolved, one with no free slug) stays and i
 confirmed in every batch until the person does: a ledger ruling, a row added by hand, or, for a
 `redate`, the axis dated or re-scored.
 
+**To evict a carried proposal by hand,** edit the carry branch and push it. A carried proposal
+that makes a gate fail (`preflight` or `check_redate` on the applied batch) fails every run of that
+kind that is not held, because every run replays it, so the kind is blocked until the proposal is
+evicted or settled. Settling it is better where it can be (a resolution-ledger ruling for a
+candidate), because a proposal still in the read window is read and carried again:
+
+```bash
+git fetch origin "+refs/heads/proposals-carry/new-candidate:refs/remotes/origin/proposals-carry/new-candidate"
+git switch -c evict-carry origin/proposals-carry/new-candidate
+# delete the proposal's line from carry.jsonl (one JSON object per proposal_id)
+git commit -am "Evict <proposal_id> from the new-candidate carry"
+git push origin HEAD:proposals-carry/new-candidate
+```
+
+This is safe at any time. Every run reads the carry's head before it writes and leases each write
+on what it read, so a run already in progress when you push has its carry write refused, fails
+through the sentinel and overwrites nothing, and the next run starts from your edit. The carry
+branch has no pull request and is not checked for review commits; your commit is simply the parent
+of the next carry write. The same works for a reading on `proposals-carry/asset-counters` (delete
+its row from `asset_counters.csv`), though one the platform still serves is captured again.
+
 The limit is the first read. A proposal is carried only if some run read it while it was inside the
 seven-day window, which a daily run does unless the bridge fails before its carry write or is
 switched off for a week. A run that fails opens a sentinel; dispatch the workflow by hand with
@@ -482,6 +509,15 @@ the same way as a proposals branch:
 as it was while held runs carry their readings once each, the first run after the merge delivers
 them, a review that lands mid-run is not overwritten and the readings stay carried, and the label
 rebuilds the branch with every reading.
+
+`tests/test_bridge_days.py` runs both workflows' own steps (`tests/bridge_harness.py`) once per
+simulated day against a bare remote, with publication failing several days in a row: a pull request
+that cannot be opened or edited, a branch push a protected-branch hook declines, a carry write that
+is declined or whose lease is refused, a capture that fails, and a registry that answers 503, 429 or
+502. After every day it checks that nothing is dropped from the carry while it is not on `main`,
+that everything is delivered on the first day publication succeeds and is still in the rebuilt pull
+request the day after, and that the carry empties only once the pull request merges or a proposal
+is definitively rejected.
 
 ## Adding a kind
 

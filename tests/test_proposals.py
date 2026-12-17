@@ -882,3 +882,15 @@ def test_the_supersede_label_rebuilds_a_reviewed_counters_branch_without_losing_
     commits = subprocess.run(["git", "log", "--format=%s", f"origin/main..{_head(remote, PENDING)}"],
                              cwd=bot, capture_output=True, text=True, check=True).stdout.splitlines()
     assert commits == ["chore(counters): record new lifetime counter readings"]
+
+
+@pytest.mark.parametrize("workflow", [WORKFLOW, COUNTERS], ids=["proposals", "asset-counters"])
+def test_the_rolling_branches_are_built_and_compared_against_main_whatever_ref_is_dispatched(workflow):
+    job = next(iter(_job(workflow).values()))
+    assert job["steps"][0]["uses"].startswith("actions/checkout@")
+    assert job["steps"][0]["with"]["ref"] == "main"
+    if workflow == COUNTERS:
+        run = _runs(job)
+        assert "git show origin/main:sources/snapshots/asset_counters.csv > main.csv" in run
+        assert "git diff --quiet origin/main -- sources/snapshots/asset_counters.csv" in run
+        assert "HEAD:sources" not in run and "diff --quiet HEAD" not in run

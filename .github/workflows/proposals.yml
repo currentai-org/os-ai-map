@@ -43,6 +43,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # Always main, whatever ref a dispatch names: "already current" is judged against the
+          # corpus on main, so the carry is trimmed only of what main holds, and the pull request is
+          # rebuilt from main.
+          ref: main
           fetch-depth: 0
           # No stored credential: the repository is public, so reading it needs none. The steps
           # that push do so with GH_FETCH_TOKEN, so the push comes from a person's token and the

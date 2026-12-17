@@ -44,7 +44,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # The full history, so the review check can tell the branch's own commits from main's.
+          # Always main, whatever ref a dispatch names: the carry keeps what main lacks, and the
+          # pending branch is rebuilt from main. The full history, so the review check can tell the
+          # branch's own commits from main's.
+          ref: main
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v10.4.0
         with:
@@ -117,7 +120,7 @@ jobs:
         # holds every reading on it. A carry lease refused here fails the run: only this workflow
         # writes the carry, one run at a time, so it means something is wrong.
         run: |
-          git show HEAD:sources/snapshots/asset_counters.csv > main.csv
+          git show origin/main:sources/snapshots/asset_counters.csv > main.csv
           uv run python -m build.snapshot_counters --delta main.csv --out carry-out.csv
           uv run python -m build.proposals carry --kind asset-counters --file carry-out.csv \
             --branch "$CARRY" --expect "$CARRY_SHA" --url origin --sha-out carry.sha
@@ -145,7 +148,7 @@ jobs:
         # inspection read: if the branch moved since, nothing is pushed (exit 3), and the next run
         # inspects it again, holds it if it was reviewed, and still has every reading on the carry.
         run: |
-          if git diff --quiet HEAD -- sources/snapshots/asset_counters.csv; then
+          if git diff --quiet origin/main -- sources/snapshots/asset_counters.csv; then
             echo "Nothing to record beyond main."
             exit 0
           fi
