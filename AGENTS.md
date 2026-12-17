@@ -408,6 +408,8 @@ After a PR merges, a maintainer (OSO MCP write access) may need to:
 - `docs/operations/refresh-data.md`: load a fetched CSV as a static model, and why the catalog fetchers and the weekly `refresh-data` workflow that ran them are gone.
 - `docs/operations/proposals-bridge.md`: switch on and run the daily bridge that turns platform
   proposals into labeled pull requests.
+- `docs/operations/branch-protection.md`: the GitHub rulesets `main` and the bot branches need,
+  which a repository admin applies, and how to read what is set.
 - `docs/operations/publish-map.md`: serialize, render, upload, and publish the live notebook to
   `/currentai/ai-stack-map` (id `7b29bf47`).
 - `docs/operations/artifact-state-rename.md`: the Phase 2 coordinated rename of the source

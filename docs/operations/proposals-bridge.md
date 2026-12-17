@@ -476,7 +476,8 @@ bridge one: the `INTERVAL '14' DAY` in the proposals model
 the day's lifetime counter readings (`build/snapshot_counters.py`). It has the same protection as a
 proposals branch, and neither has less than the other: a reviewed branch is held, every reading is
 carried until `main` has it, and every push is leased on the exact head the run read. A change to
-one workflow's protection is made to both. The protection is automated; deciding that a held
+one workflow's protection is made to both, and the GitHub settings on both families' branches
+are kept identical too (`branch-protection.md`). The protection is automated; deciding that a held
 branch may be replaced is a person's call, made with the `proposals-supersede` label:
 
 - The run reads the heads of `asset-counters/pending` and of its carry branch,

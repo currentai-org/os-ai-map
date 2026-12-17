@@ -106,11 +106,9 @@ Any finding blocks the release until it is fixed in its own PR.
   done
   ```
   Each line must name a pull request and a person, not a bot. Branch protection on `main` is what
-  stops an unreviewed change from merging: it should require the `validate` check and a review, with
-  the review requirement admitting a delegated reviewer without letting a score change merge
-  unreviewed. Protection is a repository setting rather than a file, so no test sees it
-  (`gh api repos/currentai-org/os-ai-map/rules/branches/main` shows what is set), and this check
-  reads its outcome.
+  stops an unreviewed change from merging; the settings it needs, and how to read what is set, are
+  in `docs/operations/branch-protection.md`. Protection is a repository setting rather than a file,
+  so no test sees it, and this check reads its outcome.
 - **Released holds.** `git diff "$PREV" HEAD -- sources/verification_queue.yaml` shows every hold
   removed since the last release. Each hold's `because` says what settles it. Confirm the pull
   request that removed it did that: the re-read the hold names, or, for a hold marked

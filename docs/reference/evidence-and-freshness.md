@@ -299,9 +299,13 @@ historical dates, evidence, and defensible bands in the corresponding holds. The
 band its evidence last defensibly supported
 ([`capability.md`](capability.md#weighing-the-evidence-behind-a-band) for capability), and the
 hold that now covers it records the date it lost, the evidence that date rested on, and what
-would settle it. The hold still claims only that the axis is unconfirmed now; the confirmation
-it records is the history behind that claim. A release reads it there
-(`skills/publish-release/SKILL.md`, "Dropped dates").
+would settle it. Removing the date is a person's call, made for one of those two reasons and never
+because a later measurement disagrees, which leaves an earned date where it is
+([An earned date survives a later disagreement](#how-an-adoption-date-is-earned)). A
+confirmation that was valid when earned remains part of the historical evidence even when its
+active date is removed, which is why the hold keeps it. The hold still claims only that the axis
+is unconfirmed now; the confirmation it records is the history behind that claim. A release reads
+it there (`skills/publish-release/SKILL.md`, "Dropped dates").
 
 ### An ended product is outside the window
 
