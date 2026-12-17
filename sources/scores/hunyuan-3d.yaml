@@ -26,7 +26,8 @@ openness:
   note: 'Hunyuan3D 3.0, the current release, can only be used through Tencent Cloud, with no weights published.
     The previous downloadable release, Hunyuan3D 2.1, carries a regional community license that excludes
     the European Union, the United Kingdom and South Korea. The open line trails the vendor''s closed release.
-    A separate availability attribute that would record that gap is tracked in #727.'
+    A separate availability attribute that would record that gap is tracked in #727. Capability is read on the
+    downloadable Hunyuan3D 2 models, because the 3D arena does not rank Hunyuan3D 3.0.'
   raw: 'weights:closed(Hunyuan3D 3.0 is offered only through the Tencent Cloud Hunyuan 3D API and the Hunyuan3D
     site; no 2.5 or 3.x repository exists on Hugging Face);data:closed(nothing is published for Hunyuan3D 3.0);code:closed(no
     code is published for Hunyuan3D 3.0);license:Proprietary(Hunyuan3D 3.0 is available only under Tencent Cloud
@@ -85,24 +86,36 @@ adoption:
 capability:
   score: 3
   basis: benchmark
-  basis_detail: 3D Arena (Hugging Face), image-to-3D render board
-  value: '3D Arena image-to-3D render board, read 2026-09-26: Hunyuan3D-2 8th of 24 (score 1284) and Hunyuan3D-2.1
-    11th (1273); on the topology board Hunyuan3D-2 is 1st of 21.'
+  basis_detail: 3D Arena (Hugging Face), image-to-3D render board; best-placed release with an entry, the downloadable
+    Hunyuan3D-2
+  value: '3D Arena image-to-3D render board, read 2026-12-17: Hunyuan3D-2 9th of 25 (score 1289) and Hunyuan3D-2.1
+    10th (1277), both in the upper half; on the topology board Hunyuan3D-2 is 1st of 23. The hosted current release,
+    Hunyuan3D 3.0, has no entry on either board.'
   confidence: medium
   relative_to: trellis
   relation: two_below
+  comparison:
+    last_attested: '2026-12-17'
+    sources:
+    - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
+      shows: 'Re-read of the peer: render-board entry "TRELLIS-3DGS" rank 2 of 25 (score 1404, open_source true),
+        inside the top three.'
+      accessed: '2026-12-17'
+      http_status: 200
+      content_sha256: bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b
   note: Hunyuan3D places in the upper half of the image-to-3D arena for rendered quality and leads its separate
-    board for mesh topology. TRELLIS and Meshy rate higher on rendered quality, the arena's main board.
-  last_verified: '2026-09-26'
+    board for mesh topology. TRELLIS and Meshy rate higher on rendered quality, the arena's main board. Those
+    placements belong to the downloadable Hunyuan3D 2 models; the hosted Hunyuan3D 3.0 is not ranked there.
+  last_verified: '2026-12-17'
   sources:
   - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
-    shows: Render-board entries "Hunyuan3D-2" (score 1284) and "Hunyuan3D-2.1" (1273), below "TRELLIS-3DGS" (1399)
-      and "Meshy-6" (1359).
-    accessed: '2026-09-26'
+    shows: 'Render board, 25 entries: "Hunyuan3D-2" rank 9 (score 1289) and "Hunyuan3D-2.1" rank 10 (1277), below
+      "TRELLIS-3DGS" (1404) and "Meshy-6" (1350); no Hunyuan3D 2.5 or 3.0 entry.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 851c701579171a41e52e65f1ac76d3920a9de594250befcbad250b0e2151465c
+    content_sha256: bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b
   - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology
-    shows: Topology-board entry "Hunyuan3D-2" first, score 1363.
-    accessed: '2026-09-26'
+    shows: 'Topology board, 23 entries: "Hunyuan3D-2" rank 1 (score 1365); no Hunyuan3D 2.5 or 3.0 entry.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 740825f79e09b85c6805bb32f884aac9bd9cdc49dce994530c55abb8d3762ba5
+    content_sha256: 10d55efeca7e65c257b40d8b9e17dbf69355a61b3e65f8beee6e89e0fc009cc6

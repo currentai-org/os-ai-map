@@ -38,18 +38,22 @@ scoring_recipe:
     \ FLUX.1 and FLUX.2 weights and their licenses are recorded as context.\n\nCAPABILITY,\
     \ MODELS: ONE READING, WITHIN A MODALITY. No single quantity orders image, video, 3D and audio together: the\
     \ public arenas are separate per modality and an Elo in one is not commensurable with an Elo in another. Each\
-    \ model is read on its modality's board by the strongest publicly obtainable SKU inside the product boundary\
-    \ its openness reads, taking the best of that boundary's releases, since capability combines as the max across\
-    \ a tier's releases (score.schema.json, `governing_release`). No model is placed on a release outside that\
-    \ boundary, or on one the public cannot obtain. An API-only SKU of a release whose other SKUs are distributed\
-    \ is outside that boundary for capability as it is for openness: FLUX.2 [pro], [flex] and [max], FLUX 3 Image\
-    \ beside the downloadable FLUX 3 Image Klein, and Stable Audio 3 Large. flux is scored on its downloadable\
-    \ weights only, so the API-only FLUX 3.1 Image is outside it as well. A closed current release that governs a\
-    \ product's openness, as Qwen-Image 3.0 governs qwen-image's, is inside the boundary and is read beside the\
-    \ downloadable releases the product declares, and a closed product is read on the models it serves. This\
-    \ follows the maintainer's ruling of 2026-12-15 on #1229 and its extension to the whole category on\
-    \ 2026-12-16; until then each model was read by its best-placed SKU across all of its releases, closed ones\
-    \ included. Boards: image on the Artificial Analysis Text to Image Arena overall board (163 entries when first\
+    \ model's product boundary is settled first, and its capability, openness and adoption all read inside it.\
+    \ Capability is read on its modality's board by the strongest publicly obtainable SKU inside that boundary,\
+    \ taking the best of its releases, since capability combines as the max across a tier's releases\
+    \ (score.schema.json, `governing_release`). No model is placed on a release outside that boundary, or on one\
+    \ the public cannot obtain. An API-only SKU of a release whose other SKUs are distributed is outside that\
+    \ boundary for capability as it is for openness: FLUX.2 [pro], [flex] and [max], FLUX 3 Image beside the\
+    \ downloadable FLUX 3 Image Klein, and Stable Audio 3 Large. flux's boundary is its downloadable weights\
+    \ only, so the API-only FLUX 3.1 Image is outside it as well. wan, qwen-image, skyreels and hunyuan-3d are\
+    \ each defined as a vendor line whose current release is hosted-only and governs openness, so that release is\
+    \ inside the boundary: capability reads it where its board ranks it (Wan 3.0, Qwen-Image-3.0-Pro, SkyReels\
+    \ V4), and adoption counts the line's downloadable releases, the only channel that publishes a count, as a\
+    \ lower bound. The 3D board does not rank Hunyuan3D 3.0, so hunyuan-3d's band rests on its downloadable\
+    \ Hunyuan3D 2 models, and its records say so. A closed product is read on the models it serves. This follows\
+    \ the maintainer's rulings of 2026-12-15 on #1229, of 2026-12-16 extending it to the whole category, and of\
+    \ 2026-12-17 on product boundaries; until 2026-12-15 each model was read by its best-placed SKU across all of\
+    \ its releases, closed ones included. Boards: image on the Artificial Analysis Text to Image Arena overall board (163 entries when first\
     \ read, 112 as served 2026-11-12, 87 as AA-Image-T2I v2.1 on 2026-12-15, and 86 on 2026-12-17); video on the\
     \ Artificial Analysis Text to Video Arena without-audio board (86 entries when first read and 48 as\
     \ AA-Video-T2V-Silent v2.1 on 2026-12-17, still the wider of its two boards); music on\
@@ -58,8 +62,7 @@ scoring_recipe:
     \ live 3D arena, vote-driven and undated, which the seed feared would be too thin and which instead lists\
     \ every 3D product promoted here but one. All read 2026-09-26; the second tranche's five models re-read the\
     \ same boards on 2026-09-27. Later re-reads are dated on each record, and a model is placed on the board as\
-    \ its own record cites it; every model has been re-read on its board between 2026-12-15 and 2026-12-17 except\
-    \ wan, skyreels and hunyuan-3d, whose reading is open in the API-only review.\n  5  inside the overall top three of its modality's board,\
+    \ its own record cites it; every model has been re-read on its board between 2026-12-15 and 2026-12-17.\n  5  inside the overall top three of its modality's board,\
     \ closed models included.\n  4  not top three, but the highest-placed open-weights entry on the board, or a\
     \ closed entry placed above every open-weights entry.\n  3  in the upper half of the board overall.\n  2  on\
     \ the board, in its lower half.\n  1  comparable evidence places it below the models its modality's board\
@@ -73,9 +76,9 @@ scoring_recipe:
     \ thresholds above are not changed to improve the distribution.\nAnchors: gpt-image (image), minimax-hailuo (video),\
     \ suno (music) and trellis (3D) are the roots; three sit at 5 and minimax-hailuo at 3, since the 2026-12-17\
     \ read put MiniMax H3 11th of 48 on the without-audio board. Every other model records `relative_to` a peer\
-    \ in its own modality, except wan: its `at minimax-hailuo` edge cannot be expressed once that root sits two\
-    \ rungs below it, so it stands as its own root until its reading is settled. Distribution over 43 models\
-    \ after the 2026-12-17 read: 5 at 5, 2 at 4, 8 at 3, 15 at 2, 13 at 1. The calibration review the maintainer\
+    \ in its own modality; wan sits one above minimax-hailuo, since the 2026-12-17 read put Wan 3.0 7th of 48,\
+    \ above every open-weights entry. Distribution over 43 models after the 2026-12-17 read: 4 at 5, 3 at 4, 8\
+    \ at 3, 15 at 2, 13 at 1. The calibration review the maintainer\
     \ called for on #1229 on 2026-12-16 opened when rung 1 held 18 of 43 after the 2026-12-15 image read, and it\
     \ moved no threshold. It found that the boards had dropped seven models that sat in their lower half when\
     \ last listed: stable-diffusion and midjourney (among 163 on 2026-09-26), hunyuan-image, glm-image and\
