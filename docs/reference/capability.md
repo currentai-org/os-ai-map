@@ -48,13 +48,32 @@ The enum is what a checker reads, so it stays small and controlled while `basis_
 carries the prose. The five are not grades of the same thing; they are different kinds of
 evidence, and a checker that could not tell them apart could not route or gate the axis.
 
-- **`benchmark`** — a published number (a leaderboard placement, an eval score). Re-reading
-  it is the confirmation; the number is a property of a harness-plus-model pairing, not of
-  the product alone, so a benchmark band does not claim the benchmark was re-run.
+`basis` names the instrument that determined the band, not the strongest evidence the block
+cites. A block often cites more than one kind: a benchmark table beside a feature list, or a
+feature list beside the models trained on a corpus. The label follows whichever of them set the
+band, and the rest stays in `note` and `sources` as context.
+
+- **`benchmark`** — a published empirical result: a number measured by running the product, or
+  the model it serves, on a workload (a leaderboard placement, an eval score, throughput or
+  latency on a stated model and hardware). Who ran it does not decide the label, so a vendor's
+  own published benchmark qualifies as an independent board's does. The band, a category
+  anchor's included, must rest on an explicit measured result: `value` or `basis_detail` states
+  the figure and where it was published, so a reader can find the run and re-read it. A
+  specification figure is not a measurement (peak FLOPS or TOPS, memory bandwidth, parameter
+  count, a feature list), and neither is a placement made for want of one, so those bands are
+  `feature_matrix`. Independence is a separate question about how strong the evidence is, not
+  about which instrument it is: the note says who reported the figure, and a category's
+  `confidence_rule` may grade it, but `basis` does not encode it. Re-reading the number is the
+  confirmation; it is a property of a harness-plus-model pairing, not of the product alone, so
+  a benchmark band does not claim the benchmark was re-run.
 - **`feature_matrix`** — a judgment over what the product does, and the basis most bands on
-  the map carry. `uv run python -m build.check_capability` prints the live split.
+  the map carry. A placement on a category's feature rungs is `feature_matrix` even when the
+  block also cites a benchmark, because the rungs set the band. `uv run python -m
+  build.check_capability` prints the live split.
 - **`training_value`** — ablation or downstream-model evidence that a dataset or recipe
-  improves what is trained on it (`basis_detail` names it `ablation` or `superseded`).
+  improves what is trained on it (`basis_detail` names it `ablation` or `superseded`). Where the
+  performance of models trained on the data, or with the pipeline, is what set the band, the
+  basis is `training_value`, whatever else the block cites.
 - **`evaluation_depth`** — the band the depth ladder computes for an evaluation set in
   `language_specific_eval_sets` from its per-language evidence (R-2026-11-08-b). It is the only
   computed basis, and the only one a gate recomputes: `build.validate` refuses a record whose
