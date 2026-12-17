@@ -488,6 +488,13 @@ practice be reconstructed is assessed against `components-listed` or `documented
 
 The dataset ladder applies the same four elements to its `open_data` tier, so a web corpus cannot be
 open as a dataset and not open as a model's training data on the same evidence.
+That covers the language corpora in `language_specific_datasets` as well, which extends the dataset
+ladder. A national or regional crawl such as `wura` or `naab` is read on the same four elements as
+FineWeb or C4, whatever its size, and where its release leaves an element undocumented the openness
+axis is held with the missing element named, and its recorded score stands. The test decides the
+`open_data` tier of a corpus that is wholly or mostly web crawl. It does not reach a corpus that is
+mostly translated or other non-crawl text, or one whose license is recorded per subset, which
+resolves below `open_data` already, and it cannot move a corpus whose gate sets its score.
 
 Five clarifications refine the test:
 
