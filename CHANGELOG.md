@@ -92,6 +92,15 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- DarijaMMLU's openness moved from 5/open to 2/restricted: 14,575 of its 22,027 questions are Darija
+  translations of ArabicMMLU, whose CC BY-NC license covers translations, so the card's MIT grant reaches
+  only the questions translated from MMLU. TripoSG stays 3/open_weights with its Tencent Hunyuan
+  FlashVDM Community License as its own license part. The bundled-part rule now says a part downloaded
+  by default does not govern where equivalent, permissibly licensed functionality is available and the
+  product's own documented path accepts it, so the non-commercial RMBG-1.4 background remover TripoSG's
+  script loads is recorded under context. The FlashVDM and RMBG-1.4 licenses join the model ladder's
+  `use_bounded` and `commercial_forbidden` tiers
+  ([#1261](https://github.com/currentai-org/os-ai-map/pull/1261)).
 - The maintainer's second round of 2026-12-17 decisions, recorded as rulings R-2026-12-17-t to -v:
   identity.md now says a hosted service of an equivalent downloadable model is a distribution
   channel, not a second product, and a newer hosted-only release does not automatically govern a
