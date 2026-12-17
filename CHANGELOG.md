@@ -18,6 +18,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- A persistent adoption disagreement queue, `sources/snapshots/adoption_disagreements.yaml`. The
+  weekly reconciliation records each disagreement there, with when it was first and last seen, its
+  consecutive weeks and its status, and marks it resolved rather than deleting it. It re-bands nothing
+  ([#1265](https://github.com/currentai-org/os-ai-map/pull/1265)).
 - IndicCOPA, IndicQA, IndicSentiment and IndicXParaphrase in Language-specific evaluation sets, each
   linked to IndicXTREME by `lineage.part_of` (R-2026-11-18-e). The category's capability gap no longer
   fires, because IndicQA, open and at band 4, is now its best fully open product
