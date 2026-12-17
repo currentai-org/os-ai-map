@@ -159,14 +159,17 @@ openness:
         # `commercial` is how the closed observability vendors record it.
         examples: [Proprietary, commercial, proprietary]
     bundled_part_rule: >-
-      A separately distributed part governs a product's tier only if it is required for the
-      product's ordinary advertised capability, or the software downloads it automatically or by
-      default. That holds for bundled assets and for model weights shipped beside software.
-      Optional model-zoo artifacts and substitutable data downloads do not govern; their
-      restrictions are still recorded, under `context` rather than `license`. insightface is
-      governed by its non-commercial model packs, because the default FaceAnalysis() flow
-      downloads buffalo_l; detectron2 stays governed by its Apache-2.0 framework, because its
-      model zoo is optional. Ruled on #739, first applied in classic_ml_cv.
+      A separately distributed part governs a product's tier if it is required for the product's
+      ordinary advertised capability, or the software downloads it automatically or by default,
+      unless equivalent, permissibly licensed functionality is available and the product's own
+      documented path accepts it. That holds for bundled assets and for model weights shipped
+      beside software. A part with such an equivalent is optional, and so are optional model-zoo
+      artifacts and substitutable data downloads: none of them governs, and their restrictions
+      are still recorded, under `context` rather than `license`. Downloading a part by default
+      does not by itself make it govern. insightface is governed by its non-commercial model
+      packs, because the default FaceAnalysis() flow downloads buffalo_l and every pack the
+      library provides carries the same terms; detectron2 stays governed by its Apache-2.0
+      framework, because its model zoo is optional. Ruled on #739, first applied in classic_ml_cv.
 
   # Ordered, first match wins. There is deliberately NO `otherwise`: a product whose
   # recorded evidence does not reach a rule is abstained on by check_rubric and reported,

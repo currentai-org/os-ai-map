@@ -279,7 +279,8 @@ cap who may use the artifact, or at what scale — not on the license family's r
   it and embedding it in a product.
 - **Bounded community licenses** land in `use_bounded`: the Stability AI Community
   License, the LTX-2 and LTXV licenses, LFM Open, the Moondream Model License 1.0, and the
-  territorially bounded Tencent Hunyuan, Tencent Hunyuan 3D and MiniMax H3 community licenses.
+  territorially bounded Tencent Hunyuan, Tencent Hunyuan 3D, Tencent Hunyuan FlashVDM and MiniMax H3
+  community licenses.
   The FLUX Kommunity License 1.0 (FLUX 3 Image Klein) is one too: a licensee under USD 5M in
   revenue may run the model in production for commercial output. Distributing the model or a
   derivative stays non-commercial, which does not change the 3/2 answer, and unlike the Higgs
@@ -718,25 +719,39 @@ component is not a bundle but a dependency, and `core_gated` is the dimension th
 The section above scores a harness on the harness. This rule, written into the software and
 model ladders as `bundled_part_rule`, says when a separately distributed part
 does count: it is the compound-license rule above, read for a part the product ships apart from
-itself. **A part governs a product's tier only if it is required for the product's ordinary
-advertised capability, or the software downloads it automatically or by default.** Then it is
-recorded under `license` beside the product's own license, and the most restrictive part wins.
-An optional part is still recorded, under `context`, and does not govern.
+itself. **A part governs a product's tier if it is required for the product's ordinary
+advertised capability, or the software downloads it automatically or by default, unless
+equivalent, permissibly licensed functionality is available and the product's own documented
+path accepts it.** A part that governs is recorded under `license` beside the product's own
+license, and the most restrictive part wins. A part with such an equivalent is optional, as is a
+part nothing needs: it is still recorded, under `context` with its terms, the note names the
+difference, and it does not govern. Downloading a part by default does not by itself make it
+govern; this is the compound-license rule's clause on optional variants, applied to a part.
 
 The cases it has settled:
 
 - **insightface** is governed by its non-commercial model packs, because the default
-  `FaceAnalysis()` flow downloads `buffalo_l`. It scores 2 on the software ladder's
-  `noncommercial` tier.
+  `FaceAnalysis()` flow downloads `buffalo_l`, and every pack the library provides carries the
+  same terms, so its own path offers no permissive equivalent. It scores 2 on the software
+  ladder's `noncommercial` tier.
 - **liveportrait** is governed by the InsightFace detection models in its weight tree. The
   pipeline builds its face cropper, which loads them, on every run, and the README's one download
-  command fetches them with the weights. It scores 2/restricted, down from a hand score of 3.
+  command fetches them with the weights. Its LICENSE tells commercial users to replace them, but
+  its own code accepts no other detector. It scores 2/restricted, down from a hand score of 3.
 - **latentsync** is governed the same way: lip-syncing a video runs every frame through a face
-  detector built on InsightFace models. 2/restricted, down from 3.
-- **open-sora** is governed by FLUX.1 [dev]'s non-commercial license. The README's only
-  download command fetches the whole checkpoint repository, `flux1-dev.safetensors` included,
-  and its text-to-video instructions lead with the pipeline that runs through FLUX. 2/restricted,
+  detector built on InsightFace models, and `face_detector.py` builds no other. 2/restricted,
   down from 3.
+- **triposg** stays on its own terms, 3/open_weights under Tencent's territorial licenses. Its
+  image-to-3D script downloads and loads BRIA's non-commercial RMBG-1.4 background remover on
+  every run, but calls it only on an input without a usable alpha channel, so an image already
+  cut out with a permissively licensed remover such as BiRefNet (MIT) skips it. RMBG-1.4 is
+  recorded under `context`.
+- **open-sora** is governed by the HunyuanVideo VAE that every text-to-video and image-to-video
+  config loads, under the territorially bounded Tencent Hunyuan Community License: 3/open_weights.
+  FLUX.1 [dev]'s non-commercial weights sit in the same checkpoint repository, which the README's
+  download command fetches, but only the optional text-to-image-to-video pipeline loads them and
+  the direct text-to-video configs load no FLUX weights, so they are recorded under `context` and
+  do not govern.
 - **detectron2** stays governed by its Apache-2.0 framework, because its CC-BY-SA-3.0 model zoo
   is optional output of training. **dlib** stays on BSL-1.0, because the non-commercial 68-point
   landmark model is a manual, optional download. **habitat** stays on MIT, because its CC
