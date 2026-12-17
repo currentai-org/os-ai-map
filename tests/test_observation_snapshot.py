@@ -10,6 +10,7 @@ a version bump.
 
 import datetime
 import hashlib
+import subprocess
 
 import pytest
 
@@ -303,3 +304,95 @@ def test_reproduces_the_baseline_digests():
 def test_baseline_digest_ignores_read_order():
     rows = rows_from_parquet()
     assert observation_content_digest(rows[::-1]) == BASELINE_CONTENT_DIGEST
+
+
+# --- the ledger is history: a record a release carried is never dropped ------------
+
+
+def _ledger_at(ref: str) -> dict | None:
+    """The ledger's snapshots as committed at `ref`, or None where the file did not exist yet."""
+    import yaml
+
+    rel = osnap.SNAPSHOT_LEDGER.relative_to(osnap.ROOT).as_posix()
+    shown = subprocess.run(["git", "-C", str(osnap.ROOT), "show", f"{ref}:{rel}"],
+                           capture_output=True, text=True)
+    if shown.returncode != 0:
+        return None
+    return (yaml.safe_load(shown.stdout) or {}).get("snapshots") or {}
+
+
+def _ledger_losses(before: dict, after: dict) -> list[str]:
+    """What `before` recorded that `after` no longer does.
+
+    A snapshot keeps its content fields exactly (the id is a hash of them), every run it records,
+    and every product it records an agreement for. The agreement's value may be replaced, because
+    `record_snapshot` lets a later run that dated the same product over the same observations
+    rewrite its own entry; the product's line may not go.
+    """
+    losses = []
+    for snapshot_id, was in before.items():
+        now = after.get(snapshot_id)
+        if now is None:
+            losses.append(f"snapshot {snapshot_id} was dropped")
+            continue
+        for key, value in was.items():
+            if key not in osnap._LEDGER_MUTABLE and now.get(key) != value:
+                losses.append(f"snapshot {snapshot_id}: {key} changed from {value!r} to {now.get(key)!r}")
+        runs_now = now.get("source_runs") or {}
+        for run_id, run in (was.get("source_runs") or {}).items():
+            if runs_now.get(run_id) != run:
+                losses.append(f"snapshot {snapshot_id}: the record of run {run_id} was dropped or changed")
+        agreed_now = now.get("agreements") or {}
+        for slug in was.get("agreements") or {}:
+            if slug not in agreed_now:
+                losses.append(f"snapshot {snapshot_id}: the agreement for {slug} was dropped")
+    return losses
+
+
+def test_ledger_losses_names_each_kind_of_loss():
+    was = {"s1": {"observed_from": "2026-11-13", "recorded_at": "2026-11-16",
+                  "source_runs": {"r1": {"trigger_type": "SCHEDULED"}},
+                  "agreements": {"widget": {"measured_level": 3}}},
+           "s2": {"observed_from": "2026-11-20"}}
+    assert _ledger_losses(was, was) == []
+    # A later write may move `recorded_at`, add runs and agreements, and replace an agreement.
+    grown = {"s1": {"observed_from": "2026-11-13", "recorded_at": "2026-11-23",
+                    "source_runs": {"r1": {"trigger_type": "SCHEDULED"}, "r2": {}},
+                    "agreements": {"widget": {"measured_level": 4}, "gadget": {}}},
+             "s2": {"observed_from": "2026-11-20"}, "s3": {}}
+    assert _ledger_losses(was, grown) == []
+    shrunk = {"s1": {"observed_from": "2026-11-14", "source_runs": {}, "agreements": {}}}
+    assert _ledger_losses(was, shrunk) == [
+        "snapshot s1: observed_from changed from '2026-11-13' to '2026-11-14'",
+        "snapshot s1: the record of run r1 was dropped or changed",
+        "snapshot s1: the agreement for widget was dropped",
+        "snapshot s2 was dropped",
+    ]
+
+
+def test_the_ledger_keeps_every_record_a_release_carried():
+    """Lost historical evidence blocks a release (`docs/architecture/data-architecture.md`, AD-5).
+
+    The ledger is the only offline record of when the observations behind a derived adoption date
+    were taken and which scheduled run measured them, and it is the record an earned adoption date
+    leaves behind once a person re-bands the axis and the score drops the date. So it only grows.
+    Compared against every release tag that carried it, so a release can never ship without a
+    record an earlier release published, and against the merge base with `origin/main`, so a pull
+    request that drops one fails before it lands rather than at the next release.
+    """
+    from build.export_hf import release_tags
+
+    now = osnap.load_ledger()
+    refs = [f"v{version}" for version, _sha in release_tags()]
+    merge_base = subprocess.run(["git", "-C", str(osnap.ROOT), "merge-base", "HEAD", "origin/main"],
+                                capture_output=True, text=True)
+    if merge_base.returncode == 0:
+        refs.append(merge_base.stdout.strip())
+    compared = {ref: _ledger_at(ref) for ref in refs}
+    compared = {ref: ledger for ref, ledger in compared.items() if ledger is not None}
+    assert compared, (
+        "no release tag or merge base carries the ledger to compare against; this checkout has no "
+        "tags (`git fetch --tags origin`) or no history (`git fetch --unshallow`)")
+    losses = [f"{ref}: {loss}" for ref, ledger in compared.items()
+              for loss in _ledger_losses(ledger, now)]
+    assert not losses, "records the ledger no longer carries:\n" + "\n".join(losses)
