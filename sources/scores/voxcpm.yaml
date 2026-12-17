@@ -67,42 +67,46 @@ adoption:
     http_status: 200
     content_sha256: d7c7e2465871d95a8c8d07abc77027bffe32e003f6331123266f264367162354
 capability:
-  score: 3
+  score: 2
   basis: benchmark
-  basis_detail: self-reported Seed-TTS-eval WER and speaker similarity
+  basis_detail: self-reported MiniMax-Multilingual-24 and Seed-TTS-eval WER and speaker similarity
   value: 2B parameters, 30 languages, 48 kHz output, voice design and controllable voice cloning. On the
     README's 24-language MiniMax test its per-language rows average about 6.8 WER and 82.3 speaker similarity,
-    against 11.0 and 65.5 for ElevenLabs.
+    against 11.0 and 65.5 for ElevenLabs Multilingual v2, but its WER is the lower in only 10 of the 24
+    languages; without Thai, Vietnamese and Cantonese, where ElevenLabs' WER is above 50, it averages 5.6
+    against 3.0.
   confidence: low
-  note: A multilingual open model with voice design as well as cloning. Listeners have not rated it, but
-    on a shared 24-language test set it beats ElevenLabs Multilingual v2, which they place mid-table in
-    the Artificial Analysis arena, on average intelligibility and speaker similarity, so it sits with that
-    voice, below ElevenLabs' current models.
-  relative_to: elevenlabs-tts
-  relation: two_below
+  note: Listeners have not rated VoxCPM. On a shared 24-language test it clones voices more closely than
+    ElevenLabs Multilingual v2, which they place mid-table, but its lower average error rate comes from
+    three languages where ElevenLabs fails outright, and in most of the others its speech is transcribed
+    less accurately. With the evidence split, it sits level with Kokoro.
+  relative_to: kokoro
+  relation: at
   comparison:
-    last_attested: '2026-12-16'
+    last_attested: '2026-12-17'
     sources:
     - url: https://artificialanalysis.ai/text-to-speech/leaderboard
-      shows: Row 2 is "Eleven v4 Turbo" at an Elo of 1345, "95% interval 1331 to 1359"; row 56 is ElevenLabs'
-        "Multilingual v2" at 1090, "95% interval 1080 to 1100". "There are 20 open weights models out of
-        110 total."
-      accessed: '2026-12-16'
+      shows: Row 71 is "Kokoro 82M v1.0" at an Elo of 1060, "95% interval 1050 to 1070"; the board has no
+        VoxCPM row. "There are 20 open weights models out of 110 total."
+      accessed: '2026-12-17'
       http_status: 200
-      content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
-  last_verified: '2026-12-16'
+      content_sha256: 26d6da4b2fd31a15f0828cdd39fc7ca65bb9717005a4b91708cfda9d7cc5b5bf
+  last_verified: '2026-12-17'
   sources:
   - url: https://huggingface.co/openbmb/VoxCPM2/raw/main/README.md
     shows: '"**VoxCPM2** is a tokenizer-free, diffusion autoregressive Text-to-Speech model — **2B parameters**,
       **30 languages**, **48kHz** audio output".'
-    accessed: '2026-12-16'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: feb850b390aa5051b81cbdc73b048361273552f003dd386b4da9c39ec9b6f055
   - url: https://raw.githubusercontent.com/OpenBMB/VoxCPM/HEAD/README.md
     shows: 'README "### MiniMax-Multilingual-Test": "Minimax-MLS-test WER(⬇) Results" and "Minimax-MLS-test
       SIM(⬆) Results" tables with columns Minimax, ElevenLabs, Qwen3-TTS, FishAudio S2 and VoxCPM2 over
-      24 languages, e.g. "| Thai       | 2.701     | 73.936     |".'
-    accessed: '2026-12-16'
+      24 languages, among them "| Thai       | 2.701     | 73.936     |", "| Vietnamese | **0.88**  | 73.415     |"
+      and "| Cantonese  | 34.111    | 51.513     |"; in the Seed-TTS-eval table, "| Qwen3-TTS         |
+      1.7B       | ✅           | 1.23    | 71.7   |" and "| **VoxCPM2**       | 2B         | ✅           |
+      1.84    | 75.3   |".'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 823003ba8b67b44610ec5029bf5231b18c5cd299f0210d7936a34fc2791a76ac
   - url: https://arxiv.org/html/2505.07916
@@ -110,12 +114,12 @@ capability:
       with ElevenLabs Multilingual v2 per language, with the figures the VoxCPM README repeats (Thai WER
       2.701 and 73.936): "We assessed the performance of MiniMax-Speech against the ElevenLabs Multilingual
       v2 model in multilingual synthesis."'
-    accessed: '2026-12-16'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 86127d033a8f4182a0c0aa87ebdd290dfb62a1d31cc56f30e853de665281c6eb
   - url: https://artificialanalysis.ai/text-to-speech/leaderboard
-    shows: The board has no VoxCPM row; row 56 is ElevenLabs' "Multilingual v2", "95% interval 1080 to 1100".
-      "There are 20 open weights models out of 110 total."
-    accessed: '2026-12-16'
+    shows: The board has no VoxCPM row; row 56 is ElevenLabs' "Multilingual v2" at an Elo of 1091, "95%
+      interval 1081 to 1101". "There are 20 open weights models out of 110 total."
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006
+    content_sha256: 26d6da4b2fd31a15f0828cdd39fc7ca65bb9717005a4b91708cfda9d7cc5b5bf
