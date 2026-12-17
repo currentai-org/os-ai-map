@@ -92,17 +92,20 @@ scoring_recipe:
     elasticsearch, and pinecone, whose own documentation runs hosted embedding and reranking models
     inside the query path, where Milvus's model utilities run in the client.
 
-    Three bands rest on a benchmark rather than on the matrix - milvus, qdrant and pinecone, which
-    arrived from agent_tools_protocols carrying measurements. Their `basis` stays `benchmark`,
-    because a measurement is the stronger instrument, and their notes place them on the rungs this
-    matrix defines so the bands stay comparable inside the category. The measurements are not the
-    same instrument, and `basis_detail` says which is which rather than naming one harness for all
-    three: milvus and qdrant are both listed in ANN-Benchmarks, which publishes recall-versus-QPS
-    plots and no ranking table, so it corroborates inclusion while the headline numbers come from
-    each vendor's own harness - VDB Bench for milvus, qdrant.tech/benchmarks for qdrant. Pinecone is
-    a closed service and is NOT in ANN-Benchmarks; its band rests on vendor-reported production and
-    load-test figures carried by trade press, which is why its confidence is medium and why the
-    absence of an independent submission is recorded as a finding in its note.
+    milvus, qdrant and pinecone are placed on these rungs like every other product here, so their
+    `basis` is `feature_matrix`. They arrived from agent_tools_protocols labeled `benchmark` and
+    kept that label on the reasoning that a measurement is the stronger instrument, until
+    2026-12-17, when the basis was ruled to name the instrument that set the band rather than the
+    strongest evidence cited. The rungs set all three: milvus sits one below vespa because no model
+    runs in its serving path, qdrant sits at milvus on the same reading, and pinecone reaches 5 on
+    hosted embedding and reranking models in its query path, not on its load test. The
+    measurements stay in their sources as context, and they are not one instrument: milvus and
+    qdrant are both listed in ANN-Benchmarks, which publishes recall-versus-QPS plots and no
+    ranking table, so it corroborates inclusion while the headline numbers come from each vendor's
+    own harness - VDB Bench for milvus, qdrant.tech/benchmarks for qdrant. Pinecone is a closed
+    service and is NOT in ANN-Benchmarks; its production and load-test figures are vendor-reported
+    and carried by trade press, which is why its confidence is medium and why the absence of an
+    independent submission is recorded as a finding in its note.
 comments: >-
   Columbia infrastructure category. Includes AI-oriented distributed storage, vector and hybrid
   retrieval, feature stores, versioned data layers, and storage formats where storage is the product

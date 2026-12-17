@@ -92,6 +92,11 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   with a `basis_detail` that says why. Mistral Studio's capability axis is held pending a fresh
   source review. No score moved
   ([#1251](https://github.com/currentai-org/os-ai-map/pull/1251)).
+- Seven capability records now name the instrument that set their band rather than the strongest
+  evidence they cite: `milvus`, `qdrant` and `pinecone` are `feature_matrix`, placed on the storage
+  rungs, and `datatrove`, `dclm`, `nemo-curator` and `dolma-toolkit` are `training_value`, judged
+  through the models trained on the corpora they built. No score moved
+  ([#1248](https://github.com/currentai-org/os-ai-map/pull/1248)).
 - Capability `basis` now names the instrument that set the band, not the strongest evidence
   cited, and `benchmark` means an empirical result measured on a workload, whoever reported it:
   a vendor's own published benchmark qualifies, a spec-sheet figure does not, and independence is
