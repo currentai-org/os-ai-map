@@ -25,23 +25,23 @@ openness:
     repository);weights:open(model.safetensors on Hugging Face, ungated);data:closed(the training corpus is neither
     published nor named in the card);code:partial(the SDK, serving recipes and a LLaMA-Factory fine-tuning guide;
     no training pipeline)
-  last_verified: '2026-10-27'
+  last_verified: '2026-12-18'
   sources:
   - url: https://huggingface.co/api/models/zai-org/GLM-OCR
-    shows: '"gated":false; cardData "license":"mit"; model.safetensors in the file list; no dataset declared.'
-    accessed: '2026-10-27'
+    shows: 'Hub API record: gated false, cardData license "mit", model.safetensors in the file list, no dataset declared.'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: fc399cb3f46638af1fdecceecc2bd8b3c29c21ff52b0379d2ebe20c4e3893200
+    content_sha256: 89e175db47f4ccc20a21323448742d65df3a73b8a394d72f9396811423f827ee
     establishes:
     - weights
     - license
     - data
   - url: https://github.com/zai-org/GLM-OCR
-    shows: 'Repository page for zai-org/GLM-OCR: "Apache-2.0 license", public, with the SDK, examples and apps;
-      the news list links a "GLM-OCR Fine-tuning Guide" based on LLaMA-Factory.'
-    accessed: '2026-10-27'
+    shows: 'Repository page for zai-org/GLM-OCR: "Apache-2.0 license", public, with the SDK, examples and
+      apps; the news list links a "GLM-OCR Fine-tuning Guide" based on LLaMA-Factory.'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: bb3ff5a6a21c388aa05126435174ed951d3a57da5c8ffb62e62fb9fe5c4b48fc
+    content_sha256: 8804c32a0268f946109f2470c0254dc2b93202684d68d527a487eeb3260fc94e
     establishes:
     - license
     - code
@@ -72,28 +72,28 @@ capability:
     JSON template in the prompt, such as the fields of an ID card, run on the model directly rather than through the SDK
     and not validated against the template; layout analysis through the SDK
   confidence: medium
-  note: 'GLM-OCR does more than keep a page''s structure: given a JSON template written into the prompt, it returns
-    the fields the caller names, which places it with docling at the top of the category. The two get there differently.
-    GLM-OCR''s extraction runs on the model directly, since its SDK handles document parsing only, and nothing checks
-    the output against the template, while docling takes a Pydantic model and returns data validated against it.'
+  note: Given a JSON template written into the prompt, GLM-OCR returns the fields the caller names, which
+    places it level with Docling rather than only keeping a page's structure. Its extraction runs on the
+    model directly, since the SDK handles document parsing only, and nothing checks the output against the
+    template, while Docling validates the answer against a JSON Schema or Pydantic model.
   relative_to: docling
   relation: at
   comparison:
-    last_attested: '2026-10-27'
+    last_attested: '2026-12-18'
     sources:
     - url: https://docling-project.github.io/docling/_generated/examples/extraction/
-      shows: The Information extraction example states "Docling provides the capability of extracting information,
-        i.e. structured data, from unstructured documents." and that the user supplies a template "either as a dictionary
-        or as a Pydantic model, and Docling will return" the extracted data.
-      accessed: '2026-10-27'
+      shows: 'The Information extraction example: "Docling extracts selected structured fields from a source
+        using an explicit" ExtractionSpec, in which "json_schema is the validation contract", and "The following
+        specs demonstrate a native template, an explicit JSON Schema, and Pydantic-derived schemas".'
+      accessed: '2026-12-18'
       http_status: 200
-      content_sha256: ee85b861199b865302e3fc106a6b3b178809bdbac9b9040cce3dda3b08b3bcb1
-  last_verified: '2026-10-27'
+      content_sha256: 74bb8ad24d33f5d9d07af59769b1994afaa719e9b8d6edd1aeffbd87568595b6
+  last_verified: '2026-12-18'
   sources:
   - url: https://huggingface.co/zai-org/GLM-OCR/raw/main/README.md
     shows: '"Information Extraction – extract structured information from documents. Prompts must follow a strict
       JSON schema" with an ID-card example; "Document Parsing" prompts for text, math and table recognition; the SDK "integrates PP-DocLayoutV3 and provides a complete ... pipeline for document
       parsing, including layout analysis and structured output generation".'
-    accessed: '2026-10-27'
+    accessed: '2026-12-18'
     http_status: 200
     content_sha256: 172334449c3df98650bc9a42781c254c64c9d466b440e2ca8ce31f99829212b2
