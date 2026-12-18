@@ -236,14 +236,15 @@ def test_rows_of_another_kind_are_left(tmp_path):
     assert _apply(root, [redate], _http({}))["proposals"] == []
 
 
-def test_the_summary_lists_rows_and_flags_the_category_and_the_fixture(tmp_path):
+def test_the_summary_lists_rows_and_flags_the_category_and_says_failures_are_real(tmp_path):
     root = _corpus(tmp_path)
     report = _apply(root, [_proposal({"github": "s/tool"}), _proposal({"github": "a/forked"})],
                     _http({"/repos/s/tool": _github("s/tool"),
                            "/repos/a/forked": _github("a/forked", fork=True)}))
     body = proposals.summary_markdown(report)
     assert "| orchestration_agents | tool | software | s (new, `type: unknown`) | github `s/tool` |" in body
-    assert "R-2026-11-21-c" in body and "ADR-004 item 3" in body
+    assert "R-2026-11-21-c" in body and "Every CI failure on this pull request is real" in body
+    assert "by design" not in body
     assert "rejected        new-candidate:a/forked" in body
     assert "untrusted" in body and "an orchestration framework" in body
 

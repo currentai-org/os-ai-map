@@ -81,8 +81,8 @@ an unreviewed path to `main` for a score change.
 workflow token:
 
 - `.github/workflows/regenerate.yml`, after every merge that touches its inputs, commits
-  `build/notebook_data.json`, `notebooks/ai-stack-map.py`, `README.md`,
-  `tests/goldens/corpus.json` and `tests/fixtures/identity_edges_pass.json`.
+  `build/notebook_data.json`, `notebooks/ai-stack-map.py`, `README.md` and
+  `tests/goldens/corpus.json`.
 - `.github/workflows/long-tail-sync.yml` commits `sources/snapshots/long_tail.json`.
 
 The pull-request and status-check rules refuse both pushes unless the actor they push as bypasses

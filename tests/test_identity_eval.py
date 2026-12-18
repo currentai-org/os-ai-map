@@ -69,6 +69,7 @@ from build.identity_eval import (
     org_pair_recoverable,
     print_table,
     replay,
+    load_edges_from_file,
     tail_membership_rows,
     validate_columns,
     write_coverage_baseline,
@@ -758,63 +759,73 @@ def test_a_fold_pair_spanning_head_and_tail_is_recorded_as_head(monkeypatch):
 PASS_FIXTURE = ROOT / "tests" / "fixtures" / "identity_edges_pass.json"
 
 
-def test_the_pass_fixture_tail_rows_match_the_corpus():
-    """The committed pass fixture carries the corpus's own tail declarations, and
-    `membership_non_scoring`'s floor is judged against them -- 27 truth items, so one stale row
-    is a ~3.7% precision swing and the CI failure names the relation rather than the fixture.
-    This test fails first, and names the fix.
-    """
-    fixture = json.loads(PASS_FIXTURE.read_text())
-    stored = [row for row in fixture["membership"] if row.get("product_tier") == "tail"]
-    assert stored == tail_membership_rows(REAL_TRUTH.route_kinds), (
-        "tests/fixtures/identity_edges_pass.json's tail membership rows no longer match "
-        "sources/registry/*.yaml. Regenerate with: uv run python -m build.identity_eval "
-        "--write-fixture tests/fixtures/identity_edges_pass.json"
+def test_the_pass_fixture_derives_its_tail_rows_and_stores_none():
+    """The pass fixture's tail membership block is a pure function of sources/registry/*.yaml, so
+    it is derived at load rather than committed. Committed, it went stale on every pull request
+    that added a tail row, and two pull requests that both regenerated it conflicted on it.
+    `membership_non_scoring`'s floor is still judged against exactly these rows."""
+    stored = json.loads(PASS_FIXTURE.read_text())
+    assert stored[identity_eval_module.DERIVE_TAIL_KEY] is True
+    assert not [row for row in stored["membership"] if row.get("product_tier") == "tail"], (
+        "tests/fixtures/identity_edges_pass.json stores tail membership rows; remove them, the "
+        "registry supplies them at load (derive_tail_membership)"
     )
+    loaded = load_edges_from_file(PASS_FIXTURE)
+    tail = [row for row in loaded["membership"] if row.get("product_tier") == "tail"]
+    assert tail == tail_membership_rows(REAL_TRUTH.route_kinds)
+    assert identity_eval_module.DERIVE_TAIL_KEY not in loaded  # not mistaken for a relation
 
 
-def test_write_fixture_leaves_head_rows_and_other_relations_alone(tmp_path):
-    """Regeneration replaces the tail block only: a hand-written head row keeps its wording, and
-    every other relation is untouched, so a regeneration diff shows the corpus change only."""
+def test_deriving_keeps_head_rows_and_other_relations_as_written(tmp_path):
+    """Derivation appends the tail block only: a hand-written head row keeps its place and
+    wording, and every other relation is read as written."""
     path = tmp_path / "edges.json"
     path.write_text(json.dumps({
+        identity_eval_module.DERIVE_TAIL_KEY: True,
         "membership": [
             {"artifact_kind": "arxiv", "artifact_id": "1803.05457", "product_tier": "head",
              "product_slug": "ai2-arc", "confidence": 1.0, "method": ["declared"],
              "penalties": [], "scoring_bearing": True},
-            {"artifact_kind": "homepage", "artifact_id": "stale.example.com",
-             "product_tier": "tail", "product_slug": "gone", "confidence": 0.95,
-             "method": ["declared"], "penalties": [], "scoring_bearing": False},
         ],
         "org": [{"candidate_key": "github:a/b", "candidate_tier": "head", "org_slug": "acme",
                  "confidence": 0.85, "method": ["org_handle"], "penalties": []}],
     }))
-    removed, written = identity_eval_module.write_fixture(path, REAL_TRUTH.route_kinds)
-    doc = json.loads(path.read_text())
-    assert (removed, written) == (1, len(tail_membership_rows(REAL_TRUTH.route_kinds)))
+    doc = load_edges_from_file(path)
     assert doc["membership"][0]["product_slug"] == "ai2-arc"
-    assert not any(row["artifact_id"] == "stale.example.com" for row in doc["membership"])
+    assert doc["membership"][1:] == tail_membership_rows(REAL_TRUTH.route_kinds)
     assert len(doc["org"]) == 1
 
 
-def test_write_fixture_is_idempotent(tmp_path):
+def test_a_file_without_the_key_is_read_as_written(tmp_path):
     path = tmp_path / "edges.json"
-    path.write_text(PASS_FIXTURE.read_text())
-    identity_eval_module.write_fixture(path, REAL_TRUTH.route_kinds)
-    once = path.read_text()
-    identity_eval_module.write_fixture(path, REAL_TRUTH.route_kinds)
-    assert path.read_text() == once
-    assert once == PASS_FIXTURE.read_text()  # and the committed fixture is already regenerated
+    rows = [{"artifact_kind": "homepage", "artifact_id": "stale.example.com", "product_tier": "tail",
+             "product_slug": "gone", "confidence": 0.95, "method": ["declared"], "penalties": [],
+             "scoring_bearing": False}]
+    path.write_text(json.dumps({"membership": rows}))
+    assert load_edges_from_file(path) == {"membership": rows}
 
 
-def test_main_write_fixture_rewrites_and_scores_nothing(tmp_path, capsys):
+def test_a_file_that_stores_and_derives_tail_rows_is_refused(tmp_path, capsys):
+    """Storing the block and deriving it are two answers to one question; the loader refuses
+    rather than silently picking one, and the CLI reports it as a failure, not a traceback."""
     path = tmp_path / "edges.json"
-    path.write_text(json.dumps({"membership": []}))
-    assert main(["--write-fixture", str(path)]) == 0
-    out = capsys.readouterr().out
-    assert "sources/registry" in out
-    assert "relation" not in out  # no table -- this mode scores nothing
-    assert json.loads(path.read_text())["membership"]
+    path.write_text(json.dumps({
+        identity_eval_module.DERIVE_TAIL_KEY: True,
+        "membership": [{"artifact_kind": "homepage", "artifact_id": "x.example.com",
+                        "product_tier": "tail", "product_slug": "x", "confidence": 0.95,
+                        "method": ["declared"], "penalties": [], "scoring_bearing": False}],
+    }))
+    with pytest.raises(ValueError, match="also stores 1 tail membership row"):
+        load_edges_from_file(path)
+    assert main(["--edges", str(path)]) == 2
+    assert "[FAIL]" in capsys.readouterr().out
+
+
+def test_the_derive_key_takes_a_boolean_only(tmp_path):
+    path = tmp_path / "edges.json"
+    path.write_text(json.dumps({identity_eval_module.DERIVE_TAIL_KEY: "yes", "membership": []}))
+    with pytest.raises(ValueError, match="must be true or false"):
+        load_edges_from_file(path)
 
 
 def test_a_stale_fixture_tail_row_fails_the_floor_with_the_publish_lag_note(tmp_path, capsys):
@@ -844,7 +855,7 @@ def test_a_stale_fixture_tail_row_fails_the_floor_with_the_publish_lag_note(tmp_
     out = capsys.readouterr().out
     assert "membership_non_scoring: precision" in out
     assert "publish" in out
-    assert "--write-fixture" in out
+    assert "derive_tail_membership" in out
 
 
 def test_head_and_tail_counts_appear_in_the_table(capsys):
