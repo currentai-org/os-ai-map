@@ -1,0 +1,139 @@
+product: odysseus
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: AGPL-3.0
+      detail: OSI
+    source:
+      value: public
+      detail: odysseus-dev/odysseus
+    core-gated:
+      value: ungated
+      detail: no ee, enterprise, commercial or proprietary path in the full dev tree, and the project's own landing
+        page says it is open source and free with no sales team
+  confidence: high
+  note: Odysseus is published under AGPL-3.0, an OSI license with no added terms, and the whole application builds
+    and runs from the public repository. Nothing is held back for a paid edition; the project describes itself as
+    free, with no sales team.
+  last_verified: '2026-12-15'
+  raw: license:AGPL-3.0(OSI);source:public(odysseus-dev/odysseus);core-gated:ungated(no ee, enterprise, commercial
+    or proprietary path in the full dev tree, and the project's own landing page says it is open source and free
+    with no sales team)
+  sources:
+  - url: https://raw.githubusercontent.com/odysseus-dev/odysseus/dev/LICENSE
+    shows: 'LICENSE body, read in full: the stock "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+      text through "END OF TERMS AND CONDITIONS", followed only by the standard "How to Apply These Terms to Your
+      New Programs" appendix. No appended condition, exception or commercial term. The same digest is served from
+      the main branch.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/odysseus-dev/odysseus/dev/README.md
+    shows: 'README on the default dev branch: the Quick Start builds the product from this repository with "git
+      clone https://github.com/odysseus-dev/odysseus.git" and "docker compose up -d --build", and the License section
+      reads "AGPL-3.0-or-later -- see [LICENSE](LICENSE) and [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)."'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 7ca26163a1f0b3a5a8a3ba111c598942cf4d62596871d6bfbad2f22b9fe554b9
+    establishes:
+    - source
+  - url: https://api.github.com/repos/odysseus-dev/odysseus/git/trees/dev?recursive=1
+    shows: 'Recursive tree of the dev branch, "truncated": false, 3,891 entries. No path segment named ee, enterprise,
+      commercial, proprietary, premium or pro; the only license files are LICENSE and the third-party notices under
+      licenses/.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 8fcc8e82844aa984c41e117a7868197e69486a7dbc3af027337bbc944288f9c9
+    establishes:
+    - core-gated
+  - url: https://odysseus-dev.github.io/odysseus/
+    shows: The project landing page, linked as the repository homepage, closes, under the heading "Odysseus is yours.",
+      with "It's open source and free. No sales team, no demo request, no Trojan horse." and describes no paid tier,
+      hosted edition or license key.
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: ef16dc232a8108546cfe57d5e5a3ce93d49eb9a55ef173a7451f7e5bb36d4798
+    establishes:
+    - core-gated
+adoption:
+  level: 3
+  reach: '>10K stars'
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 96,445 GitHub stargazers on odysseus-dev/odysseus, the product's only declared artifact
+  note: Odysseus ships as a container image on the GitHub Container Registry, which publishes no pull count, and
+    the npm and PyPI packages named odysseus are unrelated projects, so GitHub stars are the only adoption signal.
+    A star marks attention rather than use, and much of this count arrived within months of the repository's creation
+    in May 2026.
+  sources:
+  - url: https://api.github.com/repos/odysseus-dev/odysseus
+    shows: 'Repo metadata for odysseus-dev/odysseus: "stargazers_count": 96445, "forks_count": 2107, "subscribers_count":
+      500, "open_issues_count": 1641, "archived": false, "fork": false, "created_at": "2026-05-31T14:05:51Z", "pushed_at":
+      "2026-12-15T15:00:33Z".'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: e3326629e7775d5c12abd11c79c0811cad39ad6c634aea0cd4f29e07c97732d7
+  - url: https://raw.githubusercontent.com/odysseus-dev/odysseus/dev/README.md
+    shows: 'README: "The compose files pull the official multi-arch image `ghcr.io/odysseus-dev/odysseus` (published
+      by CI on every push to `main` and `dev`)". The install path is the GHCR image or a clone of the repository,
+      not a registry package.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 7ca26163a1f0b3a5a8a3ba111c598942cf4d62596871d6bfbad2f22b9fe554b9
+capability:
+  score: 4
+  basis: feature_matrix
+  value: chat with local or API models (Ollama, vLLM, llama.cpp and other OpenAI-compatible endpoints); agents with
+    built-in shell, file, web and memory tools plus any MCP server; self-written skills; multi-step deep research
+    with cited reports; blind side-by-side model comparison; document editor with AI edits; IMAP/SMTP email assistant;
+    notes, tasks, scheduled agent tasks and CalDAV calendar; Cookbook for hardware-aware model download and serving;
+    multi-user instance with an admin account, per-user privileges and 2FA
+  confidence: medium
+  note: Odysseus combines multi-provider and local chat, tool-using agents with MCP, deep research and scheduled
+    agent tasks in one self-hosted multi-user server, the personal-workspace shape Khoj represents, and adds email,
+    documents and local model serving around it. It has no single sign-on, LDAP or SAML login, which keeps it a
+    step below LibreChat.
+  relative_to: khoj
+  relation: at
+  comparison:
+    last_attested: '2026-12-15'
+    sources:
+    - url: https://raw.githubusercontent.com/khoj-ai/khoj/master/README.md
+      shows: The Khoj README still lists "Chat with any local or online LLM", "Get answers from the internet and
+        your docs", "Create agents with custom knowledge, persona, chat model and tools to take on any role", "Automate
+        away repetitive research. Get personal newsletters and smart notifications delivered to your inbox." and
+        "Khoj is open-source, self-hostable. Always." Local and online models, agents with tools, web research and
+        scheduled jobs in one self-hosted personal server is the surface this comparison turns on, and Odysseus
+        matches it.
+      accessed: '2026-12-15'
+      http_status: 200
+      content_sha256: f43b29f1ad9d5792d4a2b1d46454c26249212c5f93e59923adc718463a3ac1ba
+  last_verified: '2026-12-15'
+  sources:
+  - url: https://raw.githubusercontent.com/odysseus-dev/odysseus/dev/README.md
+    shows: 'Features list: "**Chat + Agents** — local/API models, tools, MCP, files, shell, skills, and memory.",
+      "**Cookbook** — hardware-aware model recommendations, downloads, and serving.", "**Deep Research** — multi-step
+      web research with source reading and report generation.", "**Compare** — blind side-by-side model testing
+      and synthesis.", "**Email** — IMAP/SMTP inbox with triage, tags, summaries, reminders, and reply drafts."
+      and "**Notes, Tasks + Calendar** — reminders, todos, scheduled agent tasks, and CalDAV sync."'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 7ca26163a1f0b3a5a8a3ba111c598942cf4d62596871d6bfbad2f22b9fe554b9
+  - url: https://raw.githubusercontent.com/odysseus-dev/odysseus/dev/website/setup.md
+    shows: 'Setup guide: "On first setup, Odysseus creates an admin account", it connects to "existing Ollama, vLLM,
+      and other OpenAI-compatible endpoints", and the security notes say admin-only routes cover "MCP management,
+      API tokens, webhooks, model/cookbook serving" while "Other features are controlled by per-user privileges".'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 9012a3a3002ddaafa3982386bf72c247cb6f115d19dcd99d4a454357becde738
+  - url: https://odysseus-dev.github.io/odysseus/
+    shows: 'Landing page features: "Built-in tools (bash, files, web, memory) plus any MCP server you connect.",
+      "Hardware-aware model recommendations and one-click serving across 270+ catalogued models." and "The assistant
+      writes, refines, and reuses its own skills".'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: ef16dc232a8108546cfe57d5e5a3ce93d49eb9a55ef173a7451f7e5bb36d4798
