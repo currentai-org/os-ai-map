@@ -173685,17 +173685,24 @@
           "capability": {
             "score": 5,
             "basis": "feature_matrix",
-            "value": "an Agent API documented as \"web-grounded answers with built-in citations in one call\", alongside a Search API returning \"raw, ranked web search results with advanced filtering\", both sold under the Perplexity API",
+            "value": "an Agent API documented as \"web-grounded answers with citations\", alongside a Search API returning \"ranked web results as JSON with extracted page text\" with \"No generated answer\", both sold under the Perplexity API",
             "confidence": "medium",
             "note": "Perplexity's Agent API composes a cited answer directly, and the same platform exposes raw ranked results too, combining discovery with a synthesized response. That marks the frontier of the category; other composed-answer products are compared against Perplexity or against Grounding with Bing Search.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.perplexity.ai/getting-started/overview",
-                "shows": "The Available APIs list: \"Agent API - Get web-grounded answers with built-in citations in one call\" and \"Search API - Get raw, ranked web search results with advanced filtering and real-time data\", both under the Perplexity API.",
-                "accessed": "2026-09-17",
+                "shows": "The Available APIs list: Agent API, \"Get web-grounded answers with citations. Use frontier or open-weight models with tools for search, page retrieval, code execution, and more.\"; Search API, \"Get ranked web results as JSON with extracted page text, for your own model or agent to read. No generated answer, billed per request.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "973d372127f63242bca54832828b157c940f96340b7514bfd496b4b9f7ee35a3"
+                "content_sha256": "8bcc234de5201953005788e0dab73b6d6ee40231447d269545618b125871cbe7"
+              },
+              {
+                "url": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview.md",
+                "shows": "\"Sonar Chat Completions support ended on September 27, 2026. Synchronous and streaming requests keep working: they are being reformulated as Agent API requests\"; the Agent API is described as \"a major upgrade of Sonar Chat Completions\".",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "0d69d139473c27a675e7eaab62a2efc02b9ff1c02a84d16eb22010f125b92395"
               }
             ]
           },
@@ -173705,7 +173712,7 @@
           "maturity": 4.4,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-17",
             "basis": "partial",
             "unconfirmed_axes": [
               "adoption",
@@ -173833,14 +173840,14 @@
             "relative_to": "perplexity-sonar-api",
             "relation": "at",
             "note": "Linkup's `/search` endpoint returns a cited natural-language answer when the caller sets `outputType` to `sourcedAnswer`, at $0.006 against $0.005 for raw results, rather than through a separate product. Brave, Parallel Search API and Kagi offer the same answer capability only through a separate, pricier plan, leaving Linkup and Perplexity as the only two that sell it as a parameter of one endpoint.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.linkup.so/pages/documentation/endpoints/search/overview",
-                "shows": "\"Given a natural-language query, the /search route returns ranked sources, optionally bundled with a cited natural-language answer or with structured output matching a JSON schema.\" The outputType table: searchResults \"Array of {name, url, content}\"; sourcedAnswer \"Search results plus a natural-language answer with inline citations\"; structured. Pricing on the same page: $0.005 for searchResults against $0.006 for sourcedAnswer.",
-                "accessed": "2026-09-17",
+                "shows": "\"Given a natural-language query, the /search route returns ranked sources, optionally bundled with a cited natural-language answer or with structured output matching a JSON schema.\" The outputType table: searchResults \"Array of {name, url, content}\"; sourcedAnswer \"Search results plus a natural-language answer with inline citations\"; structured. Pricing on the same page: $0.005 per call for searchResults against $0.006 for sourcedAnswer at the flash, fast and standard depths, and $0.05 against $0.055 at deep.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "5ff9d110bbf6e81692b055ffccfb9242307471fabf32033f563e5567a8b3c4b3"
+                "content_sha256": "599cf86d4dcf3b98d64511da0fc4ce759f131b42045a4091eba0c7ec41647bcf"
               }
             ]
           },
@@ -173850,9 +173857,9 @@
           "maturity": 3.8,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Scored as the search service rather than its client libraries."
         },
@@ -173926,14 +173933,14 @@
             "banded_quantity": "the Microsoft Foundry Agent Service surface the tool ships in, not a count of grounding calls",
             "confidence": "medium",
             "note": "Grounding with Bing Search is a first-party Microsoft Foundry Agent Service tool, one of several ways to reach the live web there, and Microsoft publishes no call-volume figure for it. Google's grounding tool is the default web path across the Gemini app, AI Studio and Vertex AI, and OpenAI's is the default in the Responses API; Bing's tool is one option rather than a platform default.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/web-overview",
-                "shows": "The vendor's own documentation for the tool, establishing that it is a first-party feature of the platform surface the record names as the countable surface and that no usage figure is published for it.",
-                "accessed": "2026-09-17",
+                "shows": "The vendor's overview of the web tools on the current agents API: \"both Web Search and Grounding with Bing Search are GA options on the new agents API\", and \"Use of Grounding with Bing Search and Grounding with Bing Custom Search incurs costs\". No call-volume or usage figure is published for the tool.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "be3111c95bfa57b2b447a1f72de5855dc42ab62f708d23f1be4a8c6835d9dc1e"
+                "content_sha256": "a3fe9a7b483ec276bb79388d80f55f46fa547be0eaf30eabc4764d13d9179c72"
               }
             ]
           },
@@ -173945,21 +173952,21 @@
             "relative_to": "perplexity-sonar-api",
             "relation": "at",
             "note": "Grounding with Bing Search returns only an answer with citations: Microsoft's documentation states directly that developers and end users never receive the tool's raw output. Nothing about search or retrieval is available beyond that answer, which puts it level with Perplexity's Sonar API on what a developer gets back.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/agents/how-to/tools-classic/bing-grounding",
-                "shows": "\"Developers and end users don't have access to raw content returned from Grounding with Bing Search. The model response, however, includes citations with links to the websites used to generate the response, and a link to the Bing query used for the search.\" Restated as a limitation: \"Grounding with Bing Search tool does NOT return the tool output to developers and end users.\" Also carries the deprecation notice for agents (classic), retiring 2027-03-31.",
-                "accessed": "2026-09-16",
+                "shows": "\"Developers and end users don't have access to raw content returned from Grounding with Bing Search. The model response, however, includes citations with links to the websites used to generate the response, and a link to the Bing query used for the search.\" Restated as a limitation: \"Grounding with Bing Search tool does NOT return the tool output to developers and end users.\" Also carries the notice that agents (classic) \"are now deprecated and will be retired on March 31, 2027\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "622e9496a91dc5a56c5976ad742447a55a599606bd7327ccf12b4427ce8e8e3d"
+                "content_sha256": "669139937cdba2b5d560bd9aa4d51c9dc54f576e269df33da43fbf739e7a741c"
               },
               {
                 "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/web-search",
-                "shows": "The current tool page: \"the model can return up-to-date answers with inline citations\". Establishes that the answer-with-citations contract is the current product's as well as the classic one's.",
-                "accessed": "2026-09-17",
+                "shows": "The current tool page: \"The agent can return answers with inline citations\", and \"When you add web search to a toolbox, it still uses Grounding with Bing Search\". Establishes that the answer-with-citations contract is the current product's as well as the classic one's.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "36a550ad846160220986492bf08ea43de08221dee52f3f0560d52a4df087abf7"
+                "content_sha256": "ca71221879df18ca6cddf41b9aebe517b68176bfd34eeb53bdd8172a14ff42f0"
               }
             ]
           },
@@ -173969,9 +173976,9 @@
           "maturity": 4.4,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Product identity needs care here and the seeded URL made it worse. `/azure/ai-foundry/agents/how-to/tools/bing-grounding` 200s but redirects to a page marked (classic), for agents that are deprecated and retire on 2027-03-31 - a naive liveness check passes while landing on a deprecation notice. The grounding SERVICE is not retiring: on the current agents API it is one of three siblings, alongside a Web Search tool that needs no Bing resource of your own and a preview Bing Custom Search. The platform was renamed from Azure AI Foundry to Microsoft Foundry."
         },
@@ -174045,14 +174052,14 @@
             "banded_quantity": "the OpenAI Responses API surface the tool is enabled on, not a count of web-search tool calls",
             "confidence": "medium",
             "note": "OpenAI Web Search is a built-in tool of the Responses API, OpenAI's main developer surface, enabled per request and the default way a call on that surface reaches the live web. No usage count is published for the tool, and this record reads only that surface, not ChatGPT, which is a separate product.",
-            "last_verified": "2026-09-16",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://platform.openai.com/docs/guides/tools-web-search",
-                "shows": "The vendor's own documentation for the tool, establishing that it is a first-party feature of the platform surface the record names as the countable surface and that no usage figure is published for it.",
-                "accessed": "2026-09-16",
+                "shows": "The web search tool guide: \"To enable this, use the web search tool in the Responses API\", a built-in tool enabled per request. No usage figure for the tool is published.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "130367f984a95f73b98546ceb780ca5fe496723138499b3092840d9b6a4498a0"
+                "content_sha256": "c1f20787d35136e74cf3555964727426feff7f5253f50ae3aef0e6aca7bc3d4c"
               }
             ]
           },
@@ -174064,14 +174071,14 @@
             "relative_to": "azure-grounding-bing",
             "relation": "at",
             "note": "OpenAI Web Search returns the model's composed answer with citations to the sources it retrieved, rather than a list of results for the caller to read, the same shape as Azure's Grounding with Bing Search. That puts the two tools level with each other.",
-            "last_verified": "2026-09-16",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://platform.openai.com/docs/guides/tools-web-search",
-                "shows": "The web search tool guide: the tool searches the web during a model call and the response carries citations to the pages used.",
-                "accessed": "2026-09-16",
+                "shows": "\"Web search allows models to access up-to-date information from the internet and provide answers with sourced citations.\"; \"By default, the model’s response will include inline citations for URLs found in the web search results.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "130367f984a95f73b98546ceb780ca5fe496723138499b3092840d9b6a4498a0"
+                "content_sha256": "c1f20787d35136e74cf3555964727426feff7f5253f50ae3aef0e6aca7bc3d4c"
               }
             ]
           },
@@ -174081,9 +174088,9 @@
           "maturity": 5.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-16",
+            "date": "2026-12-13",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "A tool inside an API rather than a standalone search endpoint, billed per tool call. The documented URL moved: platform.openai.com/docs/guides/tools-web-search now redirects to developers.openai.com."
         },
@@ -174100,14 +174107,14 @@
             "components": "license:Proprietary(API-only);source:closed(no self-hostable core; only thin client SDKs are public);managed:cloud SaaS with API keys, credits, rate limits",
             "confidence": "high",
             "note": "Tavily is sold only as a hosted API, and its terms grant customers no right to the source code behind the service. Only the client libraries are public, under the MIT license, so nothing that runs the search can be self-hosted.",
-            "last_verified": "2026-09-28",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.tavily.com/",
-                "shows": "The documentation home is organized around a hosted API (\"Get an API key\", \"Learn how Tavily API credits work.\", \"Understand Tavily’s rate limits and policies.\"). Searched the body for self-host, on-prem, open source, GitHub and download: none, so no self-hostable build or source is documented.",
-                "accessed": "2026-09-28",
+                "shows": "The documentation home is organized around a hosted API (\"Get an API key\", \"Credits & Pricing\", \"Rate Limits\", \"Platform Terms of Use\"). Searched the body for self-host, on-prem, open source and download: none, so no self-hostable build or source is documented.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ebe011d2c3092d0f4602c85038c181270e4b62d1ceccc3d37f07444d5ac36c5b",
+                "content_sha256": "9ef67e480175a8afbf97e6824bf8770ced4d1e22e0430abfab58b3b6ade3e307",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -174116,9 +174123,9 @@
               {
                 "url": "https://www.tavily.com/terms",
                 "shows": "any right to obtain possession of any source code, data or other technical material related to the Services",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "a4e6f34077111102514be7bd42e7eab9ca31d2732624bb30afb329de928d3625",
+                "content_sha256": "c429dc3aac33436bfc29bef5ff0787966e47ee4a4bf342e9924414930dd98ad5",
                 "establishes": [
                   "license",
                   "source"
@@ -174127,7 +174134,7 @@
               {
                 "url": "https://raw.githubusercontent.com/tavily-ai/tavily-python/master/LICENSE",
                 "shows": "MIT License",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "5487dae77c2e475439bd62828b6c5e4896e79f3f7bcc1dbec10efc59fc8bb77f"
               }
@@ -174197,21 +174204,21 @@
             "value": "`POST /search` with `include_raw_content` for the page text behind each result and `include_answer` for a generated answer over them, plus extract, crawl, map and research endpoints on the same API",
             "confidence": "medium",
             "note": "Tavily's search call can return the page text behind each result directly, through include_raw_content, and include_answer returns a composed answer in the same response. But nothing in that response attributes the answer to the sources beside it, so the answer arrives without citations, which puts it level with Firecrawl.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.tavily.com/documentation/api-reference/endpoint/search",
-                "shows": "The Tavily Search endpoint reference. The documented request body carries `include_answer` and `include_raw_content` alongside `max_results`, `topic`, `time_range` and the domain filters.",
-                "accessed": "2026-09-17",
+                "shows": "The Tavily Search endpoint reference: `include_answer`, \"Include an LLM-generated answer to the provided query\", and `include_raw_content`, \"Include the cleaned and parsed HTML content of each search result\", alongside `max_results`, `topic`, `time_range` and the domain filters.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "8435da3f5c2390da73e25516bf21498ca29bdf9764b1f017200284612ca81703"
+                "content_sha256": "2ce88e4d8f2e20dd8ca06162a1f797548c0240d3262a7c1b05fba8d7f4413c51"
               },
               {
                 "url": "https://docs.tavily.com/documentation/best-practices/best-practices-search",
-                "shows": "Tavily's search best-practices guide: search depths, chunking and `chunks_per_source`, describing what comes back per source. No citation contract is documented for the `answer` field.",
-                "accessed": "2026-09-17",
+                "shows": "Tavily's search best-practices guide: \"Both depths return chunks, and chunks_per_source controls how many come back per source\". No citation contract is documented for the `answer` field.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "15acdeb2bad831fe1379e29295251b40b2bc0e729ca1ee80c881765274ede8e3"
+                "content_sha256": "79a178d82f2619b4bbefb27eb83fef66d5b0ec1132bd7f2af3d946587855bb68"
               }
             ],
             "relative_to": "firecrawl",
@@ -174223,9 +174230,9 @@
           "maturity": 4.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -174241,14 +174248,14 @@
             "components": "license:Proprietary(API-only);source:closed(neural search models + index proprietary; only client SDKs public);managed:cloud SaaS with API keys, usage-based pricing",
             "confidence": "high",
             "note": "Exa is sold only as a hosted API, and the search models and index behind it are not published in any form. Only the client libraries are public, under the MIT license, so nothing that runs the search can be self-hosted.",
-            "last_verified": "2026-10-27",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://exa.ai/about",
-                "shows": "The about page describes a hosted search product reached through \"Pricing\", \"Contact sales\" and \"Sign up\" (\"We power search for Cursor, Cognition, HubSpot, OpenRouter, Monday.com and over 400,000 developers.\"). Searched the body for self-host, on-prem, open source, license and download: none, so no source or self-hostable build is offered.",
-                "accessed": "2026-10-27",
+                "shows": "The about page describes a hosted search product reached through \"Pricing\", \"Contact sales\" and \"Sign up\" (\"We power search for Cursor, Cognition, HubSpot, OpenRouter, Monday.com and over 1,000,000 developers.\"). Searched the body for self-host, on-prem, open source, license and download: none, so no source or self-hostable build is offered.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "4bffdea6b828ac3e6c9a7c76d746acfa2fce462ac524346400c2a32e598cc60d",
+                "content_sha256": "6008654af4fb7ea6ad3cf1f39097a139e84075cdc814f6d955b23525ca1bbc68",
                 "establishes": [
                   "license",
                   "source"
@@ -174257,7 +174264,7 @@
               {
                 "url": "https://raw.githubusercontent.com/exa-labs/exa-py/master/LICENSE",
                 "shows": "The MIT License (MIT)",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "975311f367d9ce9bf7ac812c442b3c38ffa3992d8c0467db256b6ced5126e834"
               }
@@ -174298,19 +174305,20 @@
             ]
           },
           "adoption": {
-            "level": 3,
-            "reach": "100K-1M",
-            "signal_type": "usage_volume",
-            "confidence": "high",
-            "note": "Exa's own about page names the customers it serves, including Cursor, Cognition, HubSpot, OpenRouter and Monday.com, and states its developer count directly. No independently published request, query or revenue figure exists, so that vendor-stated count is what the reach here reflects.",
-            "last_verified": "2026-10-08",
+            "level": 4,
+            "reach": "broad",
+            "signal_type": "reported_traction",
+            "confidence": "medium",
+            "banded_quantity": "Exa's cumulative vendor-stated developer total (over 1,000,000, December 2026), not an active count",
+            "note": "Exa's own about page names the customers it serves, including Cursor, Cognition, HubSpot, OpenRouter and Monday.com, and gives a running total of developers. That total counts everyone who has ever signed up rather than current use, and Exa publishes no request, query or revenue figure, so the reading here is that vendor claim.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://exa.ai/about",
-                "shows": "\"search for Cursor, Cognition, HubSpot, OpenRouter, Monday.com and over 400,000 developers\". No request, query or revenue figure is published.",
-                "accessed": "2026-10-08",
+                "shows": "\"search for Cursor, Cognition, HubSpot, OpenRouter, Monday.com and over 1,000,000 developers\"; the stats block reads \"1,000,000+ developers\". No request, query or revenue figure is published.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "9913ed1f538398d0a4e92df4e1f382fc71b6651aafadf3f5bccf9654f5561e43"
+                "content_sha256": "6008654af4fb7ea6ad3cf1f39097a139e84075cdc814f6d955b23525ca1bbc68"
               }
             ]
           },
@@ -174320,35 +174328,34 @@
             "value": "`POST /search` with a `contents` block returning text, highlights or a schema-shaped summary per result, plus Contents, Answer, Agent, Monitors and Websets endpoints in one API reference",
             "confidence": "medium",
             "note": "Exa's `/search` endpoint returns page text, highlights or a schema-shaped summary through its `contents` block, combining discovery and content extraction in one call, level with Firecrawl. Its Answer endpoint does compose a cited response, but it is priced and documented separately from Search ($5 against $7 per 1,000 requests), the same separation as Parallel's Responses API and Brave's Answers.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.exa.ai/reference/search",
-                "shows": "The Exa API reference: Search, Contents, Agent, Monitors, Answer, Websets and Batch under one navigation. The `/search` request body carries a `contents` object with `text`, `highlights` and a `summary` with a JSON schema.",
-                "accessed": "2026-09-17",
+                "shows": "The Exa API reference: Search, Contents, Agent, Monitors, Answer, Batch and Websets under one navigation. The `/search` request body carries a `contents` object with `text`, `highlights` and a `summary` with a JSON schema.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "87465b58db69d9886d3eef1afe86687f8c1f324dd3531be154c42a7946bf2bac"
+                "content_sha256": "374713ec533c2cc2c3514a33af50d44936f20a81492961166c8ed01fbb09a00e"
               },
               {
                 "url": "https://exa.ai/pricing",
-                "shows": "Exa's endpoint price table, which is what settles the product boundary: Search $7, Deep Search $12, Deep-Reasoning Search $15, Contents $1 per 1,000 pages, Monitors $15, Answer $5 - each endpoint priced separately per 1,000 requests.",
-                "accessed": "2026-09-17",
+                "shows": "Exa's endpoint price table, which is what settles the product boundary, per 1,000 requests with up to 10 results: Lite Search $4, Auto Search $7, Deep Search $12, Monitors $2, Answer $5, and Contents $1 per 1,000 pages - each endpoint priced separately.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "e6a185201c8232923a151b87a09b5198685fc2588d16ae2aa5142fa297a28c13"
+                "content_sha256": "87d20075a579fe7cf56bcbf66def8007df22b861001e3e10b3cbc3644f7d4742"
               }
             ],
             "relative_to": "firecrawl",
             "relation": "at"
           },
-          "overall_score": 3.4,
+          "overall_score": 4.0,
           "overall_basis": "adoption_and_capability",
-          "tier": null,
-          "maturity": 3.4,
+          "tier": "strong",
+          "maturity": 4.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-10-27"
+            "date": "2026-12-17",
+            "basis": "verified"
           }
         },
         {
@@ -174361,15 +174368,15 @@
           "openness": {
             "score": 4,
             "class": "open_core",
-            "components": "license:AGPL-3.0(OSI, self-host core);source:public;managed-cloud:firecrawl.dev with 'additional features' beyond OSS = open-core split;core-gated:gated(Fire-engine is closed and its source is in no public repo - the tree ships only a client at apps/api/src/scraper/scrapeURL/engines/fire-engine and .env.example calls FIRE_ENGINE_BETA_URL the fire engine closed beta. Screenshots and page actions are unavailable in the self-hosted stack because both require Fire-engine)",
+            "components": "license:AGPL-3.0(OSI, self-host core);source:public;managed-cloud:firecrawl.dev, where Agent, Browser and Alexandria features run that the self-hosted stack does not include;core-gated:gated(Fire-engine is closed and not in the public repo - the self-hosting guide says to run and configure it separately because it is not included. Screenshots and page actions are unavailable in the self-hosted stack because both require Fire-engine)",
             "confidence": "high",
-            "note": "Firecrawl's AGPL-3.0 core is open, but Fire-engine, its own scraping engine, is not available in any public repository. The source tree includes only a client that connects to a separately provided endpoint, and the self-hosting guide says that screenshots, page actions, agents, browser features and specialty formats require either Fire-engine or Firecrawl Cloud. In other words, part of the product itself is withheld from the published source. That is what makes Firecrawl open core; the managed cloud's additional features would not be enough on their own.",
-            "last_verified": "2026-09-28",
+            "note": "Firecrawl's AGPL-3.0 core is open, but Fire-engine, its own scraping engine, is not in the public repository, and the self-hosting guide says it must be run and configured separately. Screenshots and page actions require it, and agents, browser features and specialty formats need Firecrawl Cloud, so part of the product itself is withheld from the published source. That is what makes Firecrawl open core; the managed cloud's additional features would not be enough on their own.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/firecrawl/firecrawl/main/LICENSE",
                 "shows": "GNU AFFERO GENERAL PUBLIC LICENSE",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "9b4649365c4f29d8f41301f4cda1e5bd9da51cf1bbb19ab9d568ff57d56e3b33",
                 "establishes": [
@@ -174378,47 +174385,47 @@
               },
               {
                 "url": "https://www.firecrawl.dev/pricing",
-                "shows": "Hobby: $19/month billed monthly, or $16/month billed annually",
-                "accessed": "2026-09-28",
+                "shows": "Entry plan \"Hobby: $19/month billed monthly, or $16/month billed annually, for 5,000 credits per month\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "cb3e3f61deb62e2b574d058940c8d545984d179e4212948f1f459a6358245329"
+                "content_sha256": "a39a208a8da93e617d4cbf297f37c792041efc91b06b139b53e9de30361a2c6a"
               },
               {
                 "url": "https://raw.githubusercontent.com/firecrawl/firecrawl/main/apps/api/.env.example",
-                "shows": "# set if you'd like to use the fire engine closed beta",
-                "accessed": "2026-09-28",
+                "shows": "The example server configuration lists Playwright, LLM provider, self-hosted SearXNG search, proxy and webhook settings, and no Fire-engine setting.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "e0bed43309c002fa6b46aafa8283b170e7bc203a87c23853d9a352eead680a8c",
+                "content_sha256": "607ed289bfeb3da9565ee1b8125a53845ca19d60289b0d0f56e8cf60f3d1ed37",
                 "establishes": [
                   "core-gated"
                 ]
               },
               {
-                "url": "https://api.github.com/repos/firecrawl/firecrawl/contents/apps/api/src/scraper/scrapeURL/engines/fire-engine",
-                "shows": "The whole of Fire-engine in the public repo: branding-script, brandingScript.ts, checkStatus.ts, delete.ts, index.ts, scrape.ts. A request/poll/delete client against a remote base URL. The engine it calls is not in this repository or any other public one.",
-                "accessed": "2026-08-12",
+                "url": "https://api.github.com/repos/firecrawl/firecrawl/contents/apps/api/src/scraper/scrapeURL/engines",
+                "shows": "The scraping engines in the public repository: document, fetch, pdf, playwright, utils and wikipedia, plus index files. There is no fire-engine directory; the client that used to sit here has been removed, and Fire-engine itself is not in the repository.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "651608abd6922ca3a67637b3f1bcb9529543ef52a74fd465fe3759f0b68b5444",
+                "content_sha256": "1e46cb61b614b389fde797acab501b7444bf7529419e704cd237bcfe7fba94d9",
                 "establishes": [
                   "core-gated"
                 ]
               },
               {
                 "url": "https://docs.firecrawl.dev/contributing/self-host",
-                "shows": "Not available in the default stack. Fetch and Playwright both report no support; both require Fire-engine.",
-                "accessed": "2026-09-28",
+                "shows": "\"Fire-engine or its advanced anti-bot behavior Run and configure that service separately; it is not included.\" \"Screenshots or page actions Not available in the default stack. Fetch and Playwright both report no support; both require Fire-engine.\" \"Agent, Browser, interact, feedback, or specialized product, menu, audio, and video formats Use Firecrawl Cloud\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "2437c4c3ad445a0961fb349e91adb7c96a5d02941ec6da57179058fe8b6772ef",
+                "content_sha256": "5f731e7272c7db4d88bb2413588f09017b7efdcec1d0942329fe4f06532b0478",
                 "establishes": [
                   "core-gated"
                 ]
               },
               {
                 "url": "https://api.github.com/repos/firecrawl/firecrawl",
-                "shows": "Repo metadata: license spdx_id AGPL-3.0, default branch main, 165,882 stars, not archived. One license across the tree - the carve-out is not a directory under other terms but an engine that is absent from it.",
-                "accessed": "2026-08-12",
+                "shows": "Repo metadata: license spdx_id AGPL-3.0, default branch main, 221,401 stars, not archived.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "9018a61ffa5df4cad738490beac65d1ba8cd6396a35864d08b93e6821d9a8250",
+                "content_sha256": "3428ecb8f7def24327adecfe7c6c868d97d9529b9d97ae72e37fc620440347f6",
                 "establishes": [
                   "license",
                   "source"
@@ -174426,23 +174433,13 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/firecrawl/firecrawl/main/README.md",
-                "shows": "Firecrawl is open source under the AGPL-3.0 license. The cloud version at [firecrawl.dev](https://firecrawl.dev) includes additional features:",
-                "accessed": "2026-09-28",
+                "shows": "\"This repo holds the code for Firecrawl Local and the self-hosted server\"; \"This project is primarily licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). The SDKs and some UI components are licensed under the MIT License.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "a5c4aa0d637d739818486995f789bde3103e8b1e658c481f064c0020e9579543",
+                "content_sha256": "dc2606a6655029ebfa907f9c04b464f0895a9b9af3306837725bb2c42f1c604a",
                 "establishes": [
                   "source",
                   "license"
-                ]
-              },
-              {
-                "url": "https://raw.githubusercontent.com/firecrawl/firecrawl/main/apps/api/src/scraper/scrapeURL/engines/fire-engine/scrape.ts",
-                "shows": "config.FIRE_ENGINE_BETA_URL ?? \"<mock-fire-engine-url>\";",
-                "accessed": "2026-09-28",
-                "http_status": 200,
-                "content_sha256": "1e7b548edb94a8ca65f2c1c7ab36aa7575d460fe0810e297da657c633a2cbdeb",
-                "establishes": [
-                  "core-gated"
                 ]
               }
             ],
@@ -174473,7 +174470,7 @@
                 "parts": [
                   {
                     "value": "gated",
-                    "detail": "Fire-engine is closed and its source is in no public repo - the tree ships only a client at apps/api/src/scraper/scrapeURL/engines/fire-engine and .env.example calls FIRE_ENGINE_BETA_URL the fire engine closed beta. Screenshots and page actions are unavailable in the self-hosted stack because both require Fire-engine"
+                    "detail": "Fire-engine is closed and not in the public repo - the self-hosting guide says to run and configure it separately because it is not included. Screenshots and page actions are unavailable in the self-hosted stack because both require Fire-engine"
                   }
                 ]
               },
@@ -174482,7 +174479,7 @@
                 "context": true,
                 "parts": [
                   {
-                    "value": "firecrawl.dev with 'additional features' beyond OSS = open-core split"
+                    "value": "firecrawl.dev, where Agent, Browser and Alexandria features run that the self-hosted stack does not include"
                   }
                 ]
               }
@@ -174510,15 +174507,22 @@
             "basis": "feature_matrix",
             "value": "`POST /v2/search`, documented as \"Search and optionally scrape search results\", alongside scrape, batch scrape, crawl, map and browser-session endpoints on the same API",
             "confidence": "medium",
-            "note": "Firecrawl's search endpoint finds and returns content in a single call: its own documentation describes it as searching and optionally scraping the results. It does not compose an answer from what it returns, so retrieval stops at handing back the raw content.",
-            "last_verified": "2026-12-15",
+            "note": "Firecrawl's search endpoint finds and returns content in a single call: its own documentation describes it as searching and optionally scraping the results. Neither it nor the Agent endpoint, which gathers structured data for a prompt, composes a cited answer, so retrieval stops at handing back content.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.firecrawl.dev/api-reference/endpoint/search",
-                "shows": "The Firecrawl Search endpoint: \"Search and optionally scrape search results\", `POST https://api.firecrawl.dev/v2/search` with query, limit, sources, categories and domain filters. The same reference lists Scrape, Batch Scrape, Crawl, Map and Interact endpoints.",
-                "accessed": "2026-12-15",
+                "shows": "The Firecrawl Search endpoint: \"Search and optionally scrape search results\", POST https://api.firecrawl.dev/v2/search with query, limit, sources, categories and domain filters. The same reference lists Scrape, Batch Scrape, Crawl, Map, Parse, Interact and Agent endpoints.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "aa79fd239acb5281f8da15ad88a1723ac4e7c1053fb40f1b2489ad7165879124"
+                "content_sha256": "e25b7bc76c86308a920792a7a54df80762ecb40796f7cfc51a62ba0c20229ca8"
+              },
+              {
+                "url": "https://docs.firecrawl.dev/features/agent.md",
+                "shows": "\"Agent replaces the legacy /extract endpoint\"; \"The only required parameter is prompt. Simply describe what data you want to extract. For structured output, provide a JSON schema.\" Searched the page for citation and cite: none, so the agent returns gathered data rather than a cited answer.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "11eba77f29087acb65ffa63643a1c05a4ced2153463b8c82ee08d86a40998ddd"
               }
             ]
           },
@@ -174528,9 +174532,9 @@
           "maturity": 3.4,
           "mature": false,
           "freshness": {
-            "date": "2026-09-28",
+            "date": "2026-12-13",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -174612,13 +174616,13 @@
             "sources": [
               {
                 "url": "https://api-dashboard.search.brave.com/documentation/pricing",
-                "shows": "The vendor's own pricing and product documentation, carrying rates and limits and no request, customer or developer count - which is why no level is recorded.",
-                "accessed": "2026-09-17",
+                "shows": "The pricing page lists the Search plan at \"$ 5.00 per 1,000 requests\" and Answers at \"$ 4.00 per 1,000 queries\", with credits and capacity, and no request, customer or developer count - which is why no level is recorded.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "9b130f9639ab2aefe7449df88b7cacdeb8f6cb1cd6ff0cf612563a0c6a9e22dc"
+                "content_sha256": "90846fe8e97eda254fe97104199ab58d634f7d778c6e07743bcc8cf01ad0ca81"
               }
             ],
-            "last_verified": "2026-09-17"
+            "last_verified": "2026-12-17"
           },
           "capability": {
             "score": 4,
@@ -174628,21 +174632,21 @@
             "relative_to": "firecrawl",
             "relation": "at",
             "note": "Brave's Search plan bundles LLM Context, which returns extracted page chunks and source metadata, with Web Search under the same $5-per-1,000-request price, giving one product both discovery and page content. That puts it level with Firecrawl, which sells the same combination; composing a cited answer instead requires the separate Answers plan, priced on its own.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://api-dashboard.search.brave.com/documentation/services/llm-context",
-                "shows": "\"Traditional Web Search returns titles and short snippets for a results page. LLM Context returns extracted page chunks and source metadata in a shape and length that satisfies the needs of an LLM without need for further scraping.\" Feature bullet: \"Pre-Extracted Content - Get actual page content (text, tables, code) ready for LLM consumption - no scraping needed.\"",
-                "accessed": "2026-09-17",
+                "shows": "\"Traditional Web Search returns titles and short snippets for a results page. LLM Context returns extracted page chunks and source metadata in a shape and length that satisfies the needs of an LLM without need for further scraping.\" Feature bullet: \"Pre-Extracted Content Get actual page content (text, tables, code) ready for LLM consumption—no scraping needed\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "774496eb19ec82ecd855659141f91355b673e2b7e0f151517ee753c433fe75a3"
+                "content_sha256": "e898e4026a295d6f79f6575f37ea3ce9be193c298be249552c98e36f3f763330"
               },
               {
                 "url": "https://api-dashboard.search.brave.com/documentation/services/answers",
-                "shows": "The Answers endpoint - \"AI-generated answers backed by verifiable sources\" - and the sentence that fences it off from this product: \"Access to the API is available through the Answers plan. Activate the Answers plan to unlock these capabilities.\" Establishes that answer composition is not part of the Search plan being scored here.",
-                "accessed": "2026-09-17",
+                "shows": "The Answers endpoint - \"Answers API for AI-generated answers backed by real-time web search and verifiable sources\" - and the sentence that fences it off from this product: \"Access to the API is available through the Answers plan. Activate the Answers plan to unlock these capabilities.\" Establishes that answer composition is not part of the Search plan being scored here.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "debca65f20f6da50fdf794580ea935a253b1fd585dfdac9b30b212ff527d85a0"
+                "content_sha256": "7468b5b5b550e9cc7969a58cea25fad2077fafcc72abfbe26dc24f94351b75a2"
               }
             ]
           },
@@ -174652,9 +174656,9 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "The documentation serves two path prefixes and the nav's own links use the one the obvious URL does not: `/app/documentation/web-search/get-started` is live, while `/app/documentation/pricing` 404s and `/documentation/pricing` is 200. Brave's AI Answers endpoint is NOT part of this product - it is a separately activated plan at its own price - which is why this reading sits where it does. Worth recording for anyone using this data: the API terms forbid using search results to \"create, evaluate, train, re-train, fine-tune, benchmark or otherwise improve artificial intelligence models\"."
         },
@@ -174730,13 +174734,13 @@
             "sources": [
               {
                 "url": "https://kagi.com/api/pricing",
-                "shows": "The vendor's own pricing and product documentation, carrying rates and limits and no request, customer or developer count - which is why no level is recorded.",
-                "accessed": "2026-09-17",
+                "shows": "The API pricing page: Search \"$12 /1k requests\", Extract \"$4 /1k pages\" and an Enterprise quote, with no request, customer or developer count - which is why no level is recorded.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "04e7916010baaafc5aee90d73dfae0719e71572e1d63141a13242c396c472397"
+                "content_sha256": "a3107d0dcf1a5bc281159d8100457e62cece60bde0d21c5f2cc7d14e150debed"
               }
             ],
-            "last_verified": "2026-09-17"
+            "last_verified": "2026-12-17"
           },
           "capability": {
             "score": 4,
@@ -174746,14 +174750,14 @@
             "relative_to": "firecrawl",
             "relation": "at",
             "note": "Kagi's `/search` endpoint can run its `extract` option inline, replacing each result's snippet with the full page markdown, so one call returns both references and their content. That puts it level with Firecrawl, which sells the same find-plus-content combination; FastGPT, which composes a cited answer, is a separate product at its own price and is not part of what is scored here.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://kagi.com/api/docs/_spec/openapi.yaml",
                 "shows": "The v1 OpenAPI document. Two paths: `/search` \"Perform a web search\" returning searchResult objects of url, title and snippet, and `/extract` \"Extract page content as markdown from URLs\". The `/search` request's `extract` property: \"Configuration for extracting page content from search results. When provided, the API will fetch and extract the content from the specified number of result pages. The resulting page markdown will update the value of the snippet field on the respective result item.\"",
-                "accessed": "2026-09-17",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "6b438426481d385b6e29d027d4252fe516683e81acce336a2f8d0f04e3d63bdf"
+                "content_sha256": "0c8747f277767cb7402f3562bb8bf30f01a609223d67fe62a9744937cc35530b"
               }
             ]
           },
@@ -174763,9 +174767,9 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-13",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "The help page the vendor links is a stub that does not describe the interface; the machine-readable OpenAPI document at kagi.com/api/docs/_spec/openapi.yaml is what this record was read from, and the two official pages disagree with each other on both HTTP method and auth scheme for `/search`. FastGPT, Enrichment and the Universal Summarizer are separate v0 products at their own prices and are not scored here; the Summarizer is documented as not yet available in v1."
         },
@@ -174837,34 +174841,41 @@
             "reach": null,
             "signal_type": "unknown",
             "confidence": "low",
-            "note": "Parallel Web Systems publishes no adoption figure for the Search API specifically, and its `parallel-web` SDK download count cannot serve as a proxy because that one package wraps six separately sold APIs -- unlike SerpApi and Linkup, whose SDKs each cover a single product. The map leaves this product unscored rather than infer a Search-specific figure from a shared package.",
+            "note": "Parallel Web Systems publishes no adoption figure for the Search API specifically, and its `parallel-web` SDK download count cannot serve as a proxy because that one package wraps several separately sold APIs -- unlike SerpApi and Linkup, whose SDKs each cover a single product. The map leaves this product unscored rather than infer a Search-specific figure from a shared package.",
             "sources": [
               {
                 "url": "https://parallel.ai/ai/pricing",
-                "shows": "The vendor's own pricing and product documentation, carrying rates and limits and no request, customer or developer count - which is why no level is recorded.",
-                "accessed": "2026-09-17",
+                "shows": "The pricing page lists a starting price for each of seven APIs - the Search API \"From $1 per 1k requests\" - and carries no request, customer or developer count for the Search API, which is why no level is recorded.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "331b62be2018215a296c48ab214f75365a155393f113cf4eff2c9b6952a4343d"
+                "content_sha256": "d802c1b9c7746edd5e84411dbda3c301f478805bd1deea0333e8cb6f951f7f11"
               }
             ],
-            "last_verified": "2026-09-17"
+            "last_verified": "2026-12-17"
           },
           "capability": {
             "score": 4,
             "basis": "feature_matrix",
-            "value": "`POST /v1/search` takes an `objective` in natural language plus optional search queries and returns results of {url, title, publish_date, excerpts[]}, with excerpt size tunable through `excerpt_settings.max_chars_per_result`",
+            "value": "`POST /v1/search` takes a natural-language `objective` plus at least one keyword query in `search_queries` and returns results of {url, title, publish_date, excerpts[]}, the excerpts drawn from page text in Parallel's index",
             "confidence": "high",
             "relative_to": "firecrawl",
             "relation": "at",
-            "note": "Parallel's Search API returns ranked URLs with compressed excerpts of extracted page text rather than plain engine snippets, combining discovery and content in one call, level with Firecrawl. Composing a cited answer instead requires the separate, pricier Responses API ($0.01-$0.25 against Search's $0.001-$0.005), billed and reported as its own product.",
-            "last_verified": "2026-09-17",
+            "note": "Parallel's Search API returns ranked URLs with compressed excerpts of extracted page text rather than plain engine snippets, combining discovery and content in one call, level with Firecrawl. Composing a cited answer instead requires the separate, pricier Responses API (from $10 per 1,000 requests against Search's $1), billed and reported as its own product.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.parallel.ai/search/search-quickstart.md",
-                "shows": "\"The Search API takes a natural language objective and returns relevant excerpts optimized for LLMs, replacing multiple keyword searches with a single call for broad or complex queries.\" The documented response is a results array of {url, title, publish_date, excerpts}, the example excerpts carrying extracted page text.",
-                "accessed": "2026-09-17",
+                "shows": "\"The Search API takes a natural language objective and returns relevant excerpts optimized for LLMs, replacing multiple keyword searches with a single call for broad or complex queries.\" \"On /v1/search, search_queries is required (at least one short keyword query)\". The documented response is a results array of {url, title, publish_date, excerpts}, and \"By default, Search returns excerpts from Parallel's index.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "07aba1b616513b665d675f6c671dd5167b97f40072becdf662b57658f9628122"
+                "content_sha256": "b04a553b70fe083834d13ed0871a80d9fb458ca38f1b68134933b3d24d059178"
+              },
+              {
+                "url": "https://parallel.ai/ai/pricing",
+                "shows": "The API price table lists the Search API \"From $1 per 1k requests\" and the Responses API \"From $10 per 1k successful requests\" as separate APIs.",
+                "accessed": "2026-12-17",
+                "http_status": 200,
+                "content_sha256": "d802c1b9c7746edd5e84411dbda3c301f478805bd1deea0333e8cb6f951f7f11"
               }
             ]
           },
@@ -174874,9 +174885,9 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-13",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "The seeded documentation path was a beta URL that now 404s; the API is out of beta at `/v1/search` and the docs redirect to `/search/search-quickstart`."
         },
@@ -174952,13 +174963,13 @@
             "sources": [
               {
                 "url": "https://you.com/docs/administration/billing.md",
-                "shows": "The vendor's own pricing and product documentation, carrying rates and limits and no request, customer or developer count - which is why no level is recorded.",
-                "accessed": "2026-09-17",
+                "shows": "Billing page: the Web Search API at $5.00 per 1,000 calls of up to 100 results, live full-page extraction at $1.00 per 1,000 pages, and a worked example; no request, customer or developer count - which is why no level is recorded.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "cfeaa822600c1bb6e1b1bd69971601fbacd0c26593ef5211f23b75fbff5c03c5"
+                "content_sha256": "079433e9df15423346352d5f6889404666c75108859df232d7a84463deaff7e2"
               }
             ],
-            "last_verified": "2026-09-17"
+            "last_verified": "2026-12-17"
           },
           "capability": {
             "score": 4,
@@ -174968,14 +174979,14 @@
             "relative_to": "firecrawl",
             "relation": "at",
             "note": "You.com's Web Search endpoint accepts an extraction-mode parameter that swaps snippets for full page content on the same call, priced separately at $1 per 1,000 pages -- the same shape as Kagi's inline extract -- so one endpoint covers both discovery and content, level with Firecrawl. The Answer API composes a cited response but is a separate SKU at its own price.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://you.com/docs/guides/search.md",
-                "shows": "The extraction table: with no `extraction` parameter each result carries \"snippets - short, keyword-centered fragments\"; with `extraction_mode: \"full_page\"` it carries \"snippets, plus contents.markdown or contents.html carrying the whole page\"; with `extraction_mode: \"highlights\"` it carries \"contents.highlights - the passages that address your query\".",
-                "accessed": "2026-09-17",
+                "shows": "\"Raw POST /v1/search returns snippets when you omit extraction.\" The text-level table maps `extraction_mode` highlights to `contents.highlights` and full_page to `contents.markdown` or `contents.html`, the full page being \"Best for\" indexing or full-document analysis; full-page content \"is billed separately from the base Web Search API rate.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "850e9ac0e006c61c64f6d3a652fb8bc4d3f38c3bd24e764a8f0c0d1beb81d1b0"
+                "content_sha256": "726c1f2f019f1989421d2ca3ef119f10d9f063e5fdd4270f4d01ae05fc89e637"
               }
             ]
           },
@@ -174985,9 +174996,9 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "Scored as the Web Search API alone, which is what the slug names. You.com meters six separate APIs on one account - Web Search at $5 per 1,000 calls, full-page extraction as a $1 per 1,000 pages add-on, Contents, Answer, Research and Finance Research each at their own price - and the Answer API's cited answers belong to a different line item. The documentation HTML is a JavaScript shell; the `.md` variant of each page is what was read."
         },
@@ -175004,14 +175015,14 @@
             "components": "platform:proprietary(Apify-Cloud,Actor-store,managed);source:partial(Crawlee SDK published, the platform that runs Actors is not);oss-sdk:Crawlee(Apache-2.0,OSI, JS+Python);license:mixed(platform closed, SDK open)",
             "confidence": "high",
             "note": "Apify's platform and Actor store are proprietary hosted services, and the runtime that executes Actors is not published. Crawlee, its Apache-2.0 scraping library, has a public repository, but it is an adjacent library rather than the platform core, so the disclosure is partial rather than an open core with a few paid features withheld.",
-            "last_verified": "2026-09-28",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://apify.com",
-                "shows": "The homepage presents Apify as a hosted service (\"Apify is a marketplace of ready-to-run tools for AI\", \"Rely on Apify infra\", with \"Pricing\" and \"Contact sales\"), and \"Crawlee\" is the only project listed under \"We love open source\". Searched the body for self-host, on-prem, license and download: none, so no self-hosted platform or platform license is offered.",
-                "accessed": "2026-09-28",
+                "shows": "The homepage presents Apify as a hosted service (\"Marketplace of ready-to-run tools for AI\", \"Rely on Apify infra\", with \"Pricing\" and \"Contact sales\"), and under \"We love open source\" names \"Crawlee - our own web crawling and browser automation library\". Searched the body for self-host, on-prem and license: none, so no self-hosted platform or platform license is offered.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "661059a88387c5142aaf082797eaf511126319a2ac2c583a63ab10fd31eb9979",
+                "content_sha256": "ba6d56e9b8329a778e6924e95ea3a050634d4f14ca1e6e5a5539113d5a057b29",
                 "establishes": [
                   "source",
                   "license"
@@ -175020,7 +175031,7 @@
               {
                 "url": "https://raw.githubusercontent.com/apify/crawlee/master/LICENSE.md",
                 "shows": "Apache License\n                           Version 2.0, January 2004",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "37c9b417332af22e146d381766f284649483fb6ece17ca566584bf6adcf89135",
                 "establishes": [
@@ -175029,20 +175040,20 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/apify/crawlee/master/README.md",
-                "shows": "This project is licensed under the Apache License 2.0",
-                "accessed": "2026-09-28",
+                "shows": "\"This project is licensed under the Apache License 2.0 - see the LICENSE.md file for details.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "449883255ef29d4e4bfcf2149dc6bdfb5ebf2940e8e99bdfff9650c8936f07a0",
+                "content_sha256": "1d675fb081b3b317cf582eb60c0f7822fb0bcef94dc010654f47546cf557b3ab",
                 "establishes": [
                   "source"
                 ]
               },
               {
                 "url": "https://github.com/apify/crawlee",
-                "shows": "Crawlee repo - Apache-2.0 license badge and repo metadata spdxId Apache-2.0, \"Apache License 2.0\"; LICENSE.md at the root. The library only; it is not the Actor platform.",
-                "accessed": "2026-08-13",
+                "shows": "Crawlee repo page - \"Apache-2.0 license\" in the sidebar and LICENSE.md at the root. The library only; it is not the Actor platform.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ec88f295f5cacae7903e4e3d7884b7d33f1e709f2441d3a0dcfd44e2bf48e9e8",
+                "content_sha256": "fddc6f0ceafe19a3fff230e4537d00eb9a5119ea2a643660b01b4371f6b5f081",
                 "establishes": [
                   "license",
                   "source"
@@ -175098,21 +175109,21 @@
             "reach": "100K-1M",
             "signal_type": "usage_volume",
             "confidence": "medium",
-            "note": "Named enterprise users such as T-Mobile, Microsoft and Accenture run on the Apify platform, and the open-source Crawlee library draws heavy attention on GitHub. Apify publishes no account, run or API-call count for the platform itself, so adoption here is a judgment made across the platform and Crawlee together rather than one measured figure.",
+            "note": "Apify publishes no account, run or API-call count for the platform itself, and the open-source Crawlee library draws heavy attention on GitHub. Adoption here is a judgment made across the platform and Crawlee together rather than one measured figure.",
             "sources": [
               {
                 "url": "https://apify.com",
-                "shows": "\"Browse 59,817 Actors\" in the store; T-Mobile and Accenture among named enterprise users; a Discord invite link. NOT on the page: a Discord member count, an account count, a run count or an API-call figure.",
-                "accessed": "2026-08-13",
+                "shows": "The homepage: \"Browse 166,154 Actors\" in the store and a Discord invite link. NOT on the page: a Discord member count, an account count, a run count or an API-call figure.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "a8381edef66756b2b7e4d919e2b66baa313e00b95311d5cd85e015905977c21d"
+                "content_sha256": "ba6d56e9b8329a778e6924e95ea3a050634d4f14ca1e6e5a5539113d5a057b29"
               },
               {
                 "url": "https://github.com/apify/crawlee",
-                "shows": "25,373 stargazers on the OSS Crawlee library. Corroborating attention signal, not the basis.",
-                "accessed": "2026-08-13",
+                "shows": "stargazerCount 26,783 on the OSS Crawlee library. Corroborating attention signal, not the basis.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ec88f295f5cacae7903e4e3d7884b7d33f1e709f2441d3a0dcfd44e2bf48e9e8"
+                "content_sha256": "fddc6f0ceafe19a3fff230e4537d00eb9a5119ea2a643660b01b4371f6b5f081"
               }
             ]
           },
@@ -175122,21 +175133,21 @@
             "value": "a platform API that runs actors and returns their dataset items synchronously or asynchronously, with Apify's own first-party search and crawl actors on top of it",
             "confidence": "high",
             "note": "Apify's own first-party actors, such as Google Search Results Scraper, call the platform API directly and return organic search results and dataset items, putting search and retrieval on the platform itself rather than only in its marketplace -- third-party actors that the store merely hosts, built by other developers, do not count toward this. That puts Apify level with Firecrawl.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.apify.com/api/v2",
                 "shows": "The Apify API v2 reference: Run Actor, \"Run Actor synchronously and get dataset items\", Get list of runs, and the dataset endpoints. Establishes that the documented interface runs an actor and returns its structured output.",
-                "accessed": "2026-09-17",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "55305f8d4b7ec5ee86807d8e1ba32e22bd85c03007cf09d9515781d21b14adf1"
+                "content_sha256": "d29aa64b0f76a5a4c158daad710d6994316d2fd5af355e7722f36a35015bbef3"
               },
               {
                 "url": "https://apify.com/apify/google-search-scraper",
-                "shows": "Google Search Results Scraper, `apify/google-search-scraper`: \"Developer Apify. Maintained by Apify\", \"Scrape Google Search Engine Results Pages (SERPs)... extract organic and paid results, AI Mode, AI overviews, ads, queries, People Also Ask\", priced from $1.80 per 1,000 scraped search result pages, 17K monthly active users. Establishes a first-party query-driven search surface rather than a hosted third-party one.",
-                "accessed": "2026-09-17",
+                "shows": "Google Search Results Scraper, `apify/google-search-scraper`: \"Developer Apify Maintained by Apify\", \"Scrape Google Search Engine Results Pages (SERPs). Select the country or language and extract organic and paid results, AI Mode, AI overviews, ads, queries, People Also Ask\", priced from $1.80 per 1,000 scraped search result pages, 28K monthly active users. Establishes a first-party query-driven search surface rather than a hosted third-party one.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "ac3988428c44af646037e08c10ee91a5b044b184caf2363161755b35be4cc21a"
+                "content_sha256": "88a739c8927316ffd3ccb6d93874329e103d67480212102b3d0ea23ba1448c28"
               }
             ],
             "relative_to": "firecrawl",
@@ -175148,9 +175159,8 @@
           "maturity": 3.4,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-17",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-09-28",
             "unconfirmed_axes": [
               "adoption"
             ],
@@ -175270,14 +175280,14 @@
             "relation": "at",
             "confidence": "medium",
             "note": "Context7 resolves a library name to an id, then returns matching documentation and code examples for it: a find step followed by a content step, which puts it level with Jina Reader. Its corpus is documentation rather than the open web, but that affects what it covers, not what it does with a query.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/upstash/context7/master/README.md",
-                "shows": "The MCP tools: \"resolve-library-id: Resolves a general library name into a Context7-compatible library ID\" and the docs tool that \"Retrieves documentation for a library using a Context7-compatible library ID\". The CLI mirrors both.",
-                "accessed": "2026-09-17",
+                "shows": "The MCP tools: \"resolve-library-id: Resolves a general library name into a Context7-compatible library ID\" and \"query-docs: Retrieves documentation for a library using a Context7-compatible library ID\". The CLI mirrors the second as ctx7 docs.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "c513b9ec9c006a85c63d6ad0c9fe49af3eaa517f8e59b66de0af6029ccafda13"
+                "content_sha256": "a23306f5d9a04eb8588b619071a418d901f27549ace077ecbb28f21161a46912"
               }
             ]
           },
@@ -175287,9 +175297,9 @@
           "maturity": 4.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -175412,12 +175422,12 @@
             "value": "`r.jina.ai/<url>` converts a named URL to LLM-friendly markdown and `s.jina.ai/<query>` searches the web for a query; both are documented as the two things Reader does",
             "confidence": "medium",
             "note": "Jina Reader's core interface, `r.jina.ai/<url>`, only converts a named URL to markdown; on its own that covers content extraction, not discovery. But the vendor also documents `s.jina.ai/<query>`, which searches the web, and using the two together, search then read, puts Jina Reader level with Firecrawl, which sells the same find-plus-content combination in one product.",
-            "last_verified": "2026-12-15",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/jina-ai/reader/main/README.md",
                 "shows": "\"Reader does two things: Read: It converts any URL to an LLM-friendly input with https://r.jina.ai/https://your.url ... Search: It searches the web for a given query with https://s.jina.ai/your+query.\"",
-                "accessed": "2026-12-15",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "583b250f78916c63a244eeb2903077548bcc39e9245f471947857fe84c70536c"
               }
@@ -175433,7 +175443,7 @@
           "freshness": {
             "date": "2026-12-13",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -175540,14 +175550,14 @@
             "signal_type": "usage_volume",
             "confidence": "high",
             "note": "SearXNG has no download or install channel of its own, so adoption is measured from Docker Hub's pull count for the official searxng/searxng image, averaged over the time since the repository was registered. That average is treated as a floor rather than a precise rate, because a lifetime total understates a growing product whose pull rate has not been flat.",
-            "last_verified": "2026-09-28",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://hub.docker.com/v2/repositories/searxng/searxng",
-                "shows": "\"pull_count\":86964546",
-                "accessed": "2026-09-28",
+                "shows": "\"pull_count\":135100649 with \"date_registered\":\"2021-04-22T18:51:44.010525Z\" - about 1.99M pulls a month averaged over the 67.8 months since registration.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "69811f33e3c793fee67614fb951af15021796af84ee62549ef385f87ba542d22"
+                "content_sha256": "93c5ae514ab26a01b5f4d82b685f91548ad5de7a0a13ca73b2bc46be16978e9a"
               }
             ]
           },
@@ -175557,14 +175567,14 @@
             "value": "`GET|POST /search?format=json` returns the aggregated results of the engines the instance has enabled, as JSON, CSV or RSS",
             "confidence": "medium",
             "note": "SearXNG aggregates other engines and returns their references without fetching the page content itself, which keeps it level with Serper rather than a step higher. Its Answer result type simply forwards an instant answer from an upstream engine rather than composing a reply from retrieved sources.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.searxng.org/dev/search_api.html",
                 "shows": "The search API: endpoints `GET /`, `GET /search`, `POST /`, `POST /search`, with `curl 'https://searx.example.org/search?q=searxng&format=json'` and the json, csv and rss formats. Result types are Main Results, Key-Value, Code, Paper, File, Image, Answer, Correction, Suggestion and Infobox - all shapes of a results page.",
-                "accessed": "2026-09-17",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "70749d5f689db6a53a429a837b252ca281ab89b74c1bfa48da9896882f369946"
+                "content_sha256": "6dfa4d7be74c16f7d6a228cda3e3062004e5375fc2d51e1553ba74698f57def5"
               }
             ],
             "relative_to": "serper",
@@ -175576,9 +175586,9 @@
           "maturity": 3.6,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -175643,19 +175653,20 @@
             ]
           },
           "adoption": {
-            "level": null,
-            "reach": null,
-            "signal_type": "unknown",
-            "confidence": "low",
-            "note": "Serper publishes no user, customer or query-volume figure, and its site carries pricing and speed claims rather than usage data. There is no package, repository or registry artifact to measure either, so adoption is left unscored rather than inferred from marketing copy.",
-            "last_verified": "2026-09-28",
+            "level": 4,
+            "reach": "broad",
+            "signal_type": "reported_traction",
+            "confidence": "medium",
+            "banded_quantity": "Serper's cumulative vendor-stated total of companies and developers (1,000,000+, December 2026), not an active count",
+            "note": "Serper's homepage gives a running total of the companies and developers who have used the API. That total counts everyone who has ever signed up rather than current use, and Serper publishes no query or active-user figure, so the reading here is that vendor claim.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://serper.dev",
-                "shows": "The homepage publishes pricing (\"starting at $0.30 per 1,000 queries\") but no usage figure. Searched the body for customers, trusted by, developers and users: no customer, developer, user or query-volume count is published.",
-                "accessed": "2026-09-28",
+                "shows": "The homepage: \"Join the 1,000,000+ companies and developers using Serper API\", and pricing \"starting at $0.30 per 1,000 queries\". No query-volume, active-user or customer count is published.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "f086c2fd02d68f0ad595439af5e36e551a653a0435faf51426fbd92fc9c17c07"
+                "content_sha256": "b61af23e4c3ea0ca5f8b23c67024530d3f4e950c0c6b6c855d17b17c9ab6f15a"
               }
             ]
           },
@@ -175665,26 +175676,26 @@
             "value": "structured SERP data over Google's live index - organic results, knowledge graph, related searches - across web, images, news, maps, places, videos, shopping, scholar, patents and autocomplete; no page content and no composed answer",
             "confidence": "medium",
             "note": "Serper resells Google's live index as structured JSON, organic results, the knowledge graph, related searches, and returns nothing beyond the links: no extraction endpoint, no composed answer. Other search-only APIs in this category are scored against Serper's feature set rather than the reverse, and its price and latency positioning play no part in that comparison.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://serper.dev",
-                "shows": "The Serper homepage. The product line is Search, Images, News, Maps, Places, Videos, Shopping, Scholar, Patents and Autocomplete, and the sample response on the page is structured SERP data - knowledgeGraph and organic results - carrying no page content and no composed answer.",
-                "accessed": "2026-09-17",
+                "shows": "The Serper homepage. The product line is Search, Images, News, Maps, Places, Videos, Shopping, Scholar, Patents and Autocomplete, and the sample response on the page is structured SERP data - \"knowledgeGraph\" and \"organic\" results - carrying no page content and no composed answer.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "13aab0e6ba32473657665dbc473badf084a244a7f83d0f2a53263b9048dbc814"
+                "content_sha256": "b61af23e4c3ea0ca5f8b23c67024530d3f4e950c0c6b6c855d17b17c9ab6f15a"
               }
             ]
           },
-          "overall_score": null,
-          "overall_basis": null,
+          "overall_score": 3.6,
+          "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": null,
+          "maturity": 3.6,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -175775,14 +175786,14 @@
             "relative_to": "serper",
             "relation": "at",
             "note": "Every SerpApi output mode renders the search engine's own results page: the `organic_results` object carries title, link and snippet, and even HTML mode returns the raw Google results page rather than the pages behind its links. No endpoint returns a linked page's content, which puts it level with Serper, the other product that resells someone else's SERP as structured data.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://serpapi.com/search-api",
                 "shows": "\"Our Google Search API allows you to scrape results from the Google search page.\" JSON output \"includes structured data for Organic Results, Local Results, Ad Results, the Knowledge Graph, Direct Answer boxes, Images Results, News Results, Shopping Results, Video Results, and more.\" The `output` parameter: json, `html` which \"gives you the raw HTML results from Google\", or `md`. The organic_results fields are title, link, displayed_link and snippet.",
-                "accessed": "2026-09-17",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "263b8635e7fa64fe2d4d1ad87783ee6f29f48a8eef6d1225145e61fab0e3c5fa"
+                "content_sha256": "adc686b3b367f94d46ad29146e8d74077d577cea759f4c470d9744f5c5b00b1c"
               }
             ]
           },
@@ -175792,9 +175803,9 @@
           "maturity": 3.6,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "SerpApi operates no index of its own: what it sells is scraping and parsing of other people's search engines, which is why its openness record has no index to be closed about and its terms carry a \"U.S. Legal Shield\" offering up to $2 million of coverage for scraping search engine data. The Python client is published under the unrelated-looking name `google-search-results` while the npm client is plain `serpapi`, so a package lookup on the product's own name lands on the JavaScript one."
         },
@@ -176008,13 +176019,13 @@
             "sources": [
               {
                 "url": "https://developers.google.com/custom-search/v1/overview",
-                "shows": "The vendor's own pricing and product documentation, carrying rates and limits and no request, customer or developer count - which is why no level is recorded.",
-                "accessed": "2026-09-16",
+                "shows": "The overview: \"Custom Search JSON API provides 100 search queries per day for free\", \"Additional requests cost $5 per 1000 queries\", and the notice that \"The Custom Search JSON API is closed to new customers\". No request, customer or developer count - which is why no level is recorded.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b53141c492bfcff6d2d5a9c6d51580dc432f62e8399c51ae32fb4ea8e69790b6"
+                "content_sha256": "34f19b4b6395802f470140db1781bbdfde1947c61fe79768be02c6975cd1d704"
               }
             ],
-            "last_verified": "2026-09-16"
+            "last_verified": "2026-12-17"
           },
           "capability": {
             "score": 3,
@@ -176024,14 +176035,14 @@
             "relative_to": "serper",
             "relation": "at",
             "note": "The API returns search results and nothing behind them, with no extraction step and no composed answer, which puts it level with Serper, which resells the same index in the same shape. Whether the engine is scoped to specific sites or to the whole web doesn't change this, since that affects coverage rather than what the API gives back.",
-            "last_verified": "2026-09-16",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://developers.google.com/custom-search/v1/overview",
                 "shows": "\"The Custom Search JSON API allows programmatic retrieval of web and image search results from a Programmable Search Engine.\" The reference documents web and image result objects; no content extraction and no answer composition appear anywhere in the JSON API overview.",
-                "accessed": "2026-09-16",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b53141c492bfcff6d2d5a9c6d51580dc432f62e8399c51ae32fb4ea8e69790b6"
+                "content_sha256": "34f19b4b6395802f470140db1781bbdfde1947c61fe79768be02c6975cd1d704"
               }
             ]
           },
@@ -176045,9 +176056,9 @@
             "source": "https://developers.google.com/custom-search/v1/overview"
           },
           "freshness": {
-            "date": "2026-09-16",
+            "date": "2026-12-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-12"
+            "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "This is the long-standing Custom Search JSON API rather than the Gemini grounding tool, which is a different Google product already on the map as `google-grounding-api`."
         },
@@ -176117,14 +176128,14 @@
             "banded_quantity": "the Gemini and Vertex AI surfaces grounding is available on, not a count of grounded requests",
             "confidence": "medium",
             "note": "Grounding with Google Search is the default way a Gemini call reaches the live web, available across the Gemini app, AI Studio and Vertex AI -- the same broad-surface reasoning applied to Gemini's own reach. Google publishes no call-volume figure for it, so the reading reflects the platforms it reaches rather than a count of grounded requests.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/grounding/overview",
-                "shows": "The vendor's own documentation for the tool, establishing that it is a first-party feature of the platform surface the record names as the countable surface and that no usage figure is published for it.",
-                "accessed": "2026-09-17",
+                "shows": "The vendor's grounding overview lists Grounding with Google Search first among the ways to \"ground supported-model output in the Gemini platform\". No call-volume or usage figure is published for it.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b2d6ca59ad53497d7d848e188f47cd35ee77a2b1b91f1d03d56e30afdc6811df"
+                "content_sha256": "1309032c49c80dac4c116b2c9a2d1c8ea7cedbcdcae46b3bf7a1e093494d4ba7"
               }
             ]
           },
@@ -176134,14 +176145,14 @@
             "value": "grounding for a Gemini call: the model's answer comes back with grounding metadata - citations and grounding supports attributing spans of the answer to the retrieved sources - rather than a result list the caller reads",
             "confidence": "medium",
             "note": "Grounding with Google Search returns the model's composed answer along with grounding metadata that attributes it to the sources retrieved, rather than a result list for the caller to read. That puts it level with Azure's Grounding with Bing Search, the same shape from the other hyperscaler.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/grounding/overview",
-                "shows": "Vertex AI grounding overview: grounding connects a Gemini model to live Google Search, and the response carries grounding metadata attributing the model's answer to the retrieved sources.",
-                "accessed": "2026-09-17",
+                "shows": "Grounding overview: \"Grounding with Google Search Connect your model to world knowledge and a wide possible range of topics using results from Google's search engine.\"; grounding \"Provides auditability by providing grounding support, which are links to sources.\"",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "b2d6ca59ad53497d7d848e188f47cd35ee77a2b1b91f1d03d56e30afdc6811df"
+                "content_sha256": "1309032c49c80dac4c116b2c9a2d1c8ea7cedbcdcae46b3bf7a1e093494d4ba7"
               }
             ],
             "relative_to": "azure-grounding-bing",
@@ -176153,9 +176164,9 @@
           "maturity": 5.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-17"
           }
         },
         {
@@ -176262,15 +176273,15 @@
             "basis_detail": "category feature matrix: full crawl-to-extraction pipeline over many strategies",
             "value": "`AsyncWebCrawler.arun(url=...)` fetches a URL the caller names and returns markdown, with extraction strategies, hooks, session reuse and proxy rotation around it; the CLI takes a URL the same way",
             "confidence": "high",
-            "note": "Crawl4AI's core interface, `arun`, takes a URL to fetch rather than a query to search, and its crawling follows links from that URL rather than searching an index. Because it never accepts a query, it covers only the retrieval half of a find-then-extract workflow, not the discovery half a search interface would add.",
-            "last_verified": "2026-09-17",
+            "note": "Crawl4AI's library takes a URL to fetch rather than a query to search, and its crawling follows links from that URL rather than searching an index. Web search and answers are sold separately in the hosted Crawl4AI Cloud, so the open-source crawler covers only the retrieval half of a find-then-extract workflow.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/unclecode/crawl4ai/main/README.md",
-                "shows": "The quickstart: `async with AsyncWebCrawler() as crawler: result = await crawler.arun(url=\"https://www.nbcnews.com/business\")`, and the CLI `crwl https://www.nbcnews.com/business -o markdown`. Both take a URL. No query-based search interface appears in the README.",
-                "accessed": "2026-09-17",
+                "shows": "The README's \"Which one?\" table offers web search (\"/search, /serp and /answer\") only in the hosted Crawl4AI Cloud, priced on its own (\"1,000 free credits a month; plans from $10\"), against \"Free, Apache-2.0\" for the library; the repository is \"home to the Apache-2.0 crawler that powers Crawl4AI Cloud\". The library quickstart is result = await crawler.arun(url=...) and the CLI is crwl with a URL. The library takes no query.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "3de808095d5cb8101f2467b9646a795a76e1d81d8cf7d953c171c66d7ae0d3dd"
+                "content_sha256": "1720d6748f6b1b497efb8d79d28a135cbcaf812bbcd0d8e999a14a48bd26fab3"
               }
             ]
           },
@@ -176280,9 +176291,9 @@
           "maturity": 2.8,
           "mature": false,
           "freshness": {
-            "date": "2026-09-17",
+            "date": "2026-12-11",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-12-11",
+            "latest_axis_confirmation": "2026-12-17",
             "unconfirmed_axes": [
               "openness"
             ],
@@ -176307,13 +176318,13 @@
             "class": "open_source",
             "components": "license:MIT(OSI; the LICENSE bodies of openalex-elastic-api and openalex-walden are the unmodified MIT text);source:public(the Elasticsearch-backed API service and the data pipelines that build the catalog);core-gated:ungated(OurResearch states all code is open source and charges for usage, sync and support);managed:api.openalex.org, free daily budget, then metered usage and annual plans",
             "confidence": "medium",
-            "note": "The code behind the API and the pipelines that build the catalog are published under MIT, and OurResearch says all of its code is open source. What it charges for is API usage above a free daily allowance, faster snapshot updates and support, not features held back from the code. Confidence is medium because the API repository describes itself as only the Elasticsearch-backed portion of the service, and not every newer piece, such as the full-text download service, could be matched to a published license.",
-            "last_verified": "2026-10-13",
+            "note": "The code behind the API and the pipelines that build the catalog are published under MIT, and OurResearch says nearly all of its code is open source. What it charges for is API usage above a free daily allowance, daily sync and support, not features held back from the code. Confidence is medium because the API repository describes itself as only the Elasticsearch-backed portion of the service, and not every newer piece, such as the full-text download service, could be matched to a published license.",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/ourresearch/openalex-elastic-api/HEAD/LICENSE",
                 "shows": "The LICENSE body: \"The MIT License (MIT)\", \"Copyright (c) 2021 OurResearch\", unmodified MIT text with no added clause.",
-                "accessed": "2026-10-13",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "8229d025366b682ecf61af48d05f01f3137eb42e0d6c31cfc3cb0dca817b8f1f",
                 "establishes": [
@@ -176323,7 +176334,7 @@
               {
                 "url": "https://raw.githubusercontent.com/ourresearch/openalex-elastic-api/HEAD/README.md",
                 "shows": "\"This is the elasticsearch-backed portion of the [OpenAlex API](https://api.openalex.org/).\"",
-                "accessed": "2026-10-13",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "f9e42ad5e9d42682f53829e08117cf4baf5ec5e94a25a63fe77b6cf387003aed",
                 "establishes": [
@@ -176333,7 +176344,7 @@
               {
                 "url": "https://raw.githubusercontent.com/ourresearch/openalex-walden/HEAD/LICENSE",
                 "shows": "The LICENSE body: \"MIT License\", \"Copyright (c) 2025 OurResearch\", unmodified MIT text.",
-                "accessed": "2026-10-13",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "7ab82d0e4fa6e0a9c62b046293bab87b9b83be404ec65edf425234d49ffdb463",
                 "establishes": [
@@ -176343,7 +176354,7 @@
               {
                 "url": "https://raw.githubusercontent.com/ourresearch/openalex-walden/HEAD/README.md",
                 "shows": "\"# openalex-walden\" / \"Data pipelines, transformations, science and AI code\".",
-                "accessed": "2026-10-13",
+                "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "79ca3c51b86b12617d08c8c30c151162560c76d7e772b0535aa3ff43291251f1",
                 "establishes": [
@@ -176352,10 +176363,10 @@
               },
               {
                 "url": "https://help.openalex.org/access/pricing.md",
-                "shows": "\"The OpenAlex *data* is free — but serving it is not, so *usage* is what costs money.\" Free accounts get \"$1 of API usage per day\"; paid options are prepaid usage and Member, Member+ and Partner annual plans. \"Free data, paid services\": the data is \"released under a CC0 public-domain license\", revenue comes from \"serving, freshness, support\", and \"OpenAlex is a US 501(c)(3) nonprofit, all code is open source, and the full dataset is openly downloadable\".",
-                "accessed": "2026-10-13",
+                "shows": "\"All OpenAlex data is free. What we sell is service: a bigger daily API budget, support, and keeping your copy up to date\". Every account gets \"$1 of API usage per day for free\"; paid options are prepaid usage, the Member, Member+ and Partner annual plans, and a PDF sync add-on. The data is CC0, and \"OpenAlex is a US 501(c)(3) nonprofit, nearly all our code is open source (the data pipeline, API, website and AI connector), and the full dataset is openly downloadable\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "4f4a861a5e794d9d3dfdf759507c623983ae2f740557f595545fef9aa38600bc",
+                "content_sha256": "cc6a1c5f6ae80b44be91354519ce31891121d57547883d159c7bf5aca3c18e9f",
                 "establishes": [
                   "core-gated"
                 ]
@@ -176412,21 +176423,21 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "OurResearch publishes no request, user or customer count for the API; its help center gives prices and rate limits and says only that most users stay on the free tier. The API needs no package to call, and the most downloaded Python client is a third-party wrapper, so no package count would measure the service. No level is recorded.",
-            "last_verified": "2026-10-13",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://help.openalex.org/access/pricing.md",
-                "shows": "Pricing and plan terms, including \"the vast majority of users never leave the free tier\", with no request, user or customer count, which is why no level is recorded.",
-                "accessed": "2026-10-13",
+                "shows": "Pricing and plan terms, including \"Most users never leave the free tier.\", with no request, user or customer count, which is why no level is recorded.",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "4f4a861a5e794d9d3dfdf759507c623983ae2f740557f595545fef9aa38600bc"
+                "content_sha256": "cc6a1c5f6ae80b44be91354519ce31891121d57547883d159c7bf5aca3c18e9f"
               },
               {
                 "url": "https://help.openalex.org/api/authentication.md",
                 "shows": "Rate limits by caller (10 requests per second with no key, 30 with a free key or prepaid usage, 50 on an annual plan) and usage headers; no aggregate usage figure.",
-                "accessed": "2026-10-13",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "af63f51c7c936a2810bf5ab05979a61353568a40fcfc559d62a2c2790bb86404"
+                "content_sha256": "4bdb54f0ac981bd0cd94acb4c4231aa00433f8859f13b1161cce12a0ac04f8c0"
               }
             ]
           },
@@ -176434,38 +176445,38 @@
             "score": 4,
             "basis": "feature_matrix",
             "basis_detail": "search and full-text retrieval read from the operator's API documentation",
-            "value": "`/works?search=` matches title, abstract, full text and keywords and returns works sorted by `relevance_score`, with exact, boolean, scoped and semantic variants and an optional rerank; each work carries `content_urls` to a cached PDF and Grobid-parsed TEI XML on `content.openalex.org`, held for 50M+ open-access works",
+            "value": "`/works?search=` matches title, abstract, full text and keywords and returns works sorted by `relevance_score`, with exact, boolean, scoped and semantic variants and an optional rerank; each work carries `content_urls` to a cached PDF and Grobid-parsed TEI XML on `content.openalex.org`, held for 70M+ open-access works",
             "confidence": "medium",
             "relative_to": "ddgs",
             "relation": "at",
-            "note": "OpenAlex ranks works for a query by relevance and, for the more than 50 million open-access works it keeps a copy of, returns the full text through the same API key, both as the PDF and as structured XML parsed from it. Finding sources and then fetching their content puts it level with DDGS. It does not compose an answer from what it finds, and the full text stops at the open-access subset of the catalog.",
+            "note": "OpenAlex ranks works for a query by relevance and, for the more than 70 million open-access works it keeps a copy of, returns the full text through the same API key, both as the PDF and as structured XML parsed from it. Finding sources and then fetching their content puts it level with DDGS. It does not compose an answer from what it finds, and the full text stops at the open-access subset of the catalog.",
             "comparison": {
-              "last_attested": "2026-10-13",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://raw.githubusercontent.com/deedy5/ddgs/main/README.md",
                   "shows": "The DDGS README still documents `text()` returning ranked references aggregated across ten backends and `extract()`, \"Fetch a URL and extract its content in various formats\", taking a `url`: the find-then-fetch pairing that its score depends on. No answer-composition function is documented.",
-                  "accessed": "2026-10-13",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
                   "content_sha256": "4541f0854142f2c9a939fee7e8bdf3f075d73d3dcd7b52abdeb1c3d564513223"
                 }
               ]
             },
-            "last_verified": "2026-10-13",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://help.openalex.org/api/searching.md",
                 "shows": "\"The `search` parameter finds results matching a given text search\"; works search covers `title`, `abstract`, `fulltext` and keywords; \"Search results include a `relevance_score` property and are sorted by it (descending) by default\"; rerank reorders the top 100.",
-                "accessed": "2026-10-13",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "a1e1806a23e7b711ba8d727ac38e3f851cc944eb5dda2491ea6eba1a4cbcbf9b"
+                "content_sha256": "7f2149cb694e267f0c8e5c619ab481c2240acdb63c9ccd603e9f58148d980ab9"
               },
               {
                 "url": "https://help.openalex.org/access/fulltext.md",
-                "shows": "\"OpenAlex keeps its own cached copy of the full text for more than 50 million open-access works, as PDF and as machine-readable TEI XML parsed by Grobid\"; works link to it through `has_content` and `content_urls` on `content.openalex.org`; \"Any API key works, including a free one; downloads are metered against your daily usage like any other call.\"",
-                "accessed": "2026-10-13",
+                "shows": "\"OpenAlex keeps its own cached copy of the full text for more than 70 million open-access works, as PDF and as machine-readable TEI XML parsed by Grobid\"; works link to it through has_content and content_urls on content.openalex.org; \"Any API key works, including a free one; downloads are metered against your daily usage like any other call\".",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "a6ad9e96587789f9f882d20f396b5bb91970f3588390ad08b048223f6e678c6d"
+                "content_sha256": "e489318cc5e228e4674a121d6bdcd5953458572c7064e99543ea0bd1f6df8183"
               }
             ]
           },
@@ -176475,7 +176486,7 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-10-13",
+            "date": "2026-12-17",
             "basis": "verified"
           },
           "version_note": "Casual use of the API needs no key. A free key raises the daily allowance to $1 of usage, and heavier use is paid as you go or through annual plans; the help center says the data is free and what is sold is serving, freshness and support. The full-text cache covers open-access works only, and the PDFs keep their original copyright. The openalex.org website runs on the same public API, and its home page is a JavaScript application that points programmatic callers to help.openalex.org."
@@ -176706,8 +176717,7 @@
             "class": "open_source",
             "components": "license:MIT(OSI; the LICENSE body is MIT text for arXiv, Inc. and for Cornell University Library's earlier contributions);source:public(arxiv-search ships the classic API service, documented as the export.arxiv.org replacement);core-gated:ungated(a nonprofit's free public API with no paid tier in its terms)",
             "confidence": "medium",
-            "note": "The service behind the API is published under MIT in arXiv's arxiv-search repository, which describes it as the replacement for the old export.arxiv.org service. The live endpoint returns feeds formatted the way that code formats them, not the way the old service did, which is the evidence it is the code in production; arXiv does not state it outright, hence medium confidence. arXiv is a nonprofit and its API terms name no paid tier.",
-            "last_verified": "2026-10-13",
+            "note": "arXiv published the code behind the API under MIT in its arxiv-search repository, which described it as the replacement for the old export.arxiv.org service, and the live endpoint formats its feeds the way that code does. That repository is no longer public, so whether the code serving the API is still open is unconfirmed. arXiv is a nonprofit and its API terms name no paid tier.",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/arXiv/arxiv-search/HEAD/LICENSE",
@@ -176820,14 +176830,14 @@
             "signal_type": "unknown",
             "confidence": "low",
             "note": "arXiv publishes reports and institutional download statistics for papers, but no count of API requests or API users on the pages read. The API needs no key, account or client package, so there is no sign-up or download figure to count instead. No level is recorded.",
-            "last_verified": "2026-10-13",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://info.arxiv.org/about/reports/index.html",
                 "shows": "arXiv's reports index: annual reports, budgets, roadmaps and \"Annual Institutional Usage (Downloads) Statistics\", with no API request or user count, which is why no level is recorded.",
-                "accessed": "2026-10-13",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "a8d1db3718223b020b1feafd2f92a7347795be161d5599d7b8dfa0581a5ab4cf"
+                "content_sha256": "776fb591269104a340bafa6cf2aa7ba06dad0f955896508139a2d582a78866a8"
               }
             ]
           },
@@ -176841,25 +176851,25 @@
             "relation": "at",
             "note": "The API returns a list of matching papers, each with its full abstract and a link to its PDF, but not the paper itself, so getting the text means a separate download and a PDF parser of the caller's own. Returning references without the content behind them puts it level with SearXNG. It composes no answer.",
             "comparison": {
-              "last_attested": "2026-10-13",
+              "last_attested": "2026-12-17",
               "sources": [
                 {
                   "url": "https://docs.searxng.org/dev/search_api.html",
                   "shows": "SearXNG's search API still documents `GET /search` and `POST /search` returning results in json, csv or rss format, with parameters for query, categories, language, page, time range and safe search, and no endpoint that fetches page content or composes an answer.",
-                  "accessed": "2026-10-13",
+                  "accessed": "2026-12-17",
                   "http_status": 200,
-                  "content_sha256": "86521c7e3e817c0261fa6e3ce78d4bc17b5bf4499d2be8b465c73cefbd51c6b6"
+                  "content_sha256": "6dfa4d7be74c16f7d6a228cda3e3062004e5375fc2d51e1553ba74698f57def5"
                 }
               ]
             },
-            "last_verified": "2026-10-13",
+            "last_verified": "2026-12-17",
             "sources": [
               {
                 "url": "https://info.arxiv.org/help/api/user-manual.html",
                 "shows": "Field prefixes \"ti Title au Author abs Abstract co Comment jr Journal Reference cat Subject Category rn Report Number id Id (use id_list instead) all All of the above\"; sortBy \"relevance\", \"lastUpdatedDate\", \"submittedDate\"; max_results limited \"to 30000 in slices of at most 2000 at a time\"; \"The <summary> element contains the abstract for the article\"; entry links to the abstract page, the pdf and a resolved doi.",
-                "accessed": "2026-10-13",
+                "accessed": "2026-12-17",
                 "http_status": 200,
-                "content_sha256": "a4f8c339c191e35addd5a658114015f3a44000de89ec15ba633836a6c5db57b9"
+                "content_sha256": "a60b302031cfeabe4538d804a6487b9f6ef71f1fcc7aeed38412ee182feff3a7"
               }
             ]
           },
@@ -176869,8 +176879,18 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-10-13",
-            "basis": "verified"
+            "date": "2026-12-17",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "openness"
+            ],
+            "verification_holds": [
+              {
+                "axis": "openness",
+                "since": "2026-12-17",
+                "reason": "Last confirmed on 2026-10-13 from arXiv's arxiv-search repository: its LICENSE (MIT, content sha256 6ac7777ae2d1c43506c4e29544593671b0ebda79ed8ef06eb3ffb077bb7ff6e6), its AGENTS.md naming the Classic API app that serves /api/query (content sha256 55245372c4ea2b2d4164c551ba1f5f80412c140459b1530a941263b0376afb3c) and its Atom serializer (content sha256 75d271598ed4553ace44155441ab956a28c77df56ad4bb107b894932333a09f7), whose feed format the live endpoint still matches. On 2026-12-17 all three files and the repository itself return 404, and the arXiv organization's 51 public repositories include no arxiv-search, so the license and source of the code serving the API cannot be read again. The recorded 5/open_source stands as last confirmed. Settled by the repository returning, or by arXiv publishing the license of the code that serves the API."
+              }
+            ]
           },
           "version_note": "arXiv's documentation calls this its legacy API. The code for it is published in arXiv's arxiv-search repository as a Python reimplementation of an older Perl and Lucene service, and the feed the live endpoint returns carries the reimplementation's formatting rather than the format the user manual shows from the old service. Building an index with that code needs an arXiv metadata endpoint reachable only from Cornell University Library's network; the metadata itself is public through OAI-PMH and bulk downloads. The terms let callers store and share descriptive metadata, but not serve the papers themselves without the copyright holder's permission or a license that allows it."
         }
