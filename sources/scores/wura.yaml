@@ -67,24 +67,31 @@ capability:
   score: 3
   basis: feature_matrix
   basis_detail: coverage and downstream use for African-language pretraining text
-  value: Audited mC4 text and crawled news in 16 African languages plus four others, about 27 GB of whole
-    documents, documented in an EMNLP paper, and used to pretrain the AfriTeVa V2 models.
+  value: Audited mC4 text and crawled news in 16 African languages plus four others, documented in an EMNLP
+    paper and used to pretrain the AfriTeVa V2 models. Its 20 document-level configurations sum to 27,077,394,075
+    bytes, about 27.1 GB of whole documents; the repository's 49,149,655,243 bytes of storage, about 49
+    GB, also hold a passage-level copy of the same text.
   confidence: medium
   note: WURA is a documented web corpus for sixteen African languages whose builders audited Google's multilingual
-    web crawl by hand and added verified news, and the second-generation AfriTeVa models are pretrained on
-    it, though it is crawled text rather than new writing and several languages have only tens of thousands
-    of documents. At roughly ten billion tokens, estimated from its size on disk, it is a small fraction of
-    English web corpora such as FineWeb, which reach trillions.
+    web crawl by hand and added verified news, and the second-generation AfriTeVa models are pretrained
+    on it, though it is crawled text rather than new writing and several languages have only tens of thousands
+    of documents. Its document text runs to about 27 GB across all twenty languages.
   last_verified: '2026-09-24'
   sources:
   - url: https://raw.githubusercontent.com/castorini/AfriTeVa-keji/asiwaju/README.md
     shows: '"AfriTeVa-Keji was pretrained on the Wúrà dataset"; releases AfriTeVa V2 Base (428M) and Large
       (1B).'
-    accessed: '2026-09-24'
+    accessed: '2026-12-18'
     http_status: 200
     content_sha256: 8809362e8dba56bfcf944cd2da1911e51623786ef008f7dd9133d7ced28be039
   - url: https://huggingface.co/datasets/castorini/wura/raw/main/README.md
-    shows: Per-language example counts, e.g. orm train 20,169 and ibo train 51,386 documents.
-    accessed: '2026-09-24'
+    shows: 'The card says "`WURA` is a document-level dataset covering 16 African Languages and 4 high-resource languages widely spoken in Africa (English, French, Arabic and Portuguese)." Its dataset_info lists 20 configurations, afr through zul, whose 20 dataset_size fields sum to 27,077,394,075 bytes (afr alone is "dataset_size: 5053945004"), and per-language example counts such as orm train 20,169 and ibo train 51,386 documents.'
+    accessed: '2026-12-18'
     http_status: 200
     content_sha256: 12364833a33c894e232240693d5d56296ea071727935429f664becf47c8a3c38
+  - url: https://huggingface.co/api/datasets/castorini/wura
+    shows: 'Hub API record: "usedStorage": 49149655243, with files under both documents-v1.0/ and passages-v1.0/,
+      and "lastModified": "2023-12-11T16:06:49.000Z".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 6bdf0ead76f6be5c272a8504d4ca00c52270a155ccc683daef957e49d7a505f9

@@ -80,19 +80,22 @@ adoption:
 capability:
   score: 5
   basis: benchmark
-  basis_detail: 'SWE-bench Verified, the measure this category''s coding agents are placed on. The OpenHands
-    Index runs the OpenHands SDK at a fixed version and reaches 95.8 with the board''s top closed model and
-    76.4 with the best open one. On a third-party coding-agent leaderboard, OpenHands with CodeAct v3 scores
-    68.4% on Claude Opus 4.6, within four points of the best proprietary scaffold on the same model'
+  basis_detail: SWE-bench Verified, the measure this category's coding agents are placed on. The OpenHands
+    Index runs the OpenHands SDK, each of its 33 entries pinned to the SDK version it names (v0.38.0 to
+    v1.24.0), and reaches 95.8 with the board's top closed model and 76.4 with the best open one. On a third-party
+    coding-agent leaderboard, OpenHands with CodeAct v3 scores 68.4% on Claude Opus 4.6, within four points
+    of the best proprietary scaffold on the same model
   value: An autonomous coding agent that modifies code, runs commands, browses the web and calls APIs, model-agnostic
     with bring-your-own-key; its Agent Canvas control center runs it locally by default or on Docker, VM,
     cloud or self-hosted Agent Server backends, runs scheduled and webhook-triggered automations, and also
-    runs Claude Code, Codex, Gemini or any ACP-compatible agent.
+    runs Claude Code, Codex, Gemini or any ACP-compatible agent. The Agent Server behind it is a REST API,
+    and a Python SDK exposes the same agents in code; the older OpenHands CLI is no longer actively maintained.
   confidence: high
-  note: OpenHands is a sandboxed, model-agnostic coding agent that also runs other coding agents, including
-    Claude Code, Codex and Gemini, through its Agent Canvas control center. Its maintainers publish the
-    OpenHands Index, a public board scoring model configurations on SWE-bench and other tasks, but that
-    board is run by the vendor rather than an independent party.
+  note: OpenHands is a model-agnostic coding agent that runs on the developer's machine by default or in
+    Docker, on VMs or on a team's own servers, and it also runs other coding agents, including Claude Code,
+    Codex and Gemini, through its Agent Canvas control center. Its maintainers publish the OpenHands Index,
+    a public board scoring model configurations on SWE-bench and other tasks, but that board is run by the
+    vendor rather than an independent party.
   last_verified: '2026-09-29'
   sources:
   - url: https://github.com/All-Hands-AI/OpenHands
@@ -101,12 +104,16 @@ capability:
     http_status: 200
     content_sha256: 70f3f7cf73e04f1dd2319cd33d3dcb555ec56b01ec84f90e5fa693c16cd007f2
   - url: https://raw.githubusercontent.com/OpenHands/OpenHands/main/README.md
-    shows: 'The README leads with the self-hosted control center: "Run OpenHands, Claude Code, Codex, Gemini,
-      Pi, OpenCode, or any ACP-compatible agent across local, remote, and cloud backends" and "Agent Canvas
-      runs the open source OpenHands agent out-of-the-box".'
-    accessed: '2026-12-14'
+    shows: The README says Agent Canvas "runs locally on your machine by default, but can connect to multiple
+      “agent backends”, e.g. running agents in Docker containers, on VMs, or within your company infrastructure."
+      It is powered by the OpenHands Agent Server, "a REST API for running multiple agents on a single machine";
+      the software-agent-sdk repository holds the "Python SDK, Agent Server, agents, tools, conversations,
+      workspaces, events, and the canonical server API." Automations "Run on a schedule or in response to
+      webhook events", and Agent Canvas is for "Use with OpenHands, Claude Code, Codex, Gemini, Pi, OpenCode,
+      or any agent with Agent-Client Protocol (ACP)."
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: bdd34e9b84fd8fae65640c054147a02303d340b5019c9d0976fddc5ccd6139d2
+    content_sha256: 366229f0d9115fc1348fa8155e8b6eff351e322ee9829ee872a5eb55d5377c52
   - url: https://index.openhands.dev/issue-resolution
     shows: The OpenHands Index Issue Resolution board carries a "Swe-Bench Score" column and a filter reading
       "Show only open models (17 open, 16 closed)".
@@ -125,9 +132,10 @@ capability:
     http_status: 200
     content_sha256: 3ef33b3556c504b0b56f8fd9f4c09b8b2ff66828714c837b4706a77d0625e64d
   - url: https://index.openhands.dev/api/leaderboard
-    shows: 'Leaderboard API, 33 OpenHands SDK runs: "OpenHands_v1.18.1_claude-fable-5" scores 95.8 on "swe-bench",
-      and "OpenHands_v1.18.1_MiniMax-M3", the best open model, scores 76.4.'
-    accessed: '2026-12-14'
+    shows: 'Leaderboard API, "total_count": 33 OpenHands SDK runs, each with its own "sdk_version", from
+      v0.38.0 to v1.24.0: "OpenHands_v1.18.1_claude-fable-5" scores 95.8 on "swe-bench", and "OpenHands_v1.18.1_MiniMax-M3",
+      the best open model, scores 76.4.'
+    accessed: '2026-12-18'
     http_status: 200
     content_sha256: 5180357ba165d726106536fb039e07a3de75da62f0b609cf451e52e35c3ad753
   - url: https://awesomeagents.ai/leaderboards/swe-bench-coding-agent-leaderboard/
@@ -137,3 +145,10 @@ capability:
     accessed: '2026-12-17'
     http_status: 200
     content_sha256: 6c17da6a20f1b2a57952cb5b04b57a5f6ef9a05b10e4b9f25c52bfc7c3ef211e
+  - url: https://docs.openhands.dev/openhands/usage/cli/headless
+    shows: The headless CLI page opens with "The OpenHands CLI is no longer actively maintained. These instructions
+      are retained for legacy users." and "For a maintained local installation, use Agent Canvas with npm,
+      npx, or Docker."
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 07679432f3578599c9b6983e501e2a594778f1cb08ef16a0c0be7aac255eacb6
