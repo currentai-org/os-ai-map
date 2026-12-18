@@ -255,12 +255,41 @@ def session_blocked(url: str, response) -> bool:
     return any(marker in head for marker in SESSION_BLOCK_MARKERS)
 
 
+# Wikimedia's robot policy (https://w.wiki/4wJS) asks automated clients to name themselves and
+# give a contact, and its edge treats a browser-looking User-Agent on automated traffic as
+# suspect. Measured 2026-12-18: USER_AGENT drew `429 We suspect this request is automated` on
+# www.mediawiki.org and en.wikipedia.org, intermittently from a container and on the first
+# request from a fresh GitHub Actions runner, while WIKIMEDIA_USER_AGENT got 200 on the same URL
+# moments later. The two returned identical bytes for a page both could read, so the switch
+# moves no recorded digest; it only stops a live page reading as TRANSIENT on every pass.
+# Scoped to these hosts for the same reason `Authorization` is scoped to GitHub's: a corpus-wide
+# change would re-digest pages that are fetchable today.
+WIKIMEDIA_USER_AGENT = "os-ai-map-verification/1.0 (https://github.com/currentai-org/os-ai-map)"
+WIKIMEDIA_DOMAINS = (
+    "wikipedia.org", "wikimedia.org", "mediawiki.org", "wikidata.org", "wiktionary.org",
+    "wikisource.org", "wikibooks.org", "wikinews.org", "wikiquote.org", "wikiversity.org",
+    "wikivoyage.org", "wikifunctions.org", "w.wiki",
+)
+
+
+def user_agent(url: str) -> str:
+    """WIKIMEDIA_USER_AGENT for a Wikimedia host, USER_AGENT for everything else."""
+    try:
+        host = (urlparse(url).hostname or "").lower()
+    except ValueError:
+        return USER_AGENT
+    if any(host == d or host.endswith("." + d) for d in WIKIMEDIA_DOMAINS):
+        return WIKIMEDIA_USER_AGENT
+    return USER_AGENT
+
+
 def _headers(url: str, auth: bool = True) -> dict[str, str]:
-    """`User-Agent` always; `Authorization` added only for GitHub hosts, only when
-    `GITHUB_TOKEN` is set, and only when `auth` is true. See the note above USER_AGENT for why
-    this is scoped so narrowly, and AUTH_REJECTED for when `auth` is turned off.
+    """`User-Agent` always (see `user_agent` for the one host family that gets a different one);
+    `Authorization` added only for GitHub hosts, only when `GITHUB_TOKEN` is set, and only when
+    `auth` is true. See the note above USER_AGENT for why this is scoped so narrowly, and
+    AUTH_REJECTED for when `auth` is turned off.
     """
-    headers = {"User-Agent": USER_AGENT}
+    headers = {"User-Agent": user_agent(url)}
     token = os.environ.get("GITHUB_TOKEN")
     if auth and token and token_host(url):
         headers["Authorization"] = f"Bearer {token}"
