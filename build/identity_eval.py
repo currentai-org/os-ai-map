@@ -321,12 +321,13 @@ them apart:
   reach the identity edge table too, filtered to `product_tier = 'tail'` or it compares against a
   table that is mostly head declarations. See `FLOOR_NOTES['org']` for why neither comparison
   settles a cause, and what would.
-- **A stale fixture.** The committed pass fixture carries the corpus's tail rows, so the same
-  edit makes the PR-time fixture run fail too. `--write-fixture` regenerates that block, and
-  `test_the_pass_fixture_tail_rows_match_the_corpus` fails first, naming the fixture, so the
-  floor message is not the only thing pointing at it.
+- **Not a stale fixture, any longer.** The pass fixture used to store the corpus's tail rows,
+  so the same edit failed the PR-time fixture run until someone regenerated them. It now sets
+  `DERIVE_TAIL_KEY` and its tail rows are derived from the registry at load, so the fixture run
+  grades the registry the pull request carries. A hand-written edges file that stores its own
+  tail rows can still lag the registry, and grades as written.
 
-Neither is a reason to widen the floor or raise `MIN_TRUTH`. The relation is small because the
+Publish lag is not a reason to widen the floor or raise `MIN_TRUTH`. The relation is small because the
 tail's homepage coverage is small; it gets headroom by the corpus growing.
 
 ## The two rules pinned as tests, not metrics
@@ -495,8 +496,9 @@ FLOOR_NOTES: dict[str, str] = {
         "  is still emitted by the warehouse until the weekly registry publish lands, so a red\n"
         "  scheduled run soon after such an edit means republish, not regression -- check\n"
         "  sources/registry/*.yaml against the published registry.tail_products before reading it\n"
-        "  as a graph defect. (2) On a fixture run, the fixture's own tail rows may be stale:\n"
-        "  regenerate with `uv run python -m build.identity_eval --write-fixture <path>`."
+        "  as a graph defect. (2) On a fixture run, an edges file that stores its own tail rows\n"
+        "  may lag the registry; the pass fixture cannot, because it sets derive_tail_membership\n"
+        "  and derives them from sources/registry/*.yaml at load."
     ),
 }
 
@@ -1780,8 +1782,40 @@ def load_edges_from_warehouse() -> dict[str, list[dict]]:
     return edges
 
 
+# The key a fixture sets to have its tail membership rows derived from the registry at load
+# rather than stored. See `load_edges_from_file`.
+DERIVE_TAIL_KEY = "derive_tail_membership"
+
+
 def load_edges_from_file(path: Path) -> dict[str, list[dict]]:
-    return json.loads(path.read_text())
+    """The edge relations in `path`, with the tail membership block derived if it asks for one.
+
+    A file that sets `DERIVE_TAIL_KEY` to true gets `tail_membership_rows` appended to its
+    `membership` relation at load, and must carry no tail rows of its own: a file that both
+    stores and derives the block is contradictory and raises rather than picking one. Every other
+    file is read as written, so a test that writes deliberately stale tail rows still grades them.
+
+    The pass fixture derives its tail block because that block is a pure function of
+    `sources/registry/*.yaml`. Committed, it went stale on every pull request that added a tail
+    row -- a proposal pull request may not regenerate it (ADR-004 item 3), so those failed CI by
+    design -- and two pull requests that both regenerated it conflicted on it. Derived, it is
+    exactly what a fresh `--write-fixture` used to produce, so the fixture run grades the same
+    rows it always did on `main`, on every branch.
+    """
+    doc = json.loads(path.read_text())
+    derive = doc.pop(DERIVE_TAIL_KEY, False)
+    if derive is not True and derive is not False:
+        raise ValueError(f"{path}: {DERIVE_TAIL_KEY} must be true or false, not {derive!r}")
+    if derive:
+        membership = doc.get("membership") or []
+        stored = [row for row in membership if row.get("product_tier") == "tail"]
+        if stored:
+            raise ValueError(
+                f"{path}: sets {DERIVE_TAIL_KEY} and also stores {len(stored)} tail membership "
+                f"row(s); remove the stored rows, the registry supplies them"
+            )
+        doc["membership"] = membership + tail_membership_rows(_route_kinds())
+    return doc
 
 
 # The confidence and method a fixture's tail membership rows carry. Not a claim about what the
@@ -1795,8 +1829,8 @@ FIXTURE_TAIL_METHOD = ("declared",)
 def tail_membership_rows(route_kinds: frozenset[str]) -> list[dict]:
     """The `membership` rows a fixture should carry for the tail, in `WAREHOUSE_COLUMNS` shape.
 
-    Derived from the same `tail_product_rows` truth is, so a fixture regenerated with
-    `--write-fixture` is the corpus's tail declarations and nothing else. `scoring_bearing`
+    Derived from the same `tail_product_rows` truth is, so a fixture that sets
+    `DERIVE_TAIL_KEY` carries the corpus's tail declarations and nothing else. `scoring_bearing`
     mirrors the deployed SQL's own derivation (does the kind have an adoption route), which is
     why this takes `route_kinds` rather than hardcoding `homepage`.
     """
@@ -1816,29 +1850,6 @@ def tail_membership_rows(route_kinds: frozenset[str]) -> list[dict]:
             key=lambda r: (r["slug"], r["artifact_kind"], r["artifact_id"]),
         )
     ]
-
-
-def write_fixture(path: Path, route_kinds: frozenset[str]) -> tuple[int, int]:
-    """Regenerate `path`'s tail membership rows from the tail registry, in place.
-
-    Every other row and relation is left exactly as it was -- only `membership` rows with
-    `product_tier: "tail"` are replaced, so a hand-written head row keeps its wording and a
-    regeneration diff shows the corpus change and nothing else. Returns `(rows removed, rows
-    written)`.
-
-    The fixture stays COMMITTED rather than being generated at test time on purpose: it is what
-    the `identity-eval` workflow grades on every PR, and a gate that builds its own input from
-    the corpus it then grades against cannot fail. Committing it keeps the tail block reviewable
-    in a diff, and `test_the_pass_fixture_tail_rows_match_the_corpus` is what catches it going
-    stale.
-    """
-    doc = json.loads(path.read_text())
-    kept = [row for row in doc.get("membership") or [] if row.get("product_tier") != "tail"]
-    generated = tail_membership_rows(route_kinds)
-    removed = len(doc.get("membership") or []) - len(kept)
-    doc["membership"] = kept + generated
-    path.write_text(json.dumps(doc, indent=2) + "\n")
-    return removed, len(generated)
 
 
 def validate_columns(edges: dict[str, list[dict]]) -> None:
@@ -2118,14 +2129,6 @@ def main(argv: list[str] | None = None) -> int:
             f"copy fails a lowering without one. A previous explanation is never carried forward."
         ),
     )
-    source.add_argument(
-        "--write-fixture", type=Path, metavar="PATH",
-        help=(
-            "regenerate a fixture's tail membership rows from sources/registry/*.yaml and exit "
-            "(scores nothing). Run this after a tail registry edit changes which artifacts the "
-            "tail declares."
-        ),
-    )
     parser.add_argument(
         "--floors", action="store_true",
         help="exit 1 if any relation with automation planned and sufficient truth falls under its floor",
@@ -2166,14 +2169,6 @@ def main(argv: list[str] | None = None) -> int:
         for route, label in ORG_ROUTE_LABELS:
             n, d = pinned[route]
             print(f"  {label:18s} {n}/{d}")
-        return 0
-
-    if args.write_fixture:
-        removed, written = write_fixture(args.write_fixture, _route_kinds())
-        print(
-            f"{args.write_fixture}: replaced {removed} tail membership row(s) with {written} "
-            f"derived from sources/registry/*.yaml"
-        )
         return 0
 
     if args.from_warehouse:
@@ -2218,7 +2213,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[FAIL] {exc}")
             return 2
     else:
-        edges = load_edges_from_file(args.edges)
+        try:
+            edges = load_edges_from_file(args.edges)
+        except ValueError as exc:
+            print(f"[FAIL] {exc}")
+            return 2
 
     try:
         validate_columns(edges)

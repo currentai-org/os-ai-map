@@ -20,14 +20,9 @@ name: identity-eval
 # warehouse tables (they may not exist, and a fork PR has no OSO_API_KEY regardless). The
 # fixture (tests/fixtures/identity_edges_pass.json) carries all four edge tables in the real
 # WAREHOUSE_COLUMNS shape, so this run exercises the scoring math, the tier split and the
-# schema end to end. Its membership rows for the tail are the corpus's own tail declarations, so
-# a tail registry edit makes this run fail on membership_non_scoring's floor (27 truth items,
-# no headroom) until the fixture is regenerated:
-#
-#   uv run python -m build.identity_eval --write-fixture tests/fixtures/identity_edges_pass.json
-#
-# test_the_pass_fixture_tail_rows_match_the_corpus fails first and names that command, so the
-# floor message is not the only signal.
+# schema end to end. Its membership rows for the tail are the corpus's own tail declarations,
+# derived from sources/registry/*.yaml when the fixture loads (it sets derive_tail_membership)
+# rather than stored in it, so a tail registry edit cannot leave this run grading a stale copy.
 #
 # What the fixture run does NOT grade is org's recall invariant. A fixture is a snapshot of what
 # the warehouse emitted on the day it was taken, while truth is the corpus as it is today, so a
