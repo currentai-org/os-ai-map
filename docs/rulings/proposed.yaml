@@ -1,0 +1,358 @@
+# Proposed rulings: reviewer recommendations put to the maintainer.
+#
+# An entry is a recommendation a reviewer made on a PR or in a session. It is never in force: it
+# becomes a ruling only when the maintainer assents, and the ruling is then recorded in log.yaml
+# as a new R- entry, by the maintainer, in the maintainer's words. Until then an agent may not cite
+# a P- entry as authority for a change, and work that rests on one waits.
+#
+# `status` is `proposed` while the maintainer has not answered and `decided` once a ruling has
+# settled the entry; `resolved_by` then names the R- entry or entries that did. A decided entry
+# stays here as the record of what was put to the maintainer. It is still not authority: the
+# ruling is, in the maintainer's words, which may differ from the proposal's.
+#
+# `cited_as` is the R- id the entry was given before it was moved here. Commit messages and PR
+# bodies from 2026-12-17 cite those ids; they referred to these proposals, not to rulings.
+
+proposed:
+  - id: P-2026-12-17-a
+    cited_as: R-2026-12-17-a
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: pr-review
+    refs: [speech_audio, indextts, kokoro, "#1215", R-2026-12-16-d]
+    question: >-
+      Applying R-2026-12-16-d, the draft rule required an unrated synthesizer to lead a rated model
+      on every shared test set its source reports. IndexTTS leads Fish Audio S2 Pro on one such set
+      and not on another. Does one favorable set suffice?
+    proposal: >-
+      It does not need to lead on every test set, but one favorable result is insufficient if
+      comparable results on other relevant tests contradict it. Keep it at or below Kokoro until
+      the evidence supports a higher band.
+    status: decided
+    resolved_by: R-2026-12-17-n
+    executor: agent
+
+  - id: P-2026-12-17-b
+    cited_as: R-2026-12-17-b
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: pr-review
+    refs: [speech_audio, "#1242", R-2026-12-16-e]
+    question: >-
+      Holding the 14 axes that cite the inaccessible Open ASR results, and two placed against them,
+      requires removing their `last_verified` dates. Are the dates removed?
+    proposal: >-
+      Remove all 16 active verification dates. Preserve historical confirmation dates and evidence
+      in the verification queue.
+    status: decided
+    resolved_by: R-2026-12-17-o
+    executor: agent
+
+  - id: P-2026-12-17-c
+    cited_as: R-2026-12-17-c
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: pr-review
+    refs: [afrivoice, "#1227", R-2026-12-16-h]
+    question: >-
+      AfriVoice's licensed releases are CC-BY-4.0, and an ungated Swahili instruction-format copy
+      carries no license. Under R-2026-12-16-h, is every distributed copy a component?
+    proposal: >-
+      Assess every substantive component necessary to use the product, not every optional
+      redistribution or duplicate format. Investigate whether the unlicensed copy contains distinct
+      data before lowering the score.
+    status: decided
+    resolved_by: R-2026-12-17-p
+    executor: agent
+
+  - id: P-2026-12-17-d
+    cited_as: R-2026-12-17-d
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: pr-review
+    refs: [uma, "#1244", R-2026-12-16-f]
+    question: >-
+      The only count attributable to UMA is its gated Hugging Face repository, which does not see the
+      checkpoint fetches its documented loader makes; fairchem-core serves fifteen models, six of
+      them UMA. What does UMA's adoption read?
+    proposal: >-
+      Use the attributable Hub count as a lower bound. Do not assign the entire fairchem-core
+      package's adoption to UMA. Seek a better instrument.
+    status: decided
+    resolved_by: R-2026-12-17-o
+    executor: agent
+
+  - id: P-2026-12-17-e
+    cited_as: R-2026-12-17-e
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: pr-review
+    refs: [whisper, zephyr, "#1244", R-2026-10-17-b]
+    question: >-
+      whisper declares two of its twelve openai/whisper-* checkpoints and zephyr omits zephyr-7b-alpha
+      and its other variants, though R-2026-10-17-b asks for every canonical first-party checkpoint.
+      Are they declared, and what does adoption count?
+    proposal: >-
+      Declare all relevant first-party checkpoints, distinguishing artifact inventory from the
+      channels actually counted toward adoption.
+    status: decided
+    resolved_by: R-2026-12-17-o
+    executor: agent
+
+  - id: P-2026-12-17-f
+    cited_as: R-2026-12-17-f
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: pr-review
+    refs: [build/check_reconciliation.py, "#1147", R-2026-12-07-c]
+    question: >-
+      AD-5 names six conditions that block a release; check_reconciliation enforces one of them, and
+      nothing maps the rest to the gates that enforce them. Should they be mapped?
+    proposal: >-
+      Map all six release-blocking conditions to explicit tests or documented manual checks.
+    status: decided
+    resolved_by: R-2026-12-17-s
+    executor: agent
+
+  - id: P-2026-12-17-g
+    cited_as: R-2026-12-17-g
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: pr-review
+    refs: [milvus, qdrant, pinecone, vllm, openhands, datatrove, dclm, nemo-curator, dolma-toolkit, "#1245",
+      R-2026-12-16-a]
+    question: >-
+      Applying R-2026-12-16-a left mixed cases: storage products placed on feature rungs but labeled
+      `benchmark` by their recipe, category anchors labeled `benchmark` whose value is a feature list,
+      and data-curation tools whose evidence is downstream-model results. Which basis does each take?
+    proposal: >-
+      The basis describes the instrument used to determine the score, not simply the strongest
+      evidence cited in the record. Milvus, Qdrant and Pinecone use feature_matrix if their scores
+      are determined by feature rungs, and the storage recipe is updated accordingly. vLLM and
+      OpenHands retain benchmark only if an explicit, reproducible measured result establishes their
+      anchor position. DataTrove, DCLM, NeMo Curator and Dolma use training_value where downstream
+      model performance is the instrument used to establish their capability. In mixed cases,
+      determine which evidence actually drives the band, and keep ambiguous cases separate from the
+      six straightforward relabels.
+    status: decided
+    resolved_by: R-2026-12-17-n
+    executor: agent
+
+  - id: P-2026-12-17-h
+    cited_as: R-2026-12-17-h
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: pr-review
+    refs: [darijammlu, tulu-3-sft-mixture, naab, typhoon-s-sovereign-capability, indic-rag-suite, afrihate,
+      bibletts, wura, R-2026-12-16-h]
+    question: >-
+      Several records state one clean license while noting a part with other terms, such as source
+      datasets that keep their own licenses. Are they re-read under R-2026-12-16-h, and do they fall?
+    proposal: >-
+      Audit the other compound-license cases under R-2026-12-16-h, including darijammlu, but do not
+      automatically downgrade them solely because their source datasets have different licenses.
+    status: decided
+    resolved_by: R-2026-12-17-p
+    executor: agent
+
+  - id: P-2026-12-17-i
+    cited_as: R-2026-12-17-i
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: session
+    refs: [trellis, tulu-3-sft-mixture, wura, naab, flux, wan, skyreels, qwen-image, hunyuan-3d, "#1253", "#1255", "#1229", "#1250", R-2026-11-13-d,
+      R-2026-12-16-b, R-2026-12-16-h, R-2026-12-17-h]
+    question: >-
+      The compound-license audit and the media re-bands left five licensing and boundary questions:
+      TRELLIS's noncommercial renderers, tulu-3-sft-mixture's noncommercial subset, web-crawl language
+      corpora, the FLUX license tier, and API-only releases. How is each resolved?
+    proposal: >-
+      TRELLIS: accept 2/restricted if the standard installation and advertised textured-mesh
+      functionality require noncommercial components; accept the resulting stage movement.
+      Tulu-3-SFT-Mixture: use 4 with per-component licensing, consistent with existing precedents;
+      document how to exclude the noncommercial rows. Web-crawl corpora: extend the existing four-part
+      test to language corpora; queue insufficiently documented cases rather than automatically
+      downgrading them. FLUX license tier: assess the license of the actual downloadable artifact
+      governing the capability score; public availability does not imply open licensing. API-only
+      releases: exclude them from the capability assessment of downloadable products; count them when
+      the assessed product is itself a hosted service.
+      Settle the hosted-versus-downloadable boundary consistently across the category rather
+      than through product-specific exceptions (FLUX, Wan, SkyReels, Qwen-Image, Hunyuan3D);
+      capability, adoption and openness should refer to a coherent product boundary.
+    status: decided
+    resolved_by: [R-2026-12-17-p, R-2026-12-17-q]
+    executor: agent
+
+  - id: P-2026-12-17-j
+    cited_as: R-2026-12-17-j
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: session
+    refs: [voxcpm, omnivoice, vllm, megatron-lm, sglang, mistral-studio, wildguard, amazon-nova, tensorrt-llm,
+      "#1215", "#1248", R-2026-12-17-a, R-2026-12-17-g]
+    question: >-
+      Two capability-evidence questions remained: what counts as a contradictory result under
+      R-2026-12-17-a, and whether a benchmark of a system that uses a product is a benchmark of the
+      product, with the anchors and mixed cases that turn on it.
+    proposal: >-
+      Contradictory benchmark results: require materially comparable evidence. A weaker result on an
+      unrelated task does not invalidate a stronger result, but conflicting results on the same
+      capability should prevent an unsupported promotion. Capability basis: distinguish a benchmark of a
+      product from a benchmark of a system that happens to use that product. vLLM: feature_matrix unless
+      the measurement establishes vLLM's capability rather than primarily the hardware's performance.
+      Megatron-LM: apply the same standard as vLLM. SGLang: use whichever instrument actually determines
+      its band. Mistral Studio: hold the affected axis pending a fresh source review. WildGuard: retain
+      benchmark if the measured result determines its band and the scope judgment merely establishes
+      applicability. Amazon Nova: preserve the existing hold. TensorRT-LLM: require a relevant measured
+      result or reclassify the basis.
+    status: decided
+    resolved_by: R-2026-12-17-n
+    executor: agent
+
+  - id: P-2026-12-17-k
+    cited_as: R-2026-12-17-k
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: session
+    refs: [.github/workflows/proposals.yml, skills/publish-release/SKILL.md, "#1145", "#1247", "#1249",
+      R-2026-12-17-b, R-2026-12-17-f]
+    question: >-
+      The bridge hardening and the AD-5 mapping left operational questions: how the reviewed
+      asset-counters branch is protected, and four release-control follow-ups (branch protection,
+      missing provenance, retained historical evidence, persistent disagreement records).
+    proposal: >-
+      Asset-counters workflow: apply the same reviewed-branch protection and exact-head concurrency
+      safeguards as the proposals bridge. Branch protection: require the validate check on main; ensure
+      the review requirement accommodates delegated reviewers without allowing unreviewed score changes.
+      Missing provenance: preserve the existing baseline-adjudication transition; do not introduce
+      premature release blockers. Historical evidence: require the previous verification date and
+      supporting evidence to remain recorded in the corresponding hold. Disagreement persistence:
+      implement the persistent queue in #1145; Actions summaries are not a sufficiently durable audit
+      trail.
+    status: decided
+    resolved_by: R-2026-12-17-s
+    executor: agent
+
+  - id: P-2026-12-17-l
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: session
+    refs: [zephyr, "#1244", R-2026-10-16-a]
+    question: >-
+      Three questions from the zephyr adoption re-read: whether intermediate SFT checkpoints count
+      toward adoption, how an optional variant under a different license is recorded in openness,
+      and whether declaring more artifacts invalidates an earlier derived adoption date.
+    proposal: >-
+      Exclude intermediate SFT checkpoints from adoption counts. Distinguish independently usable
+      model releases from intermediate training artifacts, and apply this consistently across model
+      families. Record the Gemma-licensed variant as a separate openness component, including its
+      license obligations. Retain the existing openness score because this is an optional variant,
+      not a required component. Invalidate the earlier derived adoption verification date. Preserve
+      the last confirmed band and historical evidence in the hold until a verification run covers
+      all four qualifying models.
+    status: decided
+    resolved_by: R-2026-12-17-o
+    executor: agent
+    note: >-
+      The reviewer approved these three for zephyr and directed #1244 to apply them and merge. The
+      cross-family statement in the first sentence is the part that needs the maintainer's assent
+      before it is applied to other products.
+
+  - id: P-2026-12-17-m
+    date: 2026-12-17
+    proposed_by: reviewer recommendation, posted from the ccerv1 account
+    venue: session
+    refs: [media_generation, "#1257", R-2026-12-16-c, stable-diffusion, midjourney, hunyuan-image, glm-image,
+      omnigen, hunyuan-video, mochi]
+    question: >-
+      The media_generation recipe's rung 1 reads "released, with no entry on its modality's board", so a
+      model a board drops falls to 1. The calibration review (#1257) instead held seven dropped models at
+      their last confirmed band. Should the rung's text follow?
+    proposal: >-
+      Leaderboard disappearance is not evidence of capability deterioration. Use current, comparable
+      evidence wherever available. Otherwise, preserve the last confirmed band and historical evidence,
+      and place the axis on hold.
+    status: decided
+    resolved_by: R-2026-12-17-r
+    executor: agent
+    note: >-
+      Applied to the seven models in #1257 on the reviewer's direction. If the maintainer assents, the
+      rung's text changes to "never listed on its modality's board", with a sentence that a model the
+      board drops is held at its last placement.
+
+  - id: P-2026-12-17-n
+    date: 2026-12-17
+    proposed_by: agent recommendation, from the inference_code capability-recipe pass
+    venue: pr-review
+    refs: [inference_code, fireworks-inference, mistral-studio, hugging-face-inference-providers, groq-inference,
+      cerebras-inference, sambanova-cloud, together-inference-engine, vllm, model_hubs, R-2026-12-17-n,
+      R-2026-12-17-q, R-2026-12-17-r]
+    question: >-
+      inference_code has no capability recipe, and five hosted providers are held until one names an
+      instrument. The engines are placed by serving features against vllm. The hosted providers were
+      placed on Artificial Analysis speed readings, and no Artificial Analysis provider board ranks
+      them together: on 2026-12-17 the gpt-oss-120b board ranks 13 providers, Cerebras and Groq among
+      them, with no Fireworks or Mistral, the GLM-5.3 board ranks 27, Fireworks and SambaNova among
+      them, with no Cerebras, Groq or Mistral, Mistral's page lists mainly its own models, and Hugging
+      Face Inference Providers runs no models and has no Artificial Analysis page. Which instrument
+      does the category designate, and how is each kind of product read on it?
+    proposal: >-
+      Read every product on one serving-capability ladder, as model_hubs reads hosted and self-hosted
+      registries on one quantity. Write the rungs as serving capabilities a product has or lacks, with
+      vllm as the root, and read a hosted service on what its public service exposes (R-2026-12-17-q).
+      Do not designate a provider board. An Artificial Analysis placement stays admissible benchmark
+      evidence for the products a board ranks, recorded in note and sources. It does not set a band,
+      because placements on boards with different provider sets do not compare. Keep the five holds
+      until the ladder is written, then re-read every hosted service on it. That may re-band groq and
+      cerebras from 5, so the re-read PR carries the stage and gap review. The alternative is to
+      designate one model's provider board for the hosted services. That would leave Fireworks,
+      Mistral Studio and Inference Providers with no reading, and it would need a separate rule for
+      choosing the model.
+    status: proposed
+    executor: agent
+
+  - id: P-2026-12-18-a
+    date: 2026-12-18
+    proposed_by: agent recommendation, from the 2026-12-17 and 2026-12-18 refresh passes
+    venue: pr-review
+    refs: [docs/reference/adoption.md, physionet, reducto, mathpix, exa-search-api, serper, data_hubs]
+    question: >-
+      adoption.md moves an all-time or cumulative total to reported_traction with a banded_quantity
+      "and keeps its level". Three records abstained because their vendors published no figure, and
+      each vendor now publishes a running total, so there is no level to keep: physionet ("more than
+      250,000 registered users"), mathpix ("5M+ Users Globally", "3K+ Organizations", "50B+ PDF Pages
+      Converted") and reducto ("Over 10,000,000,000 pages processed"). All three are held. May an
+      abstention be replaced by a level read off such a total, and on which scale?
+    proposal: >-
+      Where the total counts people or accounts, band it on the active-users scale as reported_traction,
+      with a banded_quantity naming the total and confidence no higher than medium, the same reading
+      #1273 gave serper: physionet 3 (100K-1M), mathpix 4 (1M-10M). Where it counts work done, such as
+      pages processed, no scale reads it, so keep the abstention, date it, and name the figure in the
+      note: reducto. For physionet, read the data_hubs adoption caution of 2026-10-07 as barring catalog
+      size and client-package downloads, which are proxies for something other than use, and not a
+      count of the hub's own users. The alternative is to keep all three abstentions and date them,
+      which leaves a published user count unread beside exa and serper, which are banded on one.
+    status: proposed
+    executor: agent
+
+  - id: P-2026-12-18-b
+    date: 2026-12-18
+    proposed_by: agent recommendation, from the deployment refresh (#1274)
+    venue: pr-review
+    refs: [beta9, deployment, R-2026-12-17-o, docs/reference/identity.md]
+    question: >-
+      beta9's repository (beam-cloud/beta9) and every file the record cites from it return 404, and none
+      of the organization's 52 public repositories replaces it. The PyPI package is still released
+      (0.1.303, 2026-12-09) with no license or repository declared, and Beam's pricing page still sells
+      a self-hosted product, now with microVMs. Openness (5) and capability (3) are held at their
+      2026-09-29 readings. Is beta9 re-scored as a closed product, or recorded as an open project that
+      ended, and is Beam's microVM tier inside its boundary?
+    proposal: >-
+      Record it as an ended open project through update-product: set lifecycle to say the public
+      repository was withdrawn in late 2026, keep the product on the map as ADR-004 requires, and
+      re-score openness on what is distributed now, a PyPI package that declares no license, the way the
+      shared ladder reads an undeclared license on pytorch-hub. Keep capability held until a re-read of Beam's current documentation.
+      Treat the microVM tier as part of the same hosted offering unless Beam names it separately. The
+      alternative is to hold both axes until Beam names a successor or the repository returns.
+    status: proposed
+    executor: agent

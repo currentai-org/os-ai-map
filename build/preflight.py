@@ -55,6 +55,7 @@ PLAN: dict[str, tuple[str, str]] = {
     "Validate sources (schema + cross-file invariants)": (RUN, ""),
     "Run tests": (RUN, ""),
     "Verification gates (invariant, digests, producible-pairs)": (RUN, ""),
+    "Persistent disagreement queue": (RUN, ""),
     "Capability gate (recorded comparisons hold)": (RUN, ""),
     "Recipe gate (structure, deferral completeness, discarded evidence)": (RUN, ""),
     "Components gate (a structured mapping matches its raw string)": (RUN, ""),
@@ -82,6 +83,11 @@ PLAN: dict[str, tuple[str, str]] = {
         "alongside a build/*.py producer change -- which is a fact about the PR's diff against "
         "its merge base. `uv run python -m build.goldens --check --strict` is the local "
         "equivalent and is worth running by hand whenever a change moves the golden.",
+    ),
+    "Persistent disagreement queue keeps its history (against the base)": (
+        CI_ONLY,
+        "compares the queue file with the PR's base, which exists only in a pull_request run. The "
+        "local equivalent is `uv run python -m build.disagreement_queue check --base-ref origin/main`.",
     ),
     "Semantic diff against the base (stage, gaps, tiers, untouched-row rewrites)": (
         CI_ONLY,

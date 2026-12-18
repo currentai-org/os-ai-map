@@ -102,41 +102,55 @@ adoption:
     http_status: 200
     content_sha256: f8b52ce4724774be7588add96c8f296d4df5a136381749f1e93ba9e5e353afc2
 capability:
-  score: 1
-  basis: feature_matrix
-  value: released song-generation weights with vocals, lyrics and score conditioning; no YuE entry on the Artificial
-    Analysis music boards (instrumental, 19 models; vocals, 14 models) read 2026-11-12
-  confidence: medium
+  score: 2
+  basis: benchmark
+  basis_detail: WildSongBench, the YuE2 paper's Tables 1 and 2 as published on the YuE2-3B model card, against
+    MiniMax Music 3 and 2.6, Suno v6 and Mureka 9, which the Artificial Analysis music boards rank
+  value: 'YuE2 on WildSongBench (192 prompts), as its model card reports: SongBench average 6.7316 against
+    6.3222 for MiniMax Music 2.6, 6.2830 for MiniMax Music 3, 6.5562 for Suno v6 and 6.9377 for Mureka 9.
+    ACE Music''s re-run of the released code measures 6.4936, still above both MiniMax rows and below Suno
+    v6. On AA-Music-Instrumental v1.1, 20 entries as served 2026-12-17, MiniMax Music 3.0 is 12th and MiniMax
+    Music 2.6 14th, in the lower half, Suno v6 1st and Mureka V9 5th; no YuE entry on either music board.'
+  confidence: low
   relative_to: musicgen
-  relation: one_below
+  relation: at
   comparison:
-    last_attested: '2026-11-12'
+    last_attested: '2026-12-17'
     sources:
     - url: https://artificialanalysis.ai/music/leaderboard/instrumental
-      shows: 'Re-read of the peer: "MusicGen" still on the AA-Music-Instrumental v1.1 board, 19th of 19 at an Elo of
-        868, in its lower half; YuE has no entry on it, so it sits one level below.'
-      accessed: '2026-11-12'
+      shows: 'Re-read of the peer: "MusicGen" 20th of 20 on "AA-Music-Instrumental v1.1" at an Elo of 861.08,
+        in its lower half.'
+      accessed: '2026-12-17'
       http_status: 200
-      content_sha256: 8310a4a08fea24fcedcd76f904ba3697404c0f94de96fe6eca0df81f4a5f91de
-  note: YuE2 writes complete songs with vocals, and its authors report results level with Suno on their own benchmark,
-    but it has no placement on the public music arenas, where MusicGen at least appears.
-  last_verified: '2026-11-12'
+      content_sha256: 71c59895a3185997ee98d61ce6db23caf1d3b0756ff02765469827de74fd2703
+  note: YuE2 writes complete songs with vocals and has no entry on the public music arenas. On a published
+    song benchmark it scores above both MiniMax Music releases the instrumental arena ranks in its lower
+    half, and an independent re-run agrees. Its authors also report it ahead of Suno v6, the arena's leader,
+    which the re-run does not reproduce, so it is not placed higher.
+  last_verified: '2026-12-17'
   sources:
-  - url: https://artificialanalysis.ai/music/leaderboard/instrumental
-    shows: The "AA-Music-Instrumental v1.1" board lists 19 models, from "Suno v6" first to "MusicGen" 19th, and no YuE
-      entry.
-    accessed: '2026-11-12'
-    http_status: 200
-    content_sha256: 8310a4a08fea24fcedcd76f904ba3697404c0f94de96fe6eca0df81f4a5f91de
-  - url: https://artificialanalysis.ai/music/leaderboard/vocals
-    shows: The "AA-Music-Vocal v1.1" board lists 14 models, from "ACE Music v1" first to "Melodia v3" 14th, and no YuE
-      entry.
-    accessed: '2026-11-12'
-    http_status: 200
-    content_sha256: f733bf0b98e3f3dfd79b766f654fa027167859e44be45f71313bee57f68656bf
   - url: https://huggingface.co/m-a-p/YuE2-3B/raw/main/README.md
-    shows: 'Card: "Turn lyrics and a style prompt into a complete song with vocals and accompaniment"; "48 kHz stereo
-      songs on a 24GB GPU"; on the authors'' WildSongBench, best-of-8 YuE2 scores 6.9632 against 6.8721 for Suno v5.'
-    accessed: '2026-11-12'
+    shows: 'WildSongBench rows: "| **YuE2** | 5.9075 | 6.7316 |", "| MiniMax Music 3 | 5.3482 | 6.2830 |",
+      "| MiniMax Music 2.6 | 5.4437 | 6.3222 |", "| Suno v6 | 5.6558 | 6.5562 |" and "| Mureka 9 | 6.0488
+      | 6.9377 |".'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 469ac88a01ef1be99a60ece8fdf1f3b81221e7c6943048782ed7487e06d159f0
+  - url: https://raw.githubusercontent.com/ACE-Music/ACE-Music-V1-Flash/main/docs/RESULTS.md
+    shows: 'Re-run of the released YuE2 code: "| *Ours:* YuE2 (current decoder) | 5.6515 | 6.4936 |"; the
+      paper rows are marked "We did not run the paper''s rows."'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: ff20324d2b3949865bf718ac81354e19f48a5162bf7c50725a1e72a6ee2cc51d
+  - url: https://artificialanalysis.ai/music/leaderboard/instrumental
+    shows: 'Board "AA-Music-Instrumental v1.1", 20 entries: "Suno v6" 1st, "Mureka V9" 5th, "MiniMax Music
+      3.0" 12th (Elo 1000) and "MiniMax Music 2.6" 14th (Elo 998.71); no YuE entry.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 71c59895a3185997ee98d61ce6db23caf1d3b0756ff02765469827de74fd2703
+  - url: https://artificialanalysis.ai/music/leaderboard/vocals
+    shows: Board "AA-Music-Vocal v1.1", 16 entries, from "Mureka V9.6" first to "Melodia v3" 16th, with
+      "MiniMax Music 3.0" 13th and "MiniMax Music 2.6" 14th; no YuE entry.
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 28a5cfbf4b291436986b185c8ab2489b447c94c4969b6471e1561da07a24ecc9

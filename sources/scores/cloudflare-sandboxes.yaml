@@ -28,37 +28,43 @@ openness:
   raw: license:Proprietary;source:closed;service:proprietary Cloudflare edge (Workers/Durable Objects/Dynamic
     Worker Loader - no self-host of the isolate/container plane);open-part:Sandbox SDK only (@cloudflare/sandbox
     Apache-2.0, cloudflare/sandbox-sdk on GitHub);pricing:Workers paid plan, Dynamic Workers $0.002/unique-worker/day
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://github.com/cloudflare/sandbox-sdk
-    shows: Apache-2.0 SDK; runs on Cloudflare Containers/Workers/Durable Objects (managed edge)
-    accessed: '2026-06-04'
+    shows: SDK repository "Run sandboxed code environments on Cloudflare's edge network", with packages/sandbox
+      and a root LICENSE; runs on Cloudflare Containers, Workers and Durable Objects (managed edge)
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 50353b14c76f200203b11ad16d42ba18386b1f697894560ac8322c825386b6dd
   - url: https://blog.cloudflare.com/dynamic-workers/
-    shows: Dynamic Worker Loader open beta, isolate sandboxing, post-beta $0.002/worker/day pricing
-    accessed: '2026-06-04'
+    shows: Dynamic Worker Loader "is now in open beta, available to all paid Workers users", isolate sandboxing,
+      priced at "$0.002 per unique Worker loaded per day"
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: fbedc70eb225162f6eed6944b0c1f98a043eb848aae0c7e89f6da53f21e7170b
   - url: https://blog.cloudflare.com/dynamic-workers/
     shows: Dynamic Worker Loader is an API by which a Cloudflare Worker instantiates another Worker in its
       own sandbox, running on Cloudflare's platform; open beta to all paid Workers users; priced at $0.002
       per unique Worker loaded per day on top of normal Workers CPU and invocation charges. No self-hosted
       deployment of the isolate or container plane is offered.
-    accessed: '2026-08-13'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: cdc47b64a241214658a4c701464ca4f358d099314884db539eae4077c8f7e632
+    content_sha256: fbedc70eb225162f6eed6944b0c1f98a043eb848aae0c7e89f6da53f21e7170b
     establishes:
     - source
     - license
   - url: https://api.github.com/repos/cloudflare/sandbox-sdk
     shows: Repository public and unarchived, described as "Run sandboxed code environments on Cloudflare's
       edge network"; license reported as NOASSERTION because the root LICENSE is a pointer file.
-    accessed: '2026-08-13'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: e7830b0a5afa9835b918215a3d8dcb9a0cbaafd50277ec378850cd9a5ef71d97
+    content_sha256: 8f3c38606bd5d485bd515aaab6902a6f9f1815f6b6e1a7ca82ff7e841b3a8314
     establishes:
     - source
   - url: https://raw.githubusercontent.com/cloudflare/sandbox-sdk/main/packages/sandbox/LICENSE
     shows: The published SDK package LICENSE is the verbatim "Apache License" text, "Version 2.0, January
       2004", governing only the client SDK.
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
   - url: https://www.cloudflare.com/terms/
@@ -67,59 +73,60 @@ openness:
       software, services" of the Service "are protected by all relevant intellectual property and proprietary
       rights and applicable laws", with "Cloudflare reserves all rights to the Materials not granted expressly
       in this Agreement".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 72ddf4639e105c68cb8de1de145dab46df34ca7193fdd7cb5a23f5857bc60184
+    content_sha256: 20744dbf2513e4fc11f9883e52120c5fcd9baa7cec98805cc426dddc144847b0
     establishes:
     - license
     - source
   - url: https://raw.githubusercontent.com/cloudflare/workerd/main/README.md
-    shows: The open-source workerd README warns that it "is not a hardened sandbox" and "on its own does
-      not contain suitable defense-in-depth", while the Cloudflare Workers hosting service "uses many additional
-      layers of defense-in-depth", so the self-hostable runtime is not the hardened isolate plane the managed
-      service runs.
-    accessed: '2026-09-29'
+    shows: The open-source workerd README says "`workerd` is not a hardened sandbox." and "on its own lacks
+      defense-in-depth against implementation bugs", while Cloudflare Workers "adds multiple layers of defense-in-depth",
+      so the self-hostable runtime is not the hardened isolate plane the managed service runs.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 7657997fb92fc96d196af245c473c5460e386ec3e2ac3ec1fa7f05d69de12a6f
+    content_sha256: d5c3153e1ce2854d6ea7df4a527448908fa07eec3e434032ecaeb145e5407a23
     establishes:
     - source
   - url: https://registry.npmjs.org/@cloudflare%2Fsandbox
     shows: npm registry metadata for the package, described as "A sandboxed environment for running commands"
       with the repository "git+https://github.com/cloudflare/sandbox-sdk.git" and the license "Apache-2.0".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 49c4088846ec2ff7050b3ff3b9a81477cd9355332da7cc44ca43bec4f88a07a0
+    content_sha256: 0e5272583669129b4c188608e19aae71da529922b363a6d6605844a99ea6b93b
 adoption:
   level: 4
   reach: 1M-10M
   signal_type: usage_volume
   confidence: medium
   note: Adoption is measured by npm downloads of @cloudflare/sandbox, the product's own SDK package, over
-    a trailing month ending 2026-08-09. Package downloads include the usual CI and mirror inflation, and
+    a trailing month ending 2026-12-16. Package downloads include the usual CI and mirror inflation, and
     the only other adoption signal, a single customer's execution-request volume during Dynamic Workers'
     open beta, counts requests rather than distinct users.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://api.npmjs.org/downloads/point/last-month/@cloudflare/sandbox
-    shows: ~533,043 downloads May 4-Jun 2 2026
-    accessed: '2026-06-04'
-  - url: https://api.npmjs.org/downloads/point/last-month/@cloudflare%2Fsandbox
-    shows: '{"downloads":2284513,"start":"2026-08-29","end":"2026-09-27","package":"@cloudflare/sandbox"}'
-    accessed: '2026-09-29'
+    shows: 6,368,522 downloads of @cloudflare/sandbox over 2026-11-17 to 2026-12-16
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 5c81602f139cd88c0140ec58323fb8e036a1ed987f73320b4ccfbb2091bfd8c1
+    content_sha256: 32039257b78f04711d6747b418c5255224932e18bb44c1899be5dd9e2ae9b706
+  - url: https://api.npmjs.org/downloads/point/last-month/@cloudflare%2Fsandbox
+    shows: '{"downloads":6368522,"start":"2026-11-17","end":"2026-12-16","package":"@cloudflare/sandbox"}'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 32039257b78f04711d6747b418c5255224932e18bb44c1899be5dd9e2ae9b706
   - url: https://registry.npmjs.org/@cloudflare%2Fsandbox
     shows: npm registry metadata for the package, described as "A sandboxed environment for running commands"
       with the repository "git+https://github.com/cloudflare/sandbox-sdk.git" and the license "Apache-2.0".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 49c4088846ec2ff7050b3ff3b9a81477cd9355332da7cc44ca43bec4f88a07a0
+    content_sha256: 0e5272583669129b4c188608e19aae71da529922b363a6d6605844a99ea6b93b
   - url: https://blog.cloudflare.com/dynamic-workers/
     shows: Launch post quoting the CTO of Zite that "Zite now services millions of execution requests daily
       thanks to Dynamic Workers."
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: e3c2ec0d86e9e7e3f1dd3060f1030460190bafa040c21623505e14643b71e0fe
+    content_sha256: fbedc70eb225162f6eed6944b0c1f98a043eb848aae0c7e89f6da53f21e7170b
 capability:
   score: 4
   basis: feature_matrix
@@ -134,42 +141,45 @@ capability:
     that Cloudflare's own launch post says take hundreds of milliseconds to boot. Dynamic Workers is in
     open beta, and its only scale evidence is one customer's reported request volume rather than a published
     limit.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://blog.cloudflare.com/dynamic-workers/
     shows: Launch post saying of containers that "containers are expensive and slow to start, taking hundreds
       of milliseconds to boot", and that platforms "can also block or intercept any network requests" from
       generated code.
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: e3c2ec0d86e9e7e3f1dd3060f1030460190bafa040c21623505e14643b71e0fe
+    content_sha256: fbedc70eb225162f6eed6944b0c1f98a043eb848aae0c7e89f6da53f21e7170b
   - url: https://blog.cloudflare.com/dynamic-workers/
     shows: Launch post stating "Dynamic Worker Loader has no such limits" on global concurrent sandboxes
       and sandbox creation rate, and "An isolate takes a few milliseconds to start and uses a few megabytes
       of memory."
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: e3c2ec0d86e9e7e3f1dd3060f1030460190bafa040c21623505e14643b71e0fe
+    content_sha256: fbedc70eb225162f6eed6944b0c1f98a043eb848aae0c7e89f6da53f21e7170b
   - url: https://github.com/cloudflare/sandbox-sdk
-    shows: 'container-backed sandbox: run commands, manage files, background processes, expose services'
-    accessed: '2026-06-04'
-  - url: https://www.computesdk.com/benchmarks/sandboxes/
-    shows: ComputeSDK sandbox benchmarks page, described as "Independently verified sandbox benchmarks run
-      on a recurring schedule." and carrying a "Sandbox Burst TTI" leaderboard that lists Cloudflare among
-      the providers.
-    accessed: '2026-09-29'
+    shows: 'container-backed sandbox SDK, "Run sandboxed code environments on Cloudflare''s edge network":
+      run commands, manage files, background processes, expose services'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 0f453e7ab471e8b9c112995fbd291672e66deb9fe71a73fa7f4415f825401aa8
+    content_sha256: 50353b14c76f200203b11ad16d42ba18386b1f697894560ac8322c825386b6dd
+  - url: https://www.computesdk.com/benchmarks/sandboxes/
+    shows: 'ComputeSDK sandbox benchmarks page, "Independently verified sandbox benchmarks run on a recurring
+      schedule.", read Dec 17, 2026: Cloudflare is 26th of 43 on Filesystem Snapshot & Restore at 77.92
+      and 23rd of 43 on OS Capabilities at 85.87.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 1178a55e8b51454170bfca58a128d2074957d32304a91dda133fb49140e234e3
   - url: https://api.github.com/repos/cloudflare/sandbox-sdk
     shows: Repository active and unarchived, described as "Run sandboxed code environments on Cloudflare's
       edge network" - the container-backed path for arbitrary code.
-    accessed: '2026-08-13'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: e7830b0a5afa9835b918215a3d8dcb9a0cbaafd50277ec378850cd9a5ef71d97
+    content_sha256: 8f3c38606bd5d485bd515aaab6902a6f9f1815f6b6e1a7ca82ff7e841b3a8314
   - url: https://developers.cloudflare.com/sandbox/concepts/architecture/
-    shows: Sandbox SDK architecture page stating "Sandbox SDK combines Workers, Durable Objects, and Containers
-      for secure code execution." across a client SDK layer, a Durable Object layer and a container runtime
-      layer.
-    accessed: '2026-09-29'
+    shows: 'Sandbox SDK architecture page: the SDK "combines three Cloudflare technologies to provide secure,
+      stateful, and isolated execution", in layers "Layer 1: Client SDK", "Layer 2: Durable Object" and
+      "Layer 3: Container Runtime".'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 1f44e0c22d87b6fe2b1adb6eec4172a2b25a13bde9ed5a682d3cb155f914f661
+    content_sha256: aea5f75ab80ee62f36ff913fb8c60fa0af924a85cc6b09d3df75222e8e6f1d8b

@@ -34,10 +34,10 @@ adoption:
   signal_type: reported_traction
   confidence: medium
   banded_quantity: Perplexity consumer-app MAU (45M+, aggregator-reported), not API requests or developers
-  note: Perplexity publishes no standalone request or developer count for the Sonar API, though its own
-    documentation confirms the API is a core developer surface. Independent reporting puts the parent consumer
-    app at mass scale, but that figure covers app usage rather than API traffic, so the API's traction here
-    is inferred from that platform scale rather than measured directly.
+  note: Perplexity publishes no standalone request or developer count for the Agent API or the Sonar API
+    it replaced, though its own documentation confirms the API is a core developer surface. Independent
+    reporting puts the parent consumer app at mass scale, but that figure covers app usage rather than API
+    traffic, so the API's traction here is inferred from that platform scale rather than measured directly.
   sources:
   - url: https://docs.perplexity.ai/
     shows: Sonar, Search API, Embeddings API and Agent API documented as first-class developer surfaces. No
@@ -52,19 +52,27 @@ adoption:
 capability:
   score: 5
   basis: feature_matrix
-  value: an Agent API documented as "web-grounded answers with built-in citations in one call", alongside a
-    Search API returning "raw, ranked web search results with advanced filtering", both sold under the Perplexity
-    API
+  value: an Agent API documented as "web-grounded answers with citations", alongside a Search API returning
+    "ranked web results as JSON with extracted page text" with "No generated answer", both sold under the
+    Perplexity API
   confidence: medium
   note: Perplexity's Agent API composes a cited answer directly, and the same platform exposes raw ranked
     results too, combining discovery with a synthesized response. That marks the frontier of the category;
     other composed-answer products are compared against Perplexity or against Grounding with Bing Search.
-  last_verified: '2026-09-17'
+  last_verified: '2026-12-17'
   sources:
   - url: https://docs.perplexity.ai/getting-started/overview
-    shows: 'The Available APIs list: "Agent API - Get web-grounded answers with built-in citations in one call"
-      and "Search API - Get raw, ranked web search results with advanced filtering and real-time data", both
-      under the Perplexity API.'
-    accessed: '2026-09-17'
+    shows: 'The Available APIs list: Agent API, "Get web-grounded answers with citations. Use frontier or
+      open-weight models with tools for search, page retrieval, code execution, and more."; Search API,
+      "Get ranked web results as JSON with extracted page text, for your own model or agent to read. No
+      generated answer, billed per request."'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 973d372127f63242bca54832828b157c940f96340b7514bfd496b4b9f7ee35a3
+    content_sha256: 8bcc234de5201953005788e0dab73b6d6ee40231447d269545618b125871cbe7
+  - url: https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview.md
+    shows: '"Sonar Chat Completions support ended on September 27, 2026. Synchronous and streaming requests
+      keep working: they are being reformulated as Agent API requests"; the Agent API is described as "a
+      major upgrade of Sonar Chat Completions".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 0d69d139473c27a675e7eaab62a2efc02b9ff1c02a84d16eb22010f125b92395

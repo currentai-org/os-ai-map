@@ -19,15 +19,14 @@ openness:
         detail: beam.cloud) fully-managed GPU cloud (proprietary
         raw: Beam (beam.cloud) fully-managed GPU cloud (proprietary)
   confidence: high
-  note: Beta9 ships under AGPL-3.0, and the entire server stack — gateway, scheduler, worker and billing
-    — sits in the same public tree, with no enterprise directory or license-key gate. Beam's managed cloud
-    adds concurrency, seats and log retention, but withholds no capability and offers a self-hosted option
-    that runs entirely in the customer's environment.
+  note: Beta9 was published under AGPL-3.0, with the entire server stack - gateway, scheduler, worker and
+    billing - in one public tree and no enterprise directory or license-key gate. That repository is no
+    longer public, so whether the runtime is still open is unconfirmed; Beam still sells its managed cloud
+    and a self-hosted product.
   raw: license:AGPL-3.0(OSI, copyleft);source:public;managed-tier:Beam (beam.cloud) fully-managed GPU cloud
     (proprietary);core-gated:ungated(the whole AGPL-3.0 stack is in the repo - gateway, scheduler, worker,
     proto, deploy manifests and even the billing service - with no second license file and no license-key
     module, and Beam sells concurrency, seats and retention on the hosted cloud)
-  last_verified: '2026-09-29'
   sources:
   - url: https://github.com/beam-cloud/beta9
     shows: AGPL-3.0 license; open source serverless AI runtime; engine powering managed Beam cloud (beam.cloud)
@@ -138,11 +137,10 @@ capability:
     a second, sandboxes 1-3 seconds; language/runtime breadth:Python AI workloads + GPU (4090/H100); persistence:volume
     storage; scale:parallelize across hundreds of containers + autoscaling
   confidence: medium
-  note: Beta9 is a serverless container runtime with GPU support, persistent volumes, autoscaling and a
-    sandbox primitive for model-generated code, and it launches containers in under a second. It isolates
-    workloads at the container level rather than in a VM or microVM, which puts it two steps below Firecracker
-    despite that launch speed.
-  last_verified: '2026-09-29'
+  note: As last published, Beta9 was a serverless container runtime with GPU support, persistent volumes,
+    autoscaling and a sandbox primitive for model-generated code, launching containers in under a second
+    but isolating them at the container level, two steps below Firecracker. Its source is no longer public
+    and Beam's hosted service now also runs workloads in microVMs, so that placement is unconfirmed.
   sources:
   - url: https://github.com/beam-cloud/beta9
     shows: 'serverless runtime: rapid container launches, parallelize across hundreds of containers, GPU

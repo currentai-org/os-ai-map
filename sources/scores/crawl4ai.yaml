@@ -80,16 +80,18 @@ capability:
   value: '`AsyncWebCrawler.arun(url=...)` fetches a URL the caller names and returns markdown, with extraction
     strategies, hooks, session reuse and proxy rotation around it; the CLI takes a URL the same way'
   confidence: high
-  note: Crawl4AI's core interface, `arun`, takes a URL to fetch rather than a query to search, and its crawling
-    follows links from that URL rather than searching an index. Because it never accepts a query, it covers
-    only the retrieval half of a find-then-extract workflow, not the discovery half a search interface would
-    add.
-  last_verified: '2026-09-17'
+  note: Crawl4AI's library takes a URL to fetch rather than a query to search, and its crawling follows
+    links from that URL rather than searching an index. Web search and answers are sold separately in the
+    hosted Crawl4AI Cloud, so the open-source crawler covers only the retrieval half of a find-then-extract
+    workflow.
+  last_verified: '2026-12-17'
   sources:
   - url: https://raw.githubusercontent.com/unclecode/crawl4ai/main/README.md
-    shows: 'The quickstart: `async with AsyncWebCrawler() as crawler: result = await crawler.arun(url="https://www.nbcnews.com/business")`,
-      and the CLI `crwl https://www.nbcnews.com/business -o markdown`. Both take a URL. No query-based search
-      interface appears in the README.'
-    accessed: '2026-09-17'
+    shows: The README's "Which one?" table offers web search ("/search, /serp and /answer") only in the
+      hosted Crawl4AI Cloud, priced on its own ("1,000 free credits a month; plans from $10"), against "Free,
+      Apache-2.0" for the library; the repository is "home to the Apache-2.0 crawler that powers Crawl4AI
+      Cloud". The library quickstart is result = await crawler.arun(url=...) and the CLI is crwl with a
+      URL. The library takes no query.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 3de808095d5cb8101f2467b9646a795a76e1d81d8cf7d953c171c66d7ae0d3dd
+    content_sha256: 1720d6748f6b1b497efb8d79d28a135cbcaf812bbcd0d8e999a14a48bd26fab3

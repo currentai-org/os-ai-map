@@ -461,27 +461,49 @@ a pass applies them.
   decline. A confirmed factual error is corrected by a person in either direction, with the evidence
   in the note, and a discontinued product keeps its place and records it in `lifecycle`
   (R-2026-12-07-a).
+- **The weekly reconciliation records every disagreement and says when one is due, never acts on
+  it.** Each disagreement is kept in the persistent disagreement queue
+  (`sources/snapshots/adoption_disagreements.yaml`) with when it was first and last seen and how
+  many weeks in a row. A higher band measured on two consecutive weeks is due for an upgrade
+  proposal; a lower band on the same instrument for eight consecutive weeks is due for an
+  investigation of the decline; a lower band for fewer weeks is recorded and nothing more; a
+  different instrument is a coverage question however long it lasts. Both thresholds are defaults,
+  to be calibrated. A due entry is a work item for a person, who re-reads the evidence and makes any
+  change in a pull request; the queue never re-bands an axis or removes a date, and a disagreement
+  that stops keeps its record, marked resolved
+  ([the operations runbook](../operations/deploy-evaluation.md#the-persistent-disagreement-queue)).
 - **A measured signal on an already-declared artifact beats a hand-set band.** The artifact was
   declared, so the count is the instrument the record already claims to have been read with, and
   the band follows the count. A person re-reading it re-bands, with the figure in the note, within
   the limits of the bullet above.
 - **...but only when the declaration covers the product.** A count on two checkpoints of a
   family that ships fourteen, or on the one channel the route sums when the product ships through
-  two, is a precise reading of a partial channel, and a partial channel is undercoverage ("The
-  mirror trap" below). The winning machine route does not override known family or distribution
-  coverage. Declare the family's checkpoints or the missing channel first and band on the fuller
-  count; where the route cannot yet sum what the product ships through, the curated band stands
+  two, is a precise reading of a partial channel. Treat incomplete measurement coverage as
+  undercoverage, not necessarily as low adoption ("The mirror trap" below). The winning machine
+  route does not override known family or distribution coverage. Declare the family's
+  checkpoints or the missing channel first and band on the fuller count; where the route cannot yet sum what the product ships through, the curated band stands
   and is not moved down to match the route's present limit. `openclip` and `colpali` (a family
   under-declared) and `ag-ui` (PyPI and npm, where the route takes PyPI alone) are the cases
   (R-2026-10-16-a). An `ag-ui` row on the tier-change queue is that limit showing, not a re-band,
   and the same limit decides who may date the axis
   ([How an adoption date is earned](evidence-and-freshness.md#how-an-adoption-date-is-earned)).
-- **Family membership is an identity question, never a download threshold.** Declare every
+- **Use product-attributable adoption counts.** A count bands a product only where it measures
+  that product's use, not its publisher's or its wider ecosystem's: a package that also serves
+  other models, or a training dataset the product declares, counts users of its own. The package
+  test below is the same rule for a client or component package.
+- **Distinguish artifact inventory, measurement coverage, and adoption calculation.** The
+  inventory is every artifact the product declares, decided by identity (the next bullet). The
+  coverage is which of those a route or a hand read actually observed, and a gap in it is the
+  undercoverage above. The calculation is which observed counts the band sums, under the route
+  and summing rules below and `not_primary_channel` ("Saying so on the artifact" below).
+- **Declare canonical first-party artifacts by identity, independently of their popularity.**
+  Family membership is an identity question, never a download threshold: declare every
   canonical first-party checkpoint of the scored family, in every format its publisher ships it
   in, however few downloads it draws today; a checkpoint left out because it was small is never
   counted when it grows. Exclude a repository only for what it is: a third-party mirror, a
   quantization, a test or benchmark-results repository, an initialization an adapter loads (so
-  one load is not counted twice), or a genuinely separate line. Say in the note what was
+  one load is not counted twice), an intermediate training artifact that is not an
+  independently released model, or a genuinely separate line. Say in the note what was
   excluded and why (R-2026-10-17-b).
 - **A `stars_fallback` band means no download signal existed when it was set.** If one exists
   now, re-band on it.

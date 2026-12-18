@@ -1,41 +1,43 @@
 product: voyage-embeddings
 openness:
-  score: 3
-  class: open_weights
+  score: 1
+  class: closed
   components:
     weights:
-      value: open
-      detail: voyage-4-nano ships model.safetensors on the Hub, ungated and public; voyage-4-large, voyage-4
-        and voyage-4-lite are API-only and their Hub repos carry tokenizer and config files only
+      value: closed
+      detail: voyage-4-large, voyage-4 and voyage-4-lite are served only through the Voyage API and the
+        MongoDB Atlas Embedding and Reranking API; their Hub repositories hold a tokenizer and config, no
+        weight file
     data:
       value: closed
-      detail: training corpus not released or described for any SKU
+      detail: training corpus not released or described
     code:
       value: closed
-      detail: no training pipeline; the nano repo ships a modeling file for inference and the paid tiers
-        ship client SDKs only
+      detail: no training or inference implementation; client SDKs only
     license:
-    - name: Apache-2.0
-      detail: governs voyage-4-nano, the only SKU whose weights are distributed; multi_sku_rule excludes
-        the API-only tiers
-  raw: weights:open(voyage-4-nano ships model.safetensors on the Hub, ungated and public; voyage-4-large,
-    voyage-4 and voyage-4-lite are API-only and their Hub repos carry tokenizer and config files only);data:closed(training
-    corpus not released or described for any SKU);code:closed(no training pipeline; the nano repo ships
-    a modeling file for inference and the paid tiers ship client SDKs only);license:Apache-2.0(governs
-    voyage-4-nano, the only SKU whose weights are distributed; multi_sku_rule excludes the API-only tiers)
+    - name: proprietary
+      detail: hosted API under Voyage AI's Terms of Service, billed per token to an account's API key; the
+        Apache-2.0 tag on the Hub repositories covers their tokenizer and config files, not the models
+  raw: weights:closed(voyage-4-large, voyage-4 and voyage-4-lite are served only through the Voyage API
+    and the MongoDB Atlas Embedding and Reranking API; their Hub repositories hold a tokenizer and config,
+    no weight file);data:closed(training corpus not released or described);code:closed(no training or inference
+    implementation; client SDKs only);license:proprietary(hosted API under Voyage AI's Terms of Service,
+    billed per token to an account's API key; the Apache-2.0 tag on the Hub repositories covers their tokenizer
+    and config files, not the models)
   confidence: high
-  note: Of the four Voyage 4 models, only voyage-4-nano ships Apache-2.0 weights on the Hub; voyage-4-large,
-    voyage-4 and voyage-4-lite are API-only, with Hub repositories that hold a tokenizer and config but
-    no weight file. Training data and training code remain undisclosed for every tier, including voyage-4-nano's.
-  last_verified: '2026-11-16'
+  note: Voyage sells voyage-4-large, voyage-4 and voyage-4-lite only as a hosted service, through its own
+    API and MongoDB Atlas, with no weights, training data or code published. The open-weight voyage-4-nano
+    is a separate entry. The capability result is voyage-4-large's, one of the hosted models scored here.
+  last_verified: '2026-12-17'
   sources:
-  - url: https://huggingface.co/api/models/MongoDB/voyage-4-nano
-    shows: The voyage-4-nano Hub record, under the MongoDB organization the voyageai path redirects to,
-      shows "gated":false, "private":false, "license:apache-2.0", and model.safetensors and LICENSE.txt
-      in the file list.
-    accessed: '2026-12-11'
+  - url: https://docs.voyageai.com/docs/embeddings
+    shows: '"Voyage currently provides the following text embedding models": voyage-4-large, voyage-4 and
+      voyage-4-lite, reached through the voyageai client and an API key. voyage-4-nano is listed apart,
+      under "Voyage also provides the following open-weight embedding models", as an "Open-weight model
+      available on" Hugging Face. No weight download is offered for the hosted models.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: be0b13cea82e5093ef2d074610d9501c9985c2eb11074757dced1457d102967f
+    content_sha256: b441329ce1cfb242845379059c339e8d9305a4d3742df410a3c72fa387c11fde
     establishes:
     - weights
     - license
@@ -43,75 +45,110 @@ openness:
     shows: 'The voyage-4-large Hub record, under the MongoDB organization the voyageai path redirects to,
       shows "gated":false and a file list of .gitattributes, README.md, config.json, merges.txt, tokenizer.json,
       tokenizer_config.json and vocab.json: tokenizer and config only, no weight file.'
-    accessed: '2026-12-11'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 9c9337f4369b1cd7ea410fd73085b2b5c3417299673ff400c22ffcfa8f58b74e
+    content_sha256: 530d85c0349e1aac880b8b5549d7a1d48b3906cb05e2633e0cd2e2dbd471adef
     establishes:
     - weights
-  - url: https://blog.voyageai.com/2026/01/15/voyage-4/
-    shows: The Voyage 4 announcement describes voyage-4-nano as an "open-weight model, freely available
-      on" Hugging Face "under the Apache 2.0 license"; it describes no training corpus or training pipeline
-      for any of the four models.
-    accessed: '2026-11-16'
+  - url: https://docs.voyageai.com/docs/pricing
+    shows: Voyage "model pricing is usage-based, with charges billed to the account linked to the API key
+      used for access"; the first 200 million tokens for voyage-4-large, voyage-4 and voyage-4-lite "are
+      free for every account". No price or tier is listed for voyage-4-nano.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: b181fb65c272cba41d271dc8760c5ae89b172217e262ec58d971e465af897e78
+    content_sha256: 1e1fcc8a96adbe014b0fb9e9ccb1f24b820703cc6263fb57bca49b00306ad0ee
+    establishes:
+    - license
+  - url: https://www.voyageai.com/tos
+    shows: 'Voyage AI Terms of Service: "The Service is owned and operated by Voyage AI Innovations, Inc.",
+      and "In order to use the Service you may be required to create a Service account". The terms grant
+      no license to the models themselves.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: cb433872129c98049c9aa0c42e5c501471667f6ff67e6e3c03190a119f73bf42
+    establishes:
+    - license
+  - url: https://blog.voyageai.com/2026/01/15/voyage-4/
+    shows: The Voyage 4 announcement says voyage-4-large, voyage-4 and voyage-4-lite "are available today
+      via the Voyage API" and through MongoDB Atlas; it describes no training corpus or training pipeline
+      for any of the models.
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 84489b6480ecd0e4269fc59f36aea16a34299fbde1a109b5ee9618a2bac99f76
     establishes:
     - weights
     - data
     - code
-    - license
 adoption:
   level: 3
   signal_type: reported_traction
-  banded_quantity: MongoDB Atlas platform reach (tens of thousands of customers), plus 118,355 Hugging Face
-    downloads over the trailing 30 days of voyage-4-nano (MongoDB/voyage-4-nano) — one SKU of four, and
-    the only open one — rather than a usage figure for the line
+  banded_quantity: MongoDB Atlas platform reach (tens of thousands of customers), through which the hosted
+    models are sold natively, rather than a usage figure for the models
   confidence: medium
-  note: Voyage publishes no usage figure for its flagship tiers, which are API-only, and the only Hugging
-    Face download count covers voyage-4-nano alone. Adoption is read instead from native distribution inside
-    MongoDB Atlas, which acquired Voyage AI and now serves these models through its own Embedding and Reranking
-    API.
+  note: Voyage publishes no usage figure for its hosted models. Adoption is read instead from native distribution
+    inside MongoDB Atlas, which acquired Voyage AI and serves these models through its own Embedding and
+    Reranking API. Downloads of the open-weight voyage-4-nano count toward its own entry, not this one.
   sources:
   - url: https://www.mongodb.com/company/blog/product-release-announcements/introducing-the-embedding-and-reranking-api-on-mongodb-atlas
     shows: '"Voyage AI’s models are now natively available on MongoDB Atlas via the new Embedding and Reranking
       API"; the platform is "already trusted by tens of thousands of customers, including over 75% of Fortune
       100 companies". The customer figure is Atlas''s, not the models''.'
-    accessed: '2026-11-16'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 40bee0f8f709a3ba96028e649ef9add65e69015765db680964a2be6d620e60bf
-  - url: https://huggingface.co/api/models/MongoDB/voyage-4-nano
-    shows: MongoDB/voyage-4-nano, where the voyageai/voyage-4-nano repository now redirects, records 118,355 downloads over the trailing 30 days and 153 likes.
-    accessed: '2026-11-16'
-    http_status: 200
-    content_sha256: e65cfa3fdf995aa753f792999b575f835c522e929d3f6e0111870fbd790e03a9
+    content_sha256: 0aec8bccad6d2a4f4ca63719a85d655c290780af600c603f5071e1ceb2c30c3e
 capability:
   score: 4
   basis: benchmark
-  basis_detail: RTEB, the Retrieval Embedding Benchmark, all 29 datasets
-  value: voyage-4-large is the top-performing model across all 29 RTEB datasets, ahead of voyage-4 by
-    1.87%, voyage-4-lite by 4.80%, Gemini Embedding 001 by 3.87%, Cohere Embed v4 by 8.20% and OpenAI
-    v3 Large by 14.05%; first production embedding model on a mixture-of-experts architecture, at 40%
-    lower serving cost than comparable dense models.
-  relative_to: harrier-oss
-  relation: one_below
-  confidence: medium
-  note: Voyage reports voyage-4-large ahead on RTEB, but RTEB is Voyage's own benchmark, run against publisher-chosen
-    baselines, rather than an independent public leaderboard. Harrier-OSS reports 74.3 on MMTEB v2, a different
-    benchmark, and Voyage's numbers describe the flagship tier, not the open voyage-4-nano checkpoint.
-  last_verified: '2026-11-16'
+  basis_detail: RTEB(beta), mean nDCG@10 over its 17 public and 13 private tasks, from the leaderboard export
+    NVIDIA reports in arXiv 2612.02850 (Table 2); Voyage's own run over all 29 RTEB datasets alongside
+  value: voyage-4-large at 2048 dimensions averages 73.15 nDCG@10 on the 17 public RTEB(beta) tasks and
+    84.85 on the 13 private ones, against 74.57 and 86.13 for Nemotron-3-Embed-8B and 69.37 and 78.38 for
+    Qwen3-Embedding-8B, and 74.61 on the public tasks with evolved prompts; in Voyage's own run over all
+    29 RTEB datasets it leads voyage-4 by 1.87%, voyage-4-lite by 4.80%, Gemini Embedding 001 by 3.87%,
+    Cohere Embed v4 by 8.20% and OpenAI v3 Large by 14.05%; first production embedding model on a mixture-of-experts
+    architecture, at 40% lower serving cost than comparable dense models.
+  relative_to: embeddinggemma
+  relation: one_above
+  confidence: high
+  note: 'On the RTEB leaderboard, voyage-4-large is a step above EmbeddingGemma and ahead of Qwen3-Embedding-8B,
+    and within a point and a half of Nemotron Embed''s 8B model on both the public and the private tasks.
+    It does not lead the board: Octen-Embedding-8B is ahead on the public tasks and Nemotron Embed on the
+    private ones.'
+  comparison:
+    last_attested: '2026-12-17'
+    sources:
+    - url: https://arxiv.org/pdf/2612.02850
+      shows: 'Table 2, RTEB(beta) nDCG@10 averaged over 17 public and 13 private tasks from leaderboard
+        scores exported on November 30, 2026: "voyage-4-large (2048) – 73.15 84.85" beside "EmbeddingGemma-300M
+        308M 60.92 –", a public-task average with no private-task figure for EmbeddingGemma-300M, a checkpoint
+        embeddinggemma declares.'
+      accessed: '2026-12-17'
+      http_status: 200
+      content_sha256: 59eeb7f7b12008e82ac2f83915546a63e3c9bd7a5a5b8bb27fbda3bb4431170b
+  last_verified: '2026-12-17'
   sources:
+  - url: https://arxiv.org/pdf/2612.02850
+    shows: 'NVIDIA''s Nemotron 3.5 Embed and Rerank report, Table 2: RTEB(beta) nDCG@10 averaged separately
+      over 17 public and 13 private tasks, combining "leaderboard scores exported on November 30, 2026"
+      with NVIDIA''s own runs of open-weight models; rows "voyage-4-large (2048, evolved prompts) – 74.61",
+      "voyage-4-large (2048) – 73.15 84.85", "Qwen3-Embedding-8B 7.57B 69.37 78.38", "EmbeddingGemma-300M
+      308M 60.92" and "Octen-Embedding-8B 7.57B 75.36 81.57".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 59eeb7f7b12008e82ac2f83915546a63e3c9bd7a5a5b8bb27fbda3bb4431170b
   - url: https://blog.voyageai.com/2026/01/15/voyage-4/
     shows: '"is the top-performing model, surpassing" the other Voyage 4 models, Gemini Embedding 001, Cohere
       Embed v4 and OpenAI v3 Large "by an average of 1.87%, 4.80%, 3.87%, 8.20%, and 14.05%, respectively"
       over "all 29 datasets in the comprehensive" RTEB; voyage-4-large is described as the first production-grade
       embedding model that uses a mixture-of-experts architecture, with "serving costs 40% lower than comparable
       dense models".'
-    accessed: '2026-11-16'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: b181fb65c272cba41d271dc8760c5ae89b172217e262ec58d971e465af897e78
+    content_sha256: eafed1ed132cea4ca2cf1227136cf7727f78748071509a2c979b57c856c7950b
   - url: https://docs.voyageai.com/docs/embeddings
-    shows: The Voyage embeddings docs list voyage-4-large, voyage-4 and voyage-4-lite as current text embedding
-      models, with voyage-3 and voyage-2 families labeled "Previous generation".
-    accessed: '2026-11-16'
+    shows: The Voyage embeddings docs list voyage-4-large, voyage-4 and voyage-4-lite as the current text
+      embedding models, "All embeddings created with the 4 series are compatible with each other", and describe
+      voyage-3.5 as "Previous generation of text embeddings".
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: ffb200c6bb83b7b8de6c1849fdd4cf1e3869ab37c452eb04149ccacb134040c5
+    content_sha256: 9d7d4287e7e8cc5440141d188ad136ff707605db92d8f1d89509bef37c021f48

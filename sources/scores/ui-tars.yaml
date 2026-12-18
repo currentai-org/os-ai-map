@@ -67,22 +67,25 @@ adoption:
   reach: 100K-1M
   signal_type: usage_volume
   confidence: high
-  note: Hugging Face downloads over the trailing 30 days, summed across ByteDance Seed's six UI-TARS checkpoints;
-    nearly all of it is UI-TARS-1.5-7B. Use through the UI-TARS-desktop application is counted only where it downloads
-    these weights.
-  last_verified: '2026-12-06'
-  derived_from:
-    observation_snapshot_id: bc519953531451098f1f38056db85be0603fbb405670f38a7c34c6995dd0961e
-    source_run_id: 7939de22-6432-497e-b529-457042f9aa38
-    route_id: huggingface_model.downloads_30d
-    measured_level: 3
-    measurement_as_of: '2026-12-06'
+  note: Adoption is measured as Hugging Face downloads summed across ByteDance Seed's six UI-TARS checkpoints,
+    the 2B, 7B and 72B SFT and DPO models and UI-TARS-1.5-7B, most of them for UI-TARS-1.5-7B. Use through
+    the UI-TARS-desktop application is counted only where it downloads these weights.
   sources:
   - url: https://huggingface.co/api/models?author=ByteDance-Seed&search=UI-TARS&limit=100
-    shows: Six UI-TARS checkpoints with 605,451 downloads in the trailing 30 days, 598,585 of them UI-TARS-1.5-7B
-    accessed: '2026-09-26'
+    shows: 'The six ByteDance-Seed UI-TARS checkpoints with trailing-30-day downloads: "ByteDance-Seed/UI-TARS-1.5-7B" at
+      "downloads":14017, "ByteDance-Seed/UI-TARS-2B-SFT" at "downloads":2925, "ByteDance-Seed/UI-TARS-7B-SFT" at
+      "downloads":875, "ByteDance-Seed/UI-TARS-72B-SFT" at "downloads":265, "ByteDance-Seed/UI-TARS-7B-DPO" at
+      "downloads":2623 and "ByteDance-Seed/UI-TARS-72B-DPO" at "downloads":2450, 23,155 in all.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: ccf382d2c0df630e0e0553783695c2dcb8bd55b09fc9064e38ab00e5df200853
+    content_sha256: 10a7f158d70da00dea2223b51f1199bcd0de3da0559caab96feacf5fb2d9eb7f
+  - url: https://huggingface.co/ByteDance-Seed/UI-TARS-2B-SFT/resolve/main/README.md
+    shows: 'The UI-TARS 1.0 model cards link the released line: "UI-TARS-2B-SFT", "UI-TARS-7B-SFT", "**UI-TARS-7B-DPO**](https://huggingface.co/bytedance-research/UI-TARS-7B-DPO)(Recommended)",
+      "UI-TARS-72B-SFT" and "**UI-TARS-72B-DPO**", and say "This repository contains the model for the paper
+      [UI-TARS: Pioneering Automated GUI Interaction with Native Agents]".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 4830ae0aa6b32597f9fac19addf31d61cad22b2e415d58e1995805857d69c62d
 capability:
   score: 4
   basis: feature_matrix

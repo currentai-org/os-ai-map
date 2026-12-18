@@ -18,6 +18,14 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- A persistent adoption disagreement queue, `sources/snapshots/adoption_disagreements.yaml`. The
+  weekly reconciliation records each disagreement there, with when it was first and last seen, its
+  consecutive weeks and its status, and marks it resolved rather than deleting it. It re-bands nothing
+  ([#1265](https://github.com/currentai-org/os-ai-map/pull/1265)).
+- Wan (hosted) and Tencent HY 3D in Image, video, 3D & music generation, split from `wan` and
+  `hunyuan-3d`, which now cover only the downloadable Wan 2.1/2.2 and Hunyuan3D models and are re-scored
+  on them (openness 1 -> 3 for both, wan capability 4 -> 2, held); the hosted releases are scored on
+  the new products (R-2026-12-17-t) ([#1264](https://github.com/currentai-org/os-ai-map/pull/1264)).
 - IndicCOPA, IndicQA, IndicSentiment and IndicXParaphrase in Language-specific evaluation sets, each
   linked to IndicXTREME by `lineage.part_of` (R-2026-11-18-e). The category's capability gap no longer
   fires, because IndicQA, open and at band 4, is now its best fully open product
@@ -84,6 +92,61 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- A capability axis outside the depth ladder can now be recorded as unresolved: a null score with
+  `status: unresolved`, a reason code and a capability hold, shown as "unresolved" with its reason
+  rather than n/a, with an adoption-only overall score, no tier, never mature, and out of its
+  category's stage. LivePortrait, LatentSync, MMAudio, HunyuanVideo-Foley, PixArt, Open-Sora, Stable
+  Video Diffusion, CogVideo, ACE-Step and DiffRhythm (capability 1 -> unresolved), Voyage 4 Nano and
+  Tencent HY 3D publish that way, their last recorded bands and evidence kept in their holds; no
+  category's stage, gaps or tiers move (R-2026-12-17-w)
+  ([#1266](https://github.com/currentai-org/os-ai-map/pull/1266)).
+- DarijaMMLU's openness moved from 5/open to 2/restricted: 14,575 of its 22,027 questions are Darija
+  translations of ArabicMMLU, whose CC BY-NC license covers translations, so the card's MIT grant reaches
+  only the questions translated from MMLU. TripoSG stays 3/open_weights with its Tencent Hunyuan
+  FlashVDM Community License as its own license part. The bundled-part rule now says a part downloaded
+  by default does not govern where equivalent, permissibly licensed functionality is available and the
+  product's own documented path accepts it, so the non-commercial RMBG-1.4 background remover TripoSG's
+  script loads is recorded under context. The FlashVDM and RMBG-1.4 licenses join the model ladder's
+  `use_bounded` and `commercial_forbidden` tiers
+  ([#1261](https://github.com/currentai-org/os-ai-map/pull/1261)).
+- The maintainer's second round of 2026-12-17 decisions, recorded as rulings R-2026-12-17-t to -v:
+  identity.md now says a hosted service of an equivalent downloadable model is a distribution
+  channel, not a second product, and a newer hosted-only release does not automatically govern a
+  separately assessed downloadable product; media_generation's capability rung 1 takes the approved
+  wording; a removed verification date stays in its hold as historical evidence; and a maintainer
+  runbook documents the branch protection `main` and the bot branches need
+  ([#1262](https://github.com/currentai-org/os-ai-map/pull/1262)).
+- In Image, video, 3D & music generation, the thirteen models on capability rung 1 for having no board
+  entry were reassessed on other comparable evidence. SANA, YuE and TripoSG move from 1 to 2. The other ten
+  keep 1 as their last recorded value, with the axis held until evidence settles it
+  ([#1260](https://github.com/currentai-org/os-ai-map/pull/1260)).
+- Capability `basis` now names the instrument that sets each band for the anchors and mixed
+  cases measured on systems. `vllm` is `feature_matrix`: it anchors `inference_code` on breadth,
+  and AMD's MLPerf results corroborate it without setting it. `sglang` is `benchmark`, placed at
+  vLLM by a same-hardware head-to-head. `openhands` keeps `benchmark` on SWE-bench Verified, the
+  measure its category places coding agents on, and `tensorrt-llm`, `megatron-lm` and
+  `wildguard` keep their basis with a `basis_detail` that says what sets the band. Mistral
+  Studio's capability axis is held because its peer comparison can no longer be re-read. No
+  score moved ([#1251](https://github.com/currentai-org/os-ai-map/pull/1251)).
+- The maintainer's 2026-12-17 methodology decisions, recorded as six rulings in the log and stated
+  in their references: how capability evidence is weighed and
+  when a system-level or vendor-reported measurement is a benchmark (`capability.md`); a date whose
+  evidence lapses moves into its hold (`evidence-and-freshness.md`); attributable counts, and
+  artifact inventory, coverage and calculation kept apart (`adoption.md`); every substantive
+  component's license is assessed, and optional variants do not set the tier (`openness.md`); the
+  product boundary is set before any axis is read (`identity.md`); media_generation's capability
+  rung 1 now describes capability rather than an absent board entry, and its thirteen rung-1 models
+  await reassessment; and the AD-5 table separates automated enforcement from manual checks
+  ([#1246](https://github.com/currentai-org/os-ai-map/pull/1246)).
+- Adoption re-read on every channel each record sums: `x402` moved from 3 to 4 (PyPI plus npm)
+  and `whisper` from 4 to 5 (PyPI plus all twelve of its Hub checkpoints, now declared), both dated
+  from the reading. `zephyr` declares zephyr-7b-alpha and zephyr-7b-gemma beside its two models and
+  no longer cites its training datasets; the four models stay at level 2, held for a scheduled run
+  over all four, its supervised fine-tuning checkpoints left out as training stages; its openness
+  records the Gemma-licensed variant as an optional component, with the score unchanged. `uma` no longer declares `fairchem-core`, which also serves FAIR Chemistry's other
+  models, so it reads the gated facebook/UMA repository, an observed lower bound, and moved from 2
+  to 1, held for a reliable instrument
+  ([#1244](https://github.com/currentai-org/os-ai-map/pull/1244)).
 - Seven capability records now name the instrument that set their band rather than the strongest
   evidence they cite: `milvus`, `qdrant` and `pinecone` are `feature_matrix`, placed on the storage
   rungs, and `datatrove`, `dclm`, `nemo-curator` and `dolma-toolkit` are `training_value`, judged

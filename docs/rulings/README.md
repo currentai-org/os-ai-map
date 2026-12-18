@@ -28,6 +28,16 @@ agent task, a one-comment ruling on a GitHub issue, and a reviewer's call on a P
 ruling" section. When a ruling is also written into one of the homes above, record it here too,
 so the log remains the one place to check before asking.
 
+## Proposals are not rulings
+
+A recommendation a reviewer makes is not a ruling until the maintainer assents to it. One that
+is written down before then goes in `proposed.yaml`, with a `P-` id and `status: proposed`, and
+never in this log. Nothing may cite a `P-` entry as authority for a change. When the maintainer
+assents, the ruling is recorded here as a new `R-` entry, by the maintainer, in the maintainer's
+words, and the proposal moves to `status: decided` with `resolved_by` naming that entry. A decided
+proposal stays in `proposed.yaml` as the record of what was asked, and is still not authority:
+the ruling is, and its words may differ from the proposal's.
+
 ## An entry
 
 ```yaml

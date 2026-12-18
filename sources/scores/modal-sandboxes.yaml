@@ -27,25 +27,28 @@ openness:
   raw: license:Proprietary;source:closed;service:proprietary Modal managed cloud (no self-host of the gVisor
     execution plane);open-part:client SDK only (modal Python/JS client libraries);pricing:pay-as-you-go
     usage, free starter credits
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://modal.com/pricing
-    shows: 'Modal plan pricing page, with a section headed "Modal Sandbox + Notebooks Pricing", meters Starter,
-      Team and Enterprise plans against Modal compute; searched the body for self-host, on-prem, open source
-      and license: none.'
-    accessed: '2026-09-29'
+    shows: 'Modal plan pricing page meters Starter, Team and Enterprise plans against Modal compute, with
+      a section headed "Modal Sandbox pricing" ("Active billing on CPU and memory, only pay for what you
+      use."); searched the body for self-host, on-prem and open source: none.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 4d5b700734f8629f48c17b316b6f6a5045ac8296beef2e39b1951905de9a3639
+    content_sha256: ac29a77101685b9f7fd261006db2176d6e72d4ef09f125e6b8a46f27d213b2fa
   - url: https://modal.com/docs/guide/sandbox
-    shows: Sandboxes = secure containers for untrusted agent code, driven via Modal SDK
-    accessed: '2026-06-04'
-  - url: https://modal.com/docs/guide/sandbox
-    shows: Redirects to /docs/guide/sandboxes. Sandboxes are still "secure containers for executing untrusted
-      user or agent code on Modal", created only through the Python, JavaScript or Go SDK against Modal's
-      service; no runtime is distributed to run elsewhere.
-    accessed: '2026-08-13'
+    shows: Sandboxes are "isolated environments for executing untrusted code on Modal", driven through the
+      Modal SDK
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: d55d885d0e1f6088bc4f133942161b9e9605aaff32cb1375d3f6f6d543fd38f3
+    content_sha256: 28e482b3c8c202bf51057c26f82c73ce1ca114c97493dd452753bdabcb2325db
+  - url: https://modal.com/docs/guide/sandbox
+    shows: Redirects to /docs/guide/sandboxes. Sandboxes are "isolated environments for executing untrusted
+      code on Modal, running as gVisor containers or hardware-virtualized microVMs", created only through
+      the Python, JavaScript or Go SDK against Modal's service; no runtime is distributed to run elsewhere.
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 28e482b3c8c202bf51057c26f82c73ce1ca114c97493dd452753bdabcb2325db
     establishes:
     - source
   - url: https://modal.com/legal/terms
@@ -53,24 +56,24 @@ openness:
       or" discover the "algorithms of the Service or any software used to provide or make" it available,
       and name only the modal-client SDK as "available under open source licensing terms", adding "that
       the Modal Tools are not part of the Service".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 60a6ded358be3bfe888dedde81c02e5456ba0a3fdc6bcbcc8092ecb4b719a8d3
+    content_sha256: 8671cd696aab18b054e02195b087073cae1869072853f82776efcea86ef0a36a
     establishes:
     - license
     - source
   - url: https://modal.com/docs/guide/sandboxes
-    shows: 'Sandboxes guide describes "secure containers for executing untrusted user or agent code on Modal"
-      created through the SDK; searched the body for self-host, on-prem and open source: none.'
-    accessed: '2026-09-29'
+    shows: 'Sandboxes guide describes "isolated environments for executing untrusted code on Modal" created
+      through the SDK; searched the body for self-host, on-prem and open source: none.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 90183da31e465efc1b36d789799827aa30a1ededffe7ff40bb21a087ecc1e75d
+    content_sha256: 28e482b3c8c202bf51057c26f82c73ce1ca114c97493dd452753bdabcb2325db
     establishes:
     - source
   - url: https://raw.githubusercontent.com/modal-labs/modal-client/main/LICENSE
     shows: The modal-client repository LICENSE file is the "Apache License" text, "TERMS AND CONDITIONS
       FOR USE, REPRODUCTION, AND DISTRIBUTION", covering the client SDK only.
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9
 adoption:
@@ -78,75 +81,80 @@ adoption:
   signal_type: reported_traction
   confidence: low
   banded_quantity: Modal platform teams (10,000+), not Sandboxes sessions or jobs
-  note: Modal publishes no user or usage count for Sandboxes specifically. Its nearest disclosed figure
-    is platform-wide -- a count of Modal teams overall, naming Lovable and Quora as production users running
-    untrusted code -- so the level reflects reported multi-customer traction for the platform rather than
-    a measured figure for the sandbox feature itself.
-  last_verified: '2026-09-29'
+  note: 'Modal publishes no monthly usage count for Sandboxes, only platform-wide and all-time totals: a
+    count of teams on Modal overall, with Quora named as running LLM-generated code in Sandboxes, and a
+    cumulative number of sandboxes run. The reading reflects that reported traction rather than a measured
+    figure for the sandbox feature.'
+  last_verified: '2026-12-17'
   sources:
   - url: https://modal.com/docs/guide/sandbox
-    shows: documented production sandbox feature on a widely-used managed platform
-    accessed: '2026-06-04'
+    shows: 'Sandboxes guide: "isolated environments for executing untrusted code on Modal"; a documented
+      production feature on a managed platform'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 28e482b3c8c202bf51057c26f82c73ce1ca114c97493dd452753bdabcb2325db
   - url: https://modal.com/resources/best-code-execution-sandboxes-ai-agents
-    shows: Modal article states "Modal powers infrastructure for over 10,000 teams, with production users
-      like Lovable and Quora running millions of untrusted code snippets daily" with no Sandboxes-specific
-      user count.
-    accessed: '2026-09-29'
+    shows: 'Modal article: "Modal powers infrastructure for over 10,000 teams, including Quora, which uses
+      Modal Sandboxes to run" LLM-generated code for Poe users, and Modal "reports running 3 billion sandboxes
+      as of October 2026". No monthly Sandboxes user or session count is given.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: fa1c17a17fd3c62d7b52454bab040c3914f5476367c2e7f8d373f358b137f91b
+    content_sha256: 970f45adae87b1e06e9612aabd353d79e3218e1a57cc9984b5165d1ede8a3f46
   - url: https://modal.com/docs/guide/sandbox
-    shows: Sandboxes guide publishes lifecycle, image and timeout documentation and no usage, session or
+    shows: Sandboxes guide publishes creation, image and command documentation and no usage, session or
       customer count.
-    accessed: '2026-08-13'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: d55d885d0e1f6088bc4f133942161b9e9605aaff32cb1375d3f6f6d543fd38f3
+    content_sha256: 28e482b3c8c202bf51057c26f82c73ce1ca114c97493dd452753bdabcb2325db
   - url: https://modal.com/docs/guide/sandboxes
-    shows: 'Sandboxes guide documents "Sandboxes have a default maximum lifetime of 5 minutes." and other
-      lifecycle details; searched the body for 10,000, customers and usage counts: none.'
-    accessed: '2026-09-29'
+    shows: 'Sandboxes guide documents Sandbox.create, exec and named Images; searched the body for 10,000,
+      customers and usage counts: none.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 90183da31e465efc1b36d789799827aa30a1ededffe7ff40bb21a087ecc1e75d
+    content_sha256: 28e482b3c8c202bf51057c26f82c73ce1ca114c97493dd452753bdabcb2325db
 capability:
   score: 4
   basis: feature_matrix
   relative_to: firecracker
   relation: one_below
-  value: isolation:gVisor user-space kernel (Sentry intercepts syscalls) - strong container isolation, below
-    microVM but above plain containers; cold-start:optimized container stack, fast startup; runtime breadth:arbitrary
-    images/dependencies (custom images, any deps, repo checkout); persistence:named/ID sandbox lookup, custom
-    images; scale:reported 50,000+ concurrent sessions; timeouts default 5min up to 24h
+  value: isolation:gVisor containers or hardware-virtualized microVMs, chosen per sandbox; cold-start:optimized
+    container stack, fast startup; runtime breadth:arbitrary images/dependencies (custom and named images,
+    GPU sandboxes); persistence:named images and volumes, Sandbox.from_id lookup; scale:reported 3 billion
+    sandboxes run and up to 1M concurrent sandboxes
   confidence: medium
-  note: Modal Sandboxes isolate each container with gVisor's user-space kernel and support arbitrary custom
-    images, named lookup, GPUs, and sessions from a five-minute default up to 24 hours. That isolation is
-    a step below the microVM platforms, such as Firecracker, that lead the category, and independent ComputeSDK
-    benchmarks place Modal's start-up speed mid-field.
-  last_verified: '2026-09-29'
+  note: Modal Sandboxes run untrusted code as gVisor containers or hardware-virtualized microVMs, with arbitrary
+    custom images, named images and volumes, GPU sandboxes, and a reported ceiling of a million concurrent
+    sandboxes. As a managed layer over those runtimes it sits a step below Firecracker, as E2B does, and
+    independent ComputeSDK benchmarks place its start-up speed in the upper half of the field.
+  last_verified: '2026-12-17'
   sources:
   - url: https://modal.com/docs/guide/sandbox
-    shows: sandbox lifecycle, custom images, timeouts up to 24h, untrusted-code execution
-    accessed: '2026-06-04'
+    shows: Sandboxes run "as gVisor containers or hardware-virtualized microVMs"; created with Sandbox.create
+      from custom or named images, for untrusted-code execution
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 28e482b3c8c202bf51057c26f82c73ce1ca114c97493dd452753bdabcb2325db
   - url: https://modal.com/resources/best-code-execution-sandboxes-ai-agents
-    shows: Modal article states "Modal uses gVisor containers for isolation" while microVM platforms are
-      named as competitors, and that Sandboxes "can scale to 50,000+ concurrent sessions".
-    accessed: '2026-09-29'
+    shows: 'Modal article: "Modal offers VM sandboxes and gVisor sandboxes for isolation", and Modal "supports
+      up to 1M concurrent sandboxes" and "reports running 3 billion sandboxes as of October 2026".'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: fa1c17a17fd3c62d7b52454bab040c3914f5476367c2e7f8d373f358b137f91b
+    content_sha256: 970f45adae87b1e06e9612aabd353d79e3218e1a57cc9984b5165d1ede8a3f46
   - url: https://www.computesdk.com/benchmarks/sandboxes/
-    shows: ComputeSDK benchmark page states "Compare burst time-to-interactive and real-world developer
-      workload results across providers" and its Burst TTI composite leaderboard lists Modal mid-table among
-      27 providers.
-    accessed: '2026-09-29'
+    shows: 'ComputeSDK sandbox benchmarks, weekly scores read Dec 17, 2026: Modal is 8th of 39 providers
+      on OCI Boot TTI at 91.82, and 17th of 43 on Filesystem Snapshot & Restore at 86.76.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: b9a8d579c8c4ac28a7c4995f5406aca24a061e53ab736e1bf8200c72b8697b81
+    content_sha256: 1178a55e8b51454170bfca58a128d2074957d32304a91dda133fb49140e234e3
   - url: https://modal.com/docs/guide/sandbox
-    shows: Sandbox lifecycle through the SDK, arbitrary custom images, named/ID lookup, 5-minute default
-      timeout extendable to 24 hours, untrusted-code framing.
-    accessed: '2026-08-13'
+    shows: 'Sandbox lifecycle through the Python, JavaScript and Go SDKs: "Sandboxes can be created using
+      the Sandbox.create constructor", with exec timeouts and named Images.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: d55d885d0e1f6088bc4f133942161b9e9605aaff32cb1375d3f6f6d543fd38f3
+    content_sha256: 28e482b3c8c202bf51057c26f82c73ce1ca114c97493dd452753bdabcb2325db
   - url: https://modal.com/docs/guide/sandboxes
-    shows: Sandboxes guide states "Sandboxes have a default maximum lifetime of 5 minutes." and documents
-      timeouts up to 24 hours, named Sandboxes, Sandbox.from_id and custom images.
-    accessed: '2026-09-29'
+    shows: 'Sandboxes guide: "Sandboxes support nearly all configuration options found in regular Modal
+      Functions", and "named Images and Volumes can be used" with them.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 90183da31e465efc1b36d789799827aa30a1ededffe7ff40bb21a087ecc1e75d
+    content_sha256: 28e482b3c8c202bf51057c26f82c73ce1ca114c97493dd452753bdabcb2325db
