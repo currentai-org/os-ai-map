@@ -1,0 +1,153 @@
+product: colibri
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI
+    source:
+      value: public
+    core-gated:
+      value: ungated
+      detail: individual maintainer funded by donations and hardware sponsorship; no paid edition, license key or closed dependency
+        in the repo or its releases
+  confidence: high
+  note: colibri is Apache-2.0 licensed, and its engines, launcher and API server all build from this repository, with bundled
+    third-party code under MIT and Apache-2.0. The maintainer asks for donations and donated hardware rather than selling
+    a paid edition, so nothing is held back.
+  raw: license:Apache-2.0(OSI);source:public;core-gated:ungated(individual maintainer funded by donations and hardware sponsorship;
+    no paid edition, license key or closed dependency in the repo or its releases)
+  last_verified: '2026-12-18'
+  sources:
+  - url: https://raw.githubusercontent.com/JustVugg/colibri/main/LICENSE
+    shows: 'LICENSE body, read in full: stock "Apache License", "Version 2.0, January 2004" text, with the appendix copyright
+      line filled in as "Copyright 2026 Vincenzo Fornaro" and no added terms.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: fb9b97e1cc193452870025f6cf501003130561681659e265e5fdf6c023f71325
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/JustVugg/colibri/main/NOTICE
+    shows: 'NOTICE: "Copyright 2026 Vincenzo Fornaro", the Apache License 2.0 header, and "Third-party components bundled
+      with this software and their licenses are listed in THIRD_PARTY_NOTICES.md."'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: c8a3ae98b85c30294ac8adeea94360dc25264dea0786a3d1ab0b48a4bc31b001
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/JustVugg/colibri/main/THIRD_PARTY_NOTICES.md
+    shows: Code adapted from ds4 and ggml carries the MIT License ("Copyright (c) 2023-2026 The ggml authors"), and "Swiftlet
+      is licensed under Apache License 2.0"; the DeepGEMM (MIT) and CUTLASS (BSD-3-Clause) headers for one optional CUDA build
+      are "fetched, not vendored".
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: d7fa8b80993fb9265de3a3ee8e9b67c6d56ea0a2499458b88791181cfd982973
+    establishes:
+    - license
+  - url: https://api.github.com/repos/JustVugg/colibri
+    shows: 'Repo record for JustVugg/colibri: "fork": false, "archived": false, "spdx_id": "Apache-2.0", "created_at": "2026-07-01T12:27:49Z",
+      "pushed_at": "2026-12-18T12:32:45Z".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 12f279343a4e18aab7b37b6009ab1df090d8e502071c725de2bd5b99669c8d21
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/JustVugg/colibri/main/pyproject.toml
+    shows: pyproject.toml builds the launcher package "colibri-engine" from the repo with license = "Apache-2.0", a "coli"
+      console script, and only open optional dependencies (numpy, huggingface_hub, torch, transformers, safetensors, tokenizers,
+      datasets, pillow).
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: d5e95f770686fbdc476d5477709173bb047423e85f97858ede6553b99c5cced5
+    establishes:
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/JustVugg/colibri/git/trees/main?recursive=1
+    shows: 'Recursive tree of main, "truncated": false, 2,794 entries: the C engines and GPU backends under c/, the colibri/
+      launcher package, ui/, desktop/, docker/ and docs/, with no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: ab35b97123a2f87ad71e2b10266ff71e539d4272387c83b5cb322fa097fe2b8c
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/JustVugg/colibri/main/README.md
+    shows: '"colibri is free and open source." Under "Supporting the project" the README asks users to star it, file benchmark
+      issues, join Discord, and "reach out through GitHub issues to sponsor development or donate hardware"; it names no paid
+      edition or hosted tier.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 8100b2c3f8f6931c63bba4e74eb39f08e18a908251b4ae3ddcbac8f64c3cabe9
+    establishes:
+    - source
+    - core-gated
+adoption:
+  level: 3
+  reach: '>10K stars'
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 57,101 GitHub stargazers on JustVugg/colibri, the product's only declared artifact
+  note: colibri ships as source and as prebuilt archives on GitHub Releases, with no registry package to count, so GitHub
+    stars are the only adoption signal. A star marks attention rather than use, and this count built up within months of the
+    repository's creation.
+  sources:
+  - url: https://api.github.com/repos/JustVugg/colibri
+    shows: 'Repo metadata for JustVugg/colibri: "stargazers_count": 57101, "forks_count": 6891, "subscribers_count": 441,
+      "open_issues_count": 292, "created_at": "2026-07-01T12:27:49Z".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 12f279343a4e18aab7b37b6009ab1df090d8e502071c725de2bd5b99669c8d21
+  - url: https://api.github.com/repos/JustVugg/colibri/releases?per_page=5
+    shows: Five releases from v2.0.0 (2026-10-06) to v2.4.0 (2026-12-06), each with prebuilt Linux, macOS and Windows archives;
+      v2.4.0's "colibri-v2.4.0-windows-x86_64.zip" shows a download_count of 10921.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: f435c8c17e058af1d8dc66c0b3e794bf8c311286a31a6dea1b72c6eaf49ab24b
+  - url: https://raw.githubusercontent.com/JustVugg/colibri/main/README.md
+    shows: The README installs it with "git clone https://github.com/JustVugg/colibri" and "./start-here.sh", or from the
+      archives on "[Releases](https://github.com/JustVugg/colibri/releases)"; it names no pip, npm or container registry install.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 8100b2c3f8f6931c63bba4e74eb39f08e18a908251b4ae3ddcbac8f64c3cabe9
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against ktransformers
+  value: 'Tiered inference for frontier MoE models far larger than GPU memory: dense layers in RAM, routed experts placed
+    across VRAM, RAM and NVMe by measured routing heat, with prefetch, multi-drive mirroring and a local cluster mode; thirteen
+    hand-written C engines (GLM-5.2/5.3, Kimi K3, DeepSeek V4/V4.1 Flash, MiMo-V2.6, Qwen3.6/3.8, OLMoE, Qwen-Image-2.1 and
+    others), also reading published GGUF files; CPU, CUDA, Vulkan (AMD, Intel, NVIDIA) and Metal backends; MTP speculative
+    decoding; an OpenAI- and Anthropic-compatible server with tool calling, image input and up to 16 concurrent conversation
+    slots.'
+  relative_to: ktransformers
+  relation: at
+  confidence: medium
+  note: colibri runs frontier mixture-of-experts models far larger than GPU memory on one machine, the problem KTransformers
+    solves, and adds a tier that streams cold experts from NVMe disk. It sits level with KTransformers rather than with AirLLM,
+    because it serves several conversations at once behind OpenAI- and Anthropic-compatible APIs on CPU, CUDA, Vulkan and
+    Metal, but each model family needs its own hand-written engine.
+  comparison:
+    last_attested: '2026-12-18'
+    sources:
+    - url: https://raw.githubusercontent.com/kvcache-ai/ktransformers/main/README.md
+      shows: The peer's README lists "Heterogeneous expert placement (hot experts on GPU, cold experts on CPU)" and "Integration
+        with SGLang for production serving", with a DeepSeek-R1-0528 (FP8) row at "87.58 tokens/s (8-way concurrency)".
+      accessed: '2026-12-18'
+      http_status: 200
+      content_sha256: cfd6e73edb7d7c71912441efb63cc0eba8cbcdb5f6fda1fc07fbd1e4aaed2712
+  last_verified: '2026-12-18'
+  sources:
+  - url: https://raw.githubusercontent.com/JustVugg/colibri/main/README.md
+    shows: '"The dense part (attention, shared experts, embeddings) stays in RAM. The routed experts stay on the disk and
+      are read when the router asks for them"; "Every MoE engine can use any GPU with a Vulkan 1.2 driver (AMD, Intel, NVIDIA,
+      integrated or discrete)"; "a local cluster mode runs routed experts on other machines".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 8100b2c3f8f6931c63bba4e74eb39f08e18a908251b4ae3ddcbac8f64c3cabe9
+  - url: https://raw.githubusercontent.com/JustVugg/colibri/main/README.md
+    shows: '`coli serve` offers "`/v1/chat/completions`" and "`/v1/messages`, so Claude Code and the Anthropic SDKs work against
+      it"; "`coli serve --kv-slots N` keeps up to 16, each with its own cache"; "Thirteen engines run today"; "The engine
+      is one C file per model family".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 8100b2c3f8f6931c63bba4e74eb39f08e18a908251b4ae3ddcbac8f64c3cabe9
