@@ -119316,7 +119316,7 @@
           "org_slug": "openrlhf",
           "org": "OpenRLHF",
           "type": "software",
-          "description": "OpenRLHF is a Ray-based distributed RLHF and agentic-RL framework that separates Actor, Reward, Reference, and Critic models across GPUs for training at 70B+ parameters. It combines Ray for scheduling, vLLM for fast rollout generation, and DeepSpeed ZeRO-3 for memory-efficient training, and supports PPO, REINFORCE++, GRPO, RLOO, and DAPO-style dynamic filtering. A published design paper (arXiv:2405.11143) documents the architecture.",
+          "description": "OpenRLHF is a Ray-based distributed RLHF and agentic-RL framework that separates Actor, Reward, Reference, and Critic models across GPUs for training at 70B+ parameters. It combines Ray for scheduling, vLLM for fast rollout generation, and DeepSpeed ZeRO-3 for memory-efficient training, and supports PPO, REINFORCE++, GRPO, RLOO, and DAPO-style dynamic filtering. Its architecture is documented in the paper \"OpenRLHF: An Easy-to-use, Scalable and High-performance RLHF Framework\".",
           "openness": {
             "score": 5,
             "class": "open_source",
@@ -119403,39 +119403,39 @@
             "signal_type": "reported_traction",
             "confidence": "medium",
             "banded_quantity": "named adopters listed in the repository, not a download or user count",
-            "note": "OpenRLHF's repository lists named adopters -- Google, ByteDance, Tencent, Alibaba, Baidu, China Telecom, Vivo, Allen AI, NexusFlow and Jülich -- rather than publishing a download count. It reads as a specialist RLHF tool used by research and training teams, and that named-adopter list is the basis used here rather than GitHub stars, which measure attention only.",
-            "last_verified": "2026-10-08",
+            "note": "OpenRLHF publishes no download or user count; its repository instead names organizations that use it, among them Google, ByteDance, Tencent, Alibaba, Baidu and Allen AI. That list describes a specialist RLHF tool used by research and training teams, and GitHub stars, which measure attention rather than use, are not counted.",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/OpenRLHF/OpenRLHF/main/README.md",
-                "shows": "The \"Companies and Organizations using OpenRLHF\" section still lists Google, ByteDance, Tencent, Alibaba, Baidu, China Telecom, Vivo, Allen AI, NexusFlow, and Jülich Supercomputing Centre (JSC), among others -- the same named adopters the score's note cites, unchanged. No download-count badge or PyPI figure appears anywhere in the file.",
-                "accessed": "2026-10-08",
+                "shows": "The \"Companies and Organizations using OpenRLHF\" section lists Google, ByteDance, Tencent, Alibaba, Baidu, China Telecom, Vivo, Allen AI, NexusFlow, Jülich Supercomputing Centre (JSC), Berkeley Starling Team and M-A-P. No download-count badge or PyPI figure appears anywhere in the file.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "9a5fbcfd4b23fe67362004803664ef0a08ac71c6258376e844189b30cc00e269"
+                "content_sha256": "214da1cfc6e5f254003b2c5ee9897ee6c86eb8f3fba726f8f667b23e16deee37"
               },
               {
                 "url": "https://github.com/OpenRLHF/OpenRLHF",
-                "shows": "Repo page reports \"stargazerCount\":9896 -- attention in the high thousands.",
-                "accessed": "2026-08-09",
+                "shows": "Repo page reports \"stargazerCount\":10227, a measure of attention rather than use.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "8b5b071dc3ef01799e57b3e92d890262d4818dd24c9490f7a9f0c55f21a3271c"
+                "content_sha256": "fb313b56c5077322b91d43f2b59210d0771698776e4efa6cb43f20f09e68c4dc"
               }
             ]
           },
           "capability": {
             "score": 4,
             "basis": "feature_matrix",
-            "value": "Methods: PPO, REINFORCE++, GRPO, RLOO (RLHF-focused); architecture: Ray scheduling + vLLM-accelerated rollout + DeepSpeed; multi-turn agent RL; scales to 70B+ across multiple GPUs. Deep, production-grade distributed RLHF specialization; narrower than general FT tools but strong on large-scale RL.",
+            "value": "Methods: PPO, REINFORCE++, REINFORCE++-baseline, GRPO and RLOO (RLHF-focused), with DAPO-style dynamic filtering; architecture: Ray scheduling + vLLM-accelerated rollout + DeepSpeed ZeRO-3 with AutoTP; synchronous and asynchronous training; single- and multi-turn agent RL, including vision-language models; scales to 70B+ across multiple GPUs. Deep, production-grade distributed RLHF specialization; narrower than general FT tools but strong on large-scale RL.",
             "confidence": "medium",
-            "note": "Deep, production-grade distributed RLHF: PPO, REINFORCE++, GRPO and RLOO, orchestrated with Ray scheduling, vLLM-accelerated rollout and DeepSpeed, scaling to 70B+ models across many GPUs, with multi-turn agent RL as well. Its method scope is RL-centric rather than full-spectrum, and it does not reach Megatron-LM's frontier scale, so it sits one step below the top.",
-            "last_verified": "2026-10-07",
+            "note": "OpenRLHF runs PPO, REINFORCE++, GRPO and RLOO on a Ray-scheduled stack with vLLM rollout and DeepSpeed training, scaling to models of 70B parameters and more, with multi-turn agent and vision-language RL. Its methods center on reinforcement learning rather than the full range of fine-tuning, and it does not reach the frontier scale Megatron-LM documents.",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/OpenRLHF/OpenRLHF/main/README.md",
-                "shows": "Architecture section describes Ray separating \"the Actor, Reward, Reference, and Critic models across different GPUs, enabling scalable training for models up to\", vLLM rollout and DeepSpeed training; the RL algorithms entry lists \"PPO, REINFORCE++, GRPO, RLOO\", with single-turn and \"Multi-Turn Agent\" sections. A \"New Backend\" callout offers Molt as an alternative to DeepSpeed.",
-                "accessed": "2026-10-07",
+                "shows": "Architecture section describes Ray separating \"the Actor, Reward, Reference, and Critic models across different GPUs, enabling scalable training for models up to\" 70B+ parameters, vLLM rollout and DeepSpeed training; the RL algorithms entry lists \"PPO, REINFORCE++, GRPO, RLOO\", with single-turn, \"Multi-Turn Agent\" and VLM training. A header recommends Molt, a separate RL framework built on NVIDIA AutoModel.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "9a5fbcfd4b23fe67362004803664ef0a08ac71c6258376e844189b30cc00e269"
+                "content_sha256": "214da1cfc6e5f254003b2c5ee9897ee6c86eb8f3fba726f8f667b23e16deee37"
               }
             ]
           },
@@ -119445,9 +119445,9 @@
           "maturity": 3.0,
           "mature": false,
           "freshness": {
-            "date": "2026-10-07",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-18"
           }
         },
         {
@@ -119769,7 +119769,7 @@
           "org_slug": "lightning-ai",
           "org": "Lightning AI",
           "type": "software",
-          "description": "LitGPT is a library of 20+ from-scratch implementations of open LLMs, including Llama, Mistral, Gemma, Phi, and Qwen, with recipes for pretraining, fine-tuning (full, LoRA, QLoRA, Adapter/Adapter v2), and deployment. Each model is a single file with no abstraction layer, extending nanoGPT and Lit-LLaMA. Lightning AI builds it on Lightning Fabric, with Flash Attention, FSDP across 1 to 1,000+ GPUs or TPUs, and 4/8-bit quantization.",
+          "description": "LitGPT is a library of 20+ from-scratch implementations of open LLMs, including Llama, Mistral, Gemma, Phi, and Qwen, with recipes for pretraining, fine-tuning (full, LoRA, QLoRA, Adapter/Adapter v2), and deployment. Each model is a single file with no abstraction layer, extending nanoGPT and Lit-LLaMA. Lightning AI builds it on Lightning Fabric, with Flash Attention, fully sharded multi-GPU training, TPU support, and 4/8-bit quantization.",
           "openness": {
             "score": 5,
             "class": "open_source",
@@ -121522,21 +121522,21 @@
           "org_slug": "openpipe",
           "org": "OpenPipe",
           "type": "software",
-          "description": "OpenPipe ships the Agent Reinforcement Trainer (ART), a library for post-training agentic LLMs with reinforcement learning (GRPO) and supervised fine-tuning. ART's client-server split lets training run on a self-hosted GPU or through a hosted backend, and OpenPipe sells a managed training and serving platform layered on the library.",
+          "description": "OpenPipe ships the Agent Reinforcement Trainer (ART), a library for post-training agentic LLMs with reinforcement learning (GRPO) and supervised fine-tuning. ART's client-server split lets training run on a self-hosted GPU or through W&B Training, a hosted serverless backend that also serves each checkpoint through W&B Inference.",
           "openness": {
             "score": 5,
             "class": "open_source",
             "components": "license:Apache-2.0(OSI, OpenPipe Inc.; some vendored code LGPL-3.0);source:public;methods:RL(GRPO)+SFT trajectory training;managed-tier:OpenPipe hosted training/serving SaaS on top of the OSS lib;core-gated:ungated(ART FAQ commits to maintaining ART as a full-featured open source project and calls the hosted ART backend optional, for users who do not want to manage GPU infrastructure; no ART feature is withheld from the self-hostable LocalBackend)",
             "confidence": "high",
-            "note": "OpenPipe's ART library is Apache-2.0 with the full source public, and nothing is withheld: no enterprise directory, no closed dependency, no license key. The hosted training and serving platform is a separate product sold alongside the open core, and a fully self-hostable LocalBackend means hosting does not gate any ART feature.",
-            "last_verified": "2026-10-14",
+            "note": "OpenPipe's ART library is Apache-2.0 with the full source public, and nothing is withheld - no enterprise directory, no closed dependency, no license key. Its hosted backend, W&B Training, is a separate managed service, and the self-hostable LocalBackend runs the same client code, so hosting does not gate any ART feature.",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://github.com/OpenPipe/ART",
                 "shows": "Repo metadata reads `\"isPrivate\":false`, `\"isArchived\":false`, `\"visibilityLabel\":\"Public\"`, and `\"license\":{\"spdxId\":\"Apache-2.0\",\"name\":\"Apache License 2.0\"}`.",
-                "accessed": "2026-09-09",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "e33ec13c491d43405845cd37a72a2d3a675400d351377c840c421da9aa49f790",
+                "content_sha256": "3542242b938b56b85312e51ec5a53d9f2a9bec9d8765292642a796a0f3792a3e",
                 "establishes": [
                   "source"
                 ]
@@ -121544,7 +121544,7 @@
               {
                 "url": "https://raw.githubusercontent.com/OpenPipe/ART/main/LICENSE",
                 "shows": "Full Apache License 2.0 text; appendix reads \"Copyright 2025, OpenPipe, Inc.\" followed by an \"Additional License Notice\" stating the distribution \"includes a small portion of code adapted from a third-party project licensed under the GNU Lesser General Public License v3.0.\"",
-                "accessed": "2026-10-14",
+                "accessed": "2026-12-18",
                 "http_status": 200,
                 "content_sha256": "d39185043a0ec089a0e5f88350f1f3eec10fbb34578e04aca3e2dab5b3a5f6cb",
                 "establishes": [
@@ -121553,10 +121553,10 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/OpenPipe/ART/main/README.md",
-                "shows": "\"Train from anywhere. Run the ART client on your laptop and let the ART server kick off an ephemeral GPU-enabled environment, or run on a local GPU.\" Install is `pip install openpipe-art`.",
-                "accessed": "2026-10-14",
+                "shows": "\"Train from anywhere. Run the ART client on your laptop and let the ART server kick off an ephemeral GPU-enabled environment, or run on a local GPU.\" Install is `pip install openpipe-art`. The README opens with \"W&B Training (Serverless RL)\", a managed service that runs the same training.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "ea7684d222767b85b9392dbf3dff6f9972bed7802aee7352daad33c0cd9d7773",
+                "content_sha256": "2778daac591e0599fc4fa1196b67e3b2c4f1462b0735e4cde59a228c9ccf84e4",
                 "establishes": [
                   "source"
                 ]
@@ -121564,19 +121564,19 @@
               {
                 "url": "https://art.openpipe.ai/getting-started/faq",
                 "shows": "ART FAQ states \"We are committed to maintaining ART as a full-featured open source project\" and \"We've included an open-source ART backend\". On the hosted option it says \"We will also deploy an optional hosted ART backend for users who don't want to manage GPU infrastructure on their own.\" The FAQ names no paid OpenPipe plan and no feature paywall.",
-                "accessed": "2026-10-14",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "8811e0462064b5509e97906e22051dae61d71e6279d606374f4b4adedf59b194",
+                "content_sha256": "aff9fbf31b2c942e4dc9edd3903d1deaadde7d999d592b1a9b758a027619e94a",
                 "establishes": [
                   "core-gated"
                 ]
               },
               {
                 "url": "https://art.openpipe.ai/fundamentals/art-backend",
-                "shows": "Documents two interchangeable backend classes on the same client code: ServerlessBackend \"train remotely on autoscaling GPUs\" and LocalBackend \"run your agent and training code on the same machine\" — no capability described as exclusive to either.",
-                "accessed": "2026-10-14",
+                "shows": "Documents two backend classes on the same client code: ServerlessBackend \"train remotely on autoscaling GPUs\", which \"requires a W&B API key\", and LocalBackend \"run your agent and training code on the same machine\".",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "87bf8e923078270f7fa5410a55f86d56c8fea2f5d902158ebef78ea88cbada03",
+                "content_sha256": "da6d1977c262b624644e0245e6e6342ccea137ac2e72059f855fc785b8cd7c12",
                 "establishes": [
                   "core-gated"
                 ]
@@ -121690,9 +121690,9 @@
           "maturity": 2.5,
           "mature": false,
           "freshness": {
-            "date": "2026-10-14",
+            "date": "2026-12-11",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-12-11",
+            "latest_axis_confirmation": "2026-12-18",
             "unconfirmed_axes": [
               "capability"
             ],
@@ -122921,7 +122921,7 @@
           "org_slug": "areal-project",
           "org": "AReaL Project",
           "type": "software",
-          "description": "AReaL is a reinforcement learning system for training reasoning and agentic language models. It uses a fully asynchronous training paradigm that decouples rollout generation from policy updates, and supports FSDP and Megatron training backends with vLLM and SGLang inference backends. It was developed by the AReaL Team at Tsinghua IIIS and Ant Group.",
+          "description": "AReaL is a reinforcement learning system for training reasoning and agentic language models. It uses a fully asynchronous training paradigm that decouples rollout generation from policy updates, and supports Megatron, PyTorch FSDP and PyTorch Archon training backends with vLLM and SGLang inference backends. It was originally developed by researchers from Tsinghua IIIS and the AReaL Team at Ant Group.",
           "openness": {
             "score": 5,
             "class": "open_source",
@@ -122990,67 +122990,68 @@
             "level": 1,
             "signal_type": "reported_traction",
             "confidence": "medium",
-            "banded_quantity": "45 monthly downloads of areal 1.0.4, a release line the repository left behind at v2.1.0 - a count of a superseded version rather than a count of use",
-            "note": "AReaL's only PyPI release, 1.0.4, was uploaded 2026-06-10; the repository has since moved to the current v2.1.0 line, released 2026-08-25, so a download count from the old package measures a version the project has already left behind rather than current use. No stronger usage signal is available: GitHub stars reflect attention rather than use, so the level stays where it was.",
+            "banded_quantity": "175 monthly downloads of areal 1.0.4, a release line the repository left behind for the 2.x line - a count of a superseded version rather than a count of use",
+            "note": "AReaL's only PyPI release, 1.0.4, was uploaded 2026-06-10, while the repository has moved on to the 2.x line, with v2.1.2 released 2026-12-05, so a download count from the old package measures a version the project has left behind rather than current use. No stronger usage signal is available, since GitHub stars measure attention rather than use.",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://pypi.org/pypi/areal/json",
-                "shows": "info.version 1.0.4 with a single entry in `releases`, uploaded 2026-06-10T06:48:31Z. The package has made no other release, so the registry line has never moved past 1.x while the repository is on 2.1.0.",
-                "accessed": "2026-08-31",
+                "shows": "info.version 1.0.4 with a single entry in `releases`, uploaded 2026-06-10T06:48:31Z. The package has made no other release, so the registry line has never moved past 1.x while the repository is on 2.x.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
                 "content_sha256": "0d186632b2f12deeeefad7706aba8dd5287a71e0e8982ead3ea3550fcc815792"
               },
               {
                 "url": "https://api.github.com/repos/areal-project/AReaL/releases/latest",
-                "shows": "tag_name v2.1.0, published_at 2026-08-25T10:23:59Z, prerelease false - the current stable release line, one major above the sole PyPI release.",
-                "accessed": "2026-08-31",
+                "shows": "tag_name v2.1.2, published_at 2026-12-05T03:10:32Z, prerelease false - the current stable release line, one major above the sole PyPI release.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "e3f5128c637992ae56bac603d35bac1dd6659bc922aa492c0123090eeb4491d1"
+                "content_sha256": "146ebedf5d869bc0bb3a89f3c0d86152734baea5bc549279864484c9813f5b44"
               },
               {
                 "url": "https://pypistats.org/api/packages/areal/recent",
-                "shows": "last_month 45, last_week 9, last_day 3 for the areal package. Recorded as a measurement of the trailing registry line, explicitly NOT as the basis of the reading.",
-                "accessed": "2026-08-31",
+                "shows": "last_month 175, last_week 45, last_day 5 for the areal package. Recorded as a measurement of the trailing registry line, not as what the level is read from.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "c199dbab35142f6ab9d8cbf15f7e1aaef408b6bbf3b716110eca5a9fb42ae7bc"
+                "content_sha256": "086ef3879e5f0381129852529cd4039f0daf791c5a66cf1372f1307090a02a76"
               },
               {
                 "url": "https://api.github.com/repos/areal-project/AReaL",
-                "shows": "Repo metadata for areal-project/AReaL: stargazers_count 5705, archived false, pushed_at 2026-08-31 - the attention figure the note contrasts with the download count.",
-                "accessed": "2026-08-31",
+                "shows": "Repo metadata for areal-project/AReaL: stargazers_count 5975, archived false, pushed_at 2026-12-18 - the attention figure the note contrasts with the download count.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "bbae84ca90f428dbc20065f3a6918cea4845f44e5f787e0ed5b31dc14631c077"
+                "content_sha256": "8b60648809315f2d704eb02bd10719f431cde3e387553f24e7cffe67106c14b6"
               }
             ]
           },
           "capability": {
             "score": 4,
             "basis": "feature_matrix",
-            "value": "Methods: GRPO family, PPO, DPO and SFT with LoRA; fully asynchronous RL decoupling rollout from policy update; training backends FSDP and Megatron; inference backends vLLM and SGLang; TP/PP/EP and sequence parallelism; documented agentic and vision-language RL examples. Comparable distributed-RL breadth to OpenRLHF, with a stronger agentic emphasis.",
+            "value": "Methods: GRPO family (GSPO, DAPO, Dr.GRPO, LitePPO, SAPO, M2PO and others), PPO, RLOO, DPO, SFT and distillation, with LoRA; fully asynchronous RL decoupling rollout from policy update; training backends Megatron, PyTorch FSDP and PyTorch Archon; inference backends vLLM and SGLang; TP/PP/EP and sequence parallelism; documented agentic and vision-language RL examples. Comparable distributed-RL breadth to OpenRLHF, with a stronger agentic emphasis.",
             "confidence": "medium",
             "note": "AReaL matches OpenRLHF's breadth: several RL algorithms running over FSDP or Megatron training with vLLM or SGLang rollout, scaled across tensor, pipeline and expert parallelism. It covers the same ground from a different angle, asynchronous agentic RL rather than OpenRLHF's Ray-scheduled RLHF at 70B and above, and neither reaches the wider method catalog of verl or nemo-rl.",
             "relative_to": "openrlhf",
             "relation": "at",
             "comparison": {
-              "last_attested": "2026-10-07",
+              "last_attested": "2026-12-18",
               "sources": [
                 {
                   "url": "https://raw.githubusercontent.com/OpenRLHF/OpenRLHF/main/README.md",
-                  "shows": "The OpenRLHF README still lists \"PPO, REINFORCE++, GRPO, RLOO\" and describes Ray separating \"the Actor, Reward, Reference, and Critic models across different GPUs\" for models up to 70B+ parameters, with multi-turn agent RL and an optional Molt backend. That is the same order of distributed-RL breadth AReaL's support matrix documents.",
-                  "accessed": "2026-10-07",
+                  "shows": "The OpenRLHF README lists \"PPO, REINFORCE++, GRPO, RLOO\" and describes Ray separating \"the Actor, Reward, Reference, and Critic models across different GPUs\" for models up to 70B+ parameters, with multi-turn agent and VLM RL. That is the same order of distributed-RL breadth AReaL's support matrix documents.",
+                  "accessed": "2026-12-18",
                   "http_status": 200,
-                  "content_sha256": "9a5fbcfd4b23fe67362004803664ef0a08ac71c6258376e844189b30cc00e269"
+                  "content_sha256": "214da1cfc6e5f254003b2c5ee9897ee6c86eb8f3fba726f8f667b23e16deee37"
                 }
               ]
             },
-            "last_verified": "2026-10-07",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/areal-project/AReaL/main/README.md",
                 "shows": "README describes \"A Large-Scale Asynchronous Reinforcement Learning System\" built on a fully asynchronous RL paradigm, a \"Support Matrix\" with Algorithms (GRPO, GSPO, PPO, DAPO, DPO, SFT among them), Models, \"Training Backends\" and \"Inference Backends\" tables, and example sets for Math & Reasoning, \"Agentic RL\" and \"Vision-Language Models\".",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "bfa381a165d6bacd068f027bf3b66761cf549c3a40f9e7098e68e0ec382b66c8"
+                "content_sha256": "7713e30d63e5dae416c1b870256996d4b5eccf18a4649f9b13d7e664d61228b4"
               }
             ]
           },
@@ -123060,19 +123061,9 @@
           "maturity": 2.5,
           "mature": false,
           "freshness": {
-            "date": "2026-10-07",
-            "basis": "partial",
-            "latest_axis_confirmation": "2026-12-11",
-            "unconfirmed_axes": [
-              "adoption"
-            ],
-            "verification_holds": [
-              {
-                "axis": "adoption",
-                "since": "2026-10-07",
-                "reason": "Adoption is dated only where it agrees with the live adoption reconciliation, which returned 403 on currentai.observations.product_adoption_current from this session. The band is reported_traction, which the reconciliation does not measure, so a person has to date it by re-reading the cited traction source."
-              }
-            ]
+            "date": "2026-12-11",
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-18"
           }
         },
         {
@@ -123088,12 +123079,12 @@
             "components": "license:Apache-2.0(OSI);source:public(InternLM/xtuner);core-gated:ungated(no enterprise or ee path in the repository root and no paid tier described in the README)",
             "confidence": "high",
             "note": "XTuner is released under Apache-2.0, an OSI license, with the full source public and no enterprise or paid tier described anywhere in the repository or README.",
-            "last_verified": "2026-10-06",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/InternLM/xtuner/main/LICENSE",
                 "shows": "LICENSE body, read in full: the stock Apache License 2.0 text, carrying no appended term or additional condition.",
-                "accessed": "2026-10-06",
+                "accessed": "2026-12-18",
                 "http_status": 200,
                 "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
                 "establishes": [
@@ -123102,10 +123093,10 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/InternLM/xtuner/main/README.md",
-                "shows": "README, read for the distribution and gating question: it describes installing and running the code from this repository and names no enterprise, paid or licence-gated build.",
-                "accessed": "2026-10-06",
+                "shows": "README, read for the distribution and gating question: it describes installing and running the code from this repository and names no enterprise, paid or license-gated build.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "8ea8e02cb3067051c568bc3b537cab0352bf3ae5ecdd0f3bf3454844d29a1935",
+                "content_sha256": "1b163e1d2365f287e9dc301d42bf1b8ef0cfae10678bc82bf42ef2c1449e750d",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -123150,36 +123141,37 @@
             "level": 1,
             "signal_type": "reported_traction",
             "confidence": "medium",
-            "banded_quantity": "1,159 monthly downloads of xtuner 0.2.0, a release line 416 days old that the repository left behind at v1.0.1 - a count of a superseded version rather than a count of use",
-            "note": "XTuner's PyPI package has stayed at 0.2.0, uploaded 2025-07-11, while the repository released v1.0.1 on 2026-05-15, so a download count from the old package measures a version the project has left behind rather than current use. No stronger usage signal is available, since GitHub stars measure attention rather than use.",
+            "banded_quantity": "1,132 monthly downloads of xtuner 0.2.0, a release line the repository left behind for its 1.x prereleases - a count of a superseded version rather than a count of use",
+            "note": "XTuner's PyPI package has stayed at 0.2.0, uploaded 2025-07-11, while the repository published v1.0.1 as a GitHub prerelease on 2026-05-15, so a download count from the old package measures a version the project has left behind rather than current use. No stronger usage signal is available, since GitHub stars measure attention rather than use.",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://pypi.org/pypi/xtuner/json",
                 "shows": "info.version 0.2.0, uploaded 2025-07-11T05:43:58Z, newest of 27 releases; nothing on a 1.x line has ever been published to the registry.",
-                "accessed": "2026-08-31",
+                "accessed": "2026-12-18",
                 "http_status": 200,
                 "content_sha256": "58f1487d059d62f4a3821a2c7f18b1d9d1b4f98ee419ecafce2dd1286fa93fd5"
               },
               {
                 "url": "https://api.github.com/repos/InternLM/xtuner/releases?per_page=3",
                 "shows": "Newest three releases: v1.0.1 published 2026-05-15T06:57:47Z (prerelease true, draft false), v1.0.0rc0 of 2025-11-18, and v0.2.0 of 2025-07-11T05:43:37Z - the last release the registry matched, published the same day as the PyPI upload.",
-                "accessed": "2026-08-31",
+                "accessed": "2026-12-18",
                 "http_status": 200,
                 "content_sha256": "fe5b422a23ab5525be418ff584567b4a17b70848a97918b71bc35a5ea41a2419"
               },
               {
                 "url": "https://pypistats.org/api/packages/xtuner/recent",
-                "shows": "last_month 1159, last_week 112, last_day 11 for the xtuner package. Recorded as a measurement of the trailing registry line, explicitly NOT as the basis of the reading.",
-                "accessed": "2026-08-31",
+                "shows": "last_month 1132, last_week 213, last_day 89 for the xtuner package. Recorded as a measurement of the trailing registry line, not as what the level is read from.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "486948dd5e2d3aca93bb6089fdf10282e435b7488525c34ea1cb838968c6d0e2"
+                "content_sha256": "fb31bbc3ef3a6a4137328108a4d714a4cdf8aff67c9a3624488475d0483001a9"
               },
               {
                 "url": "https://api.github.com/repos/InternLM/xtuner",
-                "shows": "Repo metadata for InternLM/xtuner: stargazers_count 5187, archived false, pushed_at 2026-08-31 - the attention figure the note contrasts with the download count.",
-                "accessed": "2026-08-31",
+                "shows": "Repo metadata for InternLM/xtuner: stargazers_count 5224, archived false, pushed_at 2026-12-17 - the attention figure the note contrasts with the download count.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "1867b8c8bebe33b6a9e4b55d4e8eb8135d0c333376da83e7ed44cd34ddf9f81b"
+                "content_sha256": "fa7ec9cfc533a6fc7318b07ff6839fac771140363094e05cf1e4ed161858ac28"
               }
             ]
           },
@@ -123192,32 +123184,39 @@
             "relative_to": "megatron-lm",
             "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-10-07",
+              "last_attested": "2026-12-18",
               "sources": [
                 {
                   "url": "https://github.com/NVIDIA/Megatron-LM",
-                  "shows": "Megatron Core still advertises composable TP, PP, DP, EP and CP with FP16, BF16, FP8 and FP4 mixed precision, and Performance Benchmarking still reports training from 2B to 462B parameters across thousands of GPUs, a 462B model benchmarked on 6,144 H100 GPUs with MFU rising from 41% to 47-48%, and a GPT-3 of slightly more than 175 billion parameters strong-scaled from 96 to 4,608 H100 GPUs. The composable general-purpose parallelism and the published scaling study are what keep XTuner's MoE-specialized story a step behind.",
-                  "accessed": "2026-08-31",
+                  "shows": "The repository page describes Megatron Core's \"advanced parallelism strategies (TP, PP, DP, EP, and CP), mixed precision support (FP16, BF16, FP8, and FP4)\" and a Performance Benchmarking section of selected training throughput for DeepSeek-V3, Qwen3-235B-A22B and Nemotron 3 Ultra on 256 GB200 and GB300 GPUs.",
+                  "accessed": "2026-12-18",
                   "http_status": 200,
-                  "content_sha256": "7c7a75d3ca90f4b9e41eee29630d359164b715fc07ebd8157a6ffffdf924d454"
+                  "content_sha256": "b126793094dc6c31edc286f12c6dbb42e2bd385d7163b6cd6a008a77e852a6ac"
                 },
                 {
                   "url": "https://raw.githubusercontent.com/NVIDIA/Megatron-LM/main/README.md",
-                  "shows": "The Megatron-LM README still describes Megatron Core with \"advanced parallelism strategies (TP, PP, DP, EP, and CP), mixed precision support (FP16, BF16, FP8, and FP4)\", and says the codebase \"efficiently trains models from 2B to 462B parameters across thousands of GPUs\", with a 462B model benchmarked on 6,144 H100 GPUs. That composable general-purpose parallelism keeps XTuner's MoE-specialized story a step behind.",
-                  "accessed": "2026-10-07",
+                  "shows": "The Megatron-LM README describes Megatron Core with \"advanced parallelism strategies (TP, PP, DP, EP, and CP), mixed precision support (FP16, BF16, FP8, and FP4)\", and its benchmarking section points to \"performance recipes and reproduction instructions\" for published throughput across model families.",
+                  "accessed": "2026-12-18",
                   "http_status": 200,
-                  "content_sha256": "9da0af3c6ccb7fb9dae98930e369293d5872dce1ca9fc22e506d302a83d5f91f"
+                  "content_sha256": "0a82db571e4fa048375c27c51417f75664036bb59f91b46a430b766635c9f368"
+                },
+                {
+                  "url": "https://developer.nvidia.com/megatron-core",
+                  "shows": "NVIDIA's Megatron Core page reports weak scaling of GPT models \"ranging from 2 billion to 462 billion parameters\" with \"superlinear scaling up to 6144 H100 GPUs\", and strong scaling of a 177B GPT-3 with \"near linear scaling from 96 to 4608 H100 GPUs\".",
+                  "accessed": "2026-12-18",
+                  "http_status": 200,
+                  "content_sha256": "d8fd89036612d15ea2bb7fd7f5fb7407dea411e70d89628fef5e21f99e2b1230"
                 }
               ]
             },
-            "last_verified": "2026-10-07",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/InternLM/xtuner/main/README.md",
                 "shows": "Key Features section states dropless training of 200B MoE without expert parallelism and 600B with intra-node EP, 64k-sequence training on 200B MoE without sequence parallelism, DeepSpeed Ulysses support, MoE training up to 1T parameters, and FSDP throughput surpassing traditional 3D parallel schemes for MoE above 200B.",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "8ea8e02cb3067051c568bc3b537cab0352bf3ae5ecdd0f3bf3454844d29a1935"
+                "content_sha256": "1b163e1d2365f287e9dc301d42bf1b8ef0cfae10678bc82bf42ef2c1449e750d"
               }
             ]
           },
@@ -123227,19 +123226,8 @@
           "maturity": 2.5,
           "mature": false,
           "freshness": {
-            "date": "2026-10-06",
-            "basis": "partial",
-            "latest_axis_confirmation": "2026-10-07",
-            "unconfirmed_axes": [
-              "adoption"
-            ],
-            "verification_holds": [
-              {
-                "axis": "adoption",
-                "since": "2026-10-07",
-                "reason": "Adoption is dated only where it agrees with the live adoption reconciliation, which returned 403 on currentai.observations.product_adoption_current from this session. The band is reported_traction, which the reconciliation does not measure, so a person has to date it by re-reading the cited traction source."
-              }
-            ]
+            "date": "2026-12-18",
+            "basis": "verified"
           }
         },
         {
@@ -123337,14 +123325,14 @@
             "value": "Model breadth: FLUX.1, FLUX.2 dev and klein-base 4B/9B, Flex.1/Flex.2, Chroma, Lumina2 and Qwen-Image, plus instruction-edit, video (Wan) and audio families. Methods: LoRA and LyCORIS adapter training; web UI for run configuration and monitoring; RunPod and Modal recipes. Adapter-focused rather than full fine-tuning, and single-node in practice.",
             "confidence": "medium",
             "note": "AI Toolkit is a diffusion-specialist trainer with wide, current model coverage, but its methods are limited to LoRA and LyCORIS adapters and it has no distributed-training support. That puts it closer to single-GPU tools such as OneTrainer than to frontier-scale trainers like Megatron-LM.",
-            "last_verified": "2026-10-07",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/ostris/ai-toolkit/main/README.md",
                 "shows": "README: \"AI Toolkit is an easy to use all in one training suite for diffusion models\". The \"Supported Models\" section lists FLUX.2-dev, FLUX.2-klein-base-4B and -9B, \"Flex.1-alpha\", \"Flex.2-preview\", \"Chroma1-Base\", \"Lumina-Image-2.0\" and Qwen-Image under Image, with Instruction / Edit, Video (Wan 2.1 and 2.2), Audio, LLM and Experimental groups; the README documents LoRA and LoKr training through LyCORIS and running as \"a GUI or CLI\".",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "aacfd42d851c54d23ba3a7ceaf209ced1cc392ec6be9002aeb8bf98b662e3b52"
+                "content_sha256": "aaa076d62a500ffae1d60f7796067286bc5878de930e7e29dd95b352fab6fcbb"
               }
             ]
           },
@@ -123354,9 +123342,9 @@
           "maturity": 3.0,
           "mature": false,
           "freshness": {
-            "date": "2026-10-07",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-18"
           }
         },
         {
@@ -123372,12 +123360,12 @@
             "components": "license:AGPL-3.0(OSI);source:public(Nerogar/OneTrainer);core-gated:ungated(no enterprise or ee path in the repository root and no paid tier described in the README)",
             "confidence": "high",
             "note": "OneTrainer is licensed under AGPL-3.0, an OSI-approved license, and the full source ships in this repository. The repository has no enterprise or paid-tier path, so nothing is withheld from what is published.",
-            "last_verified": "2026-10-06",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/Nerogar/OneTrainer/master/LICENSE.txt",
                 "shows": "LICENSE.txt body, read in full: the stock GNU AGPL v3 text, carrying no appended term or additional condition.",
-                "accessed": "2026-10-06",
+                "accessed": "2026-12-18",
                 "http_status": 200,
                 "content_sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
                 "establishes": [
@@ -123386,10 +123374,10 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/Nerogar/OneTrainer/master/README.md",
-                "shows": "README, read for the distribution and gating question: it describes installing and running the code from this repository and names no enterprise, paid or licence-gated build.",
-                "accessed": "2026-10-06",
+                "shows": "README, read for the distribution and gating question: it describes installing and running the code from this repository and names no enterprise, paid or license-gated build.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "48aa32571237abf00046feee286907e91535c6ee36094918f3610aed96b8af3f",
+                "content_sha256": "c75a722a91da1fc924413715a2fe438ca2c4554f27630f112f46c6dfd2c3fb6e",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -123454,14 +123442,14 @@
             "value": "Methods: full fine-tuning, LoRA and embeddings. Model breadth: Ernie Image, Z-Image, Qwen Image, FLUX.1, FLUX.2 Dev and Klein, Chroma, Stable Diffusion 1.5/2.0/2.1/3.0/3.5, SDXL, Wuerstchen-v2, Stable Cascade, PixArt-Alpha/Sigma, Sana, Hunyuan Video and inpainting models; diffusers and ckpt formats. Training features: masked training, EMA with optional CPU offload, aspect-ratio bucketing, multi-resolution training, noise-schedule rescaling, TensorBoard, GUI and CLI. Deeper method coverage than ai-toolkit, narrower modality coverage.",
             "confidence": "medium",
             "note": "OneTrainer and ai-toolkit trade off as the category's diffusion-trainer pair: OneTrainer reaches further on method, with full fine-tuning and embeddings rather than only adapters, while ai-toolkit covers more modalities, including video and audio. Neither has a distributed-training story, which keeps both below the tools with wider training-scale claims.",
-            "last_verified": "2026-10-07",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/Nerogar/OneTrainer/master/README.md",
                 "shows": "Features section lists supported models from Ernie Image and Z-Image through SD 1.5-3.5, SDXL, FLUX.1, Flux.2 Dev and Klein, PixArt, Sana and Hunyuan Video; training methods full fine-tuning, LoRA and embeddings; and masked training, automatic backups, image augmentation, TensorBoard, EMA with CPU offload, aspect-ratio bucketing and multi-resolution training.",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "48aa32571237abf00046feee286907e91535c6ee36094918f3610aed96b8af3f"
+                "content_sha256": "c75a722a91da1fc924413715a2fe438ca2c4554f27630f112f46c6dfd2c3fb6e"
               }
             ],
             "relative_to": "ai-toolkit",
@@ -123473,9 +123461,9 @@
           "maturity": 2.5,
           "mature": false,
           "freshness": {
-            "date": "2026-10-06",
+            "date": "2026-12-13",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-18"
           }
         },
         {
@@ -123679,12 +123667,12 @@
             "components": "license:Apache-2.0(OSI, root LICENSE)+MIT(OSI, declared by the skyrl-gym package);source:public(NovaSky-AI/SkyRL);core-gated:ungated(the tree at 2c54cef carries one root Apache-2.0 LICENSE and no ee/, enterprise/, commercial/ or proprietary/ path. The project is developed at the Berkeley Sky Computing Lab, and Anyscale runs the same open library on its paid managed platform rather than selling an edition of it)",
             "confidence": "high",
             "note": "SkyRL is Apache-2.0 licensed, and its public repository holds the trainer, the Tinker backend, the environments and the agent layer, so it builds and runs from published source with no account. Anyscale offers SkyRL on its paid managed platform, but that is a separate service running the same open library, and nothing in SkyRL is held back for it.",
-            "last_verified": "2026-10-19",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/NovaSky-AI/SkyRL/main/LICENSE",
                 "shows": "The root LICENSE is the stock Apache License 2.0 text, ending with the unfilled appendix line \"Copyright [yyyy] [name of copyright owner]\"; no added term or condition is attached.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
                 "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
                 "establishes": [
@@ -123694,7 +123682,7 @@
               {
                 "url": "https://raw.githubusercontent.com/NovaSky-AI/SkyRL/main/skyrl-gym/pyproject.toml",
                 "shows": "The skyrl-gym manifest declares name = \"skyrl-gym\", version = \"0.4.0\" and license = { text = \"MIT\" }.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
                 "content_sha256": "73cd0ce1abda7f3b9416a704b4b2c98ab78dda36c0094c5cc17b12d1d59894e0",
                 "establishes": [
@@ -123704,9 +123692,9 @@
               {
                 "url": "https://raw.githubusercontent.com/NovaSky-AI/SkyRL/main/README.md",
                 "shows": "The README describes SkyRL as \"a full-stack RL library\" whose components skyrl, skyrl-agent and skyrl-gym live in this repository, says the work is done at the Berkeley Sky Computing Lab in collaboration with Anyscale, and mentions no enterprise, paid or license-gated edition.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "7ae463b24113a2dd3295c48017aa9f40e655cc03a715e46f4ceb005d3f5374e7",
+                "content_sha256": "224ddf72d9178bdb570fade951f56d4a6af5def7d5c5d5554b85318e631ef378",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -123715,9 +123703,9 @@
               {
                 "url": "https://raw.githubusercontent.com/NovaSky-AI/SkyRL/main/pyproject.toml",
                 "shows": "The root manifest builds the skyrl package, \"Unified API for training and inference\", from the repository's skyrl* packages, with fsdp, megatron, jax and tinker extras for its backends.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "e4ff14600ccc0d41e48cc0182c0f20fd556284d701d60706b741ef6f684c3338",
+                "content_sha256": "1dd1b5a985e700a0be1ca57e23ca98df7d50b18a469cf380a8051ed37e06e7e5",
                 "establishes": [
                   "source"
                 ]
@@ -123725,9 +123713,9 @@
               {
                 "url": "https://docs.anyscale.com/llm/fine-tuning",
                 "shows": "Anyscale's documentation for its managed platform says \"Anyscale supports multiple frameworks for LLM post-training, including LLaMA-Factory, SkyRL, and Ray Train\" and lists a \"GRPO with SkyRL\" tutorial: the paid platform runs the open library.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "41238f940d21afc8b51720cea44874d05e42c3eb357c4f45fe3a0d18c91b0162",
+                "content_sha256": "7e9c5bca2257573f9eb473c22c092912fc9fa567017ea9a6c7cb6650c26d4b2c",
                 "establishes": [
                   "core-gated"
                 ]
@@ -123867,46 +123855,46 @@
             "relative_to": "verl",
             "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-10-19",
+              "last_attested": "2026-12-18",
               "sources": [
                 {
                   "url": "https://raw.githubusercontent.com/volcengine/verl/main/README.md",
-                  "shows": "The verl README still lists reinforcement learning with PPO, GRPO, GSPO, ReMax, REINFORCE++, RLOO, PRIME, DAPO and DrGRPO, \"FSDP, FSDP2 and Megatron-LM for training\", support that \"Scales up to 671B models and hundreds of GPUs\", and reports that Seed-Thinking-v1.5 was trained with verl. The body is byte-identical to the one verl's own capability record cites.",
-                  "accessed": "2026-10-19",
+                  "shows": "The verl README lists reinforcement learning with PPO, GRPO, GSPO, ReMax, REINFORCE++, RLOO, PRIME, DAPO and DrGRPO, \"FSDP, FSDP2 and Megatron-LM for training\", support that \"Scales up to 671B models and hundreds of GPUs\", and reports that Seed-Thinking-v1.5 was trained with verl.",
+                  "accessed": "2026-12-18",
                   "http_status": 200,
-                  "content_sha256": "ddf49da56b709047d7641c6885c00bb43a68944aa458f03965008978d75a019d"
+                  "content_sha256": "0163199219361e5046357ec58a07a3a93ac17e50c727c4195a916e62d3b24e98"
                 }
               ]
             },
-            "last_verified": "2026-10-19",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/NovaSky-AI/SkyRL/main/skyrl-train/README.md",
                 "shows": "The trainer's feature list gives \"PPO and GRPO\", FSDP and Megatron training backends, vLLM, SGLang and OpenAI-compatible inference endpoints with weight sync, Ulysses sequence parallelism, synchronous, one-step-off and \"fully async RL with in-flight weight updates\", \"Algorithmic support for RLOO, REINFORCE, GSPO, CISPO, SAPO\" and \"5D Parallelism support for MoE models\" with Megatron.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "7bf9f64ffb1a0d440ae166247933854c069daab909c9d69a2b42fb945b22695e"
+                "content_sha256": "7baa8b75c4a22b4b1ae571f717ad62a7f6663dade4e74bdd039f76d018e29ad2"
               },
               {
                 "url": "https://raw.githubusercontent.com/NovaSky-AI/SkyRL/main/docs/content/docs/algorithms/dapo.mdx",
                 "shows": "The DAPO guide says \"DAPO is supported with the fsdp and megatron backends\" and walks through Clip-Higher, dynamic sampling, token-level loss and overlong reward shaping.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "f17005dae7d94b639aac36c06d58fc896575ec0ce5ce32febcf1db68a2e83f73"
+                "content_sha256": "b596e45328af3fa1df9e99b67e000ad19e8a359c13a3277e6860ee5070c159bf"
               },
               {
                 "url": "https://raw.githubusercontent.com/NovaSky-AI/SkyRL/main/skyrl-tx/README.md",
                 "shows": "SkyRL tx implements a backend for the Tinker API with multi-user LoRA, \"SFT & RL Support\", FSDP, tensor and expert parallelism, and GPU and TPU launch commands.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
                 "content_sha256": "0688e7a539d5f211e7fc4b945d39167d34f813efb652f2b068689b6d65937949"
               },
               {
                 "url": "https://raw.githubusercontent.com/NovaSky-AI/SkyRL/main/README.md",
                 "shows": "The README lists skyrl, skyrl-agent and skyrl-gym as SkyRL's components, links a 397B RL training guide, and announces day-0 LoRA, full fine-tuning and MXFP8 RL recipes for a 501B-A23B MoE model on a release branch.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "7ae463b24113a2dd3295c48017aa9f40e655cc03a715e46f4ceb005d3f5374e7"
+                "content_sha256": "224ddf72d9178bdb570fade951f56d4a6af5def7d5c5d5554b85318e631ef378"
               }
             ]
           },
@@ -123916,9 +123904,9 @@
           "maturity": 2.5,
           "mature": false,
           "freshness": {
-            "date": "2026-10-19",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "latest_axis_confirmation": "2026-12-18"
           },
           "version_note": "SkyRL tx, the Tinker API backend, and the earlier skyrl-train trainer were separate packages until both moved into the unified skyrl package; their old PyPI names are declared beside it."
         },
@@ -123935,12 +123923,12 @@
             "components": "license:Apache-2.0(OSI);source:public(PrimeIntellect-ai/prime-rl);core-gated:ungated(the tree at cd26753 carries one root Apache-2.0 LICENSE and no ee/, enterprise/, commercial/ or proprietary/ path, and its five submodules are public repositories. Prime Intellect sells compute, hosted training and inference as separate platform products; the platform monitor is opt-in, and the eval command defaults to Prime Inference but takes any OpenAI-compatible server)",
             "confidence": "high",
             "note": "prime-rl is Apache-2.0 licensed, and its public repository holds the trainer, orchestrator and inference server, which install and run from source with no account. Prime Intellect sells compute, hosted training and inference as separate products, and the framework's links to them, run reporting and hosted evaluation, are optional.",
-            "last_verified": "2026-10-19",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/PrimeIntellect-ai/prime-rl/main/LICENSE",
                 "shows": "The LICENSE is the stock Apache License 2.0 text, with the unfilled appendix line \"Copyright [yyyy] [name of copyright owner]\", followed by a \"Third-party code attributions\" note that some code is derived from Meta Platforms under a BSD-style license; no use restriction is added.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
                 "content_sha256": "f5118b9c9e98b0f4076214ee13f68d5f73c13b077c44544cb9a0c4ed9155065c",
                 "establishes": [
@@ -123949,10 +123937,10 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/PrimeIntellect-ai/prime-rl/main/README.md",
-                "shows": "The README installs prime-rl by cloning the repository and running uv sync, validates SFT, inference and the full RL stack locally, closes \"This project is licensed under the Apache 2.0 license\", and recommends \"our compute platform\" for renting GPUs, a separate offering.",
-                "accessed": "2026-10-19",
+                "shows": "The README installs prime-rl with \"git clone https://github.com/PrimeIntellect-ai/prime-rl.git\" and uv sync, checks that \"the full RL stack (inference + orchestrator + trainer) runs end-to-end\" locally, and closes \"This project is licensed under the Apache 2.0 license\".",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "10365bd2c36500abf91a97ff66e86c8330bc0c08a3742aa53687b80d9055d162",
+                "content_sha256": "4276e31ed29707c49bece2d8f5e3f4439300b63a0e065ddef1628680206c4516",
                 "establishes": [
                   "license",
                   "source",
@@ -123962,19 +123950,19 @@
               {
                 "url": "https://raw.githubusercontent.com/PrimeIntellect-ai/prime-rl/main/docs/eval.md",
                 "shows": "The eval guide says \"By default the model is served by Prime Inference\" and shows how \"To evaluate a model you serve yourself\" with a local vLLM server; the file monitor is on by default and --monitors.prime, which streams to the Prime platform, is opt-in.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "d834f3573ffd7533763449e20b3f95d883e621bbad53d607205ce5923fba8f9d",
+                "content_sha256": "d9840272372db936591ddcc09baed3d9ccbf05b934ae6d5aab8cded3bb2504b3",
                 "establishes": [
                   "core-gated"
                 ]
               },
               {
                 "url": "https://www.primeintellect.ai/",
-                "shows": "Prime Intellect's homepage presents Lab (\"Hosted Training\", \"Managed training workflows\"), Compute and Inference as its platform products, and names the open-source Verifiers library as what its RL environments are built on.",
-                "accessed": "2026-10-19",
+                "shows": "Prime Intellect's homepage offers \"Hosted Training\", to \"Train models with reinforcement learning on managed Prime-RL, our open-source trainer, using hosted compute\", beside its Compute and Inference products.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "1c2667866df7384d189b965e3a403dc93260cb21af0d34401b2c302c5650e236",
+                "content_sha256": "2f99bf8dffa84e6260160c7410edfa945dbf40d061622ad875a69b987b7d3f17",
                 "establishes": [
                   "core-gated"
                 ]
@@ -124042,45 +124030,45 @@
           "capability": {
             "score": 4,
             "basis": "feature_matrix",
-            "value": "Methods: GRPO and variants (MaxRL, RAE, hierarchical GRPO, ECHO), on-policy distillation, self-distillation and SFT, with an IPO loss, custom losses and configurable sample filters; fully asynchronous off-policy RL; FSDP2 training with expert and context parallelism; vLLM inference with FP8 and prefill/decode disaggregation; multi-node Slurm deployment from one GPU to a 1000-GPU cluster; verifiers environments; Qwen3.5 VLMs. Built for 1T+ MoE training, with one training backend and no critic-based PPO, so a narrower method catalog than verl's.",
+            "value": "Methods: GRPO and variants (MaxRL, RAE, hierarchical GRPO, ECHO), on-policy distillation, self-distillation and SFT, with an IPO loss by default, IcePop or custom losses, and curricula; pretraining and LoRA; fully asynchronous RL; FSDP2 training with expert and context parallelism; FP8, MXFP8 and NVFP4 in training and inference; vLLM inference with prefill/decode disaggregation; multi-node Slurm deployment from one GPU to a 1000-GPU cluster; verifiers environments; multimodal models. Built for 1T+ MoE training, with one training backend and no critic-based PPO, so a narrower method catalog than verl's.",
             "confidence": "medium",
             "note": "prime-rl is built for asynchronous RL at frontier scale, training mixture-of-experts models on FSDP2 with expert and context parallelism and vLLM inference, with SFT, distillation and evaluation in the same stack. It sits a step below verl, which documents a wider algorithm catalog, including PPO with a critic, and more than one training backend.",
             "relative_to": "verl",
             "relation": "one_below",
             "comparison": {
-              "last_attested": "2026-10-19",
+              "last_attested": "2026-12-18",
               "sources": [
                 {
                   "url": "https://raw.githubusercontent.com/volcengine/verl/main/README.md",
-                  "shows": "The verl README still lists reinforcement learning with PPO, GRPO, GSPO, ReMax, REINFORCE++, RLOO, PRIME, DAPO and DrGRPO, \"FSDP, FSDP2 and Megatron-LM for training\", support that \"Scales up to 671B models and hundreds of GPUs\", and reports that Seed-Thinking-v1.5 was trained with verl. The body is byte-identical to the one verl's own capability record cites.",
-                  "accessed": "2026-10-19",
+                  "shows": "The verl README lists reinforcement learning with PPO, GRPO, GSPO, ReMax, REINFORCE++, RLOO, PRIME, DAPO and DrGRPO, \"FSDP, FSDP2 and Megatron-LM for training\", support that \"Scales up to 671B models and hundreds of GPUs\", and reports that Seed-Thinking-v1.5 was trained with verl.",
+                  "accessed": "2026-12-18",
                   "http_status": 200,
-                  "content_sha256": "ddf49da56b709047d7641c6885c00bb43a68944aa458f03965008978d75a019d"
+                  "content_sha256": "0163199219361e5046357ec58a07a3a93ac17e50c727c4195a916e62d3b24e98"
                 }
               ]
             },
-            "last_verified": "2026-10-19",
+            "last_verified": "2026-12-18",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/PrimeIntellect-ai/prime-rl/main/README.md",
-                "shows": "The README describes \"Fully asynchronous RL for high-throughput agentic training at scale\", \"built to train 1T+ MoE models on 1000+ GPUs with FSDP2 for training and vLLM for inference, with FP8 inference, PD disaggregation, EP and CP parallelism\", \"End-to-end post-training: SFT, RL training, and evals\", Slurm deployment and multimodal Qwen3.5 support.",
-                "accessed": "2026-10-19",
+                "shows": "The README describes \"Fully asynchronous RL for high-throughput agentic training at scale\", says \"FSDP2 and vLLM train 1T+ MoE models on 1000+ GPUs, with EP, CP and custom kernels\", lists \"FP8, MXFP8 and NVFP4 in training and inference\" and \"P/D disaggregation\", and offers \"Pretraining, SFT, RL, LoRA and evals\" with \"Custom model implementations, including multimodal ones\".",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "10365bd2c36500abf91a97ff66e86c8330bc0c08a3742aa53687b80d9055d162"
+                "content_sha256": "4276e31ed29707c49bece2d8f5e3f4439300b63a0e065ddef1628680206c4516"
               },
               {
                 "url": "https://raw.githubusercontent.com/PrimeIntellect-ai/prime-rl/main/docs/algorithms.md",
-                "shows": "The algorithms page lists grpo, max_rl, rae, hierarchical_grpo, opd, sft, opsd and echo, with an IPO loss and async off-policy training, and says \"prime-rl hosts exactly one model: the trainable policy\", so there is no critic model.",
-                "accessed": "2026-10-19",
+                "shows": "The algorithms page lists grpo, max_rl, rae, hierarchical_grpo, opd, sft, opsd and echo, with IPO as the default loss and asynchronous training, and says \"prime-rl hosts exactly one model: the trainable policy\", so there is no critic model.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "44e9066557c43db23765a93fd0fc0db7e78d3df25070196ef1122cacfcb8cbf1"
+                "content_sha256": "e08a40030a295ae2dd3aad746be31ef3ec23efff171a424441a047b49dfba7bd"
               },
               {
                 "url": "https://raw.githubusercontent.com/PrimeIntellect-ai/prime-rl/main/docs/scaling.md",
                 "shows": "The scaling guide covers taking prime-rl \"from a single GPU to a 1000-GPU cluster\" with FSDP, expert parallelism, context parallelism and multi-node Slurm launches.",
-                "accessed": "2026-10-19",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "82334c8f3bb8b779911067b2a6c999deb5424f5aa0892482b11814d861aa8699"
+                "content_sha256": "2f5fcf569fa756a85ded789a5bdd38f41d2ccf235f2e60a6039ff2e105ea745a"
               }
             ]
           },
@@ -124090,9 +124078,9 @@
           "maturity": 3.0,
           "mature": false,
           "freshness": {
-            "date": "2026-10-19",
+            "date": "2026-12-13",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-18"
           }
         },
         {
