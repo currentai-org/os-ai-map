@@ -765,3 +765,16 @@ def test_wikimedia_hosts_get_a_self_identifying_user_agent():
                 "https://[wikipedia.org/x"]:
         assert _headers(url)["User-Agent"] == USER_AGENT, url
     assert "Mozilla" not in WIKIMEDIA_USER_AGENT and "github.com/currentai-org/os-ai-map" in WIKIMEDIA_USER_AGENT
+
+
+def test_wikimedia_user_agent_follows_the_host_requests_connects_to():
+    """The parser-disagreement cases `token_host` already guards: the agent is chosen for the
+    host urllib3 connects to, never for a host `urlparse` alone reads."""
+    from build.check_refetch import USER_AGENT, WIKIMEDIA_USER_AGENT, user_agent
+
+    for url in ["https://evil.example\\@wikipedia.org/x", "https://user@en.wikipedia.org/x",
+                "https://en.wikipedia.org@evil.example/x"]:
+        assert user_agent(url) == USER_AGENT, url
+    for url in ["https://EN.Wikipedia.ORG/wiki/X", "https://en.wikipedia.org:443/wiki/X",
+                "https://en.wikipedia.org./wiki/X"]:
+        assert user_agent(url) == WIKIMEDIA_USER_AGENT, url
