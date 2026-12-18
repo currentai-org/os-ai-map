@@ -1,12 +1,16 @@
 product: darijammlu
 openness:
-  score: 5
-  class: open
+  score: 2
+  class: restricted
   components:
     license:
     - name: mit
-      detail: card metadata; Licensing Information links MMLU's LICENSE, although part of the questions come
-        from ArabicMMLU, released for noncommercial use
+      detail: card metadata; the Licensing Information links MMLU's MIT LICENSE. It covers the 7,452 questions
+        translated from MMLU (source value mmlu, 23 subjects)
+    - name: cc-by-nc-4.0
+      detail: ArabicMMLU's license on the Hub (its GitHub README gives CC BY-NC-SA 4.0), under which a translation
+        may be shared for non-commercial purposes only. It covers the 14,575 questions translated from ArabicMMLU,
+        two thirds of the rows (source value arabic_mmlu, 21 subjects); the card does not mention it
     access:
       value: public
       detail: ungated on the Hub
@@ -14,18 +18,22 @@ openness:
       value: present
       detail: card describes sources, translation model and review
   confidence: medium
-  note: The questions download freely and the card states where each one came from and how it was translated.
-    Whether the permissive grant can cover the ArabicMMLU-derived questions is unclear, since the source benchmark
-    forbids commercial use.
-  raw: license:mit(card metadata; Licensing Information links MMLU's LICENSE, although part of the questions
-    come from ArabicMMLU, released for noncommercial use);access:public(ungated on the Hub);dataset_card:present(card
+  note: The questions download freely, but two thirds of them are Darija translations of ArabicMMLU, whose
+    license lets translations be shared for non-commercial use only. The MIT grant on the card can cover
+    only the questions translated from MMLU, which commercial users can keep by filtering on each row's
+    source field, at the cost of 21 of the 44 subjects.
+  raw: license:mit(card metadata; the Licensing Information links MMLU's MIT LICENSE. It covers the 7,452
+    questions translated from MMLU (source value mmlu, 23 subjects))+cc-by-nc-4.0(ArabicMMLU's license on
+    the Hub (its GitHub README gives CC BY-NC-SA 4.0), under which a translation may be shared for non-commercial
+    purposes only. It covers the 14,575 questions translated from ArabicMMLU, two thirds of the rows (source
+    value arabic_mmlu, 21 subjects); the card does not mention it);access:public(ungated on the Hub);dataset_card:present(card
     describes sources, translation model and review)
-  last_verified: '2026-12-15'
+  last_verified: '2026-12-17'
   sources:
   - url: https://huggingface.co/datasets/MBZUAI-Paris/DarijaMMLU/raw/main/README.md
     shows: 'Card metadata "license: mit"; Licensing Information: "[MIT License](https://github.com/hendrycks/test/blob/master/LICENSE)";
       each row has a "source" field (MMLU or ArabicMMLU).'
-    accessed: '2026-12-15'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: a8fc1cad343e5f3bc627875aaa17b4e6df608af5c873ba1a07f9d6bb053e8fd3
     establishes:
@@ -33,11 +41,62 @@ openness:
     - license
   - url: https://huggingface.co/api/datasets/MBZUAI-Paris/DarijaMMLU
     shows: 'API JSON: "gated": false, "private": false.'
-    accessed: '2026-12-15'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 828bd0a331a6fba0831bd35af36efc0dcc4f200a54796115854c4ff09c3cb196
+    content_sha256: 26369f9c109ba30533343b427c51184bb7dbe3056109c6970f4b8cd6bc7b734c
     establishes:
     - availability
+  - url: https://huggingface.co/datasets/MBZUAI/ArabicMMLU/raw/main/README.md
+    shows: 'Card metadata "license: cc-by-nc-4.0"; "Our data comprises 40 tasks and 14,575 multiple-choice
+      questions in Modern Standard Arabic (MSA)".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 898f444b923bd933f1030c76238d0fe008a4667fb21e30a3f7d5cb79af86e939
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/mbzuai-nlp/ArabicMMLU/files/main/README.md
+    shows: 'ArabicMMLU repository README, License: "The ArabicMMLU dataset is licensed under a Creative
+      Commons Attribution-NonCommercial-ShareAlike 4.0 International License".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 9280990c19279487cd01cfff2bfbee6813e92aafdea1174995e852e9cde7b439
+    establishes:
+    - license
+  - url: https://creativecommons.org/licenses/by-nc/4.0/legalcode.en
+    shows: 'CC BY-NC 4.0, Section 1: "Adapted Material means material ... in which the Licensed Material
+      is translated, altered, arranged, transformed, or otherwise modified"; Section 2(a)(1): "produce,
+      reproduce, and Share Adapted Material for NonCommercial purposes only".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 82f2eeac1128ce305c97ce0638c6ab5fd2a6c523ad9247abaf94c3fe52924b28
+    establishes:
+    - license
+  - url: https://arxiv.org/html/2409.17912
+    shows: 'Atlas-Chat paper, Appendix C.4: "From ArabicMMLU, the subjects adopted into DarijaMMLU are:
+      Islamic Studies, Driving Test, Natural Science, History, General Knowledge, Law, Physics, Social Science,
+      Management, Arabic Language, Political Science, Philosophy, Accounting, Computer Science, Geography,
+      Mathematics, Biology, Economics, Arabic Language (General), Arabic Language (Grammar), and Civics."'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: eb1879217fcf050587034ac290e0248996f990f2ed480962eb5cb3088978dedb
+    establishes:
+    - license
+  - url: https://datasets-server.huggingface.co/info?dataset=MBZUAI-Paris/DarijaMMLU
+    shows: num_examples for the dev and test splits of all 44 configurations, 22,027 rows in all; the 21
+      configurations for the ArabicMMLU subjects (islamic_studies, driving_test, management_ar, philosophy_ar
+      and the rest) hold 14,575 of them.
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 0df5a17dc485a9a10f8fc785bb2c0a2f9b8064bae8168af0197db783a6285299
+    establishes:
+    - license
+  - url: https://datasets-server.huggingface.co/statistics?dataset=MBZUAI-Paris/DarijaMMLU&config=islamic_studies&split=test
+    shows: 'Column statistics for islamic_studies, test split: source "frequencies":{"arabic_mmlu":2210}.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: ccf53e77f3604a099ef2933f5fdc582065e9632a96c5ddf0a2004e922b9199a3
+    establishes:
+    - license
 adoption:
   level: 2
   reach: 1K-10K

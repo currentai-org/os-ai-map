@@ -150,7 +150,7 @@ def test_two_membership_rulings_for_the_same_artifact_and_product_is_a_duplicate
     assert "widget" in str(raised.value)
 
 
-LEDGER_FLOOR = 417  # +2 for LoRAX's withdrawal from GitHub (predibase/lorax and lorax-client, 2026-12-13); +6 for the #1198 review (5 rulings, 1 held unresolved); +8 for the #1177 review (6 on 2026-12-12: 4 rulings, 2 held unresolved; 2 on 2026-12-13), +1 for its code repo follow-up; exact equality ratchet
+LEDGER_FLOOR = 443  # +2 for the voyage-embeddings split (#1263, 2026-12-17: voyage-4-nano and its GGUF builds resolved to voyage-nano); +2 for the #1264 split records (wan -> wan-hosted, hunyuan-3d -> tencent-hy-3d); +11 for the #1224 review (2026-12-15: 9 exclusions, 2 packagings resolved to deepseek), +11 on 2026-12-16 (8 exclusions, 2 resolved to deepseek, 1 held unresolved); +2 for LoRAX's withdrawal from GitHub (predibase/lorax and lorax-client, 2026-12-13); +6 for the #1198 review (5 rulings, 1 held unresolved); +8 for the #1177 review (6 on 2026-12-12: 4 rulings, 2 held unresolved; 2 on 2026-12-13), +1 for its code repo follow-up; exact equality ratchet
 
 
 def test_the_ledger_never_shrinks_and_the_floor_moves_with_it():

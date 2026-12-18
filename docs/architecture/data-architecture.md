@@ -126,7 +126,11 @@ A measured band and a recorded assessment are not automatically comparable. Reco
 - abstention policy;
 - explicit exceptions or stronger evidence.
 
-A disagreement on a non-authoritative fallback is a review signal. A disagreement on a fresh authoritative route without an accepted explanation is a release blocker.
+A disagreement on a non-authoritative fallback is a review signal. A disagreement on a fresh authoritative route without an accepted explanation is queued for a person. It is a legitimate state of the system, not a release failure. The release gate checks integrity, not agreement: it blocks on invalid or missing provenance, a band change no person authorized, an unearned verification date, a hold released without its condition met, lost historical evidence, and a material disagreement that was not recorded (R-2026-12-07-c).
+
+Which test, gate or release-time hand check enforces each of the six is mapped in
+`skills/publish-release/SKILL.md` ("What blocks a release (AD-5)"), and
+`tests/test_release_conditions.py` holds that table to the sentence above.
 
 ### AD-6: Recompute the score corpus completely
 
@@ -728,7 +732,7 @@ source_unavailable
 
 Blocking behavior:
 
-- `override_required` blocks release.
+- `override_required` does not block release: a recorded disagreement is queued for a person (AD-5).
 - `route_mismatch` blocks release when caused by inconsistent declarations; otherwise it enters a review queue.
 - `source_unavailable` blocks release. The source-run contract distinguishes an infrastructure
   failure from a legitimate absence of measurement, and this status is how that distinction
@@ -1329,14 +1333,14 @@ For each product:
 
 - Same route, fresh measurement, same level → `agree`.
 - Same route, fresh measurement, different level, valid active override → `explicit_override`.
-- Same route, fresh measurement, different level, no override → `override_required`.
+- Same route, fresh measurement, different level, no override → `override_required` (non-blocking, AD-5).
 - Fallback route differs from a score supported by a stronger declared instrument → `expected_difference`.
 - Measurement predates the freshness threshold → `stale_measurement`.
 - No compatible measurement → `unmeasured`.
 - Measurement exists but signal type does not match the declared route → `route_mismatch`.
 - Policy says the source/value means no answer → `abstained`.
 
-Do not equate “repo bands higher than stars” with error. Stars are a fallback and live on their own scale. The gate should catch unsupported authoritative disagreement, not punish intentional instrument hierarchy.
+Do not equate “repo bands higher than stars” with error. Stars are a fallback and live on their own scale. The report should surface unsupported authoritative disagreement for a person, not punish intentional instrument hierarchy.
 
 ### 8.3 Rollout
 
@@ -1345,7 +1349,7 @@ Do not equate “repo bands higher than stars” with error. Stars are a fallbac
 3. Manually audit every proposed `override_required` result.
 4. Correct routing, bands, identities, stale measurements, or recorded assessments as appropriate.
 5. Add structured overrides only for genuine exceptions.
-6. Enable blocking only when the baseline contains zero unexplained authoritative disagreements.
+6. Enable blocking only on the integrity conditions AD-5 names, never on a recorded disagreement.
 
 ## 9. Openness single-homing migration
 

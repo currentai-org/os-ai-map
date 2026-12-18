@@ -1,34 +1,47 @@
 product: tulu-3-sft-mixture
 openness:
-  score: 5
+  score: 4
   class: open
   components:
     license:
     - name: odc-by
-      detail: mixed subset licenses incl CC-BY-NC
+      detail: the mixture as a whole; the card states that different licenses apply to its subsets and that
+        some portions are non-commercial
+    - name: per-component
+      detail: each subset keeps its source's license; No Robots (9,500 rows, source value ai2-adapt-dev/no_robots_converted)
+        is CC-BY-NC-4.0, and the card names no license for the FLAN v2 subset
     access:
       value: ungated
     dataset_card:
       value: present
   confidence: high
-  note: ODC-BY licensed and ungated with a full dataset card, though some subsets carry non-commercial licenses.
-  raw: license:odc-by(mixed subset licenses incl CC-BY-NC);access:ungated;dataset_card:present
-  last_verified: '2026-12-11'
+  note: The mixture is released under ODC-BY and downloads without a gate, but each subset keeps its own
+    license and one of them, No Robots, is non-commercial. Every row names its subset in the source field,
+    so commercial users can drop the rows whose source is ai2-adapt-dev/no_robots_converted. The card gives
+    no license for the FLAN v2 subset, which can be filtered the same way.
+  raw: license:odc-by(the mixture as a whole; the card states that different licenses apply to its subsets
+    and that some portions are non-commercial)+per-component(each subset keeps its source's license; No
+    Robots (9,500 rows, source value ai2-adapt-dev/no_robots_converted) is CC-BY-NC-4.0, and the card names
+    no license for the FLAN v2 subset);access:ungated;dataset_card:present
+  last_verified: '2026-12-17'
   sources:
   - url: https://huggingface.co/datasets/allenai/tulu-3-sft-mixture
     shows: The dataset page is publicly served with a card that says "The Tulu 3 SFT mixture was used to
       train the" Tulu 3 model series.
-    accessed: '2026-12-11'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 242e35d951e8f414cbadbe2e49f312db0fce73b2344a8f912a5a22e1453161b4
+    content_sha256: 7f4970563174edbbb27f314e79e70d6b678b8eed7ff33b4b6441b29b7dacdc1c
     establishes:
     - availability
     - documentation
     - license
   - url: https://huggingface.co/datasets/allenai/tulu-3-sft-mixture/raw/main/README.md
     shows: 'The raw dataset card gives the license as "license: odc-by", and its note says "different licenses
-      apply to subsets of the data. Some portions of the dataset are non-commercial."'
-    accessed: '2026-12-11'
+      apply to subsets of the data. Some portions of the dataset are non-commercial." It lists "[No Robots](https://huggingface.co/datasets/HuggingFaceH4/no_robots)
+      (CC-BY-NC-4.0), 9,500 prompts", lists "[`ai2-adapt-dev/flan_v2_converted`](https://huggingface.co/datasets/ai2-adapt-dev/flan_v2_converted),
+      89,982 prompts" with no license, and documents the field "`source` (str): the source dataset for the
+      given sample".'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 1b6fff37d3f206b70086d9d65015a75dfb98b603a99af7330b0d44cd198464d6
     establishes:
@@ -37,11 +50,19 @@ openness:
   - url: https://huggingface.co/api/datasets/allenai/tulu-3-sft-mixture
     shows: The Hub API metadata is public and ungated (a gated field set to false), with tags including
       "license:odc-by" and "multilinguality:multilingual".
-    accessed: '2026-12-11'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 7724c759ed4d1e6d7a7a6dedd304cb8fc6d0212797ad8ab78794014befcf16ba
+    content_sha256: 9d28f078d2ba85ea76da4ffa4b1b74c5c51401c680a351b247f84f8f6b8899f3
     establishes:
     - availability
+    - license
+  - url: https://datasets-server.huggingface.co/statistics?dataset=allenai/tulu-3-sft-mixture&config=default&split=train
+    shows: 'Column statistics for the train split: the source column has 19 values, among them "ai2-adapt-dev/no_robots_converted":9500
+      of "num_examples":939343.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: dcb80774a7687712c9bfa84e877e1b0d63d1ed6019e2a64bddf03f00dd64325f
+    establishes:
     - license
 adoption:
   level: 3

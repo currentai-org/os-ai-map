@@ -137,38 +137,52 @@ adoption:
     http_status: 200
     content_sha256: ab28db1334da71441a7b96401c42d0c8fc80c47dec7906503e30c7613bf3a8d3
 capability:
-  score: 1
-  basis: feature_matrix
-  value: released text-to-image weights up to 4K and text-to-video weights at 720p; no SANA entry on the Artificial Analysis
-    Text to Image board (112 models) or the Text to Video and Image to Video boards, as served 2026-11-12
-  confidence: medium
+  score: 2
+  basis: benchmark
+  basis_detail: 'SANA-1.5 paper, Table 1: FID, CLIP score, GenEval and DPG-Bench on shared public test sets,
+    against FLUX.1 [dev] and [schnell], which the Artificial Analysis Text to Image Arena overall board
+    ranks'
+  value: 'SANA-1.5 4.8B, the largest released SANA image model, against FLUX-dev and FLUX-schnell in the
+    SANA-1.5 paper''s Table 1: GenEval 0.81 against 0.67 and 0.71, DPG-Bench 84.7 against 84.0 and 84.8,
+    FID 5.99 against 10.15 and 7.94 (lower is better), CLIP score 29.23 against 27.47 and 28.14. On AA-Image-T2I
+    v2.1, 86 entries as served 2026-12-17, FLUX.1 [dev] is 85th and FLUX.1 [schnell] 86th, in the lower
+    half; no SANA model has an entry on the board.'
+  confidence: low
   relative_to: flux
-  relation: two_below
+  relation: one_below
   comparison:
-    last_attested: '2026-11-12'
+    last_attested: '2026-12-17'
     sources:
     - url: https://artificialanalysis.ai/image/leaderboard/text-to-image
-      shows: 'Re-read of the peer: the overall board as served lists 112 models; "FLUX.2 [dev]" is 52nd at an Elo of
-        1000 and "FLUX 3 Image" 17th, both in its upper half.'
-      accessed: '2026-11-12'
+      shows: 'Re-read of the peer: "AA-Image-T2I v2.1 Leaderboard - Top AI Image Models", 86 entries; "FLUX
+        3 Image Klein", the best-placed downloadable FLUX model, is 33rd at an Elo of 1037.68, in its upper
+        half.'
+      accessed: '2026-12-17'
       http_status: 200
-      content_sha256: 1f6e2a0192d6c62534963b5de393708dd04de6c6baa7497472369fd5f3be4806
-  note: No SANA model is ranked on the public image or video arenas, while FLUX.2 [dev] sits in the upper half of the
-    image board. SANA's emphasis is speed and size rather than top-end quality.
-  last_verified: '2026-11-12'
+      content_sha256: 350b1b0837a09fdd2e246c253934718621d97f6ff61503bc8fd322199d07eaa0
+  note: No SANA model is ranked on the public image arena, so it is placed on its authors' benchmark results.
+    On shared public test sets SANA-1.5 matches or beats FLUX.1 [dev] and [schnell], which the arena ranks
+    at the foot of its lower half, a step below the FLUX 3 Image Klein weights in its upper half. Those
+    are automatic scores rather than votes, and the arena has not ranked SANA itself.
+  last_verified: '2026-12-17'
   sources:
+  - url: https://arxiv.org/html/2501.18427
+    shows: 'Table 1, "Comprehensive comparison of our method with SOTA approaches in efficiency and performance":
+      rows "SANA-1.5 4.8B Ours", "FLUX-dev" and "FLUX-schnell"; text: "our 4.8B model achieves comparable
+      or better results than much larger models like Playground v3 (24B) and FLUX (12B)".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: f51095537f130edb7600c0fab2307f9394db58ae7674aca5244069c09d79d274
+  - url: https://arxiv.org/html/2410.10629
+    shows: 'SANA 1.0 against FLUX-dev: "Our models achieve competitive performance even when compared to
+      the most advanced large model FLUX-dev", "while the accuracy on DPG-Bench is equivalent and slightly
+      lower on GenEval".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: d72fba2666d591798d7d2d60eb743903b82a98997717ad242631ed8e37adc851
   - url: https://artificialanalysis.ai/image/leaderboard/text-to-image
-    shows: The overall text-to-image board as served lists 112 models and no SANA entry.
-    accessed: '2026-11-12'
+    shows: '"AA-Image-T2I v2.1 Leaderboard - Top AI Image Models", 86 entries: "FLUX.1 [dev]" 85th (Elo
+      811.75) and "FLUX.1 [schnell]" 86th (Elo 740.62), both with open weights; no SANA entry.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 1f6e2a0192d6c62534963b5de393708dd04de6c6baa7497472369fd5f3be4806
-  - url: https://artificialanalysis.ai/video/leaderboard/text-to-video
-    shows: The text-to-video page serves lists of 34 and 39 models, neither with a SANA-Video entry.
-    accessed: '2026-11-12'
-    http_status: 200
-    content_sha256: ef368bb4b8db80e1e6ae7b7c0848f034c6355713c07775de24160c9f72282a48
-  - url: https://artificialanalysis.ai/video/leaderboard/image-to-video
-    shows: The image-to-video page serves lists of 35 and 40 models, neither with a SANA-Video entry.
-    accessed: '2026-11-12'
-    http_status: 200
-    content_sha256: 4390e1eb559e74cb0e0c45ff649ce347717005d26399416c7b3d50381d0132a1
+    content_sha256: 350b1b0837a09fdd2e246c253934718621d97f6ff61503bc8fd322199d07eaa0

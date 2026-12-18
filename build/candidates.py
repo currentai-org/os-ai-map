@@ -547,8 +547,12 @@ def summary_markdown(report: dict) -> str:
         "fail on it by design (ADR-004 item 3). `regenerate.yml` regenerates the fixture on `main` "
         "after the merge. Any other failure is real.",
         "",
-        "Each run rebuilds this pull request from `main` with that day's proposals. A run that "
-        "applies none closes it.",
+        "Each run rebuilds this pull request from `main` with that day's proposals and every "
+        "carried one that is not yet on the map or rejected, so a candidate stays in it until it "
+        "merges, however long ago it was proposed. A run that applies none closes it. Once a "
+        "commit other than the bridge's is pushed to this branch, runs leave it as it is, and "
+        "carry the proposals they read to the first run after it merges, until it merges or "
+        "carries the `proposals-supersede` label.",
     ]
     if report["rows"]:
         lines += ["", "## Rows added", "", "| Category | Slug | Type | Org | Artifacts |",

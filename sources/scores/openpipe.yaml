@@ -21,11 +21,11 @@ openness:
       managed-tier:
         value: OpenPipe hosted training/serving SaaS on top of the OSS lib
   confidence: high
-  note: 'OpenPipe''s ART library is Apache-2.0 with the full source public, and nothing is withheld: no
-    enterprise directory, no closed dependency, no license key. The hosted training and serving platform
-    is a separate product sold alongside the open core, and a fully self-hostable LocalBackend means hosting
-    does not gate any ART feature.'
-  last_verified: '2026-10-14'
+  note: OpenPipe's ART library is Apache-2.0 with the full source public, and nothing is withheld - no enterprise
+    directory, no closed dependency, no license key. Its hosted backend, W&B Training, is a separate managed
+    service, and the self-hostable LocalBackend runs the same client code, so hosting does not gate any
+    ART feature.
+  last_verified: '2026-12-18'
   raw: license:Apache-2.0(OSI, OpenPipe Inc.; some vendored code LGPL-3.0);source:public;methods:RL(GRPO)+SFT
     trajectory training;managed-tier:OpenPipe hosted training/serving SaaS on top of the OSS lib;core-gated:ungated(ART
     FAQ commits to maintaining ART as a full-featured open source project and calls the hosted ART backend
@@ -35,26 +35,27 @@ openness:
   - url: https://github.com/OpenPipe/ART
     shows: Repo metadata reads `"isPrivate":false`, `"isArchived":false`, `"visibilityLabel":"Public"`,
       and `"license":{"spdxId":"Apache-2.0","name":"Apache License 2.0"}`.
-    accessed: '2026-09-09'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: e33ec13c491d43405845cd37a72a2d3a675400d351377c840c421da9aa49f790
+    content_sha256: 3542242b938b56b85312e51ec5a53d9f2a9bec9d8765292642a796a0f3792a3e
     establishes:
     - source
   - url: https://raw.githubusercontent.com/OpenPipe/ART/main/LICENSE
     shows: Full Apache License 2.0 text; appendix reads "Copyright 2025, OpenPipe, Inc." followed by an
       "Additional License Notice" stating the distribution "includes a small portion of code adapted from
       a third-party project licensed under the GNU Lesser General Public License v3.0."
-    accessed: '2026-10-14'
+    accessed: '2026-12-18'
     http_status: 200
     content_sha256: d39185043a0ec089a0e5f88350f1f3eec10fbb34578e04aca3e2dab5b3a5f6cb
     establishes:
     - license
   - url: https://raw.githubusercontent.com/OpenPipe/ART/main/README.md
     shows: '"Train from anywhere. Run the ART client on your laptop and let the ART server kick off an ephemeral
-      GPU-enabled environment, or run on a local GPU." Install is `pip install openpipe-art`.'
-    accessed: '2026-10-14'
+      GPU-enabled environment, or run on a local GPU." Install is `pip install openpipe-art`. The README
+      opens with "W&B Training (Serverless RL)", a managed service that runs the same training.'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: ea7684d222767b85b9392dbf3dff6f9972bed7802aee7352daad33c0cd9d7773
+    content_sha256: 2778daac591e0599fc4fa1196b67e3b2c4f1462b0735e4cde59a228c9ccf84e4
     establishes:
     - source
   - url: https://art.openpipe.ai/getting-started/faq
@@ -62,18 +63,18 @@ openness:
       "We've included an open-source ART backend". On the hosted option it says "We will also deploy an
       optional hosted ART backend for users who don't want to manage GPU infrastructure on their own." The
       FAQ names no paid OpenPipe plan and no feature paywall.
-    accessed: '2026-10-14'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 8811e0462064b5509e97906e22051dae61d71e6279d606374f4b4adedf59b194
+    content_sha256: aff9fbf31b2c942e4dc9edd3903d1deaadde7d999d592b1a9b758a027619e94a
     establishes:
     - core-gated
   - url: https://art.openpipe.ai/fundamentals/art-backend
-    shows: 'Documents two interchangeable backend classes on the same client code: ServerlessBackend "train
-      remotely on autoscaling GPUs" and LocalBackend "run your agent and training code on the same machine"
-      — no capability described as exclusive to either.'
-    accessed: '2026-10-14'
+    shows: 'Documents two backend classes on the same client code: ServerlessBackend "train remotely on
+      autoscaling GPUs", which "requires a W&B API key", and LocalBackend "run your agent and training code
+      on the same machine".'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 87bf8e923078270f7fa5410a55f86d56c8fea2f5d902158ebef78ea88cbada03
+    content_sha256: da6d1977c262b624644e0245e6e6342ccea137ac2e72059f855fc785b8cd7c12
     establishes:
     - core-gated
 adoption:

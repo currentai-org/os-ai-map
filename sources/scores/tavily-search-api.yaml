@@ -20,28 +20,28 @@ openness:
     can be self-hosted.
   raw: license:Proprietary(API-only);source:closed(no self-hostable core; only thin client SDKs are public);managed:cloud
     SaaS with API keys, credits, rate limits
-  last_verified: '2026-09-28'
+  last_verified: '2026-12-17'
   sources:
   - url: https://docs.tavily.com/
-    shows: 'The documentation home is organized around a hosted API ("Get an API key", "Learn how Tavily API credits work.", "Understand Tavily’s rate limits and policies."). Searched the body for self-host, on-prem, open source, GitHub and download: none, so no self-hostable build or source is documented.'
-    accessed: '2026-09-28'
+    shows: 'The documentation home is organized around a hosted API ("Get an API key", "Credits & Pricing", "Rate Limits", "Platform Terms of Use"). Searched the body for self-host, on-prem, open source and download: none, so no self-hostable build or source is documented.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: ebe011d2c3092d0f4602c85038c181270e4b62d1ceccc3d37f07444d5ac36c5b
+    content_sha256: 9ef67e480175a8afbf97e6824bf8770ced4d1e22e0430abfab58b3b6ade3e307
     establishes:
     - source
     - core-gated
   - url: https://www.tavily.com/terms
     shows: any right to obtain possession of any source code, data or other technical material related to
       the Services
-    accessed: '2026-09-28'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: a4e6f34077111102514be7bd42e7eab9ca31d2732624bb30afb329de928d3625
+    content_sha256: c429dc3aac33436bfc29bef5ff0787966e47ee4a4bf342e9924414930dd98ad5
     establishes:
     - license
     - source
   - url: https://raw.githubusercontent.com/tavily-ai/tavily-python/master/LICENSE
     shows: MIT License
-    accessed: '2026-09-28'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 5487dae77c2e475439bd62828b6c5e4896e79f3f7bcc1dbec10efc59fc8bb77f
 adoption:
@@ -80,19 +80,20 @@ capability:
     and include_answer returns a composed answer in the same response. But nothing in that response attributes
     the answer to the sources beside it, so the answer arrives without citations, which puts it level with
     Firecrawl.
-  last_verified: '2026-09-17'
+  last_verified: '2026-12-17'
   sources:
   - url: https://docs.tavily.com/documentation/api-reference/endpoint/search
-    shows: The Tavily Search endpoint reference. The documented request body carries `include_answer` and `include_raw_content`
-      alongside `max_results`, `topic`, `time_range` and the domain filters.
-    accessed: '2026-09-17'
+    shows: 'The Tavily Search endpoint reference: `include_answer`, "Include an LLM-generated answer to
+      the provided query", and `include_raw_content`, "Include the cleaned and parsed HTML content of each
+      search result", alongside `max_results`, `topic`, `time_range` and the domain filters.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 8435da3f5c2390da73e25516bf21498ca29bdf9764b1f017200284612ca81703
+    content_sha256: 2ce88e4d8f2e20dd8ca06162a1f797548c0240d3262a7c1b05fba8d7f4413c51
   - url: https://docs.tavily.com/documentation/best-practices/best-practices-search
-    shows: 'Tavily''s search best-practices guide: search depths, chunking and `chunks_per_source`, describing
-      what comes back per source. No citation contract is documented for the `answer` field.'
-    accessed: '2026-09-17'
+    shows: 'Tavily''s search best-practices guide: "Both depths return chunks, and chunks_per_source controls
+      how many come back per source". No citation contract is documented for the `answer` field.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 15acdeb2bad831fe1379e29295251b40b2bc0e729ca1ee80c881765274ede8e3
+    content_sha256: 79a178d82f2619b4bbefb27eb83fef66d5b0ec1132bd7f2af3d946587855bb68
   relative_to: firecrawl
   relation: at

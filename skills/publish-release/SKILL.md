@@ -50,6 +50,84 @@ change is simply a MINOR bump. Do not annotate it in the changelog and do not ra
 decision at release time — pick the number from the table and move on. If a *named* downstream
 consumer has to act, tell them directly instead. Revisit at 1.0.0.
 
+## What blocks a release (AD-5)
+
+AD-5 in `docs/architecture/data-architecture.md` names six conditions that block a release. A
+disagreement between a measured and a recorded band is not one of them: it is queued for a person.
+Each condition is held in one or both of two ways, and they are not interchangeable. Automated
+enforcement is the tests and gates below, which run on every pull request or weekly: they check
+what a change does. A manual check is a person reading, at release time, what no gate can see.
+Authorization is one of those: CI can see that a band or a hold changed, not whether a person
+authorized the change, so "Who merged" is a manual authorization check and is never counted as
+automated enforcement. `tests/test_release_conditions.py` holds this table to AD-5's wording and to
+the files and tests it names.
+
+| AD-5 condition | Automated enforcement (every pull request, or weekly) | Manual check |
+|---|---|---|
+| invalid or missing provenance | `build/check_verification.py` digests gate and derived-date invariant, in `.github/workflows/validate.yml`: `tests/test_check_verification.py::test_digests_fails_on_a_missing_digest`, `tests/test_adoption_freshness.py::test_a_derivation_with_no_source_run_fails`, `tests/test_adoption_freshness.py::test_a_stored_date_whose_run_was_not_the_scheduled_one_fails_the_gate`. For measurements, `build/check_reconciliation.py` (`source_unavailable`), report-only in `.github/workflows/adoption-reconciliation.yml`: `tests/test_check_reconciliation.py::test_each_integrity_failure_still_blocks` | Reconciliation run |
+| a band change no person authorized | `build/check_corpus_diff.py` in `.github/workflows/validate.yml`: `tests/test_check_corpus_diff.py::test_untouched_row_change_fails_the_gate`. The machine writers write dates and never a band: `tests/test_adoption_freshness.py::test_the_writer_writes_the_date_and_its_derivation_and_nothing_else`, `tests/test_adoption_freshness.py::test_the_writer_refuses_a_score_re_banded_since_the_measurement`, `tests/test_reverify.py::test_apply_writes_accessed_status_and_last_verified_only` | Who merged |
+| an unearned verification date | `build/check_verification.py` invariant in `.github/workflows/validate.yml`: `tests/test_check_verification.py::test_invariant_fails_when_no_source_was_read_on_or_after_the_claimed_date`, `tests/test_adoption_freshness.py::test_a_derived_date_outside_its_snapshot_window_fails`, `tests/test_adoption_freshness.py::test_a_date_the_ledger_does_not_record_fails`, `tests/test_verification_queue_consistency.py::test_no_axis_is_both_held_and_verified`, `tests/test_hand_dated_adoption_ratchet.py`. `build/check_redate.py` on every machine re-dating PR, and the weekly sampled re-fetch `build/check_refetch.py` in `.github/workflows/refetch.yml` | none |
+| a hold released without its condition met | `tests/test_verification_queue_consistency.py::test_every_published_axis_is_dated_or_held`, so a released hold leaves a date that the row above then judges; `tests/test_adoption_freshness.py::test_the_writer_refuses_to_date_a_held_axis_it_was_not_asked_to_release`, `tests/test_adoption_freshness.py::test_a_disagreement_releases_nothing`, `tests/test_adoption_freshness.py::test_an_unbound_read_releases_nothing` | Released holds |
+| lost historical evidence | `tests/test_observation_snapshot.py::test_the_ledger_keeps_every_record_a_release_carried`, `tests/test_adoption_freshness.py::test_a_stored_date_is_never_moved_backwards`, `tests/test_disagreement_queue.py::test_a_resolved_disagreement_is_kept_not_deleted`, `tests/test_disagreement_queue.py::test_the_history_gate_refuses_a_queue_that_lost_anything`, `tests/test_disagreement_queue_days.py::test_an_open_entry_resolved_on_main_while_the_carry_is_ahead_is_kept`. For the warehouse observation history, `build/check_history_capture.py` in `.github/workflows/history-capture.yml` | Dropped dates |
+| a material disagreement that was not recorded | `tests/test_adoption_freshness.py::test_a_disagreement_is_raised_as_a_tier_change`, `tests/test_adoption_freshness.py::test_a_cross_instrument_difference_is_queued_as_a_route_disagreement`, `tests/test_disagreement_queue.py::test_a_disagreement_is_kept_in_the_persistent_queue_run_after_run`, `tests/test_disagreement_queue_days.py::test_the_queue_runs_on_across_weeks_whose_pull_requests_close_fail_or_never_merge`, `tests/test_check_reconciliation.py::test_a_disagreement_alone_does_not_block_the_release`, and `tests/test_sentinel_coverage.py`, which keeps a failed weekly run from passing unseen | Reconciliation run |
+
+### The hand checks
+
+Run them over everything that landed on `main` since the previous release tag:
+
+```bash
+PREV=$(git describe --tags --abbrev=0)
+```
+
+Any finding blocks the release until it is fixed in its own PR.
+
+- **Reconciliation run.** Open the newest run of the weekly reconciliation
+  (`gh run list --workflow adoption-reconciliation.yml --limit 1`). It must have succeeded, and
+  its summary must carry the "Tier-change queue", "Persistent disagreement queue" and "Release
+  gate (report-only, #410)" sections; `gh issue list --label sentinel --state open` must show no
+  open failure for it. A disagreement is recorded durably in the persistent disagreement queue,
+  `sources/snapshots/adoption_disagreements.yaml`, carried on
+  `proposals-carry/adoption-disagreements` until `main` has it
+  (`docs/operations/deploy-evaluation.md`, "The persistent disagreement queue"). Its section must
+  show the week's read in the queue, folded in by this run or already recorded by an earlier one; a
+  week whose run did not finish, whose read could not be bound, or whose section starts
+  `QUEUE NOT UPDATED`, recorded nothing there, so fix the reason it gives and dispatch the
+  workflow again rather than release over it. The release gate's
+  `source_unavailable` rows are reported, not blocking, until the baseline is adjudicated and its
+  blocking mode is enabled (`data-architecture.md` §8.3). That transition is kept as it is: nothing
+  else is made a release blocker for missing provenance before it. An Actions summary is not a
+  durable record of a disagreement; the queue is, and no status in it blocks a release.
+- **Who merged.** Every change to a recorded value since `$PREV` must have reached `main` through
+  a pull request a person merged. CI checks what a diff does; nothing in the repository can see who
+  merged it.
+  ```bash
+  for sha in $(git log --first-parent --format=%h "$PREV"..HEAD -- sources/scores/ sources/verification_queue.yaml); do
+    pr=$(gh api "repos/currentai-org/os-ai-map/commits/$sha/pulls" --jq '.[0].number // empty')
+    echo "$sha ${pr:-NO-PULL-REQUEST} $([ -n "$pr" ] && gh api "repos/currentai-org/os-ai-map/pulls/$pr" --jq .merged_by.login)"
+  done
+  ```
+  Each line must name a pull request and a person, not a bot. Branch protection on `main` is what
+  stops an unreviewed change from merging; the settings it needs, and how to read what is set, are
+  in `docs/operations/branch-protection.md`. Protection is a repository setting rather than a file,
+  so no test sees it, and this check reads its outcome.
+- **Released holds.** `git diff "$PREV" HEAD -- sources/verification_queue.yaml` shows every hold
+  removed since the last release. Each hold's `because` says what settles it. Confirm the pull
+  request that removed it did that: the re-read the hold names, or, for a hold marked
+  `settled_by: scheduled_reconciliation`, the weekly run's re-dating PR. The tests prove a
+  released hold left a date its gates accept; whether that date answers the hold's question takes
+  a reading.
+- **Dropped dates.** List the confirmations the release no longer carries:
+  ```bash
+  git diff -U0 "$PREV" HEAD -- sources/scores/ | grep -E '^(\+\+\+ |[-+] +last_verified:)'
+  ```
+  A `-` date with no `+` date for the same axis of the same file is a dropped date. A derived
+  adoption date keeps its record in the snapshot ledger, which the tests check. A date the
+  evidence guide removes because it was never earned (`docs/reference/evidence-and-freshness.md`,
+  "A derived date is removed, not kept") is not lost. Any other dropped date must still be
+  recorded in the hold that now covers the axis, with the evidence it rested on and the band it
+  confirmed (`docs/reference/evidence-and-freshness.md`, "A date whose evidence lapses moves into its
+  hold").
+
 ## Steps
 
 The tag must point at reviewed, merged history — never at a branch tip that has not landed.
@@ -76,6 +154,8 @@ So the file changes go through a PR first, and only then does the tag get cut.
    uv run python -m build.validate            # sources clean
    uv run pytest -q                           # full suite, incl. test_release_metadata
    ```
+   Then run the four hand checks under "What blocks a release (AD-5)" above and record what
+   each found in the release PR's description. A finding blocks the release.
 6. **Commit and push the release branch:**
    ```bash
    git add CHANGELOG.md pyproject.toml uv.lock
@@ -91,7 +171,8 @@ So the file changes go through a PR first, and only then does the tag get cut.
    git rev-parse HEAD                          # the exact SHA the tag will point at
    uv run pytest tests/test_release_metadata.py -q
    ```
-   Confirm the three in-tree records all read `X.Y.Z` before going further.
+   Confirm the three in-tree records all read `X.Y.Z` before going further. If anything besides
+   the release PR landed on `main` after step 5, run the hand checks again over it.
 9. **Tag the merged commit,** annotated, using that version's changelog section as the message
    body (not a bare `-m "vX.Y.Z"`):
    ```bash
@@ -140,6 +221,7 @@ So the file changes go through a PR first, and only then does the tag get cut.
 
 ```bash
 uv run pytest tests/test_release_metadata.py -q   # the four-record gate (three in-tree, +tag)
+uv run pytest tests/test_release_conditions.py -q  # the AD-5 table still names real gates
 uv run python -m build.validate                   # sources still clean
 uv run pytest -q                                   # full suite
 ```

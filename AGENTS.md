@@ -141,7 +141,16 @@ Proposers          propose_arxiv, propose_artifacts.
 Bridge             proposals. Reads the platform proposals table, applies each kind with the
                    repo's own tooling (a `redate` proposal is re-read by reverify, never copied),
                    and writes the report the daily `proposals` workflow turns into one rolling,
-                   labeled PR per kind. docs/operations/proposals-bridge.md.
+                   labeled PR per kind; `review-commits` tells the workflow to hold a PR that
+                   carries a review, `carry` keeps every proposal read on proposals-carry/<kind>
+                   until `retain` finds it settled (already current or rejected), `read` replays
+                   it, and `push` leases every push and delete on the SHA the run inspected. The
+                   asset-counters workflow holds a reviewed asset-counters/pending the same way and
+                   keeps every reading main lacks on proposals-carry/asset-counters, and the weekly
+                   adoption reconciliation keeps its persistent disagreement queue
+                   (disagreement_queue, sources/snapshots/adoption_disagreements.yaml) on
+                   proposals-carry/adoption-disagreements until main has it.
+                   docs/operations/proposals-bridge.md, docs/operations/deploy-evaluation.md.
 
 Releases           release_dataset stages, prints and commits a dataset release on the versioned
                    platform (maintainer-only). It sends history models forwards-only and commits
@@ -399,6 +408,8 @@ After a PR merges, a maintainer (OSO MCP write access) may need to:
 - `docs/operations/refresh-data.md`: load a fetched CSV as a static model, and why the catalog fetchers and the weekly `refresh-data` workflow that ran them are gone.
 - `docs/operations/proposals-bridge.md`: switch on and run the daily bridge that turns platform
   proposals into labeled pull requests.
+- `docs/operations/branch-protection.md`: the GitHub rulesets `main` and the bot branches need,
+  which a repository admin applies, and how to read what is set.
 - `docs/operations/publish-map.md`: serialize, render, upload, and publish the live notebook to
   `/currentai/ai-stack-map` (id `7b29bf47`).
 - `docs/operations/artifact-state-rename.md`: the Phase 2 coordinated rename of the source

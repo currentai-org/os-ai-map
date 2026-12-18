@@ -82,53 +82,67 @@ capability:
   score: 5
   basis: feature_matrix
   basis_detail: 'federated_learning feature matrix: federation reach (rungs in the category''s scoring_recipe.note)'
-  value: Provisioned server and client sites, with a dashboard; Kubernetes and Slurm job launchers; an Android and
-    iOS edge SDK; homomorphic encryption, differential privacy and confidential computing on AMD SEV-SNP with NVIDIA
-    GPUs (Intel TDX announced for a future release); and federated LLM fine-tuning validated from 1.7B to 72B parameters.
+  value: Provisioned server and client sites, with an optional dashboard; Kubernetes and Slurm job launchers; an
+    Android and iOS edge SDK; homomorphic encryption, differential privacy and, as a technical preview, confidential
+    computing on AMD SEV-SNP and Intel TDX (standalone confidential VMs and Confidential Containers) with CPU-only or
+    NVIDIA confidential-GPU profiles, where Azure accepts only CPU-only SEV-SNP; and federated LLM training validated
+    from 1.7B to 72B parameters.
   confidence: high
   note: 'FLARE is the one product here that reaches all three settings at once: production sites with provisioned
     identities, HPC clusters through a Slurm launcher, and phones through a mobile SDK. It also publishes
     timing and memory figures for federated LLM training up to 72 billion parameters, which no other product
     in the category does.'
-  last_verified: '2026-09-27'
+  last_verified: '2026-12-14'
   sources:
   - url: https://nvflare.readthedocs.io/en/main/whats_new.html
-    shows: 'What''s new: "Training time and server memory across model sizes (1.7B-72B)", with "Elapsed time, 1.7B-72B
-      (measured, 1 FL round)" and "FedAvg server peak memory, 1.7B-72B (measured, 1 FL round)".'
-    accessed: '2026-09-27'
+    shows: 'What''s new: "FedAvg has been validated for federated LLM training at scales up to 72 billion
+      parameters", with "Elapsed time, 1.7B-72B (measured, 1 FL round)" and "FedAvg server peak memory,
+      1.7B-72B (measured, 1 FL round)", and a Slurm launcher "joining the existing process, Docker, and
+      Kubernetes launchers".'
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: 13daba305abe1fcdd7b2e6c276e8450f67fd4f1b3d428df0c3ed794ab1695a8f
+    content_sha256: 2f492054a5828ad5992576932229a92fe4794983ecf011a59a363b36c30b79ff
   - url: https://nvflare.readthedocs.io/en/main/programming_guide/llm_fine_tuning.html
-    shows: 'The LLM fine-tuning guide: supervised fine-tuning and PEFT (LoRA) recipes that train only adapter parameters.'
-    accessed: '2026-09-27'
+    shows: The LLM fine-tuning guide lists "SFT (Supervised Fine-Tuning)" and "LoRA and other adapter-based methods that train only a small subset of parameters", for "HuggingFace Transformers and NVIDIA NeMo".
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: 54a806bee96dc8780513f3f14f8974fcc6cdf01ba49dbbe874913e3f78b9fc11
+    content_sha256: 88d49c4ca65a54747dbf77fc70e537e71371cd4363b9e7b43cfe812807bfad77
   - url: https://nvflare.readthedocs.io/en/main/user_guide/admin_guide/deployment/slurm_job_launcher.html
-    shows: 'The Slurm job launcher: FL jobs dispatched through sbatch, with squeue for live state, from a site startup
-      kit.'
-    accessed: '2026-09-27'
+    shows: 'The Slurm job launcher page: "The Slurm job launcher submits each CJ or SJ as a Slurm batch
+      job" and "NVFlare submits, monitors, and cancels jobs owned by the current parent."'
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: a38207e1e955136f4f1d73417d170535858c38bef51d5a57bbe1fec5a5713b77
+    content_sha256: 992ee17cb27296a0b870861c6567c9fe0a7105b9992b140884c8686124bb9379
   - url: https://nvflare.readthedocs.io/en/main/user_guide/edge_development/flare_mobile.html
-    shows: 'FLARE Mobile: an Android example app, AndroidFlareRunner and an Android DataSource interface for running
-      federated jobs on devices.'
-    accessed: '2026-09-27'
+    shows: 'FLARE Mobile: "The FLARE Mobile SDK provides native libraries for Android (Kotlin/Java) and
+      iOS (Swift/Objective-C)" for on-device federated training.'
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: a223f0550169c2d5db6b934eee68bafbc0c5498c59f8461a95d6f80627a4a747
-  - url: https://nvflare.readthedocs.io/en/main/user_guide/confidential_computing/index.html
-    shows: 'Confidential computing: confidential VMs on AMD SEV-SNP CPUs paired with NVIDIA H100 or Blackwell GPUs,
-      and an Azure confidential computing deployment.'
-    accessed: '2026-09-27'
+    content_sha256: 603bf3956850051ff6e8f7aa3f9f3f039ae3bd329084cbd00294c4a7375e17fe
+  - url: https://nvflare.readthedocs.io/en/main/user_guide/confidential_computing/getting_started.html
+    shows: 'Getting started with confidential computing: a technical preview where "configuration support
+      is not hardware acceptance for every platform, software revision, or workload"; "The configuration
+      supports AMD SEV-SNP and Intel TDX targets for standalone CVM and CoCo deployments, with CPU-only
+      or NVIDIA confidential-GPU profiles", and "The Azure integration currently accepts AMD SEV-SNP" with
+      gpu_tee: none.'
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: a52799e38826a948ffce06ca9b2e8bba5ec8dfca64af503753b6d4124c5cfbc1
+    content_sha256: 2b8310c5f407fa8962be2357f5b0146282596cb8c38030840ca27da4d74af311
   - url: https://nvflare.readthedocs.io/en/main/flare_overview.html
     shows: 'Overview: "Built-in differential privacy and homomorphic encryption" and a production path from simulation
       to deployment.'
-    accessed: '2026-09-27'
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: 8d6cdf82106dc02504f8364a168a6fb9f660756683c44558114dfcb124434d3a
+    content_sha256: cd3cfb745a8000dc61796bc65618caff6bd54c25ba7babf91217afe7f41dfc7c
   - url: https://nvflare.readthedocs.io/en/main/programming_guide/provisioning_system.html
     shows: Provisioning establishes "the identities of the server, clients" and generates each site's startup kit.
-    accessed: '2026-09-27'
+    accessed: '2026-12-14'
     http_status: 200
-    content_sha256: 2e780230f9e4fc05d41ddb7bc4816f50c4d0bc01340fadc10606189aad6744b9
+    content_sha256: f8369d5f5bc3c09c53741326a787bab161d7a60649b4f86f8995a9a875b4cc77
+  - url: https://nvflare.readthedocs.io/en/main/user_guide/admin_guide/deployment/dashboard_ui.html
+    shows: 'Dashboard UI: "The NVFlare Dashboard is an optional addition to NVIDIA FLARE that helps the
+      project administrator to deploy a website to gather information about the sites and distribute startup
+      kits".'
+    accessed: '2026-12-14'
+    http_status: 200
+    content_sha256: b21bc8b416c259e50bf3a90718d2ca4b625ddaba60fa85377812983a58f6446b

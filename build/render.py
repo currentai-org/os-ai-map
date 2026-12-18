@@ -602,11 +602,14 @@ def helpers(C, DATA, F, OPEN, STRAPLINES, VERDICT, mix_counts, mo, vbucket,
         return f'<div style="white-space:nowrap;">{_bars(v, color)}</div>'
 
     def capability_cell(cap):
-        # An evaluation set whose depth band does not stand reads "unresolved", with the reason on
-        # hover, never the generic n/a: it is unknown, not inapplicable and not zero (R-2026-11-08-a).
+        # A capability whose band does not stand reads "unresolved", with the reason on hover,
+        # never the generic n/a: it is unknown, not inapplicable and not zero (R-2026-11-08-a).
+        # The depth ladder computes the state into `depth`; any other row records it on the
+        # capability block itself, with the same fields.
         depth = cap.get("depth") or {}
-        if cap.get("score") is None and depth.get("status") == "unresolved":
-            why = _html.escape(depth.get("unresolved_reason_text") or "", quote=True)
+        block = depth if depth.get("status") == "unresolved" else cap
+        if cap.get("score") is None and block.get("status") == "unresolved":
+            why = _html.escape(block.get("unresolved_reason_text") or "", quote=True)
             return (f'<span title="{why}" style="color:{C["ink_3"]}; font-style:italic;">'
                     f'unresolved</span>')
         return axis_bars(cap, "score", C["capab"])
@@ -873,6 +876,7 @@ def details_payload(DATA, ORDER, mo):
         return '<div class="v3-row"><span class="v3-lbl">'+esc(l)+'</span><span class="v3-val">'+(typeof v==='string'&&v.indexOf('<')===0?v:esc(v))+'</span></div>';}
       function build(p){
         var o=p.openness||{},ad=p.adoption||{},cap=p.capability||{};
+        var cu=cap.score!=null?null:(cap.depth&&cap.depth.status==='unresolved')?cap.depth:(cap.status==='unresolved'?cap:null);
         var h='<div class="v3-bd"><div class="v3-modal"><button class="v3-x">Close \\u2715</button>'+
           '<h2>'+esc(p.product||'')+'</h2>'+
           '<div style="font-family:\\'DM Mono\\',monospace;font-size:11px;color:#a5bbbe;margin-bottom:6px;">'+
@@ -886,7 +890,8 @@ def details_payload(DATA, ORDER, mo):
           '<div class="v3-sect">Adoption '+(ad.level==null?'n/a':ad.level+'/5')+'</div>'+
           row('Reach',ad.reach)+row('Signal',ad.signal_type)+row('Detail',ad.note)+row('Confidence',ad.confidence)+
           '<div class="v3-row"><span class="v3-lbl">Sources</span><span class="v3-val">'+srcs(ad.sources)+'</span></div>'+
-          '<div class="v3-sect">Capability '+(cap.score==null?'n/a':cap.score+'/5')+'</div>'+
+          '<div class="v3-sect">Capability '+(cap.score!=null?cap.score+'/5':(cu?'unresolved':'n/a'))+'</div>'+
+          (cu?row('Unresolved',cu.unresolved_reason_text):'')+
           row('Basis',cap.basis_detail?cap.basis+': '+cap.basis_detail:cap.basis)+row('Value',cap.value)+row('Detail',cap.note)+row('Confidence',cap.confidence)+
           '<div class="v3-row"><span class="v3-lbl">Sources</span><span class="v3-val">'+srcs(cap.sources)+'</span></div>'+
           (p.lineage?('<div class="v3-sect">Lineage</div>'+

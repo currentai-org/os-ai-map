@@ -10,14 +10,47 @@ version: 1
 # and should".
 
 held:
+  101-billion-arabic-words:
+    openness:
+      because: 'The corpus is wholly web crawl, so its open_data license tier is read against the four-part web-crawl
+        test, which the shared dataset ladder applies to the language corpora. Re-read on 2026-12-17, the card and the paper (arXiv
+        2405.01590) document three elements. Terms: the card and the paper give Apache 2.0 as the license. Provenance: Arabic text extracted
+        from Common Crawl WET files "spanning from week 39 of 2021 to week 27 of 2022", with the URL filtering, cleaning
+        and deduplication pipeline described. Opt-out handling: inherited from the named crawl, whose CCBot checks robots.txt
+        before fetching (Common Crawl FAQ, content sha256 5708d1c0469179b92114cbfc739e3f8c9eb30c44b082597a9cecab26bf21ff53).
+        One element is undocumented: neither the card nor the paper says that the pages keep their own rights, the card
+        does not bind the reuser to Common Crawl''s terms, and Apache-2.0 has no clause on rights in the contents. That
+        is missing evidence, not a restriction, so the recorded 5/open stands and the axis is undated. Last confirmed
+        on 2026-12-15 from the card (content sha256 148360bd329ec8f00993b5103e17734b0247f4aa615a3f0875cf249a74f8888c,
+        unchanged on 2026-12-17) and the Hub API record (content sha256 3538ad6f5bf960162fa9f3be0a28180c41e1aaed28a310883122e9edaab7885c).
+        Settled by a statement from Clusterlab that the pages keep their own rights, or a release that binds the reuser
+        to Common Crawl''s terms.'
+      since: '2026-12-17'
   a2ui:
     adoption:
-      because: The initial level was set on 2026-10-19 from a hand-read count of npm downloads of @a2ui/web_core
-        plus PyPI downloads of a2ui-agent-sdk, which sets a level but earns no date. The axis waits for the
-        first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and
-        releases this hold.
+      because: The initial level was set on 2026-10-19 from a hand-read count of npm downloads of @a2ui/web_core plus PyPI
+        downloads of a2ui-agent-sdk, which sets a level but earns no date. No scheduled reconciliation can date the
+        axis, because its route reads PyPI alone and a precise count from a partial channel is undercoverage
+        (R-2026-10-16-a). The axis takes the read-based path. An update-product pass that re-reads both counts and
+        finds the same level dates it and releases this hold.
       since: '2026-10-19'
-      settled_by: scheduled_reconciliation
+  ace-step:
+    capability:
+      because: 'Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1''s
+        earlier wording, no entry on its modality''s board, which records missing evidence rather than capability. The axis
+        was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0)
+        and AA-Music-Vocal v1.1 (content sha256 b9fac0ac71e7564c222b15209cc5b4136ec0d8dadd66d622d1a738e4abafd839), neither
+        with an ACE-Step entry, and the ACE-Step 1.5 card (content sha256 69d69b89e313706b93b420b13aa6232259b207a1cd19b0b70358d166e8e451a0).
+        Reassessed on 2026-12-17 on WildSongBench as the YuE2-3B card reports it (content sha256 469ac88a01ef1be99a60ece8fdf1f3b81221e7c6943048782ed7487e06d159f0):
+        ACE-Step 1.5 trails MiniMax Music 3 and 2.6, which the instrumental board ranks 12th and 14th of 20, on song quality
+        (SongBench average 6.0118 against 6.2830 and 6.3222) and leads both on prompt adherence (MuLan 0.4372 against 0.3928
+        and 0.4251). The evidence is split against two lower-half entries and no comparison reaches the board''s lowest
+        entries, so it places the model neither on band 2 nor below its threshold, and ACE-Step 1.5 XL, the strongest released
+        model, is not on the benchmark. Its record placed that 1 one below musicgen, attested on 2026-12-17 from https://artificialanalysis.ai/music/leaderboard/instrumental
+        (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which showed "MusicGen" 20th
+        of 20 on "AA-Music-Instrumental v1.1" at an Elo of 861.08, in its lower half. Settled by a comparison of ACE-Step
+        1.5 XL against models the music board ranks that reconciles quality and adherence, or an arena entry.'
+      since: '2026-12-17'
   afrimgsm:
     adoption:
       because: The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of masakhane/afrimgsm,
@@ -129,13 +162,20 @@ held:
         quote; the datasheet PDF body is not text-extractable through the fetcher and no first-party page
         states firmware is closed. Every recorded component needs an establishing source.
       since: '2026-09-29'
-  areal:
-    adoption:
-      because: Adoption is dated only where it agrees with the live adoption reconciliation, which returned 403
-        on currentai.observations.product_adoption_current from this session. The band is reported_traction,
-        which the reconciliation does not measure, so a person has to date it by re-reading the cited traction
-        source.
-      since: '2026-10-07'
+  arxiv-api:
+    openness:
+      because: >-
+        Last confirmed on 2026-10-13 from arXiv's arxiv-search repository: its LICENSE (MIT, content
+        sha256 6ac7777ae2d1c43506c4e29544593671b0ebda79ed8ef06eb3ffb077bb7ff6e6), its AGENTS.md naming
+        the Classic API app that serves /api/query (content sha256
+        55245372c4ea2b2d4164c551ba1f5f80412c140459b1530a941263b0376afb3c) and its Atom serializer
+        (content sha256 75d271598ed4553ace44155441ab956a28c77df56ad4bb107b894932333a09f7), whose feed
+        format the live endpoint still matches. On 2026-12-17 all three files and the repository
+        itself return 404, and the arXiv organization's 51 public repositories include no
+        arxiv-search, so the license and source of the code serving the API cannot be read again. The
+        recorded 5/open_source stands as last confirmed. Settled by the repository returning, or by
+        arXiv publishing the license of the code that serves the API.
+      since: '2026-12-17'
   atlas-data:
     openness:
       because: >-
@@ -143,7 +183,8 @@ held:
         privacy policy's statement that "ATLAS-Data is an open-source data platform operated by
         AISG". The two first-party statements disagree: the terms of use reserve the site's contents
         "including source code", no repository or license for the platform has been found among AI
-        Singapore's public GitHub repositories, and the ladder cannot compute the recorded score
+        Singapore's public GitHub repositories (97 listed on 2026-12-17, none for ATLAS; both policy
+        statements unchanged that day), and the ladder cannot compute the recorded score
         (the category defers it). Settling it needs a published repository and license, or AI
         Singapore saying what the open-source statement covers; without either, the reading should
         fall to what the terms show, 1/closed.
@@ -192,6 +233,31 @@ held:
         and datasheets are re-confirmed and unchanged, but the axis cannot be dated while two recorded components
         are unestablished.'
       since: '2026-09-29'
+  beta9:
+    openness:
+      because: >-
+        Last confirmed on 2026-09-29 from Beam's beta9 repository: its root LICENSE (AGPL-3.0, content
+        sha256 20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf), its README (content
+        sha256 0a48300cb1d66a7517fa9c65c2d2bb4b8e0af9b8734ac2e1d18b1bbe1ebc1ac0), its go.mod (content
+        sha256 ed282344e9b5c2121cb09ea50c08b3d067d88c388148525946e662dc40809cd1) and, from 2026-08-12, its
+        recursive tree (content sha256 7925ec17b49e02a708df59bd3c318e6f1de6c19c7d4c0c9dbf3dc922beb932a1).
+        On 2026-12-17 the repository and all four files return 404, the beam-cloud organization's 52
+        public repositories include no beta9, and the beta9 package on PyPI (0.1.303, released
+        2026-12-09) declares no license and no repository. The recorded 5 stands as last confirmed.
+        Settled by the source returning to a public repository, or by Beam publishing the license of
+        the runtime it now ships.
+      since: '2026-12-17'
+    capability:
+      because: >-
+        Last confirmed on 2026-09-29, resting on the beta9 README (content sha256
+        0a48300cb1d66a7517fa9c65c2d2bb4b8e0af9b8734ac2e1d18b1bbe1ebc1ac0), which named container-level
+        isolation and sub-second container launches, and on Beam's docs and pricing pages. On 2026-12-17
+        the README returns 404 with the rest of the repository, and Beam's pricing page (content sha256
+        7555f44fbf3cfed60f8120cc2b5498ef44b49b9c762da018006eb2a205f1ffed) now says "VMs run as microVMs with their own kernel" and
+        that "a sandbox can run in a microVM with use_vm=True". The recorded 3, two steps below
+        Firecracker, stands as last confirmed. Settled by a readable source for the runtime Beta9 now
+        ships, and by a decision on whether Beam's microVM tier is part of this product.
+      since: '2026-12-17'
   browserbase:
     openness:
       because: >-
@@ -201,6 +267,43 @@ held:
         no license text, so Proprietary and closed source rest on absence alone. Settled by a vendor
         statement of the platform's license or source, such as terms of service or an open-source page.
       since: '2026-09-29'
+  canary:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed the row "nvidia/canary-qwen-2.5b,4.4275",
+        16th of 71: the reading behind band 4, one below qwen-asr. The score stands as confirmed then. No public source
+        reproduces the figures yet: the leaderboard Space serves that version''s per-dataset WERs only through its API
+        and without the LibriSpeech columns its averages include, and its current version averages other test sets. A readable
+        copy of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
+  cerebras-inference:
+    capability:
+      because: 'Held because the speed reading that places band 5 can no longer be re-read. Last confirmed on 2026-09-29
+        from the Artificial Analysis gpt-oss-120b provider board (content sha256
+        29a213e659fc5fa72c4c0228e0e417b3efe29432697c1575be7c2b5d27e45497), which said "the top providers are Cerebras
+        (1,759.4 t/s), SambaNova (709.4 t/s), and Groq (473.2 t/s)", Cerebras first of 18 providers: the reading behind
+        band 5. The score stands as confirmed then. Re-read on 2026-12-17, the board (content sha256
+        f26a32aec3ec769d5a433d23eb239465e03d5a95400a18a635388e39886a17f9) lists 13 providers and ranks them by time per
+        task, "Cerebras (0.8 min), Groq (3.4 min), and Azure (3.9 min)" fastest, with no output-speed sentence. The
+        inference_code category has no capability recipe that names an instrument, so the five hosted providers placed on
+        Artificial Analysis readings, fireworks-inference, mistral-studio, hugging-face-inference-providers,
+        groq-inference and cerebras-inference, stay held until one is written. A capability recipe for the category, and a
+        re-read of this product on the instrument it names, settles it.'
+      since: '2026-12-17'
+  chandra:
+    adoption:
+      because: >-
+        Re-banded on 2026-12-18 from level 1 to 2 on the recorded instrument: pypistats reads 15,411
+        downloads of chandra-ocr in the trailing month (content sha256
+        dc9afc97fc94f73e607cd33b33ebc25e958447ce1a7ad395357f09dca55505c4), above the 10K line, where the
+        2026-10-15 reconciliation measured level 1 (snapshot
+        23ea574dc103b8180b77fdd1df7fe0bf8e11aa854b2aebb84925a6ead2148a0d). The re-band removes the date that
+        measurement earned. The axis waits for the first scheduled reconciliation that measures level 2;
+        that run's re-dating PR dates the axis and releases this hold.
+      since: '2026-12-18'
+      settled_by: scheduled_reconciliation
   character-ai:
     openness:
       because: >-
@@ -275,6 +378,33 @@ held:
         the "default" backend in Continue and Tabnine; the launch post only says they let developers use
         Codestral, so "default" is unsupported.
       since: '2026-09-29'
+  cogvideo:
+    capability:
+      because: 'Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-11-12 under rung 1''s
+        earlier wording, no entry on its modality''s board, which records missing evidence rather than capability. The axis
+        was last dated 2026-12-17 from the Artificial Analysis text-to-video and image-to-video pages (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a;
+        content sha256 dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431), neither with a CogVideoX entry,
+        and the CogVideoX1.5-5B card (content sha256 46a3174c0d1ad976d71eff1eb4c0724c2c1dc008c7b0b7fcf355ed39fd1878b1).
+        Reassessed on 2026-12-17: the CogVideoX paper (arXiv 2408.06072, content sha256 b557d7f37dbac9aa0a63d3d8430caebfb8c3db62ddfc867e3b58ccdcc29c40d7)
+        reports human preference over Kling as of July 2024, a release the board no longer ranks, and the Open-Sora 2.0
+        report (content sha256 fbba71d509293eb6aa4e10740386d7dd7d8ce2c1e01971e2e98ed04ca933f240) puts CogVideoX1.5-5B below
+        Open-Sora 2.0 on VBench, which no board ranks either. Nothing places it above or below band 2''s threshold. Its
+        record placed that 1 level with open-sora, attested on 2026-12-17 from https://artificialanalysis.ai/video/leaderboard/text-to-video
+        (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which showed neither "AA-Video-T2V-Silent
+        v2.1" (48 entries) nor "AA-Video-T2V v2.1" (45 entries) lists an Open-Sora model, so the peer remains unranked,
+        level with CogVideoX. Settled by a comparison against a model the board ranks, or an arena entry.'
+      since: '2026-12-17'
+  cohere-transcribe:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed the row "CohereLabs/cohere-transcribe-03-2026,4.67",
+        22nd of 71: the reading behind band 4, one below qwen-asr. The score stands as confirmed then. No public source
+        reproduces the figures yet: the leaderboard Space serves that version''s per-dataset WERs only through its API
+        and without the LibriSpeech columns its averages include, and its current version averages other test sets. A readable
+        copy of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
   colossal-ai:
     adoption:
       because: The initial level was set on 2026-11-12 from a hand-read count of PyPI downloads of colossalai, which
@@ -330,6 +460,15 @@ held:
         the DataComp-LM leaderboard standing or the OLMoE and SmolLM3 use the note claims. Settling
         it needs sources for those claims or a note trimmed to the paper's own results.
       since: '2026-09-29'
+  deepgram-nova:
+    capability:
+      because: 'The band is placed against openai-speech, which is held in turn because it is placed against qwen-asr,
+        whose Open ASR Leaderboard results answer HTTP 401 since 2026-12-16; a band cannot be confirmed past the peer it
+        derives from. Its own Artificial Analysis evidence is unaffected. Last confirmed on 2026-09-27 from the Artificial
+        Analysis speech-to-text table as read that day (content sha256 1438e1e7d318d1e7a909d3c37be1c2ace1b7839224a10af5e5c7c00dadfb03ff),
+        which showed Nova-3 at 5.2% WER, tied for 48th of 58: the reading behind band 3, one below openai-speech. The score
+        stands as confirmed then. Releasing openai-speech''s hold settles it.'
+      since: '2026-12-16'
   deepseek-chat:
     capability:
       because: The chat UI at chat.deepseek.com returned an empty HTTP 202 body and the refreshed home page
@@ -346,6 +485,22 @@ held:
         so score 3 cannot be independently re-confirmed; nothing fetched contradicts it. No relative_to
         exists.
       since: '2026-09-29'
+  diffrhythm:
+    capability:
+      because: 'Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-11-12 under rung 1''s
+        earlier wording, no entry on its modality''s board, which records missing evidence rather than capability. The axis
+        was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0)
+        and AA-Music-Vocal v1.1 (content sha256 b9fac0ac71e7564c222b15209cc5b4136ec0d8dadd66d622d1a738e4abafd839), neither
+        with a DiffRhythm entry, and the DiffRhythm 2 README (content sha256 90875639b9d6054afde143b0e0abdc666234ef092edda7a846f4fe04d6d20905).
+        Reassessed on 2026-12-17 on WildSongBench as the YuE2-3B card reports it (content sha256 469ac88a01ef1be99a60ece8fdf1f3b81221e7c6943048782ed7487e06d159f0):
+        DiffRhythm 2 scores below MiniMax Music 3 and 2.6, which the instrumental board ranks 12th and 14th of 20, on every
+        quality and adherence measure (SongBench average 5.2428 against 6.2830 and 6.3222). Both sit in the lower half,
+        and no comparison reaches the entries below them, down to MusicGen at 20th, so the evidence does not establish capability
+        below band 2''s threshold. Its record placed that 1 one below musicgen, attested on 2026-12-17 from https://artificialanalysis.ai/music/leaderboard/instrumental
+        (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which showed "MusicGen" 20th
+        of 20 on "AA-Music-Instrumental v1.1" at an Elo of 861.08, in its lower half. Settled by a comparison against the
+        lowest entries the music board ranks, or an arena entry.'
+      since: '2026-12-17'
   dolt:
     capability:
       because: "The recorded capability text asserts that Dolt has no vector retrieval, but no source states a search method for that negative: the SQL-support and README pages were not searched and cited for vector. Settling it needs a fetched docs page that states the search, or wording limited to what a source shows."
@@ -358,6 +513,20 @@ held:
         reconciliation that measures level 4. That run''s re-dating PR dates the axis and releases this hold.'
       since: '2026-10-07'
       settled_by: scheduled_reconciliation
+    openness:
+      because: >-
+        Last confirmed on 2026-09-16 from the repository page (content sha256
+        222311bb0e61ffb8c00c57a0d906cbb520bd6bfd34108915c6ec509ffe01a9c3), read as MIT over code and weights.
+        On 2026-12-18 the repository root (page content sha256
+        63e4f67caf3f178e33af4af8da4a7697745e066601e70fcda670539623495aea) and the Hub repository both carry a
+        "dots.ocr LICENSE AGREEMENT" (Hub copy content sha256
+        b34e9d9a83c0fadcbe7e3e53d850ccf9b2f99dfa2bd0cd6772fe3dfbb07c4af6). It binds use "subject to the MIT
+        License", lets MIT prevail on any conflict and permits commercial use, but adds prohibited uses whose
+        breach "will result in the automatic termination of all licenses granted". The recorded license
+        component names MIT alone, as OSI. The recorded 3 stands under either reading, because the training
+        corpus and pipeline are unpublished. Settled by a person deciding whether the agreement sets the
+        weights' license tier and recording it in the license component.
+      since: '2026-12-18'
   dstack:
     openness:
       because: The core-gated reading rested on dstack's server-deployment guide naming its commercial offerings
@@ -458,8 +627,8 @@ held:
         alone (6,251 over 30 days in the 2026-12-14 snapshot, level 1). The same snapshot holds @ezkljs/engine
         at 4,920 on npm (5,074 for the month to 2026-12-12), and the two sum to 11,171, which is level 2. A
         precise count from a partial channel is undercoverage (R-2026-10-16-a), so the route's level cannot
-        date the axis. Settled by an update-product pass that reads every channel the record sums and re-bands
-        the axis, after which a route summing the same channels can date it.
+        date the axis. Settled by an update-product pass that reads every channel the record sums, re-bands
+        the axis and dates it from that reading, since no route sums PyPI and npm together.
       since: '2026-12-14'
   faiss:
     capability:
@@ -480,6 +649,21 @@ held:
         compare the two. Settling it needs the cited download source re-read for a date, or the counted artifact
         declared where a route can read it (update-product).
       since: '2026-10-07'
+  flux:
+    adoption:
+      because: The 2026-12-13 date was derived from a scheduled run over the fourteen FLUX.1 and FLUX.2 checkpoints
+        the product then declared (run d9929f4a-cbf7-4005-9283-cdd46be227e2, observation snapshot
+        2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864, route huggingface_model.downloads_30d),
+        which measured level 4, the band last confirmed. The product has since declared FLUX 3 Image Klein
+        (2026-12-15), FLUX 3 Image Klein Base and flux-3-image-klein-comfy, Black Forest Labs' ComfyUI packaging
+        of Klein (both 2026-12-17), so that run read part of what the record now sums. Read by hand on 2026-12-17,
+        the seventeen declared repositories drew 3,419,750 Hugging Face downloads over the trailing 30 days
+        (organization listing, content sha256 eed72c4452a52887b5782277312ee812c3b199b4b023a6a4fa3f87c71efe080b),
+        level 4 as recorded. A hand-read count sets a level but earns no date. The axis waits for the first
+        scheduled reconciliation that measures the same level over all seventeen. That run's re-dating PR dates
+        the axis and releases this hold.
+      since: '2026-12-17'
+      settled_by: scheduled_reconciliation
   gemini-cli:
     capability:
       because: >-
@@ -528,6 +712,15 @@ held:
         the MIT extension can run against a user-run model through VS Code's bring-your-own-key or
         language-model support, without GitHub sign-in or the Copilot service.
       since: '2026-09-29'
+  glm-image:
+    capability:
+      because: 'Last confirmed on 2026-11-12 from the Artificial Analysis text-to-image board as served that day (content
+        sha256 0690d423feb34fc7989a06e4d3319d8e1637309b93cc61f1a0e7a99b92723456), which showed "GLM-Image" 93rd of 112,
+        in the lower half: the reading behind band 2, one below flux. The board as served 2026-12-15 (87 models) and on
+        2026-12-17 (AA-Image-T2I v2.1, 86 models, content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd)
+        lists no GLM-Image entry. A board that stops listing a model has not placed it behind, so the score stands as confirmed
+        then rather than moving to the no-entry rung. A current comparable read of GLM-Image settles it.'
+      since: '2026-12-17'
   google-cloud-run:
     adoption:
       because: 'Level 5 is kept under R-2026-10-08-q until a figure turns up: the record claims usage_volume (>10M)
@@ -631,6 +824,17 @@ held:
         The evidence is the 3B card while the declared artifact is the 34B model, and the cited blog
         does not establish a capability level. The band is plausible but under-evidenced.
       since: '2026-09-29'
+  granite-speech:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed the row "ibm-granite/granite-speech-4.1-2b,4.615",
+        20th of 71: the reading behind band 4, one below qwen-asr. The score stands as confirmed then. No public source
+        reproduces the figures yet: the leaderboard Space serves that version''s per-dataset WERs only through its API
+        and without the LibriSpeech columns its averages include, and its current version averages other test sets. A readable
+        copy of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
   grok:
     adoption:
       because: >-
@@ -658,6 +862,20 @@ held:
         naming the consumer features and plans, then a decision on whether the RAG/MCP tooling belongs to
         the app entry.'
       since: '2026-09-29'
+  groq-inference:
+    capability:
+      because: 'Held because the speed reading that places band 5 can no longer be re-read. Last confirmed on 2026-09-29
+        from the Artificial Analysis gpt-oss-120b provider board (content sha256
+        29a213e659fc5fa72c4c0228e0e417b3efe29432697c1575be7c2b5d27e45497), which said "the top providers are Cerebras
+        (1,759.4 t/s), SambaNova (709.4 t/s), and Groq (473.2 t/s)", Groq third of 18 providers: the reading behind band
+        5. The score stands as confirmed then. Re-read on 2026-12-17, the board (content sha256
+        f26a32aec3ec769d5a433d23eb239465e03d5a95400a18a635388e39886a17f9) lists 13 providers and ranks them by time per
+        task, "Cerebras (0.8 min), Groq (3.4 min), and Azure (3.9 min)" fastest, with no output-speed sentence. The
+        inference_code category has no capability recipe that names an instrument, so the five hosted providers placed on
+        Artificial Analysis readings, fireworks-inference, mistral-studio, hugging-face-inference-providers,
+        groq-inference and cerebras-inference, stay held until one is written. A capability recipe for the category, and a
+        re-read of this product on the instrument it names, settles it.'
+      since: '2026-12-17'
   gvisor:
     adoption:
       because: Not a re-band. The record bands on a download count no bridged route reads, so the reconciliation
@@ -711,6 +929,38 @@ held:
         the two. Settling it needs the cited download source re-read for a date, or the counted artifact declared
         where a route can read it (update-product).
       since: '2026-10-07'
+  higgs-audio:
+    capability:
+      because: 'The band rests on the Artificial Analysis TTS arena, but the value''s sentence on the separate v3 speech-to-text
+        line cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv at revision d2c5b384). On 2026-12-16
+        that file, the same file on main and the dataset''s API all answer HTTP 401, so the figures cannot be read again.
+        Last confirmed on 2026-09-28: the arena as read that day (content sha256 67e7fbb1fe4cfc336876346e651cd4589dd16509d6af736c6c69a23433c15438)
+        showed Higgs Audio V3 TTS 62nd of 91 and Kokoro 48th, the reading behind band 2, one below kokoro, and the CSV
+        as read on 2026-09-27 (content sha256 f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1) showed
+        the row "bosonai/higgs-audio-v3-stt,4.3925", 14th of 71. The arena was read again on 2026-12-15, where Higgs Audio
+        V3 TTS ranks 87th of 110, and the band was placed level with Kokoro on that reading, but the axis stays undated
+        while the CSV sentence cannot be read again. No public source reproduces the figures yet: the leaderboard Space
+        serves that version''s per-dataset WERs only through its API and without the LibriSpeech columns its averages include,
+        and its current version averages other test sets. A readable copy of those results, or a re-reading on a current
+        board, settles it.'
+      since: '2026-12-16'
+  hugging-face-inference-providers:
+    capability:
+      because: 'Held because the comparison that places the band can no longer be re-read, and the product it is placed
+        at, fireworks-inference, is held on the same source. Last confirmed on 2026-10-13 from the Inference Providers
+        documentation (content sha256 5998508e52d22548589d34528670b10309180471d6ad67ef61f7090fbf72acce), which listed 18
+        providers across chat, embeddings, image, video and speech tasks and said "By default, our system automatically
+        selects the fastest available provider", and the Artificial Analysis Fireworks provider page (content sha256
+        9b9e203e27506c9620438013da0a5e485fc37a4a756bbf6782117d2a14f6b22d), which said "Fireworks offers 7 models" with
+        Nemotron 3.5 Lightning (BF16) fastest at 419 t/s: the reading behind band 4, at fireworks-inference. The score
+        stands as confirmed then. Re-read on 2026-12-17, the Fireworks page (content sha256
+        a54a85dec21df37cbd78dfe56044502643f23304cbf83cc48b27953ada01feda) says "Fireworks offers 20 models" and carries no
+        output-speed sentence, and the documentation index (content sha256 5039a33f074bf1b0957a537fe52bdcc7dfc02bb105010154bb46b88d8923b7f4)
+        no longer carries the provider table and says "The default routing balances price, speed and reliability across
+        the providers serving the model", with ":fastest" and ":cheapest" as policy suffixes. The inference_code category
+        has no capability recipe that names an instrument, so it stays held until one is written; a re-read on the
+        instrument the recipe names settles it.'
+      since: '2026-12-17'
   hummingbird:
     adoption:
       because: 'Re-banded on 2026-10-07 from level 2 to 1: the 28 Sep and 5 Oct reconciliations both measured
@@ -718,6 +968,101 @@ held:
         from a hand-refreshed table, which earns no date, so the axis waits for the first scheduled reconciliation
         that measures level 1. That run''s re-dating PR dates the axis and releases this hold.'
       since: '2026-10-07'
+      settled_by: scheduled_reconciliation
+  hunyuan-image:
+    capability:
+      because: 'Last confirmed on 2026-11-12 from the Artificial Analysis text-to-image board as served that day (content
+        sha256 96acf724465d0dbb6c88c74e77368d7bb9256cd604ecb617c7ec1ba8b6c55fd7), which showed "HunyuanImage 3.0 (Tencent
+        Cloud)" 58th and the downloadable "HunyuanImage 3.0" 78th of 112, both in the lower half: the reading behind band
+        2, one below flux. The board as served 2026-12-15 (87 models) and on 2026-12-17 (AA-Image-T2I v2.1, 86 models,
+        content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd) lists no HunyuanImage 3.0 entry.
+        A board that stops listing a model has not placed it behind, so the score stands as confirmed then rather than
+        moving to the no-entry rung. A current comparable read of HunyuanImage 3.0 settles it.'
+      since: '2026-12-17'
+  hunyuan-video:
+    capability:
+      because: 'Last confirmed on 2026-09-26 from the Artificial Analysis text-to-video without-audio board as served that
+        day (content sha256 0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9), which showed "HunyuanVideo-1.5
+        (Fal)" 67th of 86, in the lower half: the reading behind band 2. Its edge moved from one below ltx to one below
+        minimax-hailuo because ltx now reads 2; MiniMax H3 sat above the lower half then and does now. On 2026-12-17 neither
+        AA-Video-T2V-Silent v2.1 (48 models) nor AA-Video-T2V v2.1 (45) lists a HunyuanVideo entry (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a).
+        A board that stops listing a model has not placed it behind, so the score stands as confirmed then rather than
+        moving to the no-entry rung. A current comparable read of HunyuanVideo settles it.'
+      since: '2026-12-17'
+  hunyuanvideo-foley:
+    capability:
+      because: 'Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-11-12 under rung 1''s
+        earlier wording, no entry on its modality''s board, which records missing evidence rather than capability. The axis
+        was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0),
+        which ranks music and lists no HunyuanVideo-Foley entry, and the paper''s abstract page (content sha256 01dba873b2dfcef41eb81aa2de925ee5db0038e7be4255b1132fa02ae533f966).
+        Reassessed on 2026-12-17: no public board ranks video-to-audio. The paper (arXiv 2508.16930, content sha256 1d2e8e61d41d34c8cd5684f35303b3a4c5b4e8e43a4bd15d4da706e98dc614c4)
+        reports it ahead of MMAudio, FoleyCrafter and Stable Audio Open on Kling-Audio-Eval, VGGSound-Test and MovieGen-Audio-Bench,
+        but none of those is ranked on a music board, so nothing places it above or below band 2''s threshold. Its record
+        placed that 1 level with mmaudio, attested on 2026-12-17 from https://artificialanalysis.ai/music/leaderboard/instrumental
+        (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which showed the "AA-Music-Instrumental
+        v1.1" board lists 20 music models and still no MMAudio entry, so the peer remains unranked, level with HunyuanVideo-Foley.
+        Settled by a board that ranks video-to-audio generation, or a published comparison against a model the music board
+        ranks.'
+      since: '2026-12-17'
+  indiccopa:
+    adoption:
+      because: The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of ai4bharat/IndicCOPA,
+        which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures
+        the same level. That run's re-dating PR dates the axis and releases this hold.
+      since: '2026-11-18'
+      settled_by: scheduled_reconciliation
+  indiccorp-v2:
+    openness:
+      because: 'IndicCorp v2 is crawled news and web text, so its open_data license tier is read against the four-part
+        web-crawl test, which the shared dataset ladder applies to the language corpora. Re-read on 2026-12-17, three elements
+        are documented. Terms: the card says the datasets will be released under a CC-0 license. Provenance: the paper
+        (arXiv 2212.05409) describes a crawl of human-verified URLs with the open-source webcorpus toolkit and the
+        post-processing applied. Page rights: CC0 1.0 section 4(c), adopted by the release, says the affirmer "disclaims
+        responsibility for clearing rights of other persons that may apply to the Work" (legal code content sha256
+        ead3ed533e9a2e2a9db04dac3ce360d769996092ebe533232026f961fd9fdf55). One element is undocumented: neither the card,
+        the IndicBERT README nor the paper says whether the crawl honored robots.txt or any other publisher opt-out. That
+        is missing evidence, not a restriction, so the recorded 4/open stands and the axis is undated. Last confirmed on
+        2026-12-14 from the card (content sha256 3661c257c0f96636bd6a695a84f7eb8e61f96145622f5b0447d38d57ebefbf0e), the
+        IndicBERT README (content sha256 311e34d655f447993299b9f4f0e2b8d739b233b0abfd747439aaa02031f71816) and the Hub
+        API record (content sha256 233d18fd737c3bdf2381d1ce6126a81f802ed09522a7811bc61702bba440f615). Settled by AI4Bharat
+        documenting how the IndicCorp v2 crawl handled robots.txt or publisher opt-outs.'
+      since: '2026-12-17'
+  indicqa:
+    adoption:
+      because: The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of ai4bharat/IndicQA,
+        which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures
+        the same level. That run's re-dating PR dates the axis and releases this hold.
+      since: '2026-11-18'
+      settled_by: scheduled_reconciliation
+  indicsentiment:
+    openness:
+      because: >-
+        Two first-party statements disagree on the license. The Hugging Face repository, which holds
+        the data, carries no license in its card or metadata, so the record reads it as unstated and scores 2.
+        The IndicBERT README says "All the datasets created as part of this work will be released
+        under a CC-0 license", and under that reading the license would be open. Settling it needs
+        AI4Bharat to put a license on the repository, or to say which statement applies.
+      since: '2026-11-18'
+    adoption:
+      because: The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of ai4bharat/IndicSentiment,
+        which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures
+        the same level. That run's re-dating PR dates the axis and releases this hold.
+      since: '2026-11-18'
+      settled_by: scheduled_reconciliation
+  indicxparaphrase:
+    openness:
+      because: >-
+        Two first-party statements disagree on the license. The Hugging Face repository, which holds
+        the data, carries no license in its metadata, and it has no card, so the record reads it as unstated and scores 2.
+        The IndicBERT README says "All the datasets created as part of this work will be released
+        under a CC-0 license", and under that reading the license would be open. Settling it needs
+        AI4Bharat to put a license on the repository, or to say which statement applies.
+      since: '2026-11-18'
+    adoption:
+      because: The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of ai4bharat/IndicXParaphrase,
+        which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures
+        the same level. That run's re-dating PR dates the axis and releases this hold.
+      since: '2026-11-18'
       settled_by: scheduled_reconciliation
   indicxtreme:
     capability:
@@ -763,17 +1108,17 @@ held:
     openness:
       because: The kagglehub and Kaggle CLI READMEs no longer establish source, because a client
         repository says nothing about where the hosted catalog's own code lives. No other citation establishes
-        it, and every kaggle.com page tried on 2026-10-08 (terms, docs, robots.txt) served a bot-challenge page
-        instead of the document. Settling it needs a first-party Kaggle page, such as its terms of service,
-        fetched and quoted for the closed source.
+        it, and every kaggle.com page tried on 2026-10-08 (terms, docs, robots.txt) and again on 2026-12-17
+        (terms, docs/datasets, datasets) served a bot-challenge page instead of the document. Settling it needs
+        a first-party Kaggle page, such as its terms of service, fetched and quoted for the closed source.
       since: '2026-10-08'
   kaggle-models:
     openness:
       because: The kagglehub and Kaggle CLI READMEs no longer establish source, because a client
         repository says nothing about where the hosted catalog's own code lives. No other citation establishes
-        it, and every kaggle.com page tried on 2026-10-08 (terms, docs, robots.txt) served a bot-challenge page
-        instead of the document. Settling it needs a first-party Kaggle page, such as its terms of service,
-        fetched and quoted for the closed source.
+        it, and every kaggle.com page tried on 2026-10-08 (terms, docs, robots.txt) and again on 2026-12-17
+        (terms, docs/models, models) served a bot-challenge page instead of the document. Settling it needs
+        a first-party Kaggle page, such as its terms of service, fetched and quoted for the closed source.
       since: '2026-10-08'
   khadas-edge2:
     openness:
@@ -803,6 +1148,21 @@ held:
         returns 403. Settling it needs a readable tree listing and a decision on whether the paid cloud
         extras are in the repository.'
       since: '2026-09-29'
+  latentsync:
+    capability:
+      because: 'Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1''s
+        earlier wording, no entry on its modality''s board, which records missing evidence rather than capability. The axis
+        was last dated 2026-12-17 from the Artificial Analysis text-to-video page (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a),
+        which lists no LatentSync entry, and the paper''s abstract page (content sha256 9967f2c10bdca4678ee4488bef578a034587b9d405944fe52a68398ee9132e27).
+        Reassessed on 2026-12-17: no public board ranks lip sync, and the paper (arXiv 2412.09262, content sha256 48254552df2dc3dc0e95f105d4e345b1170a130ebfe150b835b256eae4b639b3)
+        compares it with Wav2Lip, VideoReTalking, MuseTalk and Diff2Lip, none of which a video board ranks (its text searched
+        for the names the boards rank; none found). Nothing places it above or below band 2''s threshold. Its record placed
+        that 1 level with liveportrait, attested on 2026-12-17 from https://artificialanalysis.ai/video/leaderboard/text-to-video
+        (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which showed neither text-to-video
+        board (48 and 45 entries) lists a LivePortrait entry, so the peer remains a released model with no board entry,
+        level with LatentSync. Settled by a published comparison against a model the text-to-video board ranks, or a board
+        that ranks lip sync.'
+      since: '2026-12-17'
   le-chat:
     adoption:
       because: 'No current countable usage figure exists: the warehouse has no rows for le-chat, the only
@@ -812,11 +1172,13 @@ held:
       since: '2026-09-29'
   lettucedetect:
     adoption:
-      because: Promoted from the registry on 2026-10-13. The level was read from hand-fetched download
-        counts, which set a level but earn no date. The axis waits for the first scheduled reconciliation
-        that measures the same level. That run's re-dating PR dates the axis and releases this hold.
+      because: Promoted from the registry on 2026-10-13. The level was read from hand-fetched download counts of the
+        lettucedetect package on PyPI and its four detector models on Hugging Face, which set a level but earn no
+        date. No scheduled reconciliation can date the axis, because its route reads PyPI alone and a precise count
+        from a partial channel is undercoverage (R-2026-10-16-a). The axis takes the read-based path. An
+        update-product pass that re-reads every count the record sums and finds the same level dates it and releases
+        this hold.
       since: '2026-10-13'
-      settled_by: scheduled_reconciliation
   lightly:
     adoption:
       because: The initial level was set on 2026-11-12 from a hand-read count of PyPI downloads of
@@ -832,6 +1194,35 @@ held:
         the product a capability surface to score, rather than the null recorded for a browser engine, is a curation
         call.
       since: '2026-10-07'
+  litgpt:
+    adoption:
+      because: >-
+        Re-banded on 2026-12-18 from level 2 to 1 on the recorded instrument: oso.pypi_downloads puts
+        litgpt below 10K downloads in every trailing 30-day window ending on a Sunday from 2026-10-11 to
+        2026-12-13, ten in a row, between 6,627 and 9,526, and pypistats reads 3,987 in the trailing
+        month (content sha256 2d4a8907247bd29d1529231974277bd75d0fe418e425fbae3bd4a075b5f2b3c2). The
+        2026-12-11 reconciliation measured level 1 (snapshot
+        2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864) but could not bind the read to
+        a run. The re-band removes the date the 2026-09-24 measurement earned. The axis waits for the
+        first scheduled reconciliation that measures level 1; that run's re-dating PR dates the axis and
+        releases this hold.
+      since: '2026-12-18'
+      settled_by: scheduled_reconciliation
+  liveportrait:
+    capability:
+      because: 'Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1''s
+        earlier wording, no entry on its modality''s board, which records missing evidence rather than capability. The axis
+        was last dated 2026-12-17 from the README (content sha256 ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878)
+        and the Artificial Analysis text-to-video page (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a),
+        which lists no LivePortrait entry. Reassessed on 2026-12-17: no public board ranks portrait animation, and the LivePortrait
+        paper (arXiv 2407.03168, content sha256 f9d78621d3545ddc7549dcda4c5373841e45bf7063a8358d6afc61b1e6108dd2) compares
+        it with face-reenactment methods (FOMM, Face Vid2vid, AniPortrait, X-Portrait), none of which a video board ranks
+        (its text searched for the names the boards rank; none found). Nothing places it above or below band 2''s threshold.
+        Its record placed that 1 one below ltx, attested on 2026-12-17 from https://artificialanalysis.ai/video/leaderboard/text-to-video
+        (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which showed on "AA-Video-T2V-Silent
+        v2.1" (48 entries) "LTX-2.5 Fast" is 38th at an Elo of 923.63 and "LTX-2.5 Pro" 39th, in the lower half. Settled
+        by a published comparison against a model the text-to-video board ranks, or a board that ranks portrait animation.'
+      since: '2026-12-17'
   llama-cpp:
     adoption:
       because: 'Level 4 (reported_traction) is kept under R-2026-10-08-q until a figure turns up. The record had
@@ -915,6 +1306,31 @@ held:
         not an affirmative restriction, so the recorded value is not lowered, and the axis stays held and undated. Settled
         by a documented license or grant over Nemotron-CC, or a separate, explicit constituent-level ruling.'
       since: '2026-11-14'
+  marker:
+    adoption:
+      because: >-
+        Re-banded on 2026-12-18 from level 3 to 2 on the recorded instrument: oso.pypi_downloads puts
+        marker-pdf below 100K downloads in every trailing 30-day window ending on a Sunday from
+        2026-11-01 to 2026-12-13, seven in a row, falling from 93,602 to 86,506, and pypistats reads
+        76,655 in the trailing month (content sha256
+        78d2bf9280d0a4111b0af152cc08aef71dd7c8a8f752e0414250081452fcddb0). The 2026-12-11 reconciliation
+        measured level 2 (snapshot 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864) but
+        could not bind the read to a run. The re-band removes the date the 2026-10-15 measurement earned.
+        The axis waits for the first scheduled reconciliation that measures level 2; that run's re-dating
+        PR dates the axis and releases this hold.
+      since: '2026-12-18'
+      settled_by: scheduled_reconciliation
+  mathpix:
+    adoption:
+      because: >-
+        Last confirmed on 2026-09-16 as a deliberate null, reading the homepage (content sha256
+        86b21c6ede04323e1ebf95c6e535ee349bc12df7d62d070fc951d1e7c25e95a8) as publishing no usage figure for
+        the service. On 2026-12-18 the homepage (content sha256
+        791c7fceb986e87ae82aa3ffeb5415db8f5fd5c779ae5cae3ca7a6b9823aa02d) lists "5M+" "Users Globally",
+        "3K+" "Organizations" and "50B+" "PDF Pages Converted", running totals rather than a count of
+        monthly use. Settled by a person deciding whether those totals support a reported-traction level,
+        or by Mathpix publishing a count of monthly use.
+      since: '2026-12-18'
   mcp-toolbox-for-databases:
     adoption:
       because: The initial level was set on 2026-11-12 from a hand-read count of npm downloads of @toolbox-sdk/server,
@@ -937,6 +1353,16 @@ held:
         after a readable Grok app feature page, then re-checking the at relation against Meta''s newsroom
         feature list.'
       since: '2026-09-29'
+  midjourney:
+    capability:
+      because: 'Last confirmed on 2026-09-26 from the Artificial Analysis text-to-image board as served that day (content
+        sha256 d21dc3f75a506b5cbf4ccae601dcc91335e7d3c9eaaf9fc1b823c578152d53c4), which showed "Midjourney v7 Alpha" 110th
+        of 163, in the lower half: the reading behind band 2, level with stable-diffusion. The board as served 2026-12-15
+        (87 models) and on 2026-12-17 (AA-Image-T2I v2.1, 86 models, content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd)
+        lists no Midjourney entry. A board that stops listing a model has not placed it behind, so the score stands as
+        confirmed then rather than moving to the no-entry rung. A current comparable read of a Midjourney model settles
+        it.'
+      since: '2026-12-17'
   miles:
     capability:
       because: The README now lists GRPO, GSPO, PPO and REINFORCE++ for RL plus SFT, on-policy distillation,
@@ -1002,6 +1428,19 @@ held:
         re-banded. Settled by moving governing_release and the declared artifacts to Large 4, then a scheduled
         reconciliation.'
       since: '2026-11-12'
+  mistral-studio:
+    capability:
+      because: 'Held because the comparison that places the band can no longer be re-read: API coverage would place it
+        above fireworks-inference, and the Artificial Analysis output-speed reading is what holds it at that peer. Last
+        confirmed on 2026-10-13 from the Mistral API reference (content sha256 4e95b80bc8f5b38318a89c3f6de2a228a3883f0473fa73d108db23619214d562),
+        the Artificial Analysis Mistral provider page (content sha256 41598f68e4ccd0291b25a875ff34fd74b714e3530e07a40cb73d60427526259d), which said "Mistral offers 8 models" with GLM-5.2
+        (max) fastest at 223 t/s, and the Fireworks provider page (content sha256 9b9e203e27506c9620438013da0a5e485fc37a4a756bbf6782117d2a14f6b22d),
+        fastest at 419 t/s: the reading behind band 4, at fireworks-inference. The score stands as confirmed then. Re-read on
+        2026-12-17, the API reference still lists the same endpoint groups, but the Mistral page now says "Mistral offers 11
+        models" and the Fireworks page "Fireworks offers 20 models", and neither carries the fastest-models sentence the comparison
+        quoted. The inference_code category has no capability recipe that names an instrument, so it stays held until one
+        is written; a re-read on the instrument the recipe names settles it.'
+      since: '2026-12-17'
   mjlab:
     adoption:
       because: The initial level was set on 2026-11-12 from a hand-read count of PyPI downloads of mjlab, when the
@@ -1018,6 +1457,42 @@ held:
         the axis and releases this hold.
       since: '2026-10-07'
       settled_by: scheduled_reconciliation
+  mmaudio:
+    capability:
+      because: 'Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1''s
+        earlier wording, no entry on its modality''s board, which records missing evidence rather than capability. The axis
+        was last dated 2026-12-17 from AA-Music-Instrumental v1.1 (content sha256 98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0),
+        which ranks music and lists no MMAudio entry, and the paper''s abstract page (content sha256 96a18fa3f4cd7eba88d69b0c888d126ebd9e76f5a2648a0b14c0765a5f505bef).
+        Reassessed on 2026-12-17: no public board ranks video-to-audio, and the paper (arXiv 2412.15322, content sha256
+        32218f78a4b4c9a69c8cb4d0cd7a84f49a2bfaf73e1b3c766d325d2799eafb81) compares it with video-to-audio methods (Frieren,
+        V-AURA, FoleyCrafter, Seeing and Hearing), none of which a music board ranks (its text searched for the names the
+        boards rank; none found). Nothing places it above or below band 2''s threshold. Its record placed that 1 one below
+        musicgen, attested on 2026-12-17 from https://artificialanalysis.ai/music/leaderboard/instrumental (content sha256
+        98e46568e6ca8cb1f0d5c872e52df42c526c96fdd4662d13c4e819721b188bb0), which showed "MusicGen" 20th of 20 on "AA-Music-Instrumental
+        v1.1" at an Elo of 861.08, in its lower half. Settled by a board that ranks video-to-audio generation, or a published
+        comparison against a model the music board ranks.'
+      since: '2026-12-17'
+  mms:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed no facebook/mms row among its 71
+        models: the reading behind band 2, one below whisper. The score stands as confirmed then. No public source reproduces
+        the figures yet: the leaderboard Space serves that version''s per-dataset WERs only through its API and without
+        the LibriSpeech columns its averages include, and its current version averages other test sets. A readable copy
+        of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
+  mochi:
+    capability:
+      because: 'Last confirmed on 2026-09-26 from the Artificial Analysis text-to-video without-audio board as served that
+        day (content sha256 0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9), which showed "Mochi 1" 73rd
+        of 86, in the lower half: the reading behind band 2. Its edge moved from one below ltx to one below minimax-hailuo
+        because ltx now reads 2; MiniMax H3 sat above the lower half then and does now. On 2026-12-17 neither AA-Video-T2V-Silent
+        v2.1 (48 models) nor AA-Video-T2V v2.1 (45) lists a Mochi entry (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a).
+        A board that stops listing a model has not placed it behind, so the score stands as confirmed then rather than
+        moving to the no-entry rung. A current comparable read of Mochi 1 settles it.'
+      since: '2026-12-17'
   monocle:
     openness:
       because: The README now documents Okahu cloud, the hosted service of the package's publisher Okahu Inc.,
@@ -1042,6 +1517,29 @@ held:
         measures it dates the axis and releases this hold.'
       since: '2026-10-07'
       settled_by: scheduled_reconciliation
+  moonshine:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed no moonshine row, with its 61st
+        and 62nd rows at 6.4625 and 6.9525 against the 6.65 average the card reports: the reading behind band 2, one below
+        whisper. The score stands as confirmed then. No public source reproduces the figures yet: the leaderboard Space
+        serves that version''s per-dataset WERs only through its API and without the LibriSpeech columns its averages include,
+        and its current version averages other test sets. A readable copy of those results, or a re-reading on a current
+        board, settles it.'
+      since: '2026-12-16'
+  moss-transcribe-diarize:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed the row "OpenMOSS-Team/MOSS-Transcribe-Diarize,4.63625",
+        21st of 71: the reading behind band 4, one below qwen-asr. The score stands as confirmed then. No public source
+        reproduces the figures yet: the leaderboard Space serves that version''s per-dataset WERs only through its API
+        and without the LibriSpeech columns its averages include, and its current version averages other test sets. A readable
+        copy of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
   mujoco-playground:
     adoption:
       because: The initial level was set on 2026-11-12 from a hand-read count of PyPI downloads of playground, when the
@@ -1050,6 +1548,22 @@ held:
         releases this hold.
       since: '2026-11-12'
       settled_by: scheduled_reconciliation
+  naab:
+    openness:
+      because: 'naab is mostly web crawl (Common Crawl, OSCAR-fa, the crawled AGP corpus and Telegram channels), so its
+        open_data license tier is read against the four-part web-crawl test, which the shared dataset ladder
+        applies to the language corpora. Re-read on 2026-12-17, the card names every merged source and links the preprocessing code,
+        which documents provenance. Three elements are undocumented. Terms: the metadata license is mit but the
+        card''s Licensing Information section reads "mit?", so the grant is uncertain. Page rights: nothing says the
+        merged pages and posts keep their own rights. Opt-out handling: the Common Crawl and OSCAR shares inherit CCBot''s
+        robots.txt check, but nothing records what the AGP crawl or the Telegram collection honored. The card offers
+        a removal route for personal information ("If you detect any of these violations please let us know"), which
+        bears on confidence only. That is missing evidence, not a restriction, so the recorded 5/open stands and the axis
+        is undated. Last confirmed on 2026-12-15 from the card (content sha256 6afc6d364c29c7a4e043c1103c47248e227051e954cb805b245f9d663ec31a13,
+        unchanged on 2026-12-17) and the Hub API record (content sha256 e04fadbf9fec486ac49bb1137aeb1fe23854f325e1a317a1bf2de5b0ee25405f).
+        Settled by SLPL confirming the license, stating that the sources keep their own rights, and documenting opt-out
+        handling for the AGP and Telegram collections.'
+      since: '2026-12-17'
   naijarc:
     adoption:
       because: The initial level was set on 2026-11-18 from a hand-read count of Hugging Face downloads of Davlan/NaijaRC,
@@ -1070,6 +1584,19 @@ held:
         benchmarks are mid-pack among open models; the recorded band 5 is not clearly supported against
         the deepseek-instruct band 4. Needs a re-band.
       since: '2026-09-29'
+  nepali-text-corpus:
+    openness:
+      because: 'The corpus was scraped from Nepali news websites and blogs, so its open_data license tier is read against
+        the four-part web-crawl test, which the shared dataset ladder applies to the language corpora. Re-read on 2026-12-17,
+        the card''s metadata gives "license: mit" and each row carries a Source field, and the paper (arXiv 2411.15734)
+        says the text came from "scraping the top 99 Nepali news websites" and outlines the cleaning. Two elements are
+        undocumented: neither the card nor the paper says that the scraped articles keep their publishers'' rights, and
+        neither says whether the scraping honored robots.txt or any other publisher opt-out. That is missing evidence,
+        not a restriction, so the recorded 5/open stands and the axis is undated. Last confirmed on 2026-09-24 from the
+        Hub API record (content sha256 dddb8db3a61b90760c6e451cfba6e1eb22794c19fa685c89d81e9c0def912309) and the dataset
+        page (content sha256 cf1423cb1bdd074e1c13c36f4a80af4ab2596442f5aae32ecdda0f2b26ffc4e7). Settled by IRIIS Research
+        stating that the articles keep their own rights and documenting how publisher opt-outs were handled.'
+      since: '2026-12-17'
   new-relic-ai-monitoring:
     adoption:
       because: The product page still publishes no customer, user or usage count for the module, and the
@@ -1174,6 +1701,29 @@ held:
         rights are met through Dolma 3''s own ODC-By grant under R-2026-11-14-a. Settled by establishing whether the dataset
         or model distribution terms expressly incorporate the guidelines.'
       since: '2026-11-14'
+  omnigen:
+    capability:
+      because: 'Last confirmed on 2026-11-12 from the Artificial Analysis text-to-image board as served that day (content
+        sha256 0690d423feb34fc7989a06e4d3319d8e1637309b93cc61f1a0e7a99b92723456), which showed "OmniGen V2" 111th of 112,
+        in the lower half: the reading behind band 2, one below flux. The board as served 2026-12-15 (87 models) and on
+        2026-12-17 (AA-Image-T2I v2.1, 86 models, content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd)
+        lists no OmniGen entry. A board that stops listing a model has not placed it behind, so the score stands as confirmed
+        then rather than moving to the no-entry rung. A current comparable read of OmniGen2 settles it.'
+      since: '2026-12-17'
+  open-sora:
+    capability:
+      because: 'Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1''s
+        earlier wording, no entry on its modality''s board, which records missing evidence rather than capability. The axis
+        was last dated 2026-12-17 from the Artificial Analysis text-to-video and image-to-video pages (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a;
+        content sha256 dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431), neither with an Open-Sora entry.
+        Reassessed on 2026-12-17: the Open-Sora 2.0 report (arXiv 2503.09642, content sha256 fbba71d509293eb6aa4e10740386d7dd7d8ce2c1e01971e2e98ed04ca933f240)
+        compares it by human preference with Runway Gen-3 Alpha, Luma Ray2, HunyuanVideo and Step-Video-T2V, and by VBench
+        with HunyuanVideo and CogVideoX1.5, none of which the without-audio board ranks. Nothing places it above or below
+        band 2''s threshold. Its record placed that 1 one below ltx, attested on 2026-12-17 from https://artificialanalysis.ai/video/leaderboard/text-to-video
+        (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which showed on "AA-Video-T2V-Silent
+        v2.1" (48 entries) "LTX-2.5 Fast" is 38th at an Elo of 923.63 and "LTX-2.5 Pro" 39th, in the lower half. Settled
+        by a comparison against a model the board ranks, such as an LTX-2.3 or LTX-2.5 release, or an arena entry.'
+      since: '2026-12-17'
   openai-internal-evals:
     adoption:
       because: The only source, the Preparedness Framework v2 PDF, is Flate-compressed, so the
@@ -1202,6 +1752,16 @@ held:
         page carries a traction figure or claim behind it, and no reconciliation measures reported traction. Settling
         it needs a sourced traction claim for the moderation endpoint, and then the date.'
       since: '2026-10-07'
+  openai-speech:
+    capability:
+      because: 'The band is placed against qwen-asr, whose capability is held because the Open ASR Leaderboard results
+        it cites answer HTTP 401 since 2026-12-16; a band cannot be confirmed past the peer it derives from. Its own Artificial
+        Analysis evidence is unaffected. Last confirmed on 2026-09-27 from the Artificial Analysis speech-to-text table
+        as read that day (content sha256 1438e1e7d318d1e7a909d3c37be1c2ace1b7839224a10af5e5c7c00dadfb03ff), which showed
+        GPT Transcribe at 3.3% WER, 15th of 58: the reading behind band 4, one below qwen-asr. The score stands as confirmed
+        then. Releasing qwen-asr''s hold, or attesting this comparison against a readable reading of qwen-asr, settles
+        it.'
+      since: '2026-12-16'
   openclip:
     openness:
       because: 'Under the web-crawl corpus test (R-2026-11-13-d), DataComp-1B documents its terms (CC-BY-4.0 on the
@@ -1300,6 +1860,17 @@ held:
         that measures level 3. That run''s re-dating PR dates the axis and releases this hold.'
       since: '2026-10-07'
       settled_by: scheduled_reconciliation
+  parakeet:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed the row "nvidia/parakeet-tdt-0.6b-v2,4.7025",
+        25th of 71: the reading behind band 4, one below qwen-asr. The score stands as confirmed then. No public source
+        reproduces the figures yet: the leaderboard Space serves that version''s per-dataset WERs only through its API
+        and without the LibriSpeech columns its averages include, and its current version averages other test sets. A readable
+        copy of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
   patronus-evaluation-platform:
     openness:
       because: >-
@@ -1355,6 +1926,19 @@ held:
         No fetchable page carries the API's license or terms. The docs home establishes nothing about
         license or source, and the terms page was not reachable from this pass.
       since: '2026-09-28'
+  physionet:
+    adoption:
+      because: >-
+        Last confirmed on 2026-10-07 as an abstention, on an about page (content sha256
+        eb903909f4324742140e13e54fc84ac0af8add96e7a14c25178bba44ef6b5c4b) that published no
+        platform-wide download or user count. Re-read on 2026-12-17, the rewritten page (content
+        sha256 8a65f92d4620c1261ce11a6d72bbf2995dff88305a96e21232f553c196d51ee4) says "PhysioNet
+        serves more than 250,000 registered users from over 180 countries", so the abstention no
+        longer holds. That is a cumulative account total rather than downloads or active use, and the
+        category's adoption caution bars raising coverage with weaker proxies. Settled by a decision on
+        whether a registered account total bands a data hub's adoption, as reported_traction with a
+        banded_quantity, and at what level; or by a usage figure PhysioNet publishes.
+      since: '2026-12-17'
   pi-coding-agent:
     adoption:
       because: The initial level was set on 2026-10-09 from hand-read counts of npm downloads of @earendil-works/pi-coding-agent
@@ -1363,13 +1947,31 @@ held:
         this hold.
       since: '2026-10-09'
       settled_by: scheduled_reconciliation
+  pixart:
+    capability:
+      because: 'Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-11-12 under rung 1''s
+        earlier wording, no entry on its modality''s board, which records missing evidence rather than capability. The axis
+        was last dated 2026-12-17 from AA-Image-T2I v2.1 (content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd),
+        which lists no PixArt entry. Reassessed on 2026-12-17: in the SANA paper''s comparison (arXiv 2410.10629, content
+        sha256 d72fba2666d591798d7d2d60eb743903b82a98997717ad242631ed8e37adc851) PixArt-Sigma trails FLUX.1 [dev] and [schnell],
+        which the board ranks 85th and 86th of 86, on GenEval (0.54 against 0.67 and 0.71) and DPG-Bench (80.5 against 84.0
+        and 84.8), but beats both on FID (6.15 against 10.15 and 7.94). Its own paper (arXiv 2403.04692, content sha256
+        8e9c2a0184deff7108524e6dfdd24266b00b8803ca3593227f453dc85a39bfab) reports human and GPT-4V preference over SDXL
+        and Playground v2, which the board no longer ranks. The evidence conflicts at the board''s foot, so it establishes
+        neither band 2 nor capability below its threshold. Its record placed that 1 two below flux, attested on 2026-12-17
+        from https://artificialanalysis.ai/image/leaderboard/text-to-image (content sha256 c918c6079c3248e79815a6d520f35ddddfaa7c6dbee0176a31cd1a89552be805),
+        which showed board "AA-Image-T2I v2.1", 86 entries; "FLUX 3 Image Klein", the best-placed downloadable FLUX model,
+        is 33rd at an Elo of 1037.51, in its upper half. Settled by a preference comparison against a model the board ranks,
+        or an arena entry.'
+      since: '2026-12-17'
   pocket-tts:
     adoption:
-      because: The initial level was set on 2026-11-12 from a hand-read count of Hugging Face downloads of the Pocket TTS checkpoints, which sets a level but earns
-        no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's
-        re-dating PR dates the axis and releases this hold.
+      because: The initial level was set on 2026-11-12 from a hand-read count of Hugging Face downloads of the Pocket TTS
+        checkpoints, which sets a level but earns no date. No scheduled reconciliation can date the axis, because its
+        route reads the pocket-tts package on PyPI, which the record leaves out, and not the checkpoints the record
+        sums. The axis takes the read-based path. An update-product pass that re-reads the checkpoint counts and finds
+        the same level dates it and releases this hold.
       since: '2026-11-12'
-      settled_by: scheduled_reconciliation
   predibase:
     capability:
       because: >-
@@ -1448,6 +2050,17 @@ held:
         were not checked for gating, so open vs partial is unsettled. The qualcomm.com product page is a
         client-rendered shell. api.github.com is 403.'
       since: '2026-09-29'
+  qwen-asr:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed the row "Qwen/Qwen3-ASR-1.7B-hf,4.31125",
+        10th of 71 and the best open-weights row: the reading behind band 5, level with moshi. The score stands as confirmed
+        then. No public source reproduces the figures yet: the leaderboard Space serves that version''s per-dataset WERs
+        only through its API and without the LibriSpeech columns its averages include, and its current version averages
+        other test sets. A readable copy of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
   qwen-code:
     adoption:
       because: The initial level was set on 2026-10-19 from a hand-read count of npm downloads of @qwen-code/qwen-code,
@@ -1563,6 +2176,17 @@ held:
         deferred in the training_synthetic_datasets recipe. Settled by Together clarifying whether the ODC-By grant
         covers V2: if it does, the score cites the paper as the licensing source with the constituent-rights caveat.'
       since: '2026-11-13'
+  reducto:
+    adoption:
+      because: >-
+        Last confirmed on 2026-09-16 as a deliberate null, reading the homepage (content sha256
+        0382576e03e45c95d147fa9be61b367bc804ffbad160f39e97b150b2fb7c5ee8) as publishing no usage figure for
+        the service. On 2026-12-18 the homepage (content sha256
+        1107d010986be25480692ab3ddf956a022e321054d3591bed877db1e1e7f1c8b) says "Over 10,000,000,000 pages
+        processed", a running total for this service, beside a list of named customers, and gives no count
+        of users or of monthly use. Settled by a person deciding whether that total supports a
+        reported-traction level, or by Reducto publishing a count of users or of monthly use.
+      since: '2026-12-18'
   refinedweb:
     capability:
       because: >-
@@ -1594,6 +2218,19 @@ held:
         class. Toolchain, blobs and retail are re-confirmed, but every recorded component needs an establishing
         source, so the axis is held at 3/documented.'
       since: '2026-09-29'
+  sambanova-cloud:
+    capability:
+      because: 'Held because the independent reading behind band 4 can no longer be re-read. Last confirmed on
+        2026-09-29 from the Artificial Analysis SambaNova provider page (content sha256
+        f0d3d0c25c89be75fab7a64e404e73cef1de1134a96ce8c4869f682b0c998e0a), which said SambaNova served 9 models and "the
+        fastest models are gpt-oss-120b (low) (727 t/s), gpt-oss-120b (high) (709 t/s), and MiniMax-M2.7 (397 t/s)",
+        with Llama 3.3 70B at 278 output tokens/s, corroborating the vendor''s September 2024 SN40L figures. The score
+        stands as confirmed then. Re-read on 2026-12-17, the page (content sha256
+        596c237d07da6054d307cb9273d6d925b0117ee977463aba1cb8b5d3f1a1c0bc) says "SambaNova offers 7 models" and carries
+        no 727 t/s sentence and no Llama 3.3 70B row. The inference_code category has no capability recipe that names an
+        instrument (proposal P-2026-12-17-n), so this product stays held with the five other hosted providers. A
+        capability recipe for the category, and a re-read of this product on the instrument it names, settles it.'
+      since: '2026-12-17'
   sandbox-runtime:
     adoption:
       because: The 5 Oct reconciliation measured the recorded level on npm downloads, but it read a hand-refreshed
@@ -1631,6 +2268,17 @@ held:
         lower. Settling it needs AI Singapore to say which license applies, or the card and the
         tables to agree.
       since: '2026-11-18'
+  seamless-m4t:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed no facebook/seamless row among
+        its 71 models: the reading behind band 2, one below whisper. The score stands as confirmed then. No public source
+        reproduces the figures yet: the leaderboard Space serves that version''s per-dataset WERs only through its API
+        and without the LibriSpeech columns its averages include, and its current version averages other test sets. A readable
+        copy of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
   sglang:
     adoption:
       because: Not a re-band. The record bands on a download count no bridged route reads, so the reconciliation
@@ -1685,6 +2333,31 @@ held:
         measures the same level. That run's re-dating PR dates the axis and releases this hold.
       since: '2026-11-12'
       settled_by: scheduled_reconciliation
+  stable-diffusion:
+    capability:
+      because: 'Last confirmed on 2026-09-26 from the Artificial Analysis text-to-image board as served that day (content
+        sha256 d21dc3f75a506b5cbf4ccae601dcc91335e7d3c9eaaf9fc1b823c578152d53c4), which showed "Stable Diffusion 3.5 Large"
+        128th of 163, in the lower half: the reading behind band 2, one below flux. The board as served 2026-12-15 (87
+        models) and on 2026-12-17 (AA-Image-T2I v2.1, 86 models, content sha256 66b68619886ce9745766cb39c0b78e88cf7eb0fcbcc39dd1bdea6890f1b5b6bd)
+        lists no Stable Diffusion entry. A board that stops listing a model has not placed it behind, so the score stands
+        as confirmed then rather than moving to the no-entry rung. A current comparable read of a Stable Diffusion model
+        settles it.'
+      since: '2026-12-17'
+  stable-video-diffusion:
+    capability:
+      because: 'Published as unresolved, not as band 1. The last recorded band is 1, placed on 2026-09-27 under rung 1''s
+        earlier wording, no entry on its modality''s board, which records missing evidence rather than capability. The axis
+        was last dated 2026-12-17 from the Artificial Analysis text-to-video and image-to-video pages (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a;
+        content sha256 dcd77788a7ab20d2f16ca28d097c7088a8624d4e5f11e4da6d2fef901daec431), neither with a Stable Video Diffusion
+        entry, and the card (content sha256 0513cc8b8da0aff30c91dbc899babe4d411e2d0ac68b8a0aff40103e1489c6b1). Reassessed
+        on 2026-12-17: the card''s only comparison is a 2023 user study against GEN-2 and PikaLabs, releases neither video
+        board ranks today (it ranks Runway Gen-4.5 and Pika 2.5), and the model generates only from an image, which the
+        designated text-to-video board does not measure. Nothing places it above or below band 2''s threshold. Its record
+        placed that 1 one below ltx, attested on 2026-12-17 from https://artificialanalysis.ai/video/leaderboard/text-to-video
+        (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a), which showed on "AA-Video-T2V-Silent
+        v2.1" (48 entries) "LTX-2.5 Fast" is 38th at an Elo of 923.63 and "LTX-2.5 Pro" 39th, in the lower half. Settled
+        by a comparison against a model the image-to-video or text-to-video board ranks, or an arena entry.'
+      since: '2026-12-17'
   supermemory:
     adoption:
       because: The record sums monthly downloads of the supermemory SDKs on npm and PyPI (820,440 and 153,138 when
@@ -1715,6 +2388,16 @@ held:
         the axis and releases this hold.
       since: '2026-10-07'
       settled_by: scheduled_reconciliation
+  tencent-hy-3d:
+    capability:
+      because: 'Unresolved. Neither 3D Arena board lists Hunyuan3D 2.5, 3.0 or 3.1: the render board read 2026-12-17 has
+        25 entries (content sha256 bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b) and the topology board
+        23 (content sha256 e4d8e0309738589374fbc5755361bd57c8b13009e5b5f7f4ebf3002534f82d34). No published comparison of
+        Hunyuan3D 3.0 or 3.1 against models the arena ranks was found; the Hunyuan3D 2.5 technical report (arXiv 2506.16504)
+        describes a release the API no longer offers, whose Model parameter takes 3.0 or 3.1 (content sha256 55ba29d5d732d9b2c838a81c2b5e6610e7babc1d07e1b030fbc534f0d2db9eef).
+        The downloadable Hunyuan3D 2 placements belong to hunyuan-3d and are not read for this product. Settled by an arena
+        entry for Hunyuan3D 3.0 or 3.1, or a published comparison of either against models the arena ranks.'
+      since: '2026-12-17'
   thunderbolt:
     adoption:
       because: >-
@@ -1740,6 +2423,21 @@ held:
         card says only that it follows the Zephyr recipe and uses TRL, and no TinyLlama-specific SFT or
         DPO configs are shown. Score 5 needs that code dimension established.
       since: '2026-09-29'
+  titulm-bangla-corpus:
+    openness:
+      because: 'Most of the corpus is Common Crawl text, so its open_data license tier is read against the four-part web-crawl
+        test, which the shared dataset ladder applies to the language corpora. Re-read on 2026-12-17, three elements are documented.
+        Terms: the card metadata gives "license: cc-by-4.0". Provenance: the card says the Common Crawl dump was queried
+        with Amazon Athena by content language and URL host TLD and extracted with Trafilatura, and lists the quality
+        filters. Opt-out handling: inherited from the named crawl, whose CCBot checks robots.txt before fetching (Common
+        Crawl FAQ, content sha256 5708d1c0469179b92114cbfc739e3f8c9eb30c44b082597a9cecab26bf21ff53). One element is undocumented:
+        neither the card nor the TituLLMs paper (arXiv 2502.11187) says that the pages keep their own rights, and the card
+        does not bind the reuser to Common Crawl''s terms. That is missing evidence, not a restriction, so the recorded
+        5/open stands and the axis is undated. Last confirmed on 2026-09-24 from the Hub API record (content sha256 a783153b9e0859ad217577595d89d076b301ac9e798f847b1ba01bcf8e5d3fb2)
+        and the dataset page (content sha256 4111fa2ec2b2c33f04646270fb2660c05fa5268c2e9bbaaafb071ef8529adf3f). Settled
+        by a statement from Hishab that the pages keep their own rights, or a release that binds the reuser to Common
+        Crawl''s terms.'
+      since: '2026-12-17'
   traccia:
     openness:
       because: The README now leads with runtime policy enforcement (@govern, with Spend Cap, Model Boundary
@@ -1777,6 +2475,32 @@ held:
         the same level. That run's re-dating PR dates the axis and releases this hold.
       since: '2026-11-18'
       settled_by: scheduled_reconciliation
+  ui-tars:
+    adoption:
+      because: The 2026-12-06 date was derived from a scheduled run over the two checkpoints the product then declared,
+        UI-TARS-1.5-7B and UI-TARS-72B-DPO (run 7939de22-6432-497e-b529-457042f9aa38, observation snapshot
+        bc519953531451098f1f38056db85be0603fbb405670f38a7c34c6995dd0961e, route huggingface_model.downloads_30d), which
+        measured level 3, the band last confirmed. On 2026-12-17 the product declared the other four released
+        checkpoints, the 2B, 7B and 72B SFT models and UI-TARS-7B-DPO, so that run read part of what the record now
+        sums. Read by hand on 2026-12-17, the six declared checkpoints drew 23,155 Hugging Face downloads over the
+        trailing 30 days (search listing, content sha256 10a7f158d70da00dea2223b51f1199bcd0de3da0559caab96feacf5fb2d9eb7f),
+        level 2, against 605,451 in the same listing on 2026-09-26 (content sha256
+        ccf382d2c0df630e0e0553783695c2dcb8bd55b09fc9064e38ab00e5df200853). One lower reading does not lower the
+        band, and a hand-read count earns no date, so level 3 stands. The axis waits for the first scheduled
+        reconciliation over all six. A run that measures level 3 dates the axis and releases this hold; a decline
+        that holds across weeks goes to a person to re-band.
+      since: '2026-12-17'
+      settled_by: scheduled_reconciliation
+  uma:
+    adoption:
+      because: Re-banded on 2026-12-16 from level 2 to 1. The level had been read from PyPI downloads of
+        fairchem-core, and a scheduled run dated it on that package on 2026-12-11, but the package also installs
+        FAIR Chemistry's eSEN and AllScAIP models, so its count is not UMA's alone. The package is no longer declared, and the level is read from Hugging Face downloads of
+        facebook/UMA, 230 over the trailing 30 days. That figure is an observed lower bound, not an estimate of
+        use, since the Hub counts requests for a config file the fairchem loader does not fetch, so a scheduled
+        run that measures the same figure would confirm nothing more. Settled by an instrument that counts UMA's
+        own use reliably, or by separately supported evidence of its traction.
+      since: '2026-12-16'
   unsloth:
     openness:
       because: >-
@@ -1815,6 +2539,17 @@ held:
         are no repository or package signal rows, so the recorded reach cannot be re-dated. Settling it
         needs a platform-level Vertex AI usage source.
       since: '2026-09-29'
+  vibevoice:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed the row "microsoft/VibeVoice-ASR-HF,5.575",
+        49th of 71: the reading behind band 3, level with whisper. The score stands as confirmed then. No public source
+        reproduces the figures yet: the leaderboard Space serves that version''s per-dataset WERs only through its API
+        and without the LibriSpeech columns its averages include, and its current version averages other test sets. A readable
+        copy of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
   vlmevalkit:
     adoption:
       because: Adoption is dated only where it agrees with the live adoption reconciliation, which returned 403
@@ -1827,6 +2562,51 @@ held:
         GitHub API, which this environment cannot fetch, and the README now says 200+ supported LMMs. Settling
         it needs the counts re-read from a fetchable source and the value and note brought into line.
       since: '2026-10-07'
+  voxtral:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed the row "mistralai/Voxtral-Mini-3B-2507,5.53875",
+        46th of 71: the reading behind band 3, level with whisper. The score stands as confirmed then. No public source
+        reproduces the figures yet: the leaderboard Space serves that version''s per-dataset WERs only through its API
+        and without the LibriSpeech columns its averages include, and its current version averages other test sets. A readable
+        copy of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
+  wan:
+    capability:
+      because: 'Preserved at its last defensible placement. On 2026-09-26 the Artificial Analysis text-to-video without-audio
+        board as served that day (content sha256 0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9) showed
+        the downloadable "Wan 2.2 A14B" 53rd of 86, in the lower half: the reading behind band 2, one below minimax-hailuo,
+        whose MiniMax H3 sat above the lower half then and does now. That placement was confirmed on this record that day,
+        when its band read the hosted Wan 3.0, which is now the separate product wan-hosted. On 2026-12-17 neither AA-Video-T2V-Silent
+        v2.1 (48 models, content sha256 0d3d383ec3a46fca093fc9a0bbee74b9914f5cd1914ee696e851547fc9512b47) nor AA-Video-I2V-Silent
+        v2.1 (51, content sha256 bcb55dd3cc5184705d02187787ace9c2c30f0ad6fb73ba622c6a21f979b532fc) lists a Wan 2.1 or 2.2
+        model. A board that stops listing a model has not placed it behind, so the band stands as confirmed then. A current
+        comparable read of a Wan 2.1 or 2.2 model settles it.'
+      since: '2026-12-17'
+  wav2vec:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed no facebook/wav2vec2 or facebook/hubert
+        row among its 71 models: the reading behind band 2, one below whisper. The score stands as confirmed then. No public
+        source reproduces the figures yet: the leaderboard Space serves that version''s per-dataset WERs only through its
+        API and without the LibriSpeech columns its averages include, and its current version averages other test sets.
+        A readable copy of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
+  whisper:
+    capability:
+      because: 'Its Open ASR Leaderboard reading cites the hf-audio/open-asr-leaderboard-results CSV (english_short_latest.csv
+        at revision d2c5b384). On 2026-12-16 that file, the same file on main and the dataset''s API all answer HTTP 401,
+        so the figures cannot be read again. Last confirmed on 2026-09-27 from that file as read that day (content sha256
+        f8c74fddfb4f3d45c32303d57953937a25ff3ee5b25c9c4c49fedf88cba497c1), which showed the row "openai/whisper-large-v3,5.78",
+        53rd of 71: the reading behind band 3, two below qwen-asr. The score stands as confirmed then. No public source
+        reproduces the figures yet: the leaderboard Space serves that version''s per-dataset WERs only through its API
+        and without the LibriSpeech columns its averages include, and its current version averages other test sets. A readable
+        copy of those results, or a re-reading on a current board, settles it.'
+      since: '2026-12-16'
   windsurf:
     openness:
       because: >-
@@ -1835,6 +2615,22 @@ held:
         bears on the recorded self-host value. Whether a vendor-run VPC deployment counts as self-hosting
         is a curation call; the score stays 1 either way.
       since: '2026-09-29'
+  wura:
+    openness:
+      because: 'WURA is wholly web crawl (audited mC4 plus news sites its builders crawled), so its open_data license tier
+        is read against the four-part web-crawl test, which the shared dataset ladder applies to the language corpora. Re-read
+        on 2026-12-17, three elements are documented. Terms: the card metadata gives "license: apache-2.0". Provenance:
+        the card says it "was created by auditing mC4 and crawling additional verified news sources", and the paper (EMNLP
+        2023, aclanthology 2023.emnlp-main.11) describes the audit and the crawl. Opt-out handling: the paper says "we crawl
+        at a safe pace that does not degrade the website’s performance and respect the rules websites publish in their
+        robots.txt", and the mC4 share inherits CCBot''s robots.txt check. One element is undocumented: neither the card nor
+        the paper says that the pages keep their own rights, and Apache-2.0 has no clause on rights in the contents. That is
+        missing evidence, not a restriction, so the recorded 5/open stands and the axis is undated. Last confirmed on 2026-12-15
+        from the card (content sha256 12364833a33c894e232240693d5d56296ea071727935429f664becf47c8a3c38, unchanged on 2026-12-17),
+        the Hub API record (content sha256 692885f4a37547b850336ccf7b3cc7ef8acf700b1b8b1f4d66df483f07ff2c3c) and the dataset
+        page (content sha256 58e72f9a0dcd414f8c0fac423dd035e7f7cde706ca54e1c187641de87832779d). Settled by a statement from
+        Castorini that the crawled pages keep their own rights.'
+      since: '2026-12-17'
   xinference:
     adoption:
       because: Promoted from the registry on 2026-11-12. The level combines a lifetime average of Docker Hub pulls of
@@ -1858,13 +2654,6 @@ held:
         restriction, so the data value stays recorded as components-listed and the axis stays undated. Settled by a
         documented grant over CC-100 and opt-out documentation, or a ruling on the corpus.'
       since: '2026-12-11'
-  xtuner:
-    adoption:
-      because: Adoption is dated only where it agrees with the live adoption reconciliation, which returned 403
-        on currentai.observations.product_adoption_current from this session. The band is reported_traction,
-        which the reconciliation does not measure, so a person has to date it by re-reading the cited traction
-        source.
-      since: '2026-10-07'
   amazon-bedrock-custom-models-fine-tuning:
     capability:
       because: 'The recorded peer openai-fine-tuning-api is being wound down: OpenAI''s fine-tuning docs now say "OpenAI
@@ -1893,6 +2682,23 @@ held:
         and ORPO and full-parameter training require Dedicated Training. The recorded value and note still describe
         the managed service, so the axis stays held until they are rewritten against those pages.'
       since: '2026-11-16'
+  fireworks-inference:
+    capability:
+      because: 'Held because the speed reading that places band 4 can no longer be re-read. Last confirmed on 2026-09-29
+        from the Artificial Analysis Fireworks provider page (content sha256 786e202f293923c82976894a272875c5bb7358e0a0b2b5f251dfb8eca8cb80e1),
+        which listed 10 models and said "For output speed, the fastest models are Nemotron 3.5 Lightning (BF16) (355 t/s),
+        DeepSeek V4.1 Flash (max) (347 t/s), and GLM-5.3 (max) (234 t/s)", with the gpt-oss-120b provider board (content
+        sha256 29a213e659fc5fa72c4c0228e0e417b3efe29432697c1575be7c2b5d27e45497) and the Fireworks homepage''s Notion and
+        Quora latency stories (content sha256 d04169e7235b48afeb0273b43147a4473ec42efbb1016ada349725fcde289630) as context:
+        the reading behind band 4. The score stands as confirmed then. Re-read on 2026-12-17, the provider page (content
+        sha256 a54a85dec21df37cbd78dfe56044502643f23304cbf83cc48b27953ada01feda) says "Fireworks offers 20 models" and
+        ranks them by time per task, latency, price and context window, with no output-speed sentence; the gpt-oss-120b
+        board (content sha256 6e75c2c833aab74ab6d3f3492ca89e9857e550dd79273a6d8b9b417ff12e43e9) ranks providers by time
+        per task and quotes no throughput; and the homepage (content sha256 de192f6ba84487dbdc4920d9950ebee032d74119f3b03c5ee7673d044acaa928)
+        no longer carries either customer quote. mistral-studio is placed at this product on the same instrument and is
+        held for the same reason. The inference_code category has no capability recipe that names an instrument, so it
+        stays held until one is written; a re-read on the instrument the recipe names settles it.'
+      since: '2026-12-17'
   openai-fine-tuning-api:
     openness:
       because: The license component (Proprietary, paid API service) is established only by the OpenAI Services Agreement,
@@ -2086,17 +2892,51 @@ held:
   voyage-embeddings:
     adoption:
       because: 'Level 3 rests on reported traction: native distribution through MongoDB Atlas, whose customer figure is
-        Atlas''s rather than the models''. The banded_quantity now carries a fresh measurement of the open SKU, MongoDB/voyage-4-nano
-        (where voyageai/voyage-4-nano redirects), at 118,355 downloads over the trailing 30 days, read 2026-11-16; it
-        covers one SKU of four and does not replace the reported-traction instrument. Settles with a usage figure for
-        the Voyage line itself, or a ruling that Atlas distribution supports level 3.'
+        Atlas''s rather than the models''. On 2026-12-17 the open-weight voyage-4-nano was split into its own product,
+        voyage-nano, and its Hugging Face downloads (118,355 over the trailing 30 days, read 2026-11-16, which the
+        banded_quantity carried until then) moved with it, so they no longer stand beside the Atlas reach here. The
+        hosted channels, the Voyage API and the Atlas Embedding and Reranking API, publish no usage figure: that is
+        undercoverage, not evidence of low adoption, so the level is kept and the axis stays undated. Settles with a
+        usage figure for the hosted models, or a ruling that Atlas distribution supports level 3.'
       since: '2026-11-16'
+  voyage-nano:
+    adoption:
+      because: The initial level was set on 2026-12-17 from a hand-read count of Hugging Face downloads of MongoDB/voyage-4-nano
+        and MongoDB/voyage-4-nano-GGUF (235,019 over the trailing 30 days), which sets a level but earns no date.
+        The axis waits for the first scheduled reconciliation that measures the same level over both models. That
+        run's re-dating PR dates the axis and releases this hold.
+      since: '2026-12-17'
+    capability:
+      because: 'Unresolved. When the product was split from voyage-embeddings on 2026-12-17, the band of 4 that record
+        carried stayed with the hosted line, because it rests on voyage-4-large''s RTEB result and the hosted flagship
+        is outside this boundary. No comparable measurement of voyage-4-nano was found: Voyage''s RTEB comparison
+        covers only its three hosted models; Voyage''s evaluation spreadsheet (content sha256 2b64717ea4a318025623f56cb391405c399e83fdaa0b519d8207621fdadccf3c)
+        sets it on Voyage''s own domain datasets against Voyage models alone, at 76.41% NDCG@10 beside voyage-4-lite
+        at 77.19%; and the MTEB results repository holds a partial run of 28 tasks that does not include RTEB or
+        the MMTEB v2 suite the category''s peers report. The rungs carry no numeric threshold an absolute figure could
+        meet, so the score is null rather than a band the evidence does not support. Settles with an MTEB, MMTEB or
+        RTEB result for voyage-4-nano that sets it beside a peer in this category, or a third-party comparison on
+        a shared instrument.'
+      since: '2026-12-17'
   zep:
     adoption:
-      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of zep-cloud plus
-        npm downloads of @getzep/zep-cloud, which sets a level but earns no date. The axis waits for the first scheduled
-        reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold.
+      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of zep-cloud plus npm
+        downloads of @getzep/zep-cloud, which sets a level but earns no date. No scheduled reconciliation can date the
+        axis, because its route reads PyPI alone and a precise count from a partial channel is undercoverage
+        (R-2026-10-16-a). The axis takes the read-based path. An update-product pass that re-reads both counts and
+        finds the same level dates it and releases this hold.
       since: '2026-11-20'
+  zephyr:
+    adoption:
+      because: The 2026-12-13 date was derived from a scheduled run over the two models the product then declared,
+        zephyr-7b-beta and the 141B ORPO model (run d9929f4a-cbf7-4005-9283-cdd46be227e2, observation snapshot
+        2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864, route huggingface_model.downloads_30d),
+        which measured level 2, the band last confirmed. On 2026-12-17 the product also declared zephyr-7b-alpha and
+        zephyr-7b-gemma, so that run read part of what the record now sums. Read by hand on 2026-12-17, the four
+        models drew 59,445 Hugging Face downloads over the trailing 30 days, level 2 as recorded. A hand-read count
+        sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the
+        same level over all four. That run's re-dating PR dates the axis and releases this hold.
+      since: '2026-12-17'
       settled_by: scheduled_reconciliation
   hindsight:
     adoption:
@@ -2108,19 +2948,20 @@ held:
   memos:
     adoption:
       because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of MemoryOS plus npm
-        downloads of @memtensor/memos-local-plugin, which sets a level but earns no date. The axis waits for the first
-        scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases
-        this hold.
+        downloads of @memtensor/memos-local-plugin, which sets a level but earns no date. No scheduled reconciliation
+        can date the axis, because its route reads PyPI alone and a precise count from a partial channel is
+        undercoverage (R-2026-10-16-a). The axis takes the read-based path. An update-product pass that re-reads both
+        counts and finds the same level dates it and releases this hold.
       since: '2026-11-20'
-      settled_by: scheduled_reconciliation
   memvid:
     adoption:
-      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of memvid-sdk plus
-        npm downloads of @memvid/sdk plus npm downloads of memvid-cli plus crates.io downloads of memvid-core, which
-        sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same
-        level. That run's re-dating PR dates the axis and releases this hold.
+      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of memvid-sdk plus npm
+        downloads of @memvid/sdk plus npm downloads of memvid-cli plus crates.io downloads of memvid-core, which sets
+        a level but earns no date. No scheduled reconciliation can date the axis, because its route reads PyPI alone
+        and a precise count from a partial channel is undercoverage (R-2026-10-16-a). The axis takes the read-based
+        path. An update-product pass that re-reads all four counts and finds the same level dates it and releases this
+        hold.
       since: '2026-11-20'
-      settled_by: scheduled_reconciliation
   longmemory:
     adoption:
       because: The initial level was set on 2026-11-20 from a hand-read count of npm downloads of longmemory, which
@@ -2143,11 +2984,12 @@ held:
         when a maintainer tiers the license.
       since: '2026-11-20'
     adoption:
-      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of grantex plus npm
-        downloads of @grantex/sdk, which sets a level but earns no date. The axis waits for the first scheduled reconciliation
-        that measures the same level. That run's re-dating PR dates the axis and releases this hold.
+      because: The initial level was set on 2026-11-20 from a hand-read count of PyPI downloads of grantex plus npm downloads
+        of @grantex/sdk, which sets a level but earns no date. No scheduled reconciliation can date the axis, because
+        its route reads PyPI alone and a precise count from a partial channel is undercoverage (R-2026-10-16-a). The
+        axis takes the read-based path. An update-product pass that re-reads both counts and finds the same level
+        dates it and releases this hold.
       since: '2026-11-20'
-      settled_by: scheduled_reconciliation
   wimse-ai-identity-management:
     openness:
       because: 'The same IETF Trust Legal Provisions question as identity-assertion-authz-grant: no tier names them,

@@ -225,7 +225,7 @@ Two things worth knowing about the shape of it:
 - **A full open recipe does not lift a capped license.** `tulu` releases its post-training
   data, code and RLVR recipe under Apache-2.0 and still scores 3, because the license rung
   fires ahead of the data and code rungs. The recipe is credited where it lives —
-  `tulu-3-sft-mixture` is 5/open in `training_synthetic_datasets`, and the same recipe produces
+  `tulu-3-sft-mixture` is 4/open in `training_synthetic_datasets`, and the same recipe produces
   `olmo-3-instruct` at 5/open_source on an open base.
 - **The dataset class vocabulary carries `restricted`** for this reason. It is otherwise the
   only product type with no word between `open` and `gated`, which is how a non-commercial corpus
@@ -271,7 +271,7 @@ cap who may use the artifact, or at what scale — not on the license family's r
   terms unilaterally; no tier tests amendability, so that stays in the product notes.
 - **Vendor non-commercial model licenses** land in `commercial_forbidden`: NVIDIA OneWay
   Noncommercial, the Prior Labs TabPFN licenses (Prior Labs License 1.1 included, by the ruling),
-  the FLUX non-commercial licenses, the Qwen Research License, Roboflow's PML-1.0, InsightFace's
+  the FLUX [dev] non-commercial licenses, the Qwen Research License, Roboflow's PML-1.0, InsightFace's
   research-only model license, the Coqui Public Model License 1.0.0 (xtts), a plain
   non-commercial grant, and the Boson Higgs TTS 3 Research and Non-Commercial License
   (higgs-audio). The Higgs license's Creator Use Grant does not lift it: the grant lets creators
@@ -279,7 +279,12 @@ cap who may use the artifact, or at what scale — not on the license family's r
   it and embedding it in a product.
 - **Bounded community licenses** land in `use_bounded`: the Stability AI Community
   License, the LTX-2 and LTXV licenses, LFM Open, the Moondream Model License 1.0, and the
-  territorially bounded Tencent Hunyuan, Tencent Hunyuan 3D and MiniMax H3 community licenses.
+  territorially bounded Tencent Hunyuan, Tencent Hunyuan 3D, Tencent Hunyuan FlashVDM and MiniMax H3
+  community licenses.
+  The FLUX Kommunity License 1.0 (FLUX 3 Image Klein) is one too: a licensee under USD 5M in
+  revenue may run the model in production for commercial output. Distributing the model or a
+  derivative stays non-commercial, which does not change the 3/2 answer, and unlike the Higgs
+  grant it does not exclude hosting the model or using it in a product.
 - **GLM-5.3-License** (`glm`) lands in `use_bounded` too. It is the MIT grant with one added
   condition: a licensee running a model-as-a-service business whose group revenue exceeds USD 10
   billion over any twelve months must pass Z.ai's security review before any commercial use. That is
@@ -296,9 +301,19 @@ assembling tasks that keep their own terms. Those are recorded on one line, join
 license:Apache-2.0(code, OSI) + custom weights license(non-OSI, application step)
 ```
 
-**Every part resolves, and the most restrictive one governs the cap.** This is the same rule
-`docs/reference/identity.md` states for a tier that ships several SKUs, applied within a single
-recorded value: a product is as open as the most restrictive license you have to accept.
+**Assess the license obligations of all substantive components necessary to obtain, use, or
+reproduce the assessed product.** Every such part resolves, and the most restrictive one governs
+the cap. This is the same rule `docs/reference/identity.md` states for a tier that ships several
+SKUs, applied within a single recorded value: a product is as open as the most restrictive license
+you have to accept.
+
+Optional redistributions, formats, and variants do not independently determine the openness tier
+where equivalent licensed functionality is available. Record material licensing differences: the
+optional part goes under `components.context` with its terms, as the bundled-part rule below
+records one, and the note names the difference. Audit upstream restrictions without assuming they
+automatically propagate or automatically disappear. The terms a source dataset, a base model or a
+vendored part carries are read for what they impose on the assessed product, as the mixed-terms
+rule for a released corpus below reads a compilation's constituents.
 
 Two properties of it are load-bearing:
 
@@ -475,19 +490,20 @@ A removal route for rights holders or data subjects (a takedown process, an opt-
 recorded and bears on confidence, not on the value.
 
 The outcomes: all four documented gives `open`. An affirmative legal restriction that fails
-element 1 gives `released-restricted`, the value R-2026-11-13-b defines. Missing evidence is not a
-restriction: where any element is undocumented in what was read, the dimension is held in
-`sources/verification_queue.yaml` with the missing element named, and it stays held until the
-evidence is found. A release that publishes URLs rather than content, such as DataComp-1B's URL and
-caption index, can count as a released corpus when a sample-level index with hashes, selection
+element 1 gives `released-restricted`, the value R-2026-11-13-b defines. Missing evidence warrants
+a hold, not an automatic downgrade: where any element is undocumented in what was read, the
+dimension is held in `sources/verification_queue.yaml` with the missing element named, and it stays
+held until the evidence is found. A release that publishes URLs rather than content, such as
+DataComp-1B's URL and caption index, can count as a released corpus when a sample-level index with hashes, selection
 metadata and working reconstruction code make reconstruction materially possible; byte-for-byte
 archival preservation is not required, but how much of the governing corpus can still be recovered
 has to be shown rather than assumed, without a fixed minimum percentage. A corpus that cannot in
 practice be reconstructed is assessed against `components-listed` or `documented-not-released`, not
 `released-restricted`. `openclip` is the case under review.
 
-The dataset ladder applies the same four elements to its `open_data` tier, so a web corpus cannot be
-open as a dataset and not open as a model's training data on the same evidence.
+The dataset ladder applies the same four elements to its `open_data` tier, language corpora
+included, so a web corpus cannot be open as a dataset and not open as a model's training data on
+the same evidence.
 
 Five clarifications refine the test:
 
@@ -702,25 +718,40 @@ component is not a bundle but a dependency, and `core_gated` is the dimension th
 
 The section above scores a harness on the harness. This rule, written into the software and
 model ladders as `bundled_part_rule`, says when a separately distributed part
-does count. **A part governs a product's tier only if it is required for the product's ordinary
-advertised capability, or the software downloads it automatically or by default.** Then it is
-recorded under `license` beside the product's own license, and the most restrictive part wins.
-An optional part is still recorded, under `context`, and does not govern.
+does count: it is the compound-license rule above, read for a part the product ships apart from
+itself. **A part governs a product's tier if it is required for the product's ordinary
+advertised capability, or the software downloads it automatically or by default, unless
+equivalent, permissibly licensed functionality is available and the product's own documented
+path accepts it.** A part that governs is recorded under `license` beside the product's own
+license, and the most restrictive part wins. A part with such an equivalent is optional, as is a
+part nothing needs: it is still recorded, under `context` with its terms, the note names the
+difference, and it does not govern. Downloading a part by default does not by itself make it
+govern; this is the compound-license rule's clause on optional variants, applied to a part.
 
 The cases it has settled:
 
 - **insightface** is governed by its non-commercial model packs, because the default
-  `FaceAnalysis()` flow downloads `buffalo_l`. It scores 2 on the software ladder's
-  `noncommercial` tier.
+  `FaceAnalysis()` flow downloads `buffalo_l`, and every pack the library provides carries the
+  same terms, so its own path offers no permissive equivalent. It scores 2 on the software
+  ladder's `noncommercial` tier.
 - **liveportrait** is governed by the InsightFace detection models in its weight tree. The
   pipeline builds its face cropper, which loads them, on every run, and the README's one download
-  command fetches them with the weights. It scores 2/restricted, down from a hand score of 3.
+  command fetches them with the weights. Its LICENSE tells commercial users to replace them, but
+  its own code accepts no other detector. It scores 2/restricted, down from a hand score of 3.
 - **latentsync** is governed the same way: lip-syncing a video runs every frame through a face
-  detector built on InsightFace models. 2/restricted, down from 3.
-- **open-sora** is governed by FLUX.1 [dev]'s non-commercial license. The README's only
-  download command fetches the whole checkpoint repository, `flux1-dev.safetensors` included,
-  and its text-to-video instructions lead with the pipeline that runs through FLUX. 2/restricted,
+  detector built on InsightFace models, and `face_detector.py` builds no other. 2/restricted,
   down from 3.
+- **triposg** stays on its own terms, 3/open_weights under Tencent's territorial licenses. Its
+  image-to-3D script downloads and loads BRIA's non-commercial RMBG-1.4 background remover on
+  every run, but calls it only on an input without a usable alpha channel, so an image already
+  cut out with a permissively licensed remover such as BiRefNet (MIT) skips it. RMBG-1.4 is
+  recorded under `context`.
+- **open-sora** is governed by the HunyuanVideo VAE that every text-to-video and image-to-video
+  config loads, under the territorially bounded Tencent Hunyuan Community License: 3/open_weights.
+  FLUX.1 [dev]'s non-commercial weights sit in the same checkpoint repository, which the README's
+  download command fetches, but only the optional text-to-image-to-video pipeline loads them and
+  the direct text-to-video configs load no FLUX weights, so they are recorded under `context` and
+  do not govern.
 - **detectron2** stays governed by its Apache-2.0 framework, because its CC-BY-SA-3.0 model zoo
   is optional output of training. **dlib** stays on BSL-1.0, because the non-commercial 68-point
   landmark model is a manual, optional download. **habitat** stays on MIT, because its CC
@@ -902,29 +933,22 @@ because the source itself is published.
 ### Where openness and capability rest on different SKUs, say which and why
 
 `multi_sku_rule` resolves openness on the most restrictive license among the SKUs whose weights
-are actually distributed, within the governing release (see identity.md). Capability answers a different question — how good is the best thing
-this publisher ships — and where the strongest tier is API-only, the two axes end up measuring
-different artifacts of the same product. That is correct on both axes and invisible to a reader
-who sees only two numbers.
+are actually distributed, within the governing release (see identity.md). Which artifacts the two
+axes may read at all is a boundary question, and `docs/reference/identity.md` ("Establish the
+product boundary first") is its home: capability does not borrow from a hosted-only release outside
+the boundary, and openness describes the artifacts supporting the assessed capability and their
+necessary components.
 
-So the record has to disclose it. Where the SKU carrying the openness score is not the SKU
-carrying the capability score, the openness note names which tier each axis reads and the
-capability note names the tier its number came from. One sentence each; the point is that a
-reader who takes the openness score as a statement about the benchmarked model is corrected by
-the record rather than by a maintainer.
-
-`voyage-embeddings` is the case the rule is settled on. Openness reads voyage-4-nano's
-Apache-2.0 weights and scores 3/open_weights; capability reads the flagship's RTEB result and
-scores 4, and the flagship is API-only. Both notes say which tier they read.
-
-It is not split into two products, and the near-miss says why. `esm-3` ships the same shape - a
-1.4B checkpoint you can download beside 7B and 98B tiers served through the Forge API - but its
+Inside one boundary the two axes can still rest on different SKUs, and that is invisible to a
+reader who sees only two numbers. So the record has to disclose it. Where the SKU carrying the
+openness score is not the SKU carrying the capability score, the openness note names which tier
+each axis reads and the capability note names the tier its number came from. One sentence each;
+the point is that a reader who takes the openness score as a statement about the benchmarked model
+is corrected by the record rather than by a maintainer. Where they rest on the same SKU, the record
+names the tier anyway, so a reader can tell the difference. `esm-3` is that case: it ships a 1.4B
+checkpoint you can download beside 7B and 98B tiers served through the Forge API, and its
 capability attributes are read off the open checkpoint's own documentation, so both axes rest on
-the same artifact and there is nothing to disclose beyond which tier that is. Splitting on SKU
-boundaries would divide both records, and every other family that ships a small open checkpoint
-beside a hosted flagship. A product is one publisher's line. The rule is disclosure, not
-division: where the axes diverge, the record says so; where they do not, it names the tier anyway
-so a reader can tell the difference.
+the same artifact.
 
 
 ### An accessory tracks the platform it completes

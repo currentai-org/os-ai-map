@@ -29,51 +29,57 @@ openness:
     scheduler;core-gated:gated(the MicroVM runtime and the Lattice cluster scheduler that creates sandboxes
     exist in no public repo - the Apache-2.0 tree publishes the SDK, the tl CLI and client crates, which
     authenticate to cloud.tensorlake.ai with an API key)
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://github.com/tensorlakeai/tensorlake
-    shows: Apache-2.0 license; sandbox runtime + SDK (Python + Rust); BYOC self-host
-    accessed: '2026-07-09'
-  - url: https://www.tensorlake.ai/
-    shows: sandbox-native cloud for AI agents; run sandboxes in your own cloud account
-    accessed: '2026-07-09'
-  - url: https://api.github.com/repos/tensorlakeai/tensorlake/git/trees/main?recursive=1
-    shows: 'Full untruncated recursive tree, 2,350 entries, one governing LICENSE plus five vendored third-party
-      ones. Everything in it is client side: src/tensorlake/ is the SDK around cloud_client.py, and all
-      nine crates/ are cli, cloud-sdk, function-agent-core, gsvc-codec, gsvc-fs-client, gsvc-mount and the
-      node/py bindings. platform/ holds only macos/tlfs, a FUSE mount helper. No scheduler, allocator, VMM
-      or control plane, and no ee/ or enterprise/ path.'
-    accessed: '2026-08-12'
+    shows: Apache-2.0 license; "Tensorlake is a serverless runtime for sandboxes and deploying background
+      agentic applications"; the repository holds the Python, TypeScript and Rust client side
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: a4de4f39e5c21d00d8e819401ad807a870cade478ee78f037b7b16713f97334c
+    content_sha256: f19caa5e4ed431da9a040989930439b8db24609ed36b7bf45894d59ccd99797d
+  - url: https://www.tensorlake.ai/
+    shows: 'Homepage: "Composable infrastructure for agents. Isolated sandboxes, hosted Git, and a versioned
+      filesystem", reached through "Get API Key" and a hosted dashboard'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: a0e73d921d9a90f93ff10ccbe417e61aa83ad12ffe6bad01cd8d6da7db889a6f
+  - url: https://api.github.com/repos/tensorlakeai/tensorlake/git/trees/main?recursive=1
+    shows: 'Full untruncated recursive tree, 451 entries, one LICENSE. Everything in it is client side:
+      src/tensorlake/ is the Python SDK, typescript/ the TypeScript SDK, and crates/ holds cli, cloud-sdk,
+      gsvc-codec, gsvc-fs-client, gsvc-mount and the node and py bindings; platform/ holds only a macOS
+      helper. No scheduler, allocator, VMM or control plane, and no ee/ or enterprise/ path.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 7bc98a932165292f6fbbb21b6bc08c26c496f6c0c7dae86d23363c7a68097bfb
     establishes:
     - source
     - core-gated
   - url: https://raw.githubusercontent.com/tensorlakeai/tensorlake/main/README.md
     shows: 'The README sells the platform as server side, "Sandboxes created in under a second via Lattice,
       a dynamic cluster scheduler" and "Supports up to 5 million sandboxes in a single project", and setup
-      is to sign up at the hosted cloud and "export TENSORLAKE_API_KEY" for the tl CLI; searched the body
-      for self-host, on-prem, BYOC, enterprise and license key: none.'
-    accessed: '2026-09-29'
+      is to sign up at the hosted cloud and "export TENSORLAKE_API_KEY" for the CLI; the sandbox API can
+      be pointed at "a dedicated BYOC proxy", a Tensorlake-hosted endpoint. Searched the body for self-host,
+      on-prem, enterprise and license key: none.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: d1ef6e1458c68b0eecc6838a7f2cdbfde5cbe2423facea6c51cc58c7eb104e1b
+    content_sha256: 75cc914cda9f847b40c899228d7d705170aa5fc289df06b1e89a1db8644e9728
     establishes:
     - core-gated
   - url: https://api.github.com/orgs/tensorlakeai/repos?per_page=100
-    shows: All 58 public repos in the org. Beyond the SDK they are skills, cookbooks, examples, benchmarks,
-      integration plugins and forks of third-party projects (cloud-hypervisor, vllm, arrow-rs, moka, fuser).
+    shows: All 68 public repos in the org. Beyond the SDK they are integration plugins, examples, benchmarks
+      and forks of third-party projects (cloud-hypervisor, vllm, arrow-rs, moka, fuser), most of them archived.
       The former open compute engine survives only as archived clients - indexify-typescript-client and
-      indexify-extractor-template, both archived. Nothing implements Lattice or the sandbox runtime.
-    accessed: '2026-08-12'
+      indexify-extractor-template. Nothing implements Lattice or the sandbox runtime.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 316dcac5a6696a620a11e300e6f8670de4f2a6baf4f94f6c6d870ff140cf885e
+    content_sha256: 6d2609b67d3debf9be1a4ae67eebc79ce44d9128d20dd2af062bfeaa2228a695
     establishes:
     - core-gated
   - url: https://api.github.com/repos/tensorlakeai/tensorlake
-    shows: 'Repo metadata: language Python, license spdx_id Apache-2.0, 986 stars, default branch main.'
-    accessed: '2026-08-12'
+    shows: 'Repo metadata: language Rust, license spdx_id Apache-2.0, 1,055 stars, default branch main.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 0754ae4e1a72d17195b997e9613f471b62020c995adbd212e34cec7ae352a7ca
+    content_sha256: 0defc31fced493da0d3e6d33c5e676d12bf4e0fbea6980d9b46c2f3b1831b68f
     establishes:
     - license
     - source
@@ -81,7 +87,7 @@ openness:
     shows: 'The repository LICENSE file is the Apache License, "Apache License", "Version 2.0, January 2004",
       and carries the text "TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION"; searched for
       a second license or enterprise carve-out in the file: none.'
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 81a3603e64b8b9b5b0a5548d5c6d3caaeb336ceaac4f9f04b931207d5c20810f
     establishes:
@@ -90,9 +96,9 @@ openness:
     shows: The workspace manifest lists only client crates as members and states "Resolution-only placeholder
       for the private gsvc-codec packfile codec" and "Private mount core. The source is injected only for
       official full builds." so parts of the official CLI are built from private crates; license is Apache-2.0.
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: c047c40b6d66dc642df53b0ef9127f46c810e496b15e0a29e741fee1bb963e7c
+    content_sha256: db71c4b0661622c276ff52ee5ff0815d79f7652d33fe7d311c0cd231967d6b86
     establishes:
     - source
     - core-gated
@@ -120,50 +126,49 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  value: isolation:Firecracker microVM (top tier); cold-start:vendor claims sub-second creation via the
-    Lattice scheduler, independently measured at 1.13s median time-to-interactive; runtime breadth:arbitrary
-    agent sandboxes; persistence:snapshot/suspend/resume + durable-execution orchestration; scale:reported
-    thousands of concurrent sandboxes
+  value: isolation:microVM per sandbox (top tier); cold-start:vendor reports boot in hundreds of milliseconds
+    and creation in under a second via the Lattice scheduler, and ComputeSDK's independent burst composite
+    places it 17th of 41; runtime breadth:any Linux stack in arbitrary agent sandboxes; persistence:filesystem
+    or memory snapshots, suspend, resume and fork, versioned mountable filesystem; scale:vendor capacity
+    claim of up to 5 million sandboxes in a single project
   confidence: medium
-  note: 'Tensorlake has most of the features expected from a leading sandbox platform: Firecracker microVM
-    isolation for every tool call, snapshots that can be paused, forked and resumed, versioned mountable
-    volumes, and durable functions with queues, timers and retries. Independent ComputeSDK benchmarks put
-    its median time-to-interactive at 1.13 seconds, slower than the vendor''s sub-second claim, although
-    latency is not the main differentiator in this category. Scale is the bigger gap: Tensorlake reports
-    thousands of concurrent sandboxes, while E2B has recorded more than a billion sandbox starts.'
-  last_verified: '2026-09-29'
+  note: Tensorlake offers microVM isolation for every tool call, sandboxes that suspend, resume and fork
+    with memory intact, a versioned mountable filesystem and an orchestration layer with retries. Independent
+    benchmarks place its burst start-up mid-table, and its scale figures are capacity claims rather than
+    the usage E2B reports.
+  last_verified: '2026-12-17'
   sources:
   - url: https://www.tensorlake.ai/
-    shows: The homepage describes "isolated Firecracker microVM sandboxes that scale from one to thousands"
-      with snapshot, suspend/resume and durable orchestration, and lists "QUEUES, TIMERS, AND RETRIES" among
-      the orchestration features.
-    accessed: '2026-09-29'
+    shows: The homepage says sandboxes "Execute LLM-generated code inside secure microVMs, isolated from
+      the harness", that a sandbox can "Fork a running VM, memory and all", and describes an orchestration
+      layer adding "durability, fan-out, retries".
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 4c28fe0b7e0f4d282afa4c9b61aad58a2258b7435764d7bc6faf116a4774541e
+    content_sha256: a0e73d921d9a90f93ff10ccbe417e61aa83ad12ffe6bad01cd8d6da7db889a6f
   - url: https://www.computesdk.com/benchmarks/sandboxes/
     shows: The ComputeSDK sandbox benchmarks index says "Independently verified sandbox benchmarks run on
-      a recurring schedule." and lists Tensorlake in the Sandbox Burst TTI composite ranking at 88.4 dated
-      Sep 25, 2026.
-    accessed: '2026-09-29'
+      a recurring schedule." and, read Dec 17, 2026, lists Tensorlake 18th of 43 on Filesystem Snapshot
+      & Restore at 86.43.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: d5a912400ada5d8956cbd994728d20b38e9e02b5cdfa9a5eb374b46b7645e01e
+    content_sha256: 1178a55e8b51454170bfca58a128d2074957d32304a91dda133fb49140e234e3
   - url: https://docs.tensorlake.ai/sandboxes/introduction
-    shows: The sandbox docs introduction says "they are MicroVMs backed by Firecracker and CloudHypervisor"
-      and that "tensorlake/ubuntu-minimal" starts in "a few hundred milliseconds".
-    accessed: '2026-09-29'
+    shows: The sandbox docs introduction says "Tensorlake provides isolated MicroVM sandboxes that boot
+      in hundreds of milliseconds, with memory and filesystem preserved" and that "The default image is
+      tensorlake/ubuntu-minimal".
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: bd85c02f06f69c14e12cf4ba2b17186fc1680449c1748cd7d476a49c212ebedd
+    content_sha256: 34fe37c1eee8c637549d3d128dda4f115b407557fe8e49eb6bee762473f13c91
   - url: https://docs.tensorlake.ai/sandboxes/snapshots
-    shows: The snapshot docs describe a memory checkpoint that will "restores filesystem, memory, and running
-      processes exactly as they were" and a filesystem checkpoint that is the default.
-    accessed: '2026-09-29'
+    shows: The snapshot docs offer memory and filesystem snapshot types and say "When you do not specify
+      a type, Tensorlake uses filesystem by default."
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: e99566461d6cfc3cedf80700ecd66c51839759e67280f5b1bc9b8a16f91f03d3
+    content_sha256: 7cacb52d5c68c42c5edde21fedac4a7c82676878e8d7599f3357e651aa6cfa29
   - url: https://www.computesdk.com/benchmarks/sandboxes/burst-tti/
-    shows: 'The ComputeSDK burst time-to-interactive page, "A leaderboard of common benchmarks for each
-      of our sandbox providers.", with the last run "September 25, 2026" in "Northern Virginia, US" with
-      4 vCPU / 16GB RAM, lists Tensorlake at 88.4 composite, "1.13s" median, "1.20s" P95 and "1.21s" P99,
-      each at 100 percent success; searched for a 1.35s figure: none.'
-    accessed: '2026-09-29'
+    shows: The ComputeSDK burst time-to-interactive page, "All sandboxes launched concurrently in a single
+      burst. Last run December 11, 2026", lists the row linking /benchmarks/sandboxes/burst-tti/tensorlake
+      as "17 90.0 Composite Score"; the page body carries no per-provider median in seconds.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 62923546361870d2cb24685d4e01ec22aae9d014e55b98bf1ffb4f2ade492208
+    content_sha256: 3e38da159879b957abec133073f75d886fdb101bd3e4e399be78fab6a509b48c

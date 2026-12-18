@@ -177,7 +177,7 @@
         },
         "governing_release": {
           "type": "string",
-          "description": "For a product whose slug covers a tier rather than a release, which release this openness score describes. The combine rule is that the CURRENT release governs, resolved most-restrictive across that release's distributed SKUs, so the score is about one release even though the slug is about a family - and without this the reader cannot tell which. Adoption and capability combine differently (adoption sums across every declared artifact, capability takes the max across the tier's releases), which is why this sits on openness alone. Declared, not derived: 6 of the 15 products carrying one are closed or API-only with no artifact to date, so a derivation would cover some and not others and a reader could not tell which kind they were looking at. It is a re-read's job to confirm it still points at the current release - which is why it lives here, inside the axis a last_verified covers, rather than in the identity file it occupied until 2026-08-08 where no freshness mechanism reached it. See docs/reference/identity.md."
+          "description": "For a product whose slug covers a tier rather than a release, which release this openness score describes. The combine rule is that the CURRENT release inside the assessed product boundary governs (docs/reference/identity.md, \"Establish the product boundary first\"), resolved most-restrictive across that release's distributed SKUs, so the score is about one release even though the slug is about a family - and without this the reader cannot tell which. Adoption and capability combine differently (adoption sums across every declared artifact, capability takes the max across the tier's publicly obtainable releases inside the product boundary, docs/reference/identity.md), which is why this sits on openness alone. Declared, not derived: 6 of the 15 products carrying one are closed or API-only with no artifact to date, so a derivation would cover some and not others and a reader could not tell which kind they were looking at. It is a re-read's job to confirm it still points at the current release - which is why it lives here, inside the axis a last_verified covers, rather than in the identity file it occupied until 2026-08-08 where no freshness mechanism reached it. See docs/reference/identity.md."
         },
         "confidence": {
           "enum": [
@@ -331,7 +331,7 @@
           ],
           "minimum": 1,
           "maximum": 5,
-          "description": "The graded capability band, 1-5, comparable within a category and never across one, because capability means different things for a model, a training framework and a dataset. Null where the axis does not apply - 26 products, datasets and a wire protocol among them - which is an abstention rather than a gap. Non-null needs at least one source (build/validate.py). Outside language_specific_eval_sets nothing computes it: no rubric declares a capability formula, and measured 2026-08-08, 322 of 472 products record `basis: feature_matrix` against 86 `benchmark`. Read by build/check_capability.py, which requires a recorded `relation` to be arithmetically consistent with this score and the peer's, and by build/serialize.py, which blends it with adoption.level into the product overall score the category stage ladder reads (docs/reference/gap-analysis.md)."
+          "description": "The graded capability band, 1-5, comparable within a category and never across one, because capability means different things for a model, a training framework and a dataset. Null where the axis does not apply - 26 products, datasets and a wire protocol among them - which is an abstention rather than a gap; or null with `status: unresolved` where the axis applies but the evidence does not support a band, which is not an abstention and not a low band. Non-null needs at least one source (build/validate.py). Outside language_specific_eval_sets nothing computes it: no rubric declares a capability formula, and measured 2026-08-08, 322 of 472 products record `basis: feature_matrix` against 86 `benchmark`. Read by build/check_capability.py, which requires a recorded `relation` to be arithmetically consistent with this score and the peer's, and by build/serialize.py, which blends it with adoption.level into the product overall score the category stage ladder reads (docs/reference/gap-analysis.md)."
         },
         "basis": {
           "enum": [
@@ -341,7 +341,21 @@
             "evaluation_depth",
             "n/a"
           ],
-          "description": "Which INSTRUMENT the band was read with, not what it measured. Five, because these are five genuinely different things and a checker that cannot tell them apart cannot route or gate the axis: `benchmark` is a published number, `training_value` is ablation or downstream-model evidence, `feature_matrix` is a judgment over what the product does, `evaluation_depth` is the depth ladder's band computed by build/depth_ladder.py from an evaluation set's qualifying per-language evidence and the corroboration policy (R-2026-11-08-b; language_specific_eval_sets only, where it is required), `n/a` is an honest abstention. This was 85 free-text strings until 2026-08-08, 65 of them used once, with the benchmark's NAME jammed into the string in 56 spellings; that detail now lives in `basis_detail`."
+          "description": "Which INSTRUMENT set the band, not what it measured and not the strongest evidence cited (docs/reference/capability.md defines each). Five, because these are five genuinely different things and a checker that cannot tell them apart cannot route or gate the axis: `benchmark` is an empirical result measured on a workload, whoever reported it, `training_value` is ablation or downstream-model evidence, `feature_matrix` is a judgment over what the product does, `evaluation_depth` is the depth ladder's band computed by build/depth_ladder.py from an evaluation set's qualifying per-language evidence and the corroboration policy (R-2026-11-08-b; language_specific_eval_sets only, where it is required), `n/a` is an honest abstention. On an unresolved axis (`status: unresolved`) it names the instrument that was attempted and did not settle the band, never `n/a`. This was 85 free-text strings until 2026-08-08, 65 of them used once, with the benchmark's NAME jammed into the string in 56 spellings; that detail now lives in `basis_detail`."
+        },
+        "status": {
+          "enum": [
+            "unresolved"
+          ],
+          "description": "Recorded only when the band does not stand: a person assessed the axis and the evidence neither supports a band nor shows the axis does not apply. Requires `score: null` and `unresolved_reason`, a `basis` naming the instrument that was attempted (never `n/a`, which is an abstention, and never `evaluation_depth`, whose sets the depth ladder resolves itself), no `relative_to`, and a capability hold in sources/verification_queue.yaml that says what is missing and keeps the last recorded band and its evidence (build/validate.py). Distinct from an abstention, a null with `basis: n/a` and no status, where the axis does not apply. An unresolved row takes no tier, is never `mature`, and is left out of its category's stage, and its overall score is adoption alone, labeled `adoption_only` (build/serialize.py). The map shows it as \"unresolved\" with the reason, never as n/a. In language_specific_eval_sets the same state is computed into the payload's `capability.depth.status` and is not recorded here. docs/reference/capability.md, \"An unresolved band\", is normative."
+        },
+        "unresolved_reason": {
+          "enum": [
+            "no_designated_board",
+            "no_comparable_evidence",
+            "evidence_inconclusive"
+          ],
+          "description": "Why an unresolved band does not stand, as a code. `no_designated_board`: no board the category designates ranks the task the product does, and no comparison relates it to a model one ranks. `no_comparable_evidence`: the category's instrument has no result for it and no comparable evidence sets it beside its peers. `evidence_inconclusive`: comparable evidence exists but conflicts, or stops short of the threshold it would have to establish. Required with `status`. The payload adds its plain reading as `unresolved_reason_text`, from `UNRESOLVED_REASONS` in build/depth_ladder.py, which also holds the depth ladder's own codes."
         },
         "value": {
           "type": [
@@ -815,6 +829,12 @@
         ],
         "own_components": [
           "language_coverage"
+        ],
+        "status": [
+          "unresolved_reason"
+        ],
+        "unresolved_reason": [
+          "status"
         ]
       },
       "dependencies": {
@@ -833,7 +853,32 @@
         ],
         "own_components": [
           "language_coverage"
+        ],
+        "status": [
+          "unresolved_reason"
+        ],
+        "unresolved_reason": [
+          "status"
         ]
+      },
+      "if": {
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "score": {
+            "type": "null"
+          },
+          "basis": {
+            "enum": [
+              "feature_matrix",
+              "benchmark",
+              "training_value"
+            ]
+          }
+        }
       },
       "additionalProperties": false
     }

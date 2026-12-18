@@ -143,21 +143,28 @@ def _maturity_score(row: dict, w: dict) -> float | None:
     return round((wa * adoption + wc * capability) / ((wa + wc) or 1.0), 2)
 
 
-def _unresolved_depth(row: dict) -> bool:
-    """True for a depth-ladder row whose band does not stand (R-2026-11-08-a).
+def _unresolved_capability(row: dict) -> bool:
+    """True for a row whose capability band does not stand: a depth-ladder set whose computed
+    band is unresolved (`capability.depth.status`), or any other row whose record says its
+    assessment is unresolved (`capability.status`).
 
     Its capability is unknown, not zero and not a pass: the row keeps an overall score, labeled
     adoption-only, but carries no tier, is never `mature`, and stays out of the stage arithmetic,
-    so an unresolved capability cannot read as capability maturity.
+    so an unresolved capability can read neither as maturity nor as immaturity. A null with
+    neither status is an abstention and keeps counting on adoption alone.
+    docs/reference/capability.md, "An unresolved band".
     """
-    depth = (row.get("capability") or {}).get("depth") or {}
-    return depth.get("status") == "unresolved"
+    cap = row.get("capability") or {}
+    if cap.get("score") is not None:
+        return False
+    depth = cap.get("depth") or {}
+    return cap.get("status") == "unresolved" or depth.get("status") == "unresolved"
 
 
 def _stage_score(row: dict, w: dict) -> float | None:
-    """The score the stage engine reads: the overall score, except None for an unresolved
-    depth-ladder row, which is excluded from the stage as a row with no adoption is."""
-    return None if _unresolved_depth(row) else _maturity_score(row, w)
+    """The score the stage engine reads: the overall score, except None for a row whose
+    capability is unresolved, which is excluded from the stage as a row with no adoption is."""
+    return None if _unresolved_capability(row) else _maturity_score(row, w)
 
 
 def _overall_basis(row: dict) -> str | None:
@@ -530,6 +537,13 @@ def _row(slug: str, prod: dict, org_slug: str, org_name: str, score: dict,
     # the corroboration cap binds and why, and the unverified-lineage sensitivity (R-2026-11-02-o).
     if depth is not None:
         row["capability"] = {**row["capability"], "depth": _depth_block(depth)}
+    # A row outside the ladder whose record says its assessment is unresolved carries the same
+    # plain reading of its reason as a depth-ladder row does, beside the recorded code, so the
+    # map can show why (docs/reference/capability.md, "An unresolved band").
+    elif (row["capability"] or {}).get("status") == "unresolved":
+        reason = row["capability"].get("unresolved_reason")
+        row["capability"] = {**row["capability"],
+                             "unresolved_reason_text": UNRESOLVED_REASONS.get(reason)}
     # The weighted product maturity score (per-category blend of adoption/capability),
     # already rounded to 2dp by _maturity_score, or null when adoption is missing. The
     # category stage thresholds in _stage_and_gaps compare this same 2dp value.
@@ -547,7 +561,7 @@ def _row(slug: str, prod: dict, org_slug: str, org_name: str, score: dict,
     row["overall_basis"] = _overall_basis(row)
     # Leading / Strong / null, derived from the score alone (see _LEADING_MIN). Emitted rather
     # than left to each consumer so the two tier boundaries stay methodology constants.
-    row["tier"] = (None if m is None or _unresolved_depth(row) else
+    row["tier"] = (None if m is None or _unresolved_capability(row) else
                    "leading" if m >= _LEADING_MIN else
                    "strong" if m >= _STRONG_MIN else None)
     # Canonical `mature` flag: the SAME rule the category stage engine uses
@@ -562,7 +576,7 @@ def _row(slug: str, prod: dict, org_slug: str, org_name: str, score: dict,
     ended = is_ended(prod)
     row["mature"] = (
         m is not None and m >= _MATURE_MIN and openness["bucket"] == "open"
-        and not _unresolved_depth(row) and not ended
+        and not _unresolved_capability(row) and not ended
     )
     # A declared end-of-life date. Emitted as the date and the announcement link, so a consumer
     # can say the product is ending and point at who said so; the `shows` quote stays in sources/

@@ -104,24 +104,53 @@ adoption:
 capability:
   score: 3
   basis: benchmark
-  basis_detail: self-reported Seed-TTS-eval zero-shot WER/CER and speaker similarity
+  basis_detail: self-reported MiniMax-Multilingual-24 zero-shot WER and speaker similarity beside ElevenLabs
+    Multilingual v2
   value: The paper reports zero-shot results on Seed-TTS test-en and test-zh, LibriSpeech-PC, MiniMax-Multilingual-24
-    and FLEURS-Multilingual-102; OmniVoice is not on the Artificial Analysis TTS leaderboard.
+    and FLEURS-Multilingual-102. On MiniMax-Multilingual-24 it averages 2.85 WER and 0.830 speaker similarity,
+    against 10.95 and 0.655 for ElevenLabs Multilingual v2; its WER is the lower in 11 of the 24 languages,
+    and without Thai, Vietnamese and Cantonese, where ElevenLabs fails outright, it averages 2.2 against
+    3.0. Beside Qwen3-TTS it trails only on Seed-TTS test-en WER, 1.60 against 1.54.
   confidence: low
-  note: The broadest language coverage of any open voice-cloning model. It has no arena rating, so it is placed on its
-    own results on the shared Seed-TTS test sets, level with Kokoro.
-  relative_to: kokoro
-  relation: at
-  last_verified: '2026-09-27'
+  note: Listeners have not rated OmniVoice. On a shared 24-language test it clones voices more closely than
+    ElevenLabs Multilingual v2, which they place mid-table, in every language, and its average error rate
+    stays lower even without Thai, Vietnamese and Cantonese, where ElevenLabs fails outright. ElevenLabs'
+    speech is transcribed more accurately in 13 of the languages, each time by under one and a half points
+    of error rate, which does not outweigh that lead, so OmniVoice sits with that voice, below ElevenLabs'
+    current models.
+  relative_to: elevenlabs-tts
+  relation: two_below
+  comparison:
+    last_attested: '2026-12-17'
+    sources:
+    - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+      shows: Row 2 is "Eleven v4 Turbo" at an Elo of 1345, "95% interval 1331 to 1359"; row 56 is ElevenLabs'
+        "Multilingual v2" at 1091, "95% interval 1081 to 1101". "There are 20 open weights models out of
+        110 total."
+      accessed: '2026-12-17'
+      http_status: 200
+      content_sha256: 26d6da4b2fd31a15f0828cdd39fc7ca65bb9717005a4b91708cfda9d7cc5b5bf
+  last_verified: '2026-12-17'
   sources:
   - url: https://arxiv.org/html/2604.00688
-    shows: 'Paper: "We evaluate OmniVoice on four benchmarks"; "A bilingual (Chinese/English) zero-shot benchmark." for
-      Seed-TTS'
-    accessed: '2026-09-27'
+    shows: 'Paper: "We evaluate OmniVoice on four benchmarks"; "Evaluation on the MiniMax-Multilingual-24
+      test set" averages "2.850" and "10.950" WER and "0.830" and "0.655" SIM-o for OmniVoice and ElevenLabs;
+      "OmniVoice clearly outperforms leading commercial systems (ElevenLabs Multilingual v2 and MiniMax-Speech)
+      in both average SIM-o and WER". "Objective evaluation results on Chinese and English test sets" and
+      "Subjective evaluation results on Chinese and English test sets" set it beside Qwen3-TTS on LibriSpeech-PC,
+      Seed-TTS test-en and test-zh, and in a listening test.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 4e12f086164ef9a758835bead664ae7238df4835106a05f9806da63dc39033e7
+    content_sha256: fd471686a1cfbcb5cedbdea7c3e8e05f2b05d3ce5c3fdb5c01fb771957f6e0f5
   - url: https://huggingface.co/k2-fsa/OmniVoice/raw/main/README.md
-    shows: 'Card: "OmniVoice is a massively multilingual zero-shot text-to-speech (TTS) model supporting over 600 languages."'
-    accessed: '2026-09-27'
+    shows: 'Card: "OmniVoice is a massively multilingual zero-shot text-to-speech (TTS) model supporting
+      over 600 languages."'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: b5d645a1874baa96a460a0e3a7d5a262811d682d04ce235878a16d5fed287fd3
+  - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+    shows: The board has no OmniVoice row; row 56 is ElevenLabs' "Multilingual v2" at an Elo of 1091, "95%
+      interval 1081 to 1101". "There are 20 open weights models out of 110 total."
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 26d6da4b2fd31a15f0828cdd39fc7ca65bb9717005a4b91708cfda9d7cc5b5bf

@@ -1,90 +1,79 @@
 product: wan
 openness:
-  score: 1
-  class: closed
+  score: 3
+  class: open_weights
   components:
     weights:
-      value: closed
-      detail: Wan 3.0 is served only through Alibaba Cloud Model Studio; the AlibabaCloud-Official/Wan3.0 repository
-        calls it open-source but holds only a LICENSE and a README, with no weights
+      value: open
+      detail: every Wan 2.1 and 2.2 checkpoint, from the 1.3B and 5B models to the 14B and A14B mixture-of-experts
+        models, downloads from the Hub without a gate, with its umT5 text encoder and VAE
     data:
-      value: closed
-      detail: nothing is published for Wan 3.0
+      value: described
+      detail: the Wan 2.2 README describes its curated training images and videos; no training set is released
     code:
-      value: closed
-      detail: no code is published for Wan 3.0
+      value: partial
+      detail: inference code for every task; no training code is published in the Wan repositories, and
+        full and LoRA training come from the third-party DiffSynth-Studio
     license:
-    - name: Proprietary
-      detail: Wan 3.0 is available only under Model Studio API terms
-    context:
-      prior-release:
-        value: distributed
-        detail: 'Wan 2.2 (and 2.1): all checkpoints downloadable under Apache-2.0, with inference code only and
-          training data described but not released'
-  governing_release: Wan 3.0
+    - name: Apache-2.0
+      detail: the Wan 2.1 and 2.2 code and every Wan-AI checkpoint
+  governing_release: Wan 2.2
   confidence: medium
-  note: 'Wan 3.0, the current release, can only be used through Alibaba Cloud''s API, and no weights have
-    been published for it. The previous generation, Wan 2.2, remains downloadable under Apache 2.0. The
-    open line trails the vendor''s closed release. A separate availability attribute that would record that
-    gap is tracked in #727.'
-  raw: 'weights:closed(Wan 3.0 is served only through Alibaba Cloud Model Studio; the AlibabaCloud-Official/Wan3.0
-    repository calls it open-source but holds only a LICENSE and a README, with no weights);data:closed(nothing
-    is published for Wan 3.0);code:closed(no code is published for Wan 3.0);license:Proprietary(Wan 3.0 is available
-    only under Model Studio API terms);prior-release:distributed(Wan 2.2 (and 2.1): all checkpoints downloadable
-    under Apache-2.0, with inference code only and training data described but not released)'
-  last_verified: '2026-09-26'
+  note: Alibaba publishes the weights of every Wan 2.1 and Wan 2.2 model under the Apache license, together
+    with inference code. The training data is described but not released and no training code is published,
+    which keeps Wan short of a fully open model.
+  raw: weights:open(every Wan 2.1 and 2.2 checkpoint, from the 1.3B and 5B models to the 14B and A14B mixture-of-experts
+    models, downloads from the Hub without a gate, with its umT5 text encoder and VAE);data:described(the
+    Wan 2.2 README describes its curated training images and videos; no training set is released);code:partial(inference
+    code for every task; no training code is published in the Wan repositories, and full and LoRA training
+    come from the third-party DiffSynth-Studio);license:Apache-2.0(the Wan 2.1 and 2.2 code and every Wan-AI
+    checkpoint)
+  last_verified: '2026-12-17'
   sources:
-  - url: https://help.aliyun.com/en/model-studio/wan3-video-generation-api-reference
-    shows: 'Model Studio API reference: "wan3.0-video-prime" and "wan3.0-video" as API model names, "Currently in
-      preview".'
-    accessed: '2026-09-26'
+  - url: https://huggingface.co/api/models/Wan-AI/Wan2.2-T2V-A14B?expand[]=downloads&expand[]=likes&expand[]=cardData&expand[]=gated&expand[]=lastModified&expand[]=createdAt&expand[]=siblings&expand[]=private&expand[]=disabled
+    shows: 'Hugging Face API record for Wan-AI/Wan2.2-T2V-A14B: license apache-2.0, gated false, private
+      false, disabled false; high- and low-noise expert safetensors, the umT5-xxl text encoder and the Wan2.1
+      VAE.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: cf6111402dfe11c3b5a9a33f0c7678e3c869de88c2ee29530866b95862cb8361
+    content_sha256: 06f6072b2e061786241e0e9fad187eba93bb6f60c178c61bdb4ea2c545d903b5
     establishes:
     - weights
     - license
-  - url: https://www.alibabacloud.com/blog/wan3-0-30-second-ai-video-generation-from-any-input_603452
-    shows: '"Wan3.0 is the new generation of Alibaba''s Wan video generation model family, now available on Alibaba
-      Cloud Model Studio", with per-second API pricing.'
-    accessed: '2026-09-26'
-    http_status: 200
-    content_sha256: cc24a42d0fb3390233fc15008ae7a8b951c9102577d79431a48030d11f7e07eb
-    establishes:
-    - weights
-    - data
-    - code
-  - url: https://ungh.cc/repos/AlibabaCloud-Official/Wan3.0/files/main
-    shows: 'File list of AlibabaCloud-Official/Wan3.0: LICENSE and README.md only; no weights or code.'
-    accessed: '2026-09-26'
-    http_status: 200
-    content_sha256: e6cb44a0350856802be63b889625d6127a7a9e56d6ef9704c08de13f2cde4ac8
-    establishes:
-    - weights
-    - code
-  - url: https://raw.githubusercontent.com/AlibabaCloud-Official/Wan3.0/main/README.md
-    shows: 'README: "Wan 3.0 is a state-of-the-art AI video generation model powered by Alibaba Cloud", linking
-      the hosted wan.video site and Model Studio; no download.'
-    accessed: '2026-09-26'
-    http_status: 200
-    content_sha256: 9b97703d31d99ebd885b0ad7b44ec3c784404aca48250860410c4107ab94e1fc
-    establishes:
-    - weights
   - url: https://huggingface.co/api/models?author=Wan-AI&sort=downloads&direction=-1&limit=100
-    shows: 'Hugging Face listing of the Wan-AI organization: the Wan 2.1 and 2.2 checkpoints, all public and apache-2.0;
-      no Wan 2.5, 2.6, 2.7 or 3.0 repository.'
-    accessed: '2026-09-26'
+    shows: 'Hugging Face listing of the Wan-AI account: 27 public repositories, the Wan 2.1 and 2.2 checkpoints,
+      their Diffusers builds and Wan-Dancer-14B, each tagged license:apache-2.0.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 203ac94ecc3432957dea1e31962431de7f4df2cd58b41631f6ac48639ed480d4
+    content_sha256: f8443f6b11f0ddd515186ad79e695f44dce356e7caa718db8a73b209574aba35
     establishes:
     - weights
+    - license
   - url: https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/LICENSE.txt
-    shows: 'Wan 2.2 LICENSE.txt body: "Apache License / Version 2.0, January 2004", covering the prior, still-distributed
-      release.'
-    accessed: '2026-09-26'
+    shows: 'Wan 2.2 LICENSE.txt body: "Apache License / Version 2.0, January 2004".'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
     establishes:
     - license
+  - url: https://raw.githubusercontent.com/Wan-Video/Wan2.1/main/LICENSE.txt
+    shows: 'Wan 2.1 LICENSE.txt body: "Apache License / Version 2.0, January 2004".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/README.md
+    shows: 'README: "Wan2.2 is trained on a significantly larger data, with +65.6% more images and +83.2%
+      more videos", with no dataset linked; the Todo list ticks inference code and checkpoints for each
+      task, and "DiffSynth-Studio provides comprehensive support for Wan 2.2, including ... LoRA training,
+      full training".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 40222cb3a66cc89aa1cd84589d1fa696806c93c09cf1c4383b3994139202dfa1
+    establishes:
+    - data
+    - code
 adoption:
   level: 4
   reach: 1M-10M
@@ -107,22 +96,33 @@ adoption:
     http_status: 200
     content_sha256: 203ac94ecc3432957dea1e31962431de7f4df2cd58b41631f6ac48639ed480d4
 capability:
-  score: 5
+  score: 2
   basis: benchmark
-  basis_detail: Artificial Analysis Text to Video Arena, overall board without audio; best-placed release, the API-only
-    Wan 3.0
-  value: 'Artificial Analysis Text to Video Arena, without-audio board read 2026-09-26: Wan 3.0 (the current, API-only
-    release) 1st of 86 at an Elo of 1335; the downloadable Wan 2.2 A14B 53rd at 1116.'
+  basis_detail: Artificial Analysis Text to Video Arena, without-audio board; best-placed downloadable release
+    when last listed, Wan 2.2 A14B
+  value: 'Artificial Analysis Text to Video Arena, without-audio board read 2026-09-26: the downloadable
+    Wan 2.2 A14B 53rd of 86 at an Elo of 1116, in the lower half. On the 2026-12-17 read neither AA-Video-T2V-Silent
+    v2.1 (48 entries) nor AA-Video-I2V-Silent v2.1 (51) lists a Wan 2.1 or 2.2 model.'
   confidence: medium
   relative_to: minimax-hailuo
-  relation: at
-  note: Wan 3.0 leads the video arena outright, ahead of Gemini Omni Flash and MiniMax H3, but it is a hosted model.
-    The downloadable Wan 2.2 places in the lower half of the same board.
-  last_verified: '2026-09-26'
+  relation: one_below
+  note: The downloadable Wan 2.2 placed in the lower half of the video arena when the board last listed
+    it, a step below MiniMax H3. The current boards list no Wan 2.1 or 2.2 model, and no newer comparable
+    reading has placed one.
   sources:
   - url: https://artificialanalysis.ai/video/leaderboard/text-to-video
-    shows: 'Arena FAQ: "Wan 3.0 currently leads the Artificial Analysis Text to Video Arena (without audio) with
-      an Elo score of 1335"; leaderboard entry "Wan 2.2 A14B" (rank 53, Elo 1116.1).'
+    shows: Leaderboard entry "Wan 2.2 A14B" (rank 53, Elo 1116.1) on the without-audio board of 86 models.
     accessed: '2026-09-26'
     http_status: 200
     content_sha256: 0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9
+  - url: https://artificialanalysis.ai/video/leaderboard/text-to-video
+    shows: 'Board "AA-Video-T2V-Silent v2.1", 48 entries: no "Wan 2.2" or "Wan 2.1" entry; the Wan family
+      entries are "Wan 3.0" (7th) and "Wan2.7-260612" (29th), both without open weights.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 0d3d383ec3a46fca093fc9a0bbee74b9914f5cd1914ee696e851547fc9512b47
+  - url: https://artificialanalysis.ai/video/leaderboard/image-to-video
+    shows: 'Board "AA-Video-I2V-Silent v2.1", 51 entries: no "Wan 2.2" or "Wan 2.1" entry.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: bcb55dd3cc5184705d02187787ace9c2c30f0ad6fb73ba622c6a21f979b532fc

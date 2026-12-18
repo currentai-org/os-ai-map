@@ -25,23 +25,24 @@ openness:
     card declares mit);weights:open(downloadable from Hugging Face without a gate);data:closed(the training
     corpus is neither published nor described);code:closed(inference code is published; no training or data-construction
     pipeline is)
-  last_verified: '2026-12-13'
+  last_verified: '2026-12-14'
   sources:
   - url: https://github.com/deepseek-ai/DeepSeek-OCR
-    shows: 'Repository page for deepseek-ai/DeepSeek-OCR: MIT, public and unarchived, 23,890 stars, carrying
-      inference code. Establishes the licence, the published code and the absence of a training pipeline.'
-    accessed: '2026-12-13'
+    shows: 'Repository page for deepseek-ai/DeepSeek-OCR: MIT, public and unarchived, carrying inference
+      code (vLLM and Transformers inference sections). Establishes the licence, the published code and the
+      absence of a training pipeline.'
+    accessed: '2026-12-15'
     http_status: 200
-    content_sha256: 8128940dd64804229d8bdeff8821e6885db9188923744edf64c25db0f7ab11f3
+    content_sha256: ca292e8c596e4bf9264035c3fcca25e1ba7e3ec4dc3c86c9a677d80bed0fb940
     establishes:
     - license
     - code
   - url: https://huggingface.co/api/models/deepseek-ai/DeepSeek-OCR
-    shows: 'Hugging Face model API record: license mit, 2,386,735 downloads in the trailing 30 days, weights
-      downloadable without a gate, and no dataset declared. Establishes the open weights and the absent corpus.'
-    accessed: '2026-12-13'
+    shows: 'Hugging Face model API record: license mit, "gated": false with the safetensors weights listed
+      among the files, and no dataset declared. Establishes the open weights and the absent corpus.'
+    accessed: '2026-12-15'
     http_status: 200
-    content_sha256: c82ea159b43b654d43ce61405df053afda4cd6d60947514a8ea8360290f729d8
+    content_sha256: 6b6e6abe763247ccb2ff73d4bbdd91f8772f2ae8d11a255a707ab0631c3db193
     establishes:
     - weights
     - data
@@ -78,9 +79,24 @@ capability:
     order survive that conversion, so no capability score is assigned rather than assumed from silence.
   sources:
   - url: https://huggingface.co/api/models/deepseek-ai/DeepSeek-OCR
-    shows: 'The model''s Hugging Face record: what is published, the declared licence, and - the point of citing
-      it on an abstention - no statement about what document structure the output preserves.'
-    accessed: '2026-09-16'
+    shows: 'The model''s Hugging Face record: MIT, ungated, a single safetensors shard and its inference
+      code, and - the point of citing it on an abstention - no statement about what document structure the
+      output preserves.'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: e1689a639195e7256a16c38cfc2b46e531b1c03fcd31644eeb947862604df56b
-  last_verified: '2026-09-16'
+    content_sha256: a9b7055cbb8508212b4e1eaf7881e4909f9958e1598f2308172508155b1b6fa2
+  - url: https://huggingface.co/deepseek-ai/DeepSeek-OCR/raw/main/README.md
+    shows: 'The model card titles the release "DeepSeek-OCR: Contexts Optical Compression" and gives the
+      prompt "Convert the document to markdown."; it says nothing about whether tables or reading order
+      survive.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 4f5e1d9e3b0c65c442f9c57c708e15d06ba9e277bb58db49bc9ba833f62f8f76
+  - url: https://raw.githubusercontent.com/deepseek-ai/DeepSeek-OCR/main/README.md
+    shows: The repository README lists prompts for documents ("Convert the document to markdown."), for
+      text "without layouts" ("Free OCR.") and for figures ("Parse the figure."), and states nothing about
+      table structure or reading order in the output.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: aa81ed7568df142bd56ebce0a117a5e276598bcce4b40b4e8c52642abecc19ed
+  last_verified: '2026-12-18'

@@ -290,6 +290,23 @@ its finding into the score note, where the queue cannot see it — so a stale ho
 announce itself; it just sits there, contradicted by a note nobody re-read. Before adding an
 entry, read the axis's note and its source dates. Before trusting an existing one, do the same.
 
+### A date whose evidence lapses moves into its hold
+
+Remove an active verification date when its evidence has become unverifiable or its measurement
+inventory has materially changed: a source the band rests on that now refuses every read, or a
+derived adoption date whose run read fewer of the artifacts than the record now declares. Preserve
+historical dates, evidence, and defensible bands in the corresponding holds. The axis keeps the
+band its evidence last defensibly supported
+([`capability.md`](capability.md#weighing-the-evidence-behind-a-band) for capability), and the
+hold that now covers it records the date it lost, the evidence that date rested on, and what
+would settle it. Removing the date is a person's call, made for one of those two reasons and never
+because a later measurement disagrees, which leaves an earned date where it is
+([An earned date survives a later disagreement](#how-an-adoption-date-is-earned)). A
+confirmation that was valid when earned remains part of the historical evidence even when its
+active date is removed, which is why the hold keeps it. The hold still claims only that the axis
+is unconfirmed now; the confirmation it records is the history behind that claim. A release reads
+it there (`skills/publish-release/SKILL.md`, "Dropped dates").
+
 ### An ended product is outside the window
 
 A product whose record declares `end_of_life.ended` has stopped, and its record stands as it was
@@ -691,13 +708,14 @@ abstains when its list shows no data files. A model's cut-off list with no weigh
 as no weights, which the check does not yet guard against.
 
 One kind of model record is not read against the claim at all. A product can cite, under
-`weights`, the record of a tier it does not distribute, to show that the tier ships no weights:
-voyage-embeddings cites voyage-4-large's tokenizer-and-config repository beside voyage-4-nano's
-weights. When the source's own `shows` records the absence ("no weight file", "only a LoRA
-adapter"), the record was cited for that absence. Its file list then neither disagrees with
-`weights: open` nor confirms it, so the check abstains, and byte identity or the `shows` match
-decides. Only the source's `shows` counts here, not the component's detail, and quoting a file
-name such as `adapter_model.safetensors` is not a statement that weights are absent.
+`weights`, the record of a tier it does not distribute, to show that the tier ships no weights,
+beside the record of a tier whose weights it does distribute: a tokenizer-and-config repository
+for an API-only tier, cited next to an open checkpoint. When the source's own `shows` records the
+absence ("no weight file", "only a LoRA adapter"), the record was cited for that absence. Its
+file list then neither disagrees with `weights: open` nor confirms it, so the check abstains, and
+byte identity or the `shows` match decides. Only the source's `shows` counts here, not the
+component's detail, and quoting a file name such as `adapter_model.safetensors` is not a
+statement that weights are absent.
 
 A byte-identical body does not bypass this. The fields are read on an unchanged record too,
 because a record that contradicted its claim when it was recorded still contradicts it, and
@@ -812,7 +830,16 @@ against the band the score records, and each row reaches one of two outcomes:
 * **The measured band differs.** Nothing was confirmed. The stored date stays exactly where it
   is, and the product goes on the tier-change queue naming both levels and the route, for a
   person to settle. A run that disagrees with a score never writes to that score, and a date it
-  declines to move is the normal outcome rather than a failure.
+  declines to move is the normal outcome rather than a failure. The disagreement is also kept in
+  the persistent disagreement queue, which records when it was first and last observed, so a
+  product measured every week whose band is unresolved reads apart from one nobody has looked at
+  ([adoption](adoption.md#when-a-re-read-may-re-band-and-when-it-may-not)).
+
+**An earned date survives a later disagreement.** A confirmation holds for the observation it
+rests on. When a later run measures a different band, the axis keeps the date the last matching
+run earned, and that date is never discarded because a later reading differs. The date says when
+the band was last confirmed, not when the product was last measured: a product whose measured band
+has disagreed for weeks is still being measured every week (R-2026-12-07-a).
 
 **A match is not an agreement until the run is attributable.** A current-state table cannot show
 that a collector ran: a successful collection, a failed collector whose previous table stayed
@@ -864,6 +891,45 @@ Three things that date is not.
    finding is that the recorded instrument and the applicable route disagree about what to
    measure, and that repair is not a re-banding.
 
+**A match on part of what the record sums is not an agreement.** A route sums one artifact kind:
+the PyPI route reads the PyPI packages a product declares and nothing on npm, crates.io or the
+Hub. A record whose figure sums PyPI and npm can match the PyPI route's band while the route read
+only part of it, and because a sum only grows as channels are added, the fuller figure may sit a
+band higher: ezkl's PyPI figure alone is level 1, and with its npm package it is level 2. That is
+a precise count from a partial channel, which is undercoverage (R-2026-10-16-a). So a band match
+dates the axis only when the route sums every primary download channel the record sums.
+Otherwise the run declines it, names the route and each channel it does not sum, and leaves the
+stored date where it is. The one exception is the top of the route's ladder: a match there means
+the route's own channel already reaches the highest band, and adding channels can only raise a
+sum, so the run dates it.
+
+Which channels a record sums is read from structured data, never from its note, and it takes two
+facts:
+
+* **The record read the channel's figure.** Its adoption `sources` cite that artifact's
+  download-count endpoint: pypistats or pepy, the npm downloads API, the crates.io API, a Hugging
+  Face model or dataset record or listing, or the Docker Hub repository API. A registry's project
+  or metadata page is cited for identity at least as often, and is not read as a channel.
+* **The product declares the artifact as a shipping channel**, without `not_primary_channel`. A
+  cited package the product does not declare is invisible to every route, and the corpus cites
+  such packages mostly to say they were left out.
+
+Declarations alone would be the wrong half to read: a model can declare its training corpus, and
+a package that fetches its checkpoints can declare the Hub repository beside it, and a record that
+bands on the one channel it cites is not short. A channel of the route's own kind counts as summed
+when the snapshot observed it. A channel of another kind never does, and one the snapshot holds no
+observation of is named as such, because missing evidence goes to a person rather than being read
+as an empty channel. The check only declines. It writes no date, moves no level and releases no
+hold.
+
+A record that cites a declared channel only to say the channel is not in its figure is declined
+too, since a structured reading cannot tell that from a sum. That is a question for a curation
+pass rather than a defect in the check: a channel the product ships through belongs in the sum
+(R-2026-10-16-a), and the structured way to say a declared artifact is not one is
+`not_primary_channel` (`adoption.md`, "Saying so on the artifact"). `build/adoption_freshness.py`
+holds the endpoint table, and every declined match is listed with its reason in the weekly run's
+summary and in its re-dating PR.
+
 **A snapshot id has to resolve to a date.** The observation snapshot is content-addressed: the
 id is a hash of the observations themselves and carries no calendar information at all, so a
 score file recording one would be unauditable on its own. `sources/snapshots/observation_snapshots.yaml`
@@ -887,7 +953,8 @@ not be dated because no scheduled run served it. Such a hold records
 `settled_by: scheduled_reconciliation`. When a scheduled, bound read then measures the recorded
 band, the run writes the date and removes that hold in the same change, so the re-dating PR
 carries both. A hold without the marker is never released by a machine, whatever the run
-measures.
+measures. The marker belongs only on an axis a run can date: one whose record sums a channel its
+route never sums takes the read-based path below, and its hold carries no marker.
 
 **Who writes it.** `build/adoption_freshness.py`, and nothing else. `build/reverify.py` refuses
 adoption at the flag, in the planner and in the writer, so a machine cannot re-date the axis by
@@ -897,15 +964,23 @@ different grounds is the state this avoids.
 **A person does not write it either, wherever a route measures the band.** `build/check_verification.py`
 refuses an `adoption.last_verified` without `derived_from` when the product's applicable route is
 one the reconciliation measures (an artifact route: PyPI, npm, Hugging Face, GitHub and the
-rest) on the instrument the score records. A fresh citation does not rescue it, because the fresh-source floor is exactly the
-`sources[].accessed` dating this section rules out. A curator who re-reads such a band sets the
-level and holds the axis with `settled_by: scheduled_reconciliation`, which the first scheduled
-run that measures the same level releases. Three kinds of axis keep the read-based path, because no
-scheduled run can date them: a deliberate null (a searched absence, below), the hand-authored
-instruments, `reported_traction` and `active_users`, and an axis whose route measures another
-instrument, which is a route disagreement to repair rather than a band to re-measure. The axes hand-dated before the
-check are grandfathered by slug and date in `sources/allowlists/hand_dated_adoption.txt`, a
-draining list that `build/adoption_freshness.py` trims in the change that dates each one.
+rest) on the instrument the score records, and can sum everything the record sums. A fresh
+citation does not rescue it, because the fresh-source floor is exactly the `sources[].accessed`
+dating this section rules out. A curator who re-reads such a band sets the level and holds the
+axis with `settled_by: scheduled_reconciliation`, which the first scheduled run that measures the
+same level releases.
+
+Four kinds of axis keep the read-based path, because no scheduled run can be relied on to date
+them: a deliberate null (a searched absence, below), the hand-authored instruments,
+`reported_traction` and `active_users`, an axis whose route measures another instrument, which is
+a route disagreement to repair rather than a band to re-measure, and an axis whose record sums a
+download channel of another kind than its route's, at any band
+([the partial-channel match](#how-an-adoption-date-is-earned) above), whose hold carries no
+`settled_by`. At the top band a run still dates that last kind when its route measures the top
+band, but the check has no observation to tell that from a route channel that alone sits a band
+lower, so it accepts either date. The axes hand-dated before the check are grandfathered by slug
+and date in `sources/allowlists/hand_dated_adoption.txt`, a draining list that
+`build/adoption_freshness.py` trims in the change that dates each one.
 
 ### Catching fabrication rather than just inconsistency
 

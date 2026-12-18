@@ -16,12 +16,12 @@ openness:
   note: It is a commercial managed service with no published implementation, and it cannot be self-hosted.
     There is no source at all to weigh here.
   raw: license:Proprietary;service:proprietary(Adobe commercial API);source:closed(no implementation is published)
-  last_verified: '2026-12-09'
+  last_verified: '2026-12-15'
   sources:
   - url: https://developer.adobe.com/document-services/docs/overview/pdf-extract-api/
     shows: Adobe's PDF Extract API documentation, describing extraction of text, tables and figures from PDFs
       into structured JSON with reading order and styling. Establishes a commercial API with no published implementation.
-    accessed: '2026-12-09'
+    accessed: '2026-12-15'
     http_status: 200
     content_sha256: e3a10a3ed8a648508c1a256ef8f754225cf7da0ef7469f88c9cf8fd8d4a8ccbd
     establishes:
@@ -35,30 +35,31 @@ adoption:
   note: No usage figure is published for this service specifically, and it publishes no countable artifact
     - no package, repository or registry entry - so no level is assigned rather than one being inferred from
     the vendor's platform as a whole.
-  last_verified: '2026-09-16'
+  last_verified: '2026-12-18'
   sources:
   - url: https://developer.adobe.com/document-services/docs/overview/pdf-extract-api/
     shows: The product page, read for a usage disclosure; it publishes none specific to this service.
-    accessed: '2026-09-16'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: f70b2418d9cc07672c50f5d8cd28cc9ce57a4d5fd051451a6bd3807ca497ea32
+    content_sha256: e3a10a3ed8a648508c1a256ef8f754225cf7da0ef7469f88c9cf8fd8d4a8ccbd
 capability:
   score: 4
   basis: feature_matrix
-  value: PDF text, tables and figures to structured JSON with reading order and styling, using Adobe's own
-    PDF engine rather than page OCR; figures and tables returned as separate renditions
+  value: PDF text, tables and figures to structured JSON or Markdown with reading order and styling, using
+    Adobe's own PDF engine rather than page OCR; figures and tables returned as separate renditions
   confidence: medium
   relative_to: chandra
   relation: at
   note: Adobe PDF Extract reads a PDF's own object model rather than treating it as an image, extracting
-    tables, figures and reading order as structured JSON, matching Chandra's capability. It does not let
-    a customer define custom entity types to extract, which is what a dedicated document processor would
+    tables, figures and reading order as structured JSON or Markdown, matching Chandra's capability. It
+    does not let a customer define the fields to extract, which is what a dedicated document processor would
     add.
-  last_verified: '2026-09-16'
+  last_verified: '2026-12-18'
   sources:
   - url: https://developer.adobe.com/document-services/docs/overview/pdf-extract-api/
-    shows: Adobe's PDF Extract API documentation, describing extraction of text, tables and figures from PDFs
-      into structured JSON with reading order and styling. Establishes a commercial API with no published implementation.
-    accessed: '2026-09-16'
+    shows: 'Adobe''s PDF Extract API documentation: "Structured JSON output" and "Markdown output" that
+      "extract text, complex tables, and figures", with the JSON capturing "the natural reading order of
+      the various extracted elements"; a commercial API with no published implementation.'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: f70b2418d9cc07672c50f5d8cd28cc9ce57a4d5fd051451a6bd3807ca497ea32
+    content_sha256: e3a10a3ed8a648508c1a256ef8f754225cf7da0ef7469f88c9cf8fd8d4a8ccbd

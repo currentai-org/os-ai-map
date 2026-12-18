@@ -255,12 +255,53 @@ def session_blocked(url: str, response) -> bool:
     return any(marker in head for marker in SESSION_BLOCK_MARKERS)
 
 
-def _headers(url: str, auth: bool = True) -> dict[str, str]:
-    """`User-Agent` always; `Authorization` added only for GitHub hosts, only when
-    `GITHUB_TOKEN` is set, and only when `auth` is true. See the note above USER_AGENT for why
-    this is scoped so narrowly, and AUTH_REJECTED for when `auth` is turned off.
+# Wikimedia's robot policy (https://w.wiki/4wJS) asks automated clients to name themselves and
+# give a contact, and its edge treats a browser-looking User-Agent on automated traffic as
+# suspect. Measured 2026-12-18: USER_AGENT drew `429 We suspect this request is automated` on
+# www.mediawiki.org and en.wikipedia.org, intermittently from a container and on the first
+# request from a fresh GitHub Actions runner, while WIKIMEDIA_USER_AGENT got 200 on the same URL
+# moments later. Of the 25 Wikimedia URLs the corpus then cited, all 25 reproduced their
+# recorded digest or returned bytes identical to USER_AGENT's on the same day, so the switch
+# moved no recorded digest; it stops a live page reading as TRANSIENT on every pass.
+# Scoped to these hosts for the same reason `Authorization` is scoped to GitHub's: a corpus-wide
+# change would re-digest pages that are fetchable today.
+WIKIMEDIA_USER_AGENT = "os-ai-map-verification/1.0 (https://github.com/currentai-org/os-ai-map)"
+WIKIMEDIA_DOMAINS = (
+    "wikipedia.org", "wikimedia.org", "mediawiki.org", "wikidata.org", "wiktionary.org",
+    "wikisource.org", "wikibooks.org", "wikinews.org", "wikiquote.org", "wikiversity.org",
+    "wikivoyage.org", "wikifunctions.org", "w.wiki",
+)
+
+
+def user_agent(url: str) -> str:
+    """WIKIMEDIA_USER_AGENT for a Wikimedia host, USER_AGENT for everything else.
+
+    The host has to be the one requests will connect to, checked the way `token_host` checks
+    it: an authority carrying user-info or a backslash, or one `urlparse` and urllib3 read
+    differently (`https://evil.example\\@wikipedia.org/x` connects to evil.example), keeps
+    USER_AGENT. Redirects keep the header chosen for the URL as given, in both the writer and
+    the gate; no Wikimedia URL the corpus cites redirected when this was introduced.
     """
-    headers = {"User-Agent": USER_AGENT}
+    try:
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower().rstrip(".")
+        sent_to = (parse_url(url).host or "").lower().rstrip(".")
+    except (ValueError, LocationParseError):
+        return USER_AGENT
+    if "@" in parsed.netloc or "\\" in parsed.netloc or sent_to != host:
+        return USER_AGENT
+    if any(host == d or host.endswith("." + d) for d in WIKIMEDIA_DOMAINS):
+        return WIKIMEDIA_USER_AGENT
+    return USER_AGENT
+
+
+def _headers(url: str, auth: bool = True) -> dict[str, str]:
+    """`User-Agent` always (see `user_agent` for the one host family that gets a different one);
+    `Authorization` added only for GitHub hosts, only when `GITHUB_TOKEN` is set, and only when
+    `auth` is true. See the note above USER_AGENT for why this is scoped so narrowly, and
+    AUTH_REJECTED for when `auth` is turned off.
+    """
+    headers = {"User-Agent": user_agent(url)}
     token = os.environ.get("GITHUB_TOKEN")
     if auth and token and token_host(url):
         headers["Authorization"] = f"Bearer {token}"
