@@ -1,0 +1,125 @@
+product: voyage-nano
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: voyage-4-nano ships model.safetensors on the Hub, ungated and public, with official F16
+        and Q8_0 GGUF builds in a second repository
+    data:
+      value: closed
+      detail: training corpus not released or described
+    code:
+      value: closed
+      detail: no training pipeline; the repository ships a modeling file for inference only
+    license:
+    - name: Apache-2.0
+      detail: governs the checkpoint and both GGUF builds; the NOTICE file records the Qwen3 base it was
+        trained from as Apache-2.0 too
+  raw: weights:open(voyage-4-nano ships model.safetensors on the Hub, ungated and public, with official
+    F16 and Q8_0 GGUF builds in a second repository);data:closed(training corpus not released or described);code:closed(no
+    training pipeline; the repository ships a modeling file for inference only);license:Apache-2.0(governs
+    the checkpoint and both GGUF builds; the NOTICE file records the Qwen3 base it was trained from as
+    Apache-2.0 too)
+  confidence: high
+  note: The voyage-4-nano weights download from Hugging Face under Apache-2.0, with no gate, and the official
+    GGUF builds carry the same license. Voyage describes neither the training data nor the training code.
+    The Qwen3 model it was trained from is also Apache-2.0, so nothing upstream narrows the terms.
+  last_verified: '2026-12-17'
+  sources:
+  - url: https://huggingface.co/api/models/MongoDB/voyage-4-nano
+    shows: The voyage-4-nano Hub record, under the MongoDB organization the voyageai path redirects to,
+      shows "gated":false, "private":false, "license:apache-2.0", and model.safetensors, modeling_qwen3_bidirectional.py
+      and LICENSE.txt in the file list.
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: bd4a7c86aa4e45898b11864b76ec38eb253d74eaac60091c4c0f4b69d42f35c7
+    establishes:
+    - weights
+    - code
+    - license
+  - url: https://huggingface.co/api/models/MongoDB/voyage-4-nano-GGUF
+    shows: The GGUF repository record shows "gated":false, "license:apache-2.0", "base_model:quantized:voyageai/voyage-4-nano",
+      and voyage-4-nano-F16.gguf and voyage-4-nano-Q8_0.gguf in the file list.
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: cff8ce5f16909254555d2807c602a807992cc0c6ae4c87ec042448858417d02b
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/MongoDB/voyage-4-nano/raw/main/NOTICE.txt
+    shows: The NOTICE file names Qwen 3 as the original work, "Originally licensed under the Apache License,
+      Version 2.0.", and says "The modifications and additional training for the embedding functionality
+      were performed by MongoDB, Inc."
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: f30cf8ced2476cbd4ddea495156f33deaf1c2245c5bed0ea46dab895c3aa59d5
+    establishes:
+    - license
+  - url: https://blog.voyageai.com/2026/01/15/voyage-4/
+    shows: The Voyage 4 announcement calls voyage-4-nano an "open-weight model, freely available on" Hugging
+      Face "under the Apache 2.0 license"; it describes no training corpus or training pipeline for any
+      of the four models.
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 84489b6480ecd0e4269fc59f36aea16a34299fbde1a109b5ee9618a2bac99f76
+    establishes:
+    - weights
+    - data
+    - code
+    - license
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: high
+  note: Hugging Face downloads summed across the voyage-4-nano checkpoint and its official GGUF builds,
+    nearly all of them for the checkpoint.
+  sources:
+  - url: https://huggingface.co/api/models/MongoDB/voyage-4-nano
+    shows: '"downloads":233008 for MongoDB/voyage-4-nano, the trailing 30-day count the Hub API reports.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: bd4a7c86aa4e45898b11864b76ec38eb253d74eaac60091c4c0f4b69d42f35c7
+  - url: https://huggingface.co/api/models/MongoDB/voyage-4-nano-GGUF
+    shows: '"downloads":2011 for MongoDB/voyage-4-nano-GGUF, the trailing 30-day count the Hub API reports.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: cff8ce5f16909254555d2807c602a807992cc0c6ae4c87ec042448858417d02b
+capability:
+  score: null
+  status: unresolved
+  unresolved_reason: no_comparable_evidence
+  basis: benchmark
+  basis_detail: RTEB, the Retrieval Embedding Benchmark, and MTEB retrieval results
+  value: 'Unresolved: no comparable retrieval measurement of voyage-4-nano against models outside Voyage''s
+    own line.'
+  confidence: low
+  note: No public result sets voyage-4-nano beside other publishers' models. Voyage's RTEB comparison
+    covers only its three hosted models, and its own spreadsheet sets the nano against Voyage models alone,
+    slightly below voyage-4-lite. The MTEB results repository holds a partial run that shares almost no
+    tasks with its peers. The map shows no capability score for now; the hosted flagship's results are
+    not this model's.
+  sources:
+  - url: https://blog.voyageai.com/2026/01/15/voyage-4/
+    shows: The evaluation uses "all 29 datasets in the comprehensive" RTEB and evaluates voyage-4-large,
+      voyage-4 and voyage-4-lite "alongside Gemini Embedding 001, Cohere Embed v4, and OpenAI v3 Large";
+      voyage-4-nano appears only in the asymmetric charts, retrieving documents embedded with voyage-4-large.
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 84489b6480ecd0e4269fc59f36aea16a34299fbde1a109b5ee9618a2bac99f76
+  - url: https://docs.google.com/spreadsheets/d/1d-06Fh_LqAGBEEIbHN95OxccXcMWYq5uJ0e9LFKaPI8/export?format=csv
+    shows: 'Voyage''s evaluation spreadsheet, linked from the model card, averages NDCG@10 over its own
+      medical, code, web, finance, tech, long-context, conversation and law datasets: voyage-4-nano 76.41%,
+      voyage-3.5-lite 75.15%, voyage-4-lite 77.19%, voyage-4 79.60%. It lists no model from another publisher.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 2b64717ea4a318025623f56cb391405c399e83fdaa0b519d8207621fdadccf3c
+  - url: https://api.github.com/repos/embeddings-benchmark/results/contents/results/mongodb__voyage-4-nano/29e841f72aa70c2802a92aff8c6eeb23229591b0
+    shows: The MTEB results repository holds one run for mongodb/voyage-4-nano, with 28 task files such
+      as "MIRACLRetrieval.json", "XNLI.json" and "WongnaiReviewsClassification.json"; none of the RTEB
+      tasks in the voyage-4-large run, such as AILACasedocs or FinanceBenchRetrieval, is among them.
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: c6b464e9be507f13b4c51501f6661396a49806553f71d9724899e446c82f2412

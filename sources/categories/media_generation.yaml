@@ -2,11 +2,12 @@ name: media_generation
 display_name: Image, video, 3D & music generation
 description: Models that synthesize images, video, 3D assets, or music and sound effects from a prompt
   or condition, and the apps, engines and libraries built specifically to run, compose or serve them.
-strapline: 'Open weights reach the frontier in some media and not in others. On the public arenas an open model
-  sits among the three best for video (MiniMax H3) and for 3D (TRELLIS), while closed services hold the top
-  places for images and music. The licenses are the sharp edge: nineteen of the thirty-seven models ship under
-  community, research or non-commercial terms the shared license scale does not yet name, or bundle components
-  that do, three of them excluded from the EU entirely, and four open lines - Wan, Qwen-Image, Hunyuan3D and
+strapline: 'Open weights reach the frontier in 3D and trail it in the other media. On the public arenas an open
+  model sits among the three best for 3D (TRELLIS), while closed services hold the top places for images, video
+  and music. The licenses are the sharp edge: only seven of the thirty-three downloadable models ship
+  wholly under OSI licenses, and the rest use community, research or non-commercial terms the shared license
+  scale does not yet name, or bundle components that do, the Tencent and MiniMax releases among them excluded
+  from the EU entirely, and four open lines - Wan, Qwen-Image, Hunyuan3D and
   SkyReels - now keep their strongest release hosted-only. The software that runs these models is open source
   throughout.'
 weights:
@@ -23,53 +24,107 @@ scoring_recipe:
     \ here ship under custom community licenses. None is added to a shared tier from this category: each goes to\
     \ the one maintainer license-rulings issue, and the product carrying it sits in `deferred:` with a hand-assigned\
     \ score until that ruling lands. None does now.\n\nCLOSED FRONTIER ON AN OPEN LINE (the #720 ruling, 2026-09-27). The current\
-    \ release governs openness, as identity.md says; the API-only exclusion works across SKUs within a release,\
-    \ never across releases. wan (Wan 3.0 current and API-only; Wan 2.2 distributed, Apache-2.0), qwen-image (Qwen-Image\
-    \ 3.0 current and API-only; Qwen-Image-2.1 distributed, Qwen Research License) and hunyuan-3d (Hunyuan3D 3.0\
-    \ current and API-only; Hunyuan3D 2.1 distributed, Tencent Hunyuan 3D Community License) record the current\
-    \ release in `components` and `governing_release`, the prior distributed release under `components.context`\
-    \ and in their sources. They were held with `openness.score` null until #753 ruled that each is scored on its\
-    \ current release as the ladder computes it, 1/closed, with the older open release kept in context and named in\
-    \ the note. The open line trailing its vendor's closed frontier is a separate availability attribute, designed\
+    \ release governs openness only inside its own product boundary, as identity.md says; the API-only exclusion\
+    \ works across SKUs within a release,\
+    \ never across releases. qwen-image (Qwen-Image 3.0 current and API-only; Qwen-Image-2.1 distributed, Qwen\
+    \ Research License) records the current release in `components` and `governing_release`, the prior distributed\
+    \ release under `components.context` and in its sources. It, wan and hunyuan-3d were held with `openness.score`\
+    \ null until #753 ruled that each is scored on its current release as the ladder computes it, 1/closed, with\
+    \ the older open release kept in context and named in the note. On 2026-12-17 the maintainer split wan and\
+    \ hunyuan-3d, each into a downloadable product that keeps the slug and a hosted one (wan-hosted, tencent-hy-3d),\
+    \ because their hosted and downloadable releases differ in release identity, access terms and capability\
+    \ evidence: wan is now scored on Wan 2.2 (Apache-2.0) and hunyuan-3d on Hunyuan3D 2.1 (Tencent Hunyuan 3D\
+    \ Community License), and each hosted release governs only its hosted product. The open line trailing its vendor's closed frontier is a separate availability attribute, designed\
     \ under #727. Stage and gaps bucket on class, so scoring them moved neither. Tiers inside one release\
-    \ are unaffected: FLUX.2 [pro]/[flex]/[max] and Stable Audio 3 Large are API-only SKUs of a release whose other\
-    \ SKUs are distributed, so the most restrictive DISTRIBUTED SKU still governs flux and stable-audio.\n\nCAPABILITY,\
+    \ are unaffected: Stable Audio 3 Large is an API-only SKU of a release whose other SKUs are distributed, so\
+    \ the most restrictive DISTRIBUTED SKU still governs stable-audio. flux's openness is governed by FLUX 3 Image\
+    \ Klein, the downloadable artifact its capability is read on, beside the API-only FLUX 3 Image; the earlier\
+    \ FLUX.1 and FLUX.2 weights and their licenses are recorded as context.\n\nCAPABILITY,\
     \ MODELS: ONE READING, WITHIN A MODALITY. No single quantity orders image, video, 3D and audio together: the\
     \ public arenas are separate per modality and an Elo in one is not commensurable with an Elo in another. Each\
-    \ model is read on its modality's board by the strongest publicly obtainable SKU inside the product boundary\
-    \ its openness reads, taking the best of that boundary's releases, since capability combines as the max across\
-    \ a tier's releases (score.schema.json, `governing_release`). No model is placed on a release outside that\
-    \ boundary, or on one the public cannot obtain. An API-only SKU of a release whose other SKUs are distributed\
-    \ is outside that boundary for capability as it is for openness: FLUX.2 [pro], [flex] and [max], FLUX 3 Image\
-    \ beside the downloadable FLUX 3 Image Klein, and Stable Audio 3 Large. flux is scored on its downloadable\
-    \ weights only, so the API-only FLUX 3.1 Image is outside it as well. A closed current release that governs a\
-    \ product's openness, as Qwen-Image 3.0 governs qwen-image's, is inside the boundary and is read beside the\
-    \ downloadable releases the product declares, and a closed product is read on the models it serves. This\
-    \ follows the maintainer's ruling of 2026-12-15 on #1229 and its extension to the whole category on\
-    \ 2026-12-16; until then each model was read by its best-placed SKU across all of its releases, closed ones\
-    \ included. Boards: image on the Artificial Analysis Text to Image Arena overall board (163 entries when first\
-    \ read, 112 as served 2026-11-12, and 87 as AA-Image-T2I v2.1 on 2026-12-15); video on the Artificial Analysis\
-    \ Text to Video Arena without-audio board (86 entries, the wider of its two boards); music on\
-    \ AA-Music-Instrumental v1.1 (19 entries); 3D on the 3D Arena image-to-3D render board (24 entries), the only\
+    \ model's product boundary is settled first, and its capability, openness and adoption all read inside it.\
+    \ Capability is read on its modality's board by the strongest publicly obtainable SKU inside that boundary,\
+    \ taking the best of its releases, since capability combines as the max across a tier's releases\
+    \ (score.schema.json, `governing_release`). No model is placed on a release outside that boundary, or on one\
+    \ the public cannot obtain. An API-only SKU of a release whose other SKUs are distributed is outside that\
+    \ boundary for capability as it is for openness: FLUX.2 [pro], [flex] and [max], FLUX 3 Image beside the\
+    \ downloadable FLUX 3 Image Klein, and Stable Audio 3 Large. flux's boundary is its downloadable weights\
+    \ only, so the API-only FLUX 3.1 Image is outside it as well. qwen-image and skyreels are each assessed as one\
+    \ product whose boundary includes its hosted-only current release, which governs openness there:\
+    \ capability reads it where its board ranks it (Qwen-Image-3.0-Pro, SkyReels V4), and adoption\
+    \ counts the line's downloadable releases, the only channel that publishes a count, as a lower bound. wan and\
+    \ hunyuan-3d are their vendors' downloadable lines only, read on Wan 2.2 and Hunyuan3D 2; their hosted\
+    \ releases are the separate products wan-hosted, read on Wan 3.0, and tencent-hy-3d, whose Hunyuan3D 3.0 and\
+    \ 3.1 no 3D board ranks, so its capability is held as unresolved. Neither hosted product counts the\
+    \ downloadable line's downloads. A closed product is read on the models it serves. This follows\
+    \ the maintainer's rulings of 2026-12-15 on #1229, of 2026-12-16 extending it to the whole category, and of\
+    \ 2026-12-17 on product boundaries; until 2026-12-15 each model was read by its best-placed SKU across all of\
+    \ its releases, closed ones included. Boards: image on the Artificial Analysis Text to Image Arena overall board (163 entries when first\
+    \ read, 112 as served 2026-11-12, 87 as AA-Image-T2I v2.1 on 2026-12-15, and 86 on 2026-12-17); video on the\
+    \ Artificial Analysis Text to Video Arena without-audio board (86 entries when first read and 48 as\
+    \ AA-Video-T2V-Silent v2.1 on 2026-12-17, still the wider of its two boards); music on\
+    \ AA-Music-Instrumental v1.1 (19 entries, 20 on 2026-12-17); 3D on the 3D Arena image-to-3D render board (24\
+    \ entries, 25 on 2026-12-17), the only\
     \ live 3D arena, vote-driven and undated, which the seed feared would be too thin and which instead lists\
     \ every 3D product promoted here but one. All read 2026-09-26; the second tranche's five models re-read the\
     \ same boards on 2026-09-27. Later re-reads are dated on each record, and a model is placed on the board as\
-    \ its own record cites it; the image and music boards have been re-read since, for some models and not yet for\
-    \ all.\n  5  inside the overall top three of its modality's board,\
+    \ its own record cites it; every model has been re-read on its board between 2026-12-15 and 2026-12-17.\n  5  inside the overall top three of its modality's board,\
     \ closed models included.\n  4  not top three, but the highest-placed open-weights entry on the board, or a\
     \ closed entry placed above every open-weights entry.\n  3  in the upper half of the board overall.\n  2  on\
-    \ the board, in its lower half.\n  1  released, with no entry on its modality's board (portrait animation and\
-    \ lip-sync, song generation with vocals, video-to-audio sound effects, video models the video boards do not\
-    \ list, and a 3D model ranked only on the topology board).\nAnchors: gpt-image (image), minimax-hailuo (video),\
-    \ suno (music) and trellis (3D) are the roots at 5; every other model records `relative_to` a peer in its own\
-    \ modality. Distribution over 29 models: 6 at 5, 3 at 4, 7 at 3, 6 at 2, 7 at 1; the widest rungs are 3 and\
-    \ 1, at 7 of 29 (24%) each, under the one-third review trigger. The second tranche (2026-09-27) added triposr\
+    \ the board, in its lower half.\n  1  Comparable evidence establishes capability below the category's band-2\
+    \ threshold. Absence from a designated leaderboard is insufficient on its own.\nLeaderboard inclusion or exclusion is not itself a measure of capability, so a model's absence\
+    \ from its board places it on no rung. Use current, comparable evidence wherever available. Where a\
+    \ previously verified model loses its measurement source, preserve its last confirmed band and historical\
+    \ evidence and hold the axis (docs/reference/capability.md, \"Weighing the evidence behind a band\"). For\
+    \ models never evaluated on the designated leaderboard, assess other admissible evidence, such as a\
+    \ published comparison against models the board ranks, and record unresolved capability, a hold in\
+    \ sources/verification_queue.yaml naming what is missing, where evidence remains insufficient. The\
+    \ thresholds above are not changed to improve the distribution.\nAnchors: gpt-image (image), minimax-hailuo (video),\
+    \ suno (music) and trellis (3D) are the roots; three sit at 5 and minimax-hailuo at 3, since the 2026-12-17\
+    \ read put MiniMax H3 11th of 48 on the without-audio board. Every other banded model records `relative_to` a peer\
+    \ in its own modality; wan-hosted sits one above minimax-hailuo, since the 2026-12-17 read put Wan 3.0 7th of 48,\
+    \ above every open-weights entry. Distribution over 45 models after the 2026-12-17 read: 4 at 5, 3 at 4, 8\
+    \ at 3, 19 at 2, none at 1 and 11 unresolved (tencent-hy-3d and the ten below), once the rung-1 reassessment below moved three to 2\
+    \ and the split of wan and hunyuan-3d added wan-hosted at 4 and moved wan to 2. The calibration review the\
+    \ maintainer\
+    \ called for on #1229 on 2026-12-16 opened when rung 1 held 18 of 43 after the 2026-12-15 image read, and it\
+    \ moved no threshold. It found that the boards had dropped seven models that sat in their lower half when\
+    \ last listed: stable-diffusion and midjourney (among 163 on 2026-09-26), hunyuan-image, glm-image and\
+    \ omnigen (among 112 on 2026-11-12), and hunyuan-video and mochi (among 86 on 2026-09-26). The boards do not\
+    \ say why a model leaves, and they still list FLUX.1 [dev] and [schnell], released in 2024, so a dropped\
+    \ model is not one a current read places behind. Those seven keep their last confirmed placement, 2, and\
+    \ their axes are held in sources/verification_queue.yaml with that confirmation until a current comparable\
+    \ read settles them; rung 1 is not applied to them. Rung 1 held 13 of 43 under its earlier wording, no entry\
+    \ on the board, which records missing evidence rather than capability, and all thirteen were reassessed on\
+    \ 2026-12-17 on their other admissible evidence. Three are placed at 2 on comparable evidence: sana, whose\
+    \ authors' results on shared public test sets put SANA-1.5 level with or above FLUX.1 [dev] and [schnell],\
+    \ 85th and 86th of 86 on the image board; yue, which scores above MiniMax Music 3 and 2.6, 12th and 14th of 20\
+    \ on the instrumental board, on WildSongBench in its authors' run and in an independent re-run, though only\
+    \ the authors' run puts it above Suno v6; and triposg, which the 3D Arena ranks only on its topology board,\
+    \ above every model the render board places in its lower half. None is placed higher, because the evidence for\
+    \ an upper-half place is not consistent. The other ten are published as unresolved, not at 1, and their\
+    \ holds in sources/verification_queue.yaml keep the 1 each last recorded and name what is missing: four do a job no board ranks and no\
+    \ published comparison relates them to a ranked model (liveportrait, latentsync, mmaudio, hunyuanvideo-foley);\
+    \ three video models are compared only with models no board ranks today (open-sora, stable-video-diffusion,\
+    \ cogvideo); pixart's comparison against FLUX.1 [dev] and [schnell] conflicts across measures; and ace-step\
+    \ and diffrhythm are compared with MiniMax Music on the same song benchmark, mixed for ace-step and below it\
+    \ for diffrhythm, without reaching the board's lowest entries. No model stands on rung 1 by a placement under\
+    \ its current wording. Rung 2 is the widest, at 19 of 34 banded models (56%), over the trigger, with its wording as written\
+    \ above. The products genuinely share it: sixteen sat in the lower half of their board on the read that placed\
+    \ them, eight on the 2026-12-15 to 2026-12-17 boards (z-image, hidream, veo, ltx, triposr, stable-fast-3d,\
+    \ stable-audio, musicgen) and eight held ones when last listed, the seven above and wan, whose Wan 2.2 sat 53rd of 86 on 2026-09-26, and comparable evidence places the three\
+    \ reassessed models among lower-half entries without consistently reaching the upper half.\
+    \ The second tranche (2026-09-27) added triposr\
     \ at 2 (20th of 24 on the 3D render board) and four models at 1: open-sora and stable-video-diffusion, which\
     \ neither video board lists, latentsync, a lip-sync model beside liveportrait, and mmaudio, a video-to-audio\
     \ model the music board does not rank. Two readings to know: Midjourney was read on V7 while its V8 models had\
-    \ no arena entry, and with neither on the image board as served 2026-12-15 it reads at 1; and a board position\
+    \ no arena entry, and with neither on the image board since 2026-12-15 it is held at that V7 placement;\
+    \ and a board position\
     \ is a snapshot of a vote-driven ranking, which the next refresh re-reads\
-    \ rather than trusts.\n\nCAPABILITY, SOFTWARE: the breadth of what it can drive, as capabilities it has or has\
+    \ rather than trusts. On the video board the leading open-weights entry is Hyperflow H3, a third-party\
+    \ model derived from MiniMax H3 and not on the map; the rung 4 wording counts it, so MiniMax H3 is not the\
+    \ highest-placed open-weights entry, and MiniMax H3 Max, credited to Fal with no open-weights link, is\
+    \ outside minimax-hailuo's boundary.\n\nCAPABILITY, SOFTWARE: the breadth of what it can drive, as capabilities it has or has\
     \ not.\n  5  runs image, video, audio and 3D generation models and composes them in one workflow graph.\n  4\
     \  runs three of those modalities.\n  3  runs two modalities (in practice image and video).\n  2  runs several\
     \ model families within one modality.\n  1  runs one model family.\nRoot comfyui (5). Distribution over 7: 1\
@@ -100,6 +155,7 @@ products:
 - skyreels
 - ltx
 - wan
+- wan-hosted
 - hunyuan-video
 - mochi
 - open-sora
@@ -110,6 +166,7 @@ products:
 - trellis
 - meshy
 - hunyuan-3d
+- tencent-hy-3d
 - instantmesh
 - sam-3d
 - triposg
@@ -184,11 +241,16 @@ comments: 'Created preliminary 2026-09-26 under #603. Seed roster in sources/reg
   generation now ship their newest release closed while older generations stay downloadable: Wan 2.5 to 3.0 are
   API-only, Hunyuan3D 2.5 to 3.x are API-only, and Qwen-Image 3.0 is closed while Qwen-Image-2.1 moved to a non-commercial
   research license. The proposal that the newest DISTRIBUTED release should govern openness was rejected. The current
-  release governs, as identity.md says. The API-only exclusion works across SKUs within a release, never across
+  release governs inside a product''s own boundary, as identity.md says. The API-only exclusion works across SKUs within a release, never across
   releases. Scoring the older release would present the line as an open alternative and hide the gap this category
   exists to show, that the open line is a generation behind its vendor''s closed frontier. These products keep evidence
   for both releases. #753 lifted their deferral: each is scored 1/closed on its current release, the older open release
   stays under components.context and in the note, and a separate availability attribute is designed under #727.
+  On 2026-12-17 wan and hunyuan-3d were each split into a downloadable product, which keeps the slug, and a hosted
+  one, wan-hosted and tencent-hy-3d, because their offerings differ in release identity, access terms and capability
+  evidence. A closed current release now governs only its own boundary: the hosted products are scored on it, the
+  downloadable ones on their own current release, and of the three only qwen-image, still one product, is scored on
+  a hosted current release.
 
 
   PROMOTED 2026-09-27 (first tranche of 30, from live fetches on 2026-09-26/27; research trail on the branch claude/research-media_generation
@@ -227,4 +289,5 @@ comments: 'Created preliminary 2026-09-26 under #603. Seed roster in sources/reg
   which is API and enterprise self-hosting only, Hailuo 02/2.3; FLUX 3 Video is hosted and FLUX 3 Action is a world-action
   model outside this category) are named in their product''s comments. Within a release they are simply API-only
   SKUs; across releases (Wan, Qwen-Image, Hunyuan3D) they are the current release, and those three products are
-  scored 1/closed on it under the #720 and #753 rulings.'
+  scored 1/closed on it under the #720 and #753 rulings, until wan and hunyuan-3d were split on 2026-12-17 into
+  downloadable and hosted products (wan-hosted, tencent-hy-3d).'

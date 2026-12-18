@@ -45,43 +45,45 @@ adoption:
   signal_type: reported_traction
   confidence: medium
   banded_quantity: named adopters listed in the repository, not a download or user count
-  note: OpenRLHF's repository lists named adopters -- Google, ByteDance, Tencent, Alibaba, Baidu, China
-    Telecom, Vivo, Allen AI, NexusFlow and Jülich -- rather than publishing a download count. It reads as
-    a specialist RLHF tool used by research and training teams, and that named-adopter list is the basis
-    used here rather than GitHub stars, which measure attention only.
-  last_verified: '2026-10-08'
+  note: OpenRLHF publishes no download or user count; its repository instead names organizations that use
+    it, among them Google, ByteDance, Tencent, Alibaba, Baidu and Allen AI. That list describes a specialist
+    RLHF tool used by research and training teams, and GitHub stars, which measure attention rather than
+    use, are not counted.
+  last_verified: '2026-12-18'
   sources:
   - url: https://raw.githubusercontent.com/OpenRLHF/OpenRLHF/main/README.md
-    shows: The "Companies and Organizations using OpenRLHF" section still lists Google, ByteDance, Tencent,
-      Alibaba, Baidu, China Telecom, Vivo, Allen AI, NexusFlow, and Jülich Supercomputing Centre (JSC),
-      among others -- the same named adopters the score's note cites, unchanged. No download-count badge
-      or PyPI figure appears anywhere in the file.
-    accessed: '2026-10-08'
+    shows: The "Companies and Organizations using OpenRLHF" section lists Google, ByteDance, Tencent, Alibaba,
+      Baidu, China Telecom, Vivo, Allen AI, NexusFlow, Jülich Supercomputing Centre (JSC), Berkeley Starling
+      Team and M-A-P. No download-count badge or PyPI figure appears anywhere in the file.
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 9a5fbcfd4b23fe67362004803664ef0a08ac71c6258376e844189b30cc00e269
+    content_sha256: 214da1cfc6e5f254003b2c5ee9897ee6c86eb8f3fba726f8f667b23e16deee37
   - url: https://github.com/OpenRLHF/OpenRLHF
-    shows: Repo page reports "stargazerCount":9896 -- attention in the high thousands.
-    accessed: '2026-08-09'
+    shows: Repo page reports "stargazerCount":10227, a measure of attention rather than use.
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 8b5b071dc3ef01799e57b3e92d890262d4818dd24c9490f7a9f0c55f21a3271c
+    content_sha256: fb313b56c5077322b91d43f2b59210d0771698776e4efa6cb43f20f09e68c4dc
 capability:
   score: 4
   basis: feature_matrix
-  value: 'Methods: PPO, REINFORCE++, GRPO, RLOO (RLHF-focused); architecture: Ray scheduling + vLLM-accelerated
-    rollout + DeepSpeed; multi-turn agent RL; scales to 70B+ across multiple GPUs. Deep, production-grade
-    distributed RLHF specialization; narrower than general FT tools but strong on large-scale RL.'
+  value: 'Methods: PPO, REINFORCE++, REINFORCE++-baseline, GRPO and RLOO (RLHF-focused), with DAPO-style
+    dynamic filtering; architecture: Ray scheduling + vLLM-accelerated rollout + DeepSpeed ZeRO-3 with AutoTP;
+    synchronous and asynchronous training; single- and multi-turn agent RL, including vision-language models;
+    scales to 70B+ across multiple GPUs. Deep, production-grade distributed RLHF specialization; narrower
+    than general FT tools but strong on large-scale RL.'
   confidence: medium
-  note: 'Deep, production-grade distributed RLHF: PPO, REINFORCE++, GRPO and RLOO, orchestrated with Ray
-    scheduling, vLLM-accelerated rollout and DeepSpeed, scaling to 70B+ models across many GPUs, with multi-turn
-    agent RL as well. Its method scope is RL-centric rather than full-spectrum, and it does not reach Megatron-LM''s
-    frontier scale, so it sits one step below the top.'
-  last_verified: '2026-10-07'
+  note: OpenRLHF runs PPO, REINFORCE++, GRPO and RLOO on a Ray-scheduled stack with vLLM rollout and DeepSpeed
+    training, scaling to models of 70B parameters and more, with multi-turn agent and vision-language RL.
+    Its methods center on reinforcement learning rather than the full range of fine-tuning, and it does
+    not reach the frontier scale Megatron-LM documents.
+  last_verified: '2026-12-18'
   sources:
   - url: https://raw.githubusercontent.com/OpenRLHF/OpenRLHF/main/README.md
     shows: Architecture section describes Ray separating "the Actor, Reward, Reference, and Critic models
-      across different GPUs, enabling scalable training for models up to", vLLM rollout and DeepSpeed training;
-      the RL algorithms entry lists "PPO, REINFORCE++, GRPO, RLOO", with single-turn and "Multi-Turn Agent"
-      sections. A "New Backend" callout offers Molt as an alternative to DeepSpeed.
-    accessed: '2026-10-07'
+      across different GPUs, enabling scalable training for models up to" 70B+ parameters, vLLM rollout
+      and DeepSpeed training; the RL algorithms entry lists "PPO, REINFORCE++, GRPO, RLOO", with single-turn,
+      "Multi-Turn Agent" and VLM training. A header recommends Molt, a separate RL framework built on NVIDIA
+      AutoModel.
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 9a5fbcfd4b23fe67362004803664ef0a08ac71c6258376e844189b30cc00e269
+    content_sha256: 214da1cfc6e5f254003b2c5ee9897ee6c86eb8f3fba726f8f667b23e16deee37

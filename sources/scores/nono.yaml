@@ -26,22 +26,22 @@ openness:
   raw: license:Apache-2.0(OSI);source:public(full Rust implementation, self-hostable);distribution:curl
     / Homebrew / Debian-Ubuntu-Fedora-Arch-RHEL-openSUSE-Nix + FFI bindings (nono-py, nono-ts, nono-go);service:none(standalone
     CLI/library, no proprietary backend);core-gated:ungated
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://raw.githubusercontent.com/nolabs-ai/nono/main/LICENSE
     shows: Full Apache License text, headed "Apache License" and "Version 2.0, January 2004", with "TERMS
       AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION" at repository head.
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 7310e9389f298b89bb2f90ac4b6081ed5b6a1c4a7b8547df5d52966a57cb0929
     establishes:
     - license
   - url: https://api.github.com/repos/nolabs-ai/nono
     shows: Repository metadata - nolabs-ai/nono, language Rust, license spdx_id Apache-2.0, public and not
-      archived, 3,644 stars, 241 forks, last push 2026-08-13
-    accessed: '2026-08-13'
+      archived, 5,423 stars, 366 forks, last push 2026-12-16
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 6b7060b790a56fb537cbaae122f68a2a333e795f8022e640de096fb96b6fb463
+    content_sha256: 1f350766f1ddd88fb0cc72c96d96c158872f1f006199154f89ec8a37fb3feba1
     establishes:
     - license
     - source
@@ -49,9 +49,9 @@ openness:
     shows: 'README documents building from source, "The project provides a Nix flake with two outputs" including
       "builds from source using" buildRustPackage, and a License section reading "Apache-2.0". Searched
       for enterprise, license key, commercial, paid, pricing and cloud-only: none.'
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: faa2519229c8527b6000da51c1786a077cdbe5aac426c12465ce860cdf2075fd
+    content_sha256: 2dbc355b4d9a378d9de9909c108899f92497242e024fa4a5dc00d56c286225ff
     establishes:
     - source
     - core-gated
@@ -88,29 +88,28 @@ capability:
   score: 3
   basis: feature_matrix
   basis_detail: feature coverage (cross-platform least-privilege agent sandboxing)
-  value: Least-privilege agent sandboxing across macOS / Linux / Windows with near-zero startup, FFI bindings
-    for Rust / Python / TypeScript / Go, and an agent registry. Lighter-weight than the microVM-based sandboxes
-    (E2B, Firecracker), with no daemon, container or VM to set up.
+  value: Least-privilege agent sandboxing across macOS / Linux / Windows (WSL2) with near-zero startup,
+    FFI bindings for Rust and Python, and an agent registry. Lighter-weight than the microVM-based sandboxes
+    (E2B, Firecracker), shipped as a single unprivileged binary with no container or VM to set up.
   confidence: medium
   note: nono enforces least-privilege sandboxing through OS-level kernel allow-lists across Linux, macOS
     and Windows, giving each tool its own child sandbox with credential proxying, an audit log and signed
     provenance. Because the mechanism is an allow-list rather than a virtual machine, its isolation is lighter
     than the microVM-based sandboxes above it, though setup is close to instant.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://nono.sh
-    shows: Homepage lists "Kernel isolation for Linux, macOS" and Windows and states "Security-relevant
+    shows: Homepage lists "Kernel Isolation Irrevocable allow-lists at the OS level" and states "Security-relevant
       events are hash-chained into an audit record sealed with a SHA-256 Merkle root, and the sandbox is
       destroyed when the invocation exits."
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: ab5242baa17ec930ab4098ab71f0c09409be9dcbcfd8198ca24fbe41b3d6801f
+    content_sha256: bd4ef5c23757475408ef020c63ce7764cf3ed26bd2226e0764846d7cee25a971
   - url: https://raw.githubusercontent.com/nolabs-ai/nono/main/README.md
-    shows: README states "no daemon, no container, no VM, and no disk space usage" and "Out of the box,
-      nono enforces a least-privilege sandbox and supports macOS, Linux, and Windows (WSL2)"; nono can put
-      delegated tools in "their own isolated command sandboxes" with credentials via "nono's credential
-      proxy" and "L7 filtering"; provides "FFI bindings for Rust, Python, TypeScript, and Go"; profiles
-      are pulled from registry.nono.sh.
-    accessed: '2026-09-29'
+    shows: README states "nono supports macOS, Linux, and Windows (WSL2)." and "A single binary, with no
+      root privileges required."; it runs "each tool in its own ephemeral sandbox", keeps API keys outside
+      the sandbox "with proxy-based injection", mentions "L7 filtering", "provides FFI bindings for Rust
+      and Python", and pulls profiles from registry.nono.sh.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: faa2519229c8527b6000da51c1786a077cdbe5aac426c12465ce860cdf2075fd
+    content_sha256: 2dbc355b4d9a378d9de9909c108899f92497242e024fa4a5dc00d56c286225ff

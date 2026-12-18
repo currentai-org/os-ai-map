@@ -19,36 +19,38 @@ openness:
     notices, but Apache-2.0 governs the project as a whole. Google runs gVisor inside Cloud Run and GKE
     Sandbox without selling a separate product or withholding any feature from the public source.
   raw: license:Apache-2.0(OSI);source:public(Go);no-feature-gated-core;core-gated:ungated
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://github.com/google/gvisor
     shows: Apache-2.0 license; application kernel implementing Linux-like interface in userspace (Go)
-    accessed: '2026-06-04'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 3e70beb67e215777f37a0336a8c699d9d17e120c78e87cc0c23915ba4d42c125
   - url: https://raw.githubusercontent.com/google/gvisor/master/LICENSE
     shows: 'The LICENSE file is the Apache License, Version 2.0, followed by two appended notices: "Some
       files carry the following license, noted at the top of each file:" (MIT text) and "Some files carry
       the" BSD license notice, both permissive, so Apache-2.0 governs the project.'
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 0fbab5c58efbdf6d31e8085214f2dd821659c03d73cff3ed2b08e98826ea1cd9
     establishes:
     - license
   - url: https://api.github.com/repos/google/gvisor/git/trees/master
-    shows: Untruncated default-branch tree, 39 entries. One LICENSE. The whole runtime is present - runsc/,
+    shows: Untruncated default-branch tree, 46 entries. One LICENSE. The whole runtime is present - runsc/,
       pkg/, shim/, sandboxexec/, webhook/, vdso/, debian/, tools/ - and there is no ee/, enterprise/, commercial/
       or proprietary/ path.
-    accessed: '2026-08-13'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: d22f58fcacb6370d48494b04fef58c4f016134f36300e17bf9942e88a9e720da
+    content_sha256: 8d583cb725ea464823e4bf6e622497d4c6cea2aac68f7572d5bd088bc4b8fa60
     establishes:
     - source
     - core-gated
   - url: https://api.github.com/repos/google/gvisor
     shows: Repo metadata - language Go, license spdx_id Apache-2.0, default branch master, not archived,
-      pushed 2026-08-13, 19,073 stars, homepage gvisor.dev.
-    accessed: '2026-08-13'
+      pushed 2026-12-17, 20,339 stars, homepage gvisor.dev.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 6311112bdfc83ce139439bd87b72ddc23831bb068cb2e2a02da681e4e0cfa092
+    content_sha256: 9d0e51f23fdd6a126c6d3b6778b3d857b14ba27170c13842be1bfb6611b3ec98
     establishes:
     - license
     - source
@@ -57,9 +59,9 @@ openness:
       and says "Build a release tarball containing `runsc`, the `containerd-shim-runsc-v1`" with make, plus
       build and test targets, so the whole runtime builds from the public tree; it describes gVisor as written
       in a memory-safe "language (Go) and runs in userspace."
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 5421012e8dbc51070a849875f1f0d6e510d8d468de27439dcba61419e6a9d6fc
+    content_sha256: 4beefb59dad57de5347065f975cca30720d60a89177fb80bf6f43a5ca031ced2
     establishes:
     - source
     - core-gated
@@ -114,51 +116,53 @@ capability:
     security benefits at a userspace footprint and startup cost, and it is the sandbox behind Google Cloud's
     serverless containers. Firecracker reaches a comparable position through hardware virtualization; gVisor
     trades some application compatibility and per-syscall overhead for its lighter footprint.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://github.com/google/gvisor
     shows: intercepts syscalls as a userspace application kernel; VM-class security benefits at userspace
       footprint and startup
-    accessed: '2026-06-04'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 3e70beb67e215777f37a0336a8c699d9d17e120c78e87cc0c23915ba4d42c125
   - url: https://raw.githubusercontent.com/google/gvisor/master/README.md
     shows: '"gVisor takes a distinct third approach, providing many security benefits of VMs while maintaining
       the lower resource footprint, fast startup, and flexibility of regular userspace applications." Not
       a syscall filter and not a VM. Ships the OCI runtime runsc, integrating with Docker and Kubernetes.'
-    accessed: '2026-08-13'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: e706998ed09a98d2491cac86c636cc9a836e9595b14ba26f38cfba665654df38
+    content_sha256: 4beefb59dad57de5347065f975cca30720d60a89177fb80bf6f43a5ca031ced2
   - url: https://gvisor.dev/docs/
     shows: The docs home says gVisor takes a third approach "providing many security benefits of" VMs, "VMs
       while maintaining the lower resource footprint, fast startup, and" flexibility of regular userspace
       applications.
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 8bc75760adfb2ab4f246624b46ea6d5704c4e765bd071dce58f8e003ab4a84ea
+    content_sha256: 3681ce5ef4cffde25f2df7a6e73c5bfc90683dda8abdddb2d33584cbe3d4d273
   - url: https://gvisor.dev/docs/
     shows: The docs home says "gVisor intercepts application system calls and acts as the guest kernel,
       without" translation through virtualized hardware, at the price of "reduced application compatibility
       and higher per-system call overhead".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 8bc75760adfb2ab4f246624b46ea6d5704c4e765bd071dce58f8e003ab4a84ea
+    content_sha256: 3681ce5ef4cffde25f2df7a6e73c5bfc90683dda8abdddb2d33584cbe3d4d273
   - url: https://gvisor.dev/docs/architecture_guide/intro/
     shows: 'The architecture guide says "gVisor acts as an application kernel" and that "While gVisor can
       use virtualization (specifically: KVM), it can also work" without it, offering the "Systrap" default
       and "KVM" platforms.'
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 78a4ada6ad3dccf5038af1fe617cc245a6b44b42c6415224c3981558ea2f7854
+    content_sha256: b9c306f9d81b397f2645dc74a73e19e3f51595b1972c2f6727189389be882725
   - url: https://gvisor.dev/docs/user_guide/production/
     shows: The production guide recommends "running gVisor on" bare-metal machines with the KVM platform
       for best performance, notes GKE Sandbox "uses an optimized, custom platform", and lists "defense-in-depth
       protection" for critical workloads.
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 2390e1023c13f767dbe59adb82003324dc5d33af6b83c5a7a3526f03d53528e6
+    content_sha256: b37fb0a31fee95d26aa1295f698d2c54d549c7d72885eed405f0fc88049e5f08
   - url: https://gvisor.dev/users/
     shows: 'The users page says Google designed gVisor for production isolation at scale: "There are millions
       of gVisor sandbox instances" running daily, and "gVisor powers Google Cloud offerings" GKE Sandbox,
       Cloud Run and App Engine.'
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 4c53ec1a8fd50383226a4b08a6b18aa7bdcb9b4f59de2dbd2d5b94dc37105e63
+    content_sha256: b70bda05bb08aa01619103c8cfc9ac07de2735e17ec895e45f892576fbf68dc4

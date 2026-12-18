@@ -104,7 +104,7 @@ adoption:
     content_sha256: 7b134af53c6d2f8bd948fd000267ba3c53382d2180c5c9e6f869150fbcb69063
 capability:
   score: 5
-  basis: feature_matrix
+  basis: benchmark
   relative_to: vllm
   relation: at
   value: null
@@ -112,17 +112,19 @@ capability:
   note: An independent H100 benchmark on Llama-3.3-70B put SGLang and vLLM within a few percent of each
     other on throughput and latency. vLLM remains the broader-purpose default, while SGLang is the stronger
     choice for shared-prefix workloads.
-  basis_detail: RadixAttention prefix-KV reuse, zero-overhead CPU scheduler, prefill-decode disaggregation,
-    speculative decoding, structured outputs, and broad hardware support (NVIDIA/AMD/Intel/TPU/Ascend),
-    corroborated by a 2026 third-party H100 benchmark against vLLM and TensorRT-LLM.
+  basis_detail: 'Spheron''s single-H100 head-to-head on Llama 3.3 70B Instruct at FP8 (2026): SGLang 1,920
+    output tok/s and 112 ms TTFT at 50 concurrent requests, against vLLM''s 1,850 tok/s and 120 ms on the
+    same hardware and model, which places it at vllm'
   last_verified: '2026-09-29'
   sources:
   - url: https://www.spheron.network/blog/vllm-vs-tensorrt-llm-vs-sglang-benchmarks/
-    shows: 'Benchmark table: vLLM "General use, broad model support" at "1,850 tok/s" and "120 ms"; SGLang
-      "Shared-prefix workloads, low latency" at "1,920 tok/s" and "112 ms".'
-    accessed: '2026-09-29'
+    shows: Spheron "ran all three on the same H100 80GB with Llama 3.3 70B Instruct at FP8 precision". Its
+      summary table gives vLLM "1,850 tok/s" and "120 ms" and SGLang "1,920 tok/s" and "112 ms", and the
+      article says "On our unique-prompt H100 run the two finished within a few percent of each other on
+      throughput".
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 9724bf6f025b33e3bd73f52eebe8f8a36659c1724c58cab63f41097fea537786
+    content_sha256: c41e0395714c8176d5998c1984acc0d46baa5a3fbb78d1ba21e9295ed4340e77
   - url: https://raw.githubusercontent.com/sgl-project/sglang/main/README.md
     shows: 'README feature list: "Provides efficient serving with RadixAttention for prefix caching, a zero-overhead
       CPU scheduler, prefill-decode disaggregation, speculative decoding" and "Runs on NVIDIA GPUs (GB200/B300/H100/A100/Spark/5090),

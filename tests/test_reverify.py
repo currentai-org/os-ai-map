@@ -1196,9 +1196,9 @@ _CONFIG_ONLY = [{"rfilename": "README.md"}, {"rfilename": "config.json"}, {"rfil
     ("ships only a LoRA adapter", [{"rfilename": "adapter_config.json"}, {"rfilename": "adapter_model.safetensors"}]),
 ])
 def test_a_record_cited_for_holding_no_weights_does_not_disagree(tmp_path, shows, siblings):
-    """voyage-embeddings cites voyage-4-large's record to show the API-only tiers ship no weights,
-    under `weights`, beside voyage-4-nano's record that ships them. The file list says what the
-    citation says, so it is not a contradiction of `weights: open`."""
+    """A product cites an API-only tier's tokenizer-and-config record to show that tier ships no
+    weights, under `weights`, beside an open checkpoint's record that ships them. The file list says
+    what the citation says, so it is not a contradiction of `weights: open`."""
     payload = _fetched(tmp_path, _record(siblings=siblings))
     verdict = reverify._hub_access_verdict("weights", _MODEL_URL, payload, "weights", "open", shows, shows=shows)
     assert verdict == (reverify.ABSTAINS, "")

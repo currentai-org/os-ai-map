@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/currentai-org/os-ai-map/docs/schemas/adoption_disagreements.schema.json",
+  "title": "Adoption disagreement queue",
+  "description": "sources/snapshots/adoption_disagreements.yaml: every disagreement between a recorded adoption band and the band its route measured, as the weekly reconciliation saw it, carried from run to run by build.disagreement_queue. Machine-written; a resolved disagreement is marked, never deleted. Invariants a schema cannot state (one open entry per product, a status that follows from the entry, dates in order) are build.disagreement_queue.problems, run by `build.disagreement_queue check`. See docs/operations/deploy-evaluation.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "runs", "disagreements"],
+  "$defs": {
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "level": {"type": "integer", "minimum": 0, "maximum": 5}
+  },
+  "properties": {
+    "version": {"const": 1},
+    "runs": {
+      "description": "Every reconciliation run that updated the queue, oldest first: a bound read of a SCHEDULED, successful materialization of the observations.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["run_id", "run_started_at", "observation_snapshot_id", "read_on"],
+        "properties": {
+          "run_id": {"type": "string", "minLength": 1, "description": "The platform run that materialized the observations the read was bound to."},
+          "run_started_at": {"type": ["string", "null"], "description": "When that run started; two counted runs more than ten days apart are not consecutive weeks."},
+          "observation_snapshot_id": {"type": ["string", "null"], "description": "The content identity of the observations read (build.observation_snapshot)."},
+          "read_on": {"$ref": "#/$defs/date"}
+        }
+      }
+    },
+    "disagreements": {
+      "description": "One entry per disagreement: a product, its recorded band and instrument, the route, the route's instrument and the direction. Sorted by product, then first_seen.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "product_slug", "kind", "direction", "status",
+          "recorded_level", "recorded_instrument_type",
+          "measured_level", "measured_instrument_type", "route_id", "route_authority",
+          "raw_value", "measurement_as_of",
+          "first_seen", "last_seen", "runs_seen", "consecutive_runs", "due_since",
+          "first_run_id", "last_run_id", "last_observation_snapshot_id",
+          "resolved_on", "resolution"
+        ],
+        "properties": {
+          "product_slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+          "kind": {"enum": ["tier_change", "route_disagreement"], "description": "tier_change: a different band on the recorded instrument. route_disagreement: a different level on a different instrument, a question about measurement coverage."},
+          "direction": {"enum": ["up", "down"], "description": "up when the route measured a higher level than the recorded one, down when lower."},
+          "status": {"enum": ["watching", "proposal_due", "investigation_due", "coverage_question", "resolved"]},
+          "recorded_level": {"$ref": "#/$defs/level"},
+          "recorded_instrument_type": {"type": ["string", "null"]},
+          "measured_level": {"$ref": "#/$defs/level", "description": "The level the route measured the last time it saw this disagreement."},
+          "measured_instrument_type": {"type": ["string", "null"]},
+          "route_id": {"type": ["string", "null"]},
+          "route_authority": {"type": ["string", "null"]},
+          "raw_value": {"type": ["number", "string", "null"], "description": "The route's figure the last time it saw this disagreement."},
+          "measurement_as_of": {"anyOf": [{"$ref": "#/$defs/date"}, {"type": "null"}], "description": "The date of the oldest observation behind that figure."},
+          "first_seen": {"$ref": "#/$defs/date"},
+          "last_seen": {"$ref": "#/$defs/date"},
+          "runs_seen": {"type": "integer", "minimum": 1, "description": "How many counted runs saw it."},
+          "consecutive_runs": {"type": "integer", "minimum": 0, "description": "How many counted runs in a row, in consecutive weeks, have seen it up to the latest; 0 after a counted run that measured nothing for the product."},
+          "due_since": {"anyOf": [{"$ref": "#/$defs/date"}, {"type": "null"}], "description": "When a tier change met its threshold. Stays set until the entry is resolved."},
+          "first_run_id": {"type": "string", "minLength": 1},
+          "last_run_id": {"type": "string", "minLength": 1},
+          "last_observation_snapshot_id": {"type": ["string", "null"]},
+          "resolved_on": {"anyOf": [{"$ref": "#/$defs/date"}, {"type": "null"}]},
+          "resolution": {"enum": [null, "measured_band_matched", "recorded_band_changed", "superseded", "product_ended", "no_recorded_band"]}
+        }
+      }
+    }
+  }
+}

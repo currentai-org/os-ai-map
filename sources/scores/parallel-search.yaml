@@ -38,36 +38,45 @@ adoption:
   signal_type: unknown
   confidence: low
   note: Parallel Web Systems publishes no adoption figure for the Search API specifically, and its `parallel-web`
-    SDK download count cannot serve as a proxy because that one package wraps six separately sold APIs --
-    unlike SerpApi and Linkup, whose SDKs each cover a single product. The map leaves this product unscored
+    SDK download count cannot serve as a proxy because that one package wraps several separately sold APIs
+    -- unlike SerpApi and Linkup, whose SDKs each cover a single product. The map leaves this product unscored
     rather than infer a Search-specific figure from a shared package.
   sources:
   - url: https://parallel.ai/ai/pricing
-    shows: The vendor's own pricing and product documentation, carrying rates and limits and no request,
-      customer or developer count - which is why no level is recorded.
-    accessed: '2026-09-17'
+    shows: The pricing page lists a starting price for each of seven APIs - the Search API "From $1 per
+      1k requests" - and carries no request, customer or developer count for the Search API, which is why
+      no level is recorded.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 331b62be2018215a296c48ab214f75365a155393f113cf4eff2c9b6952a4343d
-  last_verified: '2026-09-17'
+    content_sha256: d802c1b9c7746edd5e84411dbda3c301f478805bd1deea0333e8cb6f951f7f11
+  last_verified: '2026-12-17'
 capability:
   score: 4
   basis: feature_matrix
-  value: '`POST /v1/search` takes an `objective` in natural language plus optional search queries and returns
-    results of {url, title, publish_date, excerpts[]}, with excerpt size tunable through `excerpt_settings.max_chars_per_result`'
+  value: '`POST /v1/search` takes a natural-language `objective` plus at least one keyword query in `search_queries`
+    and returns results of {url, title, publish_date, excerpts[]}, the excerpts drawn from page text in
+    Parallel''s index'
   confidence: high
   relative_to: firecrawl
   relation: at
   note: Parallel's Search API returns ranked URLs with compressed excerpts of extracted page text rather
     than plain engine snippets, combining discovery and content in one call, level with Firecrawl. Composing
-    a cited answer instead requires the separate, pricier Responses API ($0.01-$0.25 against Search's $0.001-$0.005),
-    billed and reported as its own product.
-  last_verified: '2026-09-17'
+    a cited answer instead requires the separate, pricier Responses API (from $10 per 1,000 requests against
+    Search's $1), billed and reported as its own product.
+  last_verified: '2026-12-17'
   sources:
   - url: https://docs.parallel.ai/search/search-quickstart.md
     shows: '"The Search API takes a natural language objective and returns relevant excerpts optimized for
-      LLMs, replacing multiple keyword searches with a single call for broad or complex queries." The documented
-      response is a results array of {url, title, publish_date, excerpts}, the example excerpts carrying extracted
-      page text.'
-    accessed: '2026-09-17'
+      LLMs, replacing multiple keyword searches with a single call for broad or complex queries." "On /v1/search,
+      search_queries is required (at least one short keyword query)". The documented response is a results
+      array of {url, title, publish_date, excerpts}, and "By default, Search returns excerpts from Parallel''s
+      index."'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 07aba1b616513b665d675f6c671dd5167b97f40072becdf662b57658f9628122
+    content_sha256: b04a553b70fe083834d13ed0871a80d9fb458ca38f1b68134933b3d24d059178
+  - url: https://parallel.ai/ai/pricing
+    shows: The API price table lists the Search API "From $1 per 1k requests" and the Responses API "From
+      $10 per 1k successful requests" as separate APIs.
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: d802c1b9c7746edd5e84411dbda3c301f478805bd1deea0333e8cb6f951f7f11

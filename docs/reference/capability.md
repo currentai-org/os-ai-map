@@ -22,13 +22,16 @@ evaluation sets, whose band `build/depth_ladder.py` computes from their recorded
 ([The depth ladder](#the-depth-ladder)).
 
 A null score is an abstention, not a gap: some records — datasets and a wire protocol among
-them — are not capable of anything the axis measures, and abstain rather than score 0.
+them — are not capable of anything the axis measures, and abstain rather than score 0. A null
+that carries `status: unresolved` is the other kind: the axis applies, and the evidence does not
+yet support a band ([An unresolved band](#an-unresolved-band)).
 
 ## The recorded fields
 
 | field | what it holds |
 |---|---|
-| `score` | the 1-5 band, or null to abstain. Non-null needs a `sources` entry. |
+| `score` | the 1-5 band, or null to abstain or where the band is unresolved. Non-null needs a `sources` entry. |
+| `status`, `unresolved_reason` | `unresolved` and why, on an axis assessed with no band that stands. Absent otherwise. See [An unresolved band](#an-unresolved-band). |
 | `basis` | which **instrument** the band was read with: `benchmark`, `feature_matrix`, `training_value`, `evaluation_depth`, or `n/a`. |
 | `basis_detail` | what that instrument was, in prose (the benchmark's name, the kind of coverage). Free text. |
 | `value` | the recorded observation the band rests on: exact and quoted for a benchmark or arena placement, and often a synthesized summary of documented features for a `feature_matrix` band, not a verbatim quote. |
@@ -48,24 +51,28 @@ The enum is what a checker reads, so it stays small and controlled while `basis_
 carries the prose. The five are not grades of the same thing; they are different kinds of
 evidence, and a checker that could not tell them apart could not route or gate the axis.
 
-`basis` names the instrument that determined the band, not the strongest evidence the block
-cites. A block often cites more than one kind: a benchmark table beside a feature list, or a
-feature list beside the models trained on a corpus. The label follows whichever of them set the
-band, and the rest stays in `note` and `sources` as context.
+The capability basis describes the instrument that determines the band, not the strongest
+evidence the block cites. A block often cites more than one kind: a benchmark table beside a
+feature list, or a feature list beside the models trained on a corpus. The label follows whichever
+of them set the band, and the rest stays in `note` and `sources` as context.
 
 - **`benchmark`** — a published empirical result: a number measured by running the product, or
   the model it serves, on a workload (a leaderboard placement, an eval score, throughput or
-  latency on a stated model and hardware). Who ran it does not decide the label, so a vendor's
-  own published benchmark qualifies as an independent board's does. The band, a category
+  latency on a stated model and hardware). Vendor reporting affects evidence confidence, not
+  whether an empirical measurement qualifies as a benchmark, so a vendor's own published
+  benchmark qualifies as an independent board's does: the note says who reported the figure,
+  and a category's `confidence_rule` may grade it, but `basis` does not encode it. A
+  system-level benchmark, one that measures a system the product is part of (a serving stack on
+  stated hardware, say), qualifies when it supports a defensible inference about the assessed
+  product's capability. A controlled peer comparison is useful but not universally required; an
+  absolute measurement can establish a defined capability threshold. The band, a category
   anchor's included, must rest on an explicit measured result: `value` or `basis_detail` states
   the figure and where it was published, so a reader can find the run and re-read it. A
   specification figure is not a measurement (peak FLOPS or TOPS, memory bandwidth, parameter
   count, a feature list), and neither is a placement made for want of one, so those bands are
-  `feature_matrix`. Independence is a separate question about how strong the evidence is, not
-  about which instrument it is: the note says who reported the figure, and a category's
-  `confidence_rule` may grade it, but `basis` does not encode it. Re-reading the number is the
-  confirmation; it is a property of a harness-plus-model pairing, not of the product alone, so
-  a benchmark band does not claim the benchmark was re-run.
+  `feature_matrix`. Re-reading the number is the confirmation; it is a property of a
+  harness-plus-model pairing, not of the product alone, so a benchmark band does not claim the
+  benchmark was re-run.
 - **`feature_matrix`** — a judgment over what the product does, and the basis most bands on
   the map carry. A placement on a category's feature rungs is `feature_matrix` even when the
   block also cites a benchmark, because the rungs set the band. `uv run python -m
@@ -81,7 +88,71 @@ band, and the rest stays in `note` and `sources` as context.
 - **`n/a`** — an honest abstention. By convention it pairs with a null score, but nothing gates
   that pairing today, so the corpus is not uniform (e.g. `lamini` carries `score: null` under
   `basis: feature_matrix`). Treat `score: null` + `basis: n/a` as the intended shape for an
-  abstention until a gate enforces it.
+  abstention until a gate enforces it. An unresolved axis never carries `n/a`: its `basis` names
+  the instrument that was attempted.
+
+### Weighing the evidence behind a band
+
+A product need not outperform a comparator on every reported test. Assess relevance,
+comparability, coverage, and consistency. Materially conflicting evidence must be reconciled
+before supporting a promotion.
+
+Preserve the last defensible placement and hold the axis when evidence is insufficient: the band
+stays where its evidence last supported it, and the hold in `sources/verification_queue.yaml`
+names what is missing. What happens to the axis's date when its evidence lapses is in
+[`evidence-and-freshness.md`](evidence-and-freshness.md#a-date-whose-evidence-lapses-moves-into-its-hold).
+A value no evidence ever supported is not a defensible placement. Where the evidence supports no
+band, the axis is held and published as unresolved rather than given an unsupported band, and the
+last recorded value stays in the hold ([An unresolved band](#an-unresolved-band)).
+
+### An unresolved band
+
+A band that does not stand publishes `capability.score: null` with `status: unresolved` and a
+reason code, whose plain reading the payload carries beside it as `unresolved_reason_text` (from
+`UNRESOLVED_REASONS` in `build/depth_ladder.py`). No interim score is kept. The state is reached
+two ways, and both publish and count the same:
+
+- **Computed, in `language_specific_eval_sets`.** The depth ladder derives it from a set's evidence
+  (R-2026-11-08-a), and the payload carries it in `capability.depth` (`status`, `unresolved_reason`,
+  `unresolved_reason_text`); the record carries no `status` of its own
+  ([The depth ladder](#the-depth-ladder)). The ladder's reasons in the roster today:
+  - `no_measurement_model`: the task family has no approved model (speech, R-2026-11-02-l). FLEURS
+    and Lahaja.
+  - `no_official_split`: no source states the size of the official evaluation split
+    (R-2026-11-02-r). VMLU.
+  - `provenance_unknown`: the sources do not say who wrote the items. IndoNLU, NaijaRC.
+  - `review_scope_unstated`: machine-translated items with a human review whose extent no source
+    states (R-2026-11-03-h). DarijaMMLU.
+  - `evidence_incomplete`: enough target languages are unmeasured that filling them at the lowest and
+    at the highest band gives different medians. AfroBench, between 1 and 3.
+- **Recorded, in every other category.** Where a person assessed the axis and the evidence supports
+  no band, the record carries `status: unresolved` and `unresolved_reason`, keeps `basis` as the
+  instrument that was attempted, and records no `relative_to`, since an unresolved band is placed
+  against no peer. The axis is held in `sources/verification_queue.yaml`: the hold says what is
+  missing and what would settle it, and keeps the last recorded band with its date, its digests and
+  any peer comparison it carried, so the history stays on record while the map publishes the axis
+  as unresolved. The reasons:
+  - `no_designated_board`: no board the category designates ranks the task the product does, and no
+    published comparison relates it to a model one ranks.
+  - `no_comparable_evidence`: the category's instrument has no result for it, and no comparable
+    evidence sets it beside its peers.
+  - `evidence_inconclusive`: comparable evidence exists, but it conflicts across measures or stops
+    short of the threshold it would have to establish.
+
+  `build.validate` refuses a recorded unresolved axis with no capability hold, one that names a
+  `relative_to`, and (through the schema) one with a score, no reason, or `basis: n/a`.
+
+**Unresolved is not an abstention, and not a low band.** An abstention is a null with `basis: n/a`
+and no `status`: the axis does not apply, and the row counts on adoption alone as it always has. An
+unresolved band is not a zero, and it is evidence neither of maturity nor of immaturity. Its overall
+score is the category's usual weighted mean over the axes that have a value, which leaves adoption
+alone, so the row carries `overall_basis: adoption_only`, which the payload's `descriptions` spell
+out. Every other row carries `adoption_and_capability`. An unresolved row also takes no tier, cannot
+be `mature`, and is left out of the stage computation, so it can neither lift nor lower its
+category's stage (`_stage_score` in `build/serialize.py`). The map's notebook shows its capability
+as "unresolved", with the reason on hover and in the product panel, never as the "n/a" an
+abstention shows. Without that exclusion FLEURS, open with adoption 4, would lift
+`language_specific_eval_sets` from stage 2 to 3.
 
 ## The real instrument is a peer comparison
 
@@ -793,7 +864,7 @@ Each row in the category carries `capability.depth` with the companion figures D
 | field | what it says |
 |---|---|
 | `status` | `provisional`, `estimated` or `unresolved`, for the set as a whole. |
-| `unresolved_reason`, `unresolved_reason_text` | why an unresolved band does not stand, as a code derived from the entries' own statuses and its plain reading. Null when the band stands. |
+| `unresolved_reason`, `unresolved_reason_text` | why an unresolved band does not stand, as a code derived from the entries' own statuses and its plain reading. Null when the band stands. See [An unresolved band](#an-unresolved-band). |
 | `face_value` | the median before the corroboration cap. |
 | `best_original` | the best band among the set's own components, or `unavailable` when it has none that qualify. Absent original evidence is not zero. |
 | `task_count` | how many tasks have a band in at least one target language. |
@@ -843,30 +914,6 @@ counts, provenance and cited sources stay out of the payload, for the separate p
 above. The rendered notebook drops `per_language` from its literal, since it shows only the set's
 band. The site's Neon load carries the same figures as `capability_languages`, one row per
 `(product_id, language)` (`where-scores-live.md`).
-
-### An unresolved band
-
-A set whose band does not stand publishes `capability.score: null` with `status: unresolved` and
-its reason (R-2026-11-08-a). No interim score is kept. The reasons in the roster today:
-
-- `no_measurement_model`: the task family has no approved model (speech, R-2026-11-02-l). FLEURS
-  and Lahaja.
-- `no_official_split`: no source states the size of the official evaluation split
-  (R-2026-11-02-r). VMLU.
-- `provenance_unknown`: the sources do not say who wrote the items. IndoNLU, NaijaRC.
-- `review_scope_unstated`: machine-translated items with a human review whose extent no source
-  states (R-2026-11-03-h). DarijaMMLU.
-- `evidence_incomplete`: enough target languages are unmeasured that filling them at the lowest and
-  at the highest band gives different medians. AfroBench, between 1 and 3.
-
-An unresolved band is not a zero, and it is not evidence of maturity. Its overall score is the
-category's usual weighted mean over the axes that have a value, which leaves adoption alone, so the
-row carries `overall_basis: adoption_only`, which the payload's `descriptions` spell out. Every other row carries
-`adoption_and_capability`. An unresolved row also takes no tier, cannot be `mature`, and is left
-out of the stage computation, so an adoption-only score cannot lift the category's stage
-(`_stage_score` in `build/serialize.py`). The map's notebook shows its capability as "unresolved", with the reason on hover, never as the "n/a" an abstention shows. Without that exclusion FLEURS, open with adoption 4, would
-lift the category from stage 2 to 3. A null capability elsewhere on the map, an abstention with no
-`depth` block, counts on adoption alone as it always has.
 
 ### What the record keeps, and the gate
 
@@ -968,10 +1015,13 @@ re-opens the instrument, not just the band.**
 
 ## Checklist
 
-- [ ] `score` is 1-5 and comparable only within the category, or null with `basis: n/a`. In
+- [ ] `score` is 1-5 and comparable only within the category, or null with `basis: n/a`, or null
+      with `status: unresolved`, its `unresolved_reason`, the attempted `basis`, no `relative_to`
+      and a capability hold in `sources/verification_queue.yaml`. In
       `language_specific_eval_sets` it is the computed band, or null when the band is unresolved,
       with `basis: evaluation_depth` and no `relative_to`.
-- [ ] `basis` names the instrument; `basis_detail` and `value` carry what it was and what it said.
+- [ ] `basis` describes the instrument that determines the band; `basis_detail` and `value` carry
+      what it was and what it said.
 - [ ] `basis_detail` names the instrument for THIS product - not one inherited from a cluster of
       peers, and not a harness the product is absent from.
 - [ ] A new or reworded rung was checked against its own distribution. A rung above a third of the

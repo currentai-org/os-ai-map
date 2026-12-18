@@ -38,30 +38,38 @@ adoption:
   note: No usage figure is published for this service specifically, and it publishes no countable artifact
     - no package, repository or registry entry - so no level is assigned rather than one being inferred from
     the vendor's platform as a whole.
-  last_verified: '2026-09-16'
+  last_verified: '2026-12-18'
   sources:
   - url: https://mistral.ai/news/mistral-ocr
-    shows: The product page, read for a usage disclosure; it publishes none specific to this service.
-    accessed: '2026-09-16'
+    shows: The announcement, read for a usage disclosure; its only figure, "millions of users on Le Chat", counts Mistral's chat assistant, not users of the OCR service.
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 03af76cde673b76eba625de8469c5292993940757d29235c2ef57fad2d066832
+    content_sha256: edc19b7f405a8cfce4de341cf7780edcbe720a6bc009f7a5cf18242d4c87b24f
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
   value: PDF and image to ordered markdown with images, tables and equations preserved as structured elements;
+    annotations that fill a caller-defined JSON schema for the whole document or for each extracted image;
     served as a hosted API with document-as-context output
   confidence: medium
-  relative_to: chandra
+  relative_to: docling
   relation: at
-  note: Mistral OCR returns ordered markdown with tables, equations and images preserved as structured elements,
-    matching Chandra's capability. Nothing published lets a customer define their own entity types to extract,
-    which is what would place it higher.
-  last_verified: '2026-09-16'
+  note: Mistral OCR returns ordered markdown with tables, equations and images preserved, and its annotations
+    return the fields a caller defines in a JSON schema, such as an invoice's number, date and total. That
+    puts it level with Docling's template-driven extraction, though as a hosted API with no published implementation.
+  last_verified: '2026-12-18'
   sources:
   - url: https://mistral.ai/news/mistral-ocr
-    shows: Mistral's own announcement of Mistral OCR, describing a document-understanding API that extracts
-      ordered markdown with interleaved images, tables and equations. Establishes a hosted commercial API with
-      no published implementation.
-    accessed: '2026-09-16'
+    shows: Mistral's announcement describes an API that "extracts content in an ordered interleaved text
+      and images", covering "media, text, tables, equations", and a "Doc-as-prompt, structured output" mode
+      that formats extracted information "in structured outputs, such as JSON".
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 03af76cde673b76eba625de8469c5292993940757d29235c2ef57fad2d066832
+    content_sha256: edc19b7f405a8cfce4de341cf7780edcbe720a6bc009f7a5cf18242d4c87b24f
+  - url: https://docs.mistral.ai/studio/document-processing/annotations
+    shows: 'The annotations documentation: "Mistral OCR annotations extract the fields that you define in
+      a JSON schema from a document", set through document_annotation_format for "the number, date, and
+      total of an invoice" or bbox_annotation_format for each extracted image.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: f750048933689e6c8a15bdb81acfe928951ad717d592c45b1e83b16c619bcf50

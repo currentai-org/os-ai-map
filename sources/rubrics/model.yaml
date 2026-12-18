@@ -126,6 +126,8 @@ openness:
         # and LTXV licenses (USD 10M), LFM Open (USD 10M). Territorial: the Tencent Hunyuan
         # Community License and its 3D sibling (EU, UK and South Korea excluded) and the MiniMax
         # H3 Community License (EU, UK, Republic of Korea and USA excluded, and USD 20M). The
+        # Tencent Hunyuan FlashVDM Community License (triposg's inference code) is the same text
+        # shape: the same three territories excluded, and a separate license above 1M MAU. The
         # Moondream Model License bars only offering Moondream as a general-purpose hosted
         # service.
         # Qwen 3.8, 2026-10-03, on the Moondream reading: the Qwen Community License 1.0 grants
@@ -161,6 +163,7 @@ openness:
           Stability-AI-Community-License, LTX-2.x-Community-License, LTX-2-Community-License,
           LTXV-Open-Weights-License-0.X, MiniMax-H3-Community-License, LFM-Open-License-1.0,
           Tencent-Hunyuan-Community-License, Tencent-Hunyuan-3D-Community-License,
+          Tencent-Hunyuan-FlashVDM-Community-License,
           Moondream-Model-License-1.0, Qwen-Community-License-1.0, Qwen3.8-Max-License, Mistral-Modified-MIT,
           Muse-Model-License, CogVideoX-License, bilibili-Model-Use-License,
           Fish-Audio-Community-License-1.0, FLUX-Kommunity-License-1.0]
@@ -189,6 +192,9 @@ openness:
         # development), TabFM-Non-Commercial-License-v1.0 (tabfm; non-commercial, non-production)
         # and StableAI-LimiX-Non-Commercial-License-1.0 (limix; commercial use needs separate
         # permission). Each prohibits commercial use outright.
+        # bria-rmbg-1.4 (BRIA's RMBG-1.4 background remover, which triposg's image-to-3D script
+        # downloads by default): the card releases it "under a Creative Commons license for
+        # non-commercial use", with commercial use only by a separate agreement with BRIA.
         examples: [CC-BY-NC, CC-BY-NC-4.0, CC-BY-NC-SA-4.0, cc-by-nc-4.0, cc-by-nc-sa-4.0,
           Mistral-AI-Non-Production-License, Mistral-Research-License, NVIDIA-OneWay-Noncommercial,
           TABPFN-3-License-v1.0, TABPFN-3.5-License-v1.0, TABPFN-2.6-License-v1.0,
@@ -197,7 +203,8 @@ openness:
           Qwen-Research-License, PML-1.0, InsightFace-Non-Commercial-Research,
           Coqui-Public-Model-License-1.0.0, Boson-Higgs-TTS-3-Research-and-Non-Commercial-License,
           FAIR-Noncommercial-Research, NVIDIA-Source-Code-License, NVIDIA-License, Apple-AMLR,
-          TabFM-Non-Commercial-License-v1.0, StableAI-LimiX-Non-Commercial-License-1.0]
+          TabFM-Non-Commercial-License-v1.0, StableAI-LimiX-Non-Commercial-License-1.0,
+          bria-rmbg-1.4]
         # FAIR-Noncommercial-Research (perception-lm) placed by analogy with the vendor
         # non-commercial ruling when the row was promoted on #753.
       unstated:
@@ -215,9 +222,12 @@ openness:
       WEIGHTS ARE ACTUALLY DISTRIBUTED governs, and API-only tiers are excluded.
     bundled_part_rule: >
       As the software ladder: a separately distributed part, such as a face detector or a VAE
-      from another project, governs the tier only if it is required for the model's advertised
-      capability or downloaded by default. Then it is recorded under `license` and the most
-      restrictive part wins. An optional part is recorded under `context` and does not govern.
+      from another project, governs the tier if it is required for the model's ordinary advertised
+      capability or downloaded automatically or by default, unless equivalent, permissibly licensed
+      functionality is available and the model's own documented path accepts it. A part that
+      governs is recorded under `license` and the most restrictive part wins. A part with such an
+      equivalent is optional, as is a part nothing needs: it is recorded under `context` and does
+      not govern. Downloading a part by default does not by itself make it govern.
     inherits_from_base: >
       A tune of a restrictively licensed base carries that restriction, because
       the license travels with the weights. hermes-4-llama-3-1-405b is
@@ -230,7 +240,7 @@ openness:
       runs on Llama and on OLMo - so scoring the checkpoint would either bury the
       open method or overstate the artifact. The map already resolves this by
       scoring the method's artifacts as their own products:
-      tulu-3-sft-mixture is 5/open in training_synthetic_datasets while the
+      tulu-3-sft-mixture is 4/open in training_synthetic_datasets while the
       Llama-based tulu-3 checkpoint is 2/restricted. That pair is the signal.
       Recording the checkpoint -> base link so the two can be joined is not yet
       done; `lineage` exists but is dataset-only and free-text.

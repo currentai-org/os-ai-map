@@ -10,24 +10,23 @@ openness:
     source:
       value: public
       detail: github.com/pytorch/hub, model pages and CI scripts
-  governing_release: pytorch/hub master at c7895df (last push 2024-04-15); the repository
-    cuts no releases
+  governing_release: pytorch/hub master at c3beaae (2026-10-03, a CI runner change; the commit before it,
+    c7895df, is from 2024-04-15); the repository cuts no releases
   confidence: high
-  note: The model pages, tag list and test scripts are all public, but the repository grants no license,
-    and its contributing guide points at a LICENSE file that does not exist. All rights stay with the authors,
-    so the hub can be read but not freely reused. No license is declared anywhere the publisher could declare
-    one, so the license tier is unstated.
+  note: The model pages, tag list and test scripts are all public, but the repository declares no license
+    anywhere, and its contributing guide points at a LICENSE file that does not exist. All rights therefore
+    stay with the authors, so the hub can be read but not freely reused.
   raw: license:none-declared(no LICENSE file in the 146-path tree and no license field
     in package.json; CONTRIBUTING.md points at a root LICENSE that does not exist);source:public(github.com/pytorch/hub,
     model pages and CI scripts)
-  last_verified: '2026-09-27'
+  last_verified: '2026-12-17'
   sources:
   - url: https://ungh.cc/repos/pytorch/hub/files/master
-    shows: Full file listing of pytorch/hub master (sha c7895df), 146 paths; no LICENSE,
-      COPYING or LICENSES/ path
-    accessed: '2026-09-27'
+    shows: Full file listing of pytorch/hub master (sha c3beaae), 146 paths; no LICENSE, COPYING or LICENSES/
+      path
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 621faf201994486958373f90e5edc262da0425b58cbeb51a414003e3742b7438
+    content_sha256: 01bec9ec6f8e2c6625b149c653b4f92194c741e0f8549aa83bf860451ae321c3
     establishes:
     - license
     - source
@@ -35,26 +34,32 @@ openness:
     shows: '"By contributing to hub, you agree that your contributions will be licensed
       under the LICENSE file in the root directory of this source tree." No such file
       exists in the listing.'
-    accessed: '2026-09-27'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 506c14ac8766098f36ed491883ff59f4ef143129be7cffe307f0ebc3833104f8
     establishes:
     - license
   - url: https://ungh.cc/repos/pytorch/hub/files/master/package.json
     shows: package.json lists four front-end dependencies and no license field
-    accessed: '2026-09-27'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 38c43f28302c7c0d3e9e21982a46ee3027b2eaf56a34f9dfe951e82d05aa93df
     establishes:
     - license
   - url: https://ungh.cc/repos/pytorch/hub
-    shows: 'pytorch/hub: "Submission to https://pytorch.org/hub/", default branch
-      master, pushedAt 2024-04-15, 1,435 stars, 247 forks'
-    accessed: '2026-09-27'
+    shows: 'pytorch/hub: "Submission to https://pytorch.org/hub/", default branch master, pushedAt 2026-10-03,
+      1,446 stars, 250 forks'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: fd99768569cbdd0917a7c832ea89f0d1ae1caae41b657fa219ffeda2810cd558
+    content_sha256: 57ed079988edc4bc75009b7fbf31bb009ca30a3803e37bd96e9c170866e967ca
     establishes:
     - source
+  - url: https://api.github.com/repos/pytorch/hub/commits?sha=master&per_page=5
+    shows: Newest master commit c3beaae, 2026-10-03, "Run TorchHub on an OSDC runner (#361)"; the one before
+      it, c7895df, is from 2024-04-15.
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 202bfe356775d03a98507b3a662c5c6d59838daa22aa2f7d472ed5b819241d9c
 adoption:
   level: null
   reach: null
@@ -63,14 +68,14 @@ adoption:
   note: The index publishes no load or download counts, and torch.hub ships inside
     every PyTorch install, so PyTorch's own downloads measure the framework rather
     than the hub. No reading was recorded.
-  last_verified: '2026-09-27'
+  last_verified: '2026-12-17'
   sources:
   - url: https://pytorch.org/hub/
     shows: Model index grouped by type (Audio 8, Generative 2, Nlp 3, Scriptable 21,
       Vision 41) with no download, pull or usage counters on the page
-    accessed: '2026-09-27'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 6b89527bd68e2ee40b3e575e2b9886209abd6ee42d1771b66ec34e6f58602097
+    content_sha256: dcf802af868754f7a2c3fa4228b959edf1eae53c930a9fe7c227167053b0a971
 capability:
   score: 1
   basis: feature_matrix
@@ -86,28 +91,28 @@ capability:
     over other people''s hosting rather than a collection it stores and serves, which
     is the least any hub in this category does.'
   comparison:
-    last_attested: '2026-09-27'
+    last_attested: '2026-12-17'
     sources:
     - url: https://ungh.cc/repos/Project-MONAI/model-zoo/files/dev/README.md
-      shows: MONAI zoo README still says each bundle version "will be archived as
-        a .zip file ... and stored in Releases" and is fetched with "python -m monai.bundle
-        download"; same content hash as the copy its capability axis cites
-      accessed: '2026-09-27'
+      shows: MONAI zoo README still says each bundle version "will be archived as a .zip file ... and stored
+        in Releases" and is fetched with "python -m monai.bundle download"; same content hash as the copy
+        its capability axis cites
+      accessed: '2026-12-17'
       http_status: 200
       content_sha256: 21d14ec7c5e9e57b69b97cf66fd2c6e7edf3b5eb1ca85f54544b5ee30666ab69
-  last_verified: '2026-09-27'
+  last_verified: '2026-12-17'
   sources:
   - url: https://ungh.cc/repos/pytorch/hub/files/master/README.md
     shows: '"We accept submission to PyTorch hub through PR in `hub` repo." "Add a
       `hubconf.py` in your repo". "Currently we don''t support hosting pretrained
       weights, users with pretrained weights need to host them properly themselves."'
-    accessed: '2026-09-27'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: ae7bd7ee0ab39cb094ee1d0e5cd60f5d198e847bfd927140e074ea8cf19bfd51
   - url: https://pytorch.org/hub/
     shows: '"Discover and publish models to a pre-trained model repository designed
       for research exploration." "This is a beta release"; 75 type tags across the
       listed models'
-    accessed: '2026-09-27'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 6b89527bd68e2ee40b3e575e2b9886209abd6ee42d1771b66ec34e6f58602097
+    content_sha256: dcf802af868754f7a2c3fa4228b959edf1eae53c930a9fe7c227167053b0a971

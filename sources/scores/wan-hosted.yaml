@@ -1,0 +1,133 @@
+product: wan-hosted
+openness:
+  score: 1
+  class: closed
+  components:
+    weights:
+      value: closed
+      detail: Wan 3.0 is served only through Alibaba Cloud Model Studio and wan.video; the AlibabaCloud-Official/Wan3.0
+        repository holds only a LICENSE and a README, and the Wan-AI Hugging Face account has no repository
+        for it
+    data:
+      value: closed
+      detail: nothing is published for Wan 3.0
+    code:
+      value: closed
+      detail: no code is published for Wan 3.0
+    license:
+    - name: Proprietary
+      detail: Wan 3.0 is available only under Model Studio API terms
+  governing_release: Wan 3.0
+  confidence: medium
+  note: Wan 3.0 can only be used through Alibaba Cloud's API and its wan.video platform, and no weights,
+    code or training data have been published for it. Alibaba's downloadable Wan 2.1 and 2.2 models are
+    a separate entry.
+  raw: weights:closed(Wan 3.0 is served only through Alibaba Cloud Model Studio and wan.video; the AlibabaCloud-Official/Wan3.0
+    repository holds only a LICENSE and a README, and the Wan-AI Hugging Face account has no repository
+    for it);data:closed(nothing is published for Wan 3.0);code:closed(no code is published for Wan 3.0);license:Proprietary(Wan
+    3.0 is available only under Model Studio API terms)
+  last_verified: '2026-12-17'
+  sources:
+  - url: https://help.aliyun.com/en/model-studio/wan3-video-generation-api-reference
+    shows: 'Model Studio API reference: "wan3.0-video-prime" and "wan3.0-video" as the valid model names,
+      called on regional Model Studio endpoints with an API key; "It can generate videos up to 30 seconds
+      long at a frame rate of 30 fps."'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 249140577a2bc8e6ccc91c9f81d1132c61690f61a1341331dc29a2f828e8a07f
+    establishes:
+    - weights
+    - license
+  - url: https://www.alibabacloud.com/blog/wan3-0-30-second-ai-video-generation-from-any-input_603452
+    shows: '"Wan3.0 is the new generation of Alibaba''s Wan video generation model family, now available
+      on Alibaba Cloud Model Studio", with API pricing from "$0.05/second (480P)" and "Availability Alibaba
+      Cloud Model Studio".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 7fd1bb64e0c8f1bae671e50a8899b5f220d1783edeb16dfb0ea3d05768d3a8ae
+    establishes:
+    - weights
+    - data
+    - code
+  - url: https://ungh.cc/repos/AlibabaCloud-Official/Wan3.0/files/main
+    shows: 'File list of AlibabaCloud-Official/Wan3.0: LICENSE and README.md only; no weights or code.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: e6cb44a0350856802be63b889625d6127a7a9e56d6ef9704c08de13f2cde4ac8
+    establishes:
+    - weights
+    - code
+  - url: https://raw.githubusercontent.com/AlibabaCloud-Official/Wan3.0/main/README.md
+    shows: 'README: "Wan 3.0 is a state-of-the-art AI video generation model powered by Alibaba Cloud",
+      linking the hosted wan.video site and its Wan Explore gallery; it offers no download.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 9b97703d31d99ebd885b0ad7b44ec3c784404aca48250860410c4107ab94e1fc
+    establishes:
+    - weights
+  - url: https://huggingface.co/api/models?author=Wan-AI&sort=downloads&direction=-1&limit=100
+    shows: 'Hugging Face listing of the Wan-AI account: 27 public repositories, the Wan 2.1 and 2.2 checkpoints,
+      their Diffusers builds and Wan-Dancer-14B; no Wan 2.5, 2.6, 2.7 or 3.0 repository.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: f8443f6b11f0ddd515186ad79e695f44dce356e7caa718db8a73b209574aba35
+    establishes:
+    - weights
+adoption:
+  level: null
+  reach: null
+  signal_type: unknown
+  confidence: low
+  note: Alibaba publishes no user, request or generation count for its hosted Wan models, and a hosted
+    model has no download count. The Hugging Face downloads of the open Wan 2.1 and 2.2 models belong
+    to the separate Wan entry and are not counted here.
+  last_verified: '2026-12-17'
+  sources:
+  - url: https://www.alibabacloud.com/blog/wan3-0-30-second-ai-video-generation-from-any-input_603452
+    shows: 'Launch post for Wan 3.0, read for a usage figure: specifications, use cases and per-second
+      API pricing, with no count of users, requests or videos generated.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 7fd1bb64e0c8f1bae671e50a8899b5f220d1783edeb16dfb0ea3d05768d3a8ae
+  - url: https://raw.githubusercontent.com/AlibabaCloud-Official/Wan3.0/main/README.md
+    shows: 'README of the Wan 3.0 repository, read for a usage figure: features and creative modes, with
+      no count of users or generations.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 9b97703d31d99ebd885b0ad7b44ec3c784404aca48250860410c4107ab94e1fc
+capability:
+  score: 4
+  basis: benchmark
+  basis_detail: Artificial Analysis Text to Video Arena, without-audio board (AA-Video-T2V-Silent v2.1);
+    best-placed release, Wan 3.0
+  value: 'AA-Video-T2V-Silent v2.1, the without-audio text-to-video board, read 2026-12-17: Wan 3.0 7th
+    of 48 at an Elo of 1140, above every open-weights entry, the first of which, Hyperflow H3, is 9th.
+    Wan2.7-260612 is 29th. On the image-to-video board, AA-Video-I2V-Silent v2.1, Wan 3.0 is 21st of 51.'
+  confidence: medium
+  relative_to: minimax-hailuo
+  relation: one_above
+  comparison:
+    last_attested: '2026-12-17'
+    sources:
+    - url: https://artificialanalysis.ai/video/leaderboard/text-to-video
+      shows: 'Re-read of the peer: on "AA-Video-T2V-Silent v2.1" (48 entries) "MiniMax H3 (768p)" is 11th
+        at an Elo of 1128, in the upper half, below "Wan 3.0" at 7th.'
+      accessed: '2026-12-17'
+      http_status: 200
+      content_sha256: 0d3d383ec3a46fca093fc9a0bbee74b9914f5cd1914ee696e851547fc9512b47
+  note: Wan 3.0 places just outside the top three of the silent video arena and above every model with
+    open weights, a step above MiniMax H3.
+  last_verified: '2026-12-17'
+  sources:
+  - url: https://artificialanalysis.ai/video/leaderboard/text-to-video
+    shows: 'Board "AA-Video-T2V-Silent v2.1", 48 entries: "Wan 3.0" rank 7 (Elo 1140, no open weights),
+      linked to the Wan model family; "Hyperflow H3" rank 9 (1136, open weights at huggingface.co/videorebirth/hyperflow);
+      "Wan2.7-260612" rank 29; no entry ranked above Wan 3.0 links open weights.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 0d3d383ec3a46fca093fc9a0bbee74b9914f5cd1914ee696e851547fc9512b47
+  - url: https://artificialanalysis.ai/video/leaderboard/image-to-video
+    shows: 'Board "AA-Video-I2V-Silent v2.1", 51 entries: "Wan 3.0" rank 21 (Elo 1088, no open weights).'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: bcb55dd3cc5184705d02187787ace9c2c30f0ad6fb73ba622c6a21f979b532fc

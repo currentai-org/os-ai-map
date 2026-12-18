@@ -290,6 +290,23 @@ its finding into the score note, where the queue cannot see it — so a stale ho
 announce itself; it just sits there, contradicted by a note nobody re-read. Before adding an
 entry, read the axis's note and its source dates. Before trusting an existing one, do the same.
 
+### A date whose evidence lapses moves into its hold
+
+Remove an active verification date when its evidence has become unverifiable or its measurement
+inventory has materially changed: a source the band rests on that now refuses every read, or a
+derived adoption date whose run read fewer of the artifacts than the record now declares. Preserve
+historical dates, evidence, and defensible bands in the corresponding holds. The axis keeps the
+band its evidence last defensibly supported
+([`capability.md`](capability.md#weighing-the-evidence-behind-a-band) for capability), and the
+hold that now covers it records the date it lost, the evidence that date rested on, and what
+would settle it. Removing the date is a person's call, made for one of those two reasons and never
+because a later measurement disagrees, which leaves an earned date where it is
+([An earned date survives a later disagreement](#how-an-adoption-date-is-earned)). A
+confirmation that was valid when earned remains part of the historical evidence even when its
+active date is removed, which is why the hold keeps it. The hold still claims only that the axis
+is unconfirmed now; the confirmation it records is the history behind that claim. A release reads
+it there (`skills/publish-release/SKILL.md`, "Dropped dates").
+
 ### An ended product is outside the window
 
 A product whose record declares `end_of_life.ended` has stopped, and its record stands as it was
@@ -691,13 +708,14 @@ abstains when its list shows no data files. A model's cut-off list with no weigh
 as no weights, which the check does not yet guard against.
 
 One kind of model record is not read against the claim at all. A product can cite, under
-`weights`, the record of a tier it does not distribute, to show that the tier ships no weights:
-voyage-embeddings cites voyage-4-large's tokenizer-and-config repository beside voyage-4-nano's
-weights. When the source's own `shows` records the absence ("no weight file", "only a LoRA
-adapter"), the record was cited for that absence. Its file list then neither disagrees with
-`weights: open` nor confirms it, so the check abstains, and byte identity or the `shows` match
-decides. Only the source's `shows` counts here, not the component's detail, and quoting a file
-name such as `adapter_model.safetensors` is not a statement that weights are absent.
+`weights`, the record of a tier it does not distribute, to show that the tier ships no weights,
+beside the record of a tier whose weights it does distribute: a tokenizer-and-config repository
+for an API-only tier, cited next to an open checkpoint. When the source's own `shows` records the
+absence ("no weight file", "only a LoRA adapter"), the record was cited for that absence. Its
+file list then neither disagrees with `weights: open` nor confirms it, so the check abstains, and
+byte identity or the `shows` match decides. Only the source's `shows` counts here, not the
+component's detail, and quoting a file name such as `adapter_model.safetensors` is not a
+statement that weights are absent.
 
 A byte-identical body does not bypass this. The fields are read on an unchanged record too,
 because a record that contradicted its claim when it was recorded still contradicts it, and
@@ -812,7 +830,10 @@ against the band the score records, and each row reaches one of two outcomes:
 * **The measured band differs.** Nothing was confirmed. The stored date stays exactly where it
   is, and the product goes on the tier-change queue naming both levels and the route, for a
   person to settle. A run that disagrees with a score never writes to that score, and a date it
-  declines to move is the normal outcome rather than a failure.
+  declines to move is the normal outcome rather than a failure. The disagreement is also kept in
+  the persistent disagreement queue, which records when it was first and last observed, so a
+  product measured every week whose band is unresolved reads apart from one nobody has looked at
+  ([adoption](adoption.md#when-a-re-read-may-re-band-and-when-it-may-not)).
 
 **An earned date survives a later disagreement.** A confirmation holds for the observation it
 rests on. When a later run measures a different band, the axis keeps the date the last matching

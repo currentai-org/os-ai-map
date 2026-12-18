@@ -23,20 +23,20 @@ openness:
   raw: license:Proprietary;service:proprietary(Google SaaS);source:closed;isolation-runtime:gVisor(open
     source, github.com/google/gvisor) but the Cloud Run product/control-plane is proprietary;managed-only(no
     self-host)
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://cloud.google.com/run
-    shows: The Cloud Run product page lists "Any language, any library, any binary" and says "GPU instances
-      start in 5 seconds and scale to zero."
-    accessed: '2026-09-29'
+    shows: The Cloud Run product page offers "Deploy containers or source code in any language" and says
+      "GPU instances start in 5 seconds and scale to zero.", as a Google-run service.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 3471af1aa616f7ca55fd735cd1a849ac3e973bfaef90e5e0e37e7084f1a31c12
+    content_sha256: a1ef02b47e38d140b246c51c5d588258c819eeb045adeb7b80d76d3ac8d9d36e
   - url: https://github.com/google/gvisor
     shows: gVisor (Cloud Run's isolation runtime) is the open source component, distinct from the closed
       product
-    accessed: '2026-08-13'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 339661507268dd04b1d14b0ed4f58fc72ca4180285157c49d2256e7aba2de94c
+    content_sha256: 3e70beb67e215777f37a0336a8c699d9d17e120c78e87cc0c23915ba4d42c125
     establishes:
     - source
   - url: https://cloud.google.com/terms/
@@ -44,9 +44,9 @@ openness:
       at" the Services Summary and, in section 3.3, bar customers from copying or creating a "derivative
       work of the Services; (b) reverse engineer," or attempting to "extract any or all of the source code
       of, the Services".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 98e9016f59b77b7feedba316517d1fcd77c9b6fdd7d6334c3119bfe886060394
+    content_sha256: 683a37f1cdd876dd51f221bd0a74dc0adb12f26042b230dde9d41d41537ed4d7
     establishes:
     - license
     - source
@@ -55,16 +55,16 @@ openness:
       "Cloud Run Services lets you run http request-driven workloads in a fully serverless manner." and
       "Cloud Run Jobs let you run serverless containers that run a specific task to completion and then
       exit."'
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 212afdc300e5f7d164b363f75577ae159c78cc21d8b56294c37b0c25e88c0f49
+    content_sha256: 909336367bd6e5262fdd286e55fefbee2aa5ba05e00593e74262e83416f74b74
     establishes:
     - license
     - source
   - url: https://raw.githubusercontent.com/google/gvisor/master/LICENSE
     shows: The gVisor repository LICENSE file, the open isolation runtime used by Cloud Run and distinct
       from the proprietary service, is the "Apache License" text headed "Version 2.0, January 2004".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 0fbab5c58efbdf6d31e8085214f2dd821659c03d73cff3ed2b08e98826ea1cd9
 adoption:
@@ -91,55 +91,57 @@ capability:
     breadth: any OCI container (very broad); persistence: stateless request model + volume mounts, plus
     Preview long-running instances; scale: autoscaling from zero on a hyperscaler'
   confidence: medium
-  note: Cloud Run runs any container image at hyperscaler scale, with scale to zero and GPU instances, and
-    isolates it in either a gVisor-based or a Linux microVM-based execution environment. Its sandbox mode
-    for untrusted or AI-generated code and its long-running instances for background agents are both still
-    in preview, and independent ComputeSDK benchmarks place its start-up speed mid-field among sandbox providers.
-  last_verified: '2026-09-29'
+  note: Cloud Run runs any container image at hyperscaler scale, with scale to zero and GPU instances, isolated
+    in a gVisor-based or Linux microVM-based environment. Its sandbox mode for untrusted code and its long-running
+    instances are still in preview, and independent sandbox benchmarks currently score it near the bottom
+    of the field.
+  last_verified: '2026-12-17'
   sources:
   - url: https://cloud.google.com/blog/products/serverless/whats-new-for-cloud-run-at-next26
     shows: The launch blog previews individual instances, "you can create individual Cloud Run instances",
       for long-running background agents and describes a built-in sandbox tool as "you will be able to very
       quickly spin up an ephemeral sandbox".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: bc2a9aa3460e8c98f9d9bc95701754f123ace480641676adc247d8a819044101
+    content_sha256: 01836c9cb5ef73189aff7b24bd1007feee1ff3473986bc43a3fcbeb350b6362f
   - url: https://cloud.google.com/run
-    shows: The Cloud Run product page lists "Any language, any library, any binary" and says "GPU instances
-      start in 5 seconds and scale to zero."
-    accessed: '2026-09-29'
+    shows: The Cloud Run product page offers "Deploy containers or source code in any language" with "Instant
+      autoscaling with true scale-to-zero", and says "GPU instances start in 5 seconds and scale to zero."
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 3471af1aa616f7ca55fd735cd1a849ac3e973bfaef90e5e0e37e7084f1a31c12
+    content_sha256: a1ef02b47e38d140b246c51c5d588258c819eeb045adeb7b80d76d3ac8d9d36e
   - url: https://www.computesdk.com/benchmarks/sandboxes/
-    shows: The ComputeSDK page describes "Independently verified sandbox benchmarks run on a recurring schedule"
-      and lists Cloud Run 11th of 27 on the 2026-09-25 Sandbox Burst TTI composite score with 93.9; the
-      page body no longer carries a median time-to-interactive in seconds.
-    accessed: '2026-09-29'
+    shows: 'ComputeSDK sandbox benchmarks page, "Independently verified sandbox benchmarks run on a recurring
+      schedule", read Dec 17, 2026: Google Cloud Run scores 0.00 on Filesystem Snapshot & Restore, OCI Boot
+      TTI and Burst Survival, and 57.89 on OS Capabilities, 40th of 43; the page carries no time-to-interactive
+      in seconds.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: aa0fba9d3db185e59774586266691198c3bb77858409c989e83f4ebfc11530cf
+    content_sha256: 1178a55e8b51454170bfca58a128d2074957d32304a91dda133fb49140e234e3
   - url: https://docs.cloud.google.com/run/docs/configuring/services/sandboxes
-    shows: The Cloud Run sandboxes docs page is marked Preview and says "Cloud Run sandboxes provide a fast,
-      secure, and isolated environment to" execute untrusted code or run tools such as AI agents, enabled
-      with the sandbox-launcher flag on a service.
-    accessed: '2026-09-29'
+    shows: The Cloud Run sandboxes docs page is marked Preview and says "Cloud Run sandboxes provide an
+      isolated environment to run untrusted code or tools within your existing service in the second-generation
+      environment", enabled with the --sandbox-launcher flag on a service.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: f3b06726fa6e79d6c52730603db328be18e79ebe70445d1ce9812320ad71eeb6
+    content_sha256: 784108af0f7a36d3dd9e4a39001bbe785f05adfb6c17f211a35c973fb0ea4465
   - url: https://cloud.google.com/run/docs/securing/security
-    shows: The security design overview lists a gVisor-based first generation and a second generation described
-      as "Based on Linux microVMs, this option provides more" compatibility and performance for custom workloads.
-    accessed: '2026-09-29'
+    shows: The security design overview says "The first generation execution environment is based on the
+      gVisor container security platform" and "The second generation execution environment is based on Linux
+      microVMs and provides more compatibility and performance for custom workloads".
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 20e8870d57aaf17d9aa14efae4904b63f973030277f7e7db1e1819723d87de4d
+    content_sha256: 9e7d499036d1c5f8ce44cd2b2ac902c381f6a879283c30696c02589ebb53f83c
   - url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
     shows: The overview says "You can deploy code written in any programming language on Cloud Run if you
       can build a container image from it." and describes "Cloud Run is a fully managed application platform
       for running your code, function, or container".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: c4788bd8a96b5ff5ea4b29c4dcd6ab8900a760cccdfe16ebfdd77aefb17b2eab
+    content_sha256: a1e0f169ff07197dd48589a7392a907c2526e758aba920ce5d406d4e5104dc8d
   - url: https://cloud.google.com/run/pricing
     shows: The pricing page separates "Services (Requests-based billing)" from "Services (Instance-based
       billing)".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 456f536ee71d10e3a7d935947bf687b73035753bf954b802cbc14f7029f2ce9c
+    content_sha256: bb790efdb25bf461c9ffad293b58613970b6cfeb44019c47248c5e11e2895946

@@ -14,54 +14,153 @@ openness:
       detail: inference scripts only; no training code
     license:
     - name: MIT
-      detail: the weights and the root of the repository; the triposg/ code directory also carries the Tencent Hunyuan
-        FlashVDM Community License for code derived from FlashVDM
+      detail: the weights and the root of the repository
+    - name: Tencent-Hunyuan-FlashVDM-Community-License
+      detail: triposg/LICENSE, over the triposg/ package of pipelines, transformer and VAE that every inference
+        script imports, code the NOTICE says is derived from FlashVDM; excludes the EU, UK and South Korea,
+        and a licensee above 1 million monthly active users must ask Tencent
+    - name: Tencent-Hunyuan-Community-License
+      detail: the NOTICE says the software contains code derived from HunyuanDiT, which Tencent licenses
+        under this license, without naming the files; it excludes the same three territories
+    context:
+      optional-preprocessing:
+        value: bria-rmbg-1.4
+        detail: BRIA's RMBG-1.4 background remover, licensed for non-commercial use; the image-to-3D script
+          downloads and loads it on every run but calls it only on an input without a usable alpha channel.
+          An image already cut out with a permissively licensed remover such as BiRefNet (MIT) or rembg
+          (MIT) skips it, and the scribble script does not use it, so it does not govern
   confidence: high
-  note: The TripoSG weights are MIT-licensed and download freely, though part of the inference code is derived from
-    Tencent's FlashVDM and carries Tencent's regional license. Only inference code is published and the training
-    data is described but not released.
-  raw: weights:open(TripoSG and TripoSG-scribble download from Hugging Face without a gate);data:described(the paper
-    and README describe two million curated image-SDF pairs; none are released);code:partial(inference scripts only;
-    no training code);license:MIT(the weights and the root of the repository; the triposg/ code directory also carries
-    the Tencent Hunyuan FlashVDM Community License for code derived from FlashVDM)
-  last_verified: '2026-09-26'
+  note: The TripoSG weights are MIT-licensed and download freely, but the inference package they run in
+    is derived from Tencent's FlashVDM and HunyuanDiT and carries Tencent's community license, which does
+    not apply in the EU, the UK or South Korea. The image-to-3D script also loads a background remover licensed
+    for non-commercial use, which an image already cut out with a permissively licensed tool never calls.
+    Only inference code is published and the training data is not released.
+  raw: weights:open(TripoSG and TripoSG-scribble download from Hugging Face without a gate);data:described(the
+    paper and README describe two million curated image-SDF pairs; none are released);code:partial(inference
+    scripts only; no training code);license:MIT(the weights and the root of the repository)+Tencent-Hunyuan-FlashVDM-Community-License(triposg/LICENSE,
+    over the triposg/ package of pipelines, transformer and VAE that every inference script imports, code
+    the NOTICE says is derived from FlashVDM; excludes the EU, UK and South Korea, and a licensee above
+    1 million monthly active users must ask Tencent)+Tencent-Hunyuan-Community-License(the NOTICE says the
+    software contains code derived from HunyuanDiT, which Tencent licenses under this license, without naming
+    the files; it excludes the same three territories);optional-preprocessing:bria-rmbg-1.4(BRIA's RMBG-1.4
+    background remover, licensed for non-commercial use; the image-to-3D script downloads and loads it on
+    every run but calls it only on an input without a usable alpha channel. An image already cut out with
+    a permissively licensed remover such as BiRefNet (MIT) or rembg (MIT) skips it, and the scribble script
+    does not use it, so it does not govern)
+  last_verified: '2026-12-17'
   sources:
   - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/LICENSE
     shows: 'Root LICENSE body: "MIT License / Copyright (c) 2025 VAST-AI-Research and contributors."'
-    accessed: '2026-09-26'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 0fc2acd0176b345d3da59f466861ad09b78698de4200739aeaa2ffc9ae7a6842
     establishes:
     - license
   - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/triposg/LICENSE
-    shows: 'triposg/LICENSE body: "TENCENT HUNYUAN FLASHVDM COMMUNITY LICENSE AGREEMENT".'
-    accessed: '2026-09-26'
+    shows: 'triposg/LICENSE body: "TENCENT HUNYUAN FLASHVDM  COMMUNITY LICENSE AGREEMENT"; "THIS LICENSE
+      AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KORE"; "\"Territory\" shall
+      mean the worldwide territory, excluding the territory of the European Union, United Kingdom and South
+      Korea."; section 4: "greater than 1 million monthly active users in the preceding calendar month,
+      You must request a license from Tencent".'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 45b0bfa2fc9a8a8182c953d67728b4bec2f348fb3629de7e75ceeebbfaa493f0
     establishes:
     - license
   - url: https://huggingface.co/api/models/VAST-AI/TripoSG?expand[]=downloads&expand[]=likes&expand[]=cardData&expand[]=gated&expand[]=lastModified&expand[]=createdAt&expand[]=private&expand[]=disabled&expand[]=siblings
     shows: 'Hugging Face API record: cardData license mit, gated false.'
-    accessed: '2026-12-12'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 2fb6d078c182a4f9e5201ec53335e9c8eb2b66cbde2aefea16014c004ee47fc0
+    content_sha256: 170d4ca105c8f96084f9e599cae3eb400e10e0988bc94887fc82ed938606f715
     establishes:
     - weights
   - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main
-    shows: 'Repository file list: inference_triposg.py, inference_triposg_scribble.py and inference_vae.py; no training
-      script.'
-    accessed: '2026-09-26'
+    shows: 'Repository file list: inference_triposg.py, inference_triposg_scribble.py and inference_vae.py;
+      no training script.'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: b37ba1213cb3eef6341b00502c3c3412ee5ec6421b8f0324e3b744eb6d9b5359
     establishes:
     - code
   - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/README.md
     shows: 'README: "Trained on 2 million meticulously curated Image-SDF pairs"; no dataset release.'
-    accessed: '2026-09-26'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 87024a832f6dc1e81ba3078485b282095fb31941898f81b1c6bfe02d5454288d
     establishes:
     - data
+  - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/NOTICE
+    shows: 'NOTICE: "This software contains code derived from FlashVDM (https://github.com/Tencent/FlashVDM).
+      Notice: Tencent Hunyuan FlashVDM is licensed under the Tencent Hunyuan FlashVDM  Community License
+      Agreement"; the same for HunyuanDiT under "the Tencent Hunyuan Community License Agreement"; RMBG
+      "License: bria-rmbg-1.4".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: b2a2b68a04f338d53fa7676c2033acb5dd165d0ce6324be0fa14894ee0bb0f39
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/scripts/inference_triposg.py
+    shows: '"from triposg.pipelines.pipeline_triposg import TripoSGPipeline"; "snapshot_download(repo_id=\"briaai/RMBG-1.4\",
+      local_dir=rmbg_weights_dir)"; "# init rmbg model for background removal".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 0a7f80a90851cf087ec24f7665605009baf929ea870f9ac11b35c9cac80c8e34
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/VAST-AI-Research/TripoSG/files/main/scripts/image_process.py
+    shows: load_image keeps a four-channel image's alpha when is_valid_alpha passes, and calls rmbg only
+      under "if alpha is None:" ("# seg from rmbg").
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: d724e7c22b00c4972535a8fd1b5404d263b6407a0cb86b779852e89a0cfa3f42
+    establishes:
+    - license
+  - url: https://huggingface.co/briaai/RMBG-1.4/raw/main/README.md
+    shows: 'Card metadata "license_name: bria-rmbg-1.4"; "RMBG v1.4 is available as a source-available model
+      for non-commercial use."; License: "The model is released under a Creative Commons license for non-commercial
+      use." and "Commercial use is subject to a commercial agreement with BRIA."'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 3158f0a9d0505cfa844b636c520ebdb065257e755b82c4cb963490aca2403921
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/VAST-AI/TripoSG-scribble
+    shows: 'Hugging Face API record: "gated":false, cardData license mit.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 1f6c775bd7fb7423ad99e6cddf5d44ddb7c8518495a9a2debdc95188f5d1b8ca
+    establishes:
+    - weights
+  - url: https://huggingface.co/ZhengPeng7/BiRefNet/raw/main/README.md
+    shows: 'BiRefNet card metadata "license: mit"; the usage example ends with "image.putalpha(mask)", returning
+      the image with its background removed as alpha.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: ceac4a1bb69b807eac5510bff80ff5599f606ef7458bee3b54b68d866e868532
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/ZhengPeng7/BiRefNet/files/main/LICENSE
+    shows: 'BiRefNet LICENSE body: "MIT License / Copyright (c) 2024 ZhengPeng".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 92a7089e0915fc32bc40067560b398f1e6a7a5958abd7d04eda393629a5acefb
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/danielgatis/rembg/files/main/LICENSE.txt
+    shows: 'rembg LICENSE body: "MIT License / Copyright (c) 2020 Daniel Gatis".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 90a3215072968fd304669c5389f04f1274a587abdd0507d99dead0f5511f8999
+    establishes:
+    - license
+  - url: https://ungh.cc/repos/danielgatis/rembg/files/main/README.md
+    shows: 'rembg README: "rembg i path/to/input.png path/to/output.png" writes the image with its background
+      removed; the models it names include "birefnet-general".'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 31a8c8f5f32358ce30c5c8db8f332f9e24d1cb21967a6b619de26da18f6c4646
+    establishes:
+    - license
 adoption:
   level: 1
   reach: <10K
@@ -87,25 +186,41 @@ adoption:
     http_status: 200
     content_sha256: 4b8c241b9804fd4206504794b076d735b211f719ce76b398d3fb1323afa92c61
 capability:
-  score: 1
+  score: 2
   basis: benchmark
-  basis_detail: 3D Arena (Hugging Face), image-to-3D render board
-  value: '3D Arena, read 2026-09-26: TripoSG has no entry on the render board, the arena''s default ranking; it
-    places 9th of 21 (score 1224) on the separate topology board'
+  basis_detail: 3D Arena (Hugging Face), topology board, read against the image-to-3D render board
+  value: '3D Arena, read 2026-12-17: TripoSG has no entry on the render board (25 models). On the topology
+    board (23 models) it is 10th (score 1230), above every model the topology board shares with the render
+    board''s lower half: Pixal3D, SF3D, MeshFormer, Real3D, TRELLIS.2-4B, SPAR3D, TripoSR, UniLat3D-Mesh,
+    Meshy-5 and 3DTopia-XL (13th to 25th on render). It also sits above InstantMesh (render 12th, topology
+    17th) and below Hunyuan3D-2 and Hunyuan3D-2.1 (render 9th and 10th, topology 1st and 5th).'
   confidence: medium
-  relative_to: hunyuan-3d
-  relation: two_below
-  note: TripoSG is not ranked on the image-to-3D arena's main board for rendered quality, where Hunyuan3D sits in
-    the upper half. It appears only on the arena's mesh-topology board, mid-table.
-  last_verified: '2026-09-26'
+  relative_to: triposr
+  relation: at
+  comparison:
+    last_attested: '2026-12-17'
+    sources:
+    - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
+      shows: 'Re-read of the peer: render-board entry "TripoSR" (rank 21 of 25, score 1084, 11395 votes),
+        in its lower half.'
+      accessed: '2026-12-17'
+      http_status: 200
+      content_sha256: bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b
+  note: TripoSG is ranked only on the image-to-3D arena's mesh-topology board, where it sits in the top
+    half, above every model the arena's main render board places in its lower half. The two boards order
+    models differently, InstantMesh for one, so its topology standing is not read as an upper-half place
+    on the render board.
+  last_verified: '2026-12-17'
   sources:
   - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
-    shows: The render board lists 24 models and no "TripoSG" entry.
-    accessed: '2026-09-26'
+    shows: The render board lists 25 models, from "PicGen3D" (rank 1) to "3DTopia-XL" (rank 25), and no
+      TripoSG entry.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 851c701579171a41e52e65f1ac76d3920a9de594250befcbad250b0e2151465c
+    content_sha256: bb0835bae00199d2b0512e275b5ede107995526e6335548871c3295fe6d2a03b
   - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology
-    shows: Topology-board entry "TripoSG" (score 1224, 807 votes).
-    accessed: '2026-09-26'
+    shows: 'Topology board, 23 models: "TripoSG" (rank 10, score 1230, 838 votes), above "InstantMesh" (rank
+      17) and "TripoSR" (rank 22), below "Hunyuan3D-2" (rank 1) and "Hunyuan3D-2.1" (rank 5).'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 740825f79e09b85c6805bb32f884aac9bd9cdc49dce994530c55abb8d3762ba5
+    content_sha256: e4d8e0309738589374fbc5755361bd57c8b13009e5b5f7f4ebf3002534f82d34
