@@ -20,35 +20,36 @@ openness:
   raw: license:MinerU-Open-Source-License(Apache-2.0 plus commercial thresholds; not OSI);source:public(the
     repository builds the extraction pipeline the package installs);core-gated:ungated(nothing is withheld
     from the published tree; the constraint is in the license, not in the build)
-  last_verified: '2026-10-07'
+  last_verified: '2026-12-18'
   sources:
   - url: https://raw.githubusercontent.com/opendatalab/MinerU/master/LICENSE.md
     shows: 'LICENSE.md body: ''MinerU is licensed under Apache License 2.0 and is subject to the additional
       terms below.'' Section 1 requires a separate commercial license where an entity and its affiliates exceed
       100 million monthly active users or USD 20 million total monthly revenue; Section 2 imposes a prominent-attribution
       obligation on online services; Section 3 terminates the license automatically where either is not met.'
-    accessed: '2026-10-07'
+    accessed: '2026-12-18'
     http_status: 200
     content_sha256: 2d9aeb5d15159329a20dd804f251c64860ba954fbd26ec02f802220e6d71cf5c
     establishes:
     - license
   - url: https://api.github.com/repos/opendatalab/MinerU
-    shows: Repo metadata - license spdx_id NOASSERTION, archived false, 78,805 stars - for opendatalab/MinerU.
-    accessed: '2026-08-30'
+    shows: Repo metadata - license spdx_id NOASSERTION, archived false, 85,346 stars - for opendatalab/MinerU.
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 9cca7dcf8f2e6206b23ceb3d0c6438404974a962566c8dabb0cafdcd8ae1feb6
+    content_sha256: 954bf6ceede6fd76f1161bef86618836ff6f7dd2bbd0eef728966b4f26ed9562
     establishes:
     - license
     - source
   - url: https://raw.githubusercontent.com/opendatalab/MinerU/master/README.md
     shows: 'README, read for the distribution and gating question: "MinerU use neural network models for
       local `basic`, `standard`, and `advanced` parsing", "A Standard server provides `basic`, `standard`,
-      and `advanced` request tiers.", and "Documents are not automatically uploaded to the official service;
-      remote parsing requires explicit configuration." Every quality tier runs from the published package,
-      and the official remote service is an opt-in alternative rather than a carve-out.'
-    accessed: '2026-10-07'
+      and `advanced` request tiers.", and "By default, `mineru` parses documents locally. A document is
+      sent for remote parsing only when the command uses the `--remote` CLI parameter." Every quality tier
+      runs from the published package, and the official remote service is an opt-in alternative rather than
+      a carve-out.'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 69c967e98536be101b5dc3420703d28cc1e0250eeca3b5bf156b060ac4ccfacb
+    content_sha256: 9795cb31698e0603a8144ee6e5f070efd5cfb212e8145e8aee9debbe9203d369
     establishes:
     - source
     - core-gated
@@ -75,32 +76,38 @@ capability:
   score: 4
   basis: feature_matrix
   basis_detail: 'category feature matrix: multi-format document understanding with layout, tables and formulas'
-  value: 'MinerU 4.0: PDF and image parsing across four quality tiers, from fast native parsing to VLM parsing,
-    with tables, formulas, figures, complex layouts and OCR for scanned pages; Office, OpenDocument, EPUB,
-    OFD, HTML and CSV parsed natively; one document model rendered as Markdown, HTML, LaTeX, DOCX or structured
-    JSON content lists.'
+  value: 'MinerU 4.x: PDF and image parsing across four quality tiers, from fast native parsing to VLM parsing,
+    with tables, formulas, figures, complex layouts and OCR for scanned pages; Office, OpenDocument, RTF,
+    EPUB, OFD, HTML and CSV parsed natively; one document model rendered as Markdown, HTML, LaTeX, DOCX,
+    EPUB, PDF or structured JSON content lists.'
   relative_to: docling
   relation: one_below
   confidence: medium
   note: MinerU parses PDFs and images into one document model that keeps tables, formulas, figures and page
     layout, rendered as Markdown, HTML or structured JSON, but stops short of Docling, which can also return
-    the fields a user defines in a template. Its MinerU2.5-Pro model ranks fourth on OmniDocBench, a benchmark
-    maintained by MinerU's own team.
-  last_verified: '2026-09-29'
+    the fields a user defines in a template. Its MinerU2.5-Pro model places in the top third of OmniDocBench,
+    a benchmark maintained by MinerU's own team, which other models now lead.
+  last_verified: '2026-12-18'
   sources:
   - url: https://raw.githubusercontent.com/opendatalab/MinerU/master/README.md
-    shows: 'The raw README for MinerU 4.0 lists input formats "PDF, images, DOC/DOCX, PPT/PPTX, XLS/XLSX,
-      RTF, ODT/ODS/ODP, EPUB", says "one document model supports nine rendering targets: Markdown, HTML,
-      LaTeX, DOCX, EPUB, PDF, Structured Content, and Content List V1/V2", offers "Basic for OCR and model-based
-      parsing", and calls MinerU "especially useful when documents contain OCR text, tables, formulas, figures,
-      or complex page layouts".'
-    accessed: '2026-09-29'
+    shows: The raw README offers "AI-ready Markdown and structured data", lists Word, PowerPoint, Excel,
+      RTF, OpenDocument, EPUB, OFD, HTML, MHTML and CSV inputs beside PDF and images, says "PDF and images
+      support every quality tier (`flash`, `basic`, `standard`, `advanced`)", and calls MinerU "especially
+      useful when documents contain OCR text, tables, formulas, figures, or complex page layouts".
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 69c967e98536be101b5dc3420703d28cc1e0250eeca3b5bf156b060ac4ccfacb
+    content_sha256: 9795cb31698e0603a8144ee6e5f070efd5cfb212e8145e8aee9debbe9203d369
   - url: https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/README.md
     shows: The OmniDocBench README, published by OpenDataLab, ranks "Comprehensive evaluation of document
-      parsing on OmniDocBench (v1.6_full)" with "TeleOCR" first at "96.91", then "OvisOCR2" at "96.47",
-      "PaddleOCR-VL-1.6" at "96.34" and "MinerU2.5-Pro" at "95.75".
-    accessed: '2026-09-29'
+      parsing on OmniDocBench (v1.6_full)" with "Uzhi-OCR Luma 3.1" first at "97.52" and "TeleOCR" at "96.91";
+      "MinerU2.5-Pro" is 13th of 45 at "95.75".
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: a799f3dabee0d8e2be9f990fc325c3fefadb8d7f8d0cf56148406547d495a3ad
+    content_sha256: dabaf3bbcb81f26b3fff6b213084de9be3b15d3702b38fded1a1e0bd03d120f0
+  - url: https://opendatalab.github.io/MinerU/reference/output_files/
+    shows: The output-files reference lists "Nine rendering targets" - Markdown, HTML, LaTeX, Word, EPUB,
+      PDF, structured content and two content-list formats - and says downloads cover "Markdown ZIP, JSON
+      ZIP (Structured Content), HTML, DOCX, LaTeX ZIP, EPUB, and a PDF rendered from the result."
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 12d3cf41d92bbe670af9d392a673bb031d0981f99b1e34583f22dca22d9005b0

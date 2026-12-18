@@ -79,32 +79,32 @@ adoption:
   reach: null
   signal_type: unknown
   confidence: low
-  note: No usage figure is published for this service specifically, and it publishes no countable artifact
-    - no package, repository or registry entry - so no level is assigned rather than one being inferred from
-    the vendor's platform as a whole.
-  last_verified: '2026-09-16'
+  note: Reducto publishes a running total of the pages it has processed and a list of named customers, but
+    no count of users or of monthly use, so no level is assigned.
   sources:
   - url: https://reducto.ai
-    shows: The product page, read for a usage disclosure; it publishes none specific to this service.
-    accessed: '2026-09-16'
+    shows: The homepage, read for a usage disclosure, says "Over 10,000,000,000 pages processed" and names customers from "startups to Fortune 10 enterprises"; it gives no count of users or of monthly use.
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 0382576e03e45c95d147fa9be61b367bc804ffbad160f39e97b150b2fb7c5ee8
+    content_sha256: 1107d010986be25480692ab3ddf956a022e321054d3591bed877db1e1e7f1c8b
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
   value: PDF, image, spreadsheet and Office parsing to layout-aware JSON and to chunks bounded for embedding;
-    output shaped for a retrieval index rather than for reading
+    schema-driven extraction of the fields a caller defines, such as invoice fields
   confidence: medium
-  relative_to: chandra
+  relative_to: docling
   relation: at
-  note: Reducto parses PDFs, images, spreadsheets and Office documents into layout-aware JSON, then adds
-    a chunking stage bounded for embedding that other converters leave to the caller. That chunking is an
-    addition to the pipeline rather than deeper conversion, so its capability matches Chandra's.
-  last_verified: '2026-09-16'
+  note: Reducto parses PDFs, images, spreadsheets and Office documents into layout-aware JSON, and its Extract
+    API returns the fields a caller defines in a schema, such as an invoice's fields. That puts it level
+    with Docling's template-driven extraction, though as a commercial service with no published implementation.
+  last_verified: '2026-12-18'
   sources:
   - url: https://reducto.ai
-    shows: Reducto's homepage, describing document parsing into layout-aware structure and LLM-ready chunks
-      for retrieval pipelines. Establishes a commercial service with no published implementation.
-    accessed: '2026-09-16'
+    shows: 'Reducto''s homepage: Parse "reads documents like a human would", "capturing complex layouts,
+      tables, and formatting", and Extract pulls "structured data directly from documents with schema-level
+      precision. Whether it''s invoice fields, onboarding forms, or financial disclosures"; a commercial
+      service with no published implementation.'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: 0382576e03e45c95d147fa9be61b367bc804ffbad160f39e97b150b2fb7c5ee8
+    content_sha256: 1107d010986be25480692ab3ddf956a022e321054d3591bed877db1e1e7f1c8b

@@ -61,14 +61,21 @@ capability:
   basis: n/a
   value: null
   confidence: low
-  note: LightOnOCR's Hugging Face record establishes its size, license and download count, but says nothing
-    about whether tables or reading order survive conversion to markdown. Parameter count and inference
-    speed are not a substitute for that, so no capability score is assigned.
+  note: LightOnOCR's model card says it turns documents into clean, naturally ordered text and handles tables,
+    forms and multi-column layouts, but not what form tables take in the output or whether the document's
+    structure survives. Speed and size are not a substitute for that, so no capability score is assigned.
   sources:
   - url: https://huggingface.co/api/models/lightonai/LightOnOCR-2-1B
-    shows: 'The model''s Hugging Face record: what is published, its size class and the declared licence, and
-      no statement about what document structure the output preserves.'
-    accessed: '2026-09-16'
+    shows: 'The model''s Hugging Face record: Apache-2.0, ungated, one safetensors file and evaluation results,
+      and no statement about what document structure the output preserves.'
+    accessed: '2026-12-18'
     http_status: 200
-    content_sha256: e189219f2cf4d9c08a3a280f7c0504ad0f8a9aee0948a4ba152d769f9e5721b3
-  last_verified: '2026-09-16'
+    content_sha256: 08c1e9cc4368a7193d13bad1aefcbb5137c3fe51a041b57c29decdd66a4feda2
+  - url: https://huggingface.co/lightonai/LightOnOCR-2-1B/raw/main/README.md
+    shows: The model card describes "converting documents (PDFs, scans, images) into clean, naturally ordered
+      text without relying on brittle pipelines" and says it "Handles tables, receipts, forms, multi-column
+      layouts, and math notation"; it does not say how tables are rendered in the output.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: d1f6210e238042fa858dc7a8449b40f7e973c7ceca20b2de9f0b0e5523f68394
+  last_verified: '2026-12-18'
