@@ -29,10 +29,9 @@ asks of a sweep, deterministically, and writes only what it derived itself:
   `sources/organizations/<org>.yaml` with `type: unknown` and its handle in
   `sources/org_handles.yaml`, inserted in order.
 
-It never touches `tests/fixtures/identity_edges_pass.json`: ADR-004 item 3 keeps corpus-wide
-fixtures out of proposal pull requests, so the two tests that compare that fixture with the
-registry fail on the pull request by design, and `regenerate.yml` brings the fixture back in line
-on `main` after the merge.
+It never touches `tests/fixtures/identity_edges_pass.json`, and needs no regeneration: that
+fixture derives its tail rows from the registry when it loads, so a pull request that appends
+registry rows passes CI as it stands.
 
 Every proposal ends in one outcome:
 
@@ -542,10 +541,8 @@ def summary_markdown(report: dict) -> str:
         f"- **{counts[REJECTED]} rejected.** Unknown category, no stated license, a fork, archived, "
         "or ruled not new in the resolution ledger.",
         "",
-        "This pull request does not regenerate `tests/fixtures/identity_edges_pass.json`, so "
-        "`test_the_pass_fixture_tail_rows_match_the_corpus` and `test_write_fixture_is_idempotent` "
-        "fail on it by design (ADR-004 item 3). `regenerate.yml` regenerates the fixture on `main` "
-        "after the merge. Any other failure is real.",
+        "Every CI failure on this pull request is real: the identity fixture derives its tail "
+        "rows from the registry, so new rows need no fixture change.",
         "",
         "Each run rebuilds this pull request from `main` with that day's proposals and every "
         "carried one that is not yet on the map or rejected, so a candidate stays in it until it "

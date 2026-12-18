@@ -327,11 +327,10 @@ against that commit. It pushes only if they all pass. The description carries th
 the applier's own reading, the review sheet, and, collapsed and labeled untrusted, what each
 producer reported. CI then runs in full on the pull request.
 
-A `new-candidate` pull request fails two tests by design: `test_the_pass_fixture_tail_rows_match_the_corpus`
-and `test_write_fixture_is_idempotent` compare `tests/fixtures/identity_edges_pass.json` with the
-registry, and a proposal pull request may not touch that fixture (ADR-004 item 3). Merge on the
-sheet if those two are the only failures; `regenerate.yml` rewrites the fixture's tail rows on
-`main` after the merge. The review sheet of a registry-only batch lists no products, because it
+A `new-candidate` pull request is expected to pass CI in full. It used to fail two tests by design,
+because `tests/fixtures/identity_edges_pass.json` stored the registry's tail rows and a proposal
+pull request may not touch it (ADR-004 item 3); since 2026-12-18 the fixture derives those rows
+from the registry when it loads, so a failure is now a real one. The review sheet of a registry-only batch lists no products, because it
 tracks head products and stage moves; the rows are in the description's table.
 
 A failed scheduled run opens a sentinel issue through `report-failure.yml` and leaves an open pull

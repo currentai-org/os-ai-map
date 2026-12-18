@@ -42,6 +42,12 @@ A registry-only batch is no longer blocked by identity gates it is forbidden to 
 Those gates still protect the corpus from silent drift, but they do it where the drift can
 happen — on `main` — rather than on a proposal that adds only registry rows.
 
+The identity pass fixture is outside that exception. Its tail membership block is a pure
+function of `sources/registry/*.yaml`, so it is derived when the fixture loads rather than
+committed and regenerated on `main`. A registry-only proposal passes CI
+in full, and two pull requests that add tail rows no longer conflict on the fixture. Item 3
+still governs every fixture that stores corpus-derived state.
+
 Two independent product PRs merge back to back with no fixture repair. The intentional
 change gate moves from digest pins to the per-PR semantic diff. Review effort is spent on
 the sheet and on confirmation tasks, not on re-pinning. The front end must implement the
