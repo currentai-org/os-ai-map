@@ -173601,11 +173601,11 @@
       "products": [
         {
           "slug": "perplexity-sonar-api",
-          "product": "Perplexity Sonar API",
+          "product": "Perplexity Agent API",
           "org_slug": "perplexity-ai",
           "org": "Perplexity AI",
           "type": "software",
-          "description": "Perplexity's Sonar API is a search-augmented LLM API that combines real-time web search with model reasoning to produce answers with citations. Where a search API returns raw results, Sonar returns a synthesized, cited answer, and Perplexity's developer platform also offers a separate Search API for raw ranked results. It is offered alongside Perplexity's consumer product.",
+          "description": "Perplexity Agent API returns web-grounded answers with citations, running frontier and open-weight models, Perplexity's own Sonar among them, with built-in tools for web search, URL fetching, sandboxed code execution and MCP servers. It succeeds the Sonar API, whose synchronous and streaming requests are being reformulated as Agent API requests. Perplexity's developer platform also sells a separate Search API that returns ranked results without a generated answer.",
           "openness": {
             "score": 1,
             "class": "closed",
@@ -173666,7 +173666,7 @@
             "signal_type": "reported_traction",
             "confidence": "medium",
             "banded_quantity": "Perplexity consumer-app MAU (45M+, aggregator-reported), not API requests or developers",
-            "note": "Perplexity publishes no standalone request or developer count for the Sonar API, though its own documentation confirms the API is a core developer surface. Independent reporting puts the parent consumer app at mass scale, but that figure covers app usage rather than API traffic, so the API's traction here is inferred from that platform scale rather than measured directly.",
+            "note": "Perplexity publishes no standalone request or developer count for the Agent API or the Sonar API it replaced, though its own documentation confirms the API is a core developer surface. Independent reporting puts the parent consumer app at mass scale, but that figure covers app usage rather than API traffic, so the API's traction here is inferred from that platform scale rather than measured directly.",
             "sources": [
               {
                 "url": "https://docs.perplexity.ai/",
@@ -173730,7 +173730,8 @@
                 "reason": "No fetchable page carries the API's license or terms. The docs home establishes nothing about license or source, and the terms page was not reachable from this pass."
               }
             ]
-          }
+          },
+          "version_note": "The Sonar API and the Agent API are read as one product, since requests to the old endpoint are being reformulated as Agent API requests. The adoption and openness evidence was gathered under the Sonar name; the capability reading is of the Agent API."
         },
         {
           "slug": "linkup",
@@ -173951,7 +173952,7 @@
             "confidence": "high",
             "relative_to": "perplexity-sonar-api",
             "relation": "at",
-            "note": "Grounding with Bing Search returns only an answer with citations: Microsoft's documentation states directly that developers and end users never receive the tool's raw output. Nothing about search or retrieval is available beyond that answer, which puts it level with Perplexity's Sonar API on what a developer gets back.",
+            "note": "Grounding with Bing Search returns only an answer with citations: Microsoft's documentation states directly that developers and end users never receive the tool's raw output. Nothing about search or retrieval is available beyond that answer, which puts it level with Perplexity's Agent API on what a developer gets back.",
             "last_verified": "2026-12-17",
             "sources": [
               {
@@ -224327,7 +224328,8 @@
           "org_slug": "alibaba-cloud",
           "org": "Alibaba Cloud",
           "type": "software",
-          "description": "OpenSandbox is a general-purpose sandbox platform for AI agents that defines a Sandbox Protocol of lifecycle and execution APIs and implements it over Docker and Kubernetes runtimes. SDKs for Python, Java/Kotlin, JavaScript, C#/.NET and Go sit on top, alongside an osb CLI and an MCP server, with built-in command, filesystem and code-interpreter environments. Operators can back a sandbox with runc, gVisor, Kata Containers or Firecracker. Alibaba originated the project.",
+          "steward": "agentic-ai-foundation",
+          "description": "OpenSandbox is a general-purpose sandbox platform for AI agents that defines a Sandbox Protocol of lifecycle and execution APIs and implements it over Docker and Kubernetes runtimes. SDKs for Python, Java/Kotlin, JavaScript, C#/.NET and Go sit on top, alongside an osb CLI and an MCP server, with built-in command, filesystem and code-interpreter environments. Operators can back a sandbox with runc, gVisor, Kata Containers or Firecracker. Alibaba originated the project, which the Agentic AI Foundation at the Linux Foundation now stewards.",
           "openness": {
             "score": 5,
             "class": "open_source",
