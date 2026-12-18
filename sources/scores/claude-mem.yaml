@@ -1,0 +1,186 @@
+product: claude-mem
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: the whole repository, including the hooks, worker, observer, MCP server and viewer
+    source:
+      value: public
+    core-gated:
+      value: ungated
+      detail: the 5,332-path tree at 6b29389 carries the root Apache-2.0 LICENSE and Apache-2.0 LICENSEs
+        in dsh and integrations/eve/template, with no ee/, enterprise/, commercial/ or proprietary/ path;
+        Cloud Sync, the CMEM Pro inference gateway and TeamBrain are hosted services at cmem.ai that the
+        maintainer documents as outside the open code
+  confidence: medium
+  note: Claude-Mem is Apache-2.0 licensed, and its public repository holds the whole local product, from the hooks
+    and the observer to storage, search and the viewer. Its maintainer sells cross-device sync, a hosted model gateway
+    and a team workspace at cmem.ai, but those are hosted services beside the open code, and the local product works
+    without an account.
+  last_verified: '2026-12-15'
+  raw: license:Apache-2.0(the whole repository, including the hooks, worker, observer, MCP server and viewer);source:public;core-gated:ungated(the
+    5,332-path tree at 6b29389 carries the root Apache-2.0 LICENSE and Apache-2.0 LICENSEs in dsh and integrations/eve/template,
+    with no ee/, enterprise/, commercial/ or proprietary/ path; Cloud Sync, the CMEM Pro inference gateway
+    and TeamBrain are hosted services at cmem.ai that the maintainer documents as outside the open code)
+  sources:
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/LICENSE
+    shows: The root LICENSE is the Apache License, Version 2.0 text.
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/NOTICE
+    shows: The NOTICE reads "Claude-Mem", "Copyright 2026 Alex Newman" and "Licensed under the Apache License, Version
+      2.0."
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 35003c303ee484c77872fd45eb5d590ce679d1ae7ac5bb672d33069cca66685b
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/package.json
+    shows: 'The manifest for claude-mem declares "author": "Alex Newman" and "license": "Apache-2.0", and points
+      its repository at github.com/thedotmack/claude-mem.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 468215175488716f29a72b0377fcace530d9d25a3ff6108d2bb1f68c90ac2a76
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/thedotmack/claude-mem/git/trees/main?recursive=1
+    shows: The recursive tree at 6b29389 lists 5,332 paths, not truncated, with LICENSE files only at the root,
+      dsh/ and integrations/eve/template/ and no ee/, enterprise/, commercial/ or proprietary/ directory.
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 16e00061481f0d1de895736a62d0f1764e2ee3a83094a34200d1abdae21190a6
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/license.md
+    shows: The license page says Apache-2.0 "applies to the open-source core, including the memory engine, Claude-Mem
+      Server, CLI, SDKs, adapters, MCP tools", and that hosted cloud, team sync and enterprise features "are reserved
+      outside the Apache-2.0 public implementation".
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: bdcd2f4a5ea68a4ec8689af743ea412df004308a6d05a316ae780a2f8968d160
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/ip-boundary.md
+    shows: '"Claude-Mem uses an open-core structure." The core memory engine, CLI, MCP tools, adapters and storage
+      adapters are listed as Apache-2.0 components; Magic Recall hosted cloud, team/org memory sync, SSO/SAML/SCIM
+      and enterprise RBAC are reserved commercial areas "not shipped by Claude-Mem Server v0.1".'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 1d96ac211d0e03ee67abada3d5fc998a0f6131d25b41df19071dec0c724da46c
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/README.md
+    shows: '"Your memory lives in `~/.claude-mem` on your machine. Cloud sync is opt-in." Cloud Sync is offered
+      as a 30-day trial continuing "at $12/month", and the installer completes "without any account interaction"
+      when given an explicit --provider.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 957649d25cf07b35cc6ef06dd85d467ead9e48fc6ae63ea7798faf323692c18a
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/cmem-pro-headless.mdx
+    shows: 'CMEM Pro is an inference gateway at cmem.ai/api/inference/v1 reached through the generic OpenRouter
+      client: "There is no separate CMEM provider implementation." With --provider claude, cloud sync and CMEM keys
+      are cleared.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 512ada1fa4a48fb27d8d408199515bed9549d3dbc42fcf2507746a1612a5dbd8
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/usage/teambrain.mdx
+    shows: TeamBrain is a shared team workspace set up through checkout at cmem.ai; "My Work remains free and local."
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: f9fbf2fe77fd16efca2d64a0a1a70faefbd85215c2430fcc1d849f4aa74fe769
+    establishes:
+    - core-gated
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is read from monthly npm downloads of claude-mem, the package the install command runs through
+    npx and the one that carries the hooks, worker and plugin files. Installs from the Claude Code plugin marketplace
+    and the OpenClaw install script come from GitHub instead and are not counted.
+  sources:
+  - url: https://api.npmjs.org/downloads/point/last-month/claude-mem
+    shows: 815,301 downloads of claude-mem between 2026-11-15 and 2026-12-14.
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 5028762665fe3a93fe4361100162b1b62a60028629f233399478c9ade8e0c02d
+  - url: https://registry.npmjs.org/claude-mem/latest
+    shows: claude-mem 17.11.0, maintained by thedotmack, is published by GitHub Actions through trusted publishing
+      from github.com/thedotmack/claude-mem, with a claude-mem bin and Apache-2.0 license.
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 5bd44a9b02a944846cb155cc646ca43b5acf344e7ca19140489b53f19e25ba43
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: parts of the remember, consolidate, recall and forget cycle the product performs itself
+  value: full-text and vector search and a startup index scoped to the current project; a model-written observation
+    for tool activity and a summary per session; exact-content deduplication, with opt-in folding of same-titled
+    observations into one record; an opt-in age-weighted ranking of startup context that retires nothing; typed
+    observations beside session summaries and prompts in one session log
+  confidence: low
+  note: Claude-Mem decides what to keep from an agent's work itself, with a second model turning raw tool
+    activity into typed observations and session summaries, and an opt-in setting folds same-titled observations
+    into the record already stored. Nothing ages out on its own, since its age-weighted ranking is off by
+    default and only reorders what a new session loads, and its observations, summaries and prompts form
+    one session log rather than separate kinds of memory.
+  relative_to: lightmem
+  relation: at
+  comparison:
+    last_attested: '2026-12-15'
+    sources:
+    - url: https://raw.githubusercontent.com/zjunlp/LightMem/main/README.md
+      shows: The usage examples call lightmem.add_memory with force_extract=True, then an "Offline Update" through
+        construct_update_queue_all_entries() and offline_update_all_entries(score_threshold=0.8), then retrieval;
+        nothing in the configuration ages entries out.
+      accessed: '2026-12-15'
+      http_status: 200
+      content_sha256: 15baa878856a0a612663005171c89a21a787ccccf2c513127f094895500224b3
+  last_verified: '2026-12-15'
+  sources:
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/README.md
+    shows: '"A second agent turns that activity into short observations, and writes a summary when the session ends."
+      A new session gets "a compact index of the observations that matter for this project", searched through the
+      search, timeline and get_observations MCP tools.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 957649d25cf07b35cc6ef06dd85d467ead9e48fc6ae63ea7798faf323692c18a
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/architecture/overview.mdx
+    shows: In the session lifecycle the worker "Extracts structured learnings via iterative AI processing" from
+      captured tool executions, and the Stop hook "Generates final summary with request, completions, learnings".
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: a3d0d62115c3e8f622f3f33c20d54350072f2efa34c03054c6ef8b3fe17d3e9d
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/architecture/database.mdx
+    shows: The observations table holds title, narrative, facts and concepts with types decision, bugfix, feature,
+      refactor, discovery and change, beside a session_summaries table of AI-generated summaries, both indexed by
+      project.
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: a4a7c09f43da522b2a6d3f712d085811753226f8660f1380fd5dcbb1007d7376
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/architecture/search-architecture.mdx
+    shows: '"The worker indexes stored observations, summaries, and prompts in the background", combining vector
+      and keyword ranks with reciprocal rank fusion under project filters.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 22dfd87488e747f8c3e2a4f819935eb6b1ffbe5e6689bfb10c725828e375b883
+  - url: https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/configuration.mdx
+    shows: CLAUDE_MEM_DEDUP_ENABLED defaults to false ("Off = exact content deduplication only"); when on, a matching
+      title "is collapsed onto the existing row and its `occurrence_count` is bumped". CLAUDE_MEM_REINFORCE_ALPHA
+      is an "Opt-in ACT-R ranking for SessionStart context" whose default "keeps the N most recent observations,
+      unchanged."
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: a63eafba387ac6194000fb1809b9880d8c5cccafdeb38ca2def4b0ecbd850428

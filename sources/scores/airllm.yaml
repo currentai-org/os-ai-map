@@ -1,0 +1,141 @@
+product: airllm
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI
+    source:
+      value: public
+    core-gated:
+      value: ungated
+      detail: individual maintainer funded by sponsorships; no enterprise path, license key or closed dependency
+        in the repo or package
+  confidence: high
+  note: AirLLM is Apache-2.0 licensed, and the airllm package on PyPI is built from this repository and
+    depends only on open libraries. The maintainer funds the project through sponsorships rather than a
+    paid edition, so nothing is held back.
+  raw: license:Apache-2.0(OSI);source:public;core-gated:ungated(individual maintainer funded by sponsorships; no
+    enterprise path, license key or closed dependency in the repo or package)
+  last_verified: '2026-12-15'
+  sources:
+  - url: https://raw.githubusercontent.com/lyogavin/airllm/main/LICENSE
+    shows: 'LICENSE body, read in full: stock "Apache License", "Version 2.0, January 2004" text with the unfilled
+      "Copyright [yyyy] [name of copyright owner]" appendix and no added terms.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/lyogavin/airllm/main/air_llm/LICENSE
+    shows: The package directory's LICENSE is byte-identical to the root copy, the stock Apache License 2.0 text.
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    establishes:
+    - license
+  - url: https://api.github.com/repos/lyogavin/airllm
+    shows: 'Repo record for lyogavin/airllm: "fork": false, "archived": false, "spdx_id": "Apache-2.0", "pushed_at":
+      "2026-12-15T06:16:56Z".'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 78f988f0b7fbb169dc03774f3dba2ff484535cd035fa2b6c0aad23c7523753e5
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/lyogavin/airllm/main/air_llm/setup.py
+    shows: 'setup.py builds the airllm package from the repo, version "4.0.1", with install_requires limited to
+      tqdm, torch, transformers, accelerate, safetensors, huggingface-hub, scipy and sentencepiece, and the classifier
+      "License :: OSI Approved :: Apache Software License".'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 4a54b2d9a85001347d7ac64190b578fba6fb84cfe3e0a056190cfb3f59f14500
+    establishes:
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/lyogavin/airllm/git/trees/main?recursive=1
+    shows: 'Recursive tree of main, "truncated": false, 124 entries: the air_llm package, examples, tests and the
+      older Anima training directories, with no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 0d83e284a2a1220b54139fa742db45d269e4a253e9bdcbd23e18a0b9b2f5c4d7
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/lyogavin/airllm/main/.github/FUNDING.yml
+    shows: 'The funding file names "github: lyogavin" and "buy_me_a_coffee: lyogavinq" as the project''s funding
+      channels.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: cee8df9038cb631f01a2166d4a8edea58b9c7378fedcdd610152283328584660
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/lyogavin/airllm/main/README.md
+    shows: README installs the product with "pip install airllm" and links Patreon and GitHub Sponsors pages; it
+      names no paid edition, hosted tier or withheld component.
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 6c72afae806df4daa788162fafab0040fcc12e1481cb88f5bca5544b3d38ace6
+    establishes:
+    - source
+    - core-gated
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is the trailing month of PyPI downloads of airllm, the package the README installs and the project
+    publishes from this repository. Installs from a source checkout are not counted.
+  sources:
+  - url: https://pypistats.org/api/packages/airllm/recent
+    shows: last_month 9,530, last_week 1,689, last_day 184 for the airllm package.
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 8a9387e08c6823a3db848692d938b11fdaa04965111fa25c234b630dfd0dee0e
+  - url: https://pypi.org/pypi/airllm/json
+    shows: 'PyPI record for airllm: "author":"Gavin Li", "Homepage":"https://github.com/lyogavin/airllm", latest
+      version 4.0.1, shipped as a py3-none-any wheel and an sdist.'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: cc84329c4827a4d7e8dd6075b9c5b0b6f7b4df0bc6f4da09da6fa7f3777d4324
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against ktransformers
+  value: 'Layer-streamed inference for models far larger than GPU memory: one decoder layer resident on the GPU
+    at a time, streamed from a layer-split copy on disk, with per-expert streaming for MoE models; optional 4-bit
+    or 8-bit block-wise weight compression; an AutoModel over Hugging Face checkpoints across the Llama, Qwen, DeepSeek,
+    Mistral, Gemma and other families; CUDA, CPU and Apple silicon (MLX, Llama-style models only) backends; adapter
+    fine-tuning on small GPUs. A single-process Python library with no server, request batching or multi-GPU parallelism.'
+  relative_to: ktransformers
+  relation: one_below
+  confidence: medium
+  note: AirLLM puts models of hundreds of billions of parameters on a single GPU with a few gigabytes of memory,
+    the same problem KTransformers solves, by reading every layer from disk for each new token. It sits a step below
+    KTransformers because it is a single-request Python library with no serving path, while KTransformers computes
+    experts on the CPU with optimized kernels and serves concurrent requests through SGLang.
+  comparison:
+    last_attested: '2026-12-15'
+    sources:
+    - url: https://raw.githubusercontent.com/kvcache-ai/ktransformers/main/README.md
+      shows: The peer's README lists "Integration with SGLang for production serving" and "Heterogeneous expert
+        placement (hot experts on GPU, cold experts on CPU)", with a DeepSeek-R1-0528 (FP8) row at "87.58 tokens/s
+        (8-way concurrency)".
+      accessed: '2026-12-15'
+      http_status: 200
+      content_sha256: b99278c0fa37e3564597d3ac452be2bccf322b7fc12a7edccbcc2e261435f1ad
+  last_verified: '2026-12-15'
+  sources:
+  - url: https://raw.githubusercontent.com/lyogavin/airllm/main/README.md
+    shows: '"The trick: AirLLM only ever keeps **one layer on the GPU at a time**"; "Per-expert streaming loads
+      only the experts a token actually routes to"; "every new token streams all layers from disk, so a reply can
+      take a while".'
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 6c72afae806df4daa788162fafab0040fcc12e1481cb88f5bca5544b3d38ace6
+  - url: https://raw.githubusercontent.com/lyogavin/airllm/main/README.md
+    shows: Configurations list "4bit, 8bit for 4-bit or 8-bit block-wise quantization"; updates add "Support CPU
+      inference"; on macOS "only Llama-style models (`LlamaForCausalLM`, `MistralForCausalLM`) run"; Training streams
+      "frozen weights one layer at a time and keep adapters on the GPU".
+    accessed: '2026-12-15'
+    http_status: 200
+    content_sha256: 6c72afae806df4daa788162fafab0040fcc12e1481cb88f5bca5544b3d38ace6
