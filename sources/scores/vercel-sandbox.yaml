@@ -52,29 +52,34 @@ adoption:
   signal_type: usage_volume
   confidence: medium
   note: Adoption is measured by npm downloads of @vercel/sandbox, confirmed by registry metadata as the
-    product's own SDK, over the trailing month ending 2026-08-09. Package downloads include the usual CI
+    product's own SDK, over the trailing month ending 2026-12-16. Package downloads include the usual CI
     and mirror inflation that overstates distinct human users, so confidence stays moderate even though
     Vercel's large install base and the SDK's general-availability status support genuine production use.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://api.npmjs.org/downloads/point/last-month/@vercel/sandbox
-    shows: ~9,062,145 downloads May 4-Jun 2 2026
-    accessed: '2026-06-04'
-  - url: https://api.npmjs.org/downloads/point/last-month/@vercel%2Fsandbox
-    shows: '{"downloads":17093112,"start":"2026-08-29","end":"2026-09-27","package":"@vercel/sandbox"}'
-    accessed: '2026-09-29'
+    shows: 30,324,917 downloads of @vercel/sandbox over 2026-11-17 to 2026-12-16
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 029946525fee2327057c22cd7dceb85492a23b49a0ee0d020bf089956ad2fc01
+    content_sha256: 24f1505c0984f5a6ce5bb5ee6931b10fe8e0f8cb64f4551e2da41f01b2814a5e
+  - url: https://api.npmjs.org/downloads/point/last-month/@vercel%2Fsandbox
+    shows: '{"downloads":30324917,"start":"2026-11-17","end":"2026-12-16","package":"@vercel/sandbox"}'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 24f1505c0984f5a6ce5bb5ee6931b10fe8e0f8cb64f4551e2da41f01b2814a5e
   - url: https://registry.npmjs.org/@vercel%2Fsandbox
     shows: The npm registry metadata for @vercel/sandbox carries "description":"Software Development Kit
       for Vercel Sandbox" and "url":"git+https://github.com/vercel/sandbox.git", the product own SDK client
       rather than a same-name package.
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 3858b071974bd77487c4684bdcc13f3b7b76c252f903656c5c1b9ae5a600a71d
+    content_sha256: 561e750f238b499648f4e604ec6d6cbb8ccddd354d69a8c3628d931740d2e2ba
   - url: https://vercel.com/docs/sandbox
-    shows: GA ephemeral compute primitive, JS+Python SDK
-    accessed: '2026-06-04'
+    shows: '"Vercel Sandbox is an AI sandbox that runs untrusted or agent-generated code in isolated Linux
+      microVMs", with JS and Python SDK references'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 0a68c204850d6742bf6f604bcff663f27ff91ca5207b12fd9e7c96860b5eef9b
 capability:
   score: 4
   basis: feature_matrix
@@ -86,34 +91,41 @@ capability:
     (auto-save state on stop) + explicit snapshotting + attachable drives; scale:managed autoscale to 10,000
     concurrent sandboxes, 24h max duration, 32 vCPU / 64GB ceiling, 19 selectable regions (default iad1)
   confidence: high
-  note: Vercel Sandbox isolates each run in a Firecracker microVM with persistent, snapshot-capable state.
-    Vercel says sandboxes start in milliseconds, while independent benchmarks put the cold start in the
-    hundreds of milliseconds, still under a second. Its support for custom OCI images and root access is
-    broad, but AWS Lambda's native language runtimes, Runtime API and longer production record keep Vercel
-    Sandbox a step below Lambda.
-  last_verified: '2026-09-29'
+  note: Vercel Sandbox isolates each run in a Firecracker microVM with persistent, snapshot-capable state,
+    custom OCI images and root access, and independent benchmarks rank its start-up among the faster providers.
+    AWS Lambda's native language runtimes and longer production record keep it a step below Lambda.
+  last_verified: '2026-12-17'
   sources:
   - url: https://vercel.com/docs/sandbox
     shows: The docs overview says "Sandboxes run Linux images, with Ubuntu, Arch Linux, or any other Linux
       distribution you need", that "Sandboxes start in milliseconds", and that system-privileged workloads
       run "such as container runtimes like Docker, VPN clients, and FUSE filesystem drivers".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 595dc5abf4af10d1dde10f067a020c5faed9bd75cc653525cf4fd477e2a4265f
+    content_sha256: 0a68c204850d6742bf6f604bcff663f27ff91ca5207b12fd9e7c96860b5eef9b
   - url: https://vercel.com/docs/sandbox
     shows: The docs overview describes persistence as "Sandboxes that auto-save state on stop and resume
       where you left off" and says "Persistence is the default. No manual snapshot management needed." and
       lists Snapshots and Drives pages.
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 595dc5abf4af10d1dde10f067a020c5faed9bd75cc653525cf4fd477e2a4265f
+    content_sha256: 0a68c204850d6742bf6f604bcff663f27ff91ca5207b12fd9e7c96860b5eef9b
   - url: https://vercel.com/docs/sandbox/pricing
-    shows: The limits tables list Maximum vCPUs, Concurrent sandboxes and Max Session Duration by plan,
-      and the page says "Sandbox is available in 19 regions" with regional pricing for each.
-    accessed: '2026-09-29'
+    shows: The pricing pages quotas list "Max Session Duration 45 minutes 24 hours 24 hours" and "Concurrent
+      Sandboxes 10 10,000 10,000" for Hobby, Pro and Enterprise, with vCPUs "between 2 and 32 depending
+      on your plan", and it says "Vercel Sandbox is available in 19 regions."
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 40d0a4827dcee94b0bcf4d5bf113af7a1a3daf2d04ac0b8570eab114ad5e998a
+    content_sha256: 2a4a2d46d53f108c7eb47b306d87846c9c0ab8410b9faf497b9f6224d90b29df
   - url: https://www.computesdk.com/benchmarks/sandboxes/
-    shows: 'ComputeSDK TTI leaderboard (independent, 100 iters/day, 2026-07-09 run): median time-to-interactive
-      ~390ms sequential / ~490ms burst @100 concurrent; 9th of 19 providers'
-    accessed: '2026-07-09'
+    shows: 'ComputeSDK sandbox benchmarks, weekly scores read Dec 17, 2026: Vercel is 9th of 39 providers
+      on OCI Boot TTI at 90.36, and scores 100.00 on CI Capabilities.'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 1178a55e8b51454170bfca58a128d2074957d32304a91dda133fb49140e234e3
+  - url: https://vercel.com/docs/sandbox
+    shows: 'The docs overview says "Isolation : Each sandbox runs in a secure Firecracker microVM with its
+      own filesystem and network."'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 0a68c204850d6742bf6f604bcff663f27ff91ca5207b12fd9e7c96860b5eef9b

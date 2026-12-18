@@ -26,28 +26,30 @@ openness:
     proprietary perpetual-standby platform;core-gated:gated(the control plane that creates, suspends and
     resumes sandboxes - the perpetual-standby platform Blaxel sells - exists in no public repo; the MIT
     repo publishes only the in-sandbox HTTP API and a hub of image templates)
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://github.com/blaxel-ai/sandbox
     shows: MIT license; sandbox API self-hostable via Docker Compose (port 8080)
-    accessed: '2026-07-09'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 876a3f8204473f860d5ca4667623b0094045078cd915432f40a1366a7380cf90
   - url: https://blaxel.ai/sandbox
     shows: The Blaxel sandbox product page scopes its open-source claim to the API alone under the heading
-      "Open-source core", saying "sandbox API is fully open-source."
-    accessed: '2026-09-29'
+      "Open-source core", saying "Blaxel's sandbox API is fully open-source."
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 27b2ba1e8305ec6490d2ccfe417300c5baced25a526dea2edf6718d615ae2409
+    content_sha256: 78d9aae53e8067fe33f75a9363e4555f83729033ab6cbab2c28cf83fbed5e2a2
     establishes:
     - core-gated
   - url: https://api.github.com/repos/blaxel-ai/sandbox/git/trees/main?recursive=1
-    shows: 'Full untruncated recursive tree, 419 entries, one MIT LICENSE. The entire tree is sandbox-api/
-      (the HTTP API that runs inside a sandbox: filesystem, process, network), hub/ (about thirty Dockerfile
-      templates - base-image, py-app, ts-app, chromium, jupyter, claude-code), docker/, e2e/ and a docker-compose.yaml
-      for building and testing those images. There is no scheduler, allocator, control plane or standby/resume
-      implementation anywhere in it.'
-    accessed: '2026-08-12'
+    shows: 'Full untruncated recursive tree, 681 entries, one MIT LICENSE. The tree is sandbox-api/ (the
+      HTTP API that runs inside a sandbox: filesystem, process, network), hub/ (34 Dockerfile templates),
+      docker/, e2e/, scripts/ and a docker-compose.yaml for building and testing those images. There is
+      no scheduler, allocator or control plane in it; the only standby code is the in-sandbox API''s handler
+      for the standby signal.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: b1b612cf67f5b4d781e27a43e706b30fe681e5a176efe3158aa56144d1a1e44a
+    content_sha256: 7d8d262f790ce131ec77ab88cd5bc18ca7587c0343fbf6afc1b8e586dc45364c
     establishes:
     - source
     - core-gated
@@ -58,28 +60,29 @@ openness:
       to the hosted service: "You can find sample on how to create/retrieve/remove a Sandbox at this url:
       https://docs.blaxel.ai/Sandboxes/Overview"; searched the body for scheduler, control plane, standby,
       resume and self-host: none.'
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: f54055b9135270cb879576c31ea10a275da88a49a073642d31b5ef2c884d2fd9
+    content_sha256: 7a1676b2edaaec8e8d4711309d0c1802ba27328c48e6fde3ba2a06940026a86e
     establishes:
     - license
     - source
     - core-gated
   - url: https://api.github.com/orgs/blaxel-ai/repos?per_page=100
-    shows: All 29 public repos in the org. They are SDKs and clients (sdk-python, sdk-typescript, sdk-go,
-      toolkit, blaxel-mcp-server), integration plugins, image bases and forks of third-party infrastructure
-      (virtual-kubelet, fluent-bit, kubernetes-event-exporter). No repo implements the sandbox control plane
-      the SDKs call; bl-controller is a Kubernetes controller for legacy Beamlit resources.
-    accessed: '2026-08-12'
+    shows: All 35 public repos in the org. They are SDKs and clients (sdk-python, sdk-typescript, sdk-go,
+      toolkit, blaxel-mcp-server), integration plugins and cookbooks, and forks of third-party infrastructure
+      (virtual-kubelet, fluent-bit, kubernetes-event-exporter, dragonfly). No repo implements the sandbox
+      control plane the SDKs call; bl-controller, archived, is a Kubernetes controller for legacy Beamlit
+      resources.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: c8cac64d3d4add4f1b6d5f16abc41dc30a4c5dae8c991c572afe9194b0332208
+    content_sha256: 5af2bad0cca213c56ebe9543544662c968b3090449e09477a661c51435485ca1
     establishes:
     - core-gated
   - url: https://api.github.com/repos/blaxel-ai/sandbox
-    shows: 'Repo metadata: language Go, license spdx_id MIT, 26 stars, default branch main.'
-    accessed: '2026-08-12'
+    shows: 'Repo metadata: language Go, license spdx_id MIT, 31 stars, default branch main.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 34751a56a7043e97258a45b5636fcd529040374c4c135509c607605af692a379
+    content_sha256: afa84d80b3791c4fa478ad7f292b4e2f3aeca1859dd6a795e8ac0c93c5fd6e7c
     establishes:
     - license
     - source
@@ -87,7 +90,7 @@ openness:
     shows: The blaxel-ai/sandbox repository LICENSE file on main is the MIT license, opening "MIT License"
       and "Copyright (c) 2025 Beamlit, Inc." with the standard grant "Permission is hereby granted, free
       of charge, to any person obtaining a copy".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 947aa1a6ad059beb73149127a3df9599355f00485e2b2af59e4d9679ecaebd40
     establishes:
@@ -96,9 +99,9 @@ openness:
     shows: The Blaxel pricing page says even the self-hosted option depends on the vendor control plane,
       quoting "Deploy bare metal servers in your own VPC, and privately connect them to Blaxel control plane
       for the sandbox runtime".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 6a2beda9879fff38cecae948e567acdb964d3e086c5b81c1650c53675e67f866
+    content_sha256: 7b6cd8916f8736a1c6b50051984fac79800b92a8e27fe1d78d7f64a74e933ce1
     establishes:
     - core-gated
 adoption:
@@ -132,43 +135,42 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  value: isolation:microVM (strong); cold-start:sub-second fresh, sub-25ms resume from standby; runtime
-    breadth:agent code execution; persistence:perpetual standby with full FS/memory state; scale:vendor-claimed
-    billions of agent requests (unverified)
+  value: isolation:microVM (strong); cold-start:sub-second fresh, 25ms resume from standby; runtime breadth:agent
+    code execution; persistence:perpetual standby with full FS/memory state, durable volumes; scale:no scale
+    figure an outsider can check
   confidence: medium
-  note: 'Blaxel''s microVMs resume from standby in about 25 milliseconds with full filesystem and memory
-    state intact, and the platform adds auto-suspend, batch jobs and self-hosted or VPC deployment options.
-    What keeps it a step below the category''s proven microVM platforms is scale: its request-volume claims
-    come from the vendor and are not independently verified.'
-  last_verified: '2026-09-29'
+  note: Blaxel's microVMs resume from standby in about 25 milliseconds with full filesystem and memory state
+    intact, and the platform adds auto-suspend, scheduled background agents, volumes and a bring-your-own-metal
+    option tied to its control plane. What keeps it a step below the category's proven microVM platforms
+    is scale - Blaxel publishes no usage or scale figure that can be checked independently.
+  last_verified: '2026-12-17'
   sources:
   - url: https://blaxel.ai/sandbox
-    shows: The Blaxel sandbox product page says the runtime is built on microVMs, quoting "Every sandbox
-      runs in its own microVM with no shared kernel." and "Resume from standby in 25 milliseconds with full
-      memory state restored, at any time." and "connect under one second"; it lists batch jobs, volumes
-      and static IPs, and its Open-source core block says "sandbox API is fully open-source." without naming
-      a license or the control plane.
-    accessed: '2026-09-29'
+    shows: The Blaxel sandbox product page says "Provision a fresh, isolated microVM and connect under one
+      second" and "Resume from standby in 25 milliseconds with full memory state restored"; it lists volumes,
+      static IPs and scheduled background agents, and its Open-source core block says "Blaxel's sandbox
+      API is fully open-source." without naming a license or the control plane.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 27b2ba1e8305ec6490d2ccfe417300c5baced25a526dea2edf6718d615ae2409
+    content_sha256: 78d9aae53e8067fe33f75a9363e4555f83729033ab6cbab2c28cf83fbed5e2a2
   - url: https://www.computesdk.com/benchmarks/sandboxes/
-    shows: ComputeSDK TTI leaderboard, independent, 100 iterations per run, last run 7 August 2026, 24 providers
-      on 4 vCPU / 16GB in Northern Virginia. Blaxel records 0.51s median, 0.60s P95, 0.61s P99, 100% success,
-      composite 94.5, ranking 9th of 24 by composite score.
-    accessed: '2026-08-13'
+    shows: 'ComputeSDK sandbox benchmarks, weekly scores read Dec 17, 2026: Blaxel is 19th of 39 on OCI
+      Boot TTI at 73.70, 6th of 43 on Burst Survival at 99.70 and 14th of 43 on Filesystem Snapshot & Restore
+      at 87.70.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: ec3f48b2ca3c1877605154422671c020935c0bfebdfc9aff268d06799ae865f7
+    content_sha256: 1178a55e8b51454170bfca58a128d2074957d32304a91dda133fb49140e234e3
   - url: https://docs.blaxel.ai/Sandboxes/Overview
     shows: The Blaxel sandboxes docs page describes standby, quoting "Blaxel automatically creates a snapshot
       of the entire state" and "standby mode within approximately 15 seconds", and its description says
       "sub-25ms cold starts, file system, processes, and an MCP server for agents".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 69f3679bf49c269ea925fa1aac6c5ac3d66c7ef3b133247197d4692ac4038d47
+    content_sha256: d736af016e79a4d2d7a956b10e9f694db2dfc5d60daa27d2d51ff05e06e58194
   - url: https://blaxel.ai/pricing
-    shows: The Blaxel pricing page describes a self-hosted option, quoting "Deploy bare metal servers in
-      your own VPC, and privately connect them to Blaxel control plane for the sandbox runtime"; it shows
-      no repository license.
-    accessed: '2026-09-29'
+    shows: The Blaxel pricing page describes a "Bring-your-own-metal" option, quoting "Deploy bare metal
+      servers in your own VPC, and privately connect them to Blaxel control plane for the sandbox runtime";
+      it shows no repository license.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 6a2beda9879fff38cecae948e567acdb964d3e086c5b81c1650c53675e67f866
+    content_sha256: 7b6cd8916f8736a1c6b50051984fac79800b92a8e27fe1d78d7f64a74e933ce1

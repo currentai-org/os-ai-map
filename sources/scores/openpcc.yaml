@@ -25,12 +25,12 @@ openness:
   raw: license:Apache-2.0(OSI, the openpcc reference client and SDKs)+FSL-1.1-ALv2(the confidentcompute
     compute node, converting to Apache-2.0 later);source:public(github.com/openpcc/openpcc + confidentsecurity/confidentcompute
     + spec/whitepaper);core-gated:ungated;reference-impl(Go)+client-SDKs;commercial-managed-service(CONFSEC)separate
-  last_verified: '2026-10-08'
+  last_verified: '2026-12-17'
   sources:
   - url: https://raw.githubusercontent.com/openpcc/openpcc/main/LICENSE
     shows: 'Verbatim Apache License 2.0 body at repository head: "Apache License" and "Version 2.0, January
       2004".'
-    accessed: '2026-10-08'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
     establishes:
@@ -39,7 +39,7 @@ openness:
     shows: 'README: OpenPCC is "fully open, auditable, and deployable on your own infrastructure"; "Confident
       Security is building a fully managed service, called CONFSEC"; and "Refer to https://github.com/confidentsecurity/confidentcompute
       for the related compute node implementation".'
-    accessed: '2026-10-08'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 4e62b506e6a848b7b4f98fa0d552ddea86a1d035bed74c3fe94b537b40aa588d
     establishes:
@@ -48,7 +48,7 @@ openness:
   - url: https://raw.githubusercontent.com/confidentsecurity/confidentcompute/main/LICENSE
     shows: The compute node LICENSE is "Functional Source License, Version 1.1, ALv2 Future License", abbreviation
       "FSL-1.1-ALv2", "Copyright 2025 Nonvolatile, Inc. d/b/a Confident Security".
-    accessed: '2026-10-08'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: fd12b4480be08e8d1629c35bba31340c0dee9454cbfef0712817cd2ddc95c268
     establishes:
@@ -56,28 +56,31 @@ openness:
   - url: https://raw.githubusercontent.com/confidentsecurity/confidentcompute/main/README.md
     shows: 'README: "Confident-Compute contains the necessary components for CONFSEC''s ComputeNode component
       of the OpenPCC standard", with the compute_boot, router_com and compute_worker services in source.'
-    accessed: '2026-10-08'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: fb14caa3ada83f783491d898b22311c6cc21520d6f0752b09def6deb9a7bf498
     establishes:
     - core-gated
   - url: https://api.github.com/repos/openpcc/openpcc
     shows: Repository metadata - openpcc/openpcc, language Go, license spdx_id Apache-2.0, public and not
-      archived, 948 stars, 31 forks, last push 2026-01-08
-    accessed: '2026-08-13'
+      archived, 956 stars, 32 forks, last push 2026-01-08
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: dda5b34a01eb066c36535a9537b1a75c4bb373d58190a66971d6e09eb632c14f
+    content_sha256: 803a6580b0dea2a43942c9a06d2f4f292edcef9446b271a18c34c8fffb04c3dd
     establishes:
     - license
     - source
   - url: https://github.com/openpcc/openpcc
-    shows: Apache-2.0; "open source framework for verifiably private AI inference"; OHTTP gateway, attestation,
-      transparency log, client SDKs
-    accessed: '2026-06-17'
+    shows: Apache-2.0; "An open-source framework for verifiably private AI inference"
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: 83f5214bfd12ed59a88ced1d757914d6d0ed03599618caf78770706a9c83dffd
   - url: https://cloudsecurityalliance.org/blog/2025/11/13/introducing-openpcc
     shows: defines OpenPCC as an Apache-2.0 standard for provably-confidential cloud compute; launch Nov
       2025; Confident Security
-    accessed: '2026-06-17'
+    accessed: '2026-12-17'
+    http_status: 200
+    content_sha256: cbcc9fd2984fee10371cb716a185329140d48465c2155d09e01a272e6123e61e
 adoption:
   level: 2
   signal_type: reported_traction
@@ -112,21 +115,21 @@ capability:
     unlinkable requests over Oblivious HTTP, a transparency verifier, and provider-agnostic model routing
     through Go and C-based clients. It is not scored higher because the project is young, with no documented
     production adopters and no proven scale beyond its own reference deployment.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://raw.githubusercontent.com/openpcc/openpcc/main/README.md
     shows: The OpenPCC README scopes the reference implementation as "enforcing privacy with encrypted streaming,
       hardware attestation, and unlinkable requests", uses Oblivious HTTP so "compute providers cannot learn
       about individual user actions", configures a "transparency.DefaultVerifierConfig()" verifier, and
       routes requests with a tag "to route request to compute nodes that are running the specified model".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 4e62b506e6a848b7b4f98fa0d552ddea86a1d035bed74c3fe94b537b40aa588d
   - url: https://raw.githubusercontent.com/confidentsecurity/confidentcompute/main/README.md
     shows: The Confident-Compute README says compute_boot "is responsible for attesting to the TPM, GPU,
       and other hardware components" and compute_worker "is responsible for decrypting the request, sending
       it to the LLM, and encrypting the response".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: fb14caa3ada83f783491d898b22311c6cc21520d6f0752b09def6deb9a7bf498
   - url: https://cloudsecurityalliance.org/blog/2025/11/13/introducing-openpcc
@@ -135,14 +138,14 @@ capability:
       all participants", with an anonymization scheme against API timing, payment and metadata side channels,
       a whitepaper, and "a fully-featured Apache 2.0 open-source implementation written in Go". It does
       not itemize TEEs, attestation, transparency logs or client SDKs.
-    accessed: '2026-08-13'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 0f654e87b7206fe2a7c703f7549e0ef2eecd94b0dfb3a695b93c14e26b27edd0
+    content_sha256: cbcc9fd2984fee10371cb716a185329140d48465c2155d09e01a272e6123e61e
   - url: https://raw.githubusercontent.com/confidentsecurity/confidentcompute/main/compute-images/README.md
     shows: The compute-images README describes the hardened node image, "The `compute-base` image is the
       hardened base image used for the CONFSEC compute worker", with dm-verity, dm-crypt, dm-integrity,
       SELinux and IMA, where the "hardened security measures including SELinux enforcing, ima appraisal,
       dm-verity are only active at instance provisioning time".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
     content_sha256: 1a2868bde1eb636a1e55d617ef37b639b8b45b0c87662e430ed84742c3b15f98

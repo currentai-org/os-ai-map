@@ -25,14 +25,14 @@ openness:
   raw: license:Proprietary;service:proprietary(Fly.io managed);source:closed;clients:CLI/REST/JS/Go SDKs
     (client libs only, no open runtime);isolation:Firecracker(Firecracker itself is OSS/AWS, but the Sprites
     product/orchestration is proprietary)
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://sprites.dev/
-    shows: Sprites = hardware-isolated Firecracker execution env for arbitrary code; managed service, CLI/REST/JS/Go
-      clients; no self-hostable open runtime
-    accessed: '2026-08-13'
+    shows: Sprites are "fast-starting, hardware-isolated sandboxes", a managed Fly.io service reached through
+      the fly CLI, an API and SDKs, billed on usage; no self-hostable open runtime is offered
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 76614642c9a97b9d25c56253cdc6446269d1469303a64fc78b49e21e9109b0af
+    content_sha256: 69623e37068e44a9b69a726116fc7da3d017a5c2dd6d474b3d0d36153267776b
     establishes:
     - source
     - license
@@ -40,9 +40,9 @@ openness:
     shows: Terms of service state that "Fly.io retains all right, title and interest in and to the Documentation
       and all software and all Fly.io proprietary information and technology" and that "no license or other
       rights in the Fly.io Technology are granted to Customer".
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 772f133084842a3b02d39258d68849edaf4e7b5ad4c3f474de6216cc21fb1b29
+    content_sha256: 439e5ccf97f7e4d70b257bc5e6cf95a948026310cd910926d0a8f173ebe46f5b
     establishes:
     - license
     - source
@@ -53,63 +53,63 @@ adoption:
   note: Fly.io discloses no user, customer, session or Sprite count for Sprites; the only figures on the
     product page are its per-CPU-hour and per-GB-hour prices. With no usage signal to read, adoption here
     reflects that absence rather than any confirmed traction.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-17'
   sources:
   - url: https://sprites.dev/
-    shows: product live, usage-based pricing ($0.07/CPU-hr); no user/customer figures disclosed
-    accessed: '2026-08-13'
+    shows: product live as Sprites 2, usage-based pricing ("$0.0385 /CPU-hour"); no user or customer figures disclosed
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 76614642c9a97b9d25c56253cdc6446269d1469303a64fc78b49e21e9109b0af
+    content_sha256: 69623e37068e44a9b69a726116fc7da3d017a5c2dd6d474b3d0d36153267776b
   - url: https://simonwillison.net/2026/Jan/9/sprites-dev/
     shows: Sprites launched early Jan 2026 as Fly.io's E2B competitor (corroborating recency, not a usage
       figure)
-    accessed: '2026-08-13'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: a5c79a56fa16fd2dce61da68579c3473947de20d4ccfe0a698c13b8a23cbb7c9
+    content_sha256: cbe90f90c6119b6fd872363e19cb2fb883b5e10c7efc6d56d848d19885b7813c
   - url: https://fly.io/sprites
     shows: 'Searched the Sprites product page body for user, customer, session and Sprite counts: none;
-      the only figures are pricing, "CPU at $0.07/CPU-hour, RAM at $0.04375/GB-hour".'
-    accessed: '2026-09-29'
+      the only figures are pricing, "$0.0385 /CPU-hour" for CPU time and "$0.021875 /GB-hour" for memory,
+      and worked cost examples.'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 404ea7c40258fbe3aba43031ad70500ec55773916fd9a7617558bd6bc0485181
+    content_sha256: 3aa4b223146f26ff47569c3233162b02c03e16b1656f453dae8cb031720d4846
 capability:
   score: 4
   basis: feature_matrix
   value: 'isolation: Firecracker microVM with its own kernel per Sprite (hardware-isolated); cold-start:
-    wakes on the next request, warm Sprites resume quickly and cold ones take longer, no bounded figure
-    published; checkpoints: whole-filesystem snapshots in about a second; persistence: persistent ext4 volume
-    of 100 GB that survives sleep and host moves; language/runtime breadth: full Linux, install any tools;
-    scale: Hero plan allows 100 concurrently running and 100 warm Sprites, cold unlimited'
+    wakes from hibernation and spins up in seconds, no bounded figure published; checkpoints: whole-filesystem
+    snapshots in about a second, up to 10,000 live forks per checkpoint; persistence: durable root disk
+    of up to 1 TB that keeps filesystem and memory between runs, plus an optional ephemeral disk of up to
+    100 GB; language/runtime breadth: full Linux, install any tools; scale: no published concurrency limit'
   confidence: medium
-  note: 'Each Sprite is a Firecracker microVM with its own kernel, isolated in hardware, with a persistent
-    100 GB volume that survives sleep and moves between hosts, plus live copy-on-write checkpoints. What
-    keeps it a step below the frontier is scale: the product is new and unproven against established incumbents,
-    and Fly.io no longer publishes a bounded cold-start figure.'
-  last_verified: '2026-09-29'
+  note: Each Sprite is a Firecracker microVM with its own kernel, isolated in hardware, with a durable root
+    disk and live checkpoints that can be restored or forked. What keeps it a step below the frontier is
+    scale - the product is new and unproven against established incumbents - and Fly.io publishes no bounded
+    cold-start figure.
+  last_verified: '2026-12-17'
   sources:
   - url: https://sprites.dev/
-    shows: persistent 100 GB ext4/POSIX volume surviving sleep and machine moves, live copy-on-write checkpoint
-      and restore, arbitrary Linux code, usage-metered pricing; no isolation mechanism or latency figure
-      stated
-    accessed: '2026-08-13'
+    shows: '"Fly Sprites: fast-starting, hardware-isolated sandboxes. Always on, scaling to zero when idle.";
+      live checkpoint and restore, arbitrary Linux code, usage-metered pricing'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 76614642c9a97b9d25c56253cdc6446269d1469303a64fc78b49e21e9109b0af
+    content_sha256: 69623e37068e44a9b69a726116fc7da3d017a5c2dd6d474b3d0d36153267776b
   - url: https://fly.io/agents-need-a-computer/
     shows: 'The page states "A Sprite is exactly that: a Firecracker microVM with its own kernel and a durable
       Linux filesystem, one agent to a box, isolated in hardware from every other Sprite".'
-    accessed: '2026-09-29'
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: c912a83e021a1762d10e518a472e3cfeeed2aa462c0e449061615c1fb4c68c1c
+    content_sha256: 4e81f5668b6ae7b4a8e8b606858f37f2f9627f27c5a26aaea13678019bef54b0
   - url: https://fly.io/sprites
-    shows: The Sprites page describes "The volume is 100 GB" as a normal POSIX filesystem, checkpoints that
-      "Snapshot the whole filesystem in about a second", and plan limits where "Hero allows 100 concurrently
-      running sprites and 100 warm sprites; cold sprites are unlimited".
-    accessed: '2026-09-29'
+    shows: The Sprites page says "The durable root disk holds the OS, your software, and your data, up to
+      1 TB", that checkpoints "Snapshot the whole filesystem in about a second", and allows "Up to 10,000
+      live forks per checkpoint".
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 404ea7c40258fbe3aba43031ad70500ec55773916fd9a7617558bd6bc0485181
+    content_sha256: 3aa4b223146f26ff47569c3233162b02c03e16b1656f453dae8cb031720d4846
   - url: https://docs.sprites.dev/
     shows: The Sprites docs overview lists isolation as "Hardware-level" with "dedicated microVM", and says
-      "Every Sprite has a persistent, standard ext4 filesystem".
-    accessed: '2026-09-29'
+      Sprites "keep their filesystem and memory between runs" with a "Full ext4" filesystem.
+    accessed: '2026-12-17'
     http_status: 200
-    content_sha256: 02206b126220d0f012de36ee1ca46e91b6c6f496a5b534268d0cdce60260b81e
+    content_sha256: f9f18e2416a0a1f2b5c52c6b37275542b2162b6b7f309563e8b6ab7abe14abbe
