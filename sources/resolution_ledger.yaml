@@ -3547,3 +3547,35 @@ resolutions:
     3.0 and 3.1, whose product page this is. No Hunyuan3D download counts toward tencent-hy-3d.'
   decided_in: '#1264'
   decided_on: '2026-12-17'
+- artifact:
+    kind: huggingface_model
+    id: Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1290'
+  decided_on: '2026-12-18'
+  note: An EXL3 quantization of deepseek-ai/DeepSeek-V4.1-Flash-1214 (base_model_relation quantized on its card)
+    that needs the original checkpoint's Engram tensors to run. A format of another vendor's model rather than a
+    distinct model line, as #1162 ruled for a quantized DeepSeek V4.1 Flash.
+- artifact:
+    kind: github
+    id: unitycatalog/unitycatalog
+  verdict: unresolved
+  decided_in: '#1290'
+  decided_on: '2026-12-18'
+  note: Proposed for data_hubs. Its README describes "a universal governance and ontology platform for data, AI,
+    and agents", a catalog over an operator's own assets, an LF AI & Data Foundation sandbox project. It is not a
+    hub that collects and distributes datasets from many publishers, which is data_hubs' boundary, and no
+    category clearly fits. Needs a person to place it or exclude it; if added, its org is lf-ai-and-data.
+- artifact:
+    kind: github
+    id: NandhaKishorM/laya
+  verdict: unresolved
+  decided_in: '#1293'
+  decided_on: '2026-12-19'
+  note: Proposed for classic_ml_cv, which it fails. It is a typed-decision model for LLM agents (choice, score
+    and yes/no over text, with agent-framework extras and an optional LLM reader), so it belongs to the LLM
+    stack, and no published category owns typed classifiers called from agents. Needs a person to decide
+    between a new category, widening safeguards, or leaving it off the map. If added, the evidence points to
+    Convai Innovations as owner (PyPI author, Hugging Face org, model card), not this account.
