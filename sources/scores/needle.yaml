@@ -1,0 +1,156 @@
+product: needle
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: Apache-2.0, ungated on HF; checkpoints/needle3.safetensors (the 20-layer base) and needle3.cact
+    data:
+      value: closed
+      detail: described only as a proprietary 360B-token structured dataset; composition not published
+    code:
+      value: partial
+      detail: cactus-compute/cactus carries the architecture, inference, LoRA fine-tuning, quantization and export code; no
+        pretraining data preparation or training recipe, and the 2-bit post-training runs only on the hosted Cactus Platform
+    license:
+    - name: Apache-2.0
+      detail: OSI
+  governing_release: needle3
+  confidence: high
+  note: Needle 3's weights download from Hugging Face without an access request under the Apache 2.0 license. Cactus describes
+    its training data only as a proprietary structured dataset, and its public repository carries inference and LoRA fine-tuning
+    code but not the pretraining pipeline or the 2-bit post-training behind the shipped model.
+  raw: weights:open(Apache-2.0, ungated on HF; checkpoints/needle3.safetensors (the 20-layer base) and needle3.cact);data:closed(described
+    only as a proprietary 360B-token structured dataset; composition not published);code:partial(cactus-compute/cactus carries
+    the architecture, inference, LoRA fine-tuning, quantization and export code; no pretraining data preparation or training
+    recipe, and the 2-bit post-training runs only on the hosted Cactus Platform);license:Apache-2.0(OSI)
+  last_verified: '2026-12-18'
+  sources:
+  - url: https://huggingface.co/api/models/Cactus-Compute/needle3?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name
+    shows: 'Hub API record for Cactus-Compute/needle3: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0",
+      and siblings including "checkpoints/needle3.safetensors", "needle3.cact" and "LICENSE"; "createdAt":"2026-09-16T06:41:36.000Z".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: f6a0c8dd5ea54d2f95111758e078b2054848fc7cf2464aba150c752e5a103de8
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/Cactus-Compute/needle3/raw/main/LICENSE
+    shows: 'LICENSE body, read in full: the stock "Apache License", "Version 2.0, January 2004" text with the unfilled "Copyright
+      [yyyy] [name of copyright owner]" appendix and no added terms.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+  - url: https://huggingface.co/Cactus-Compute/needle3/raw/main/README.md
+    shows: 'Card front matter "license: apache-2.0"; "This repository provides `needle3.cact` and `checkpoints/needle3.safetensors`."
+      and a "[Source code](https://github.com/cactus-compute/cactus)" link.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 2b4f7c08acdcb152786dfc59c4c2468d0b6945e974eb60a7b68c240ff8250682
+    establishes:
+    - weights
+    - license
+  - url: https://cactuscompute.com/needle
+    shows: 'Needle 3 release page: "Today we release Needle 3: a foundation model for mobile, wearables, robots, smart home,
+      automotive and microcontrollers"; Model "29-121M Laddered Simple Attention Networks, CQ2 quantisation"; Training "360B
+      tokens of proprietary structured dataset".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: b7df4b232ef990603e1c02c1730962b5f10ae62e0843dd2edf2f2c8c61ef7f2a
+    establishes:
+    - data
+  - url: https://api.github.com/repos/cactus-compute/cactus
+    shows: 'Repo record for cactus-compute/cactus: "fork": false, "archived": false, "spdx_id": "Apache-2.0", "pushed_at":
+      "2026-11-29T23:07:12Z".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 7d2ef9eef1b32f1f15097c42566cc1b6ab77b13563a8666d5f2e8df72f31e1ec
+    establishes:
+    - code
+  - url: https://api.github.com/repos/cactus-compute/cactus/git/trees/HEAD?recursive=1
+    shows: The repository tree holds "cactus/model/architecture.py", "cactus/model/finetune.py", "cactus/model/quantize.py",
+      "cactus/model/export.py" and "requirements-train.txt", and no pretraining data-preparation or pretraining-recipe files.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 8e39a7b470204655198556e7167211f2444c943bb2520119d645e40fdedb7194
+    establishes:
+    - code
+  - url: https://cactuscompute.com/blog/finetuning-needle
+    shows: 'Fine-tuning guide: "LoRA adapters of rank 16 on the five attention projections of every layer, trained on your
+      JSONL with the base frozen"; "The runtime package does not carry the training stack"; "The 2-bit post-training and quantisation
+      behind the shipped model run on the platform".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 189cb051cf3ad0e944afa21f11be77aec6978f8689e3bbb13144b8d527170450
+    establishes:
+    - code
+  - url: https://huggingface.co/api/models/Cactus-Compute/needle3/commits/main
+    shows: 'Commit history for needle3 opens on 2026-09-16 with "Add tokenizer.model", "Needle 3 model card" and "checkpoints/needle3.safetensors:
+      the 20-layer base".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 28c0882b25f15c8bde44b311758c3f321c387bc875cbbbbe0a9755165fe3b3de
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is Hugging Face downloads summed across the three Needle checkpoints, nearly all of them for Needle 3, which
+    the cactus-compute package fetches on first use. That package's own PyPI downloads run far lower than the Hub count, so
+    repeated weight fetches may account for part of it.
+  sources:
+  - url: https://huggingface.co/api/models/Cactus-Compute/needle3?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name
+    shows: The model API reports downloads of 526,865 in the trailing 30 days for Cactus-Compute/needle3.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: f6a0c8dd5ea54d2f95111758e078b2054848fc7cf2464aba150c752e5a103de8
+  - url: https://huggingface.co/api/models/Cactus-Compute/needle2?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt
+    shows: The model API reports downloads of 1,574 in the trailing 30 days for Cactus-Compute/needle2.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: f956ced3482c593ebc4f663481b7e3e81f520fe2a516a8dd2905793c911d1882
+  - url: https://huggingface.co/api/models/Cactus-Compute/needle?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt
+    shows: The model API reports downloads of 185 in the trailing 30 days for Cactus-Compute/needle.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 5c834e680726052a5d608cffa8998a6f1f525f68e51406069bdc54ed338bb565
+  - url: https://pypistats.org/api/packages/cactus-compute/recent
+    shows: 'pypistats for cactus-compute: "last_month":19308, "last_week":4486, "last_day":586.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 888ca12f14e6919fd043d258f14a8269d0691262849a74cf37e5a21ef35d9be4
+capability:
+  score: null
+  status: unresolved
+  unresolved_reason: no_comparable_evidence
+  basis: benchmark
+  basis_detail: Artificial Analysis Intelligence Index (absent); vendor tool-calling and extraction suites only
+  value: No Needle entry on the Artificial Analysis LLM leaderboard (Intelligence Index v5.1), read 2026-12-18. Cactus publishes
+    only tool-calling and extraction results (Mobile Actions, DroidCall, BFCL v4 single turn, DSTC8, SNIPS) and no ARC/HellaSwag-type
+    pretraining-suite average.
+  confidence: medium
+  note: Needle 3 is not on the Artificial Analysis leaderboard, and Cactus reports it only on tool-calling and extraction
+    tests against small models outside this category's comparisons. Its own research notes that general knowledge benchmarks
+    such as MMLU sit at chance at this size, so nothing yet sets it beside the other foundation models here.
+  sources:
+  - url: https://artificialanalysis.ai/leaderboards/models
+    shows: LLM leaderboard listing "Artificial Analysis Intelligence Index v5.1" and small models such as "Gemma 3 270M";
+      no Needle or Cactus entry.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 9dccf472ed513c682a8343a1e723b48feac055832e111ed6822b29e2d4fd9d78
+  - url: https://cactuscompute.com/needle
+    shows: Figure 2 scores Needle 3 on "Mobile Actions", "DroidCall", "BFCL v4", "DSTC8", "SNIPS gold" and "SNIPS 7-way";
+      the page says "we trade general chat capacity to beat models 10x its size on mobile tool calls".
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: b7df4b232ef990603e1c02c1730962b5f10ae62e0843dd2edf2f2c8c61ef7f2a
+  - url: https://cactuscompute.com/blog/simple-attention-networks
+    shows: 'Limits of the architecture study: "all models are at or below 87M parameters and 105B tokens"; "MMLU-class benchmarks
+      are at chance at these sizes".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 2bb3320e74e8fc0169f4421d00c29d888965e17ad855321d18c73ae48b00b975

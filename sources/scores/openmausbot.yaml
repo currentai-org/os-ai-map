@@ -1,0 +1,164 @@
+product: openmausbot
+openness:
+  score: 4
+  class: open_core
+  components:
+    license:
+    - name: Apache-2.0
+      detail: core
+    source:
+      value: public
+    core-gated:
+      value: gated
+      detail: enterprise/ is under the OpenMausBot Enterprise License, and its whitelabel, budgets, billing and admin features
+        need a signed license key in production
+    context:
+      enterprise-dir:
+        value: OpenMausBot-Enterprise-License
+  confidence: high
+  note: OpenMausBot's core is Apache-2.0, and the desktop app, harness server and installers build from the public repository.
+    Its enterprise/ directory carries a separate license that needs a paid key to run in production, and it holds the white-labelling,
+    spend-limit, per-model billing and admin sign-in features sold with the Business self-hosted plan. Because those features
+    are withheld from the open license, OpenMausBot is open core rather than fully open.
+  raw: license:Apache-2.0(core);source:public;core-gated:gated(enterprise/ is under the OpenMausBot Enterprise License, and
+    its whitelabel, budgets, billing and admin features need a signed license key in production);enterprise-dir:OpenMausBot-Enterprise-License
+  last_verified: '2026-12-18'
+  sources:
+  - url: https://raw.githubusercontent.com/milind-soni/OpenMausBot/main/LICENSE
+    shows: 'LICENSE body, read in full: stock "Apache License", "Version 2.0, January 2004" text with the unfilled "Copyright
+      [yyyy] [name of copyright owner]" appendix and no added terms.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/milind-soni/OpenMausBot/main/LICENSING.md
+    shows: '"Everything under `enterprise/` is source-available under the [OpenMausBot Enterprise License]"; "Running its
+      features in production needs a license key issued for your organisation"; "Delete the folder and what remains is the
+      open-source edition".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: e2741dbfc0f289c53b7a6bdbbce4ddca82155c5263ebd478ae19156975cc77b2
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/milind-soni/OpenMausBot/main/enterprise/LICENSE
+    shows: The OpenMausBot Enterprise License says the directory "is NOT covered by the Apache License 2.0" and that running
+      it "with enterprise features enabled in production requires a valid, unexpired license key issued by the copyright holder".
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 2168215aaa38b7739adbf028da7504ee85aa5822f09339b10a084aeca0808a0b
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/milind-soni/OpenMausBot/main/enterprise/FEATURES
+    shows: The entitlement list marks whitelabel, admin, budgets and billing as "shipped" and sso as "planned"; core gates
+      each through an `entitled("id")` check.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 643c403da35c56aff907470963fcf16e0a59c4ec0e75e5e2a027bd193d33d9d6
+    establishes:
+    - core-gated
+  - url: https://docs.openmausbot.com/docs/self-hosting/server-plan
+    shows: The Server plan page says "Running any of them in production needs the licence" and "A team can run everything
+      else without a licence. The open-source core is Apache 2.0; the business features live in" enterprise/; the plan is
+      $299 a month for 20 people.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 377b17463d5638e97c7494c2086685c22a9da3946de8d72740646a9378cbf295
+    establishes:
+    - core-gated
+  - url: https://api.github.com/repos/milind-soni/OpenMausBot
+    shows: 'Repo record for milind-soni/OpenMausBot: "fork": false, "archived": false, "spdx_id": "Apache-2.0", "default_branch":
+      "main", "pushed_at": "2026-12-18T17:13:38Z".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: c1f9753fa4e12209839bc143978c8aa12a5aaeaf7d1ab0b49d287afd5366d998
+    establishes:
+    - source
+  - url: https://api.github.com/repos/milind-soni/OpenMausBot/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of the default branch, "truncated": false: server/, src/, electron/ and deploy/ alongside an enterprise/
+      directory holding its own LICENSE, FEATURES and a server/license.ts licence check.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 0d18dd08fe103537552b02d065107a262d018e1f0fd71a16bebf843f04df7d4f
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/milind-soni/OpenMausBot/main/README.md
+    shows: The README builds the app from a public clone, "git clone https://github.com/milind-soni/OpenMausBot && cd OpenMausBot",
+      and describes the product "running on your machine under Apache 2.0".
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 173c2918e7ee8af8c15aeea755bca5c2ba60bf10cbccefbd5601ffc3daca01d7
+    establishes:
+    - source
+adoption:
+  level: 3
+  reach: '>10K stars'
+  signal_type: stars_fallback
+  confidence: low
+  note: OpenMausBot ships mainly as desktop installers attached to its GitHub releases, which publish no usage count, so GitHub
+    stars are the adoption signal. Its npm package carries only the headless server and CLI, not the desktop app most
+    users install. A star is not a use, so this reading reflects attention rather than measured deployment.
+  sources:
+  - url: https://api.github.com/repos/milind-soni/OpenMausBot
+    shows: '"stargazers_count": 32759 for milind-soni/OpenMausBot.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: c1f9753fa4e12209839bc143978c8aa12a5aaeaf7d1ab0b49d287afd5366d998
+  - url: https://api.github.com/repos/milind-soni/OpenMausBot/releases
+    shows: 'Release "tag_name": "v0.1.211", "published_at": "2026-12-18T17:12:46Z", with .dmg, .exe and .deb desktop installers
+      as its assets.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 2fd61c41e7f96fe684753a9dff0757a92679989cbe6456b95118b7cc245895ac
+  - url: https://registry.npmjs.org/openmausbot
+    shows: The openmausbot npm package is described as "Run the OpenMausBot server anywhere and pair your devices to it",
+      latest 0.1.211, repository github.com/milind-soni/OpenMausBot.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 1db1ef4b5b5bdaf5dabc5d7292a012bd614da311c3953a20ccf1df2fbff20c27
+  - url: https://api.npmjs.org/downloads/point/last-month/openmausbot
+    shows: '"downloads":43532 for openmausbot from 2026-11-18 to 2026-12-17.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 4ae906296f5469a26f786fcf7e69964662814ed6055ccabcc738f547c87b6699
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against hermes-agent
+  value: 'Multi-agent desktop app: each bot runs the Claude Code or Codex CLI or Grok Build through one local harness server;
+    per-bot model choice; a cloud Linux desktop, an isolated local VM or host computer use per bot; a permission broker turning
+    shell commands and file edits into approval cards; 500+ apps through Composio; channels with automatic routing between
+    bots; schedules and webhook triggers; a stdio MCP server and a headless CLI for scripts and CI; voice replies and calls.
+    No agent loop of its own and no published benchmark.'
+  relative_to: hermes-agent
+  relation: one_below
+  confidence: medium
+  note: OpenMausBot gives each bot a computer, connected apps, schedules and approval cards, and coordinates many bots in
+    shared channels, but the planning, memory and tool use inside each bot come from the Claude Code, Codex or Grok Build
+    agent it runs. It sits a step below Hermes Agent, which supplies its own agent with persistent memory and skills it writes
+    and refines from experience.
+  comparison:
+    last_attested: '2026-12-18'
+    sources:
+    - url: https://raw.githubusercontent.com/NousResearch/hermes-agent/main/README.md
+      shows: The peer's README calls it "the only agent with a built-in learning loop" and lists "Autonomous skill creation
+        after complex tasks. Skills self-improve during use." and "Spawn isolated subagents for parallel workstreams."
+      accessed: '2026-12-18'
+      http_status: 200
+      content_sha256: d64434df3a3d22d085a2a5fa18d44f4f3d3868aae63ddb73929802386a606ed5
+  last_verified: '2026-12-18'
+  sources:
+  - url: https://raw.githubusercontent.com/milind-soni/OpenMausBot/main/README.md
+    shows: '"Bots run on the `claude` and `codex` CLIs installed on your own machine"; "The harness server owns every agent
+      process"; "Each bot can use a cloud Linux desktop, an isolated Local VM"; it cites no benchmark.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 173c2918e7ee8af8c15aeea755bca5c2ba60bf10cbccefbd5601ffc3daca01d7
+  - url: https://raw.githubusercontent.com/milind-soni/OpenMausBot/main/README.md
+    shows: '"Schedules (routines) can run once, on selected weekdays, or every 5–1,440 minutes"; the app "ships a stdio MCP
+      server for external clients"; a "permission broker turns every risky action into a decision you make".'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 173c2918e7ee8af8c15aeea755bca5c2ba60bf10cbccefbd5601ffc3daca01d7
