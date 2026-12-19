@@ -356,3 +356,61 @@ proposed:
       alternative is to hold both axes until Beam names a successor or the repository returns.
     status: proposed
     executor: agent
+
+  - id: P-2026-12-19-a
+    date: 2026-12-19
+    proposed_by: agent recommendation, from the kathbath openness hold (#1292)
+    venue: pr-review
+    refs: [kathbath, speech_audio, R-2026-12-17-p, R-2026-11-13-d, sources/verification_queue.yaml]
+    question: >-
+      Kathbath's card waives AI4Bharat's rights in the packaging under CC0 but says AI4Bharat does not own the
+      text, which comes from IndicCorp. The IndicSUPERB paper (arXiv 2208.11761) shows the sentences came from
+      IndicCorp v1, which AI4Bharat's corpora page licenses CC BY-NC 4.0; IndicCorp v2 is CC-0 but postdates the
+      paper. About 100K short sentences per language were extracted and read aloud, and they ship as the
+      transcriptions. Does v1's noncommercial license reach those transcriptions, so that openness drops from
+      3/gated, or does the CC0 packaging waiver by the same licensor govern them?
+    proposal: >-
+      Treat the noncommercial license as reaching the transcriptions. They are a substantive component needed
+      to use the dataset for speech recognition, R-2026-12-17-p audits upstream terms rather than letting a
+      packaging waiver erase them, and AI4Bharat's card disclaims ownership of the text instead of relicensing
+      it. Record the audio as CC0 and the transcriptions as CC BY-NC 4.0 under components, and re-score the
+      license dimension on the noncommercial bar. The alternative is to read the same licensor's CC0 waiver as
+      covering the extracted sentences and date the axis at 3/gated.
+    status: proposed
+    executor: agent
+
+  - id: P-2026-12-19-b
+    date: 2026-12-19
+    proposed_by: agent recommendation, from the document_conversion refresh
+    venue: pr-review
+    refs: [dots-ocr, document_conversion, docs/reference/openness.md, sources/rubrics/model.yaml]
+    question: >-
+      dots.ocr's repository and Hub copy now carry a "dots.ocr LICENSE AGREEMENT" that binds use subject to the
+      MIT License, lets MIT prevail on any conflict and permits commercial use, but adds prohibited uses whose
+      breach terminates the licenses granted. The record names MIT alone, as OSI. The score is 3 either way
+      because the training corpus and pipeline are unpublished. Which license tier do the weights carry?
+    proposal: >-
+      Read it as the OpenRAIL family is read: use-based restrictions only, with no cap on commerce or scale,
+      which openness.md places in permissive_non_osi. Record the agreement as the weights' license component
+      beside MIT for the code, keep 3, and date the axis. The alternative is to keep MIT as the only component
+      on the ground that MIT prevails on conflict.
+    status: proposed
+    executor: agent
+
+  - id: P-2026-12-19-c
+    date: 2026-12-19
+    proposed_by: agent recommendation, from the finetuning_code refresh (#1267-#1279)
+    venue: pr-review
+    refs: [areal, finetuning_code, docs/reference/adoption.md]
+    question: >-
+      AReaL's adoption is level 1, read from 175 monthly PyPI downloads of areal 1.0.4, the package's only
+      release, while the repository has moved to the 2.x line (v2.1.2, 2026-12-05) and has about 6,000 GitHub
+      stars. The declared PyPI artifact routes the weekly measurement to a package the project no longer
+      publishes. Should the stale package keep setting the level?
+    proposal: >-
+      No. Read adoption from GitHub stars, the signal used for peers with no current package, and re-band
+      from that measurement. No field marks a declared package as superseded today, so this means either
+      removing the pypi artifact from the product record, noting why in comments, or adding such a field to
+      the schema. The alternative is to keep level 1 until AReaL publishes a 2.x package.
+    status: proposed
+    executor: agent
