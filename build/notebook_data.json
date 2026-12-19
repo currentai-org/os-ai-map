@@ -85705,39 +85705,46 @@
             ]
           },
           "capability": {
-            "score": 3,
+            "score": 2,
             "basis": "feature_matrix",
             "basis_detail": "coverage and downstream use for African-language pretraining text",
-            "value": "Audited mC4 text and crawled news in 16 African languages plus four others, about 49 GB of whole documents, documented in an EMNLP paper, and used to pretrain the AfriTeVa V2 models.",
+            "value": "Audited mC4 text and crawled news in 16 African languages plus four others, documented in an EMNLP paper and used to pretrain the AfriTeVa V2 models. Its 20 document-level configurations sum to 27,077,394,075 bytes, about 27.1 GB of whole documents, or about 6.8 billion tokens estimated at four bytes a token, under the category's ten-billion-token line for band 3; the repository's 49,149,655,243 bytes of storage, about 49 GB, also hold a passage-level copy of the same text.",
             "confidence": "medium",
-            "note": "WURA is a documented web corpus for sixteen African languages whose builders audited Google's multilingual web crawl by hand and added verified news, and the second-generation AfriTeVa models are pretrained on it, though it is crawled text rather than new writing and several languages have only tens of thousands of documents. At roughly ten billion tokens, estimated from its size on disk, it is a small fraction of English web corpora such as FineWeb, which reach trillions.",
-            "last_verified": "2026-09-24",
+            "note": "WURA is a documented web corpus for sixteen African languages whose builders audited Google's multilingual web crawl by hand and added verified news, and the second-generation AfriTeVa models are pretrained on it, though it is crawled text rather than new writing and several languages have only tens of thousands of documents. Its document text runs to about 27 GB across all twenty languages, roughly 6.8 billion tokens, a small fraction of English web corpora such as FineWeb, which reach trillions.",
+            "last_verified": "2026-12-19",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/castorini/AfriTeVa-keji/asiwaju/README.md",
                 "shows": "\"AfriTeVa-Keji was pretrained on the Wúrà dataset\"; releases AfriTeVa V2 Base (428M) and Large (1B).",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-19",
                 "http_status": 200,
                 "content_sha256": "8809362e8dba56bfcf944cd2da1911e51623786ef008f7dd9133d7ced28be039"
               },
               {
                 "url": "https://huggingface.co/datasets/castorini/wura/raw/main/README.md",
-                "shows": "Per-language example counts, e.g. orm train 20,169 and ibo train 51,386 documents.",
-                "accessed": "2026-09-24",
+                "shows": "The card says \"`WURA` is a document-level dataset covering 16 African Languages and 4 high-resource languages widely spoken in Africa (English, French, Arabic and Portuguese).\" Its dataset_info lists 20 configurations, afr through zul, whose 20 dataset_size fields sum to 27,077,394,075 bytes (afr alone is \"dataset_size: 5053945004\"), and per-language example counts such as orm train 20,169 and ibo train 51,386 documents.",
+                "accessed": "2026-12-19",
                 "http_status": 200,
                 "content_sha256": "12364833a33c894e232240693d5d56296ea071727935429f664becf47c8a3c38"
+              },
+              {
+                "url": "https://huggingface.co/api/datasets/castorini/wura",
+                "shows": "Hub API record: \"usedStorage\": 49149655243, with files under both documents-v1.0/ and passages-v1.0/, and \"lastModified\": \"2023-12-11T16:06:49.000Z\".",
+                "accessed": "2026-12-19",
+                "http_status": 200,
+                "content_sha256": "4290d5e301f2abad170d5c9055f7936e1c1bab0b6589124f88d3c5f68effec70"
               }
             ]
           },
-          "overall_score": 2.7,
+          "overall_score": 2.0,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 2.7,
+          "maturity": 2.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-12-13",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-12-13",
+            "latest_axis_confirmation": "2026-12-19",
             "unconfirmed_axes": [
               "openness"
             ],
@@ -85852,17 +85859,17 @@
             "basis_detail": "provenance and downstream use for African-language pretraining text",
             "value": "About 1.7 billion tokens in five African languages compiled from existing public corpora whose sources are not listed, described in the InkubaLM paper and a short card, and used to pretrain InkubaLM-0.4B.",
             "confidence": "medium",
-            "note": "Inkuba-Mono is the pretraining text behind Lelapa AI's InkubaLM, with about a billion tokens of Swahili among its five African languages, compiled from existing public corpora that its card does not list. At under two billion tokens it is smaller than WURA, which also documents its own audit of the web text it draws on, and a tiny fraction of the trillions in English pretraining corpora.",
+            "note": "Inkuba-Mono is the pretraining text behind Lelapa AI's InkubaLM, with about a billion tokens of Swahili among its five African languages, compiled from existing public corpora that its card does not list. At under two billion tokens it is about a quarter the size of WURA, which puts both between one and ten billion tokens, and unlike WURA it documents no audit of the web text it draws on. Both are a tiny fraction of the trillions in English pretraining corpora.",
             "relative_to": "wura",
-            "relation": "one_below",
-            "last_verified": "2026-09-24",
+            "relation": "at",
+            "last_verified": "2026-12-19",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/lelapa/Inkuba-Mono",
                 "shows": "Statistics table: Hausa 359 M, Yoruba 77 M, Swahili 1B, isiZulu 207M, isiXhosa 79M tokens; models trained on it include lelapa/InkubaLM-0.4B.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-19",
                 "http_status": 200,
-                "content_sha256": "9fdb8b5197690d28545b09a19a5c49f4b877aa6ef1692a8ea65fe7d807d29bdd"
+                "content_sha256": "194212c8f305d08549a63f472df3e23a72ae444f405f82aa23f7293709d67796"
               }
             ]
           },
@@ -85872,9 +85879,9 @@
           "maturity": 1.7,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-12-13",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-18"
+            "latest_axis_confirmation": "2026-12-19"
           }
         },
         {
@@ -86010,26 +86017,26 @@
             "score": 1,
             "basis": "feature_matrix",
             "basis_detail": "coverage and downstream use for South African government text",
-            "value": "Government magazine text in all 11 official South African languages, extracted from 84 PDF editions with 60,000+ automatically aligned sentence pairs, documented in a paper, with PuoBERTa and translation models trained on it.",
+            "value": "Government magazine text in all 11 official South African languages, extracted from 84 PDF editions with 165,757 automatically aligned sentence pairs, documented in a paper, with PuoBERTa and translation models trained on it.",
             "confidence": "medium",
-            "note": "The Vuk'uzenzele corpus covers all eleven official South African languages in government-translated magazine text extracted from PDF editions, is documented in a paper, and its publisher trained PuoBERTa and translation models on it. Its tens of thousands of automatically aligned sentences from a single domain are much smaller than WURA's general web corpus and nowhere near the billions of pairs in the largest parallel collections.",
+            "note": "The Vuk'uzenzele corpus covers all eleven official South African languages in government-translated magazine text extracted from PDF editions, is documented in a paper, and its publisher trained PuoBERTa and translation models on it. Its automatically aligned sentence pairs, well under a million from a single domain, are much smaller than WURA's general web corpus and nowhere near the billions of pairs in the largest parallel collections.",
             "relative_to": "wura",
-            "relation": "two_below",
-            "last_verified": "2026-09-24",
+            "relation": "one_below",
+            "last_verified": "2026-12-19",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/dsfsi/vukuzenzele-nlp/master/README.md",
-                "shows": "\"Processed & aligned data: 84 editions\"; \"Languages: 11 South African official languages\".",
-                "accessed": "2026-09-24",
+                "shows": "\"**Processed & aligned data**: 84 editions from **January 2018 to December 2022**\"; \"**Languages**: 11 South African official languages\"; \"**Total aligned pairs**: 165,757 sentence pairs (159,987 with cosine score >= 0.65) across 55 language pair combinations\".",
+                "accessed": "2026-12-19",
                 "http_status": 200,
-                "content_sha256": "1953d663599503868521fd4e1e19285981dc3ac03240cf916721362eb7673e2d"
+                "content_sha256": "c7c9db955b4185659c364692aa1365cf6f45faad382c9123fde450ebf2949f44"
               },
               {
                 "url": "https://huggingface.co/datasets/dsfsi/vukuzenzele-monolingual",
                 "shows": "Models trained or fine-tuned list includes dsfsi/PuoBERTa and dsfsi/za-lid-bert.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-19",
                 "http_status": 200,
-                "content_sha256": "47e79f43a96582a9f67a4a8a172477142c56e23a9093c961844100128da8fa30"
+                "content_sha256": "42e4b2040821f4f3637d46ae6b0e857abc339b37106f3727f6eab695e2008a62"
               }
             ]
           },
@@ -86041,7 +86048,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-19"
           }
         },
         {
@@ -86357,62 +86364,62 @@
             "confidence": "medium",
             "note": "Kencorpus gives Swahili, Dholuo and Luhya a community-sourced text and speech corpus with tagging, question answering and translation sets, documented in a paper, with one community translation model trained on it. Most of its audio is untranscribed, and both its speech and its few million words of text are small beside English corpora of hundreds of thousands of transcribed hours and trillions of tokens, while WURA's African web corpus trained the AfriTeVa models.",
             "relative_to": "wura",
-            "relation": "two_below",
-            "last_verified": "2026-09-24",
+            "relation": "one_below",
+            "last_verified": "2026-12-19",
             "sources": [
               {
                 "url": "https://arxiv.org/abs/2208.12081",
                 "shows": "Abstract: \"5,594 items - 4,442 texts (5.6M words) and 1,152 speech files (177hrs)\"; POS sets, 7,537 QA pairs and 13,400 translation sentences.",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-19",
                 "http_status": 200,
                 "content_sha256": "8330e2630d6ed55d5328fc7a51537c1a913532514dc220d4c9a93a614d73a18e"
               },
               {
                 "url": "https://arxiv.org/pdf/2208.12081",
                 "shows": "Table 4.1 total row: 4,442 texts, 5,601,915 words, 1,152 speech files, 176:29:46; the STT proof of concept used \"a collection of the speech corpus that is 27hrs 31min 50 sec\".",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-19",
                 "http_status": 200,
                 "content_sha256": "aa2c1229e138efaa452a14ef7534936c7b21b1581e5ce33ceadd5383a9d93a71"
               },
               {
                 "url": "https://huggingface.co/datasets/Kencorpus/KenCorpus_audio/raw/main/README.md",
                 "shows": "\"| **Total** | **1,152** | **176h 29m 46s** |\"; the data fields are audio, language, genre, source, title, story_id and duration_seconds, with no transcript field.",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-19",
                 "http_status": 200,
                 "content_sha256": "5422b55163029e87233308a04ae25cfae7d4d25e100bf696bd38f78c94934b46"
               },
               {
                 "url": "https://datasets-server.huggingface.co/size?dataset=Kencorpus/KenCorpus_audio",
                 "shows": "num_rows 915 in the default config.",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-19",
                 "http_status": 200,
                 "content_sha256": "b779ffd4cb3596f01c7a3afe483e8b21ef962879fbf0242dc959fef574dbd1a7"
               },
               {
                 "url": "https://datasets-server.huggingface.co/size?dataset=Kencorpus/KenCorpus_text",
                 "shows": "num_rows 3787 in the default config.",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-19",
                 "http_status": 200,
                 "content_sha256": "3e5069104837f0d4e3848d8fb801072d46c01da48d54f8902815533d4773c056"
               },
               {
                 "url": "https://huggingface.co/datasets/Kencorpus/KenSpeech/raw/main/README.md",
                 "shows": "\"| Total Duration | 27 hours 31 minutes 50 seconds |\"; \"| transcript | string | Transcription text |\".",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-19",
                 "http_status": 200,
                 "content_sha256": "3f5a64e94210807ad7a4fdbc4279781a7d3ba6e39e55ac8655cf895a3e568bd0"
               },
               {
                 "url": "https://huggingface.co/api/models?filter=dataset:Kencorpus/KenCorpus_text",
                 "shows": "One model, Omballa/nllb-200-swa-dholuo, tagged with dataset:Kencorpus/KenCorpus_text.",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-19",
                 "http_status": 200,
                 "content_sha256": "b613e2810406b4dbbe00a73c9ce087b34af6a94e6152f49b5d96c102e8452e80"
               },
               {
                 "url": "https://huggingface.co/datasets/Kencorpus/KenSwQuAD/raw/main/README.md",
                 "shows": "\"The dataset contains **7,506 question-answer pairs** derived from **1,441 unique Swahili contexts**\".",
-                "accessed": "2026-11-12",
+                "accessed": "2026-12-19",
                 "http_status": 200,
                 "content_sha256": "6eaabd46f8abe95eae6bd1aa78f60ffad39db05ac78efdeed1097419401631d2"
               }
@@ -86424,9 +86431,9 @@
           "maturity": 1.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-09-27",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-19"
           }
         },
         {
@@ -86826,7 +86833,7 @@
             ]
           },
           "capability": {
-            "score": 3,
+            "score": 2,
             "basis": "feature_matrix",
             "basis_detail": "coverage and downstream use for South African annotated text",
             "value": "The Hugging Face entry loads the expert-annotated NCHLT named-entity corpora for nine South African languages, cited to an LREC paper with an empty card, and dsfsi/PuoBERTa is listed as trained on it.",
@@ -86834,33 +86841,33 @@
             "note": "The NCHLT corpora are an established resource for South African languages, described in an LREC paper, and PuoBERTa lists them among its training data. The Hugging Face entry exposes only the named-entity subset through a loader with an empty card, so it offers far less text than WURA, a documented African web corpus that trained the AfriTeVa V2 models.",
             "relative_to": "wura",
             "relation": "at",
-            "last_verified": "2026-09-24",
+            "last_verified": "2026-12-19",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/nwu-ctext/nchlt/raw/main/README.md",
                 "shows": "config af train num_examples 8961; NER tag set B-PERS, B-ORG, B-LOC, B-MISC.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-19",
                 "http_status": 200,
                 "content_sha256": "2cc975dd6c8fb6ca61198f3d88c6c166f6eed9faea571dba7f53b9c414e55050"
               },
               {
                 "url": "https://huggingface.co/datasets/nwu-ctext/nchlt",
                 "shows": "Models trained or fine-tuned list includes dsfsi/PuoBERTa.",
-                "accessed": "2026-09-24",
+                "accessed": "2026-12-19",
                 "http_status": 200,
-                "content_sha256": "d92038685f47988f76857b7ec0af91242c76ec04057ce92a5ab14d2e2c1fb1c6"
+                "content_sha256": "6fdfcfa1629c6536848f0a15a344f26a1ac8ba2aafc7ae85a810d210d79d9e2b"
               }
             ]
           },
-          "overall_score": 2.4,
+          "overall_score": 1.7,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 2.4,
+          "maturity": 1.7,
           "mature": false,
           "freshness": {
-            "date": "2026-09-24",
+            "date": "2026-12-13",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-18"
+            "latest_axis_confirmation": "2026-12-19"
           },
           "version_note": "Scored as the Hugging Face loader for the named-entity annotated corpora; the other NCHLT corpora on SADiLaR are not separately listed."
         },
@@ -154151,10 +154158,10 @@
           "capability": {
             "score": 5,
             "basis": "benchmark",
-            "basis_detail": "SWE-bench Verified, the measure this category's coding agents are placed on. The OpenHands Index runs the OpenHands SDK at a fixed version and reaches 95.8 with the board's top closed model and 76.4 with the best open one. On a third-party coding-agent leaderboard, OpenHands with CodeAct v3 scores 68.4% on Claude Opus 4.6, within four points of the best proprietary scaffold on the same model",
-            "value": "An autonomous coding agent that modifies code, runs commands, browses the web and calls APIs inside a sandboxed Docker runtime, model-agnostic with bring-your-own-key, driven from a GUI, a CLI or headless; its Agent Canvas control center also runs OpenHands, Claude Code, Codex, Gemini or any ACP-compatible agent across local, remote and cloud backends.",
+            "basis_detail": "SWE-bench Verified, the measure this category's coding agents are placed on. The OpenHands Index runs the OpenHands SDK, each of its 33 entries pinned to the SDK version it names (v0.38.0 to v1.24.0), and reaches 95.8 with the board's top closed model and 76.4 with the best open one. On a third-party coding-agent leaderboard, OpenHands with CodeAct v3 scores 68.4% on Claude Opus 4.6, within four points of the best proprietary scaffold on the same model",
+            "value": "An autonomous coding agent that modifies code, runs commands, browses the web and calls APIs, model-agnostic with bring-your-own-key; its Agent Canvas control center runs it locally by default or on Docker, VM, cloud or self-hosted Agent Server backends, runs scheduled and webhook-triggered automations, and also runs Claude Code, Codex, Gemini or any ACP-compatible agent. The Agent Server behind it is a REST API, and a Python SDK exposes the same agents in code; the older OpenHands CLI is no longer actively maintained.",
             "confidence": "high",
-            "note": "OpenHands is a sandboxed, model-agnostic coding agent that also runs other coding agents, including Claude Code, Codex and Gemini, through its Agent Canvas control center. Its maintainers publish the OpenHands Index, a public board scoring model configurations on SWE-bench and other tasks, but that board is run by the vendor rather than an independent party.",
+            "note": "OpenHands is a model-agnostic coding agent that runs on the developer's machine by default or in Docker, on VMs or on a team's own servers, and it also runs other coding agents, including Claude Code, Codex and Gemini, through its Agent Canvas control center. Its maintainers publish the OpenHands Index, a public board scoring model configurations on SWE-bench and other tasks, but that board is run by the vendor rather than an independent party.",
             "last_verified": "2026-09-29",
             "sources": [
               {
@@ -154166,10 +154173,10 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/OpenHands/OpenHands/main/README.md",
-                "shows": "The README leads with the self-hosted control center: \"Run OpenHands, Claude Code, Codex, Gemini, Pi, OpenCode, or any ACP-compatible agent across local, remote, and cloud backends\" and \"Agent Canvas runs the open source OpenHands agent out-of-the-box\".",
-                "accessed": "2026-12-14",
+                "shows": "The README says Agent Canvas \"runs locally on your machine by default, but can connect to multiple “agent backends”, e.g. running agents in Docker containers, on VMs, or within your company infrastructure.\" It is powered by the OpenHands Agent Server, \"a REST API for running multiple agents on a single machine\"; the software-agent-sdk repository holds the \"Python SDK, Agent Server, agents, tools, conversations, workspaces, events, and the canonical server API.\" Automations \"Run on a schedule or in response to webhook events\", and Agent Canvas is for \"Use with OpenHands, Claude Code, Codex, Gemini, Pi, OpenCode, or any agent with Agent-Client Protocol (ACP).\"",
+                "accessed": "2026-12-18",
                 "http_status": 200,
-                "content_sha256": "bdd34e9b84fd8fae65640c054147a02303d340b5019c9d0976fddc5ccd6139d2"
+                "content_sha256": "366229f0d9115fc1348fa8155e8b6eff351e322ee9829ee872a5eb55d5377c52"
               },
               {
                 "url": "https://index.openhands.dev/issue-resolution",
@@ -154194,8 +154201,8 @@
               },
               {
                 "url": "https://index.openhands.dev/api/leaderboard",
-                "shows": "Leaderboard API, 33 OpenHands SDK runs: \"OpenHands_v1.18.1_claude-fable-5\" scores 95.8 on \"swe-bench\", and \"OpenHands_v1.18.1_MiniMax-M3\", the best open model, scores 76.4.",
-                "accessed": "2026-12-14",
+                "shows": "Leaderboard API, \"total_count\": 33 OpenHands SDK runs, each with its own \"sdk_version\", from v0.38.0 to v1.24.0: \"OpenHands_v1.18.1_claude-fable-5\" scores 95.8 on \"swe-bench\", and \"OpenHands_v1.18.1_MiniMax-M3\", the best open model, scores 76.4.",
+                "accessed": "2026-12-18",
                 "http_status": 200,
                 "content_sha256": "5180357ba165d726106536fb039e07a3de75da62f0b609cf451e52e35c3ad753"
               },
@@ -154205,6 +154212,13 @@
                 "accessed": "2026-12-17",
                 "http_status": 200,
                 "content_sha256": "6c17da6a20f1b2a57952cb5b04b57a5f6ef9a05b10e4b9f25c52bfc7c3ef211e"
+              },
+              {
+                "url": "https://docs.openhands.dev/openhands/usage/cli/headless",
+                "shows": "The headless CLI page opens with \"The OpenHands CLI is no longer actively maintained. These instructions are retained for legacy users.\" and \"For a maintained local installation, use Agent Canvas with npm, npx, or Docker.\"",
+                "accessed": "2026-12-18",
+                "http_status": 200,
+                "content_sha256": "07679432f3578599c9b6983e501e2a594778f1cb08ef16a0c0be7aac255eacb6"
               }
             ]
           },
