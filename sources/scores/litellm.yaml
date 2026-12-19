@@ -10,120 +10,109 @@ openness:
       value: public
     core-gated:
       value: gated
-      detail: the enterprise/ directory ships under the proprietary BerriAI Enterprise License requiring
+      detail: the litellm/enterprise directory ships under the proprietary BerriAI Enterprise License requiring
         a paid subscription for production use, and the proxy gates premium features on a LITELLM_LICENSE
         key verified against license.litellm.ai
     context:
       enterprise-dir:
         value: LiteLLM-Commercial-License
   confidence: high
-  note: LiteLLM's MIT core is genuinely open, but the enterprise/ directory ships its own hooks, UI and
-    deployment stack under a separate proprietary BerriAI license that requires a paid, seat-counted subscription
-    before production use. A license key checked against BerriAI's server enforces the gate, which is what
-    makes LiteLLM open core rather than fully open.
-  raw: license:MIT(core);enterprise-dir:LiteLLM-Commercial-License;source:public;core-gated:gated(the enterprise/
+  note: LiteLLM's MIT core is genuinely open, but the litellm/enterprise directory ships its own hooks,
+    UI and deployment stack under a separate proprietary BerriAI license that requires a paid, seat-counted
+    subscription before production use. A license key checked against BerriAI's server enforces the gate,
+    which is what makes LiteLLM open core rather than fully open.
+  raw: license:MIT(core);enterprise-dir:LiteLLM-Commercial-License;source:public;core-gated:gated(the litellm/enterprise
     directory ships under the proprietary BerriAI Enterprise License requiring a paid subscription for production
     use, and the proxy gates premium features on a LITELLM_LICENSE key verified against license.litellm.ai)
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-19'
   sources:
   - url: https://raw.githubusercontent.com/BerriAI/litellm/main/LICENSE
-    shows: Root LICENSE body, read rather than assumed. It opens "Portions of this software are licensed
-      as follows:" and then splits the repository in two - "All content that resides under the 'enterprise/'
-      directory of this repository, if that directory exists, is licensed under the license defined in 'enterprise/LICENSE'"
-      and "Content outside of the above mentioned directories or restrictions above is available under the
-      MIT license as defined below", followed by the full MIT text. So the tier-setting license is MIT and
-      the gate is a carve-out named in the license itself.
-    accessed: '2026-08-11'
+    shows: Root LICENSE opens "Portions of this software are licensed as follows:", sends the litellm/enterprise
+      directory to its own license file, and says "Content outside of the above mentioned directories or
+      restrictions above is available under the MIT license as defined below".
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: b170d6bf8e8835dd357e011681db028f4d51e2fb0ea892058f56e01fb39b8273
+    content_sha256: 4a5f5d029fb0fa6410cc3d416093d1f41571f0911f04b518088a54ea335bab30
     establishes:
     - license
     - core-gated
-  - url: https://api.github.com/repos/BerriAI/litellm/contents/enterprise
-    shows: The carved-out directory exists and is not a stub. It contains LICENSE.md, README.md, __init__.py,
-      cloudformation_stack, dist, enterprise_hooks, enterprise_ui, litellm_enterprise and its own pyproject.toml
-      - hooks, a UI and a deployment stack, i.e. shipped functionality. The repository license endpoint
-      returns NOASSERTION rather than MIT, which is GitHub declining to classify the split root LICENSE.
-    accessed: '2026-08-11'
+  - url: https://api.github.com/repos/BerriAI/litellm/contents/litellm/enterprise
+    shows: 'Listing of litellm/enterprise: "LICENSE.md", README.md, __init__.py, cloudformation_stack, dist,
+      enterprise_hooks, enterprise_ui, litellm_enterprise and its own pyproject.toml.'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 37244ca54271ed92f2f615aca46af53c0f9e8094d1619d1838c3741e07599d48
+    content_sha256: a3aad0396c6aad9532650fe57d2a6bb2257e753bf09a952afda7c61b598a7f01
     establishes:
     - core-gated
-  - url: https://raw.githubusercontent.com/BerriAI/litellm/main/enterprise/LICENSE.md
-    shows: The enterprise license body. It states the software "may only be used in production, if you (and
-      any entity that you represent) have agreed to, and are in compliance with, the BerriAI Subscription
-      Terms of Service ... or other agreement governing the use of the Software, as agreed by you and BerriAI,
-      and otherwise have a valid BerriAI Enterprise license for the correct number of user seats". Copying
-      for development and testing is allowed; "it is forbidden to copy, merge, publish, distribute, sublicense,
-      and/or sell the Software". Production use behind a seat-counted paid license is functionality withheld
-      from the MIT source.
-    accessed: '2026-08-11'
+  - url: https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/enterprise/LICENSE.md
+    shows: 'Enterprise license: the software "may only be used in production, if you (and any entity that
+      you represent) have agreed to, and are in compliance with, the BerriAI Subscription Terms of Service"
+      and requires "a valid BerriAI Enterprise license for the correct number of user seats".'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: a3160d1176cb556447255ca8652855486d681f8025550291828796a439e1b2f9
     establishes:
     - core-gated
   - url: https://api.github.com/repos/BerriAI/litellm
-    shows: Repository root. The published tree is the whole gateway and proxy - litellm, gateway, ui, backend,
-      helm, terraform, docker, migrations, tests - and self-hosting it needs nothing that is not in the
-      repo, so the source dimension is public. Retained from the phase-C pass with a real reading in place
-      of the placeholder.
-    accessed: '2026-08-11'
+    shows: 'Repository metadata: public, not archived, described as "The fastest, litest AI Gateway. Rust
+      core with Python SDK."'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 2caffe731172f8176152bf5f7e71585d13729d88d69799e7602a0c61db793071
+    content_sha256: e4eb824ebd6a5307ff775342eeeabfaf219ddd7ea40cad0e007e1e503ada7b40
     establishes:
     - source
   - url: https://www.litellm.ai/
-    shows: Vendor site, kept for context only. It establishes that BerriAI sells a hosted product, which
-      under the settled rule is NOT evidence for or against core-gated and is not what the open-core reading
-      is based on.
-    accessed: '2026-06-04'
-  - url: https://docs.litellm.ai/docs/enterprise
-    shows: 'The Enterprise page of the LiteLLM docs, which separates the open-source proxy from the paid
-      tier: "SSO is free for up to 5 users. Beyond that, an enterprise license is required." and "Built-in
-      moderation callbacks need a license". It also says "A license key enables the features above", with
-      the key set as LITELLM_LICENSE.'
-    accessed: '2026-09-29'
+    shows: Vendor site headed "The AI Gateway for platform teams", saying "Open source. Self-hosted." and
+      offering "Try Enterprise".
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 1bc4f33c3c3452d2db69c6270d37fe28d788a3276f4944824322490a480709ca
+    content_sha256: 0687a59072d65d3e0dbbea153e71d3eecc147ac7b84406cad1c3868822519d88
+  - url: https://docs.litellm.ai/docs/enterprise
+    shows: 'The Enterprise page of the LiteLLM docs, which separates the open-source gateway from the paid
+      tier: "SSO is free for up to 5 users" and "an Enterprise license is required" beyond that. It says
+      "Enterprise is a license key on the same Gateway image", with the key set as LITELLM_LICENSE.'
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: d0afa86e6e1a5b907ee70c53037d2a491183796dbe7a64eeb68f921c3a927f84
     establishes:
     - core-gated
   - url: https://cdn.jsdelivr.net/gh/BerriAI/litellm@main/LICENSE
-    shows: 'The root LICENSE file, read through the jsDelivr mirror of the repository. It opens "Portions
-      of this software are licensed as follows:" and splits the tree in two: the "enterprise/" directory
-      falls under its own license, and content elsewhere "is available under the MIT license as defined
-      below".'
-    accessed: '2026-09-29'
+    shows: 'The root LICENSE file, read through the jsDelivr mirror. It opens "Portions of this software
+      are licensed as follows:" and splits the tree in two: the litellm/enterprise directory falls under
+      its own license, and content elsewhere "is available under the MIT license as defined below".'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: b170d6bf8e8835dd357e011681db028f4d51e2fb0ea892058f56e01fb39b8273
+    content_sha256: 4a5f5d029fb0fa6410cc3d416093d1f41571f0911f04b518088a54ea335bab30
     establishes:
     - license
     - core-gated
-  - url: https://cdn.jsdelivr.net/gh/BerriAI/litellm@main/enterprise/LICENSE.md
+  - url: https://cdn.jsdelivr.net/gh/BerriAI/litellm@main/litellm/enterprise/LICENSE.md
     shows: The enterprise license body, read through the jsDelivr mirror. It says the software "may only
       be used in production, if you (and any entity that you represent) have agreed to, and are in compliance
       with, the BerriAI Subscription Terms of Service" and also allows copying and modifying "for development
       and testing purposes, without requiring a subscription".
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: a3160d1176cb556447255ca8652855486d681f8025550291828796a439e1b2f9
     establishes:
     - core-gated
   - url: https://cdn.jsdelivr.net/gh/BerriAI/litellm@main/litellm/proxy/auth/litellm_license.py
     shows: The license check module, read through the jsDelivr mirror. Its header comment is "If litellm
-      license in env, checks if it's valid", LicenseCheck reads the key with os.getenv("LITELLM_LICENSE",
-      None), and the is_premium method returns False when no key is set, so features tested against it run
-      only with a valid key.
-    accessed: '2026-09-29'
+      license in env, checks if it's valid", LicenseCheck reads the key from the LITELLM_LICENSE environment
+      variable and verifies it against "https://license.litellm.ai", and an is_premium method gates features
+      on that result.
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: d57d348a3743e166545d2c20a44a527aab5f4f8f93385d4e8c97188843b84b59
+    content_sha256: e1a995fdd8e66138709c9a9e6724085ff7cfab673a8e5e5f64b7500f32c99e42
     establishes:
     - core-gated
   - url: https://cdn.jsdelivr.net/gh/BerriAI/litellm@main/pyproject.toml
-    shows: The pyproject.toml of the package, read through the jsDelivr mirror. It declares license = "MIT"
-      for the litellm package and points its Repository entry at "https://github.com/BerriAI/litellm".
-    accessed: '2026-09-29'
+    shows: The pyproject.toml of the package, read through the jsDelivr mirror. The package metadata describes
+      the package as "Library to easily interface with LLM API providers", declares its license as MIT,
+      and points its repository entry at the public BerriAI GitHub repository.
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 4c34d6d5819ceddde9428b1c0c9fce3bd8eab420e9eac5bc51080fe6677203a9
+    content_sha256: 459af0768f7641f17cbb7f303cd7f63b10bae80a966a449579b33f265d57d51e
     establishes:
     - license
   - url: https://cdn.jsdelivr.net/gh/BerriAI/litellm@main/README.md
@@ -131,9 +120,9 @@ openness:
       https://github.com/BerriAI/litellm.git" and then "make install-dev", so the gateway builds from the
       public tree, and its Enterprise section lists "Features under the [LiteLLM Commercial License]" as
       the paid tier.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 342a089295fe430087082c25afc974ebdf95e4fc5e6ab05024377e465d03ebac
+    content_sha256: c3ce07f4ab35e2656a9abfc6e5a573ee29086cec38885544d97b9a85b9576ca7
     establishes:
     - source
     - core-gated
@@ -172,19 +161,19 @@ capability:
   note: LiteLLM is a unified gateway to a very large set of LLM providers in OpenAI format, with cost tracking,
     guardrails, load balancing, virtual keys, budgets and logging. No standard benchmark applies to a gateway,
     so this is rated on the breadth of provider coverage and production features it ships.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-19'
   sources:
   - url: https://github.com/BerriAI/litellm
-    shows: 'Repository page describing the gateway: a single interface over many provider endpoints, with
-      routing, fallbacks and spend tracking.'
-    accessed: '2026-08-15'
+    shows: 'Repository page describing the gateway: it will "Call 100+ LLM APIs in OpenAI (or native) format
+      with cost tracking, guardrails, load balancing, and logging", a single interface over many provider
+      endpoints.'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: febeeccca28633c499beb358d587df2548c45fdb2425c4ad0fbe2bd731cacc91
+    content_sha256: 11295d74e2008e746da6478b095e63886a01151c117a3a4daa8f06fae1a9ed56
   - url: https://docs.litellm.ai/
-    shows: 'The LiteLLM docs home page, headed "Call 100+ LLMs using the OpenAI Input/Output Format": it
-      lists translation to /chat/completions, /responses, /embeddings, /images, /audio and /batches, "Retry/fallback
-      logic across multiple deployments (e.g. Azure/OpenAI)", and "Track spend & set budgets per project"
-      through the proxy server, with a Python SDK alongside.'
-    accessed: '2026-09-29'
+    shows: The LiteLLM docs home page, which gives "one API to 100+ LLM providers, MCP tools, and A2A agents"
+      and describes streaming, retries and "fallbacks" in the SDK, plus "Virtual keys and budgets" through
+      the gateway, with a Python SDK alongside.
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 5e99ccac6cc2886e4876de9d0f87b59dd4aa99c05ff6402a52974819f2145b5c
+    content_sha256: 11c691b8f2b5553f4804cba8da2d330aae1bd4eddc85bbe3c424caa61bb627de

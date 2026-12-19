@@ -20,68 +20,43 @@ openness:
         detail: permission controls, team resource mgmt, internal knowledge base/RAG
         raw: NextChat Enterprise (permission controls, team resource mgmt, internal knowledge base/RAG)
   confidence: high
-  note: An OSI MIT core with a separate proprietary Enterprise Edition holding multi-user permissions and
-    internal knowledge-base RAG, which makes this open core rather than fully open, on the same reading
-    applied to LiteLLM.
+  note: NextChat's MIT-licensed core is public, but a separate proprietary Enterprise Edition holds multi-user
+    permissions and the internal knowledge base. Because those features are withheld from the published
+    source, NextChat is open core rather than fully open, like LiteLLM.
   raw: license:MIT(core, public source);enterprise-tier:NextChat Enterprise (permission controls, team resource
     mgmt, internal knowledge base/RAG);source:public(the app IS the repo; README ships one-click Vercel/Zeabur/Gitpod
     deploy, a Dockerfile and docker-compose, and desktop builds via src-tauri);core-gated:gated(Enterprise
     Edition withholds the admin panel, member/resource/knowledge-base permission control, internal knowledge-base
     integration and security auditing from the MIT repo)
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-19'
   sources:
   - url: https://github.com/ChatGPTNextWeb/NextChat
-    shows: MIT license; cross-platform chat client; Enterprise Edition (permissions, team mgmt, internal
-      knowledge base)
-    accessed: '2026-08-13'
+    shows: The repository page shows an "MIT license" and a tree that is the whole application, with "Dockerfile",
+      "docker-compose.yml" and "src-tauri" beside the app code, and its README links an "Enterprise Edition"
+      section.
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 3c4898066733a56c76b9d44103e06da64cc6a4600eb24eee32dec7f0d6a0b79f
+    content_sha256: 5e26d717556ea50c8e18a6dd608ffa048d02366091853b5a88d058b8ae5b5d2b
     establishes:
     - license
     - source
-  - url: https://api.github.com/repos/ChatGPTNextWeb/NextChat/contents/
-    shows: 'Repository root listing. The repo license endpoint returns MIT, and the tree is the whole application:
-      app, src-tauri, public, docs, plus Dockerfile, docker-compose.yml, vercel.json and .env.template.
-      There is no `ee/` or `enterprise/` directory, so the Enterprise Edition is not in this repository.
-      The README''s deploy buttons for Vercel, Zeabur and Gitpod run this same source.'
-    accessed: '2026-08-11'
-    establishes:
-    - source
-  - url: https://github.com/ChatGPTNextWeb/NextChat/blob/main/README.md
-    shows: 'The README''s own Enterprise Edition section, quoted rather than paraphrased, lists what the
-      paid edition adds - Brand Customization, Resource Integration described as "unified configuration
-      and management of dozens of AI resources by company administrators", Permission Control described
-      as "clearly defined member permissions, resource permissions, and knowledge base permissions, all
-      controlled via a corporate-grade Admin Panel", Knowledge Integration "combining your internal knowledge
-      base with AI capabilities", Security Auditing, Private Deployment, and Continuous Updates. Contact
-      is business@nextchat.club. None of that admin panel, permission model or knowledge base exists in
-      the MIT repository, whose own Features list describes the opposite design: "Privacy first, all data
-      is stored locally in the browser". So this is functionality withheld from the published source rather
-      than a hosted service beside it, which is the gated reading.'
-    accessed: '2026-08-13'
-    http_status: 200
-    content_sha256: a2e48c50a9c32392e67397a67f66a6e3bdcaeb7c5bb051629a9fb5133927916a
-    establishes:
-    - core-gated
   - url: https://cdn.jsdelivr.net/gh/ChatGPTNextWeb/NextChat@main/LICENSE
     shows: The repository LICENSE file opens "MIT License" with "Copyright (c) 2023-2025 NextChat" and then
       the standard MIT permission grant, so the published source is under MIT.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: abe83c6910b9437f7342b2184c213678b4adbb191d323e0244336039abbccc01
     establishes:
     - license
   - url: https://cdn.jsdelivr.net/gh/ChatGPTNextWeb/NextChat@main/README.md
-    shows: 'The README lists deployment by one-click Vercel and Zeabur buttons and a "Compact client (~5MB)
-      on Linux/Windows/MacOS", so the app is the repository itself. Its Enterprise Edition section describes
-      "Permission Control" as "member permissions, resource permissions, and knowledge base permissions,
-      all controlled via a corporate-grade Admin Panel", plus "Security Auditing" and "Knowledge Integration".
-      The Features list describes the opposite design: "Privacy first, all data is stored locally in the
-      browser". Nothing in the README places the admin panel or permission model in the MIT repository,
-      and the roadmap leaves "local knowledge base" unchecked.'
-    accessed: '2026-09-29'
+    shows: The README lists one-click Vercel and Zeabur deployment and a "Compact client (~5MB)" for desktop,
+      so the app is the repository itself. Its Enterprise Edition section describes "Permission Control"
+      as "Clearly defined member permissions, resource permissions, and knowledge base permissions, all
+      controlled via a corporate-grade Admin Panel", plus "Security Auditing" and "Knowledge Integration",
+      while the Features list says "Privacy first, all data is stored locally in the browser".
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: a2e48c50a9c32392e67397a67f66a6e3bdcaeb7c5bb051629a9fb5133927916a
+    content_sha256: 99b65bd305d6ad2e41befc5f4441b218e5a064b5673a5f3a1f2f8d5c86f7a450
     establishes:
     - source
     - core-gated
@@ -112,21 +87,24 @@ capability:
   value: model breadth (Claude/DeepSeek/GPT-4/Gemini/Azure/Baidu/ByteDance/Alibaba etc.); plugins (v2.15.0+);
     multimodal (vision); MCP support; artifacts; realtime chat; multi-user + RAG only in Enterprise Edition
   confidence: medium
-  note: Solid lightweight cross-platform client with plugins/MCP/vision, but RAG and multi-user are gated
-    to Enterprise; thinner OSS feature surface than Open WebUI/LibreChat/AnythingLLM.
-  last_verified: '2026-09-29'
+  note: NextChat is a lightweight cross-platform client with plugins, MCP, vision and artifacts. Retrieval
+    over documents and multi-user permissions are reserved for the Enterprise Edition, so its open feature
+    set is thinner than Open WebUI, LibreChat or AnythingLLM.
+  last_verified: '2026-12-19'
   sources:
   - url: https://github.com/ChatGPTNextWeb/NextChat
-    shows: multi-provider, plugins, vision, MCP, artifacts; RAG/multi-user in Enterprise Edition
-    accessed: '2026-08-13'
+    shows: The repository page shows an "MIT license", "src-tauri" desktop sources and an "Enterprise Edition"
+      link; the README it renders covers multi-provider chat, plugins, vision, MCP and artifacts, with RAG
+      and multi-user in the Enterprise Edition.
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 3c4898066733a56c76b9d44103e06da64cc6a4600eb24eee32dec7f0d6a0b79f
+    content_sha256: 5e26d717556ea50c8e18a6dd608ffa048d02366091853b5a88d058b8ae5b5d2b
   - url: https://cdn.jsdelivr.net/gh/ChatGPTNextWeb/NextChat@main/README.md
-    shows: 'The README describes NextChat "with Claude, DeepSeek, GPT4 & Gemini Pro support" and lists environment
-      settings for Azure, Baidu, ByteDance and Alibaba endpoints. The roadmap checks off "Artifacts", "Plugins:
-      support network search, calculator, any other apis etc." and "Supports Realtime Chat", and it documents
-      "ENABLE_MCP" for the Model Context Protocol and "VISION_MODELS" for vision-capable models. Knowledge-base
-      and permission features appear only under the Enterprise Edition heading.'
-    accessed: '2026-09-29'
+    shows: 'The README describes a "Light and Fast AI Assistant,with Claude, DeepSeek, GPT4 & Gemini Pro
+      support" and documents "AZURE_URL", "BAIDU_API_KEY", "BYTEDANCE_API_KEY" and "ALIBABA_API_KEY" provider
+      settings; it checks off "Artifacts: Easily preview", "Plugins: support network search" and "Supports
+      Realtime Chat", and documents "ENABLE_MCP=true" and "VISION_MODELS". Knowledge-base and permission
+      features appear only under the Enterprise Edition heading.'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: a2e48c50a9c32392e67397a67f66a6e3bdcaeb7c5bb051629a9fb5133927916a
+    content_sha256: 99b65bd305d6ad2e41befc5f4441b218e5a064b5673a5f3a1f2f8d5c86f7a450
