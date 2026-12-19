@@ -1,0 +1,169 @@
+product: agent-substrate
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI
+    source:
+      value: public
+      detail: Go
+    core-gated:
+      value: ungated
+      detail: a CNCF sandbox project held by an LF Projects series entity, with no enterprise path, license key or paid edition
+        in the repository
+  confidence: high
+  note: Agent Substrate is Apache-2.0, and its control plane, router, node supervisor, both sandbox workers and the kubectl
+    plugin all build from the public repository, which has no enterprise directory or paid edition. The project is held by
+    the Cloud Native Computing Foundation rather than a vendor, so no company sits in a position to withhold part of it.
+  raw: license:Apache-2.0(OSI);source:public(Go);core-gated:ungated(a CNCF sandbox project held by an LF Projects series entity,
+    with no enterprise path, license key or paid edition in the repository)
+  last_verified: '2026-12-18'
+  sources:
+  - url: https://raw.githubusercontent.com/agent-substrate/substrate/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: stock "Apache License", "Version 2.0, January 2004" text ending with the unfilled
+      "Copyright [yyyy] [name of copyright owner]" appendix, with no added terms.'
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+  - url: https://api.github.com/repos/agent-substrate/substrate
+    shows: Repo metadata - full_name agent-substrate/substrate, owner type Organization, language Go, license spdx_id Apache-2.0,
+      default branch main, fork false, archived false, created 2026-05-13, pushed 2026-12-18, topics agents, cncf and sandboxing,
+      homepage https://ate.dev/.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: bf690d08cf710321bdb5750ca4cddfc4b7556ff320ba464c9a2b52ffefe7998b
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/agent-substrate/substrate/git/trees/HEAD?recursive=1
+    shows: Untruncated recursive tree, 18,119 entries, one root LICENSE. The whole system is present under cmd/ - ateapi,
+      atecontroller, atelet, atenet, ateworker-gvisor, ateworker-microvm, kubectl-ate, ate-setup and the rest - and no path
+      anywhere is named ee/, enterprise/, commercial/ or proprietary/.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: aa07648542afc85188624ac5dabb7401d8ef1513a27255c98081e6d816236de7
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/agent-substrate/substrate/HEAD/README.md
+    shows: The README's development quickstart builds and installs the system from the repository with "go run ./cmd/ate-setup
+      deploy ate-system" and "go install ./cmd/kubectl-ate", and says "Substrate is a low-opinion runtime, not an agent SDK."
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: ec463d7f9c4dd722f6b658962ac16d8a6100698c77e507cf06b93e72b8a7a6db
+    establishes:
+    - source
+  - url: https://ate.dev/
+    shows: The project site's footer reads "We are a" "Cloud Native Computing Foundation" "sandbox project.", "Copyright &copy;
+      2026 Agent Substrate a Series of LF Projects, LLC" and "Agent Substrate was originally created by Google." No pricing,
+      hosted plan or commercial edition is offered on the page.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 2beac90a853ef7d9240021d7c3e3fc242bf361b697f0feb8e89a1dba6f1b8dad
+    establishes:
+    - core-gated
+  - url: https://www.cncf.io/projects/agent-substrate/
+    shows: CNCF's project page reads "Agent Substrate was accepted to CNCF on September 28, 2026 at the" Sandbox maturity
+      level.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 9a314ab3edf9924d2d5358afafb36a6ea533656142e3dfb333a79811bcd50236
+    establishes:
+    - core-gated
+  - url: https://api.github.com/repos/agent-substrate/substrate/releases
+    shows: Sixteen releases; the latest stable is v1.1.0, published 2026-12-15 and not a prerelease, after v1.0.0 ("Fully
+      armed and operational") on 2026-11-05 and v1.0.1 on 2026-11-20.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: d3f73bc5801b878eee5e5a14df3c0c8d06c7c03ead10233abb2cd49a1b7cb54b
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  note: GitHub stars are the only adoption signal for Agent Substrate. It ships as container images installed onto a Kubernetes
+    cluster rather than through a package registry, and publishes no download, install or user count. Two projects, Google's
+    Agent Executor and kagent, document running on it, but neither gives a usage figure.
+  sources:
+  - url: https://api.github.com/repos/agent-substrate/substrate
+    shows: Repo metadata - stargazers_count 9,153, forks_count 1,048, subscribers_count 42, not archived, pushed 2026-12-18.
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: bf690d08cf710321bdb5750ca4cddfc4b7556ff320ba464c9a2b52ffefe7998b
+  - url: https://raw.githubusercontent.com/agent-substrate/substrate/HEAD/README.md
+    shows: The README publishes no download, install or user figure. Under "Ecosystem & Examples" it names Agent Executor,
+      "A distributed agent runtime that demonstrates building a secure, hyper-scalable agent harness on Agent Substrate",
+      and kagent, which "uses Agent Substrate to run sandboxed, stateful agent workloads".
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: ec463d7f9c4dd722f6b658962ac16d8a6100698c77e507cf06b93e72b8a7a6db
+capability:
+  score: 4
+  basis: feature_matrix
+  relative_to: kata-containers
+  relation: at
+  value: isolation:every actor in a gVisor (runsc) sandbox or a Kata Containers guest on the Cloud Hypervisor VMM, plain containers
+    unsupported; cold-start:project-published figures only, resume of a suspended actor under 500 ms and 500+ activations
+    per second, no independent measurement; persistence:memory, root filesystem and volume snapshots to GCS or S3, restorable
+    on any ready worker; security:per-actor SPIFFE identity, no credentials in the sandbox, default-deny ingress and egress;
+    scale:Kubernetes-native, many actors multiplexed onto a pool of warm worker pods
+  confidence: medium
+  note: Agent Substrate puts every actor in a gVisor sandbox or a Kata Containers microVM on Cloud Hypervisor, so its isolation
+    is the same hardware-VM or application-kernel boundary those runtimes provide, with snapshot suspend and resume and per-actor
+    identity and egress control added on top. That places it level with Kata Containers, whose VMs it uses for its microVM
+    mode; its resume and density figures come from the project's own benchmarks.
+  comparison:
+    last_attested: '2026-12-18'
+    sources:
+    - url: https://raw.githubusercontent.com/kata-containers/kata-containers/main/docs/hypervisors.md
+      shows: The Kata Containers hypervisors doc lists "[Cloud Hypervisor](#cloud-hypervisor) | rust | `aarch64`, `x86_64`"
+        among its supported VMMs and says "Each Kata runtime is configured for a specific hypervisor", so Agent Substrate's
+        microVM mode is a Kata configuration rather than a separate isolation technology.
+      accessed: '2026-12-18'
+      http_status: 200
+      content_sha256: 965c0cf65f810b59901f1860b4db71218d2714ac4fbb4a63ba73fc161cc80a69
+    - url: https://raw.githubusercontent.com/kata-containers/kata-containers/main/README.md
+      shows: The Kata README describes "a standard implementation of lightweight Virtual Machines (VMs) that feel and" perform
+        like containers but "provide the workload isolation and security" advantages of VMs.
+      accessed: '2026-12-18'
+      http_status: 200
+      content_sha256: 326a9123397a42cd6b56acfce60884c119f5b70250f2ec62ae3bde877ff03895
+  last_verified: '2026-12-18'
+  sources:
+  - url: https://ate.dev/docs/reference/sandbox-classes/index.md
+    shows: The sandbox-classes reference says each WorkerPool runs one class, "`gvisor` (`ateworker-gvisor`) or `microvm`
+      (`ateworker-microvm`)", and its table gives isolation as "User-space kernel (`runsc`)" against "KVM guest ([Kata Containers](https://katacontainers.io/)
+      on [Cloud Hypervisor](https://www.cloudhypervisor.org/))".
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 23256ea128b9e63cac3d688431889f9c0f2d823cba651b600744d2069b7e2105
+  - url: https://raw.githubusercontent.com/agent-substrate/substrate/HEAD/README.md
+    shows: The README says "Every actor runs inside a dedicated [gVisor](https://gvisor.dev/) (`runsc`) or [Cloud Hypervisor](https://www.cloudhypervisor.org/)
+      microVM sandbox" and "Plain Linux containers are not supported", and claims "fast resume operations in less than 500ms,
+      with more than 500 activations per second".
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: ec463d7f9c4dd722f6b658962ac16d8a6100698c77e507cf06b93e72b8a7a6db
+  - url: https://ate.dev/docs/concepts/architecture/index.md
+    shows: The architecture doc says the microVM worker "Runs the workload inside a [Kata Containers](https://katacontainers.io/)
+      guest on the [Cloud Hypervisor](https://www.cloudhypervisor.org/) VMM", and that "Suspend and resume capture a memory-only
+      VM snapshot and restore it on-demand using `userfaultfd` memory demand-paging".
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 7e5493848d4fd4f4879af1edb5fd9e3eee609573c19cec87917e4f4aa5763e23
+  - url: https://ate.dev/llms.txt
+    shows: The docs index says "Idle actors checkpoint their memory and filesystem state to object storage (GCS or S3) and
+      release compute" and that "Actors hold zero ambient credentials inside the sandbox and start with default-deny networking."
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 147966776025f9fa195c5f36108c28713da86805732090956518b20e8de567df
+  - url: https://ate.dev/docs/security/security/index.md
+    shows: The security overview says "Each actor runs in its own gVisor or microVM sandbox, with its own network namespace
+      and storage. Actor code cannot reach the node or other actors".
+    accessed: '2026-12-18'
+    http_status: 200
+    content_sha256: 6e6a834fc8d86cfc51c797af50d96633b488162ec50742bc11a0bd6bbbcf9397
