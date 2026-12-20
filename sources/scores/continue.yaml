@@ -117,49 +117,60 @@ capability:
   value: 'model breadth: yes (model-agnostic, any provider/local); chat: yes; inline edit: yes; autocomplete/tab:
     yes; agent mode: yes; RAG over codebase: yes; multimodal: partial; multi-IDE: VSCode+JetBrains+CLI'
   confidence: medium
-  note: Continue covers chat, edit, autocomplete and agent modes in VS Code and JetBrains against any model
-    backend, with retrieval over the codebase. It sits just below closed assistants such as GitHub Copilot
-    and Cursor in polish and breadth.
+  note: Continue's final release covers chat, inline edit, autocomplete and agent modes in VS Code and JetBrains,
+    plus a command-line agent, against any model the user configures, with retrieval over the codebase.
+    Its repository is no longer actively maintained, so these features stay as they were at that final release.
+  last_verified: '2026-12-20'
   sources:
-  - url: https://marketplace.visualstudio.com/items?itemName=Continue.continue
-    shows: The listing header describes "The leading open-source AI code agent" and the Features section
-      shows VS Code "Agent", "Chat", "Edit" and "Autocomplete" entries; the page metadata carries "GitHubLink":"https://github.com/continuedev/continue.git".
-    accessed: '2026-09-29'
+  - url: https://cdn.jsdelivr.net/gh/continuedev/continue@main/README.md
+    shows: The README says "The `continuedev/continue` repository is no longer actively maintained and is
+      read-only for all users" and, under "Final 2.0.0 Release", that the team "did a final 2.0.0 release
+      of the VS Code extension, CLI, and JetBrains plugin", which included "removing anonymous telemetry,
+      pulling out authentication, squashing bugs".
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: df95f782ebaa564ad7e4360f6e2945eb92ede77fd8b9b8cda12eb90ea6353abb
+    content_sha256: 054b77f9573011fa4ebf89d960300aabd1ebecc37d8f6f261341ba7d27d885e7
+  - url: https://api.github.com/repos/continuedev/continue/releases?per_page=10
+    shows: The final releases are "v2.0.0-vscode" and "v2.1.0-vscode"; the preceding stable notes say the
+      final release "removes the CLI-install banner and Generate Rule feature, switches onboarding and the
+      new-config template to explicit model definitions (no Hub slugs)".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 9a6e1a690742aceed9575ed77e187703bae0cb352b77b89cc896575114e00804
+  - url: https://marketplace.visualstudio.com/items?itemName=Continue.continue
+    shows: The listing is still installable and its Features section shows "VS Code Agent", "VS Code Chat"
+      and the other modes of the released extension.
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: a1c1e79d0dec1a9c9f7b9fd42ae83c150bbafd0242f559074b13311db1ba7a83
   - url: https://docs.continue.dev/
     shows: The docs home page is titled "Open source AI code assistant for VS Code and JetBrains" with Features
       entries for Agent, Chat, Autocomplete and Edit.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 611cfd9ba56b85e18c1e44657d46e319fb716864ef0bdb93fe1e462cb8025a31
   - url: https://docs.continue.dev/customize/model-providers/overview
     shows: The provider overview says "Continue supports a wide range of AI model providers to power different
       features like chat, code editing, autocompletion, and embeddings." and lists Anthropic, OpenAI, Ollama,
       Google Gemini, LM Studio and llama.cpp.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 861d83a12544e2bfb99d08763b9ba8d6bd509a989e7aeea8e768229a12a9fded
   - url: https://docs.continue.dev/ide-extensions/autocomplete/how-it-works
     shows: The autocomplete page says "Continue uses a number of retrieval methods to find relevant snippets
       from your codebase to include in the prompt." under a "Context Retrieval from Your Codebase" heading.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 3455f641c5452e9e814a49281a96fde2ac2dcbdeb73c3a962a2fbad14da637c7
   - url: https://docs.continue.dev/ide-extensions/agent/how-it-works
     shows: The agent page lists built-in tools including "All other write/execute tools for modifying the
       codebase".
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: f2c245c256581c4f9fb67e62291852f9daf804bcc0522c9117848989fdde1231
   - url: https://docs.continue.dev/faqs
     shows: The FAQ has an "Images Not Uploading" entry that says "Ensure your model actually supports vision"
       and an "Indexing issues" entry about rebuilding the codebase index.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 2edae7f8dabf44e5d0982564694af6d17df03a5fa8f814f7bfef8ffa8871891c
-  - url: https://github.com/continuedev/continue
-    shows: model-agnostic AI code assistant feature set
-    accessed: '2026-08-13'
-    http_status: 200
-    content_sha256: c5e978602c04d12d338af0b23836088605b6c317ef4f2808544c1d6d5582c615

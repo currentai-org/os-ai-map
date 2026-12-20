@@ -80,10 +80,10 @@ capability:
     install or deployment routes including Docker and three hosted options. Assistant-and-agent platform rather
     than a single chat window.'
   confidence: medium
-  note: QwenPaw is an extensible assistant platform with chat-channel connections, MCP tools, a plugin marketplace
-    and layered memory rather than a front end over a model endpoint, which puts it level with AnythingLLM
-    and Open WebUI and ahead of Jan and SillyTavern. It stays a step below LibreChat, which adds multi-user
-    authentication and native support for more providers.
+  note: QwenPaw is an extensible assistant platform with chat channels, MCP tools, a plugin marketplace
+    and layered memory, and its self-hosted Hub serves a team with administrator-managed accounts. That
+    puts it level with AnythingLLM but below LibreChat, which offers single sign-on through OAuth2, SAML
+    and LDAP, while the Hub is an early release meant only for trusted internal teams.
   relative_to: anythingllm
   relation: at
   comparison:
@@ -102,13 +102,29 @@ capability:
       accessed: '2026-12-19'
       http_status: 200
       content_sha256: 3e7b9c9e95860d01d46116c2aec1d18b8067f91777547f279b80d912ff3cec04
-  last_verified: '2026-12-19'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/agentscope-ai/QwenPaw/main/README.md
     shows: 'README documents seven install routes from "Option 1: Pip Install" to "Option 7: Desktop Application
       (Beta)" including Docker and hosted options, "Console, TUI, and desktop app for direct access", "Plugin
-      architecture with a marketplace. MCP integration for external tools.", and a "Three-layer memory"
-      with a self-evolving personal knowledge base.'
+      architecture with a marketplace. MCP integration for external tools.", a "Three-layer memory" with
+      a self-evolving personal knowledge base, and in its v2.2.0 entry a "Self-hosted multi-user QwenPaw
+      Hub".'
     accessed: '2026-12-19'
     http_status: 200
     content_sha256: f4c7deda798b3b59d7c82c6fc905982a0ed5333bdbc0e37d7391f853474e9e5e
+  - url: https://raw.githubusercontent.com/agentscope-ai/QwenPaw/main/website/public/docs/hub.en.md
+    shows: The Hub docs say "QwenPaw Hub lets a team use QwenPaw on a shared server", that administrators
+      "create and manage accounts", that registration runs in "`open`, `invite`, or `closed`" mode, and
+      warn "Hub 2.2.0 is an early release intended only for internal teams whose members trust one another.";
+      they describe no single sign-on.
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 8420c56374a86e4d3c3c9e592281b408602cd0c2b928b45cc2ced4bb7fc6b8f5
+  - url: https://raw.githubusercontent.com/agentscope-ai/QwenPaw/main/website/public/docs/models.en.md
+    shows: 'The models page says "QwenPaw supports various LLM providers": local "llama.cpp / Ollama / LM
+      Studio", cloud presets from "ModelScope" to "Kilo" including "OpenAI", "Anthropic" and "Google Gemini",
+      and "Custom Providers".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 6c99f09626bf02755640f4459a0c45b2402a16b1386ac3bcdeea9d59075481f1

@@ -18,12 +18,12 @@ openness:
     free_text:
     - no-feature-gated-core-found
   confidence: high
-  note: SurfSense is released under Apache-2.0 across the whole repository, and no separately licensed directory
-    remains in the tree. The app is free to run, build and modify, and no feature is held back for a paid
-    tier.
+  note: SurfSense is released under Apache-2.0, including the plugin code that carried the Business Source
+    License until it was relicensed for version 2.4.0; only the project website uses a different license,
+    MIT. The app is free to run, build and modify, and no feature is held back for a paid tier.
   raw: license:Apache-2.0(OSI, whole repository);source:public(github.com/MODSetter/SurfSense);self-host:primary(Desktop
     app runs on the user's own machine; Docker install serves it to other devices on a network);no-feature-gated-core-found;core-gated:ungated
-  last_verified: '2026-12-19'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/MODSetter/SurfSense/main/LICENSE
     shows: Root LICENSE on main is the plain "Apache License" "Version 2.0, January 2004" text, with no
@@ -42,6 +42,53 @@ openness:
     establishes:
     - license
     - source
+  - url: https://api.github.com/repos/MODSetter/SurfSense/git/trees/main?recursive=1
+    shows: 'The full recursive tree of main ("truncated": false) has no surfsense_backend/ path, where the
+      Business Source License directory used to sit. That code now lives under "backend/plugins/proprietary/LICENSE",
+      and the only other license files below the root are "www/LICENSE" and two job-pack LICENSE.md files.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: e7dcee7dd7a5f666e4db0a06871739c99ce1a875bf10cdd3ac9478090aa96cd3
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/MODSetter/SurfSense/main/backend/plugins/proprietary/LICENSE
+    shows: The license file for backend/plugins/proprietary says its files "were under the Business Source
+      License 1.1 until 21 Nov 2026, when SurfSense Inc. relicensed them under the Apache License, Version
+      2.0 below", and the full Apache 2.0 text follows; the folder "keeps its name so that imports and paths
+      stay as they were".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 65765cd51b90fab24987dc61be8e7562155346b46f2198ecefdb1be3a42a9c52
+    establishes:
+    - license
+  - url: https://api.github.com/repos/MODSetter/SurfSense/releases?per_page=10
+    shows: The v2.4.0 release notes say "SurfSense is now free. Every feature, the jobs included, works
+      without a license or a trial, and all of SurfSense is open source under Apache-2.0."
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 796d4c9167feb6214e49cdb0f418822f9dc36edc8a9a0d1b08df3b9f33e1bfb5
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/MODSetter/SurfSense/main/www/content/docs/v2/license.mdx
+    shows: The license docs page says "The code that used to be under the Business Source License, and the
+      job packs, are Apache-2.0 from 2.4.0 too." and that from version 2.4.0 "every feature is free, with
+      no license, account, trial or expiry".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: f7bc8337f4311debd0cee9038c412c743d42234ccde16808cea75104660a4e21
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/MODSetter/SurfSense/main/www/LICENSE
+    shows: The website directory carries its own "MIT License" file, an OSI license, covering the project
+      site rather than the app.
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: a16633c6e6078261b1103b397f1bb139459b6e1358cdb6bf649a2ed6c1978b55
+    establishes:
+    - license
   - url: https://github.com/MODSetter/SurfSense
     shows: Repository page lists "Apache-2.0 license" in the sidebar, at "17.5k stars", with the Docker
       install noted as self-hosting for other devices on a network.
@@ -72,8 +119,8 @@ openness:
     - core-gated
     - self-host
   - url: https://www.surfsense.com/pricing
-    shows: 'Pricing page: the app is free with no license or account needed, and "Open source under Apache-2.0,
-      so you can build it yourself".'
+    shows: 'Pricing page: the app is free with no license or account needed, "From version 2.4.0 the app
+      needs no licence for anything.", and "Open source under Apache-2.0, so you can build it yourself".'
     accessed: '2026-12-19'
     http_status: 200
     content_sha256: eec623c84a7af1d12b8dd002abbcc9c436d7e6563f7c3d41a8caf597b4fe2c42
@@ -107,10 +154,10 @@ capability:
     Linear/Jira, Gmail, YouTube, GitHub); RAG: hybrid semantic + full-text with rank fusion; multimodal:
     podcast/video/image generation; multi-user: real-time collab + RBAC'
   confidence: low
-  note: SurfSense has repositioned as an open web research platform for AI agents, with live-data connectors
-    to Reddit, YouTube, Instagram, TikTok, Amazon, Walmart, Google Maps, Google Search and Indeed, reachable
-    over one REST API or an MCP server, plus scheduled and event-triggered agents. Most of that breadth
-    comes from the README rather than independent verification.
+  note: Before its 2.0 rebuild, SurfSense was a web research platform with dozens of data connectors, a
+    REST API and team roles, and this reading describes that earlier product. The current desktop app instead
+    researches, creates and edits the user's own documents offline, adds web sources through a search server
+    the user runs, and takes extra tools as MCP plugins.
   sources:
   - url: https://github.com/MODSetter/SurfSense
     shows: 'feature/connector matrix: 100+ LLMs, 27+ connectors, hybrid RAG, multimodal gen, RBAC collab'
