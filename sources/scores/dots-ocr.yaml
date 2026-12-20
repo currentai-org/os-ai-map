@@ -5,7 +5,11 @@ openness:
   components:
     license:
     - name: MIT
-      detail: OSI; the LICENSE body reads MIT License, Copyright (c) 2025 rednote-hilab
+      detail: OSI; the LICENSE file, which the agreement says prevails where the two conflict
+    - name: dots.ocr-License-Agreement
+      detail: 'non-OSI conduct terms over the code and weights alike: commercial use, SaaS and proprietary
+        products allowed; prohibited uses (fraud, privacy violation, unauthorized bulk digitization of publications)
+        end the grant; no user, revenue or commercial limit'
     weights:
       value: open
       detail: published on Hugging Face and downloadable without a gate
@@ -16,26 +20,66 @@ openness:
       value: partial
       detail: inference code and a loader are published; no training or data-construction pipeline is
   confidence: high
-  note: MIT covers both the code and the weights, which download freely from Hugging Face. But the repository
-    publishes inference code only, not the training pipeline, and the training corpus is neither published
-    nor described, so this reads as an open-weights release rather than a fully open model.
-  raw: license:MIT(OSI; the LICENSE body reads MIT License, Copyright (c) 2025 rednote-hilab);weights:open(published
-    on Hugging Face and downloadable without a gate);data:closed(the training corpus is neither published nor
-    described);code:partial(inference code and a loader are published; no training or data-construction pipeline
-    is)
+  note: MIT and an added license agreement cover both the code and the weights, which download freely from
+    Hugging Face. The agreement allows commercial use but bars certain uses, such as fraud and unauthorized
+    bulk digitization of publications. The repository publishes inference code only, and the training corpus
+    is neither published nor described, so this is an open-weights release rather than a fully open model.
+  raw: 'license:MIT(OSI; the LICENSE file, which the agreement says prevails where the two conflict)+dots.ocr-License-Agreement(non-OSI
+    conduct terms over the code and weights alike: commercial use, SaaS and proprietary products allowed;
+    prohibited uses (fraud, privacy violation, unauthorized bulk digitization of publications) end the grant;
+    no user, revenue or commercial limit);weights:open(published on Hugging Face and downloadable without
+    a gate);data:closed(the training corpus is neither published nor described);code:partial(inference code
+    and a loader are published; no training or data-construction pipeline is)'
+  last_verified: '2026-12-20'
   sources:
   - url: https://github.com/studio-dots-ai/dots.ocr
-    shows: 'Repository page for studio-dots-ai/dots.ocr: MIT, public and unarchived, 9,117 stars, carrying
-      inference code with the weights published on Hugging Face. Establishes the licence, the published code
-      and the absence of a training pipeline.'
-    accessed: '2026-09-16'
+    shows: Repository page for studio-dots-ai/dots.ocr, public and unarchived, listing LICENSE (MIT) and
+      a "dots.ocr LICENSE AGREEMENT" file, with inference code and the weights published on Hugging Face.
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 222311bb0e61ffb8c00c57a0d906cbb520bd6bfd34108915c6ec509ffe01a9c3
+    content_sha256: ab0fea6c4fd72d8478f21a58d14612fa64879851dd7cf6c927657cb7319614d9
     establishes:
     - license
     - code
     - weights
     - data
+  - url: https://raw.githubusercontent.com/studio-dots-ai/dots.ocr/master/dots.ocr%20LICENSE%20AGREEMENT
+    shows: '"Model Materials" covers "(i.e., model weights)" and "all associated preprocessing, training,
+      inference, and fine‑tuning code"; "In the event of any conflict or inconsistency between this Agreement
+      and the MIT License, the terms of the MIT License shall prevail"; the grant includes use "including
+      for commercial purposes, software‑as‑a‑service (SaaS) offerings"; "Any breach of the prohibitions
+      below will result in the automatic termination of all licenses granted under this Agreement." The
+      Hub copy has content sha256 b34e9d9a83c0fadcbe7e3e53d850ccf9b2f99dfa2bd0cd6772fe3dfbb07c4af6.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 6ee9cba1899c5b8b4006ccd35849ec3e4de3971d3302e88a0d64452449edf000
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/studio-dots-ai/dots.ocr/master/LICENSE
+    shows: '"MIT License" and "Copyright (c) 2025 rednote-hilab", the standard MIT text.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 8060e25630dd2af626d870352630274fec7568f2b324260726460209c2e13afd
+    establishes:
+    - license
+  - url: https://api.github.com/repos/studio-dots-ai/dots.ocr/contents/
+    shows: 'Repository root: .gitignore, LICENSE, NOTICE, README.md, assets, demo, docker, dots.ocr LICENSE
+      AGREEMENT, dots_ocr, requirements.txt, setup.py, tools. No training or data-construction directory,
+      and the README, searched for "train", describes no training code or corpus.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 93556b915059e60c6c8bb047aefbd47583d97e755ae7c448c12a4b84233b200d
+    establishes:
+    - code
+    - data
+  - url: https://huggingface.co/api/models/dots-studio/dots.ocr
+    shows: '"gated": false, "private": false; cardData license "mit"; siblings include "dots.ocr LICENSE
+      AGREEMENT".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 6c10fd98da6d175b26ff7f34e8dc5e3016fc1c8eef4864e46a36a5ba4fcef103
+    establishes:
+    - weights
 adoption:
   level: 4
   reach: 1M-10M
