@@ -78,21 +78,55 @@ adoption:
     http_status: 200
     content_sha256: bb0c582bf48b9db0b1b457e8ebd8bf899fda98137e92561df3b335333f35ce1e
 capability:
-  score: 5
-  basis: benchmark
-  basis_detail: ArtificialAnalysis(provider-speed)
-  value: On Artificial Analysis's gpt-oss-120b (high) provider benchmark, Groq measures 473.2 output tokens/sec,
-    ranking 3rd of 18 API providers behind Cerebras (1,759.4 t/s) and SambaNova (709.4 t/s), in the purpose-built-silicon
-    speed-frontier class rather than the GPU-hosted majority of the field.
-  confidence: medium
-  note: Groq measures 473 output tokens per second on Artificial Analysis's gpt-oss-120b provider benchmark,
-    third of 18 providers behind Cerebras and SambaNova. All three top providers run custom silicon rather
-    than general-purpose GPUs.
+  score: 4
+  basis: feature_matrix
+  basis_detail: 'serving reach of the public service as any paying customer can use it: a public API over
+    models from more than one publisher with automatic prompt caching; adapters, dedicated capacity and
+    the larger catalog models are enterprise-only, so no self-serve dedicated deployments; placed one below
+    fireworks-inference. Artificial Analysis''s gpt-oss-120b board is cited for speed, which this category
+    does not band on'
+  value: Public API over OpenAI's gpt-oss models and Whisper, with Qwen3.8-27B, Llama Prompt Guard 2 and
+    Orpheus in public preview; automatic prompt caching on the gpt-oss models; asynchronous batch API. Llama
+    3.1 8B, Llama 3.3 70B, Muse Spark Open, MiniMax M2.7, LoRA adapters and dedicated instances are offered
+    to enterprise customers only. Second-lowest time to first answer token for gpt-oss-120b on Artificial
+    Analysis's provider board.
+  relative_to: fireworks-inference
+  relation: one_below
+  confidence: high
+  note: 'Groq answers fast on its own chips, with one of the lowest waits for a first token on gpt-oss-120b
+    among the providers Artificial Analysis measures. The range of work any customer can run on it is narrower
+    than at Fireworks: the self-serve catalog is mostly OpenAI''s gpt-oss models, prompt caching covers
+    only those, and adapters, dedicated capacity and the larger Llama, Muse and MiniMax models are for enterprise
+    customers. It sits with Cerebras and SambaNova, one step below Fireworks.'
+  last_verified: '2026-12-20'
   sources:
-  - url: https://artificialanalysis.ai/models/gpt-oss-120b/providers
-    shows: The gpt-oss-120b (high) provider page states "the top providers are Cerebras (1,759.4 t/s), SambaNova
-      (709.4 t/s), and Groq (473.2 t/s). Speed varies significantly across providers, with a 3223% difference
-      between the fastest and slowest."
-    accessed: '2026-09-29'
+  - url: https://console.groq.com/docs/models
+    shows: Production models open to the developer plan are GPT OSS 120B, GPT OSS 20B and Whisper; Llama
+      3.1 8B, Llama 3.3 70B, Muse Spark Open and MiniMax M2.7 are marked Enterprise with "ContactSales"
+      pricing; public preview models include Qwen/Qwen3.8-27B, Llama Prompt Guard 2 and Canopy Labs Orpheus.
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 29a213e659fc5fa72c4c0228e0e417b3efe29432697c1575be7c2b5d27e45497
+    content_sha256: 8cb2b58d15885915955cf20365a0485afd00f5afb7f3591ab9d4f070e0378ee5
+  - url: https://console.groq.com/docs/prompt-caching
+    shows: '"Prompt caching works automatically on all your API requests with no code changes required and
+      no additional fees", and "Prompt caching is currently only supported for the following models": openai/gpt-oss-20b,
+      openai/gpt-oss-120b and openai/gpt-oss-safeguard-20b.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: ae969a17c2ae174b97c43833208a05d5fa2b8cdd7aa7f1af221ed8ca00481253
+  - url: https://console.groq.com/docs/lora
+    shows: '"LoRA is available exclusively to enterprise-tier customers."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: bb35c124fefec035be053be2021baba3366c15b2bafbfa600a2976ee7dbcc5cf
+  - url: https://console.groq.com/docs/batch
+    shows: Batch processing runs asynchronous batches "with 50%" lower cost.
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 72be9352cee6fc74e4cc2e8203b872e3f503b8bd4da3fd75b99d8eeee59ffb5e
+  - url: https://artificialanalysis.ai/models/gpt-oss-120b/providers
+    shows: gpt-oss-120b (high) "is available through 13 API providers"; "The providers with the lowest time
+      to first answer token for gpt-oss-120b (High) are Cerebras (1.26s), Groq (4.24s), and Azure (5.92s)."
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 23aa66b54bf4b423b9fdb73651dd2f1a939d36b853819cf5aeec51d51518110c

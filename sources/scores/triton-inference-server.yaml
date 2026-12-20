@@ -76,35 +76,41 @@ adoption:
     http_status: 200
     content_sha256: 87e47fb3f0d16e7708cd5c3ee1c39c9f4aef87e2a2b8c9a614f692728b3a4d4c
 capability:
-  score: 4
+  score: 3
   basis: feature_matrix
-  basis_detail: category feature matrix, placed against vllm
-  value: Multi-framework model server (TensorRT, PyTorch, ONNX, OpenVINO, Python, RAPIDS FIL and custom backends) on NVIDIA
-    GPUs, x86 and ARM CPUs and AWS Inferentia; concurrent model execution, dynamic and sequence batching with implicit state
-    management, ensembles and business-logic scripting; HTTP/REST and gRPC on the KServe protocol, in-process C and Java APIs,
-    and GPU utilization, throughput and latency metrics.
+  basis_detail: 'serving reach of the layer''s own surface, on the orchestration reading: dynamic and sequence
+    batching of requests and replication of model instances across GPUs, done by Triton itself; in-flight
+    batching, paged KV cache and multi-GPU splitting for language models belong to its vLLM and TensorRT-LLM
+    backends; two below vllm'
+  value: Model server over TensorRT, PyTorch, ONNX, OpenVINO, Python and FIL backends, plus vLLM and TensorRT-LLM
+    backends for language models; its own dynamic and sequence batchers; multiple execution instances of
+    a model on every GPU or on chosen GPUs; HTTP/REST and gRPC protocols; NVIDIA GPUs, x86 and ARM CPUs
+    and AWS Inferentia.
   relative_to: vllm
-  relation: one_below
+  relation: two_below
   confidence: medium
-  note: Triton serves models from almost any framework on GPUs, CPUs and Inferentia, with dynamic batching, model pipelines
-    and in-process APIs for edge use. Its README documents none of the language-model techniques vLLM is built on, such as
-    paged attention and continuous batching, which it reaches only through separate backends, so it sits a step below vLLM.
-  comparison:
-    last_attested: '2026-11-12'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: The peer's README still lists PagedAttention, "Continuous batching of incoming requests, chunked prefill, prefix
-        caching", speculative decoding, "Tensor, pipeline, data, expert, and context parallelism for distributed inference",
-        hardware plugins across GPU and accelerator vendors, and "200+ model architectures".
-      accessed: '2026-11-12'
-      http_status: 200
-      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
-  last_verified: '2026-11-12'
+  note: Triton serves models from many frameworks behind one HTTP and gRPC server, batches incoming requests
+    itself and runs copies of a model across GPUs. For language models, continuous batching, the paged prompt
+    cache and splitting a model across GPUs come from the vLLM or TensorRT-LLM backend it hosts rather than
+    from Triton, so it sits two tiers below vLLM, a tier below Dynamo, which coordinates those engines across
+    machines.
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/triton-inference-server/server/HEAD/README.md
-    shows: The README lists support for "TensorRT, PyTorch, ONNX, OpenVINO, Python, RAPIDS FIL", "NVIDIA GPUs, x86 and ARM
-      CPU, or AWS Inferentia", "Concurrent model execution", "Dynamic batching", "Sequence batching", ensembles and Business
-      Logic Scripting, "HTTP/REST and GRPC inference protocols", C and Java APIs, and metrics.
-    accessed: '2026-11-12'
+    shows: Triton features include "Dynamic batching" and "Sequence batching", over HTTP/REST and GRPC inference
+      protocols, on "devices on NVIDIA GPUs, x86 and ARM CPU, or AWS Inferentia".
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 90251fb00c1b06fbb425e00a115913e53a23d46ee840606093bcd5fccee71356
+    content_sha256: 6bff1983bead5a376759d6bf631b2dfc6d99e3fade28a07a9c27d1de5fcc757d
+  - url: https://raw.githubusercontent.com/triton-inference-server/server/main/docs/user_guide/model_configuration.md
+    shows: '"The instance-group setting can be used to place multiple execution instances of a model on
+      every GPU or on only certain GPUs."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: dbdb861adf1c7d900fcdb98cb00fe14c670556937f6b389e6ca33bf9794a854e
+  - url: https://raw.githubusercontent.com/triton-inference-server/vllm_backend/main/README.md
+    shows: In the vLLM backend, in-flight batching and paged attention are handled "by the vLLM engine",
+      and multi-GPU models need "the instance group `kind` must be set to `KIND_MODEL`".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: a379848fcffcf2938a420561a1e5867e6e08d71f682c3a3c4738de32c49a1d7c

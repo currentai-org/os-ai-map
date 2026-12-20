@@ -65,32 +65,34 @@ adoption:
     http_status: 200
     content_sha256: b6a3979d32beea56ba47bd7598ea9261acb4a5a9ea1840e8e7cf582b11bb2d37
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: Continuous batching, paged KV-cache management, optimized kernels, quantization, speculative decoding and
-    distributed serving over Hugging Face-compatible models.
+  basis_detail: 'serving reach on the engine reading: continuous batching, paged KV cache with prefix caching,
+    four parallelism modes, prefill/decode disaggregation and multi-node serving, NVIDIA, AMD, Intel, Apple
+    and TPU backends, and a Transformers fallback; level with vllm'
+  value: Continuous batching and paged KV-cache management with prefix caching on by default; tensor, pipeline,
+    data and expert parallelism; prefill/decode disaggregation through NIXL and other KV connectors; multi-node
+    multiprocessing without a Ray cluster; NVIDIA CUDA, AMD ROCm, Intel XPU, Apple silicon, Google TPU and
+    CPU; a Transformers backend for compatible models; OpenAI-compatible APIs.
   relative_to: vllm
-  relation: one_below
+  relation: at
   confidence: medium
-  note: Sonar sits one tier below vLLM rather than level with it. Its feature list closely matches vLLM's
-    own, but Sonar is a fork of it, so the capability is inherited rather than independently established,
-    and SGLang holds vLLM's tier on a serving record of its own.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README feature list: PagedAttention, continuous batching, chunked prefill and prefix
-        caching, "Tensor, pipeline, data, expert, and context parallelism for distributed inference", hardware
-        plugins across GPU and accelerator vendors, and "200+ model architectures".'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  note: 'Sonar is a fork of vLLM and keeps everything that lets vLLM serve the widest range of work: continuous
+    batching, a paged and shared prompt cache, four ways to split a model across devices, prefill and decode
+    on separate machines, backends for NVIDIA, AMD, Intel, Apple and Google hardware, and a Transformers
+    path for architectures without a native implementation. It sits level with vLLM and SGLang.'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/dphnAI/sonar/main/README.md
-    shows: 'README, read for the engine''s feature set: Continuous batching, paged KV-cache management, optimized
-      kernels, quantization, speculative decoding and distributed serving over Hugging Face-compatible models.'
-    accessed: '2026-10-07'
+    shows: 'README features: "Continuous batching and paged KV-cache management", "Prefix caching enabled
+      by default", "Tensor, pipeline, data, and expert parallelism", "Prefill/decode disaggregation through
+      NIXL and other KV connectors" and "Multi-node multiprocessing without a Ray cluster"; the guide covers
+      "AMD ROCm, Intel XPU, CPU, Apple silicon, Google TPU".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 6fb7952a2f0248c4d71980ad84822e027fe8714e2b2b915438dc044fcf7f8d9d
+    content_sha256: 13b92edd1851b0ef5613daa5e554374237b73e21077b2d4908200bdb9d91b468
+  - url: https://sonar.dphn.ai/reference/models/
+    shows: '"A compatible Transformers implementation can also use the Transformers backend."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: f9edc273d23f12e4e44e33a6631852f38a45273b8b72240dfaf9814354d1c71a

@@ -78,21 +78,32 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: execution-provider and framework coverage
-  value: 'Execution providers across CPU, GPU, IoT/edge/mobile and cloud. In production: default CPU, NVIDIA
-    CUDA and TensorRT, Intel OpenVINO and DNNL, AMD MIGraphX, DirectML, WebGPU, XNNPACK, Qualcomm QNN and
-    Android NNAPI. In preview: CoreML, Huawei CANN, Xilinx Vitis-AI, Arm NN, Arm Compute Library, Rockchip
-    NPU and TVM. AMD ROCm is deprecated. Runs models exported from PyTorch, TensorFlow/Keras and classical
-    ML libraries through the ONNX interchange format.'
+  basis_detail: 'serving reach on the on-device reading: any ONNX graph, execution providers for NPUs and
+    accelerators from Qualcomm, Intel, AMD, Apple, Rockchip, Huawei and Xilinx alongside NVIDIA GPUs and
+    CPUs, across server, desktop, mobile, web and edge builds; an on-device runtime serves no fleet, which
+    keeps it one below vllm'
+  value: Runs ONNX graphs exported from PyTorch, TensorFlow/Keras, scikit-learn, LightGBM and XGBoost; execution
+    providers for NVIDIA CUDA and TensorRT, Intel OpenVINO and DNNL, AMD MIGraphX, DirectML, Qualcomm QNN,
+    Android NNAPI, CoreML, XNNPACK, WebGPU, Rockchip NPU, Huawei CANN, Xilinx Vitis-AI and Arm NN; builds
+    for web, Android and iOS.
+  relative_to: vllm
+  relation: one_below
   confidence: medium
   note: ONNX Runtime covers a broad set of execution providers across CPU, GPU, IoT, edge, mobile and cloud,
     though several are still in preview and AMD ROCm is deprecated. It is a general-purpose runtime for
     inference and training rather than a dedicated LLM serving engine.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-20'
   sources:
   - url: https://onnxruntime.ai/docs/execution-providers/
-    shows: The page has a "Summary of supported Execution Providers" table listing "NVIDIA TensorRT", "Qualcomm
-      QNN", "AMD MIGraphX" and "Android Neural Networks API" among its targets.
-    accessed: '2026-09-29'
+    shows: '"ONNX Runtime works with different hardware acceleration libraries through its extensible Execution
+      Providers (EP) framework"; providers include "NVIDIA CUDA", "Intel OpenVINO", "AMD MIGraphX", "Qualcomm
+      QNN", "Android Neural Networks API", "WebGPU", "Rockchip NPU (preview)" and "Huawei CANN (preview)".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 8d1b80c7672acb23c240e2b5ffb64f4d1e2752eee09361d487e9651b8c297065
+    content_sha256: d191570d0442db07d247dcf636826370dad49906d2253cdc39434441bee15fc6
+  - url: https://raw.githubusercontent.com/microsoft/onnxruntime/main/README.md
+    shows: '"supporting models from deep learning frameworks such as PyTorch and TensorFlow/Keras as well
+      as classical machine learning libraries such as scikit-learn, LightGBM, XGBoost".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: d9de78283cf00a77f907f2183fb8df1dda8706b79e4ab3517f2a06c6de0c6a4c

@@ -111,41 +111,33 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  basis_detail: README-documented feature set, compared with Text Generation Inference
-  value: Embedding, reranking, sequence-classification and SPLADE pooling for encoder and decoder embedding models
-    (BERT, XLM-RoBERTa, GTE, NomicBERT, ModernBERT, Qwen2/Qwen3, Gemma3, Mistral); token-based dynamic batching;
-    Flash Attention, Candle and cuBLASLt kernels; Safetensors and ONNX weights; HTTP and gRPC APIs; OpenTelemetry
-    tracing and Prometheus metrics; CPU, NVIDIA Turing to Blackwell, AMD Instinct and Apple Metal backends.
+  basis_detail: 'serving reach on the engine reading, on the rule for servers whose models answer in one
+    pass, where a KV cache bounds nothing and 4 needs batching plus splitting or sharding across devices:
+    token-based dynamic batching for embedding and reranking models on NVIDIA, AMD, Apple Metal and Intel
+    CPU, with no splitting of a model across devices; one below text-generation-inference'
+  value: Embedding, reranking and sequence-classification server with token-based dynamic batching and a
+    per-batch token budget; Nomic, BERT, CamemBERT, XLM-RoBERTa and other encoder architectures; NVIDIA
+    CUDA, AMD Instinct through ROCm, Metal on Macs and Intel CPU, plus an ONNX backend; HTTP and gRPC APIs.
   relative_to: text-generation-inference
-  relation: at
+  relation: one_below
   confidence: medium
-  note: Text Embeddings Inference covers what search and retrieval need from a server, with dynamic batching, optimized
-    kernels and production tracing across CPU, NVIDIA, AMD and Apple hardware, and it is still actively released.
-    It sits level with its sibling Text Generation Inference as a focused server rather than a general-purpose engine.
-  comparison:
-    last_attested: '2026-10-13'
-    sources:
-    - url: https://huggingface.co/docs/text-generation-inference/index
-      shows: The Text Generation Inference docs index still says "text-generation-inference is now in maintenance
-        mode" and lists continuous batching, "Tensor Parallelism for faster inference on multiple GPUs", token streaming,
-        Flash Attention and Paged Attention, quantization and OpenTelemetry tracing with Prometheus metrics.
-      accessed: '2026-10-13'
-      http_status: 200
-      content_sha256: 152eb286eff1a7865c73ab32f5e22ed45bd86fc8ffd2195034a32aa2ed683f39
-  last_verified: '2026-10-13'
+  note: Text Embeddings Inference serves embedding and reranking models with token-based batching of concurrent
+    requests on NVIDIA, AMD, Apple and Intel hardware. Embedding models need no attention cache between
+    requests, so its absence costs nothing; what holds it back is that each model runs on one device, with
+    no splitting across GPUs of the kind its sibling Text Generation Inference has, so it sits one tier
+    below Text Generation Inference.
+  last_verified: '2026-12-20'
   sources:
   - url: https://cdn.jsdelivr.net/gh/huggingface/text-embeddings-inference/README.md
-    shows: The README lists "Token based dynamic batching", Flash Attention, Candle and cuBLASLt kernels, Safetensors
-      and ONNX weight loading, "Metal support for local execution on Macs" and OpenTelemetry tracing with Prometheus
-      metrics; it documents re-rankers, sequence classification, SPLADE pooling, gRPC, AMD Instinct GPUs via ROCm,
-      and images from Turing to Blackwell.
-    accessed: '2026-10-13'
+    shows: '"Token based dynamic batching"; "TEI supports AMD Instinct GPUs (MI200, MI300 series) via ROCm.";
+      "Text Embeddings Inference currently supports Nomic, BERT, CamemBERT, XLM-RoBERTa models with absolute
+      positions".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 2ff2b8137163ed861547f86ffd9f3003b1a2dd7173ba1acf2688b3a67c959801
+    content_sha256: 0157c6b8c09f04a1a20e2a161b03bece556e82fd43dba371fd22aa369418fd16
   - url: https://huggingface.co/docs/inference-endpoints/engines/tei
-    shows: The Inference Endpoints TEI page describes it as a production-ready engine for text embeddings with token-based
-      dynamic batching, Flash Attention, Candle and cuBLASLt, Safetensors and ONNX formats, and settings for max
-      tokens per batch and max concurrent requests.
-    accessed: '2026-10-13'
+    shows: '"Max Tokens (per batch): Number of tokens that can be added to a batch before forcing queries
+      to wait in the internal queue."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 49959624267d970792e4e4a7a7d001870c76d88f89a1df7b9d24922dd15f2587
+    content_sha256: 06f9909f53af9b7f40ee7e492836112d38b1cce0c89c893986ed2df2e2401e5a

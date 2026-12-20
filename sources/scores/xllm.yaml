@@ -68,30 +68,36 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: Service-engine decoupled serving on Chinese accelerators, with the scheduling and availability layer separated
-    from the computation layer.
+  basis_detail: 'serving reach on the engine reading: step-level batch scheduling, prefix caching with host-memory
+    and Mooncake offload, expert parallelism and two-machine deployment, prefill/decode disaggregation with
+    cache-aware routing, and several accelerator vendors; no general model fallback, which keeps it one
+    below vllm'
+  value: Overlapped step scheduling and micro-batching; hash-based prefix caching extended to host memory
+    and Mooncake Store for cross-instance reuse; expert parallelism for MoE models such as DeepSeek-R1 671B
+    and multi-machine deployment; prefill/decode disaggregation and a cluster service that routes cache-aware
+    traffic; backends for Ascend NPU, Cambricon MLU, Moore Threads, Hygon DCU, MetaX and Iluvatar; OpenAI-compatible
+    endpoints.
   relative_to: vllm
   relation: one_below
   confidence: medium
-  note: xLLM sits one tier below vLLM. It has the same decoupled service/engine serving shape, but targets
-    Chinese AI accelerators rather than vLLM's broader multi-vendor hardware support, the same reasoning
-    that places LMDeploy at the same tier.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README feature list: PagedAttention, continuous batching, chunked prefill and prefix
-        caching, "Tensor, pipeline, data, expert, and context parallelism for distributed inference", hardware
-        plugins across GPU and accelerator vendors, and "200+ model architectures".'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  note: xLLM batches requests step by step, reuses and offloads prompt caches across instances, splits large
+    mixture-of-experts models across machines and separates prefill from decode behind a cache-aware router,
+    all on Chinese accelerators from six vendors. It runs only the architectures it implements natively,
+    with no general fallback loader of the kind vLLM has, so it sits one tier below vLLM, level with Chitu
+    and FastDeploy.
+  last_verified: '2026-12-20'
   sources:
-  - url: https://raw.githubusercontent.com/xLLM-AI/xllm/main/README.md
-    shows: 'README, read for the engine''s feature set: Service-engine decoupled serving on Chinese accelerators,
-      with the scheduling and availability layer separated from the computation layer.'
-    accessed: '2026-10-07'
+  - url: https://docs.xllm-ai.com/en/user_guide/
+    shows: The user guide lists "Reuse matching prefixes with hash-based lookup and LRU eviction.", "Extend
+      the prefix cache to host memory and Mooncake Store for long contexts and cross-instance reuse.", "Serve
+      large MoE models such as DeepSeek-R1 671B with expert parallelism." and "Run prefill and decode on
+      separate instances to lower TTFT and TPOT."
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: c9a5508ed5a4ea2a09aedd222c7d82800afaf492b6d67ef7a409ed92dab9d446
+    content_sha256: 04f325d403983994f62a42d237ec654a35d6171486c2c90b61b8501ed95e81a5
+  - url: https://raw.githubusercontent.com/xLLM-AI/xllm/main/README.md
+    shows: The README hardware table lists "Ascend NPU", "Cambricon MLU", "Moore Threads GPU", "Hygon DCU",
+      "MetaX MACA" and "Iluvatar CoreX GPU".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: b036ca8cfa030b061beb3487bfb9a8b8a88f7de9e441d8012b0d7b960635986a

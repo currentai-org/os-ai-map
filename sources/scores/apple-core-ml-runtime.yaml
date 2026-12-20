@@ -51,35 +51,32 @@ adoption:
     http_status: 200
     content_sha256: 7565306f89143b6453e47536a9df9460d4c7b48437773ce885cdd87b160b6c7a
 capability:
-  score: 4
+  score: 3
   basis: feature_matrix
   relative_to: vllm
-  relation: one_below
-  value: On-device inference across CPU, GPU, and Neural Engine compute devices with a compute-plan API
-    for per-layer device placement; coremltools converts PyTorch/TensorFlow models into the format; weight/activation
-    compression via INT4/INT8 linear quantization, palettization (1-8 bit lookup tables), and pruning, with
-    per-model optimization guides published for ResNet50, OPT, and Stable Diffusion.
+  relation: two_below
+  value: Runs models converted with Core ML Tools from many machine learning libraries on Apple devices,
+    scheduling across the CPU, GPU and Neural Engine while minimizing memory footprint and power; model
+    compression in Core ML Tools to fit models on iPhone.
   confidence: medium
-  note: Best in class for on-device and edge inference, with Neural Engine acceleration, quantization and
-    palettization, and broad coverage of converted models, but constrained to Apple silicon and to on-device
-    scale. That places it one tier below the large-scale server engines, of which vLLM holds the top capability
-    score in this category.
-  basis_detail: 'Apple''s own CoreML and coremltools documentation: multi-device execution (CPU/GPU/Neural
-    Engine), a compute-plan API for per-layer device placement, and a compression toolkit (quantization,
-    palettization, pruning) whose documentation set carries dedicated optimization walkthroughs for ResNet50,
-    an OPT transformer, and Stable Diffusion (linked from the optimization overview; the walkthrough pages
-    themselves were not fetched).'
-  last_verified: '2026-09-29'
+  note: Core ML runs converted models across the CPU, GPU and Neural Engine of every Apple device from one
+    API, with compression tools to fit large models on an iPhone. It reaches only Apple's own hardware,
+    where ONNX Runtime, ExecuTorch and LiteRT reach neural accelerators from several chip vendors, so it
+    sits a tier below them, level with Qualcomm's AI Engine Direct.
+  basis_detail: 'serving reach on the on-device reading: models converted from many frameworks run on the
+    CPU, GPU and Neural Engine of Apple devices, one vendor''s hardware only; two below vllm'
+  last_verified: '2026-12-20'
   sources:
-  - url: https://docs.developer.apple.com/tutorials/data/documentation/coreml.md
-    shows: The Core ML documentation home page says the framework runs models "leveraging the CPU, GPU,
-      and Neural Engine while minimizing its memory footprint and power consumption".
-    accessed: '2026-09-29'
+  - url: https://developer.apple.com/tutorials/data/documentation/coreml.json
+    shows: Core ML runs models on device "leveraging the CPU, GPU, and Neural Engine while minimizing its
+      memory footprint and power consumption"; models trained in "a wide variety of other machine learning
+      libraries" are converted with Core ML Tools.
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: faf6f5a3418634937fc1d7d25b6caf759fb34200d623488912b255d52ee762af
+    content_sha256: 06b54c785334abe76d4909a8b37913f345322a3d122871c19dcd455118c31185
   - url: https://apple.github.io/coremltools/docs-guides/source/opt-overview.html
-    shows: The coremltools optimization overview states "Core ML supports INT4 and INT8 quantization options
-      for weights and INT8 for activations."
-    accessed: '2026-09-29'
+    shows: Compression is needed when a model must "reduce its memory footprint to make it reasonably run
+      on an iPhone".
+    accessed: '2026-12-20'
     http_status: 200
     content_sha256: 0090388772039bb5338c2d0332a0349a3832c41a2bf098774786197670a58adf

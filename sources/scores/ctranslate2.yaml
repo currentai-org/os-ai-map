@@ -91,33 +91,37 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  basis_detail: category feature matrix, placed against vllm
-  value: Optimized runtime for converted Transformer models with FP16, BF16, INT16, INT8 and AWQ INT4 weights, layer fusion,
-    padding removal and batch reordering; x86-64 and ARM64 CPU backends (Intel MKL, oneDNN, OpenBLAS, Ruy, Apple Accelerate)
-    chosen at runtime, GPU support including ROCm wheels and an experimental Apple Metal backend; tensor parallelism across
-    GPUs; encoder-decoder, decoder-only and encoder-only architectures.
+  basis_detail: 'serving reach on the engine reading: splits a model across GPUs with tensor parallelism,
+    on NVIDIA, AMD and Apple hardware, but batches only caller-formed static batches and keeps no KV cache
+    across requests; two below vllm'
+  value: Inference library for converted Transformer models; tensor parallelism across GPUs, extendable
+    to several machines through MPI; caller-formed batches with padding removal and batch reordering, no
+    continuous batching; NVIDIA GPUs, AMD RDNA 2 and 3 GPUs, an experimental Apple MPS backend, and x86-64
+    and ARM64 CPUs; FP16, BF16, INT16, INT8 and AWQ INT4 weights; no server of its own.
   relative_to: vllm
   relation: two_below
   confidence: medium
   note: CTranslate2 is a fast, light engine for running Transformer models on CPUs and GPUs, used above all for translation
     and speech models. It is a library rather than a serving system and documents none of the request-level techniques vLLM
     is built on, such as paged attention and continuous batching, so it sits two steps below vLLM.
-  comparison:
-    last_attested: '2026-11-12'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: The peer's README still lists PagedAttention, "Continuous batching of incoming requests, chunked prefill, prefix
-        caching", speculative decoding, "Tensor, pipeline, data, expert, and context parallelism for distributed inference",
-        hardware plugins across GPU and accelerator vendors, and "200+ model architectures".
-      accessed: '2026-11-12'
-      http_status: 200
-      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
-  last_verified: '2026-11-12'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/OpenNMT/CTranslate2/HEAD/README.md
-    shows: The README lists "weights quantization, layers fusion, batch reordering", FP16, BF16, INT16, INT8 and AWQ (INT4)
-      weights, Intel MKL, oneDNN, OpenBLAS, Ruy and Apple Accelerate CPU backends with automatic dispatch, "Support tensor
-      parallelism for distributed inference", and supported encoder-decoder, decoder-only and encoder-only model types.
-    accessed: '2026-11-12'
+    shows: '"Very large model can be split into multiple GPUs."; optimizations include "layer fusion, padding
+      removal, batch reordering, in-place operations, caching mechanism"; "Compatible models should be first
+      converted into an optimized model format."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 4bcbf9ba92196edd907c118b626f9106a7d311dc054cab06ec9134925917b78b
+    content_sha256: 4c54f552734bd90d06cc3c9190fc0e6ee14e5f449721d6a9719da87f6f3485ce
+  - url: https://raw.githubusercontent.com/OpenNMT/CTranslate2/HEAD/docs/parallel.md
+    shows: '"Multiple batches should be submitted concurrently to enable this parallelization."; "If you''re
+      trying to use tensor parallelism in multiple machines, some additional configuration is needed:"'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 1ebb70292dbc2f802148f34c6a5330ea1a7508bc9b4609c96146129ca123ac93
+  - url: https://raw.githubusercontent.com/OpenNMT/CTranslate2/HEAD/docs/hardware_support.md
+    shows: Hardware support lists "NVIDIA GPUs with a Compute Capability greater or equal to 3.5", "AMD
+      RDNA 2 and RDNA 3 GPUs (RX 6000 and RX 7000 series)" and an experimental MPS backend for Apple Silicon.
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 01a21902f7c8a0f28be656b8c4b8ca21bb791ccae09f0e641667e5874bf70157

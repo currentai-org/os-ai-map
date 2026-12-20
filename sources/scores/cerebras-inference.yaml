@@ -59,20 +59,64 @@ adoption:
     http_status: 200
     content_sha256: 8a72485ce953a6576c9d5470d2965978caac92a6bd04df335d51dc8cc7b41f24
 capability:
-  score: 5
-  basis: benchmark
-  basis_detail: ArtificialAnalysis(provider-speed)
-  value: Fastest provider on the Artificial Analysis gpt-oss-120b provider leaderboard at ~1,759 output
-    tokens/sec today (next-fastest SambaNova ~709.4 t/s, ~2.5x; Groq ~473.2 t/s 3rd).
+  score: 4
+  basis: feature_matrix
+  basis_detail: 'serving reach of the public service as any paying customer can use it: a public API over
+    models from more than one publisher with automatic prompt caching; dedicated capacity, custom weights,
+    the management API and batch are by agreement or in private preview; placed one below fireworks-inference.
+    Artificial Analysis''s gpt-oss-120b board is cited for speed, which this category does not band on'
+  value: Pay-as-you-go API over gpt-oss-120b, Qwen 3.8 27B and Thinking Machines' Inkling 2 Small in preview
+    (594 billion parameters, 17 billion active), with automatic prompt caching. Dedicated Inference with
+    reserved capacity and custom weights is offered by agreement; its weight-management API and the batch
+    API are in private preview. Lowest time to first answer token for gpt-oss-120b on Artificial Analysis's
+    provider board.
+  relative_to: fireworks-inference
+  relation: one_below
   confidence: high
-  note: Cerebras is the fastest provider on Artificial Analysis's gpt-oss-120b provider leaderboard, at
-    roughly 1,759 output tokens per second, about 2.5 times the next-fastest provider, SambaNova, with Groq
-    third. The ranking covers a single model and comes from Artificial Analysis's measurements rather than
-    on Cerebras's own claims.
+  note: Cerebras returns the first token of a gpt-oss-120b answer sooner than any other provider Artificial
+    Analysis measures, on its own wafer-scale chips. Its self-serve service is a short catalog of models
+    from OpenAI, Alibaba and Thinking Machines, with automatic prompt caching. Reserved capacity, custom
+    weights and batch jobs are by agreement or in private preview, so the range of work any customer can
+    run is narrower than at Fireworks or Together AI, and it sits one step below them with Groq and SambaNova.
+  last_verified: '2026-12-20'
   sources:
-  - url: https://artificialanalysis.ai/models/gpt-oss-120b/providers
-    shows: The gpt-oss-120b provider page states "the top providers are Cerebras (1,759.4 t/s), SambaNova
-      (709.4 t/s), and Groq (473.2 t/s)" for output speed across 18 providers.
-    accessed: '2026-09-29'
+  - url: https://inference-docs.cerebras.ai/models/overview
+    shows: Shared Inference, open "on the Free Trial and Pay as You Go tiers", lists Inkling 2 Small Preview
+      ("594 billion (17 billion active)"), OpenAI GPT OSS gpt-oss-120b ("120 billion") and Qwen 3.8 27B;
+      "Many additional model families are available through Dedicated Inference."
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 29a213e659fc5fa72c4c0228e0e417b3efe29432697c1575be7c2b5d27e45497
+    content_sha256: 497c06766bce195f1b89b046f3fefe6823d04c8300a2de6407bb553880950f27
+  - url: https://inference-docs.cerebras.ai/capabilities/prompt-caching
+    shows: '"Cerebras Prompt Caching works automatically on all supported API requests", reusing matching
+      128-token prompt blocks.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 8350ef19556f5cea99f41555e74836b728a34044b7b21412819b969b117d8580
+  - url: https://inference-docs.cerebras.ai/dedicated/overview
+    shows: Dedicated Inference "reserves capacity for your organization" and supports "Custom weights".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: b7cc9c4c85a39b42ef0cee7cbe4f30bc72b879c10fb9671084b5426cbca6d0d1
+  - url: https://www.cerebras.ai/pricing
+    shows: The tier pricing footnotes mark offerings "** Available by agreement."
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 16cb5f2d23105ba28fd2d868fc719ba77d5a5e268569a29d5b4a06982f9ca56f
+  - url: https://inference-docs.cerebras.ai/dedicated/management-api
+    shows: The Management API, which uploads custom weights and deploys them across replicas, "is in Private
+      Preview".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 95af792708d3eab631a545a2ff4bf37cb1280709be6cf2e014a9a6bb4ebc1e9e
+  - url: https://inference-docs.cerebras.ai/capabilities/batch
+    shows: The Batch API "is in Private Preview".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 18bd6f6bddf30d7f5f79f16eb42450610dbb991ff77c7876498339e3c2ad83c6
+  - url: https://artificialanalysis.ai/models/gpt-oss-120b/providers
+    shows: gpt-oss-120b (high) "is available through 13 API providers"; "The providers with the lowest time
+      to first answer token for gpt-oss-120b (High) are Cerebras (1.26s), Groq (4.24s), and Azure (5.92s)."
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 23aa66b54bf4b423b9fdb73651dd2f1a939d36b853819cf5aeec51d51518110c

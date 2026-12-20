@@ -74,34 +74,29 @@ adoption:
     http_status: 200
     content_sha256: 16799b4f305312aff75b4e36b03eed5ceea499bb4f9d72ce41335c31cfd021eb
 capability:
-  score: 3
+  score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: 'Local VLM/omni-model serving on Apple silicon: FastAPI server with continuous batching, automatic
-    prefix caching, KV-cache quantization, speculative decoding (DFlash/DSpark), distributed inference;
-    single hardware family rather than multi-accelerator.'
+  basis_detail: 'serving reach on the engine reading: continuous batching in its server, automatic prefix
+    caching and KV-cache quantization, and sharding of the language model across several Macs; Apple silicon
+    only and no multi-node serving beyond that split, which keeps it one below vllm'
+  value: FastAPI server with continuous batching, where new requests join the active batch immediately;
+    automatic prefix caching across requests and KV-cache quantization during batching; distributed inference
+    sharding the language model across several Macs; image, audio and video input for vision and omni models;
+    speculative decoding; OpenAI-compatible streaming endpoints; Apple silicon.
   relative_to: vllm
-  relation: two_below
+  relation: one_below
   confidence: medium
-  note: 'MLX-VLM sits two tiers below vLLM, level with uzu and litert-lm among the other single-hardware
-    local engines: it targets one hardware family and lacks the multi-node, multi-accelerator parallelism
-    of the engines above it. Its multimodal input coverage, image, audio and video, is the broadest among
-    these local engines.'
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README: multi-vendor GPU and CPU support with "Tensor, pipeline, data, expert, and context
-        parallelism for distributed inference". MLX-VLM serves vision and omni models on Apple silicon alone,
-        with continuous batching and prefix caching in a FastAPI server, so it stays two steps behind.'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  note: MLX-VLM serves vision and omni models on Apple silicon with continuous batching, a prompt cache
+    shared across requests, and a model split across several Macs when one is not enough, covering the same
+    limits llama.cpp covers on one machine. It runs on Apple hardware only and has no multi-machine serving
+    beyond that split, so it sits one tier below vLLM, level with MLX LM.
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/Blaizzy/mlx-vlm/main/README.md
-    shows: 'README sections: Server (FastAPI), Continuous Batching, Automatic Prefix Caching (APC), KV
-      Cache Quantization, Speculative Decoding, Distributed Inference, Fine-tuning.'
-    accessed: '2026-10-07'
+    shows: 'README: "The server supports continuous batching for higher throughput when handling multiple
+      concurrent requests. New requests join the active batch immediately", "Automatic Prefix Caching reuses
+      model cache state across requests that share the same prefix.", and "mlx-vlm supports distributed
+      inference across multiple computers. It works by sharding the language model (not the vision tower)".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 165a3253380841a021e0229ec024ea86a2b525a120f52cdd2b335bc0bed5b9d0
+    content_sha256: 02adaef6cb549120fe3d9321fae2fa987119c0482e12c467198af00eaf9dd10b

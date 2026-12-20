@@ -72,34 +72,33 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  basis_detail: category feature matrix, placed against vllm
-  value: Single-executable local runtime for GGUF models on llama.cpp, CPU or GPU with full or partial offloading, on Windows,
-    Linux and macOS; text, vision, image, video, speech, transcription and music generation with compatible models; an integrated
-    agent with tool calling, MCP, web search and retrieval; KoboldAI-, OpenAI-, Ollama-, A1111- and ComfyUI-compatible endpoints;
-    a bundled web UI.
+  basis_detail: 'serving reach on the engine reading: splits weights across GPUs and reuses one session''s
+    KV cache, on CUDA, Vulkan, ROCm and Metal, but queues concurrent requests rather than batching them;
+    two below vllm'
+  value: Single-executable local runtime on a llama.cpp fork; weights distributed across all detected NVIDIA
+    GPUs, with a tensor split ratio for CUDA and Vulkan; context fast-forwarding and KV cache snapshots
+    saved to RAM for context switching; multiuser mode that queues incoming requests; CUDA, Vulkan (AMD,
+    NVIDIA, Intel), ROCm and Metal; KoboldAI-, OpenAI-, Anthropic-, Ollama-, A1111- and ComfyUI-compatible
+    endpoints.
   relative_to: vllm
   relation: two_below
   confidence: medium
-  note: KoboldCpp packs local text, image, speech and music generation, an agent and several compatible APIs into one executable
-    for a single machine. It runs llama.cpp underneath and offers none of the multi-GPU or datacenter serving vLLM is built
-    for, so it sits two steps below vLLM.
-  comparison:
-    last_attested: '2026-11-12'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: The peer's README still lists PagedAttention, "Continuous batching of incoming requests, chunked prefill, prefix
-        caching", speculative decoding, "Tensor, pipeline, data, expert, and context parallelism for distributed inference",
-        hardware plugins across GPU and accelerator vendors, and "200+ model architectures".
-      accessed: '2026-11-12'
-      http_status: 200
-      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
-  last_verified: '2026-11-12'
+  note: KoboldCpp packs local text, image, speech and music generation and several compatible APIs into
+    one executable, spreads a model across GPUs and reuses the conversation cache between turns. When several
+    people share it, it queues their requests rather than batching them, which llama.cpp's own server does,
+    so it sits two tiers below vLLM.
+  last_verified: '2026-12-20'
   sources:
-  - url: https://raw.githubusercontent.com/LostRuins/koboldcpp/HEAD/README.md
-    shows: The README's feature list covers "Local text generation" of GGUF models, image and video generation, speech-to-text
-      with Whisper, text to speech, music generation, "MCP server support, tool calling, web search, retrieval-augmented generation",
-      endpoints for "KoboldAI, OpenAI, Ollama, A1111/Forge, ComfyUI", and a "Single standalone executable for Windows, Linux
-      or macOS".
-    accessed: '2026-11-12'
+  - url: https://github.com/LostRuins/koboldcpp/wiki
+    shows: '"--multiuser [limit] Runs in multiuser mode, which queues incoming requests instead of blocking
+      them."; "Fast forwarding is enabled by default, and allows the AI to skip reused tokens in the context
+      that have already been processed in the previous turn."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: ed52ee1fa6ee8d29b364406bc1c11cc09cd6b16bd8ab6a143281aede72b35a30
+    content_sha256: 0a128833e1045274786cc9af4da86a6108baa08d060a26d49fcb0ca79e6209ff
+  - url: https://raw.githubusercontent.com/LostRuins/koboldcpp/HEAD/README.md
+    shows: 'README: "`--usecuda`  flag (Nvidia Only), or `--usevulkan` (AMD, Nvidia, Intel GPUs)", and an
+      OpenAI-compatible API at http://localhost:5001/v1.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: dcd792350f3cb269491cbc30313d139e1e18aa7a78ecc5c2e1b23afd2d295e62

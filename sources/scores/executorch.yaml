@@ -82,11 +82,14 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: On-device execution of exported PyTorch models on phones, wearables, laptops, browsers, embedded
-    systems and microcontrollers, through a runtime trimmed to the operators a deployment needs, with backends
-    spanning XNNPACK, Vulkan, Qualcomm, MediaTek, Arm, Samsung Exynos, Core ML, MLX, OpenVINO, CUDA, WebGPU,
-    NXP and Cadence, each target exported separately, plus the export and lowering toolchain.
+  basis_detail: 'serving reach on the on-device reading: any model torch.export captures, delegated to Qualcomm,
+    MediaTek, Samsung, Arm, NXP and Apple accelerators as well as GPU and CPU backends, from phones and
+    laptops to microcontrollers and the browser; an on-device runtime serves no fleet, which keeps it one
+    below vllm'
+  value: PyTorch-native inference for models captured with torch.export; backends for XNNPACK, Vulkan, Qualcomm,
+    MediaTek, Arm VGF and Samsung Exynos on Android, Core ML on iOS and macOS, OpenVINO on Linux and Windows,
+    Cortex-M, Ethos-U and NXP NPUs, Cadence DSPs and ESP32 on embedded targets, and WebAssembly and WebGPU
+    in the browser; multi-session execution and an experimental OpenAI-compatible local server.
   relative_to: vllm
   relation: one_below
   confidence: medium
@@ -94,29 +97,13 @@ capability:
     CPU, GPU, mobile and edge hardware. Its backend table covers more silicon vendors than Apple Core ML
     Runtime's, from phones and desktops down to microcontrollers, but it executes models on device rather
     than serving them with batching, parallelism and a multi-tenant API surface.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README feature list: PagedAttention, continuous batching, chunked prefill and prefix
-        caching, "Tensor, pipeline, data, expert, and context parallelism for distributed inference", hardware
-        plugins across GPU and accelerator vendors, and "200+ model architectures".'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/pytorch/executorch/main/README.md
-    shows: 'README: "PyTorch''s open source stack for running AI locally on phones, wearables, laptops,
-      browsers, embedded systems, and microcontrollers", with "A runtime you can right-size" through selective
-      build.'
-    accessed: '2026-10-07'
+    shows: '"PyTorch-native AI inference from phones and laptops to microcontrollers"; embedded backends
+      "Cortex-M CPU kernels, Ethos-U and NXP NPUs, Cadence DSPs, Espressif ESP32 MCUs"; "A model does not
+      need to appear here to run with ExecuTorch"; "multi-session execution, and an experimental OpenAI-compatible
+      local server".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: bae612e3bbca4be0429ec8f7fd08a7427087204bd26388fcf4b0f5c63c58df8a
-  - url: https://raw.githubusercontent.com/pytorch/executorch/main/README.md
-    shows: 'README "Platforms and hardware backends" table: XNNPACK, Vulkan, Qualcomm, MediaTek, Arm VGF
-      and Samsung Exynos on Android; Core ML and MLX on Apple; OpenVINO, CUDA and WebGPU on desktop; Arm
-      Ethos-U, NXP eIQ Neutron and Cadence DSP on embedded targets.'
-    accessed: '2026-10-07'
-    http_status: 200
-    content_sha256: bae612e3bbca4be0429ec8f7fd08a7427087204bd26388fcf4b0f5c63c58df8a
+    content_sha256: ab56968611c5014ab50f9b61b4126eb3d66035bff5458f4b3eb43b1304e18146

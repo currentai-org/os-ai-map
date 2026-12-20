@@ -87,33 +87,40 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, placed against vllm
-  value: Serving platform over vLLM, SGLang, TensorRT-LLM, Transformers, llama.cpp and MLX engines with 300+ built-in models
-    across language, vision, embeddings, reranking, image, audio and video; distributed workers and replicas, prefill/decode
-    separation including across CUDA and Apple Metal, shared prefix caching and rolling reconfiguration; OpenAI- and Anthropic-compatible
-    APIs, a web UI, CLI and Python SDK.
+  basis_detail: 'serving reach of the layer''s own surface, on the orchestration reading: prefill/decode
+    separation with KV handoff through its own Xavier layer or native NIXL, prefix-cache sharing with GPU-to-CPU
+    spill, round-robin replicas, and continuous batching of its own for the Transformers engine; autoscaling
+    is enterprise-only; one below vllm'
+  value: One OpenAI- and Anthropic-compatible API over vLLM, SGLang, TensorRT-LLM, Transformers, llama.cpp
+    and MLX; prefill and decode replicas with KV handoff through Xavier or NIXL, including heterogeneous
+    separation; prefix-cache sharing through Xavier, spilling from GPU to CPU; round-robin scheduling within
+    each role; its own continuous batching for the Transformers engine; multi-worker tensor and pipeline
+    parallelism through the engines. Autoscaling with GPU pools is in the enterprise edition only.
   relative_to: vllm
   relation: one_below
   confidence: medium
   note: 'Xinference adds what a single engine lacks: a model catalog, multi-machine deployment, prefill/decode separation
     and a management interface, across many model types. It hands the model''s forward pass to vLLM, SGLang or another engine
     rather than running it itself, so it sits a step below vLLM.'
-  comparison:
-    last_attested: '2026-11-12'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: The peer's README still lists PagedAttention, "Continuous batching of incoming requests, chunked prefill, prefix
-        caching", speculative decoding, "Tensor, pipeline, data, expert, and context parallelism for distributed inference",
-        hardware plugins across GPU and accelerator vendors, and "200+ model architectures".
-      accessed: '2026-11-12'
-      http_status: 200
-      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
-  last_verified: '2026-11-12'
+  last_verified: '2026-12-20'
   sources:
-  - url: https://raw.githubusercontent.com/xorbitsai/inference/HEAD/README.md
-    shows: The README's feature table lists "300+ built-in models", engines "vLLM, SGLang, TRT-LLM, Transformers, llama.cpp,
-      or MLX", distributed serving with "heterogeneous prefill/decode separation", "OpenAI- and Anthropic-compatible endpoints",
-      shared prefix caches "with Xavier" and replica-by-replica reloads.
-    accessed: '2026-11-12'
+  - url: https://inference.readthedocs.io/en/latest/user_guide/pd_separation.html
+    shows: '"Prefill replicas compute prompt KV cache; decode replicas reuse it through Xavier or native
+      NIXL"; "Requests are scheduled round-robin within each role."; "Supported deployments can share prefix
+      caches with Xavier".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: da11d121bf155eb3fd6d409ea6a1b7b95807f1aaf3bb82f37b55b221111fae0e
+    content_sha256: 1e618024814ef12166abf843d640ff10010156fd58da2f08b234aab814c70092
+  - url: https://inference.readthedocs.io/en/latest/user_guide/continuous_batching.html
+    shows: '"Once this feature is enabled, all requests for LLMs will be managed by continuous batching,"
+      for the Transformers engine.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: a4c4b129fedd6b743bae38aebffe0b318a121cb9bb0619d8b18b99888cb69335
+  - url: https://raw.githubusercontent.com/xorbitsai/inference/HEAD/README.md
+    shows: 'Engines: "Choose vLLM, SGLang, TRT-LLM, Transformers, llama.cpp, or MLX for supported LLMs.";
+      "Compatible deployments support heterogeneous prefill/decode separation."; autoscaling "with GPU pools
+      and replica bounds" is an enterprise feature.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 5fb7f655f7e9de52c57f3d6d713d7854b12013ffb5f36a5a08c4e0e4e245dbf7
