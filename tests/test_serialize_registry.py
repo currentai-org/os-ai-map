@@ -377,9 +377,6 @@ RULED_PACKAGES = {
     ("langflow", "pypi", "langflow"), ("n8n", "npm", "n8n"),
     # tinfoil's API SDKs count developer integrations and miss the chat app, its consumer channel.
     ("tinfoil", "pypi", "tinfoil"), ("tinfoil", "npm", "tinfoil"),
-    # openmausbot's npm package runs the same app, a minority install path beside the desktop
-    # installers it mainly ships through, the same shape as swe-agent's PyPI release.
-    ("openmausbot", "npm", "openmausbot"),
 }
 # The Pi promotion: the coding agent's first npm name, published for four releases before the
 # project moved to @mariozechner/pi-coding-agent, is declared for the record and kept out of the
@@ -451,6 +448,9 @@ def test_the_declared_non_primary_artifacts_are_the_ones_that_were_ruled_on():
         ("zkml", "crates", "zkml"),
         # R-2026-12-20-f: a 1.x release line the README no longer installs.
         ("areal", "pypi", "areal"),
+        # openmausbot's npm package runs the same app, a minority install path beside the desktop
+        # installers it mainly ships through, the same shape as swe-agent's PyPI release.
+        ("openmausbot", "npm", "openmausbot"),
     } | {("afrobench", "huggingface_dataset", repo) for repo in AFROBENCH_MEMBERS} | {
         (slug, "pypi", package) for slug, package in SPEECH_MODEL_PACKAGES.items()
     } | {(slug, "pypi", package) for slug, package in VISION_MODEL_PACKAGES.items()} | {
