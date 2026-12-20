@@ -269,6 +269,16 @@ and keeps its level: `github-copilot` and `github-copilot-ide` band on GitHub's 
 users that way. `doubao` is not one of them: it bands on a measured 382M MAU, which is higher than
 the all-time total a substitution would have reached for.
 
+Keeping a level is the rule above. **Setting one where the record abstained** is a separate
+calibration (R-2026-12-20-b): a cumulative total may set a level only when it counts **people or
+accounts** and is attributed to the product itself. It is read on the active-users thresholds,
+recorded as `reported_traction` with a `banded_quantity` naming the total, a word `reach` rather
+than a number, and confidence no higher than `medium`. `physionet` (registered users) and `mathpix`
+(users) band this way. A total that counts **work done** (pages processed, queries served,
+documents converted) sets no level, and the record keeps its abstention, its note saying what the
+vendor counts and its source's `shows` quoting the figure: `reducto`. This does not license weaker proxies such as catalog size or client downloads,
+and it is not applied across a category automatically; each record is read on its own total.
+
 All three scales share `registry.adoption_bands`, distinguished by `signal_type`. A consumer
 that joins without filtering on it will band a package's downloads against the stars scale.
 
