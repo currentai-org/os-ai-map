@@ -613,11 +613,13 @@ def test_load_inputs_reads_the_declaration_off_the_registry():
     assert inputs.non_primary_artifacts["swe-agent"] == {("pypi", "sweagent")}
     assert inputs.non_primary_artifacts["langflow"] == {("pypi", "langflow")}
     assert inputs.non_primary_artifacts["n8n"] == {("npm", "n8n")}
+    # openmausbot's npm package installs the same app, but it mainly ships as desktop installers.
+    assert inputs.non_primary_artifacts["openmausbot"] == {("npm", "openmausbot")}
     assert {k for k, _ in inputs.non_primary_artifacts["zentropi-cope"]} == {"huggingface_model"}
     for slug in ("helm", "swe-bench"):
         assert {k for k, _ in inputs.non_primary_artifacts[slug]} == {"pypi", "github"}
     rulings_r = {"exa-search-api", "firecrawl", "langsmith", "swe-agent", "langflow", "n8n",
-                 "zentropi-cope", "helm", "swe-bench"}
+                 "zentropi-cope", "helm", "swe-bench", "openmausbot"}
     # The Pi promotion declares the coding agent's first npm name for the record and keeps it out
     # of the sum: nothing installs it now. Its two live package names stay in the sum.
     assert inputs.non_primary_artifacts["pi-coding-agent"] == {("npm", "@mariozechner/coding-agent")}

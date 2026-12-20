@@ -377,6 +377,9 @@ RULED_PACKAGES = {
     ("langflow", "pypi", "langflow"), ("n8n", "npm", "n8n"),
     # tinfoil's API SDKs count developer integrations and miss the chat app, its consumer channel.
     ("tinfoil", "pypi", "tinfoil"), ("tinfoil", "npm", "tinfoil"),
+    # openmausbot's npm package installs the same app, but the desktop installers are how it mainly
+    # ships, the same shape as langflow and n8n.
+    ("openmausbot", "npm", "openmausbot"),
 }
 # The Pi promotion: the coding agent's first npm name, published for four releases before the
 # project moved to @mariozechner/pi-coding-agent, is declared for the record and kept out of the
