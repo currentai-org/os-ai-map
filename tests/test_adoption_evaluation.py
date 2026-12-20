@@ -613,13 +613,11 @@ def test_load_inputs_reads_the_declaration_off_the_registry():
     assert inputs.non_primary_artifacts["swe-agent"] == {("pypi", "sweagent")}
     assert inputs.non_primary_artifacts["langflow"] == {("pypi", "langflow")}
     assert inputs.non_primary_artifacts["n8n"] == {("npm", "n8n")}
-    # openmausbot's npm package installs the same app, but it mainly ships as desktop installers.
-    assert inputs.non_primary_artifacts["openmausbot"] == {("npm", "openmausbot")}
     assert {k for k, _ in inputs.non_primary_artifacts["zentropi-cope"]} == {"huggingface_model"}
     for slug in ("helm", "swe-bench"):
         assert {k for k, _ in inputs.non_primary_artifacts[slug]} == {"pypi", "github"}
     rulings_r = {"exa-search-api", "firecrawl", "langsmith", "swe-agent", "langflow", "n8n",
-                 "zentropi-cope", "helm", "swe-bench", "openmausbot"}
+                 "zentropi-cope", "helm", "swe-bench"}
     # The Pi promotion declares the coding agent's first npm name for the record and keeps it out
     # of the sum: nothing installs it now. Its two live package names stay in the sum.
     assert inputs.non_primary_artifacts["pi-coding-agent"] == {("npm", "@mariozechner/coding-agent")}
@@ -645,11 +643,15 @@ def test_load_inputs_reads_the_declaration_off_the_registry():
     # areal (R-2026-12-20-f): its only PyPI release is a 1.x line the README no longer installs.
     assert inputs.non_primary_artifacts["areal"] == {("pypi", "areal")}
     assert inputs.declared_artifacts["areal"] == {"github"}
+    # openmausbot: its npm package runs the same app, a minority install path beside the desktop
+    # installers it mainly ships through, the same shape as swe-agent's PyPI release.
+    assert inputs.non_primary_artifacts["openmausbot"] == {("npm", "openmausbot")}
+    assert inputs.declared_artifacts["openmausbot"] == {"github"}
     # Nothing else declares one, so nothing else can have moved.
     assert set(inputs.non_primary_artifacts) == {
         "hexabot", "yomo", "afrobench", "qdrant", "milvus", "langtrace", "carla", *speech_packages,
         "zkml", *vision_packages, *traction_repos, *rulings_r, "pi-coding-agent", "kimi-code-cli", "skyrl", "muse-glimmer",
-        "muse-spark", "tinfoil", "areal",
+        "muse-spark", "tinfoil", "areal", "openmausbot",
     }
 
 
