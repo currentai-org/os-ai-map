@@ -60,36 +60,42 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  value: 'Backends: Metal, CUDA, HIP (AMD), MUSA (Moore Threads), Vulkan, SYCL, WebGPU, and an in-progress
-    OpenVINO backend; integer quantization at 1.5/2/3/4/5/6/8-bit; a multimodal subsystem (vision models);
-    an OpenAI-compatible llama-server REST API; runs any of the thousands of GGUF models hosted on Hugging
-    Face. No standardized MLPerf Inference submission for the engine itself.'
+  value: llama-server with parallel decoding over multiple slots and continuous batching on by default;
+    a unified KV buffer shared across sequences and prompt-cache reuse of common prefixes, with an experimental
+    disk prompt cache; pipeline (layer) splitting across GPUs by default and experimental tensor parallelism;
+    Metal, CUDA, HIP, MUSA, SYCL, Vulkan, CANN, OpenCL, WebGPU, OpenVINO and Hexagon backends; integer quantization;
+    OpenAI-compatible chat, responses and embeddings routes.
+  relative_to: vllm
+  relation: one_below
   confidence: high
-  note: llama.cpp is the frontier for portable, CPU and consumer-hardware inference and for quantization
-    breadth, rather than the datacenter-GPU throughput frontier occupied by vLLM, SGLang and TensorRT-LLM,
-    which is what keeps it a step below them.
-  basis_detail: README backend/quantization matrix plus the models doc,; no benchmark submission exists
-    for the engine itself
-  last_verified: '2026-09-29'
+  note: llama.cpp serves several users at once with continuous batching and a reused prompt cache, splits
+    a model across GPUs, and runs on nearly every accelerator vendor, from Apple and NVIDIA to Huawei and
+    Qualcomm, as well as on CPUs. It has no multi-machine or disaggregated serving of the kind vLLM and
+    SGLang use for datacenter scale, so it sits one tier below them, level with MAX and Text Generation
+    Inference.
+  basis_detail: 'serving reach on the engine reading: continuous batching over server slots, a unified KV
+    buffer with prompt-cache reuse, layer and experimental tensor splitting across GPUs, and backends from
+    Apple, NVIDIA, AMD, Intel, Moore Threads, Huawei and Qualcomm; no multi-node or disaggregated serving,
+    which keeps it one below vllm'
+  last_verified: '2026-12-20'
   sources:
-  - url: https://github.com/ggml-org/llama.cpp
-    shows: Backend list (Metal/CUDA/HIP/MUSA/Vulkan/SYCL/WebGPU/OpenVINO), 1.5-8bit quantization list, multimodal
-      subsystem reference, "llama-server REST API", OpenAI-compatible server example
-    accessed: '2026-08-09'
+  - url: https://raw.githubusercontent.com/ggml-org/llama.cpp/master/tools/server/README.md
+    shows: The server README lists "Parallel decoding with multi-user support" and "Continuous batching",
+      the "`cache_prompt`" option to "Re-use KV cache from a previous request if possible", and OpenAI-compatible
+      chat completions, responses and embeddings routes.
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 2354d46dd6ccad587f322f2750973f0d0c720e00e63510e20ff2324c23e0464f
-  - url: https://raw.githubusercontent.com/ggml-org/llama.cpp/master/README.md
-    shows: README backend table lists "Metal", "CUDA", "HIP", "Vulkan", "SYCL", "WebGPU" and "OpenVINO [In
-      Progress]" backends; the description lists "1.5-bit, 2-bit, 3-bit, 4-bit, 5-bit, 6-bit, and 8-bit
-      integer quantization for faster inference and reduced memory use"; it links the "llama-server REST
-      API", offers "Launch OpenAI-compatible API server" and credits libraries "used by multimodal subsystem".
-    accessed: '2026-09-29'
+    content_sha256: e898c480ceb2378ad407e1a3144cf7dd7cbc437c30b5262121a06f0517b5b5ef
+  - url: https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/multi-gpu.md
+    shows: '"`layer` (**default**) | Pipeline parallelism." and "`tensor` | **EXPERIMENTAL.** Tensor parallelism
+      that splits both weights *and* KV across the participating GPUs".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: e58520857253729851cc02313883c9d2a8b2ae86abe212aaf1bcbd7db8bfefb4
-  - url: https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/models.md
-    shows: The models doc says "The [Hugging Face](https://huggingface.co) platform hosts [thousands of
-      models]" compatible with llama.cpp, and requires "the model to be stored in the [GGUF](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)
-      file format".
-    accessed: '2026-09-29'
+    content_sha256: 08508e676483fb40fdb67730f1787255d4d992599a8c9fd067cf2e1b35b5bad5
+  - url: https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/build.md
+    shows: The build guide covers Metal, SYCL ("support Intel GPU"), CUDA, MUSA ("using a Moore Threads
+      GPU"), HIP, Vulkan, CANN ("using the AI cores of your Ascend NPU"), OpenCL, WebGPU, OpenVINO and Hexagon
+      backends.
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: aaa614d738bedabed1e748b901476e45eb228fbcf6b50d5880eafceccdea8e86
+    content_sha256: 39e6812f68d3d27214becf30830b6f49b1149f68d5d13f344b5cf2abc8b586e2

@@ -73,35 +73,34 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: Production engine spanning pure-CPU, single-GPU and multi-node cluster deployment with prefill-decode
-    separation; CPU+GPU heterogeneous inference running DeepSeek-R1 671B on one GPU; FP4/FP8 online-conversion
-    kernels; native backends for NVIDIA plus Ascend 910B, Muxi, Hygon and Moore Threads; single-file chitu.run
-    launcher for multi-node, multi-instance topologies.
+  basis_detail: 'serving reach on the engine reading: request scheduling across data-parallel groups, paged
+    KV cache with decode prefix caching, tensor, pipeline and expert parallelism with CPU-GPU hybrid placement,
+    multi-node and prefill/decode-disaggregated jobs, and six hardware platforms; no general fallback loader,
+    which keeps it one below vllm'
+  value: Paged KV cache with decode prefix caching; requests distributed across data- and pipeline-parallel
+    groups; tensor, pipeline, expert and data parallelism, with CPU+GPU heterogeneous deployment; multi-node,
+    multi-instance and prefill/decode-disaggregated jobs from the chitu.run launcher; NVIDIA, Ascend, Hygon,
+    Muxi, Moore Threads and CPU; OpenAI- and Anthropic-compatible endpoints.
   relative_to: vllm
   relation: one_below
   confidence: medium
-  note: 'Chitu is a production inference engine distinguished by broad support for Chinese accelerator hardware:
-    five vendors plus pure CPU, along with prefill-decode separated cluster serving. Its feature set is
-    comparable to xLLM, RTP-LLM and FastDeploy, while vLLM and SGLang remain ahead on community-wide throughput.'
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README: "Tensor, pipeline, data, expert, and context parallelism for distributed inference",
-        hardware plugins from NVIDIA to Huawei Ascend and "200+ model architectures". Chitu serves the DeepSeek,
-        Qwen, GLM and Kimi families on NVIDIA and Chinese accelerators with prefill-decode separation, a narrower
-        model and parallelism range, so one step behind holds.'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  note: Chitu serves large models across machines with a paged, shared prompt cache, several ways of splitting
+    a model, CPU and GPU working together, and prefill and decode on separate instances, on NVIDIA hardware
+    and five Chinese platforms. Like xLLM and FastDeploy it runs the architectures it implements, without
+    a general fallback loader of the kind vLLM has, so it sits one tier below vLLM.
+  last_verified: '2026-12-20'
   sources:
-  - url: https://raw.githubusercontent.com/thu-pacman/chitu/public-main/README.md
-    shows: 'Milestones and positioning: v0.6.0 chitu.run single-file multi-node/multi-instance/PD- separation
-      launcher; v0.5.x cluster performance and Moore Threads support; v0.4.0 Ascend/NVIDIA/Muxi/Hygon
-      adaptation serving DeepSeek/Qwen/GLM/Kimi; v0.2.2 single-GPU DeepSeek-R1 671B via CPU+GPU heterogeneous
-      inference; v0.3.0 FP4-to-FP8/BF16 kernels.'
-    accessed: '2026-10-07'
+  - url: https://raw.githubusercontent.com/thu-pacman/chitu/public-main/docs/en/README.md
+    shows: '"Released v0.6.0, adding chitu.run, which is a single self-contained executable that can launch
+      complex jobs like multi-node jobs, multi-instance jobs, or PD-disaggregated jobs."; "Released v0.5.1,
+      supporting MooreThreads GPUs."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 2b6351d6e585163a1171f81f20c4058d53e3f25e1cb3832b23bca1986447c8ef
+    content_sha256: 90c00443267548540f719e39c37e96646e5565eea523fdf71c0ab4fb8b8eb7c4
+  - url: https://raw.githubusercontent.com/thu-pacman/chitu/public-main/docs/en/DEVELOPMENT.md
+    shows: '"For ordinary models, TP (Tensor Parallelism), PP (Pipeline Parallelism) and multi-instance
+      deployment are supported"; "`PagedKVCache` reserves one physical `S`-token page per rank"; "Available
+      platforms: nvidia | ascend | hygon | muxi | cpu | all".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: a1c2b3449b6e189a3ad29994a72745a5d718f389ff7ca9799e53107664457c5c

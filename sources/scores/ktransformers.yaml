@@ -75,34 +75,33 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: 'CPU-GPU heterogeneous inference for MoE models far larger than GPU memory: AMX/AVX expert kernels
-    in DRAM, FP8/BF16 native precision, 3-layer GPU-CPU-disk prefix cache, multi-concurrency serving,
-    backends for NVIDIA, AMD ROCm, Intel Arc and Ascend NPU; day-0 support cadence for frontier MoE releases
-    (GLM-5.x, Kimi-K2.5, MiniMax-M3, DeepSeek-V4).'
+  basis_detail: 'serving reach on the engine reading, read on what the project ships: its CPU expert kernels
+    and its own SGLang fork give batched serving with KV management and a CPU-GPU split of models larger
+    than GPU memory, on several vendors'' hardware; no multi-node serving of its own; one below vllm'
+  value: kt-kernel CPU expert kernels (AMX, AVX, KML, BLIS) for MoE models, plugged into the project's own
+    SGLang fork, which serves with batching and KV management; hot experts on GPU and cold experts on CPU
+    so models far larger than GPU memory run on one machine; a kt run command that starts the inference
+    server; ROCm, Intel Arc and Ascend NPU support alongside NVIDIA.
   relative_to: vllm
   relation: one_below
   confidence: medium
-  note: KTransformers sits one tier below vLLM, level with LMDeploy and mistral.rs. It can do something
-    vLLM cannot, serve 671B-class MoE models on a single consumer GPU by scheduling experts onto the CPU,
-    and spans four accelerator vendors, but it is not built for datacenter throughput and increasingly delivers
-    its serving path through an SGLang integration rather than standing alone.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README: "200+ model architectures" and five forms of parallelism across GPU and accelerator
-        vendors. KTransformers runs large MoE models split between CPU and GPU and hands production serving
-        to its SGLang integration, a narrower model and parallelism range that keeps it one step behind.'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  note: KTransformers runs mixture-of-experts models far larger than GPU memory on one machine by keeping
+    hot experts on the GPU and cold ones on the CPU, and it serves them through its own fork of SGLang,
+    which batches requests and manages the prompt cache, on NVIDIA, AMD, Intel and Ascend hardware. It has
+    no multi-machine serving of its own, which vLLM and SGLang have, so it sits one tier below them, level
+    with colibri.
+  last_verified: '2026-12-20'
   sources:
-  - url: https://raw.githubusercontent.com/kvcache-ai/ktransformers/main/README.md
-    shows: 'Updates timeline and capabilities: DeepSeek-R1/V3 on single 24GB GPU + 382G DRAM at 3~28x
-      speedup; AMX-Int8/BF16 kernels; FP8 GPU kernel; 3-layer prefix cache; multi-concurrency; ROCm, Intel
-      Arc, Ascend NPU support; SGLang integration; GLM-5.3, MiniMax-M3, Kimi-K2.5 day-0 support.'
-    accessed: '2026-10-07'
+  - url: https://raw.githubusercontent.com/kvcache-ai/ktransformers/main/kt-kernel/README.md
+    shows: kt-kernel describes "SGLang integration to enable CPU-GPU heterogeneous inference, where \"hot\"
+      experts run on GPU and \"cold\" experts run on CPU for optimal resource utilization", requires "the
+      kvcache-ai fork of SGLang (required for kt-kernel support)", and lists "`kt run <model>` | Start model
+      inference server with auto-optimized parameters".
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 61831dccf4c35e9ea20f4a8b9637ca3fe4ad9e78cb84fa7b0616586ab137ad18
+    content_sha256: 42156eefa611d920cdd0cb054f7693682dc2bd867d509b584c4fe7cd9b595bb4
+  - url: https://raw.githubusercontent.com/kvcache-ai/ktransformers/main/README.md
+    shows: 'README updates: "Support ROCm on AMD GPU", "Support Intel Arc GPU" and "Support Ascend NPU".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: d935003917868d4049500d73bccab1af2f9a15572954717e022abb9a7e532418

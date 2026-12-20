@@ -70,30 +70,23 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: On-device inference on Apple silicon against unified memory, with Python, TypeScript and Swift bindings;
-    single-platform rather than multi-accelerator.
+  basis_detail: 'serving reach on the on-device reading: its own converted models on macOS through Metal
+    and on Linux, Windows and Android through Vulkan, with a CPU path and an OpenAI-compatible server, but
+    no NPU delegation; two below vllm'
+  value: Inference engine for its own converted model catalog; Metal on Apple silicon, experimental Vulkan
+    on Linux, Windows and arm64 Android, and CPU; an OpenAI-compatible HTTP server for one loaded model;
+    Swift bindings.
   relative_to: vllm
   relation: two_below
   confidence: medium
   note: Uzu sits two tiers below vLLM, level with llamafile, the other single-target local engine here.
     It serves one hardware family and does not carry the multi-node or parallelism surface the higher tiers
     are built around.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README feature list: PagedAttention, continuous batching, chunked prefill and prefix
-        caching, "Tensor, pipeline, data, expert, and context parallelism for distributed inference", hardware
-        plugins across GPU and accelerator vendors, and "200+ model architectures".'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/trymirai/uzu/main/README.md
-    shows: 'README, read for the engine''s feature set: On-device inference on Apple silicon against unified memory,
-      with Python, TypeScript and Swift bindings; single-platform rather than multi-accelerator.'
-    accessed: '2026-10-07'
+    shows: '"It runs on Metal, Vulkan (experimental) and CPU."; Android builds "run on an arm64 device with
+      Vulkan 1.3"; "`mirai server` runs an OpenAI-compatible HTTP server:".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 016290f80703c320636e3a99aea4ce64a0caceb841ffddb00fdeff57ac1dd5d6
+    content_sha256: bc2f8ded38be7a3a7a551d0e6ec345790e3d73ed9f7b2dc127bbd989d0ca2ff1

@@ -60,30 +60,45 @@ adoption:
     http_status: 200
     content_sha256: 7577b43836bfda7a35ba1fa607a458ad2c20b5641d939d722cdd10a5847e2465
 capability:
-  score: 5
+  score: 4
   basis: feature_matrix
-  value: text/vision/voice/image/video models; 60+ backends (llama.cpp, vLLM, SGLang, transformers, whisper.cpp,
-    diffusers, MLX, MLX-VLM, and more); drop-in OpenAI, Anthropic, and ElevenLabs API compatibility; CPU-only
-    capable; built-in agents + RAG + MCP
+  value: One OpenAI- and Anthropic-format API over many backends, most wrapping engines such as llama.cpp
+    and vLLM, with 19 written in-house, among them vllm.cpp with paged KV cache, continuous batching and
+    prefix caching; distributed mode with KV-aware routing toward the replica holding a request's prefix
+    cache and autoscaling between replica bounds; P2P federation with least-busy or round-robin routing
+    and failover; model-split workers through llama.cpp, MLX and ds4; NVIDIA, AMD, Intel, Apple, Vulkan
+    and Jetson acceleration.
+  relative_to: vllm
+  relation: one_below
   confidence: high
-  note: LocalAI runs text, vision, voice, image and video models across more than 60 backends, including
-    llama.cpp, vLLM, SGLang, transformers, whisper.cpp, diffusers, MLX and MLX-VLM. It offers drop-in OpenAI,
-    Anthropic and ElevenLabs API compatibility across every backend, runs CPU-only, and bundles agents with
-    tool use, RAG and MCP.
-  last_verified: '2026-09-29'
+  note: LocalAI puts one API over many inference engines and adds a router of its own that sends each request
+    to the replica already holding its prompt cache, scales replicas up when they are busy and fails over
+    across federated servers. It also ships its own engine with continuous batching and a paged cache. The
+    heavy serving work on most backends is done by the engines it wraps, so it sits one tier below vLLM,
+    level with Dynamo, llm-d and Xinference.
+  last_verified: '2026-12-20'
+  basis_detail: 'serving reach of the layer''s own surface, on the orchestration reading: KV-aware routing
+    that biases requests toward the replica holding the relevant prefix cache, replica autoscaling and federated
+    load balancing with failover, done by LocalAI''s own router, plus a first-party engine with paged KV
+    cache and continuous batching; the forward pass on most backends is another engine''s; one below vllm'
   sources:
   - url: https://raw.githubusercontent.com/mudler/LocalAI/master/README.md
-    shows: 'The README lists "LocalAI supports **60+ backends** including llama.cpp, vLLM, SGLang, transformers,
-      whisper.cpp, diffusers, MLX, MLX-VLM" and "Drop-in API compatibility**: OpenAI, Anthropic, and ElevenLabs
-      APIs across every backend" and "Built-in AI agents**: autonomous agents with tool use, RAG, MCP, and
-      skills".'
-    accessed: '2026-09-29'
+    shows: '"Most backends wrap an upstream engine such as llama.cpp or vLLM. We wrote 19 of them ourselves";
+      vllm.cpp offers "paged KV cache, continuous batching, prefix caching"; "The API speaks the OpenAI
+      and Anthropic formats."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: ebb0b428c816cc72ea82c9fdb215a7156e289408014f15f3b36214cea0bc6cde
-  - url: https://github.com/mudler/LocalAI
-    shows: 'LocalAI supports 60+ backends including llama.cpp, vLLM, SGLang, transformers, whisper.cpp,
-      diffusers, MLX...; Drop-in API compatibility: OpenAI, Anthropic, and ElevenLabs APIs across every
-      backend; Built-in AI agents: autonomous agents with tool use, RAG, MCP, and skills'
-    accessed: '2026-08-09'
+    content_sha256: 010581e3065cb2ab7b5b597dd74619e8aa4a8ec61855e6a698a72cddf0f8a46d
+  - url: https://localai.io/docs/administration/distributed-mode/
+    shows: Distributed mode can "bias each request toward the replica that already holds the relevant KV/prefix
+      cache"; "It is purely a routing-layer hint (no backend changes) and never routes worse than round-robin.";
+      it adds replicas when all existing replicas are busy.
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 6ef142557058a6a02274d19b448082c83e9bb84566c8d2c093de9bf86c8dcb80
+    content_sha256: 772715bcef539b89eb1c87db8e0e600602a0d71077749f09d056ac26e05a6d80
+  - url: https://localai.io/docs/administration/p2p/
+    shows: Federation serves one model across several LocalAI servers "with least busy or round robin routing
+      and failover".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 74016e7098b031f23ca62aa59a5edca468e6a678f668a87617896624c1684f75

@@ -68,45 +68,62 @@ adoption:
 capability:
   score: 5
   basis: feature_matrix
-  basis_detail: 'category feature coverage, as the anchor the other engines here are banded against: PagedAttention
-    with continuous batching, prefix caching and chunked prefill, five composable parallelism modes, speculative
-    decoding, quantization, multi-LoRA and 200+ model architectures. AMD''s MLPerf Inference v6.1 results on
-    Instinct MI355X, served by vLLM and scaling gpt-oss-120b to 72 GPUs at 94.9% efficiency, corroborate it
-    and are cited beside it; the category sets no measured threshold for them to establish, and its one
-    same-hardware engine comparison does not place vLLM above its peers'
-  value: PagedAttention with continuous batching, prefix caching and chunked prefill; tensor, pipeline, data, expert
-    and context parallelism for distributed inference; speculative decoding; FP8 and other quantization; multi-LoRA;
-    an OpenAI-compatible API server; 200+ model architectures.
+  basis_detail: 'serving reach on the engine reading, as the top anchor the category is placed against:
+    continuous batching, PagedAttention with prefix caching, five parallelism modes, disaggregated prefill
+    and decode across instances (which establishes fleet serving), NVIDIA, AMD, Intel and plugin hardware
+    from many more vendors, and a Transformers modeling backend for architectures without a native implementation.
+    AMD''s MLPerf Inference v6.1 gpt-oss-120b submission on vLLM across 72 GPUs on nine nodes is cited as
+    benchmark context only: it is an offline run whose harness starts a vLLM worker on each node, so it
+    does not by itself show the engine serving beyond one node'
+  value: Continuous batching, chunked prefill and prefix caching over PagedAttention KV memory, with LMCache,
+    Mooncake and CPU KV connectors; tensor, pipeline, data, expert and context parallelism; disaggregated
+    prefill, decode and encode; NVIDIA, AMD and Intel GPUs and x86, ARM and PowerPC CPUs, with plugins for
+    Google TPU, Intel Gaudi, IBM Spyre, Huawei Ascend, Apple silicon and others; 200+ native model architectures
+    plus a Transformers modeling backend; OpenAI-compatible, Anthropic Messages and gRPC APIs.
   confidence: high
-  note: vLLM is the serving engine AMD tuned for its MLPerf Inference v6.1 Llama 2 70B and gpt-oss-120b
-    results on Instinct MI355X, including a gpt-oss-120b run across 72 GPUs on nine nodes at about 95% scaling
-    efficiency, and it supports more than 200 model architectures on Hugging Face. It is the reference point
-    for capability in this category, against which the other engines here are described.
-  last_verified: '2026-12-14'
+  note: 'vLLM covers every limit on what a serving engine can take on: it batches requests continuously,
+    pages and shares the prompt cache, splits a model five ways across GPUs, separates prefill from decode
+    across instances, runs on NVIDIA, AMD, Intel and a long list of plugin accelerators, and serves any
+    Transformers architecture it lacks a native implementation for. AMD tuned it for its MLPerf Inference
+    results on Instinct MI355X. It is the reference point the other engines here are described against.'
+  last_verified: '2026-12-20'
   sources:
-  - url: https://rocm.blogs.amd.com/artificial-intelligence/mlperf-inf-v6.1/README.html
-    shows: 'AMD MLPerf Inference v6.1 on Instinct MI355X: for gpt-oss-120b "tuning experiments were conducted
-      on vLLM parameters and used to refine the configurations", for Llama2-70B AMD "optimized vLLM scheduling
-      config", and the 72-GPU gpt-oss-120b run reached "94.9%" Offline scaling efficiency.'
-    accessed: '2026-12-14'
-    http_status: 200
-    content_sha256: c38973aa2fb77d6df032730a2d1d5f687c38cd01464557302d1a7e68d34c6bfb
-  - url: https://github.com/vllm-project/vllm
-    shows: '"vLLM seamlessly supports 200+ model architectures on Hugging Face"'
-    accessed: '2026-12-14'
-    http_status: 200
-    content_sha256: 8b55b90b2a31bbd34549e8e1c347f50d7b3be292124b15cb436f9ef2e6fa7b91
   - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-    shows: 'README feature list: "Continuous batching of incoming requests, chunked prefill, prefix caching",
-      "Tensor, pipeline, data, expert, and context parallelism for distributed inference", "OpenAI-compatible
-      API server, plus Anthropic Messages API and gRPC support", "Efficient multi-LoRA support for dense
-      and MoE layers", and "vLLM seamlessly supports 200+ model architectures on Hugging Face".'
-    accessed: '2026-12-14'
+    shows: 'README: "Continuous batching of incoming requests, chunked prefill, prefix caching", "Tensor,
+      pipeline, data, expert, and context parallelism for distributed inference", "Disaggregated prefill,
+      decode, and encode", and "Support for NVIDIA GPUs, AMD GPUs, Intel GPUs, and x86/ARM/PowerPC CPUs.
+      Additionally, diverse hardware plugins such as Google TPUs, Intel Gaudi, IBM Spyre, Huawei Ascend,
+      Rebellions NPU, Apple Silicon".'
+    accessed: '2026-12-20'
     http_status: 200
     content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
+  - url: https://github.com/vllm-project/vllm
+    shows: '"vLLM seamlessly supports 200+ model architectures on Hugging Face"'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 4f2889d538ad84fc564045fa80853965535f01baeffd1b5ab51a22f142a08091
+  - url: https://docs.vllm.ai/en/latest/models/supported_models.html
+    shows: '"vLLM also supports model implementations that are available in Transformers. We call this feature
+      the \"Transformers modeling backend\"."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 07f17ac1d558719b27b95c2eab26b428a3849cbd13dd39b58e1c1ced86e1c156
+  - url: https://docs.vllm.ai/en/latest/features/disagg_prefill.html
+    shows: '"We implement disaggregated prefilling by running 2 vLLM instances. One for prefill (we call
+      it prefill instance) and one for decode (we call it decode instance), and then use a connector to
+      transfer the prefill KV caches"'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 2494a50ded6ce2913b7f4becd5eaeac586409d009a914decad2d6692ad598f79
+  - url: https://rocm.blogs.amd.com/artificial-intelligence/mlperf-inf-v6.1/README.html
+    shows: 'AMD MLPerf Inference v6.1 on Instinct MI355X: for gpt-oss-120b "tuning experiments were conducted
+      on vLLM parameters", and the 72-GPU gpt-oss-120b run reached "94.9%" Offline scaling efficiency.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: c38973aa2fb77d6df032730a2d1d5f687c38cd01464557302d1a7e68d34c6bfb
   - url: https://rocm.blogs.amd.com/artificial-intelligence/mlperf-inf_v6.1-repro/README.html
-    shows: 'Reproduction guide: "The multi-node GPT-OSS 120B submission requires 72 GPUs across 9 nodes",
-      each node starting a worker with "harness_llm/backends/vllm/zmq/distributed_async_server.py".'
-    accessed: '2026-12-14'
+    shows: '"The multi-node GPT-OSS 120B submission requires 72 GPUs across 9 nodes", each node starting
+      a vLLM worker.'
+    accessed: '2026-12-20'
     http_status: 200
     content_sha256: f6a307572f7423e5199f1aae776634421dd85efa433ae0220eb448bdbf6cbcda

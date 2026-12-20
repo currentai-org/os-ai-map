@@ -104,37 +104,62 @@ adoption:
     content_sha256: 7b134af53c6d2f8bd948fd000267ba3c53382d2180c5c9e6f869150fbcb69063
 capability:
   score: 5
-  basis: benchmark
+  basis: feature_matrix
   relative_to: vllm
   relation: at
-  value: null
+  value: RadixAttention prefix caching and hierarchical KV caching (HiCache); tensor, expert, pipeline and
+    prefill context parallelism; prefill/decode disaggregation over Mooncake, NIXL, MoRI or Ascend transfer;
+    a router with a cache_aware policy built from replicas' KV-cache events; NVIDIA, AMD, Intel Xeon, Google
+    TPU, Ascend NPU and Moore Threads MUSA; a transformers fallback for most decoder-style models; Hugging
+    Face- and OpenAI-compatible APIs. On one H100 with Llama 3.3 70B it finished within a few percent of
+    vLLM on throughput (Spheron).
   confidence: high
-  note: An independent H100 benchmark on Llama-3.3-70B put SGLang and vLLM within a few percent of each
-    other on throughput and latency. vLLM remains the broader-purpose default, while SGLang is the stronger
-    choice for shared-prefix workloads.
-  basis_detail: 'Spheron''s single-H100 head-to-head on Llama 3.3 70B Instruct at FP8 (2026): SGLang 1,920
-    output tok/s and 112 ms TTFT at 50 concurrent requests, against vLLM''s 1,850 tok/s and 120 ms on the
-    same hardware and model, which places it at vllm'
-  last_verified: '2026-09-29'
+  note: 'SGLang matches vLLM on everything that widens what an engine can serve: a shared, tiered prompt
+    cache, several ways to split a model, prefill and decode on separate machines with cache-aware routing
+    across replicas, backends from NVIDIA and AMD to Google TPUs and Ascend, and a fallback for models it
+    has no native implementation for. On the same H100 and model, an independent test found the two within
+    a few percent on throughput. It sits level with vLLM.'
+  basis_detail: 'serving reach on the engine reading: batched scheduling with RadixAttention prefix caching
+    and hierarchical KV caching, expert, pipeline and context parallelism, prefill/decode disaggregation
+    and cache-aware routing over replicas, NVIDIA, AMD, Intel, TPU, Ascend and Moore Threads hardware, and
+    a transformers fallback; level with vllm. Spheron''s same-workload single-H100 comparison with vLLM
+    is cited as corroboration'
+  last_verified: '2026-12-20'
   sources:
+  - url: https://docs.sglang.io/index.md
+    shows: '"Designed for low-latency, high-throughput inference with RadixAttention, prefix caching, and
+      multi-GPU parallelism." and "Native support across" hardware platforms "including NVIDIA, AMD, Intel
+      Xeon, Google TPU, Ascend NPU, and Moore Threads MUSA accelerators."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 0399d4a663c34bdfe93831cf65909658ac8876c0f22fb9263d13ed6aea614664
+  - url: https://docs.sglang.io/llms.txt
+    shows: The documentation index lists "Hierarchical KV Caching (HiCache)", "Expert Parallelism", "Pipeline
+      Parallelism for Long Context" and "Prefill Context Parallelism".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: b579023a39f6c100e04923bbebc368a4a234c35d04d518e3fdb10ffca5fc6428
+  - url: https://docs.sglang.io/docs/advanced_features/pd_disaggregation.md
+    shows: '"we introduce **Prefill and Decoding (PD) Disaggregation** in SGLang", with transfer backends
+      "`mooncake` (default), `mooncake_tcp`, `nixl`, `mori`, or `ascend`".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: c33a0d8fb8c6db7d3d9a7c78312a47b92e91403be93837980c034560387e2638
+  - url: https://docs.sglang.io/docs/advanced_features/dp_dpa_router_guide.md
+    shows: '"Launch one SGLang server per replica, on one or more nodes. `--kv-events-config` publishes
+      the KV-cache events that the `cache_aware` policy builds its prefix tree from"'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 401e166cd3373f9bd56c24ae185d4ae6385ee6382fcc2af561f31b32504d5375
+  - url: https://docs.sglang.io/docs/supported-models/transformers_fallback.md
+    shows: '"`sglang` can fall back to using models that are available in `transformers`. This works for
+      most decoder-style language models"'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: d54259ded6e097111cbab9de0d1eda8506c4cd76ab86aff71ef6bdf8136518ee
   - url: https://www.spheron.network/blog/vllm-vs-tensorrt-llm-vs-sglang-benchmarks/
-    shows: Spheron "ran all three on the same H100 80GB with Llama 3.3 70B Instruct at FP8 precision". Its
-      summary table gives vLLM "1,850 tok/s" and "120 ms" and SGLang "1,920 tok/s" and "112 ms", and the
-      article says "On our unique-prompt H100 run the two finished within a few percent of each other on
-      throughput".
-    accessed: '2026-12-17'
+    shows: 'Spheron''s single-H100 Llama 3.3 70B FP8 comparison: "On our unique-prompt H100 run the two
+      finished within a few percent of each other on throughput".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: c41e0395714c8176d5998c1984acc0d46baa5a3fbb78d1ba21e9295ed4340e77
-  - url: https://raw.githubusercontent.com/sgl-project/sglang/main/README.md
-    shows: 'README feature list: "Provides efficient serving with RadixAttention for prefix caching, a zero-overhead
-      CPU scheduler, prefill-decode disaggregation, speculative decoding" and "Runs on NVIDIA GPUs (GB200/B300/H100/A100/Spark/5090),
-      AMD GPUs (MI355/MI300), Intel Xeon CPUs, Google TPUs, Ascend NPUs, and more."'
-    accessed: '2026-09-29'
-    http_status: 200
-    content_sha256: 0dc41a02fb7d12818d8a9f5ebc2af38e56ec84b7163e344af6b0f3d7590d31c8
-  - url: https://github.com/sgl-project/sglang
-    shows: 'Fast Runtime: Provides efficient serving with RadixAttention for prefix caching, a zero-overhead
-      CPU scheduler, prefill-decode disaggregation, speculative decoding, continuous batching, paged attention'
-    accessed: '2026-08-09'
-    http_status: 200
-    content_sha256: d57d7aa3f6eba744f7dd5ee8498a8ed079034ef011deb797625cdc3291ee938a
+    content_sha256: c49708fe681f913906b30981e5a014eb7d0f11c8966f72a29062b46ce57e0089

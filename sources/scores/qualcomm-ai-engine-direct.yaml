@@ -97,33 +97,33 @@ adoption:
     http_status: 200
     content_sha256: a4f10b738984d6ed9a242f0ece7f6747c9439971182b804dbbbd01448edf51a3
 capability:
-  score: 4
+  score: 3
   basis: feature_matrix
-  value: unified low-level API across Hexagon HTP/NPU, Adreno GPU, and Kryo CPU; AOT and on-device compilation;
-    LiteRT, ExecuTorch, and ONNX Runtime all delegate to it as their Qualcomm NPU backend; quantized (INT8/INT16)
-    on-device LLM/VLM inference (e.g. Gemma, FastVLM) with NPU speedups reported up to 100x over CPU and
-    10x over GPU on Snapdragon 8 Elite Gen 5
+  value: Low-level APIs to the Kryo CPU, Adreno GPU and Hexagon processors of Qualcomm SoCs; used as the
+    Qualcomm backend of ExecuTorch and as LiteRT's Qualcomm NPU accelerator; Android and Linux devices and
+    Windows on Arm laptops such as Snapdragon X Elite.
+  relative_to: vllm
+  relation: two_below
   confidence: medium
-  note: Qualcomm AI Engine Direct provides a unified API across the Hexagon NPU, Adreno GPU and Kryo CPU,
-    with quantized on-device LLM and VLM inference, and LiteRT, ExecuTorch and ONNX Runtime all delegate
-    to it as their Qualcomm NPU backend. It remains Snapdragon-locked and edge-scale, well short of the
-    server-class engines that lead the field.
-  basis_detail: 'Read from current vendor and integrator documentation rather than a benchmark row: unified
-    low-level API surface, multi-accelerator coverage, AOT and on-device compilation, and measured NPU speedups
-    reported by the LiteRT integration.'
-  last_verified: '2026-09-29'
+  note: Qualcomm AI Engine Direct gives ExecuTorch, LiteRT and other runtimes direct access to the Hexagon
+    NPU, Adreno GPU and Kryo CPU across phones, embedded Linux boards and Windows on Arm laptops. It reaches
+    only Qualcomm silicon, where ONNX Runtime, ExecuTorch and LiteRT span several chip vendors, so it sits
+    a tier below them, level with Apple's Core ML.
+  basis_detail: 'serving reach on the on-device reading: delegates models from host runtimes to the Kryo
+    CPU, Adreno GPU and Hexagon NPU on Android, Linux and Windows on Arm devices, one vendor''s silicon
+    only; two below vllm'
+  last_verified: '2026-12-20'
   sources:
   - url: https://docs.pytorch.org/executorch/stable/backends-qualcomm.html
-    shows: The ExecuTorch Qualcomm backend page says "Qualcomm AI Engine Direct is designed to provide unified,
-      low-level APIs for AI development" and that developers can interact with "Kryo CPU, Adreno GPU, and
-      Hexagon processors".
-    accessed: '2026-09-29'
+    shows: '"Developers can interact with various accelerators on Qualcomm SoCs with these set of APIs,
+      including" Kryo CPU, Adreno GPU and Hexagon processors; "this ExecuTorch Backend can delegate AI computations
+      to Hexagon processors and Adreno GPU through Qualcomm AI Engine Direct APIs".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 86e552aad9f7d6cbe827609092686d09dfc1789d320df505f966106d7a637f3e
+    content_sha256: 32f964671d9616e0006fd2901e29ac235f5597e3fe626dafd2f8ee966ee9282a
   - url: https://developers.googleblog.com/unlocking-peak-performance-on-qualcomm-npu-with-litert/
-    shows: The Google Developers blog says LiteRT models deploy "either ahead-of-time (AOT) or on-device
-      compilation" and reports "up to 100x speedup over CPU" on the Qualcomm NPU, with Gemma and FastVLM
-      as example models.
-    accessed: '2026-09-29'
+    shows: Google describes "the LiteRT Qualcomm AI Engine Direct (QNN) Accelerator, developed in close
+      collaboration with Qualcomm, replacing the previous TFLite QNN delegate."
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 32972d14f48bcb463423a10b4af347f21adc4f47bd8b1a6d41f4753934e86f06
+    content_sha256: ac66c0aa8b3c92d79a3f6b90fc44714cd384362ea7dcaf8358c18067f464ca0e

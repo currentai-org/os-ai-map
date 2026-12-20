@@ -100,12 +100,13 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  basis_detail: category feature matrix, placed against ktransformers
-  value: 'Layer-streamed inference for models far larger than GPU memory: one decoder layer resident on the GPU
-    at a time, streamed from a layer-split copy on disk, with per-expert streaming for MoE models; optional 4-bit
-    or 8-bit block-wise weight compression; an AutoModel over Hugging Face checkpoints across the Llama, Qwen, DeepSeek,
-    Mistral, Gemma and other families; CUDA, CPU and Apple silicon (MLX, Llama-style models only) backends; adapter
-    fine-tuning on small GPUs. A single-process Python library with no server, request batching or multi-GPU parallelism.'
+  basis_detail: 'serving reach on the engine reading: streams a model layer by layer, and MoE experts by
+    route, from disk through one small GPU so models far larger than its memory run, but batches no concurrent
+    requests and keeps no KV cache across them; one below ktransformers'
+  value: Python library that decomposes a model into layers saved to disk and streams them through the GPU,
+    with per-expert streaming for MoE models and prefetching to overlap loading and compute, letting 70B
+    models run on a single 4GB GPU; one AutoModel interface; CUDA through PyTorch and Apple silicon through
+    MLX, where only Llama-style models run; no server.
   relative_to: ktransformers
   relation: one_below
   confidence: medium
@@ -113,29 +114,12 @@ capability:
     the same problem KTransformers solves, by reading every layer from disk for each new token. It sits a step below
     KTransformers because it is a single-request Python library with no serving path, while KTransformers computes
     experts on the CPU with optimized kernels and serves concurrent requests through SGLang.
-  comparison:
-    last_attested: '2026-12-15'
-    sources:
-    - url: https://raw.githubusercontent.com/kvcache-ai/ktransformers/main/README.md
-      shows: The peer's README lists "Integration with SGLang for production serving" and "Heterogeneous expert
-        placement (hot experts on GPU, cold experts on CPU)", with a DeepSeek-R1-0528 (FP8) row at "87.58 tokens/s
-        (8-way concurrency)".
-      accessed: '2026-12-15'
-      http_status: 200
-      content_sha256: b99278c0fa37e3564597d3ac452be2bccf322b7fc12a7edccbcc2e261435f1ad
-  last_verified: '2026-12-15'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/lyogavin/airllm/main/README.md
-    shows: '"The trick: AirLLM only ever keeps **one layer on the GPU at a time**"; "Per-expert streaming loads
-      only the experts a token actually routes to"; "every new token streams all layers from disk, so a reply can
-      take a while".'
-    accessed: '2026-12-15'
-    http_status: 200
-    content_sha256: 6c72afae806df4daa788162fafab0040fcc12e1481cb88f5bca5544b3d38ace6
-  - url: https://raw.githubusercontent.com/lyogavin/airllm/main/README.md
-    shows: Configurations list "4bit, 8bit for 4-bit or 8-bit block-wise quantization"; updates add "Support CPU
-      inference"; on macOS "only Llama-style models (`LlamaForCausalLM`, `MistralForCausalLM`) run"; Training streams
-      "frozen weights one layer at a time and keep adapters on the GPU".
-    accessed: '2026-12-15'
+    shows: '"During inference, the original model will first be decomposed and saved layer-wise."; "Per-expert
+      streaming loads only the experts a token actually routes to."; "letting 70B large language models
+      run on a single 4GB GPU card".'
+    accessed: '2026-12-20'
     http_status: 200
     content_sha256: 6c72afae806df4daa788162fafab0040fcc12e1481cb88f5bca5544b3d38ace6

@@ -79,34 +79,25 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: On-device execution with automatic accelerator selection and asynchronous execution (Compiled Model API);
-    CPU through XNNPack, GPU through ML Drift over OpenCL, OpenGL, Metal and WebGPU; NPUs from Google Tensor, Qualcomm,
-    MediaTek, Intel, Broadcom and Samsung S.LSI behind one API; Android, iOS, Linux, macOS, Windows, web and IoT
-    targets; converter and quantizer toolchain.
+  basis_detail: 'serving reach on the on-device reading: PyTorch, TensorFlow and JAX models on Android,
+    iOS, desktop, web and IoT, with NPU delegation for Qualcomm, MediaTek, Google Tensor, Intel and Broadcom
+    silicon beside GPU and CPU; an on-device runtime serves no fleet, which keeps it one below vllm'
+  value: On-device deployment of PyTorch, TensorFlow and JAX models on Android, iOS, Linux, macOS, Windows,
+    web and IoT; GPU through OpenCL, OpenGL, Metal and WebGPU; NPU acceleration on Android for Broadcom,
+    Google Tensor, Intel, MediaTek and Qualcomm silicon; client-side inference in the browser through WebGPU
+    and WASM.
   relative_to: vllm
   relation: one_below
   confidence: medium
   note: 'LiteRT sits a tier below vLLM, level with ExecuTorch, its closest peer: both run converted models on phone,
     desktop and embedded silicon, and LiteRT''s single NPU API covers a comparable spread of chip vendors. It runs
     models on a device rather than serving them with batching, parallelism and a multi-tenant API.'
-  comparison:
-    last_attested: '2026-11-12'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README: datacenter serving with "Tensor, pipeline, data, expert, and context parallelism for
-        distributed inference". LiteRT executes models on one device and has no serving layer, so it stays one step
-        behind.'
-      accessed: '2026-11-12'
-      http_status: 200
-      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
-  last_verified: '2026-11-12'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/google-ai-edge/LiteRT/main/README.md
-    shows: The README lists the "Compiled Model API" with "automated accelerator selection" and "true asynchronous
-      execution", "Unified NPU Acceleration", "GPU Acceleration via ML Drift", CPU via XNNPack, and a platform table
-      covering Android (Broadcom, Google Tensor, Intel, MediaTek, Qualcomm, S.LSI NPUs), iOS, Linux, macOS, Windows,
-      Web and IoT.
-    accessed: '2026-11-12'
+    shows: '"From model to on-device deployment for PyTorch, TensorFlow, and JAX models:"; the Android row
+      lists NPU support for "Broadcom, ✅ Google Tensor," Intel, MediaTek and Qualcomm; "Run secure client-side
+      ML in the browser via WebGPU and WASM".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 0f0c478392a4334fbf0d69949f6137c011f1d8f0a9f0d3cd63e4c334325a507a
+    content_sha256: 05371dfcacfa1218c35783ab2baeebea8c09ec80416bc51e134640ca9bd171a1

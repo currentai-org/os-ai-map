@@ -82,30 +82,31 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: Model lifecycle management with a batching scheduler and gRPC/HTTP inference endpoints; extensible beyond
-    TensorFlow models.
+  basis_detail: 'serving reach on the engine reading, on the rule for servers whose models answer in one
+    pass, where a KV cache bounds nothing and 4 needs batching plus splitting across devices: a scheduler
+    that groups requests into batches on the GPU, serving several models and versions over gRPC and HTTP,
+    with no splitting of a model across devices; two below vllm'
+  value: Production model server with gRPC and HTTP endpoints; a scheduler that groups individual inference
+    requests into batches for joint execution on GPU, with latency controls; several models or versions
+    served at once; TensorFlow models natively.
   relative_to: vllm
   relation: two_below
   confidence: medium
-  note: TensorFlow Serving sits two tiers below vLLM. It is a general model server built before the LLM-specific
-    serving techniques vLLM is judged on, paged attention, continuous batching, tensor parallelism, and
-    it documents none of them.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README feature list: PagedAttention, continuous batching, chunked prefill and prefix
-        caching, "Tensor, pipeline, data, expert, and context parallelism for distributed inference", hardware
-        plugins across GPU and accelerator vendors, and "200+ model architectures".'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  note: TensorFlow Serving batches concurrent requests on the GPU and serves several models, or several
+    versions of one model, behind gRPC and HTTP endpoints. It runs each model on a single device, with no
+    way to split a model across GPUs, and has none of the generation features, such as continuous batching,
+    that language-model engines add, so it sits two tiers below vLLM, level with Text Embeddings Inference.
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/tensorflow/serving/master/README.md
-    shows: 'README, read for the engine''s feature set: Model lifecycle management with a batching scheduler and
-      gRPC/HTTP inference endpoints; extensible beyond TensorFlow models.'
-    accessed: '2026-10-07'
+    shows: '"Exposes both gRPC as well as HTTP inference endpoints"; "Can serve multiple models, or multiple
+      versions of the same model"; "Features a scheduler that groups individual inference requests into
+      batches".'
+    accessed: '2026-12-20'
     http_status: 200
     content_sha256: c212e03fbb4bcd723b8bfd0b87d8ec028794f42f0240e10fd5dd933f43657ee6
+  - url: https://raw.githubusercontent.com/tensorflow/serving/master/tensorflow_serving/batching/README.md
+    shows: The batching guide says "batching is necessary" to unlock the throughput of accelerators.
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 848eaf92688ad4d99802fe37bd7e923024e28ed7e2dfc7309d18486a161c0a51

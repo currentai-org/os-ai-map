@@ -70,30 +70,25 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: General neural network inference across mobile, embedded and desktop targets, with a model conversion toolchain;
-    not an LLM serving engine.
+  basis_detail: 'serving reach on the on-device reading: PyTorch, ONNX and Caffe models converted for mobile,
+    embedded and desktop targets, on CPU and Vulkan GPU, with no NPU backends; two below vllm'
+  value: Neural network inference for mobile, embedded and desktop with no third-party runtime dependencies;
+    CPU and Vulkan GPU backends; pnnx conversion from PyTorch, ONNX and Caffe; builds for Raspberry Pi,
+    Android, NVIDIA Jetson, iOS, WebAssembly and RISC-V and LoongArch boards; language and generation workloads
+    through community projects where operators are supported.
   relative_to: vllm
   relation: two_below
   confidence: medium
   note: ncnn sits two tiers below vLLM. Its platform reach is wide, but vLLM is judged on LLM-serving features,
     batching, paged attention, parallelism and an OpenAI-compatible surface, none of which ncnn provides,
     which keeps it with the other narrow-purpose runtimes rather than with ONNX Runtime one tier up.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README feature list: PagedAttention, continuous batching, chunked prefill and prefix
-        caching, "Tensor, pipeline, data, expert, and context parallelism for distributed inference", hardware
-        plugins across GPU and accelerator vendors, and "200+ model architectures".'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/Tencent/ncnn/master/README.md
-    shows: 'README, read for the engine''s feature set: General neural network inference across mobile, embedded
-      and desktop targets, with a model conversion toolchain; not an LLM serving engine.'
-    accessed: '2026-10-07'
+    shows: '"It has no third-party runtime dependencies, runs across CPU and Vulkan GPU backends, and provides
+      tools such as pnnx for converting PyTorch, ONNX and Caffe models to ncnn."; "Audio, generation, and
+      language workloads are represented by community projects and examples where the model operators are
+      supported."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: c2c82d74af40c50b29e59e6ef8102a34b0bfd5776100feda76797b3328c1f20f
+    content_sha256: 87b25f4da3a33a27d14234a6747c3bf584a04b27a644c7caee5f26b85a7fc01a

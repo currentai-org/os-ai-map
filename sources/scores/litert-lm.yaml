@@ -68,32 +68,25 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: Cross-platform on-device orchestration of language models over the LiteRT runtime, with GPU and
-    NPU acceleration, vision and audio input and function calling, distributed as a CLI and Python, Kotlin
-    and C++ APIs.
+  basis_detail: 'serving reach on the on-device reading: Gemma, Llama, Phi-4, Qwen and other models packaged
+    as .litertlm files across Android, iOS, web, desktop and IoT, with GPU and NPU acceleration, but no
+    NPU delegation across more than one vendor documented; two below vllm'
+  value: Language-model runtime for Gemma, Llama, Phi-4, Qwen and more in the .litertlm format; Android,
+    iOS, web, desktop and IoT; GPU and NPU acceleration, with one package running across Metal, NVIDIA TensorRT-RTX
+    and WebGPU; int8 KV cache on GPU for Gemma 4 26B.
   relative_to: vllm
   relation: two_below
   confidence: medium
   note: LiteRT-LM sits two tiers below vLLM. It runs models on edge hardware rather than serving them from
     a datacenter, so it carries none of the batching, parallelism or multi-tenant serving that the higher-rated
     engines are built around.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README feature list: PagedAttention, continuous batching, chunked prefill and prefix
-        caching, "Tensor, pipeline, data, expert, and context parallelism for distributed inference", hardware
-        plugins across GPU and accelerator vendors, and "200+ model architectures".'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/google-ai-edge/LiteRT-LM/main/README.md
-    shows: 'README "Key Features": Android, iOS, Web, Desktop and IoT support, GPU and NPU acceleration,
-      vision and audio input and function calling; a litert-lm CLI, with Python, Kotlin and C++ listed as
-      stable language APIs.'
-    accessed: '2026-10-07'
+    shows: '"**Cross-Platform Support**: Android, iOS, Web, Desktop, and IoT", "**Hardware Acceleration**:
+      Peak performance via GPU and NPU accelerators.", "**Broad Model Support**: Gemma, Llama, Phi-4, Qwen,
+      and more." and a package run "across Metal, NVIDIA TensorRT-RTX, and WebGPU from a single `.litertlm`
+      package".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 63013b12cbebdb303139b0f54828c054e07814e7d125f97e216f619d3b10bc69
+    content_sha256: 919639e2b020eac35d2912105222ed84c8beaf26c24df0c4a960113a369a4dd8

@@ -72,35 +72,33 @@ adoption:
     http_status: 200
     content_sha256: 914610c4167442d24a085857067b22f274663c756efed19372de7b80e62800fb
 capability:
-  score: 3
+  score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: 'LM generation and serving on Apple silicon: generation/chat/server CLI, prompt caching, rotating
-    KV cache, configurable prefill, quantized conversion to the Hub, distributed inference and fine-tuning
-    via mx.distributed; single hardware family rather than multi-accelerator.'
+  basis_detail: 'serving reach on the engine reading: a server that batches requests unless a quantized
+    KV cache is set, prompt caching with cached prefixes reused, and distributed inference over mx.distributed;
+    Apple silicon only and no multi-node serving beyond that split, which keeps it one below vllm'
+  value: Generation, chat and an HTTP server similar to OpenAI's chat API, batching requests unless a quantized
+    KV cache is configured; prompt caching that reuses a cached prefix and a rotating KV cache; distributed
+    inference and fine-tuning with mx.distributed; quantized conversion to the Hugging Face Hub; Apple silicon;
+    the server is documented as not recommended for production.
   relative_to: vllm
-  relation: two_below
+  relation: one_below
   confidence: medium
-  note: 'MLX LM sits two tiers below vLLM, level with Uzu, llamafile and the other single-target local engines:
-    it serves one hardware family and carries none of the datacenter parallelism or disaggregation that
-    the higher tiers are built around. Within the Apple-silicon niche it is the reference LM runtime, a
-    distinction the adoption axis credits rather than this one.'
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README: "Support for NVIDIA GPUs, AMD GPUs, Intel GPUs, and x86/ARM/PowerPC CPUs" plus
-        accelerator plugins and multi-form parallelism. MLX LM runs on Apple silicon alone, with mx.distributed
-        for multi-machine use, so it stays two steps behind on hardware reach and serving scale.'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  note: MLX LM, Apple's own runtime for language models on its chips, batches requests in its server, reuses
+    cached prompt prefixes and splits a model across machines with MLX's distributed layer, the same limits
+    MLX-VLM covers. It runs on Apple hardware only, its server is marked not for production, and it has
+    no multi-machine serving beyond that split, so it sits one tier below vLLM.
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/ml-explore/mlx-lm/main/README.md
-    shows: 'README feature list: HF Hub integration, quantization and upload, LoRA and full fine-tuning,
-      distributed inference and fine-tuning with mx.distributed, prompt caching, rotating fixed-size KV
-      cache, prefill step size, mlx_lm.server.'
-    accessed: '2026-10-07'
+    shows: 'README: "Prompt caching", "The cached prompt is treated as a prefix to the supplied prompt.",
+      and "Distributed inference and fine-tuning with `mx.distributed`".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: fc4dc67d70ca364ef8c2f94e84d170072d3c5f4fdfd2aa7a7be7a38a6b3d0008
+    content_sha256: a47f483fad7e939de41f77c5816c1be25c11a3b23b8119c96a15483b84cc851e
+  - url: https://raw.githubusercontent.com/ml-explore/mlx-lm/main/mlx_lm/SERVER.md
+    shows: '"A quantized KV cache does not support batching." The server processes requests one at a time
+      only when `--kv-bits` is set; "The MLX LM server is not recommended for production".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: e83776fcc04e2e759a171d2b346305b1c9ec91f8f7200f71cae5bd5ee7d098fd

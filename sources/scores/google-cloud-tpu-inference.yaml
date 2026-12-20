@@ -56,21 +56,46 @@ adoption:
     content_sha256: 5df3075b750f293dca8990091cd75c18860149e47c42b17343ab775ac15da778
 capability:
   score: 4
-  basis: benchmark
-  value: 'JetStream+Pathways: 1703 tok/s on Llama 3.1 405B on Trillium (multi-host), ~3x inference/$ vs
-    TPU v5e; multi-host disaggregated serving'
+  basis: feature_matrix
+  value: tpu-inference serving under vLLM with chunked prefill, Ragged Paged Attention, prefix caching and
+    KV cache offload; pipeline and data parallelism single- and multi-host, tensor and expert parallelism
+    single-host; DCN-based prefill/decode disaggregation; JetStream with Pathways for multi-host and disaggregated
+    serving, now being archived in favor of tpu-inference; TPU v5e, v6e and v7x. Google reports 1,703 tokens
+    per second on Llama 3.1 405B on Trillium.
+  relative_to: vllm
+  relation: one_below
   confidence: medium
-  note: 'High-throughput multi-host TPU inference: Google reports 1,703 tokens per second on Llama 3.1 405B
-    running on Trillium, and roughly 3x the inference per dollar of TPU v5e, with multi-host disaggregated
-    serving. Strong, but TPU-locked, and the figures are Google''s own rather than an independent MLPerf
-    submission for the runtime itself.'
-  basis_detail: vendor-reported multi-host TPU inference throughput and cost figures for the Pathways/JetStream
-    stack
-  last_verified: '2026-09-29'
+  note: Google's TPU inference stack serves large models across many TPU hosts, with a paged and offloadable
+    prompt cache and prefill and decode on separate machines, now through a vLLM hardware plugin as JetStream
+    is retired. It runs only on Google's TPUs, where vLLM and SGLang span several vendors, so it sits one
+    tier below them, level with AWS Neuron.
+  basis_detail: 'serving reach on the engine reading, read on what Google''s stack itself supplies: the
+    JAX lowering, Ragged Paged Attention kernels, prefix caching and KV offload, TPU parallelism with multi-host
+    Pathways distribution, and DCN-based prefill/decode disaggregation, plus JetStream''s own serving engine
+    while it remains. vLLM''s scheduler is upstream and counts here only because the plugin implements the
+    batched paged-attention execution it drives on TPU; TPUs only, which keeps it one below vllm. Google''s
+    405B throughput figure is an absolute vendor measurement with no threshold here, recorded in the value'
+  last_verified: '2026-12-20'
   sources:
   - url: https://cloud.google.com/blog/products/compute/ai-hypercomputer-inference-updates-for-google-cloud-tpu-and-gpu
-    shows: The post reports that "With multi-host inference, JetStream achieves 1703 token/s on Llama 3.1
-      405B on Trillium. This translates to three times more inference per dollar compared to TPU v5e."
-    accessed: '2026-09-29'
+    shows: '"Multi-host inference using Pathways distributes the model across multiple accelerators hosts
+      when serving."; "Google''s Pathways runtime is now integrated into JetStream, enabling multi-host
+      inference and disaggregated serving".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 5df3075b750f293dca8990091cd75c18860149e47c42b17343ab775ac15da778
+    content_sha256: 709bbd610c4b9e410824432f10b96efd1a371fef8f1a572681118a022fa4770a
+  - url: https://raw.githubusercontent.com/vllm-project/tpu-inference/main/README.md
+    shows: The plugin is "an expressive and powerful new hardware plugin unifying JAX and PyTorch under
+      a single lowering path within the vLLM project"; its feature table marks "Chunked Prefill", "Prefix
+      Caching", "KV Cache Offload" and "DCN-based P/D disaggregation" as passing, its kernel table lists
+      Ragged Paged Attention V3, and its parallelism table covers single- and multi-host modes on TPU v7x,
+      v5e and v6e.
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: b357efccc2c088d39f907fc9b16acc7b54ac64726095a8fd876267ef9910670c
+  - url: https://raw.githubusercontent.com/AI-Hypercomputer/JetStream/main/README.md
+    shows: '"JetStream is a throughput and memory optimized engine for LLM inference on XLA devices, starting
+      with TPUs", and "we will be archiving Jetstream on February 1st 2026".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 2986c0df5f465065e10a67a5f2fc00dcd5b656155ee4e2b54ea742dfb2d1d86f
