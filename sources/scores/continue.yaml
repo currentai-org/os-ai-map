@@ -21,49 +21,55 @@ openness:
       hub:
         value: continue.dev
         detail: hosted config/model hub adjacent, core OSS
-  note: Apache-2.0, full source public for the IDE extensions and CLI; no feature-gated core in the editor
-    itself (a hosted Hub exists alongside but the assistant is OSS). Continue has since been acquired by
-    Cursor; the vendor states the open-source codebase remains freely available, and no pricing page is
-    linked any more.
+  note: Continue's IDE extensions and CLI are Apache-2.0 with the full source public, and no feature of
+    the editor assistant is held back; a hosted Hub exists alongside it. Cursor has acquired Continue, and
+    its site says the open-source codebase remains freely available and links no pricing page.
   raw: license:Apache-2.0(OSI);source:public(github.com/continuedev/continue);clients:VSCode+JetBrains+CLI;hub:continue.dev(hosted
     config/model hub adjacent, core OSS);core-gated:ungated(Apache-2.0 across the whole monorepo, no ee/
     or enterprise directory; the enterprise license key is itself published Apache-2.0 code carrying only
     customerId/expiresAt/apiUrl and unlocks no client feature)
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-19'
   sources:
   - url: https://github.com/continuedev/continue
-    shows: Apache-2.0; public source; AI code assistant (chat/edit/autocomplete + agent)
-    accessed: '2026-08-13'
+    shows: The repository page lists an "Apache-2.0 license" and describes the project as an "open-source
+      coding agent".
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: c5e978602c04d12d338af0b23836088605b6c317ef4f2808544c1d6d5582c615
+    content_sha256: 5a2fbbe1fdfef143505775017cd65a717083fe804689f1d51d263f7e9983e500
     establishes:
     - license
     - source
   - url: https://marketplace.visualstudio.com/items?itemName=Continue.continue
     shows: The listing is titled "Continue - open-source AI code agent", its License section reads "Apache
       2.0 © 2023-2025 Continue Dev, Inc.", and the page metadata carries "GitHubLink":"https://github.com/continuedev/continue.git".
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: df95f782ebaa564ad7e4360f6e2945eb92ede77fd8b9b8cda12eb90ea6353abb
+    content_sha256: a1c1e79d0dec1a9c9f7b9fd42ae83c150bbafd0242f559074b13311db1ba7a83
     establishes:
     - license
     - source
-  - url: https://api.github.com/repos/continuedev/continue/contents/
-    shows: Repository root listing. The tree is actions, binary, core, docs, eval, extensions, gui, manual-testing-sandbox,
-      media, packages, scripts, skills, sync - there is no `ee/`, no `enterprise/`, and no second license.
-      `extensions/` holds cli, intellij and vscode; `packages/` holds config-types, config-yaml, continue-sdk,
-      fetch, llm-info, openai-adapters and terminal-security. The repo license endpoint returns Apache-2.0.
-    accessed: '2026-08-13'
+  - url: https://api.github.com/repos/continuedev/continue/contents
+    shows: Repository root listing. The tree is actions, binary, core, docs, eval, extensions, gui, "manual-testing-sandbox",
+      media, packages, scripts, skills and sync, with one LICENSE file - there is no ee/, no enterprise/,
+      and no second license.
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: b8185dd293a250979c3f36c1d0a8db7d453c53b59fde4c3e85290e3c2a6b00c2
     establishes:
     - core-gated
     - source
+  - url: https://api.github.com/repos/continuedev/continue/license
+    shows: The repository license endpoint returns "Apache-2.0".
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: 8d560f71e8bc414532d62565a015a4d13cf43abf38f592aefce41ea1646e0747
+    establishes:
+    - license
   - url: https://www.continue.dev/
     shows: 'The vendor site says "Continue was acquired by" Cursor and that "our open-source codebase remains
-      freely available as a foundation for others". Searched the body for pricing, self-host and on-prem
-      links: none.'
-    accessed: '2026-09-29'
+      freely available as a foundation for others". Searched the body for pricing, self-host, on-prem and
+      enterprise: none.'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: e6976b8790d347de0255b6aa09ac5c81a097cd3cd903c2e91d12fe71b2f507d4
     establishes:
@@ -73,14 +79,14 @@ openness:
       a signed payload whose `LicenseKeyData` declares only `customerId`, `createdAt` and `expiresAt`, with
       `apiUrl` in the unsigned data, and the key is read from MDM locations such as "/Library/Managed Preferences/dev.continue.app.plist"
       and "HKLM\\Software\\Continue\\MDM".'
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 10d3ad9d53fcfabe9a36a64bfc60dea7410644df6bf1157715ee4c70f3b64f18
     establishes:
     - core-gated
   - url: https://cdn.jsdelivr.net/gh/continuedev/continue@main/LICENSE
     shows: The root LICENSE file is the "Apache License" "Version 2.0, January 2004" text.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: b14a17598cb08c4c7c82c070731126304e0a75d001ed59fb9ea3955a0b561802
     establishes:
@@ -111,50 +117,60 @@ capability:
   value: 'model breadth: yes (model-agnostic, any provider/local); chat: yes; inline edit: yes; autocomplete/tab:
     yes; agent mode: yes; RAG over codebase: yes; multimodal: partial; multi-IDE: VSCode+JetBrains+CLI'
   confidence: medium
-  note: Leading open source in-IDE AI assistant; broad model-agnostic coverage with chat/edit/autocomplete/agent
-    and codebase RAG. Strong feature breadth for an open editor assistant, just below the polished closed
-    frontier (Copilot/Cursor).
-  last_verified: '2026-09-29'
+  note: Continue's final release covers chat, inline edit, autocomplete and agent modes in VS Code and JetBrains,
+    plus a command-line agent, against any model the user configures, with retrieval over the codebase.
+    Its repository is no longer actively maintained, so these features stay as they were at that final release.
+  last_verified: '2026-12-20'
   sources:
-  - url: https://marketplace.visualstudio.com/items?itemName=Continue.continue
-    shows: The listing header describes "The leading open-source AI code agent" and the Features section
-      shows VS Code "Agent", "Chat", "Edit" and "Autocomplete" entries; the page metadata carries "GitHubLink":"https://github.com/continuedev/continue.git".
-    accessed: '2026-09-29'
+  - url: https://cdn.jsdelivr.net/gh/continuedev/continue@main/README.md
+    shows: The README says "The `continuedev/continue` repository is no longer actively maintained and is
+      read-only for all users" and, under "Final 2.0.0 Release", that the team "did a final 2.0.0 release
+      of the VS Code extension, CLI, and JetBrains plugin", which included "removing anonymous telemetry,
+      pulling out authentication, squashing bugs".
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: df95f782ebaa564ad7e4360f6e2945eb92ede77fd8b9b8cda12eb90ea6353abb
+    content_sha256: 054b77f9573011fa4ebf89d960300aabd1ebecc37d8f6f261341ba7d27d885e7
+  - url: https://api.github.com/repos/continuedev/continue/releases?per_page=10
+    shows: The final releases are "v2.0.0-vscode" and "v2.1.0-vscode"; the preceding stable notes say the
+      final release "removes the CLI-install banner and Generate Rule feature, switches onboarding and the
+      new-config template to explicit model definitions (no Hub slugs)".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 9a6e1a690742aceed9575ed77e187703bae0cb352b77b89cc896575114e00804
+  - url: https://marketplace.visualstudio.com/items?itemName=Continue.continue
+    shows: The listing is still installable and its Features section shows "VS Code Agent", "VS Code Chat"
+      and the other modes of the released extension.
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: a1c1e79d0dec1a9c9f7b9fd42ae83c150bbafd0242f559074b13311db1ba7a83
   - url: https://docs.continue.dev/
     shows: The docs home page is titled "Open source AI code assistant for VS Code and JetBrains" with Features
       entries for Agent, Chat, Autocomplete and Edit.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 611cfd9ba56b85e18c1e44657d46e319fb716864ef0bdb93fe1e462cb8025a31
   - url: https://docs.continue.dev/customize/model-providers/overview
     shows: The provider overview says "Continue supports a wide range of AI model providers to power different
       features like chat, code editing, autocompletion, and embeddings." and lists Anthropic, OpenAI, Ollama,
       Google Gemini, LM Studio and llama.cpp.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 861d83a12544e2bfb99d08763b9ba8d6bd509a989e7aeea8e768229a12a9fded
   - url: https://docs.continue.dev/ide-extensions/autocomplete/how-it-works
     shows: The autocomplete page says "Continue uses a number of retrieval methods to find relevant snippets
       from your codebase to include in the prompt." under a "Context Retrieval from Your Codebase" heading.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 3455f641c5452e9e814a49281a96fde2ac2dcbdeb73c3a962a2fbad14da637c7
   - url: https://docs.continue.dev/ide-extensions/agent/how-it-works
     shows: The agent page lists built-in tools including "All other write/execute tools for modifying the
       codebase".
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: f2c245c256581c4f9fb67e62291852f9daf804bcc0522c9117848989fdde1231
   - url: https://docs.continue.dev/faqs
     shows: The FAQ has an "Images Not Uploading" entry that says "Ensure your model actually supports vision"
       and an "Indexing issues" entry about rebuilding the codebase index.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 2edae7f8dabf44e5d0982564694af6d17df03a5fa8f814f7bfef8ffa8871891c
-  - url: https://github.com/continuedev/continue
-    shows: model-agnostic AI code assistant feature set
-    accessed: '2026-08-13'
-    http_status: 200
-    content_sha256: c5e978602c04d12d338af0b23836088605b6c317ef4f2808544c1d6d5582c615

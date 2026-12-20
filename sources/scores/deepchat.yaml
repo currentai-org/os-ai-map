@@ -11,32 +11,30 @@ openness:
       detail: ThinkInAIXYZ/deepchat
     core-gated:
       value: ungated
-      detail: no enterprise or ee path in the repository root and no paid tier described in the README; the README
-        carries a sponsorship section rather than a pricing one
+      detail: no paid tier, pricing or separate enterprise edition described in the README; its enterprise
+        lines describe commercial use under Apache-2.0
   confidence: high
   note: Apache-2.0, an OSI license with no appended terms, covers DeepChat's full public source. The repository
-    and README describe no enterprise or paid tier, only a sponsorship section.
-  last_verified: '2026-10-07'
-  raw: license:Apache-2.0(OSI);source:public(ThinkInAIXYZ/deepchat);core-gated:ungated(no enterprise or ee path
-    in the repository root and no paid tier described in the README; the README carries a sponsorship section rather
-    than a pricing one)
+    and README describe no enterprise or paid tier.
+  last_verified: '2026-12-19'
+  raw: license:Apache-2.0(OSI);source:public(ThinkInAIXYZ/deepchat);core-gated:ungated(no paid tier, pricing
+    or separate enterprise edition described in the README; its enterprise lines describe commercial use
+    under Apache-2.0)
   sources:
   - url: https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/LICENSE
-    shows: 'LICENSE body, read in full: the stock Apache License 2.0 text, byte-identical to the canonical template
-      through END OF TERMS AND CONDITIONS and followed only by the standard appendix. No appended condition.'
-    accessed: '2026-10-07'
+    shows: 'LICENSE body: the stock Apache License 2.0 text, headed "Apache License" and running through
+      "END OF TERMS AND CONDITIONS", followed only by the standard appendix. No appended condition.'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 41a834a2284d75aac7cbc210961c2d74f939957508f6b2dc259378a1ba03d5bb
     establishes:
     - license
   - url: https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/README.md
-    shows: 'README, read for the distribution and gating question: "DeepChat is an open-source, local-first
-      AI agent desktop client", built from this repository with "pnpm install", and its "Sponsor" section
-      thanks third-party sponsors rather than describing a paid tier. No enterprise, pricing or licence-gated
-      build appears.'
-    accessed: '2026-10-07'
+    shows: README describes "an open-source, local-first AI agent desktop client", built from this repository
+      with "pnpm install". It describes no paid tier, enterprise build or license-gated edition.
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 202d0d5a2c1c99b6d17edd55968fceab3ed1d0e9e92d7914e2daa8f0a16466a6
+    content_sha256: 5850ab0d8322fcab85e0e25357c597f8ccc947f761bf9e611269993a048ce127
     establishes:
     - source
     - core-gated
@@ -69,39 +67,34 @@ capability:
     a skills system, remote control of a running instance, tape-and-trace inspection of runs, and any OpenAI- or
     Gemini-compatible provider plus local models through Ollama.'
   confidence: medium
-  note: 'Adds an agent surface beyond a plain desktop chat client: MCP tools, the Agent Client Protocol,
-    a skills system and run tracing, the same extensible-platform behavior that places AnythingLLM and Open
-    WebUI here, above the plain chat-client shape Jan represents. It stays a step below LibreChat, which
-    carries multi-user authentication and a wider native provider matrix.'
+  note: DeepChat adds an agent surface to a desktop chat client, with MCP tools, the Agent Client Protocol,
+    a skills system and run tracing, which puts it level with AnythingLLM and Open WebUI and ahead of a
+    plain chat client such as Jan. It stays a step below LibreChat, which adds multi-user authentication
+    and native support for more providers.
   relative_to: anythingllm
   relation: at
   comparison:
-    last_attested: '2026-10-07'
+    last_attested: '2026-12-19'
     sources:
     - url: https://github.com/Mintplex-Labs/anything-llm
-      shows: The feature list still records custom AI agents and a no-code agent builder with in-workspace
-        web browsing, scheduled cron tasks, multi-modal support and multi-user instance support and permissioning,
-        over a supported-provider section listing around forty LLM providers and eight vector databases. The
-        agent and tool surface is what this comparison turns on, and it is the surface this product's MCP
-        tools, Agent Client Protocol and skills system match.
-      accessed: '2026-08-31'
+      shows: The AnythingLLM repository page describes "built-in agents, multi-user support, vector databases,
+        and document pipelines".
+      accessed: '2026-12-19'
       http_status: 200
-      content_sha256: dc714d7518633ad9df0a862b110d093eca5ded72b37bef73ef97c537d168aeba
+      content_sha256: aa81f83a855a584d06d9ac27cecb9c4320bcb3850e1a53b6deaa4c28d9bb24a2
     - url: https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/master/README.md
-      shows: The AnythingLLM README still lists a "No-code AI Agent builder", "MCP-compatibility", "Agents
-        inside your workspace (browse the web, etc)" and "Multi-user instance support and permissioning".
-        DeepChat matches that agent surface with MCP tools, the Agent Client Protocol, skills and run tracing,
-        but as a single-user desktop client it adds nothing above it, which keeps the two level.
-      accessed: '2026-10-07'
+      shows: The AnythingLLM README lists a "No-code AI Agent builder", "MCP-compatibility", "Agents inside
+        your workspace (browse the web, etc.)", "Scheduled Tasks" and "Multi-user instance support and permissioning".
+      accessed: '2026-12-19'
       http_status: 200
-      content_sha256: 1ddced19c04258cdf3cf932a48f5cb3f39769624a5ea9d835b6bac5f2f35e5d0
-  last_verified: '2026-10-07'
+      content_sha256: 3e7b9c9e95860d01d46116c2aec1d18b8067f91777547f279b80d912ff3cec04
+  last_verified: '2026-12-19'
   sources:
   - url: https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/README.md
     shows: README describes "an open-source, local-first AI agent desktop client" with "support for MCP,
       Skills, ACP, and remote control integrations for messaging apps", sections for "Tape & Trace", "Skills
       Support" and "ACP Integration (Agent Client Protocol)", and compatibility with any provider "in OpenAI/Gemini/Anthropic
       API format" plus local Ollama models.
-    accessed: '2026-10-07'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 202d0d5a2c1c99b6d17edd55968fceab3ed1d0e9e92d7914e2daa8f0a16466a6
+    content_sha256: 5850ab0d8322fcab85e0e25357c597f8ccc947f761bf9e611269993a048ce127

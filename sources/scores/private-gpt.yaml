@@ -18,30 +18,27 @@ openness:
   note: Apache-2.0, an OSI license with no appended terms, covers PrivateGPT's full public source. Zylon,
     the maintainer's commercial platform, is a separate end-to-end product built on top rather than a gated
     build of this code, and the repository names no enterprise or paid tier of PrivateGPT itself.
-  last_verified: '2026-10-06'
+  last_verified: '2026-12-19'
   raw: license:Apache-2.0(OSI);source:public(zylon-ai/private-gpt);core-gated:ungated(no enterprise or ee path in
     the repository root and no paid tier of this code described in the README; Zylon, the maintainer's commercial
     platform, is a separate end-to-end product built on top rather than a gated build of this one)
   sources:
   - url: https://raw.githubusercontent.com/zylon-ai/private-gpt/main/LICENSE
-    shows: 'LICENSE body, read in full: the stock Apache License 2.0 text at 11,357 bytes, byte-identical to the
-      canonical template through END OF TERMS AND CONDITIONS and followed only by the standard appendix. No appended
-      condition.'
-    accessed: '2026-10-06'
+    shows: LICENSE body is the stock "Apache License" "Version 2.0, January 2004" text at 11,357 bytes,
+      with no appended condition.
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
     establishes:
     - license
   - url: https://raw.githubusercontent.com/zylon-ai/private-gpt/main/README.md
-    shows: README, read for the distribution and gating question. The 'What PrivateGPT gives you' section lists
-      the messages API, ingestion, agentic RAG, built-in and custom tools, MCP connectors, database and CSV access
-      and embeddings, all shipped from this repository. The 'PrivateGPT vs Zylon' section states that PrivateGPT
-      is the open-source application API layer and that Zylon is a separate end-to-end platform built on top of
-      it, adding a Triton and vLLM inference server, Kubernetes packaging and support - a product sold alongside
-      rather than a licence-gated build of this code.
-    accessed: '2026-10-06'
+    shows: 'README: "PrivateGPT is the open-source API layer that turns local models into production AI
+      applications." Zylon, a separate platform built on top, is "the end-to-end AI Infrastructure" and
+      adds an "Integrated inference server based on NVIDIA Triton + vLLM", "Kubernetes self-contained deployment"
+      and a "Workspace application for non-technical end users".'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 3b4ae5d4ee0793b3aa65b1a292cb1409bcaf6d12f7739d38f81937135f8dab07
+    content_sha256: e3ba50701796d302ce29695b797391cb8646ef589e6e26d26d6149fff5ce01a8
     establishes:
     - source
     - core-gated
@@ -71,44 +68,41 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  value: 'API-layer breadth rather than a chat surface: streaming messages API with token counting, file and artifact
-    ingestion, retrieval with citations and agentic RAG, built-in tools mirroring the Claude API (web search, web
-    fetch, code execution), custom tools and MCP connectors, structured access to databases and CSVs, embeddings
-    and orchestration. Works against any OpenAI-compatible server. Ships no UI of its own.'
+  value: 'API-layer breadth with a demo interface: streaming messages API with token counting, file and
+    artifact ingestion, retrieval with citations and agentic RAG, built-in tools mirroring the Claude API
+    (web search, web fetch, code execution), custom tools and MCP connectors, structured access to databases
+    and CSVs, embeddings and orchestration. Works against any OpenAI-compatible server. Ships a built-in
+    workbench UI described as a demonstrator, not the core product.'
   confidence: medium
-  note: PrivateGPT sits on the gateway side of this category rather than the chat side, with a retrieval,
-    tool and connector surface at the same level as AnythingLLM and Open WebUI. It stops short of the top
-    because it ships no interface of its own, unlike LibreChat, which pairs multi-provider chat, multi-user
-    authentication and agents together.
+  note: PrivateGPT sits on the gateway side of this category, with a retrieval, tool and connector surface
+    at the same level as AnythingLLM and Open WebUI. Its built-in workbench is a demonstrator rather than
+    a full chat product, which is why it stops short of LibreChat, whose multi-provider chat, multi-user
+    authentication and agents are the finished product.
   relative_to: anythingllm
   relation: at
   comparison:
-    last_attested: '2026-10-07'
+    last_attested: '2026-12-19'
     sources:
     - url: https://github.com/Mintplex-Labs/anything-llm
-      shows: The feature list still records multi-modal support, multi-user instance support and permissioning,
-        a no-code AI agent builder with in-workspace web browsing, scheduled cron tasks on a schedule, and drag-and-drop
-        document ingestion with source citations, over a supported-provider section listing around forty LLM providers
-        and eight vector databases. That retrieval, tool and connector surface is the same order as this product's,
-        which is what holds the two level.
-      accessed: '2026-08-31'
+      shows: Repository page shows the "MIT license" and topics "rag" and "vector-database".
+      accessed: '2026-12-19'
       http_status: 200
-      content_sha256: dc714d7518633ad9df0a862b110d093eca5ded72b37bef73ef97c537d168aeba
+      content_sha256: aa81f83a855a584d06d9ac27cecb9c4320bcb3850e1a53b6deaa4c28d9bb24a2
     - url: https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/master/README.md
-      shows: The AnythingLLM README still lists an "Intuitive chat UI with drag-and-drop uploads and source
-        citations.", a "Full Developer API for custom integrations!" and "MCP-compatibility" over close to
-        forty LLM providers. PrivateGPT reaches the same retrieval-with-citations, tool and connector depth
-        through an API instead of a chat interface, which keeps the two level.
-      accessed: '2026-10-07'
+      shows: AnythingLLM README lists "No-code AI Agent builder", "MCP-compatibility", "Multi-user instance
+        support and permissioning", "Agents inside your workspace (browse the web, etc.)" and "Multi-modal
+        support (both closed and open-source LLMs!)".
+      accessed: '2026-12-19'
       http_status: 200
-      content_sha256: 1ddced19c04258cdf3cf932a48f5cb3f39769624a5ea9d835b6bac5f2f35e5d0
-  last_verified: '2026-10-07'
+      content_sha256: 3e7b9c9e95860d01d46116c2aec1d18b8067f91777547f279b80d912ff3cec04
+  last_verified: '2026-12-19'
   sources:
   - url: https://raw.githubusercontent.com/zylon-ai/private-gpt/main/README.md
-    shows: The 'What PrivateGPT gives you' section lists a standard messages API with streaming, async and token
-      counting, file and artifact ingestion, retrieval with citations and agentic RAG, built-in tools mirroring
-      the Claude API, custom tools and MCP connectors, structured access to databases and CSVs, and embeddings and
-      orchestration.
-    accessed: '2026-10-07'
+    shows: 'README: "Standard messages API (streaming, async, token counting)", "File and artifact ingestion",
+      "Retrieval with citations and agentic RAG", "Built-in tools mirroring the Claude API (web search,
+      web fetch, code execution)", "Custom tools and MCP connectors", "Structured access to databases and
+      CSVs", and "Embeddings and orchestration"; also "PrivateGPT ships a built-in workbench UI for testing
+      and demos" and "This UI is a demonstrator, not the core product."'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 3b4ae5d4ee0793b3aa65b1a292cb1409bcaf6d12f7739d38f81937135f8dab07
+    content_sha256: e3ba50701796d302ce29695b797391cb8646ef589e6e26d26d6149fff5ce01a8

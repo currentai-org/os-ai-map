@@ -18,30 +18,42 @@ openness:
       models:
         value: proprietary Doubao
         detail: closed
-  note: 'Doubao is a closed proprietary consumer assistant: no public source for the app, and the Doubao
-    models are not open-weight. The closed counterpart to the open chat interfaces in this category.'
+  note: Doubao is a proprietary hosted assistant from ByteDance, with no published source and no self-hosted
+    build, and the Doubao models are not open-weight. It is the closed counterpart to the open chat interfaces
+    in this category.
   raw: client:proprietary(closed consumer app);backend:hosted-SaaS on Volcano Engine;models:proprietary
     Doubao(closed);license:Proprietary;source:closed(hosted consumer service plus a compiled client download;
     no published source for the assistant)
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-19'
   sources:
   - url: https://en.wikipedia.org/wiki/Doubao
     shows: 'Wikipedia infobox for the Doubao entry lists the license as "Proprietary" and the lead describes
       it as "Artificial intelligence assistant developed by ByteDance". Searched the body for open source,
       self-host, source code and weights releases: none.'
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 00c023bcf9153990dacf878159ce6d24473187d0249dcef5d6ad477cf94893c6
+    content_sha256: c46aa8ab12d176531b52fbe01abe559d6c69f60f9c8e7ecb6eaf696fc7e64d79
+    establishes:
+    - license
+    - source
+  - url: https://www.doubao.com/legal/terms
+    shows: 'Doubao user agreement: "公司提供本软件服务时所依托的软件的著作权、专利权及其他知识产权均归公司、公司的关联方或相应的其他权利人所有", and it bars
+      users from trying "对本软件及相关服务进行反向工程、反向汇编、反向编译、翻译或者以其他方式尝试发现本软件的源代码、模型、算法和系统的源代码或底层组件". The terms grant
+      no license to the software; searched the body for 开源, 私有化 and open-source release terms: none beyond
+      a reminder to follow third-party open-source licenses.'
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: 4741956f094e94ca842e42059826a1da8559b7e3b448e62ea2bc7d7feb647aa6
     establishes:
     - license
     - source
   - url: https://www.doubao.com/download/desktop
-    shows: 'ByteDance''s Doubao download page, titled "下载豆包客户端 - 激发创造力，即刻提升工作学习效率", offers the compiled
+    shows: 'ByteDance''s Doubao download page, titled "下载豆包电脑版 - 激发创造力，即刻提升工作学习效率", offers the compiled
       client. Searched the body for 开源, 私有化, self-host, on-prem, open source, GitHub and license: none (the
       page is client-rendered, so this corroborates rather than proves the closed reading).'
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: a251e42b71c1e9d5104ceaad52122a735730ec7e986ec213b49c5b1fbcdaaaa0
+    content_sha256: 5cea3162df8f1d8fdc1c0f9609eb1a0eecdace02d50e91e1ffa8fd13ec3cb801
     establishes:
     - source
 adoption:
@@ -49,29 +61,29 @@ adoption:
   reach: '>10M users'
   signal_type: active_users
   confidence: medium
-  note: Doubao's adoption is read from QuestMobile's monthly-active-user count for the app, a mass-market
-    Chinese consumer assistant, and is distinct from the larger cumulative total-user figure sometimes quoted
-    for it. The count comes through press coverage of the QuestMobile report rather than the report itself,
-    which keeps confidence at medium.
-  last_verified: '2026-09-29'
+  note: Doubao's adoption is read from QuestMobile's monthly-active-user count for the app as of May 2026,
+    a mass-market Chinese consumer assistant, and is distinct from the larger cumulative total-user figure
+    sometimes quoted for it. The count comes through press coverage of the QuestMobile report rather than
+    the report itself, which keeps confidence at medium.
+  last_verified: '2026-12-19'
   sources:
   - url: https://finance.biggo.com/news/372811e2-28f1-49c7-9f53-fa56879cde3b
     shows: 'QuestMobile 2026 H1 report, as of May 2026: "Doubao had 382 million MAUs, maintaining a clear
       lead in absolute terms".'
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: e1257614636bdcdb556e9e5f9d9d4bd13fcf717ca638a0f672228cab3b72d5b8
+    content_sha256: 5849e33c07d63ded173ef3b2d5666876ec3836e2ef53241ebffe20f9452aaefd
   - url: https://en.wikipedia.org/wiki/Doubao
     shows: 'Wikipedia: "By May 2026, Doubao had 330 million users."'
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 00c023bcf9153990dacf878159ce6d24473187d0249dcef5d6ad477cf94893c6
+    content_sha256: c46aa8ab12d176531b52fbe01abe559d6c69f60f9c8e7ecb6eaf696fc7e64d79
   - url: https://pandaily.com/bytedance-s-doubao-introduces-paid-pro-tier-as-user-base-dip-jun2026
     shows: Third-party data put Doubao at "approximately 330 million" monthly active users in May 2026,
       a decline of "6.07 million monthly active users in May".
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 8d158178145c61263eccadff9fd759e608ebadbcffc2fbc2ac87bb2886b45042
+    content_sha256: d14d98799408e0a3b587599109e0acc5baf08a4aed4f030c9ac13a6cbed1a20e
 capability:
   score: 3
   basis: feature_matrix
@@ -79,20 +91,20 @@ capability:
     input, image and video generation); work-task mode with scheduled tasks; beta AI e-commerce/agent features;
     consumer single-user (no enterprise RAG / multi-provider hub); China-market focused'
   confidence: medium
-  note: A feature-rich consumer assistant with multimodal support and emerging agentic e-commerce features,
-    but narrow on the dimensions this category measures - a single provider, consumer-only. Not a category
-    frontier-definer on capability.
-  last_verified: '2026-09-29'
+  note: Doubao is a multimodal consumer assistant with a work-task mode that runs scheduled jobs, image
+    and video generation, and an e-commerce feature in limited testing. It works only with ByteDance's own
+    models and serves consumers only, which keeps it short of the multi-model frontier products.
+  last_verified: '2026-12-19'
   sources:
   - url: https://news.aibase.com/news/26405
     shows: Doubao "officially launched a gray-scale test of its AI e-commerce function in March 2026" with
       a "one-sentence shopping" experience.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 32510890009182c608476fef98a0827b0f308ddff1e880fbb5a00d71dc7b128e
+    content_sha256: 1d4e1e839e243529068b63484a87b3bf3434827224e59e0ed268ee546cc9fd47
   - url: https://apps.apple.com/cn/app/id6459478672
     shows: 'App Store listing for the Doubao app: "在工作任务模式下，可以开启智能化的自动办公体验，内置 Office 和专业技能，理解需求、自动执行，还支持定时任务，复杂工作一键托管。"
       and image and video generation from "基于 Seedance 模型轻松制作具有大片质感的视频".'
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: b58dc6fdf5ef00ffb151402407cd1f8b0802b9f4cbfe09347bb8a73803a2cd39
+    content_sha256: 112c695a2b3e7e36485af984d1816d1c8f55da9e660efe4267bf41b5b511b77a

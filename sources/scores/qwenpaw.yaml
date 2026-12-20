@@ -14,10 +14,9 @@ openness:
       detail: no enterprise or ee path in the repository root and no paid tier described in the README; the hosted
         AgentScope platform and ModelScope deployment options are free routes to run this same code
   confidence: high
-  note: QwenPaw ships under Apache-2.0, verified word for word against the canonical license text with no
-    term changed. No enterprise or ee path exists in the repository, and no paid tier is described in the
-    README; the hosted AgentScope platform and ModelScope options are free ways to run the same code rather
-    than a gated alternative.
+  note: QwenPaw ships under Apache-2.0 with no term of the license changed. No enterprise or ee path exists
+    in the repository, and no paid tier is described in the README; the hosted AgentScope platform and ModelScope
+    options are free ways to run the same code rather than a gated alternative.
   last_verified: '2026-12-11'
   raw: license:Apache-2.0(OSI);source:public(agentscope-ai/QwenPaw);core-gated:ungated(no enterprise or ee path
     in the repository root and no paid tier described in the README; the hosted AgentScope platform and ModelScope
@@ -77,43 +76,57 @@ capability:
   score: 4
   basis: feature_matrix
   value: 'Self-hosted assistant with breadth on the integration axis: multiple chat channels, MCP tool support,
-    a plugin system with a skill marketplace, persistent memory, a terminal UI and a desktop build, and seven documented
-    install or deployment routes including Docker and three hosted options. Assistant-and-agent platform rather
-    than a single chat window.'
+    a plugin system with a skill marketplace, persistent memory, a terminal UI and a desktop build, and
+    seven documented install or deployment routes including Docker and three hosted options. Assistant-and-agent
+    platform rather than a single chat window. Self-hosted multi-user QwenPaw Hub since 2.2.0: administrator-managed
+    accounts, open, invite or closed registration and a sandboxed runtime per member, documented as an early
+    release for trusted internal teams, with no single sign-on. About twenty preset cloud providers plus
+    llama.cpp, Ollama, LM Studio and custom endpoints.'
   confidence: medium
-  note: QwenPaw is an extensible platform with tools, plugins and memory rather than a front end over a
-    model endpoint, the same class as AnythingLLM and Open WebUI, above the plain front-end shape of Jan
-    and SillyTavern. It does not reach LibreChat, which adds multi-user authentication and a broader native
-    provider matrix.
+  note: QwenPaw is an extensible assistant platform with chat channels, MCP tools, a plugin marketplace
+    and layered memory, and its self-hosted Hub serves a team with administrator-managed accounts. That
+    puts it level with AnythingLLM but below LibreChat, which offers single sign-on through OAuth2, SAML
+    and LDAP, while the Hub is an early release meant only for trusted internal teams.
   relative_to: anythingllm
   relation: at
   comparison:
-    last_attested: '2026-10-07'
+    last_attested: '2026-12-20'
     sources:
-    - url: https://github.com/Mintplex-Labs/anything-llm
-      shows: The feature list still records a no-code AI agent builder with in-workspace web browsing, custom
-        AI agents, scheduled cron tasks, multi-modal support and multi-user instance support and permissioning,
-        over a supported-provider section listing around forty LLM providers and eight vector databases. It
-        remains an extensible platform with tools, memory and agents rather than a front end over a model
-        endpoint, which is the class shared between the two.
-      accessed: '2026-08-31'
-      http_status: 200
-      content_sha256: dc714d7518633ad9df0a862b110d093eca5ded72b37bef73ef97c537d168aeba
     - url: https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/master/README.md
-      shows: The AnythingLLM README still lists "Automatic & User Managed Memories", scheduled tasks that
-        "Run recurring tasks or prompts on a cron schedule with full agent capabilities", "MCP-compatibility"
-        and a "No-code AI Agent builder". QwenPaw covers the same platform ground with plugins, MCP tools
-        and layered memory, and adds chat-channel reach without AnythingLLM's multi-user permissioning, which
-        keeps the two level.
-      accessed: '2026-10-07'
+      shows: The AnythingLLM README lists "Multi-user instance support and permissioning", a "No-code AI
+        Agent builder", "Automatic & User Managed Memories" and "MCP-compatibility".
+      accessed: '2026-12-20'
       http_status: 200
-      content_sha256: 1ddced19c04258cdf3cf932a48f5cb3f39769624a5ea9d835b6bac5f2f35e5d0
-  last_verified: '2026-10-07'
+      content_sha256: 3e7b9c9e95860d01d46116c2aec1d18b8067f91777547f279b80d912ff3cec04
+    - url: https://anythingllm.com/
+      shows: The AnythingLLM homepage says "Self-host a multi-user deployment on your own servers, or just
+        use the desktop app."
+      accessed: '2026-12-20'
+      http_status: 200
+      content_sha256: e311d314e3b3345d28e62f15a600ca55a41898295c016b91f3d0c8d9154a5d97
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/agentscope-ai/QwenPaw/main/README.md
-    shows: README documents install routes from pip to Docker and hosted options, "Console, TUI, and desktop
-      app for direct access", "Plugin architecture with a marketplace. MCP integration for external tools.",
-      and a "Three-layer memory" with a self-evolving personal knowledge base.
-    accessed: '2026-10-07'
+    shows: 'README documents seven install routes from "Option 1: Pip Install" to "Option 7: Desktop Application
+      (Beta)" including Docker and hosted options, "Console, TUI, and desktop app for direct access", "Plugin
+      architecture with a marketplace. MCP integration for external tools.", a "Three-layer memory" with
+      a self-evolving personal knowledge base, and in its v2.2.0 entry a "Self-hosted multi-user QwenPaw
+      Hub".'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 88a4b3f7570bc59e3ed9d33a1a229495a47aff170da85715553e14e7e21538e9
+    content_sha256: f4c7deda798b3b59d7c82c6fc905982a0ed5333bdbc0e37d7391f853474e9e5e
+  - url: https://raw.githubusercontent.com/agentscope-ai/QwenPaw/main/website/public/docs/hub.en.md
+    shows: The Hub docs say "QwenPaw Hub lets a team use QwenPaw on a shared server", that administrators
+      "create and manage accounts", that registration runs in "`open`, `invite`, or `closed`" mode, and
+      warn "Hub 2.2.0 is an early release intended only for internal teams whose members trust one another.";
+      they describe no single sign-on.
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 8420c56374a86e4d3c3c9e592281b408602cd0c2b928b45cc2ced4bb7fc6b8f5
+  - url: https://raw.githubusercontent.com/agentscope-ai/QwenPaw/main/website/public/docs/models.en.md
+    shows: 'The models page says "QwenPaw supports various LLM providers": local "llama.cpp / Ollama / LM
+      Studio", cloud presets from "ModelScope" to "Kilo" including "OpenAI", "Anthropic" and "Google Gemini",
+      and "Custom Providers".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 6c99f09626bf02755640f4459a0c45b2402a16b1386ac3bcdeea9d59075481f1
