@@ -275,8 +275,8 @@ accounts** and is attributed to the product itself. It is read on the active-use
 recorded as `reported_traction` with a `banded_quantity` naming the total, a word `reach` rather
 than a number, and confidence no higher than `medium`. `physionet` (registered users) and `mathpix`
 (users) band this way. A total that counts **work done** (pages processed, queries served,
-documents converted) sets no level, and the record keeps its abstention with the figure in the
-note: `reducto`. This does not license weaker proxies such as catalog size or client downloads,
+documents converted) sets no level, and the record keeps its abstention, its note saying what the
+vendor counts and its source's `shows` quoting the figure: `reducto`. This does not license weaker proxies such as catalog size or client downloads,
 and it is not applied across a category automatically; each record is read on its own total.
 
 All three scales share `registry.adoption_bands`, distinguished by `signal_type`. A consumer
