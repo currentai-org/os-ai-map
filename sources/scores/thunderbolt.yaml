@@ -1,11 +1,14 @@
 product: thunderbolt
 openness:
-  score: 5
-  class: open_source
+  score: 2
+  class: source_available
   components:
     license:
     - name: MPL-2.0
-      detail: OSI
+      detail: OSI, community code
+    - name: none-declared
+      detail: admin/ directory published with no license grant, its admin server runs in every documented
+        self-hosted deployment
     source:
       value: public
       detail: github.com/thunderbird/thunderbolt
@@ -13,60 +16,93 @@ openness:
       value: primary
       detail: enterprise self-hosting
   confidence: high
-  note: OSI-licensed (MPL-2.0), full source public from launch, designed primarily for self-hosting - a
-    true open AI client.
-  raw: license:MPL-2.0(OSI);source:public(github.com/thunderbird/thunderbolt);self-host:primary(enterprise
+  note: Thunderbolt's community code is published under MPL-2.0, but the admin directory behind its organization
+    administration screens is published with no license grant, and every documented self-hosted deployment
+    runs that admin server. Until that directory was split out the whole client was MPL-2.0 and read as
+    fully open source.
+  raw: license:MPL-2.0(OSI, community code)+none-declared(admin/ directory published with no license grant,
+    its admin server runs in every documented self-hosted deployment);source:public(github.com/thunderbird/thunderbolt);self-host:primary(enterprise
     self-hosting)
+  last_verified: '2026-12-20'
   sources:
   - url: https://github.com/thunderbird/thunderbolt
-    shows: public source repo under MPL-2.0; "AI You Control" self-hosted client
-    accessed: '2026-08-13'
+    shows: 'Public source repo whose sidebar reads "MPL-2.0 license"; the description is "AI You Control:
+      Choose your models. Own your data. Eliminate vendor lock-in."'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 2f9da909558f8053ad88a7cc6fefdfb5245b28a2484911cb353dd6ff48a9f147
+    content_sha256: 7201d329cfeeaf9102279bb8483eb9a0e50bca9fe44bfb76bb473a94963c0f5c
     establishes:
-    - license
     - source
     - self-host
+  - url: https://cdn.jsdelivr.net/gh/thunderbird/thunderbolt@main/LICENSING.md
+    shows: 'Licensing by directory: "The community code is licensed under the Mozilla Public License 2.0"
+      while the admin/ directory is "UNLICENSED, license TBD" and "explicitly excluded" from the community
+      MPL grant; "UNLICENSED means no software license is granted for that implementation by publication".'
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: 584a90f98aa2c78325728441d7b1fd7d3b90570dfec33db3471494511e264200
+    establishes:
+    - license
+  - url: https://cdn.jsdelivr.net/gh/thunderbird/thunderbolt@main/admin/LICENSE
+    shows: The admin directory's own notice reads "Thunderbolt Admin — UNLICENSED; license TBD", "All rights
+      reserved. No software license is granted for this version by publication of its source."
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 0599b0f43a36e7af7d4f49db43674422769b69daf6ee4769841f8f12b4fe2d4e
+    establishes:
+    - license
   - url: https://cdn.jsdelivr.net/gh/thunderbird/thunderbolt@main/LICENSE
     shows: The repository LICENSE file opens with the heading "Mozilla Public License Version 2.0" and carries
       the full license text.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1
     establishes:
     - license
   - url: https://cdn.jsdelivr.net/gh/thunderbird/thunderbolt@main/README.md
-    shows: 'The README License section says "Thunderbolt is licensed under the [Mozilla Public License 2.0](./LICENSE)."
-      and invites readers to try it: "We encourage you to self-host it and try it out".'
-    accessed: '2026-09-29'
+    shows: The README License section says the "community code is licensed under the [Mozilla Public License
+      2.0](./LICENSE)" and the intro calls Thunderbolt an AI client that "can be deployed on-prem anywhere".
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 9f90e7a6c5b35fabfd89dbf8bdded6da5c7018cc07a218de510c885e30aa9d54
+    content_sha256: eff247ac3de0a916407d6eb42affa5ce6b03be3ef563053be80c0f063ef979a2
     establishes:
+    - license
     - source
     - self-host
-  - url: https://www.phoronix.com/news/Mozilla-Thunderbolt
-    shows: MZLA launches Thunderbolt as an open source enterprise AI client (Apr 2026)
-    accessed: '2026-08-13'
+  - url: https://www.thunderbolt.io/docs/self-hosting/docker-compose
+    shows: The Docker Compose deployment runs an "admin-backend" container, "The admin API behind the admin
+      screens", beside the frontend, backend, postgres and sync services; the guide documents no deployment
+      without it.
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 118a2cc3e8d059ffef88676183f572fa068d1152a104c4fc3276c19a350da53e
+    content_sha256: 83181c8bccfe06f3210323d9c618f401e6221f1a4bf8892b305fce25ccdf8f92
     establishes:
-    - source
-  - url: https://www.thunderbolt.io/docs
-    shows: The docs introduction says "Thunderbolt is an open-source, cross-platform AI client for web,
-      mobile, and desktop" and warns that it is "not yet intended for production use".
-    accessed: '2026-09-29'
+    - license
+    - self-host
+  - url: https://www.thunderbolt.io/docs/faq
+    shows: The FAQ says provider keys and built-in models "are managed under Admin → Connections" and, on
+      a paid or hosted version, "Not currently, but there is enterprise support available."
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 46db1088bb4d0d20cdc82151a8026c80cfb924499ebad075c42343ba44a35898
+    content_sha256: ad202b2073ac9fa5ad846527e5365789e1b3c9b22b39086b846e1085ff625532
     establishes:
-    - source
+    - self-host
   - url: https://www.thunderbolt.io/docs/self-hosting/
-    shows: 'Self-hosting overview: "Every self-hosted target uses the same stack" and can be deployed through
-      Docker Compose, Kubernetes or Pulumi (AWS).'
-    accessed: '2026-09-29'
+    shows: Self-hosting overview offers deployment targets including "AWS with Pulumi" and Kubernetes with
+      "one helm install", alongside Docker Compose.
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 601435113717f8098d975b65d87a885408ec96d05c78547a8ee81d276c3f0848
+    content_sha256: 1ba1fea987ad3ed6851196f491f46520f8c4a10964c4148bc83ce2666341437d
     establishes:
     - self-host
+  - url: https://api.github.com/repos/thunderbird/thunderbolt
+    shows: GitHub repository record reports license key "mpl-2.0" with SPDX id "MPL-2.0", which reflects
+      the root LICENSE only.
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: 5127c06f561745def68927edef5d64c7b5f2852adc1f21259ae341235ed5a454
+    establishes:
+    - source
 adoption:
   level: 2
   signal_type: reported_traction
