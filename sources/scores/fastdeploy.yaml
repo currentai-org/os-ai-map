@@ -68,29 +68,34 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: Production inference and deployment for language and vision language models on the PaddlePaddle stack.
+  basis_detail: 'serving reach on the engine reading: batched serving with prefix caching and global cache
+    pooling, tensor and data parallelism, load-balanced prefill/decode disaggregation with a router, and
+    seven accelerator vendors; no general fallback loader for architectures outside its list, which keeps
+    it one below vllm'
+  value: OpenAI-compatible, vLLM-compatible serving on PaddlePaddle; prefix caching and global cache pooling;
+    speculative decoding, multi-token prediction and chunked prefill; tensor and data parallelism; load-balanced
+    prefill/decode disaggregation over RDMA with a router choosing PD instance pairs; NVIDIA GPU, Kunlunxin
+    XPU, Hygon DCU, Iluvatar, Enflame GCU, MetaX and Intel Gaudi.
   relative_to: vllm
   relation: one_below
   confidence: medium
-  note: FastDeploy sits a tier below vLLM. It serves both language and vision-language models, but within
-    the PaddlePaddle ecosystem rather than across the broader model and hardware range vLLM covers.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README feature list: PagedAttention, continuous batching, chunked prefill and prefix
-        caching, "Tensor, pipeline, data, expert, and context parallelism for distributed inference", hardware
-        plugins across GPU and accelerator vendors, and "200+ model architectures".'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  note: FastDeploy serves language and vision-language models with a shared prompt cache, splits them across
+    GPUs, and runs prefill and decode on separate instances behind a load-aware router, on accelerators
+    from NVIDIA, Intel and five Chinese vendors. It serves the architectures on its supported list, without
+    a general fallback for others as vLLM has, so it sits one tier below vLLM, level with xLLM and Chitu.
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/PaddlePaddle/FastDeploy/develop/README_EN.md
-    shows: 'README "About": "an inference and deployment toolkit for large language models and visual language
-      models based on PaddlePaddle", with load-balanced PD disaggregation, KV cache transfer over NVLink/RDMA,
-      a vLLM-compatible OpenAI API server and multi-hardware support.'
-    accessed: '2026-10-07'
+    shows: 'README: "**Load-Balanced PD Disaggregation**: Industrial-grade solution featuring context caching
+      and dynamic instance role switching", "**OpenAI API Server and vLLM Compatible**: One-command deployment",
+      hardware "NVIDIA GPU, Kunlunxin XPU, Hygon DCU, Iluvatar GPU, Enflame GCU, MetaX GPU, Intel Gaudi
+      etc.", and links to Prefix Caching and Global Cache Pooling.'
+    accessed: '2026-12-20'
     http_status: 200
     content_sha256: 78ff936dfd575a2fab5e3b2f12fe5bb349fa3d923ce565cc3d8eb10a0f978766
+  - url: https://raw.githubusercontent.com/PaddlePaddle/FastDeploy/develop/docs/features/disaggregated.md
+    shows: '"The Router selects a suitable PD instance pair based on the load conditions of the PD instances.";
+      "The number of ports must equal `dp_size * tp_size`."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 11e4d619610ee69467d84af978db659eff4043f8856c40f0fcfd775862763e78

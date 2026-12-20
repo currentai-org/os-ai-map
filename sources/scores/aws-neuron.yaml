@@ -109,25 +109,33 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  value: vLLM V1 API on Trainium/Inferentia with Expert Parallelism, disaggregated inference, speculative
-    decoding; native PyTorch + JAX; compiler/runtime/profiler stack
+  value: vLLM Neuron plugin served with the standard vllm serve command and an OpenAI-compatible API; continuous
+    batching, prefix caching, CPU KV offloading, speculative decoding, expert and tensor parallelism, and
+    disaggregated inference (1P1D and xPyD) with llm-d integration; FP8 and MXFP8 quantization; AWS Trainium
+    and Inferentia only.
+  relative_to: vllm
+  relation: one_below
   confidence: medium
-  note: Neuron delivers a server-class inference feature set on native PyTorch and JAX, but only for AWS's
-    own Inferentia and Trainium hardware, and no MLPerf Inference benchmark result has been published for
-    it.
-  basis_detail: vLLM V1 API on Trainium/Inferentia with Expert Parallelism, disaggregated inference, speculative
-    decoding; native PyTorch + JAX; compiler/runtime/profiler stack
-  last_verified: '2026-09-29'
+  note: 'Neuron gives AWS''s Trainium and Inferentia chips a full serving feature set through vLLM: continuous
+    batching, a shared and offloadable prompt cache, model splitting across chips and disaggregated prefill
+    and decode. It runs only on AWS''s own hardware, where vLLM and SGLang span several vendors, so it sits
+    one tier below them, level with Google''s TPU stack.'
+  basis_detail: 'serving reach on the engine reading: continuous batching, prefix caching and CPU KV offloading,
+    tensor and expert parallelism, and disaggregated inference served through vLLM''s own command, on AWS
+    Trainium and Inferentia only, which keeps it one below vllm'
+  last_verified: '2026-12-20'
   sources:
   - url: https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/what-is-neuron.html
-    shows: The page says "The runtime supports Expert Parallelism for MoE models, disaggregated inference
-      architectures, and speculative decoding." and "Full compatibility with vLLM V1 APIs".
-    accessed: '2026-09-29'
+    shows: '"AWS Neuron is the software stack for running deep learning and generative AI workloads on AWS
+      Trainium and AWS Inferentia."; "Advanced inference features: Continuous batching, prefix caching,
+      speculative decoding (EAGLE3 and DFlash), disaggregated inference, expert parallelism for mixture-of-experts
+      (MoE) models"; "You serve models with the standard vllm serve command and an OpenAI-compatible API."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: b04ce793b1c474499f58f1950e6d5e424db41efbd02286a9b58113291eaa5652
+    content_sha256: 378a77c888cb822b377cd7c5f1c4f6da84a2e89e6093e426cb15a5c6685aec62
   - url: https://aws.amazon.com/ai/machine-learning/neuron/
-    shows: The page says "Standard vLLM V1 APIs work on Trainium and Inferentia with out-of-the-box high
-      performance with features like Expert Parallelism, disaggregated inference, and speculative decoding".
-    accessed: '2026-09-29'
+    shows: The Neuron page lists "features like Expert Parallelism, disaggregated inference, and speculative
+      decoding".
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 02559dd86132755c3cabd455fffcf2e3dcf4a3886ea2281f5ff3b3f58aafd409
+    content_sha256: 68f3200fd9621a845d33dbb37f181037a8ab9e7e855a7681e7af6f5cd7d9712e

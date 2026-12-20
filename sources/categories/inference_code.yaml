@@ -61,6 +61,86 @@ products:
 scoring_recipe:
   version: 1
   extends: software
+  note: "OPENNESS: every row is typed software and inherits the shared software ladder unchanged; aws-neuron\
+    \ scores 2/source_available on its recorded `source: partial`.\n\nCAPABILITY is one quantity, serving\
+    \ reach: the range of workloads a product's own surface can serve, read as models times concurrent load\
+    \ times model size times hardware. Speed is not the quantity. Feature coverage orders it because each\
+    \ serving capability lifts one bound on that range, and a product that lacks it is held at that bound\
+    \ however fast it runs inside it:\n  BATCH   continuous or in-flight batching of concurrent requests\
+    \ on one device (dynamic request batching for a server whose models answer in one pass) lifts the load\
+    \ one device can carry;\n  KV      paged or blocked KV memory, prefix reuse across requests, or KV offload\
+    \ lifts the number and length of sequences one device holds;\n  SPLIT   splitting one model across devices\
+    \ (tensor, pipeline or expert parallelism, or tiering weights across GPU, RAM and disk) lifts the model\
+    \ size past one device's memory;\n  FLEET   serving beyond one node as one system (multi-node expert\
+    \ or data parallelism, prefill/decode disaggregation, or KV-aware routing over replicas) lifts the load\
+    \ past one machine; multi-node tensor parallelism alone extends SPLIT and is not FLEET;\n  VENDORS backends\
+    \ for accelerators from more than one vendor lift which hardware can serve;\n  FALLBACK a general loader\
+    \ for architectures without a native implementation (vLLM's Transformers modeling backend, SGLang's\
+    \ transformers fallback) lifts which models can be served.\nEach line below names the capabilities a\
+    \ product must have, each one it either has or lacks. Benchmark results stay admissible whoever reports\
+    \ them: a measurement counts when it establishes a capability a rung names (AMD's MLPerf Inference v6.1\
+    \ run of gpt-oss-120b on vLLM across 72 GPUs on nine nodes establishes FLEET), and an absolute figure\
+    \ against a defined threshold could count, but this ladder defines no speed threshold. A comparison\
+    \ across different workloads or provider sets places nothing; a same-workload comparison (Spheron's\
+    \ single-H100 Llama 3.3 70B run of vLLM, SGLang and TensorRT-LLM) corroborates and is recorded where\
+    \ cited. Speed figures go in a product's value or note, never in its score.\n\nOne five-step scale,\
+    \ read four ways by what a product is. A product is read on the serving its own code performs, including\
+    \ a fork it maintains (KTransformers' SGLang fork, koboldcpp and llamafile on llama.cpp); an upstream\
+    \ engine it only launches, or a provider it only routes to, is the supplier's capability, not its own\
+    \ (generalizing R-2026-12-20-a's instruction for hugging-face-inference-providers).\n\nServing engines:\n\
+    \  5  BATCH + KV + SPLIT + FLEET + VENDORS + FALLBACK. vllm (top anchor), sglang, sonar.\n  4  BATCH\
+    \ + KV + SPLIT; fleet serving, vendor count and fallback do not matter here. tensorrt-llm, lmdeploy,\
+    \ lightllm, xllm, fastdeploy, chitu, aws-neuron, google-cloud-tpu-inference (FLEET, one vendor or no\
+    \ fallback); text-generation-inference, llama-cpp, mistral-rs, max, mlx-lm, mlx-vlm, ktransformers,\
+    \ colibri (one machine); rtp-llm (unchanged, see below).\n  3  BATCH or SPLIT, not the BATCH + KV +\
+    \ SPLIT set. zml, ctranslate2, llamafile, ds4, koboldcpp, airllm (SPLIT); tensorflow-serving, text-embeddings-inference\
+    \ (BATCH).\n  2  Many architectures, one request at a time within one device's memory. None.\n  1  One\
+    \ model family. None.\nOn-device runtimes (no product in this reading serves beyond one device, so the\
+    \ reading tops at 4, a stated judgment):\n  4  Many architectures, delegation to NPUs from more than\
+    \ one vendor as well as GPU and CPU, across three or more device classes (phone, desktop, web, embedded)\
+    \ behind one API. onnx-runtime, executorch, litert.\n  3  Many architectures across more than one device\
+    \ class or backend, but one vendor's accelerators only or no multi-vendor NPU delegation. litert-lm,\
+    \ ncnn, uzu, apple-core-ml-runtime, qualcomm-ai-engine-direct.\n  2  One device class with one backend.\n\
+    Orchestration and gateway layers, read on what the layer itself adds (tops at 4, since the forward pass\
+    \ is another product's):\n  4  Manages serving state across replicas: prefill/decode disaggregation,\
+    \ KV-aware routing or KV offload done by the layer. dynamo, llm-d, xinference, localai.\n  3  Routes\
+    \ requests across backends or replicas, balances load or fails over, or batches requests itself, without\
+    \ managing serving state; pinning a conversation to one backend by a client ID does not count as state\
+    \ management. triton-inference-server, hugging-face-inference-providers.\n  2  Launches engines and\
+    \ exposes them behind one API, adding no routing, batching or state management of its own. lemonade,\
+    \ docker-model-runner, ramalama.\nHosted services, read on the public service as any paying customer\
+    \ can use it; enterprise-only, by-agreement and private-preview offerings do not count, and public preview\
+    \ does (R-2026-12-17-q):\n  5  A public API with prompt caching over models from more than one publisher,\
+    \ plus self-serve dedicated deployments that scale across replicas and take customer weights or adapters\
+    \ (the hosted counterpart of FLEET and FALLBACK). fireworks-inference, together-inference-engine.\n\
+    \  4  A public API over models from more than one publisher with prompt caching on the public API (the\
+    \ counterpart of KV), however many of its models the cache covers. groq-inference, cerebras-inference,\
+    \ sambanova-cloud, mistral-studio.\n  3  A public API over models from more than one publisher without\
+    \ prompt caching. public-ai-inference-utility.\n  2  A public API over one publisher's models. None.\n\
+    The step from 3 to 4 is the full single-machine set (or its counterpart); the step from 4 to 5 is covering\
+    \ every bound at once. The cross-reading order rests on one stated judgment: an on-device runtime that\
+    \ reaches NPUs from several vendors across device classes, a layer that manages serving state across\
+    \ replicas, and a hosted API that caches prompts over a multi-publisher catalog each widen workload\
+    \ range as much as an engine's single-machine set does, and none of them reaches the engines' top step\
+    \ without serving beyond one machine on hardware and models it does not choose.\n\nANCHORS. vllm is\
+    \ the top anchor and records no relative_to. sglang, sonar, fireworks-inference and together-inference-engine\
+    \ are at it. Engine, on-device and orchestration 4s are one_below vllm and 3s two_below it, except colibri\
+    \ (at ktransformers), airllm (one_below ktransformers) and text-embeddings-inference (one_below text-generation-inference).\
+    \ Hosted 4s are one_below fireworks-inference, and public-ai-inference-utility and hugging-face-inference-providers\
+    \ are two_below it. The 2s are one_below triton-inference-server.\n\nDISTRIBUTION, counted 2026-12-20\
+    \ over 52 banded products: 0 at 1, 3 at 2, 16 at 3, 28 at 4, 5 at 5. The widest rung is 4 at 28 of 52\
+    \ (54%), above the third that triggers a review. Its wording is the four rung-4 lines above. This is\
+    \ the clustering case, not a loose definition: the 28 span all four readings (17 engines, 3 on-device\
+    \ runtimes, 4 orchestration layers, 4 hosted services) and share one capability, covering every single-machine\
+    \ bound in their reading, and each misses 5 on a checkable absence named in its basis_detail (FLEET,\
+    \ a second vendor, a fallback loader, or self-serve dedicated deployment). The rung admits no product\
+    \ that only batches or only splits. The split considered and not made is FLEET at 4, which would move\
+    \ the eight one-machine engines to 3 beside products that batch or split but not both; it is recorded\
+    \ here for review rather than adopted, because it would make serving beyond one node a requirement below\
+    \ the top while hardware and model breadth stay unrecognized there.\n\nNOT RE-READ. rtp-llm's repository,\
+    \ API record, package and site all return 404, so no capability could be established; its score and\
+    \ date stand unchanged and are itemized for a hold or retirement decision.\n\nADOPTION is unchanged\
+    \ by this recipe."
   derived_from:
     method: shared software ladder, verified against the hand-authored scores
     verified_on: '2026-07-30'

@@ -68,27 +68,59 @@ adoption:
     http_status: 200
     content_sha256: 32400bc09a5a0cee24e96bb3709f025c4cc3e16f55a0d0352b85350ec40efe5d
 capability:
-  score: 4
-  basis: benchmark
-  value: FlashAttention-4 is 1.1-1.3x faster than cuDNN 9.13 and 2.1-2.7x faster than Triton on B200/Blackwell
-    (up to 1605 TFLOPs/s, 71% utilization); ATLAS delivers up to 4x faster LLM inference; serverless, batch,
-    and dedicated serving across a large open-model catalog.
-  confidence: low
-  note: Together's FlashAttention-4 and ATLAS posts report attention kernels faster than cuDNN and Triton
-    and up to 4x faster LLM inference. Both are Together's own benchmarks, and no independent benchmark
-    is cited for its serving.
-  basis_detail: vendor-reported kernel/decoding research benchmarks; no independent throughput benchmark
-    for Together's service was reproducible from a static fetch
-  last_verified: '2026-09-29'
+  score: 5
+  basis: feature_matrix
+  value: Serverless API over models from DeepSeek, Meta, MiniMax, NVIDIA, Thinking Machines and other publishers,
+    with cached-input pricing; prompt caching automatic on serverless and dedicated inference; dedicated
+    model inference deployed from the console, API or CLI, autoscaling between minimum and maximum replicas;
+    uploads of fine-tuned models from a local machine, Hugging Face or S3 and of LoRA adapters; batch inference.
+  relative_to: vllm
+  relation: at
+  confidence: high
+  note: Together AI serves open models from many publishers through one API with automatic prompt caching,
+    and lets any customer deploy a model on dedicated GPUs that scale across replicas, including fine-tuned
+    weights and LoRA adapters the customer uploads. That opens the widest range of workloads a hosted service
+    in this category offers, level with Fireworks. Its attention kernels and speculative decoding speed
+    it up but do not widen that range.
+  basis_detail: 'serving reach of the public service as any paying customer can use it: a serverless API
+    over models from many publishers with automatic prompt caching, plus dedicated deployments any customer
+    launches from the console, API or CLI that autoscale between replica bounds and take uploaded fine-tuned
+    weights and LoRA adapters; level with vllm'
+  last_verified: '2026-12-20'
   sources:
-  - url: https://www.together.ai/blog/flashattention-4
-    shows: The FlashAttention-4 post reports "FlashAttention-4 is 1.1-1.3x faster than cuDNN 9.13 and 2.1-2.7x
-      faster than Triton" and "(71% utilization)".
-    accessed: '2026-09-29'
+  - url: https://docs.together.ai/docs/dedicated-endpoints/overview
+    shows: Dedicated model inference "lets you serve a model on reserved hardware"; "You can deploy an endpoint
+      from the console, through the API, or with the Together CLI".
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: eb802f66edd326df2e1b6b94ecdcfe0ec1efb2c2d5891618d4c999e9d6102f9e
-  - url: https://www.together.ai/blog/adaptive-learning-speculator-system-atlas
-    shows: The ATLAS post states "ATLAS delivers up to 4x faster LLM inference, powered by Together Turbo".
-    accessed: '2026-09-29'
+    content_sha256: 642fbc0bd11cf61afa7471e4014d24d09f81f7d77662ae24a2adf6d0b14d3333
+  - url: https://docs.together.ai/docs/dedicated-endpoints/scaling
+    shows: '"Configure your deployment to scale automatically by setting limits on how many replicas it
+      can run. You set the minimum and maximum replica count, and the platform autoscales between those
+      bounds".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 9114902952eab93c79d84eb2a2a4a3f73bfbb67e4fd525afdecd9d5fd58ece08
+    content_sha256: b9f3f573af43701eb0fda261252b3eeccfebce466779df33f4ba113362067d01
+  - url: https://docs.together.ai/docs/dedicated-endpoints/custom-models
+    shows: '"Run inference on your own fine-tuned models by uploading them to Together AI and deploying
+      them for dedicated model inference."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 7c91db3c0f9c21668b71fa1e684620cbf6e869d62cefa5da4dd0d7e9f9aa6789
+  - url: https://docs.together.ai/docs/dedicated-endpoints/adapter
+    shows: '"Run inference on your own low-rank adapter (LoRA) by uploading it to Together AI and deploying
+      it for dedicated model inference."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 2704c3690b8fac1ca2c322bb8544c88a66297ec4425cf5622337919b5037db8d
+  - url: https://docs.together.ai/docs/inference/chat/prompt-caching
+    shows: '"Prompt caching is automatic on serverless inference and dedicated model inference."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: a54696965a8a0dd3d206a7daae55c247a978e657f736518fc9fbab4192cc5523
+  - url: https://docs.together.ai/docs/serverless/models
+    shows: The serverless model list carries models from DeepSeek, Meta, MiniMax, NVIDIA and others, with
+      a "Cached input pricing (per 1M tokens)" column.
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 792b9b4922b1244e853fe2d2a1066ea188982cffbd7f2afb22763a9788b68e8f

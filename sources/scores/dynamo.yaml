@@ -84,11 +84,14 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: 'Cluster-level serving above the engines: disaggregated prefill/decode pools, KV-aware routing,
-    multi-tier KV block manager (GPU/CPU/SSD/remote), SLA-driven planner and autoscaling, GPU-to-GPU weight
-    streaming, multimodal and video generation workloads; it does not itself execute the model forward
-    pass - vLLM, SGLang or TensorRT-LLM do.'
+  basis_detail: 'serving reach of the layer''s own surface, on the orchestration reading: prefill/decode
+    disaggregation into separately scaled pools, KV-aware routing, storage-tier KV offload with cluster-wide
+    cache events, SLA-driven autoscaling and request migration on failure, over SGLang, TensorRT-LLM and
+    vLLM; NVIDIA GPUs only; one below vllm'
+  value: 'Orchestration above SGLang, TensorRT-LLM and vLLM: prefill and decode in independently scalable
+    GPU pools; routing by worker load and KV cache overlap; KV offload to S3 or Azure blob storage with
+    global KV events; an SLA-driven planner that right-sizes pools; canary health checks and in-flight request
+    migration; OpenAI-compatible API; NVIDIA Blackwell, Hopper, Ada Lovelace and Ampere GPUs.'
   relative_to: vllm
   relation: one_below
   confidence: medium
@@ -96,24 +99,17 @@ capability:
     per GPU on GB200 NVL72, and Baseten reports 2x faster time-to-first-token) is the broadest orchestration
     layer in the category, but it coordinates someone else's engine, vLLM, SGLang or TensorRT-LLM, and cannot
     run inference on its own, which keeps it a step behind vLLM.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README: an engine with PagedAttention, continuous batching and "Tensor, pipeline, data,
-        expert, and context parallelism for distributed inference". Dynamo''s README says it "doesn''t replace
-        SGLang, TensorRT-LLM, or vLLM" but coordinates them across nodes; with no forward pass of its own
-        it stays one step behind.'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/ai-dynamo/dynamo/main/README.md
-    shows: 'Core capabilities table: Disaggregated Prefill/Decode, KV-Aware Routing, KV Block Manager,
-      ModelExpress weight streaming, SLA Planner, Grove gang scheduling, fault tolerance; "it doesn''t
-      replace SGLang, TensorRT-LLM, or vLLM, it turns them into a coordinated multi-node inference system";
-      key results 7x throughput/GPU (GB200 NVL72), 2x TTFT (Baseten).'
-    accessed: '2026-10-07'
+    shows: '"Dynamo is the orchestration layer above inference engines — it doesn''t replace SGLang, TensorRT-LLM,
+      or vLLM"; "Separates prefill and decode into independently scalable GPU pools"; "Routes requests based
+      on worker load and KV cache overlap"; "Canary health checks + in-flight request migration".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 35539c840f405175fcf44925b3af1b696b28a1f87160b25af15d465c8a7f1cc6
+    content_sha256: b6aa348975bf02b82803432dd23ec9f0a374b67c88f7e9e198f95a797b297e74
+  - url: https://docs.nvidia.com/dynamo/resources/support-matrix
+    shows: The support matrix lists NVIDIA Blackwell, Hopper, Ada Lovelace and Ampere GPUs.
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 17561083a4fdaca4a0206295f73b9aa18b8f971607797443668883cae0028b31

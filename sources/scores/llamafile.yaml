@@ -73,40 +73,33 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  value: Single-file cross-platform (Cosmopolitan Libc) llama.cpp-based local inference; CPU inference plus
-    GPU acceleration via Metal (macOS ARM64), CUDA (Linux, Windows), ROCm/HIP and Vulkan (Windows support
-    documented as best-effort), GGUF external-weight loading, a bundled llama.cpp server mode (`--server`)
-    and TUI chat, plus whisperfile for speech-to-text; portability is the differentiator, not peak throughput.
+  value: Single-file local inference built on llama.cpp; work divided evenly among multiple GPUs so larger
+    models load; GPU acceleration for Apple Metal, NVIDIA, AMD and Vulkan, with AMD and Windows paths best-effort;
+    server mode exposing llama-server's HTTP APIs with OpenAI-compatible routes under /v1, their behavior
+    set by the bundled llama.cpp version.
+  relative_to: vllm
+  relation: two_below
   confidence: medium
-  note: Optimized for portability and zero-install local inference rather than datacenter serving throughput.
-    GPU acceleration covers Apple Metal, NVIDIA, AMD and Vulkan, with the AMD and Windows paths documented
-    as best-effort, which places it mid-tier among inference engines.
-  basis_detail: single-file cross-platform local inference feature set and its build-migration changelog
-  last_verified: '2026-09-29'
+  note: llamafile packs a model and the llama.cpp runtime into one executable that runs on macOS, Linux
+    and Windows, spreads a model across several GPUs, and accelerates on Apple, NVIDIA, AMD and Vulkan hardware.
+    Its documentation leaves request batching and prompt caching to whatever llama.cpp release it bundles
+    rather than stating them, so it sits two tiers below vLLM, a tier below llama.cpp itself.
+  basis_detail: 'serving reach on the engine reading: divides a model evenly across multiple GPUs and accelerates
+    on Metal, NVIDIA, AMD and Vulkan, but its own documentation states no request batching or prompt-cache
+    management, deferring server behavior to the bundled llama.cpp release; two below vllm'
+  last_verified: '2026-12-20'
   sources:
-  - url: https://raw.githubusercontent.com/mozilla-ai/llamafile/main/README.md
-    shows: The README says the project combines llama.cpp with Cosmopolitan Libc into one framework that
-      collapses "all the complexity of LLMs down to" a single-file executable that runs "locally on most
-      operating systems and CPU architectures, with no installation".
-    accessed: '2026-09-29'
-    http_status: 200
-    content_sha256: ec541178249a9a080700f3bcfe638f78e4f19fdb149abed019a096197da8c254
-  - url: https://raw.githubusercontent.com/mozilla-ai/llamafile/main/README.md
-    shows: The README also describes "a single-file speech-to-text tool built on" whisper.cpp and says larger
-      models can run with "external weights/models(GGUF)".
-    accessed: '2026-09-29'
-    http_status: 200
-    content_sha256: ec541178249a9a080700f3bcfe638f78e4f19fdb149abed019a096197da8c254
-  - url: https://raw.githubusercontent.com/mozilla-ai/llamafile/main/README_0.10.0.md
-    shows: 'The 0.10.0 notes (a historical snapshot, superseded by the Supported Systems page) list "added
-      Metal support: GPU on MacOS ARM64", "added TUI support", the llama.cpp server via the "--server" parameter,
-      and, as then missing, "GPU support for Windows (and for whisperfile)".'
-    accessed: '2026-09-29'
-    http_status: 200
-    content_sha256: 2c25302802ccb7a3efd6d29871d306e1aade35ff5a0b052fe96de8cb64f121e6
   - url: https://docs.mozilla.ai/llamafile/reference/support
-    shows: The Supported Systems page says "llamafile ships GPU acceleration for Apple Metal, NVIDIA, AMD,
-      and Vulkan" and that "treat the AMD and Windows paths in particular as best-effort".
-    accessed: '2026-09-29'
+    shows: '"If multiple GPUs are present then the work will be divided evenly among them by default, so
+      you can load larger models." and "llamafile ships GPU acceleration for Apple Metal, NVIDIA, AMD, and
+      Vulkan."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: d12020ba840d530fad41447b101236857361b39bbe8af3159cdc3f60aabf269f
+    content_sha256: d277e4a101b8492527369a100a9132cc3d79dbdde1b2bfedd776b48dff297337
+  - url: https://docs.mozilla.ai/llamafile/using-llamafile/api
+    shows: '"When llamafile runs in server mode, it exposes the HTTP APIs inherited from llama-server, llama.cpp''s
+      server component."; "the supported fields and behavior come from the llama.cpp version bundled into
+      a particular llamafile release".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 7073ca64848eda6a90bdc5b609eec757ba69ead4846e94ad4b08da4c32fc0364

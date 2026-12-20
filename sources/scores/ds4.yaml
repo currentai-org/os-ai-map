@@ -80,33 +80,33 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  value: 'Backends: Metal/CUDA/ROCm; DeepSeek V4 Flash/PRO, V4.1 Flash, GLM 5.x and Qwen3.8 Flash Next support;
-    OpenAI-style and Anthropic-style HTTP server; RAM + SSD KV streaming; multi-machine tensor parallel
-    over RDMA; speculative decoding; integrated coding agent. No MLPerf submission.'
+  value: Engine for a short, chosen list of models (DeepSeek V4 and V4.1 Flash, GLM 5.x Flash and others);
+    tensor parallelism across two RDMA-connected Macs and on multi-GPU systems; opt-in batched sessions
+    with preallocated KV states, native grouped decode only on supported CUDA multi-GPU layouts and an ordered
+    fallback elsewhere; a disk KV cache; Metal, CUDA and ROCm on Strix Halo; OpenAI- and Anthropic-style
+    HTTP endpoints.
+  relative_to: vllm
+  relation: two_below
   confidence: medium
-  note: ds4 is a narrow engine that runs a short list of chosen open-weight models rather than a general
-    GGUF runner. It has neither the model breadth of llama.cpp nor the datacenter throughput of frontier
-    serving engines.
-  basis_detail: feature matrix; no benchmark or MLPerf submission
-  last_verified: '2026-09-29'
+  note: ds4 runs a short list of chosen open-weight models, splits them across two Macs or several GPUs,
+    and keeps conversation caches on disk. Serving several users at once is optional and runs as true batching
+    only on some NVIDIA setups, elsewhere taking requests in turn, and it does not aim at the model breadth
+    of llama.cpp, so it sits two tiers below vLLM.
+  basis_detail: 'serving reach on the engine reading: tensor parallelism across two Macs over RDMA and across
+    GPUs, but batching of concurrent requests is opt-in and native only on some CUDA layouts, with other
+    backends running rows separately; two below vllm'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/antirez/ds4/main/README.md
-    shows: The README says the engine is "deliberately narrow, not a general GGUF runner" and that "model
-      loading, prompt rendering, tool calls, KV state, the HTTP server, and the coding agent are built and
-      tested together"; it lists Metal, CUDA and ROCm targets and DeepSeek V4, GLM and Qwen model support.
-    accessed: '2026-09-29'
+    shows: '"Using two 128 GB Macs connected with RDMA, you can run 4-bit DeepSeek Flash or GLM 5.3 Flash
+      with tensor parallelism."; "**Model support is intentionally opportunistic**."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: d61ff9a3153916ab88917cbfab0ca1a8c2e42b138b71a1ca0d74d05f391ff113
+    content_sha256: 1424107edee769acaac3c7d40f093ea97a77149dff1d030c44250bbb179fa54b
   - url: https://raw.githubusercontent.com/antirez/ds4/main/docs/SERVER.md
-    shows: The serving guide lists "POST /v1/chat/completions" as "OpenAI-style chat" and "POST /v1/messages"
-      as "Anthropic-style messages".
-    accessed: '2026-09-29'
+    shows: 'Batched sessions: "Native grouped decode and mixed prefill/decode" only on "CUDA, supported
+      multi-GPU Flash TP layout", "Ordered fallback" on single-GPU CUDA, and "Fallback executes the rows
+      separately."; the server has a "Disk KV cache".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 14e92c35f8e6c1db1a39f5e30676180ba753dfc1134a589e590a8307aba5e5dd
-  - url: https://github.com/antirez/ds4
-    shows: README states the engine is "deliberately narrow, not a general GGUF runner. Model loading, prompt
-      rendering, tool calls, KV state, the HTTP server, and the coding agent are built and tested together";
-      confirms Metal/CUDA/ROCm backends and DeepSeek 4 Flash/PRO focus
-    accessed: '2026-08-09'
-    http_status: 200
-    content_sha256: 0f7db4ced6942a8e9ec529b31c2a3ddbc96198839147ea843ccafc6d318bfbcc
+    content_sha256: ec8f643257d9e01dcf75bf0e7506fa86dba6541c3d471f28f76478ad921436d6

@@ -68,30 +68,33 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: Paged attention, prefix caching, ISQ/UQFF quantization and multimodality in one engine, serving OpenAI-compatible
-    and Anthropic-compatible endpoints.
+  basis_detail: 'serving reach on the engine reading: continuous batching, paged attention with prefix caching,
+    tensor and pipeline parallelism, and NVIDIA and Apple backends; multi-node serving is tensor parallelism
+    only, with no disaggregation or cache-aware routing, which keeps it one below vllm'
+  value: Continuous batching by default on all devices; PagedAttention with prefix caching, including multimodal;
+    tensor parallelism and pipeline parallelism across GPUs, with multi-node tensor parallelism over NCCL
+    or TCP; CUDA with FlashAttention, Metal and CPU; ISQ/UQFF quantization; OpenAI- and Anthropic-compatible
+    endpoints from mistralrs serve.
   relative_to: vllm
   relation: one_below
   confidence: medium
-  note: mistral.rs sits one tier below vLLM. Its feature set closely overlaps vLLM's own, paged attention,
-    prefix caching, quantization, but SGLang holds the same tier as vLLM on a published multi-node serving
-    record that mistral.rs does not claim.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README feature list: PagedAttention, continuous batching, chunked prefill and prefix
-        caching, "Tensor, pipeline, data, expert, and context parallelism for distributed inference", hardware
-        plugins across GPU and accelerator vendors, and "200+ model architectures".'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  note: mistral.rs batches requests continuously, pages and shares the prompt cache, and splits a model
+    across GPUs by layer or by tensor, on NVIDIA GPUs, Apple silicon and CPUs. Its multi-machine mode extends
+    tensor parallelism rather than separating prefill from decode or routing across replicas, and it runs
+    only the architectures it implements, so it sits one tier below vLLM, level with LMDeploy and MAX.
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/EricLBuehler/mistral.rs/master/README.md
-    shows: 'README, read for the engine''s feature set: Paged attention, prefix caching, ISQ/UQFF quantization and
-      multimodality in one engine, serving OpenAI-compatible and Anthropic-compatible endpoints.'
-    accessed: '2026-10-07'
+    shows: 'README: "Continuous batching support by default on all devices.", PagedAttention "for high throughput
+      continuous batching on CUDA or Apple Silicon, prefix caching (including multimodal)", and "The same
+      `mistralrs serve` process exposes OpenAI-compatible `/v1` endpoints and Anthropic-compatible Messages
+      endpoints".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: e5c5bae4387f54f29ca8028e8003512cac6b992710be9dd943340229e31b14c3
+    content_sha256: 5a28374d38e8277d210039d7dbdf1f25fe28b496dac01813cfb2dceb63989be2
+  - url: https://docs.mistralrs.dev/guides/perf/distributed-inference/
+    shows: '"Every layer is split across all GPUs, and they work on each token together."; "Multi-node NCCL
+      runs tensor parallelism across several machines, each with one or more NVIDIA GPUs."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 83435e225ba8a1082da1cf9abd2c559d409e973b165d61037344a9b75cb63d98

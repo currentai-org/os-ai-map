@@ -72,31 +72,43 @@ adoption:
     content_sha256: b3ab8ad03bf2a681c53a4c9f06c2ce9be5a15cf40cf243dfcab8115a68ecbfdc
 capability:
   score: 4
-  basis: benchmark
-  value: Per Artificial Analysis (checked 2026-09-29), SambaNova currently serves 9 models via its API;
-    the fastest is gpt-oss-120b at roughly 727 output tok/s, with Llama 3.3 70B at roughly 278 tok/s. SambaNova's
-    own September 2024 SN40L benchmark reported Llama 3.1 405B at 129 output tok/s, 70B at 457 tok/s and
-    8B at 1,042 tok/s, all at full 16-bit precision.
+  basis: feature_matrix
+  value: Developer API over OpenAI gpt-oss-120b, MiniMax-M3.1-Flash, Google Gemma 4 31B and Z.ai GLM-5.3,
+    all designated preview models for evaluation; automatic prefix caching on GLM-5.3 and MiniMax-M3.1-Flash.
+    Dedicated deployment is the separate SambaStack product rather than part of the public cloud service.
+  relative_to: fireworks-inference
+  relation: one_below
   confidence: medium
-  note: SambaNova's own SN40L benchmarks and Artificial Analysis's independent measurements both show strong
-    per-token throughput across the models it serves. Its served-model catalog is narrower than the largest
-    multi-tenant inference clouds, which is the constraint keeping it a step behind them.
-  basis_detail: Vendor SN40L throughput benchmark against named competitor silicon, corroborated by Artificial
-    Analysis' independent, currently-live ranking across the models SambaNova now serves. No capability
-    ladder exists for this category and no peer comparison is recorded for this product; score reflects
-    specialized-hardware throughput leadership offset by a narrower served-model breadth than the largest
-    multi-tenant inference clouds.
+  note: SambaNova's cloud serves open models from OpenAI, Google, MiniMax and Z.ai on its own RDU chips,
+    with automatic prompt caching on GLM-5.3 and MiniMax-M3.1-Flash. Every model is labeled a preview for
+    evaluation, and the cloud offers no self-serve dedicated deployments, so it sits one step below Fireworks
+    and Together AI, with Groq and Cerebras.
+  basis_detail: 'serving reach of the public service as any paying customer can use it: a public API over
+    models from four publishers with automatic prefix caching on two of them; no self-serve dedicated deployments
+    on SambaCloud; placed one below fireworks-inference'
+  last_verified: '2026-12-20'
   sources:
-  - url: https://sambanova.ai/blog/sn40l-chip-best-inference-solution
-    shows: SambaNova blog reports Llama 3.1 405B at "129 output tokens/second/user"; Table 1 lists the SambaNova
-      16-bit column at 457 for Llama 3.1 70B and 1042 for 8B.
-    accessed: '2026-09-29'
+  - url: https://docs.sambanova.ai/cloud/docs/get-started/supported-models
+    shows: 'SambaCloud serves OpenAI gpt-oss-120b, MiniMax-M3.1-Flash, Google gemma-4-31B-it and Z.ai GLM-5.3
+      to "all developer accounts"; "All SambaCloud models are Preview models: they are intended for evaluation
+      purposes and developer experimentation only".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: b3ab8ad03bf2a681c53a4c9f06c2ce9be5a15cf40cf243dfcab8115a68ecbfdc
+    content_sha256: 256406051e49dc516ee1b91fedb59b12ea62f24df61611f26762b194aeb556db
+  - url: https://docs.sambanova.ai/docs/en/features/prompt-caching
+    shows: '"Prompt caching is available on GLM-5.3 and MiniMax-M3.1-Flash on SambaCloud. Automatic Prefix
+      Caching (APC) is enabled by default"'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: d7be8f036701f5a757362d365192eb0ff7a5fb1859b90dffe58b73a96a3ed755
+  - url: https://docs.sambanova.ai/cloud/docs/get-started/overview
+    shows: The developer guide covers "both SambaCloud and SambaStack products", noting "there are some
+      feature differences" between them.
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 31e99dcfc22336c11173a9924d0c117fa52f933f600cccaba7b4ffe442abbc08
   - url: https://artificialanalysis.ai/providers/sambanova
-    shows: Artificial Analysis lists SambaNova with "9 models, each with different intelligence, performance,
-      and pricing characteristics" and states "the fastest models are gpt-oss-120b (low) (727 t/s), gpt-oss-120b
-      (high) (709 t/s), and MiniMax-M2.7 (397 t/s)"; the model table lists Llama 3.3 70B at 278 output tokens/s.
-    accessed: '2026-09-29'
+    shows: '"SambaNova offers 7 models" on Artificial Analysis''s provider page.'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: f0d3d0c25c89be75fab7a64e404e73cef1de1134a96ce8c4869f682b0c998e0a
+    content_sha256: d085b9c3e760b868aa352cfb8149460bd54ebfd4d59d69447771e8f09356d3eb

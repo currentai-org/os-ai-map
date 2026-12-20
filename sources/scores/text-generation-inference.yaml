@@ -82,43 +82,41 @@ adoption:
     http_status: 200
     content_sha256: 4d0c5bdbac0ffcc20b6319206dd085cf73c9f2892821acf5bfb9d5bd11a63c1d
 capability:
-  score: 3
+  score: 4
   basis: feature_matrix
-  value: Continuous batching, tensor parallelism, Flash Attention, token streaming, quantization (bitsandbytes/GPTQ/AWQ/EETQ),
-    distributed tracing (OpenTelemetry) + Prometheus metrics, OpenAI-compatible API. Feature set is frozen
-    at the final release, v3.3.7 (2025-12-19), confirmed 'Latest' on the releases page.
+  value: Continuous batching; Flash Attention and Paged Attention on the most popular architectures; tensor
+    parallelism across GPUs; NVIDIA, AMD ROCm, Inferentia, Intel GPU, Gaudi and Google TPU; unlisted models
+    can be served without optimized kernels; Messages API compatible with OpenAI Chat Completions; quantization,
+    streaming, tracing and metrics. The repository is archived and in maintenance mode, with its feature
+    set frozen.
+  relative_to: vllm
+  relation: one_below
   confidence: medium
-  note: 'Development has stopped: the repository is archived and the feature set is frozen at continuous
-    batching, tensor parallelism, Flash Attention, token streaming, GPTQ/AWQ/EETQ quantization, OpenTelemetry
-    tracing and Prometheus metrics, while vLLM and SGLang keep advancing. That holds it mid-pack rather
-    than at the frontier.'
-  basis_detail: README-documented feature set
-  last_verified: '2026-09-29'
+  note: Text Generation Inference batches requests continuously, pages the prompt cache, splits a model
+    across the GPUs of one machine and runs on NVIDIA, AMD, Intel and other accelerators, which places it
+    with llama.cpp and MAX. It has no multi-machine or disaggregated serving, and the project is archived,
+    so its feature set will not grow toward vLLM and SGLang, which sit a tier above it.
+  basis_detail: 'serving reach on the engine reading: continuous batching, Paged Attention, tensor parallelism
+    across GPUs, NVIDIA, AMD, Intel, Gaudi, Inferentia and TPU hardware, and a best-effort path for unlisted
+    models; no multi-node or disaggregated serving, which keeps it one below vllm'
+  last_verified: '2026-12-20'
   sources:
-  - url: https://huggingface.co/docs/text-generation-inference/index
-    shows: The docs index lists "Production ready (distributed tracing with Open Telemetry, Prometheus metrics)",
-      "Tensor Parallelism for faster inference on multiple GPUs", "Continuous batching of incoming requests
-      for increased total throughput" and "Token streaming using Server-Sent Events (SSE)"; it also says
-      "text-generation-inference is now in maintenance mode."
-    accessed: '2026-09-29'
-    http_status: 200
-    content_sha256: 2978947ed6c3edb506c7de2d824e5a38f58a5c4cf8871661123f39697ed7252b
   - url: https://raw.githubusercontent.com/huggingface/text-generation-inference/main/README.md
-    shows: The main-branch README lists "Continuous batching of incoming requests for increased total throughput",
-      "Tensor Parallelism for faster inference on multiple GPUs", "Token streaming using Server-Sent Events
-      (SSE)", Flash Attention, and "distributed tracing with Open Telemetry, Prometheus metrics", with quantization
-      via bitsandbytes, EETQ and AWQ.
-    accessed: '2026-09-29'
+    shows: 'README: "Continuous batching of incoming requests for increased total throughput", Flash Attention
+      and Paged Attention "on the most popular architectures", "Tensor Parallelism for faster inference
+      on multiple GPUs", and "text-generation-inference is now in maintenance mode."'
+    accessed: '2026-12-20'
     http_status: 200
     content_sha256: cc6b8a68200acc247cbd1d3cf5ca6c54b5b043040cc6193b58ff16afd80ee040
+  - url: https://huggingface.co/docs/text-generation-inference/supported_models
+    shows: '"If the above list lacks the model you would like to serve, depending on the model’s pipeline
+      type, you can try to initialize and serve the model anyways to see how well it performs, but performance
+      isn’t guaranteed for non-optimized models"'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: bddaabb2437f251afb9c2782cc34a139a2cd741331361c7162d6189fde033541
   - url: https://github.com/huggingface/text-generation-inference
-    shows: README documents continuous batching, tensor parallelism, Flash Attention, token streaming, GPTQ/AWQ/EETQ
-      quantization, OpenTelemetry tracing, Prometheus metrics
-    accessed: '2026-08-09'
+    shows: '"This repository was archived by the owner on Mar 21, 2026. It is now read-only."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 4d0c5bdbac0ffcc20b6319206dd085cf73c9f2892821acf5bfb9d5bd11a63c1d
-  - url: https://github.com/huggingface/text-generation-inference/releases
-    shows: v3.3.7 tagged 'Latest', released 2025-12-19T14:35:25Z by drbh
-    accessed: '2026-08-09'
-    http_status: 200
-    content_sha256: b13bf738ab8d9586582c7d15ebf27f9e5ad342241ecdf10a1343ca55d2497f1f
+    content_sha256: 1762ead0985706abc81d0834f6fd7f8a5b9d7289dd0ace232f8f7c577c093947

@@ -73,34 +73,27 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: 'Kubernetes-native serving above the engines: prefix-cache- and load-aware routing with predicted-latency
-    scheduling, hierarchical KV offload to CPU/disk, prefill/decode disaggregation, wide expert-parallelism
-    (50k tok/s on a 16x16 B200 topology), SLO-aware autoscaling and batch APIs; validated on NVIDIA, AMD
-    MI300X, Intel XPU and Google TPU. The engine underneath is vLLM or SGLang, not its own.'
+  basis_detail: 'serving reach of the layer''s own surface, on the orchestration reading: prefix-cache and
+    load-aware balancing, tiered KV offload with global indexing, prefill/decode disaggregation and wide
+    expert parallelism, and SLO-aware autoscaling over vLLM and SGLang, on NVIDIA, AMD, Intel and TPU hardware;
+    one below vllm'
+  value: 'Kubernetes-native serving above vLLM and SGLang: prefix-cache and load-aware balancing; tiered
+    KV offloading to CPU or disk with precise global indexing of KV cache state; prefill/decode disaggregation
+    and wide expert parallelism over fast interconnects; SLO-aware autoscaling; OpenAI-compatible batch
+    APIs; NVIDIA, AMD MI300X, Intel XPU and Google TPU.'
   relative_to: vllm
   relation: one_below
   confidence: medium
   note: llm-d sits one tier below vLLM, level with Dynamo, since both are serving stacks whose forward pass
     belongs to someone else's engine. Its cross-accelerator production benchmarks give it the widest validation
     surface among the orchestration layers, but without an engine of its own it does not reach vLLM's tier.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README: the engine itself, with PagedAttention, continuous batching and multi-form parallelism.
-        llm-d''s README leaves running the model to servers such as vLLM and SGLang and routes, caches and
-        scales above them; with no engine of its own it stays one step behind.'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/llm-d/llm-d/main/README.md
-    shows: 'Performance highlights: 3x throughput / 2x TTFT with prefix-cache-aware routing (Llama 3.1 70B,
-      4x MI300X, Tesla/Red Hat); up to 70% higher tokens/sec with P/D disaggregation vs standard vLLM (AWS
-      B200); 50k tok/s wide-EP on 16x16 B200; 13.9x with hierarchical KV offload; themes - routing, KV-cache
-      management, serving large models, operational excellence and batch processing.'
-    accessed: '2026-10-07'
+    shows: '"Maximize performance with prefix-cache and load-aware balancing"; "tiered offloading to CPU
+      or disk and precise global indexing of the KV cache state"; "using prefill/decode disaggregation and
+      wide expert-parallelism over fast accelerator interconnects"; "SLO-aware autoscaling"; results "on
+      Llama 3.1 70B with 4× AMD MI300X".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 769ada2e96ca43a97257b61b901d44f436230262b8e7493707e351634b2d4ce2
+    content_sha256: 0b347181ab9e9ac25938be0f6b5d9f79ba9918cacb74a2e1d1c918b0ba7b205c

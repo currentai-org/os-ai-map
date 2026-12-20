@@ -62,36 +62,27 @@ adoption:
     http_status: 200
     content_sha256: b31a58a6cc3707b2f25492ec4509425421c9b4d4b4a5e6729f0f78805f2faa03
 capability:
-  score: 3
+  score: 2
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: 'Container-isolated local serving: GPU detection pulls accelerated images (CUDA, ROCm, Intel GPU, Ascend,
-    MUSA, Vulkan, Asahi); llama.cpp and vLLM in containers, MLX on macOS; Hugging Face, ModelScope, Ollama and OCI
-    transports; REST serving, chat, RAG, conversion to OCI images, benchmarking and perplexity; rootless containers
-    with networking off; single-node.'
-  relative_to: vllm
-  relation: two_below
+  basis_detail: 'serving reach of the layer''s own surface, on the orchestration reading: runs llama.cpp,
+    vLLM or MLX in isolated containers matched to the host''s GPU and serves a REST API, adding no request
+    routing, batching or serving-state management of its own; one below triton-inference-server'
+  value: Runs models in containers with llama.cpp (default), vLLM or MLX, isolated from the host; container
+    images for NVIDIA CUDA, AMD ROCm and Vulkan, Intel Arc, Ascend NPU, Moore Threads and Apple silicon;
+    serves a REST API for a chosen model.
+  relative_to: triton-inference-server
+  relation: one_below
   confidence: medium
-  note: RamaLama sits two tiers below vLLM, level with Docker Model Runner and Lemonade. It runs llama.cpp or vLLM
-    inside a container rather than adding serving parallelism of its own; its distinguishing work is hardware detection
-    and isolating the model from the host.
-  comparison:
-    last_attested: '2026-11-12'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README: datacenter serving with "Tensor, pipeline, data, expert, and context parallelism for
-        distributed inference". RamaLama runs one model on one machine, with vLLM as one of the engines it can containerize,
-        so it stays two steps behind.'
-      accessed: '2026-11-12'
-      http_status: 200
-      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
-  last_verified: '2026-11-12'
+  note: RamaLama runs a model inside a container matched to the host's GPU, from NVIDIA and AMD to Ascend
+    and Apple silicon, using llama.cpp, vLLM or MLX, and serves it over a REST API. The serving techniques
+    are those engines'; RamaLama adds isolation and packaging but no routing, batching or cache management
+    of its own, so it sits a tier below Triton, with Lemonade and Docker Model Runner.
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/containers/ramalama/main/README.md
-    shows: The README lists accelerated images for HIP, CUDA, Asahi, Intel GPU, Ascend and MUSA devices, an "MLX
-      Runtime (macOS only)", transports for HuggingFace, ModelScope, Ollama and OCI Container Registries, the commands
-      ramalama-serve, ramalama-rag, ramalama-convert, ramalama-bench and ramalama-perplexity, and says "the process
-      running the model (llama.cpp or vLLM)" is isolated from the host with --network=none.
-    accessed: '2026-11-12'
+    shows: '"This results in the process running the model (llama.cpp or vLLM) being isolated from the host.";
+      the hardware table includes Ascend NPU, Moore Threads GPU and Apple Silicon GPU rows; "Serve REST
+      API on the specified AI Model."'
+    accessed: '2026-12-20'
     http_status: 200
     content_sha256: 141bf1fa3b0bd611deaabe5517706cdc4ad4aaa8804b660a7b64188970075f95

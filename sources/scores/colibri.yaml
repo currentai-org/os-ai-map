@@ -112,13 +112,14 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: category feature matrix, placed against ktransformers
-  value: 'Tiered inference for frontier MoE models far larger than GPU memory: dense layers in RAM, routed experts placed
-    across VRAM, RAM and NVMe by measured routing heat, with prefetch, multi-drive mirroring and a local cluster mode; thirteen
-    hand-written C engines (GLM-5.2/5.3, Kimi K3, DeepSeek V4/V4.1 Flash, MiMo-V2.6, Qwen3.6/3.8, OLMoE, Qwen-Image-2.1 and
-    others), also reading published GGUF files; CPU, CUDA, Vulkan (AMD, Intel, NVIDIA) and Metal backends; MTP speculative
-    decoding; an OpenAI- and Anthropic-compatible server with tool calling, image input and up to 16 concurrent conversation
-    slots.'
+  basis_detail: 'serving reach on the engine reading: up to 16 conversation slots decoded together with
+    per-slot caches and prefix reuse, experts tiered across GPU, RAM and disk so a model larger than any
+    device runs, and CUDA, Vulkan, HIP and Metal backends; the experimental cluster mode distributes experts
+    only; level with ktransformers'
+  value: Up to 16 concurrent conversation slots, each with its own KV cache, decoded together; KV prefix
+    reuse; routed experts streamed from disk with the hottest experts and dense layers on GPU; an experimental
+    local cluster mode running routed experts on other machines; CUDA, Vulkan (AMD, Intel, NVIDIA), HIP
+    and Metal backends; one hand-written C engine per model family; OpenAI- and Anthropic-compatible server.
   relative_to: ktransformers
   relation: at
   confidence: medium
@@ -126,28 +127,13 @@ capability:
     solves, and adds a tier that streams cold experts from NVMe disk. It sits level with KTransformers rather than with AirLLM,
     because it serves several conversations at once behind OpenAI- and Anthropic-compatible APIs on CPU, CUDA, Vulkan and
     Metal, but each model family needs its own hand-written engine.
-  comparison:
-    last_attested: '2026-12-18'
-    sources:
-    - url: https://raw.githubusercontent.com/kvcache-ai/ktransformers/main/README.md
-      shows: The peer's README lists "Heterogeneous expert placement (hot experts on GPU, cold experts on CPU)" and "Integration
-        with SGLang for production serving", with a DeepSeek-R1-0528 (FP8) row at "87.58 tokens/s (8-way concurrency)".
-      accessed: '2026-12-18'
-      http_status: 200
-      content_sha256: cfd6e73edb7d7c71912441efb63cc0eba8cbcdb5f6fda1fc07fbd1e4aaed2712
-  last_verified: '2026-12-18'
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/JustVugg/colibri/main/README.md
-    shows: '"The dense part (attention, shared experts, embeddings) stays in RAM. The routed experts stay on the disk and
-      are read when the router asks for them"; "Every MoE engine can use any GPU with a Vulkan 1.2 driver (AMD, Intel, NVIDIA,
-      integrated or discrete)"; "a local cluster mode runs routed experts on other machines".'
-    accessed: '2026-12-18'
-    http_status: 200
-    content_sha256: 8100b2c3f8f6931c63bba4e74eb39f08e18a908251b4ae3ddcbac8f64c3cabe9
-  - url: https://raw.githubusercontent.com/JustVugg/colibri/main/README.md
-    shows: '`coli serve` offers "`/v1/chat/completions`" and "`/v1/messages`, so Claude Code and the Anthropic SDKs work against
-      it"; "`coli serve --kv-slots N` keeps up to 16, each with its own cache"; "Thirteen engines run today"; "The engine
-      is one C file per model family".'
-    accessed: '2026-12-18'
+    shows: '"--kv-slots N" keeps "up to 16, each with its own cache, and decodes their next tokens together";
+      "The routed experts stay on the disk and are read when the router asks for them"; "Every MoE engine
+      can use any GPU with a Vulkan 1.2 driver (AMD, Intel, NVIDIA,"; "a local cluster mode runs routed
+      experts on other" machines; "Pure C, one file per model family, no GPU required."'
+    accessed: '2026-12-20'
     http_status: 200
     content_sha256: 8100b2c3f8f6931c63bba4e74eb39f08e18a908251b4ae3ddcbac8f64c3cabe9

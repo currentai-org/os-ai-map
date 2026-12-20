@@ -65,32 +65,34 @@ adoption:
     http_status: 200
     content_sha256: 1b66e42eeb366cd4c505f832243438821a80a1740f5e0c407e81084f6b550b30
 capability:
-  score: 4
+  score: 3
   basis: feature_matrix
-  basis_detail: category feature matrix, banded against the vllm anchor
-  value: Ahead-of-time compilation of a model to a target accelerator across NVIDIA, AMD, Intel, TPU and Trainium,
-    from one stack.
+  basis_detail: 'serving reach on the engine reading: shards a model across accelerators through its sharding
+    library and compiles to five vendors'' hardware, but documents no request batching or KV cache management
+    across requests; two below vllm'
+  value: Compiles models ahead of time to NVIDIA, AMD, Intel, TPU and Trainium from one stack; logical-mesh
+    sharding with partitioners and shard-local execution; an LLM example for interactive or one-shot generation
+    of Llama 3.1, Qwen 3.5 and LFM 2.5; no HTTP serving surface.
   relative_to: vllm
-  relation: one_below
+  relation: two_below
   confidence: medium
-  note: ZML sits one tier below vLLM. Its hardware reach is broader than most engines here, but it compiles
-    and executes models rather than providing the batching, paged attention and OpenAI-compatible serving
-    surface that vLLM is rated on.
-  comparison:
-    last_attested: '2026-10-07'
-    sources:
-    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
-      shows: 'vLLM README feature list: PagedAttention, continuous batching, chunked prefill and prefix
-        caching, "Tensor, pipeline, data, expert, and context parallelism for distributed inference", hardware
-        plugins across GPU and accelerator vendors, and "200+ model architectures".'
-      accessed: '2026-10-07'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-07'
+  note: ZML compiles a model once and runs it on NVIDIA, AMD and Intel GPUs, Google TPUs or AWS Trainium,
+    and its sharding library spreads a model across several accelerators. It documents no batching of concurrent
+    requests and no cache management between them, the work vLLM and SGLang do to serve many users from
+    one machine, and its language-model example generates for one prompt at a time, so it sits two tiers
+    below vLLM, with CTranslate2.
+  last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/zml/zml/master/README.md
-    shows: 'README, read for the engine''s feature set: Ahead-of-time compilation of a model to a target accelerator
-      across NVIDIA, AMD, Intel, TPU and Trainium, from one stack.'
-    accessed: '2026-10-07'
+    shows: '"Compiled directly to NVIDIA, AMD, INTEL, TPU, Trainium for peak hardware performance on any
+      accelerator."; the examples include "[`examples/sharding`](./examples/sharding): logical mesh, partitioners,
+      shard-local execution, profiler output".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: c4d628a64cf32350d0ddbefef1d029afc42e5d2c155ba8460ee7630b3c650db9
+    content_sha256: d981faaa142843f493906ace075c416f3c31eb0795794711e2ee74cec7877f2b
+  - url: https://raw.githubusercontent.com/zml/zml/master/examples/llm/README.md
+    shows: 'The LLM example runs "interactive or one-shot text generation" for models "automatically detected
+      from the `model_type` in the `config.json`": Llama 3.1, Qwen 3.5 and LFM 2.5.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 72cf1ee8aebe3ed0e70aa010bc508f8a08b18f3b6b741dfa1c0f491cc8c7ad85
