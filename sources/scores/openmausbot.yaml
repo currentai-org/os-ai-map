@@ -97,9 +97,10 @@ adoption:
   reach: '>10K stars'
   signal_type: stars_fallback
   confidence: low
-  note: OpenMausBot ships mainly as desktop installers attached to its GitHub releases, which publish no usage count, so GitHub
-    stars are the adoption signal. Its npm package carries only the headless server and CLI, not the desktop app most
-    users install. A star is not a use, so this reading reflects attention rather than measured deployment.
+  note: OpenMausBot ships mainly as desktop installers attached to its GitHub releases, which give no monthly
+    download figure, so GitHub stars are the adoption signal. Its npm package runs the same app and server
+    but is another way to install it, so its downloads cover only part of the product's use. A star is not
+    a use, so this reading reflects attention rather than measured deployment.
   sources:
   - url: https://api.github.com/repos/milind-soni/OpenMausBot
     shows: '"stargazers_count": 32759 for milind-soni/OpenMausBot.'
@@ -123,6 +124,26 @@ adoption:
     accessed: '2026-12-18'
     http_status: 200
     content_sha256: 4ae906296f5469a26f786fcf7e69964662814ed6055ccabcc738f547c87b6699
+  - url: https://raw.githubusercontent.com/milind-soni/OpenMausBot/v0.1.211/scripts/build-npm-package.mjs
+    shows: The v0.1.211 script that assembles the openmausbot npm package copies in "the built UI, the bundled
+      skills and the CLI" beside the server bundle, and the package README says later launches "open OpenMausBot
+      on this computer".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 0d4d02a4274ba0aff3d9e638c4fa1386f2f7fe4fe33ad66ccb41c2ad3490649d
+  - url: https://raw.githubusercontent.com/milind-soni/OpenMausBot/v0.1.211/docs/self-hosting.md
+    shows: Under "From the desktop app, with no terminal", the hosting guide says the desktop app sets up
+      a server over SSH and installs "the `openmausbot` npm package at this app's" version on that machine.
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 34b7e2a3cb44e24b6e6d05d7c7fec330a96286ecedca7564b1ff3e60cc1b3668
+  - url: https://raw.githubusercontent.com/milind-soni/OpenMausBot/v0.1.211/README.md
+    shows: The README's Quick start offers the desktop downloads, noting "the harness server is embedded,
+      so no separate server setup is required", then a build from source; npm appears further down under
+      "Run from a terminal or on a server".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 173c2918e7ee8af8c15aeea755bca5c2ba60bf10cbccefbd5601ffc3daca01d7
 capability:
   score: 3
   basis: feature_matrix

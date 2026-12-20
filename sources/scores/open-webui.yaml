@@ -20,47 +20,51 @@ openness:
   raw: 'license:Open-WebUI-License(BSD-3-Clause-based + non-OSI branding clause: branding may not be removed
     above 50 end-users/30d without enterprise license or written permission);source:public;enterprise-tier:commercial
     license to remove branding'
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-19'
   sources:
-  - url: https://github.com/open-webui/open-webui/blob/main/LICENSE
-    shows: BSD-3-Clause-derived license with Section 4 branding-retention clause (<=50 users/30d), non-OSI
-    accessed: '2026-08-13'
+  - url: https://cdn.jsdelivr.net/gh/open-webui/open-webui@main/LICENSE
+    shows: 'The LICENSE file (served from the jsDelivr mirror of open-webui/open-webui at main) is the Open
+      WebUI License, BSD-style text with a fourth clause: licensees are "strictly prohibited" from altering
+      the branding unless end users do not exceed "fifty (50)" in a rolling 30-day window, written permission
+      is given, or an "enterprise license" permits it.'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 5f1bd74c48bf13ab0f82e177ad9e637313b92533d20ead2593d49347a47fc232
     establishes:
     - license
   - url: https://github.com/open-webui/open-webui
-    shows: v0.9.6 latest release, self-hosted AI interface
-    accessed: '2026-08-13'
+    shows: 'README: "self-hosted platform built to run entirely offline"; the repository is public and its
+      License section says it "requires preserving the Open WebUI branding".'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 20c55ae4ba907a112dd497bbb3be0c1d90a0a6b1da197981c631cb55711a9357
+    content_sha256: 62dfcb5d87ecdd71f90107d78776eb6eebbbf733ced9b41c84db073f36df285b
     establishes:
     - source
   - url: https://pypi.org/project/open-webui/
-    shows: 'PyPI project page: "This project contains code under multiple licenses." and "Other/Proprietary
-      License" in the classifiers; the release ships a source distribution (open_webui-0.11.4.tar.gz) published
-      from github.com/open-webui/open-webui.'
-    accessed: '2026-09-29'
+    shows: 'PyPI project page: "Other/Proprietary License (Open WebUI License)" in the classifiers; the
+      release ships a source distribution ("open_webui-0.14.3.tar.gz") published from github.com/open-webui/open-webui.'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 421d52ddc2982febafa18822ab68195f0617ced319db3c0eeb5fddfe6e8e84c7
+    content_sha256: 58190008da7d62102d3d4199c0e9c6d1a5fe3cee2f978dfb7bb837628858151c
     establishes:
     - license
     - source
   - url: https://docs.openwebui.com/license/
-    shows: 'License page: branding requirements "only apply to larger deployments (50+ users, aggregate)";
-      "The original BSD-3 license continues to apply for all contributions made to the codebase up to and
-      including release v0.6.5."'
-    accessed: '2026-09-29'
+    shows: 'License page: "If at most 50 people have direct access to your deployment in any rolling 30-day
+      period, you may change its branding." and "The original BSD-3 license continues to apply for all contributions
+      made to the codebase up to and including release v0.6.5."'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: df6c699c46d35277b8de101cdd402a46ca1691f3bf1855cf357348eac14db200
+    content_sha256: e0b5c2a1db73ec0b30640a2d9ad7f55af64f7beed281ef31d107f3d991a37fad
     establishes:
     - license
   - url: https://docs.openwebui.com/enterprise/
-    shows: 'Enterprise page: "Enterprise License Required" for white-labeling, rebranding or enterprise-exclusive
-      offerings like Terminals; standard internal use with original branding intact is free.'
-    accessed: '2026-09-29'
+    shows: 'Enterprise page: "Standard Use (Internal use with original branding exactly intact.)" is "Free";
+      "White-labeling, rebranding, modifications to original branding or enterprise-exclusive offerings
+      like Terminals and Tether" needs an "Enterprise License Required".'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 2ceb567751dd444b77af58e40efbc434e8793b467f97811121c72487f60435e3
+    content_sha256: 892c29ff840f6ea46bd42e093a73ed6f5ec734ddd1fb017c85243ba18411c7c5
 adoption:
   level: 4
   reach: 1M-10M
@@ -84,25 +88,49 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  value: model breadth (Ollama, OpenAI, Anthropic and any OpenAI-compatible API, side-by-side multi-model
-    chats); RAG (13 vector databases, hybrid search, 8 extraction engines); multimodal (voice and image
-    generation via GPT-Image, Gemini, ComfyUI); multi-user (RBAC, groups, LDAP/SCIM/SSO); plugins (Pipelines,
-    Tools, MCP and OpenAPI servers)
+  value: model breadth (Ollama and any OpenAI-compatible API, side-by-side multi-model chats); RAG (knowledge
+    bases, configurable embeddings and document extraction); multimodal (voice and image generation through
+    OpenAI-compatible APIs, Gemini and ComfyUI); multi-user (RBAC, groups, LDAP/SCIM/SAML/OIDC SSO); plugins
+    (Functions, Pipelines, MCP and OpenAPI tool servers)
   confidence: high
-  note: Open WebUI covers model breadth, retrieval-augmented generation, multimodal input and output, a
-    plugin system and multi-user support with enterprise authentication. Its Pipelines plugin system is
-    complemented by MCP and OpenAPI tool servers.
-  last_verified: '2026-09-29'
+  note: Open WebUI covers a wide range of model connections, document question answering, voice, image generation,
+    a plugin system and multi-user administration with enterprise sign-in and provisioning. Tools can be
+    added as Python functions or connected as MCP or OpenAPI servers.
+  last_verified: '2026-12-19'
   sources:
   - url: https://github.com/open-webui/open-webui
-    shows: 'feature list: RAG with 9 vector DBs, multimodal voice/image, RBAC/LDAP/SCIM/SSO, Pipelines plugins'
-    accessed: '2026-08-13'
+    shows: 'README: "Connect local models through Ollama, use OpenAI-compatible APIs for local and cloud
+      models"; the ecosystem list includes "Knowledge Base Sync (oikb)".'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 20c55ae4ba907a112dd497bbb3be0c1d90a0a6b1da197981c631cb55711a9357
+    content_sha256: 62dfcb5d87ecdd71f90107d78776eb6eebbbf733ced9b41c84db073f36df285b
   - url: https://docs.openwebui.com/features/
-    shows: 'Features page: "13 vector databases" ChromaDB and PGVector officially maintained, plus non-core
-      integrations; RBAC, SSO/OIDC/LDAP and "SCIM 2.0"; Pipelines, MCP and OpenAPI servers; "Chat with Ollama,
-      OpenAI, Anthropic, or any OpenAI-compatible provider from a single interface."'
-    accessed: '2026-09-29'
+    shows: 'Features index: "Ask questions about your documents, build a knowledge base"; "Give models tools,
+      connect MCP or OpenAPI servers"; "Add pipes, filters and actions that change how Open WebUI works";
+      "Talk instead of typing, hear replies, hold voice calls"; "Generate and edit images, create videos";
+      "Sign in with Google, Microsoft, OIDC, LDAP or SCIM"; models can "compare models side by side".'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 9f18639f86b140da071da659d2a10eee8cfd60649366cc3fbceb075314224328
+    content_sha256: d407c948c78c3b9eeda627a93a5a879b699902b1c802bf701ed522f8090d0662
+  - url: https://docs.openwebui.com/features/authentication-access/
+    shows: 'Auth page: "Users authenticate via SSO, OIDC, SAML 2.0, LDAP or local credentials. SCIM provisions
+      users and groups automatically"; includes "Role-Based Access Control (RBAC)".'
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: 16c3aacc4785b747755dbaa4ef77600462a9c91dc6d8eeddda40eca0234b25d7
+  - url: https://docs.openwebui.com/features/images/
+    shows: Images page covers "OpenAI-Compatible Image APIs", "Gemini" and "ComfyUI" backends.
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: c520fc87bdfc1003281034a9bfacf881bb9dd80ce9d60947ac6ebb84d0b031c1
+  - url: https://docs.openwebui.com/features/functions/
+    shows: 'Functions page: "Pipe: shows up as a model in the model selector"; "Filter: runs around a model".'
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: 0f18d56a4e62ab2dbc97bb83af4f1a7d097ca63bc005f8257e9766a05a67fb56
+  - url: https://docs.openwebui.com/features/tools/
+    shows: Tools page lists "MCP Servers", "OpenAPI Tool Servers" and "Pipelines" (a separate Python server
+      for filters and pipes).
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: e955fb280c1c985864dfd9d461959f9351909b5c8c5f121862305d5fdb8492f6

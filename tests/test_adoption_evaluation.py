@@ -643,11 +643,15 @@ def test_load_inputs_reads_the_declaration_off_the_registry():
     # areal (R-2026-12-20-f): its only PyPI release is a 1.x line the README no longer installs.
     assert inputs.non_primary_artifacts["areal"] == {("pypi", "areal")}
     assert inputs.declared_artifacts["areal"] == {"github"}
+    # openmausbot: its npm package runs the same app, a minority install path beside the desktop
+    # installers it mainly ships through, the same shape as swe-agent's PyPI release.
+    assert inputs.non_primary_artifacts["openmausbot"] == {("npm", "openmausbot")}
+    assert inputs.declared_artifacts["openmausbot"] == {"github"}
     # Nothing else declares one, so nothing else can have moved.
     assert set(inputs.non_primary_artifacts) == {
         "hexabot", "yomo", "afrobench", "qdrant", "milvus", "langtrace", "carla", *speech_packages,
         "zkml", *vision_packages, *traction_repos, *rulings_r, "pi-coding-agent", "kimi-code-cli", "skyrl", "muse-glimmer",
-        "muse-spark", "tinfoil", "areal",
+        "muse-spark", "tinfoil", "areal", "openmausbot",
     }
 
 

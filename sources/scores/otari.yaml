@@ -15,56 +15,57 @@ openness:
       service:
         value: hosted Otari.ai platform on the same core
   confidence: high
-  note: 'Otari''s gateway is Apache-2.0 and self-hostable via Docker Compose, and Mozilla AI''s hosted Otari.ai
-    platform runs on that same published code rather than on a separately licensed piece. A hosted convenience
-    alongside a complete open core is not the same as gating: nothing in the source is withheld or paywalled.'
+  note: 'Otari''s gateway is Apache-2.0 and self-hostable with Docker Compose, and its docs offer a hosted
+    version at Otari.ai alongside free self-hosting. The hosted service is a convenience beside a complete
+    open core: nothing in the source is withheld or paywalled.'
   raw: license:Apache-2.0(OSI, core);source:public;self-host:yes(Docker Compose);service:hosted Otari.ai
     platform on the same core
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-19'
   sources:
   - url: https://github.com/mozilla-ai/otari
-    shows: Apache-2.0; OpenAI-compatible gateway; self-host via Docker Compose
-    accessed: '2026-08-13'
+    shows: 'Repo page: "Open-source AI gateway you run yourself. One endpoint for 40+ providers, with virtual
+      keys, budgets, and usage tracking." and "Apache-2.0 license"'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 7cf4779a42242702718ade1f98eeb9497fe4f66ff73f3e4152a94c1bdfc34a2d
+    content_sha256: 8c3a16a5201666555fc5e5a06dc12ff3f518513d7e9b7b06ea8178c976744a8b
     establishes:
     - license
     - source
     - self-host
   - url: https://cdn.jsdelivr.net/gh/mozilla-ai/otari@main/LICENSE
-    shows: The LICENSE file in the repository is the Apache License, Version 2.0, with the notice "Copyright
-      2026 Mozilla.ai" and "Licensed under the Apache License, Version 2.0".
-    accessed: '2026-09-29'
+    shows: The LICENSE file is the Apache License, Version 2.0, with the notice "Copyright 2026 Mozilla
+      AI" and "Licensed under the Apache License, Version 2.0".
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 1e14c0a6ef99f7be39b327ae1ee922d03d176fabcaae8913317b7c13cf21fb96
+    content_sha256: 30078ba18edbd0d4af50794bd36d7491afe8211b2fa766b439ef772d403a60fd
     establishes:
     - license
   - url: https://cdn.jsdelivr.net/gh/mozilla-ai/otari@main/README.md
-    shows: The README ends with the license line "Apache 2.0. See [LICENSE](LICENSE)." and says "Run Otari
-      standalone with your own database and provider keys, or connect a data plane to [otari.ai](https://otari.ai)."
-      and gives a "docker compose up -d" setup.
-    accessed: '2026-09-29'
+    shows: The README ends with the license line "Apache 2.0. See [LICENSE](LICENSE)." and gives a "docker
+      compose up -d" setup; it also lists "Optional code execution, web search, MCP, inference guardrails,
+      and file understanding" and "Optional profiles add the code sandbox and web search services".
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 0fe063ec9da00cae95e0c14af83e80118d3fede541880996bfefc7463197f935
+    content_sha256: 1359124ba47567388ac862c93a73690300cf1b49f878643a6e1d9a3b45061ad1
     establishes:
     - source
     - self-host
-  - url: https://cdn.jsdelivr.net/gh/mozilla-ai/otari@main/docs/modes.md
-    shows: The runtime modes page says standalone "serves the full API, stores keys, budgets, and usage
-      locally" and that "Multi-provider fallback is therefore available without otari.ai when you configure
-      a policy."
-    accessed: '2026-09-29'
+  - url: https://cdn.jsdelivr.net/gh/mozilla-ai/otari@main/docs/index.md
+    shows: The docs home says "You can run it yourself for free, or use the hosted version at [otari.ai]".
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: e272a74e87c2af2fa9585c1ad0202eeba2d419ad2dd39cb2e63a193387195cdc
+    content_sha256: eebfae75c2eba74ae2f8cc287eef0197180bf91223ba43e739891a164c69e74d
     establishes:
     - self-host
   - url: https://cdn.jsdelivr.net/gh/mozilla-ai/otari@main/pyproject.toml
     shows: The project file was searched for proprietary, commercial, enterprise, paid and premium licensing
       terms and shows none; its only license mention is "with the SIL OFL text the license requires to travel
       with it" for a bundled font.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: c47c1e8e838dc5d029a571e5f1879908a9b157ae877ca742c0d94775d8435484
+    content_sha256: c884c2452a2b23467bd1190e13898e7129e3cfe1d8c3b3ee16bbe80c92b3d84e
+    establishes:
+    - license
 adoption:
   level: 1
   reach: <1K stars
@@ -93,18 +94,25 @@ capability:
   confidence: medium
   note: Otari is an OpenAI-compatible gateway to many providers behind one API, with virtual keys, per-user
     budgets, usage tracking and sandboxed server-side code execution.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-19'
   sources:
   - url: https://github.com/mozilla-ai/otari
-    shows: 40+ providers, virtual keys, budgets, usage tracking, sandboxed code execution
-    accessed: '2026-08-13'
+    shows: 'Repo page: "One endpoint for 40+ providers, with virtual keys, budgets, and usage tracking."'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 7cf4779a42242702718ade1f98eeb9497fe4f66ff73f3e4152a94c1bdfc34a2d
+    content_sha256: 8c3a16a5201666555fc5e5a06dc12ff3f518513d7e9b7b06ea8178c976744a8b
+  - url: https://cdn.jsdelivr.net/gh/mozilla-ai/otari@main/README.md
+    shows: The README ends with the license line "Apache 2.0. See [LICENSE](LICENSE)." and gives a "docker
+      compose up -d" setup; it also lists "Optional code execution, web search, MCP, inference guardrails,
+      and file understanding" and "Optional profiles add the code sandbox and web search services".
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: 1359124ba47567388ac862c93a73690300cf1b49f878643a6e1d9a3b45061ad1
   - url: https://blog.mozilla.ai/otari-own-your-ai-stack/
     shows: 'Launch post feature lists: "Virtual API keys: Hashed, named, optionally-expiring keys bound
       to a user", "Usage and spend tracking: Real-time cost calculation across providers", "Sandboxed code
       execution. A Docker-isolated Python REPL, invoked server-side when a model needs to run code", and
       "Per-user spending caps with configurable reset windows".'
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 8c7a3671876d7e02ed029bd5bf4c79b31a15d69794fc68b137ccee7404762386
+    content_sha256: 52aa634b841d0df1d46d751e1f64ce8076ed468ed2036c537327a4b52be47aff

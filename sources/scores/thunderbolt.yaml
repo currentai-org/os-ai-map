@@ -1,11 +1,14 @@
 product: thunderbolt
 openness:
-  score: 5
-  class: open_source
+  score: 2
+  class: source_available
   components:
     license:
     - name: MPL-2.0
-      detail: OSI
+      detail: OSI, community code
+    - name: none-declared
+      detail: admin/ directory published with no license grant, its admin server runs in every documented
+        self-hosted deployment
     source:
       value: public
       detail: github.com/thunderbird/thunderbolt
@@ -13,68 +16,100 @@ openness:
       value: primary
       detail: enterprise self-hosting
   confidence: high
-  note: OSI-licensed (MPL-2.0), full source public from launch, designed primarily for self-hosting - a
-    true open AI client.
-  raw: license:MPL-2.0(OSI);source:public(github.com/thunderbird/thunderbolt);self-host:primary(enterprise
+  note: Thunderbolt's community code is published under MPL-2.0, but the admin directory behind its organization
+    administration screens is published with no license grant, and every documented self-hosted deployment
+    runs that admin server. Until that directory was split out the whole client was MPL-2.0 and read as
+    fully open source.
+  raw: license:MPL-2.0(OSI, community code)+none-declared(admin/ directory published with no license grant,
+    its admin server runs in every documented self-hosted deployment);source:public(github.com/thunderbird/thunderbolt);self-host:primary(enterprise
     self-hosting)
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-20'
   sources:
   - url: https://github.com/thunderbird/thunderbolt
-    shows: public source repo under MPL-2.0; "AI You Control" self-hosted client
-    accessed: '2026-08-13'
+    shows: 'Public source repo whose sidebar reads "MPL-2.0 license"; the description is "AI You Control:
+      Choose your models. Own your data. Eliminate vendor lock-in."'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 2f9da909558f8053ad88a7cc6fefdfb5245b28a2484911cb353dd6ff48a9f147
+    content_sha256: 7201d329cfeeaf9102279bb8483eb9a0e50bca9fe44bfb76bb473a94963c0f5c
+    establishes:
+    - source
+    - self-host
+  - url: https://cdn.jsdelivr.net/gh/thunderbird/thunderbolt@main/LICENSING.md
+    shows: 'Licensing by directory: "The community code is licensed under the Mozilla Public License 2.0"
+      while the admin/ directory is "UNLICENSED, license TBD" and "explicitly excluded" from the community
+      MPL grant; "UNLICENSED means no software license is granted for that implementation by publication".'
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: 584a90f98aa2c78325728441d7b1fd7d3b90570dfec33db3471494511e264200
+    establishes:
+    - license
+  - url: https://cdn.jsdelivr.net/gh/thunderbird/thunderbolt@main/admin/LICENSE
+    shows: The admin directory's own notice reads "Thunderbolt Admin — UNLICENSED; license TBD", "All rights
+      reserved. No software license is granted for this version by publication of its source."
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 0599b0f43a36e7af7d4f49db43674422769b69daf6ee4769841f8f12b4fe2d4e
     establishes:
     - license
     - source
-    - self-host
   - url: https://cdn.jsdelivr.net/gh/thunderbird/thunderbolt@main/LICENSE
     shows: The repository LICENSE file opens with the heading "Mozilla Public License Version 2.0" and carries
       the full license text.
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
     content_sha256: 4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1
     establishes:
     - license
   - url: https://cdn.jsdelivr.net/gh/thunderbird/thunderbolt@main/README.md
-    shows: 'The README License section says "Thunderbolt is licensed under the [Mozilla Public License 2.0](./LICENSE)."
-      and invites readers to try it: "We encourage you to self-host it and try it out".'
-    accessed: '2026-09-29'
+    shows: The README License section says the "community code is licensed under the [Mozilla Public License
+      2.0](./LICENSE)" and the intro calls Thunderbolt an AI client that "can be deployed on-prem anywhere".
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 9f90e7a6c5b35fabfd89dbf8bdded6da5c7018cc07a218de510c885e30aa9d54
+    content_sha256: eff247ac3de0a916407d6eb42affa5ce6b03be3ef563053be80c0f063ef979a2
     establishes:
+    - license
     - source
     - self-host
-  - url: https://www.phoronix.com/news/Mozilla-Thunderbolt
-    shows: MZLA launches Thunderbolt as an open source enterprise AI client (Apr 2026)
-    accessed: '2026-08-13'
+  - url: https://www.thunderbolt.io/docs/self-hosting/docker-compose
+    shows: The Docker Compose deployment runs an "admin-backend" container, "The admin API behind the admin
+      screens", beside the frontend, backend, postgres and sync services; the guide documents no deployment
+      without it.
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 118a2cc3e8d059ffef88676183f572fa068d1152a104c4fc3276c19a350da53e
+    content_sha256: ec2eafcdd8600302e20f838627ac3c4eeac3205bbfe38c95ec048ca841738c30
     establishes:
-    - source
-  - url: https://www.thunderbolt.io/docs
-    shows: The docs introduction says "Thunderbolt is an open-source, cross-platform AI client for web,
-      mobile, and desktop" and warns that it is "not yet intended for production use".
-    accessed: '2026-09-29'
+    - license
+    - self-host
+  - url: https://www.thunderbolt.io/docs/faq
+    shows: The FAQ says provider keys and built-in models "are managed under Admin → Connections" and, on
+      a paid or hosted version, "Not currently, but there is enterprise support available."
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 46db1088bb4d0d20cdc82151a8026c80cfb924499ebad075c42343ba44a35898
+    content_sha256: ad202b2073ac9fa5ad846527e5365789e1b3c9b22b39086b846e1085ff625532
     establishes:
-    - source
+    - self-host
   - url: https://www.thunderbolt.io/docs/self-hosting/
-    shows: 'Self-hosting overview: "Every self-hosted target uses the same stack" and can be deployed through
-      Docker Compose, Kubernetes or Pulumi (AWS).'
-    accessed: '2026-09-29'
+    shows: Self-hosting overview offers deployment targets including "AWS with Pulumi" and Kubernetes with
+      "one helm install", alongside Docker Compose.
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 601435113717f8098d975b65d87a885408ec96d05c78547a8ee81d276c3f0848
+    content_sha256: 895b59e385ec751339a34d4f511569d9febd54ddfcac6357141d28ecb1faecb0
     establishes:
     - self-host
+  - url: https://api.github.com/repos/thunderbird/thunderbolt
+    shows: GitHub repository record reports license key "mpl-2.0" with SPDX id "MPL-2.0", which reflects
+      the root LICENSE only.
+    accessed: '2026-12-19'
+    http_status: 200
+    content_sha256: 5127c06f561745def68927edef5d64c7b5f2852adc1f21259ae341235ed5a454
+    establishes:
+    - source
 adoption:
   level: 2
   signal_type: reported_traction
   confidence: low
-  note: Thunderbolt launched in April 2026 and is still in active development and mid-security-audit, with
-    no usage figures disclosed. It is backed by the Mozilla and Thunderbird brand, but early enough that
-    no real adoption signal yet exists.
+  note: Thunderbolt launched in April 2026 and publishes no usage figures. Mozilla and Thunderbird back
+    it, but no adoption signal exists for it yet.
   sources:
   - url: https://www.theregister.com/2026/04/16/mozilla_thunderbolt_enterprise_ai_client/
     shows: launch coverage; positioned vs Copilot/ChatGPT Enterprise/Claude Enterprise
@@ -84,45 +119,45 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  value: 'model breadth: any OpenAI-compatible endpoint (Anthropic, OpenAI, Mistral, Fireworks, local Ollama
-    or llama.cpp) plus ACP-compatible agents; surfaces: chat, search, research, automations, skills, voice
+  value: 'model breadth: Anthropic, OpenAI, OpenRouter, Tinfoil or any OpenAI-compatible endpoint (including
+    local Ollama) plus ACP-compatible agents; surfaces: chat, search, research, automations, skills, voice
     mode, file upload; platforms: web + native Linux/Windows/macOS/iOS/Android clients; self-host: primary
-    via Docker Compose, Kubernetes or Pulumi; multi-user: enterprise SAML single sign-on'
+    via Docker Compose, Kubernetes or Pulumi (AWS); multi-user: enterprise OIDC/SAML single sign-on'
   confidence: medium
   note: Thunderbolt covers chat, search, research, automations, skills, voice input and file upload across
     web, desktop and mobile clients, with any OpenAI-compatible model or ACP agent and enterprise single
     sign-on.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-19'
   sources:
   - url: https://www.ghacks.net/2026/04/20/mozillas-mzla-technologies-launches-thunderbolt-an-open-source-self-hosted-enterprise-ai-client/
-    shows: 'feature set: chat/search/research/task automation across web + native apps, multi-provider +
-      Ollama'
-    accessed: '2026-08-13'
+    shows: gHacks describes a "unified interface for chat, search, and research functions" and "automation
+      features for scheduling and repeating tasks".
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 330f7b592c9030a2d976d62158d7bb21cc865e85d4e85c9c77eef769f4520061
+    content_sha256: fc0eb1861816066c2226f8b34795b163b6c920fa4b46d09e94e7495771008654
   - url: https://www.thunderbolt.io/blog/whats-new-in-thunderbolt
-    shows: 'August 2026 product update lists released features: voice mode ("Talk to Thunderbolt instead
-      of typing."), file upload ("Bring your own files directly into the chat"), SAML/SSO ("organizations
-      can configure Thunderbolt to use their internal identity provider") and "Users can now create and
-      save custom Skills".'
-    accessed: '2026-09-29'
+    shows: 'Product update lists released features: voice mode ("Talk to Thunderbolt instead of typing."),
+      file upload ("Bring your own files directly into the chat"), SAML/SSO ("organizations can configure
+      Thunderbolt to use their internal identity provider") and "Users can now create and save custom Skills".'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 41a30ad781a293e919d0f3374c19cac73bcf8ea2ceadfc93206c9a844295f3eb
+    content_sha256: 385da3ceb4ac94a4a36a036af0f58774d0ec464d606157e693b268fd1d160812
   - url: https://www.thunderbolt.io/docs/customize/
-    shows: 'Customization page lists primitives; Models: "Use any OpenAI-compatible model: on-device, on-prem,
-      or cloud." and MCP servers can be added.'
-    accessed: '2026-09-29'
+    shows: Customization page lists model providers Anthropic, OpenAI, OpenRouter and Tinfoil plus "Any
+      OpenAI-compatible endpoint on this machine"; MCP servers can be added.
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 23352d2e5aa2d4e92a5a272e9cff5664aea86b036b538cc65b19e0803ac9dc1d
+    content_sha256: 2d9dc96ee40d59cceb6041e2e61e63c658e9b3e2026b5cd09107e49d2af4e5a8
   - url: https://www.thunderbolt.io/blog/mozilla-introduces-thunderbolt
-    shows: 'Launch announcement of April 16, 2026: chat, search and research with MCP and ACP support and
-      "native applications for Windows, macOS, Linux, iOS, and Android".'
-    accessed: '2026-09-29'
+    shows: 'Launch announcement: chat, search and research with "Model Context Protocol (MCP) servers, and
+      agents with the Agent Client Protocol (ACP)" and "native applications for Windows, macOS, Linux, iOS,
+      and Android".'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 274f88065423ac5d90bfe43fd0037d6e75a858e227246dec6ffe5ca8254aa39d
-  - url: https://www.thunderbolt.io/docs/development/quick-start/
-    shows: Quick start says a provider key is needed for "Anthropic, OpenAI, Mistral, Fireworks, or any
-      OpenAI-compatible endpoint".
-    accessed: '2026-09-29'
+    content_sha256: f00970419264f558466b70cffdd349c10d57b63d73eebdd19f3ab282009b60d1
+  - url: https://www.thunderbolt.io/docs
+    shows: Docs say sign-in runs through "OIDC or SAML against the identity provider you already operate"
+      and the server stack runs on "a single Docker host, a Kubernetes cluster, or AWS".
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: d137ce8a968950962ecb8deff2f714ac2d5d96fafc590b52de910b90964d0597
+    content_sha256: 9c48a24c16b47e3bb583144a05e4a88f6e914b656a3f25b50d0e0b44c0d03da9

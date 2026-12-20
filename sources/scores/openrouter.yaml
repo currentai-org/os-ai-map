@@ -12,16 +12,18 @@ openness:
     self-host:
       value: none
   confidence: high
-  note: 'A proprietary hosted routing gateway with no published source and no self-hosting: the closed counterpart
-    to open gateways such as LiteLLM.'
+  note: OpenRouter is a proprietary hosted routing gateway with no published source and no self-hosted build.
+    It is the closed counterpart to open gateways such as LiteLLM.
   raw: license:proprietary(hosted gateway);source:closed(SDK present, core service closed);self-host:none
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-19'
   sources:
   - url: https://openrouter.ai/
-    shows: hosted unified API gateway across 400+ models/60+ providers; proprietary service (no self-host)
-    accessed: '2026-08-13'
+    shows: 'Hosted unified API gateway: "700+ models for text, images, video, audio, and more from 100+
+      providers." with "Pay as you go, no subscriptions."; a proprietary hosted service with no self-host
+      option.'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 1feed682beaf51d79877ead5ea6e0255cd3adc23e264f8ba99fa47bd6886d4db
+    content_sha256: 1920e984a65b1779f14df997cb9971299605347e01c62656b4678c199224cb44
     establishes:
     - license
     - source
@@ -31,49 +33,48 @@ openness:
       code of any portion of the Service" and state that the Materials "are the property of OpenRouter or
       our third-party licensors". Searched the body for self-host, on-prem, open source and open-source:
       none.'
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 8d1278108d70c3a2670f09a1088e0b5d6f92659e5169dc4f31664e6d5aea732e
+    content_sha256: 618b8cb5595e35b6b29362a0ab1ed9cec5f7e2d895e4957ec1aeef3cdd80f4aa
     establishes:
     - license
     - source
     - self-host
   - url: https://openrouter.ai/
-    shows: 'Homepage describes a hosted service: "Generate anything through a single, unified interface.
-      All major models in one place." Searched the body for self-host, on-prem and license offers: none
-      (the only open-source mention describes a third-party coding agent).'
-    accessed: '2026-09-29'
+    shows: 'Homepage describes a hosted service: "OpenRouter picks the model and provider for each request"
+      on "one neutral platform". Searched the body for self-host, on-prem and license offers: none (the
+      only open-source mention describes a third-party coding agent).'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 5d6c810713f85f185cff4fb2ad8abf27bf97653ea9e1e4c91691057f2bcc3063
+    content_sha256: 1920e984a65b1779f14df997cb9971299605347e01c62656b4678c199224cb44
     establishes:
     - self-host
 adoption:
   level: 5
-  reach: '>10M'
-  signal_type: usage_volume
-  confidence: high
-  note: Adoption is measured by OpenRouter's own reported user count, disclosed on its homepage, which clears
-    the mass-market threshold. Because the vendor does not say whether that count is active or cumulative,
-    it is read as a usage-volume signal rather than an active-user one.
-  last_verified: '2026-09-29'
+  reach: mass-market
+  signal_type: reported_traction
+  confidence: medium
+  note: OpenRouter's homepage states how many users it has without saying whether that is a running total
+    or an active count, and a smaller figure beside it counts people using apps built on OpenRouter. The
+    reading takes the larger figure as a total of accounts rather than monthly active use, so confidence
+    stays medium.
+  last_verified: '2026-12-20'
+  banded_quantity: OpenRouter-stated users on its homepage (15M+), not said to be active or cumulative;
+    a separate 4.2M+ counts users of apps built on it
   sources:
   - url: https://openrouter.ai/
-    shows: 'vendor headline: 100T monthly tokens, 8M+ global users, 400+ models / 60+ providers'
-    accessed: '2026-06-04'
-  - url: https://openrouter.ai/
-    shows: 'Homepage stat tiles: "200T+ Monthly Tokens", "10M+ Global Users", "80+ Providers", "500+ Models".'
-    accessed: '2026-08-14'
+    shows: 'Homepage stats read "users15M+" beside "monthly tokens1100T+" and "models700+", with no word
+      on whether the user figure is active or cumulative; a separate line counts people using apps built
+      on it: "250k+ apps using OpenRouter with 4.2M+ users globally".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 42ed60b04fcb74780074943db6f21f0b57cd528c9c7389df72d8ed6b56055d07
+    content_sha256: 2c943f8786ca4d39b399d922cb15b6fcc180a879c34367a5197161ba663e201b
   - url: https://techcrunch.com/2026/05/26/openrouter-more-than-doubles-valuation-to-1-3b-in-a-year/
-    shows: corroborates ~100T tokens/mo and $1.3B valuation (May 2026)
-    accessed: '2026-06-04'
-  - url: https://openrouter.ai/
-    shows: 'Homepage stat tiles: "10M+" Global Users, "500T+" Monthly Tokens, "80+" Providers and "500+"
-      Models, beside "All major models in one place."'
-    accessed: '2026-09-29'
+    shows: 'Headline: "OpenRouter more than doubles valuation to $1.3B in a year"; corroborates the scale
+      of the gateway (May 2026), with no user count of its own.'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 5d6c810713f85f185cff4fb2ad8abf27bf97653ea9e1e4c91691057f2bcc3063
+    content_sha256: d8697c68af788b0440205a5605412e70acf242b323d2493de353fca0dbf075fd
 capability:
   score: 5
   basis: feature_matrix
@@ -84,28 +85,23 @@ capability:
   note: OpenRouter offers models from many providers behind one OpenAI-compatible API, with automatic routing
     and fallback, prepaid billing and provider and model rankings. It is a closed hosted service; LiteLLM
     is the comparable gateway that can be self-hosted.
-  last_verified: '2026-09-29'
+  last_verified: '2026-12-19'
   sources:
   - url: https://openrouter.ai/
-    shows: 400+ models, 60+ providers, routing/fallback, cost tracking, OpenAI-compat
-    accessed: '2026-08-13'
+    shows: 'Homepage: "700+ models for text, images, video, audio, and more from 100+ providers."; "Failover
+      is on by default, so you don''t write retry logic or pay for failed requests."; "Choose which providers
+      can see your prompts"; Rankings in the navigation.'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 1feed682beaf51d79877ead5ea6e0255cd3adc23e264f8ba99fa47bd6886d4db
-  - url: https://openrouter.ai/
-    shows: Homepage lists "Fall back to other providers when one goes down." and "Protect your organization
-      with fine grained data policies." alongside the stat tile "500+" Models and "80+" Providers, with
-      a Rankings page in the navigation.
-    accessed: '2026-09-29'
-    http_status: 200
-    content_sha256: 5d6c810713f85f185cff4fb2ad8abf27bf97653ea9e1e4c91691057f2bcc3063
+    content_sha256: 1920e984a65b1779f14df997cb9971299605347e01c62656b4678c199224cb44
   - url: https://openrouter.ai/docs/quickstart
     shows: Quickstart says "It handles fallbacks automatically and picks the most cost-effective option
       for each request." and "You can also use the OpenAI SDK pointed at OpenRouter as a drop-in replacement."
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 5351dab99d2fea966c483d747d617d012f27e94812474ff54796a4fd3193e08a
+    content_sha256: 4b2193c8772c999607a08a1881949a1ad22c5a817647ed80efb82396e9d4f766
   - url: https://openrouter.ai/pricing
     shows: 'Pricing page describes prepaid credits: "Buy credits" and usage "deducted from your credits".'
-    accessed: '2026-09-29'
+    accessed: '2026-12-19'
     http_status: 200
-    content_sha256: 4cf795d8e6389336ac35f2d5a74cfa7d886b40f4c218f02cf170aea4ee66f557
+    content_sha256: f0bed3054d39c8296e9c49d756810c85b72f62c999e5cc6dc494a862c30d7617
