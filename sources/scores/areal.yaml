@@ -38,28 +38,25 @@ openness:
     - source
     - core-gated
 adoption:
-  level: 1
-  signal_type: reported_traction
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
   confidence: medium
-  banded_quantity: 175 monthly downloads of areal 1.0.4, a release line the repository left behind for the
-    2.x line - a count of a superseded version rather than a count of use
-  note: AReaL's only PyPI release, 1.0.4, was uploaded 2026-06-10, while the repository has moved on to
-    the 2.x line, with v2.1.2 released 2026-12-05, so a download count from the old package measures a version
-    the project has left behind rather than current use. No stronger usage signal is available, since GitHub
-    stars measure attention rather than use.
-  last_verified: '2026-12-18'
+  note: AReaL is installed from a clone of its repository rather than from a package registry, and its only
+    PyPI release belongs to a line the project has left, so GitHub stars are the remaining signal. Stars
+    measure attention rather than use, so this reading is directional.
   sources:
   - url: https://pypi.org/pypi/areal/json
     shows: info.version 1.0.4 with a single entry in `releases`, uploaded 2026-06-10T06:48:31Z. The package
       has made no other release, so the registry line has never moved past 1.x while the repository is on
       2.x.
-    accessed: '2026-12-18'
+    accessed: '2026-12-20'
     http_status: 200
     content_sha256: 0d186632b2f12deeeefad7706aba8dd5287a71e0e8982ead3ea3550fcc815792
   - url: https://api.github.com/repos/areal-project/AReaL/releases/latest
     shows: tag_name v2.1.2, published_at 2026-12-05T03:10:32Z, prerelease false - the current stable release
       line, one major above the sole PyPI release.
-    accessed: '2026-12-18'
+    accessed: '2026-12-20'
     http_status: 200
     content_sha256: 146ebedf5d869bc0bb3a89f3c0d86152734baea5bc549279864484c9813f5b44
   - url: https://pypistats.org/api/packages/areal/recent
@@ -69,11 +66,17 @@ adoption:
     http_status: 200
     content_sha256: 086ef3879e5f0381129852529cd4039f0daf791c5a66cf1372f1307090a02a76
   - url: https://api.github.com/repos/areal-project/AReaL
-    shows: 'Repo metadata for areal-project/AReaL: stargazers_count 5975, archived false, pushed_at 2026-12-18
-      - the attention figure the note contrasts with the download count.'
-    accessed: '2026-12-18'
+    shows: 'Repo metadata for areal-project/AReaL: stargazers_count 5978, archived false - the figure the
+      level is read from.'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 8b60648809315f2d704eb02bd10719f431cde3e387553f24e7cffe67106c14b6
+    content_sha256: 05ca042081e831aee34959c3bf8ea0a83c01004c60d515a4fb29fdca5939cf12
+  - url: https://raw.githubusercontent.com/areal-project/AReaL/main/README.md
+    shows: '"First, install the package:" followed by "git clone https://github.com/areal-project/AReaL",
+      "pip install uv" and "uv sync --extra cuda"; the README gives no pip install of the areal package.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: e8b9ff4d825b403bf946ca246deda1cc713bff3613fa9e25fe04be187da671a9
 capability:
   score: 4
   basis: feature_matrix

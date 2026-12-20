@@ -446,6 +446,8 @@ def test_the_declared_non_primary_artifacts_are_the_ones_that_were_ruled_on():
         ("langtrace", "pypi", "langtrace-python-sdk"),
         ("carla", "pypi", "carla"),
         ("zkml", "crates", "zkml"),
+        # R-2026-12-20-f: a 1.x release line the README no longer installs.
+        ("areal", "pypi", "areal"),
     } | {("afrobench", "huggingface_dataset", repo) for repo in AFROBENCH_MEMBERS} | {
         (slug, "pypi", package) for slug, package in SPEECH_MODEL_PACKAGES.items()
     } | {(slug, "pypi", package) for slug, package in VISION_MODEL_PACKAGES.items()} | {
