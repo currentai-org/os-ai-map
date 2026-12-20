@@ -51,25 +51,30 @@ openness:
     - self-host
 adoption:
   level: 5
-  reach: '>10M'
-  signal_type: usage_volume
-  confidence: high
-  note: OpenRouter reports its own user count on its homepage. The vendor does not say whether that count
-    is active or cumulative, so it is treated as a measure of usage volume rather than of active users.
-  last_verified: '2026-12-19'
+  reach: mass-market
+  signal_type: reported_traction
+  confidence: medium
+  note: OpenRouter's homepage states how many users it has without saying whether that is a running total
+    or an active count, and a smaller figure beside it counts people using apps built on OpenRouter. The
+    reading takes the larger figure as a total of accounts rather than monthly active use, so confidence
+    stays medium.
+  last_verified: '2026-12-20'
+  banded_quantity: OpenRouter-stated users on its homepage (15M+), not said to be active or cumulative;
+    a separate 4.2M+ counts users of apps built on it
   sources:
+  - url: https://openrouter.ai/
+    shows: 'Homepage stats read "users15M+" beside "monthly tokens1100T+" and "models700+", with no word
+      on whether the user figure is active or cumulative; a separate line counts people using apps built
+      on it: "250k+ apps using OpenRouter with 4.2M+ users globally".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 2c943f8786ca4d39b399d922cb15b6fcc180a879c34367a5197161ba663e201b
   - url: https://techcrunch.com/2026/05/26/openrouter-more-than-doubles-valuation-to-1-3b-in-a-year/
     shows: 'Headline: "OpenRouter more than doubles valuation to $1.3B in a year"; corroborates the scale
-      of the gateway (May 2026).'
+      of the gateway (May 2026), with no user count of its own.'
     accessed: '2026-12-19'
     http_status: 200
     content_sha256: d8697c68af788b0440205a5605412e70acf242b323d2493de353fca0dbf075fd
-  - url: https://openrouter.ai/
-    shows: 'Homepage hero stats show "15M+" users, "1100T+" monthly tokens and "700+" models; a lower figure
-      sits beside the app list: "250k+ apps using OpenRouter with 4.2M+ users globally".'
-    accessed: '2026-12-19'
-    http_status: 200
-    content_sha256: 1920e984a65b1779f14df997cb9971299605347e01c62656b4678c199224cb44
 capability:
   score: 5
   basis: feature_matrix
