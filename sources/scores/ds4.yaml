@@ -78,35 +78,43 @@ adoption:
     http_status: 200
     content_sha256: c3c649c2144be45b6a6108451020f221a259f30a774c3006f842d92a0df99678
 capability:
-  score: 3
+  score: 4
   basis: feature_matrix
-  value: Engine for a short, chosen list of models (DeepSeek V4 and V4.1 Flash, GLM 5.x Flash and others);
-    tensor parallelism across two RDMA-connected Macs and on multi-GPU systems; opt-in batched sessions
-    with preallocated KV states, native grouped decode only on supported CUDA multi-GPU layouts and an ordered
-    fallback elsewhere; a disk KV cache; Metal, CUDA and ROCm on Strix Halo; OpenAI- and Anthropic-style
-    HTTP endpoints.
+  value: Engine for a short, chosen list of models (DeepSeek V4 and V4.1 Flash, GLM 5.x, Qwen3.8 Flash Next
+    and others); opt-in batched sessions with preallocated per-slot KV states and a shared prefill workspace;
+    native batching on Metal for resident Flash, V4.1 Flash (2-8 sessions), RDMA tensor-parallel V4.1 Flash
+    (3-8 sessions), GLM 5.3 through 2,051 visible tokens and Qwen3.8 Flash Next with resident weights, and
+    native grouped decode with mixed prefill and decode on supported CUDA multi-GPU layouts, with an ordered
+    fallback on other configurations; a disk KV cache that saves prefixes across slot reuse and server restarts;
+    tensor parallelism across two RDMA-connected Macs and on multi-GPU systems; Metal, CUDA and ROCm on
+    Strix Halo; OpenAI- and Anthropic-style HTTP endpoints.
   relative_to: vllm
-  relation: two_below
+  relation: one_below
   confidence: medium
-  note: ds4 runs a short list of chosen open-weight models, splits them across two Macs or several GPUs,
-    and keeps conversation caches on disk. Serving several users at once is optional and runs as true batching
-    only on some NVIDIA setups, elsewhere taking requests in turn, and it does not aim at the model breadth
-    of llama.cpp, so it sits two tiers below vLLM.
-  basis_detail: 'serving reach on the engine reading: tensor parallelism across two Macs over RDMA and across
-    GPUs, but batching of concurrent requests is opt-in and native only on some CUDA layouts, with other
-    backends running rows separately; two below vllm'
+  note: ds4 serves several conversations at once with true batching on Apple silicon for most of its models
+    and on supported NVIDIA multi-GPU setups, keeps each conversation's cache and saves shared prompt prefixes
+    to disk across requests and restarts, and splits a model across two Macs or several GPUs. It runs a
+    short list of chosen models and has no multi-machine serving beyond that split, so it sits one tier
+    below vLLM, level with llama.cpp and MLX LM.
+  basis_detail: 'serving reach on the engine reading: batched sessions with native grouped decoding on Metal
+    for resident Flash, V4.1 Flash (2-8 sessions), RDMA tensor parallelism (3-8 sessions), GLM 5.3 and Qwen3.8,
+    and on supported CUDA multi-GPU layouts; per-slot KV states with disk prefix reuse across requests,
+    slot reuse and restarts; tensor parallelism across two Macs and on multi-GPU systems; no multi-node
+    serving beyond that split and a deliberately short model list, which keep it one below vllm'
   last_verified: '2026-12-20'
   sources:
+  - url: https://raw.githubusercontent.com/antirez/ds4/main/docs/SERVER.md
+    shows: Batched sessions preallocate "independent KV states and queues requests when all slots are busy";
+      native batching rows include "Metal, resident V4.1 Flash | Native decoding for 2-8 sessions", "Metal
+      RDMA TP, V4.1 Flash | Native decoding for 3-8 sessions", "Metal, GLM 5.3 | Native batching through
+      2051 visible tokens" and "CUDA, supported multi-GPU Flash TP layout | Native grouped decode and mixed
+      prefill/decode"; "Disk caching saves useful prefixes across slot reuse and server restarts".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: ec8f643257d9e01dcf75bf0e7506fa86dba6541c3d471f28f76478ad921436d6
   - url: https://raw.githubusercontent.com/antirez/ds4/main/README.md
     shows: '"Using two 128 GB Macs connected with RDMA, you can run 4-bit DeepSeek Flash or GLM 5.3 Flash
       with tensor parallelism."; "**Model support is intentionally opportunistic**."'
     accessed: '2026-12-20'
     http_status: 200
     content_sha256: 1424107edee769acaac3c7d40f093ea97a77149dff1d030c44250bbb179fa54b
-  - url: https://raw.githubusercontent.com/antirez/ds4/main/docs/SERVER.md
-    shows: 'Batched sessions: "Native grouped decode and mixed prefill/decode" only on "CUDA, supported
-      multi-GPU Flash TP layout", "Ordered fallback" on single-GPU CUDA, and "Fallback executes the rows
-      separately."; the server has a "Disk KV cache".'
-    accessed: '2026-12-20'
-    http_status: 200
-    content_sha256: ec8f643257d9e01dcf75bf0e7506fa86dba6541c3d471f28f76478ad921436d6

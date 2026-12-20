@@ -82,18 +82,20 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  basis_detail: 'serving reach on the engine reading: a scheduler that groups requests into batches on the
-    GPU, serving several models and versions over gRPC and HTTP, but no KV cache management or model splitting
-    across devices; two below vllm'
+  basis_detail: 'serving reach on the engine reading, on the rule for servers whose models answer in one
+    pass, where a KV cache bounds nothing and 4 needs batching plus splitting across devices: a scheduler
+    that groups requests into batches on the GPU, serving several models and versions over gRPC and HTTP,
+    with no splitting of a model across devices; two below vllm'
   value: Production model server with gRPC and HTTP endpoints; a scheduler that groups individual inference
     requests into batches for joint execution on GPU, with latency controls; several models or versions
     served at once; TensorFlow models natively.
   relative_to: vllm
   relation: two_below
   confidence: medium
-  note: TensorFlow Serving sits two tiers below vLLM. It is a general model server built before the LLM-specific
-    serving techniques vLLM is judged on, paged attention, continuous batching, tensor parallelism, and
-    it documents none of them.
+  note: TensorFlow Serving batches concurrent requests on the GPU and serves several models, or several
+    versions of one model, behind gRPC and HTTP endpoints. It runs each model on a single device, with no
+    way to split a model across GPUs, and has none of the generation features, such as continuous batching,
+    that language-model engines add, so it sits two tiers below vLLM, level with Text Embeddings Inference.
   last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/tensorflow/serving/master/README.md

@@ -71,30 +71,51 @@ adoption:
     http_status: 200
     content_sha256: fa6555f1fac653dd4a012c287e97caf6046cce5f92a7a0f4c6c76fdedfb4d402
 capability:
-  score: 2
+  score: 3
   basis: feature_matrix
-  basis_detail: 'serving reach of the layer''s own surface, on the orchestration reading: installs and exposes
-    llama.cpp, FastFlowLM, Ryzen AI and vLLM backends behind OpenAI, Anthropic and Ollama APIs, adding no
-    request routing, batching or serving-state management of its own; one below triton-inference-server'
-  value: Local server exposing standard OpenAI, Anthropic and Ollama APIs over llama.cpp, FastFlowLM, Ryzen
-    AI and vLLM (ROCm) backends for LLM, speech, TTS and image generation; NVIDIA, AMD ROCm GPUs, XDNA2
-    NPU, Intel Arc and Apple silicon through those backends; experimental forwarding to OpenAI-compatible
+  basis_detail: 'serving reach of the layer''s own surface, on the orchestration reading: its own experimental
+    router picks one candidate model per request by ordered rules, model-backed classifiers or an LLM, falls
+    open to a default model and forwards the request, shipped in the public v2026.51.5 release; it manages
+    no serving state across replicas; two below vllm'
+  value: Local server exposing OpenAI, Anthropic and Ollama APIs over llama.cpp, FastFlowLM, Ryzen AI and
+    vLLM (ROCm) backends for LLM, speech, TTS and image generation; an experimental router (collection.router)
+    that selects a candidate model per request by first-matching rules, classifiers, zero-shot labels, cost
+    or an LLM-as-router, falling open to a default model, with a validation endpoint; NVIDIA, AMD ROCm GPUs,
+    XDNA2 NPU, Intel Arc and Apple silicon through its backends; experimental forwarding to OpenAI-compatible
     cloud providers.
-  relative_to: triton-inference-server
-  relation: one_below
+  relative_to: vllm
+  relation: two_below
   confidence: medium
-  note: Lemonade installs a local server that runs llama.cpp, FastFlowLM, Ryzen AI and vLLM behind the OpenAI,
-    Anthropic and Ollama APIs, reaching AMD's NPUs and GPUs, NVIDIA, Intel and Apple hardware. The batching,
-    caching and model splitting come from those engines; Lemonade itself adds no routing, batching or cache
-    management, where Triton at least batches and replicates requests, so it sits a tier below Triton, with
-    Docker Model Runner and RamaLama.
+  note: Lemonade runs llama.cpp, FastFlowLM, Ryzen AI and vLLM behind the OpenAI, Anthropic and Ollama APIs
+    on AMD, NVIDIA, Intel and Apple hardware, and adds a router of its own that picks a model for each request
+    by rules, classifiers or another model. It manages no prompt cache or replicas across engines, which
+    Dynamo and llm-d do, so it sits two tiers below vLLM, level with Triton.
   last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/lemonade-sdk/lemonade/main/README.md
     shows: '"Lemonade supports multiple inference engines for LLM, speech, TTS, and image generation, and
       each has its own backend and hardware requirements."; "**Lemonade Server** installs a service you
-      can connect to hundreds of great apps using standard OpenAI, Anthropic, and Ollama APIs."; "Lemonade
-      can also route to any OpenAI-compatible cloud provider".'
+      can connect to hundreds of great apps using standard OpenAI, Anthropic, and Ollama APIs."'
     accessed: '2026-12-20'
     http_status: 200
     content_sha256: 7f4780feae44fb9813985b8793a31803248bcd56788c9a01fd66de37b8a8c78b
+  - url: https://raw.githubusercontent.com/lemonade-sdk/lemonade/main/docs/api/router.md
+    shows: '"A `collection.router` model is a virtual model whose routing policy picks one of its candidate
+      models for each request"; "the server picks a candidate by the policy''s first-matching rule (fail-open
+      to `default_model`) and forwards the request to it", marked experimental.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 01eac0e4311cd5618d2caadab3bc3562ab59b95df539a89c9ef53474ff1117e6
+  - url: https://raw.githubusercontent.com/lemonade-sdk/lemonade/main/docs/dev/router-policy.md
+    shows: '"The Lemonade **Router** selects a model per request from a policy you author"; rules are "evaluated
+      top-to-bottom, **first match wins**"; `routing.classifiers` define model-backed classifiers, and a
+      policy may use an LLM-as-router block.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: bce200462403ed4e18b6f002f60a32e2b8cc654ac9fa797ce3309a6ee38527ae
+  - url: https://api.github.com/repos/lemonade-sdk/lemonade/releases/latest
+    shows: The latest public release, v2026.51.5 (published 2026-12-16, not a pre-release), notes that "The
+      router gains a cost classifier and cost_select sugar".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: ae3b5549c762c6ae764dbfa2f7f9e9ace282fa69edcd6f16ac77534548bb5056

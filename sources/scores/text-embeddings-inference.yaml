@@ -111,8 +111,10 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  basis_detail: 'serving reach on the engine reading: token-based dynamic batching for embedding and reranking
-    models on NVIDIA, AMD, Apple Metal and Intel CPU, but no model splitting across devices; one below text-generation-inference'
+  basis_detail: 'serving reach on the engine reading, on the rule for servers whose models answer in one
+    pass, where a KV cache bounds nothing and 4 needs batching plus splitting or sharding across devices:
+    token-based dynamic batching for embedding and reranking models on NVIDIA, AMD, Apple Metal and Intel
+    CPU, with no splitting of a model across devices; one below text-generation-inference'
   value: Embedding, reranking and sequence-classification server with token-based dynamic batching and a
     per-batch token budget; Nomic, BERT, CamemBERT, XLM-RoBERTa and other encoder architectures; NVIDIA
     CUDA, AMD Instinct through ROCm, Metal on Macs and Intel CPU, plus an ONNX backend; HTTP and gRPC APIs.
@@ -120,9 +122,10 @@ capability:
   relation: one_below
   confidence: medium
   note: Text Embeddings Inference serves embedding and reranking models with token-based batching of concurrent
-    requests on NVIDIA, AMD, Apple and Intel hardware. It runs each model on one device and supports a fixed
-    list of encoder families, where its sibling Text Generation Inference also splits models across GPUs
-    and caches attention state, so it sits one tier below Text Generation Inference.
+    requests on NVIDIA, AMD, Apple and Intel hardware. Embedding models need no attention cache between
+    requests, so its absence costs nothing; what holds it back is that each model runs on one device, with
+    no splitting across GPUs of the kind its sibling Text Generation Inference has, so it sits one tier
+    below Text Generation Inference.
   last_verified: '2026-12-20'
   sources:
   - url: https://cdn.jsdelivr.net/gh/huggingface/text-embeddings-inference/README.md

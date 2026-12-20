@@ -120,16 +120,20 @@ capability:
     batching, a shared and offloadable prompt cache, model splitting across chips and disaggregated prefill
     and decode. It runs only on AWS''s own hardware, where vLLM and SGLang span several vendors, so it sits
     one tier below them, level with Google''s TPU stack.'
-  basis_detail: 'serving reach on the engine reading: continuous batching, prefix caching and CPU KV offloading,
-    tensor and expert parallelism, and disaggregated inference served through vLLM''s own command, on AWS
-    Trainium and Inferentia only, which keeps it one below vllm'
+  basis_detail: 'serving reach on the engine reading, read on what Neuron itself supplies: the compiler,
+    runtime, NKI kernels and NxD Inference library that implement batched execution with block KV layout,
+    CPU KV offloading, tensor and expert parallelism and disaggregated prefill and decode on Trainium and
+    Inferentia. vLLM''s scheduler, which decides which requests join a batch, is upstream and counts here
+    only because Neuron implements the batched execution it drives; AWS hardware only, which keeps it one
+    below vllm'
   last_verified: '2026-12-20'
   sources:
   - url: https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/what-is-neuron.html
     shows: '"AWS Neuron is the software stack for running deep learning and generative AI workloads on AWS
       Trainium and AWS Inferentia."; "Advanced inference features: Continuous batching, prefix caching,
-      speculative decoding (EAGLE3 and DFlash), disaggregated inference, expert parallelism for mixture-of-experts
-      (MoE) models"; "You serve models with the standard vllm serve command and an OpenAI-compatible API."'
+      speculative decoding (EAGLE3 and DFlash), disaggregated inference, expert parallelism"; the documentation
+      covers the NxD Inference library, NKI kernels, the Neuron Compiler and Runtime, and "CPU KV offloading";
+      "You serve models with the standard vllm serve command and an OpenAI-compatible API."'
     accessed: '2026-12-20'
     http_status: 200
     content_sha256: 378a77c888cb822b377cd7c5f1c4f6da84a2e89e6093e426cb15a5c6685aec62

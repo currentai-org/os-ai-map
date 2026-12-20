@@ -64,17 +64,20 @@ capability:
   basis: feature_matrix
   basis_detail: 'serving reach of the layer''s own surface, on the orchestration reading: pulls models as
     OCI artifacts and serves them through llama.cpp, vLLM and Diffusers behind OpenAI- and Ollama-compatible
-    APIs, adding no request routing, batching or serving-state management of its own; one below triton-inference-server'
+    APIs; its dmrlet orchestrator maps containers to GPUs; it documents no request routing between models
+    or replicas, no batching and no serving-state management of its own; one below triton-inference-server'
   value: Pulls and runs models packaged as OCI artifacts; llama.cpp, vLLM and Diffusers engines, vLLM and
     Diffusers on Linux with NVIDIA GPUs; CPU, NVIDIA CUDA, AMD ROCm, Vulkan, Qualcomm Adreno and Apple silicon
-    through llama.cpp; OpenAI- and Ollama-compatible APIs.
+    through llama.cpp; OpenAI- and Ollama-compatible APIs; an experimental Helm chart and the dmrlet container
+    orchestrator for stateless inference containers with multi-GPU mapping.
   relative_to: triton-inference-server
   relation: one_below
   confidence: medium
   note: Docker Model Runner pulls models like container images and serves them through llama.cpp, vLLM or
     Diffusers behind OpenAI- and Ollama-compatible APIs, on most GPU vendors' hardware. The serving techniques
-    are those engines'; Docker's layer adds packaging and an API but no routing, batching or cache management
-    of its own, so it sits a tier below Triton, with Lemonade and RamaLama.
+    are those engines'; Docker's layer adds packaging, GPU mapping and an API but no routing between models
+    or replicas, batching or cache management of its own, so it sits a tier below Triton and Lemonade, with
+    RamaLama.
   last_verified: '2026-12-20'
   sources:
   - url: https://docs.docker.com/ai/model-runner/
@@ -84,3 +87,9 @@ capability:
     accessed: '2026-12-20'
     http_status: 200
     content_sha256: c006ce0b77bb7496bec68f6ef3faa2543288a1f048b791689a7a51721d20d01e
+  - url: https://raw.githubusercontent.com/docker/model-runner/main/README.md
+    shows: '"dmrlet is a purpose-built container orchestrator for AI inference workloads. Unlike Kubernetes,
+      it focuses exclusively on running stateless inference containers with zero configuration overhead."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 55cf54de5af809e902c4478e27718bca4a00c671da97faa8ce3308b629e16ee5

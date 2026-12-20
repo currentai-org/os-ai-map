@@ -65,18 +65,22 @@ capability:
   score: 2
   basis: feature_matrix
   basis_detail: 'serving reach of the layer''s own surface, on the orchestration reading: runs llama.cpp,
-    vLLM or MLX in isolated containers matched to the host''s GPU and serves a REST API, adding no request
-    routing, batching or serving-state management of its own; one below triton-inference-server'
+    vLLM or MLX in isolated containers matched to the host''s GPU and serves a REST API; its router mode
+    dispatches by the model named in the request through llama.cpp''s own multi-model feature, which is
+    not policy or replica routing by RamaLama; no batching or serving-state management of its own; one below
+    triton-inference-server'
   value: Runs models in containers with llama.cpp (default), vLLM or MLX, isolated from the host; container
     images for NVIDIA CUDA, AMD ROCm and Vulkan, Intel Arc, Ascend NPU, Moore Threads and Apple silicon;
-    serves a REST API for a chosen model.
+    serves a REST API for a chosen model, or several models in router mode through llama.cpp's multi-model
+    directory feature, dispatched by model name.
   relative_to: triton-inference-server
   relation: one_below
   confidence: medium
   note: RamaLama runs a model inside a container matched to the host's GPU, from NVIDIA and AMD to Ascend
-    and Apple silicon, using llama.cpp, vLLM or MLX, and serves it over a REST API. The serving techniques
-    are those engines'; RamaLama adds isolation and packaging but no routing, batching or cache management
-    of its own, so it sits a tier below Triton, with Lemonade and Docker Model Runner.
+    and Apple silicon, using llama.cpp, vLLM or MLX, and serves it over a REST API. Serving several models
+    dispatches each request to the model it names through llama.cpp's own feature; RamaLama adds isolation
+    and packaging but no routing policy, batching or cache management of its own, so it sits a tier below
+    Triton and Lemonade, with Docker Model Runner.
   last_verified: '2026-12-20'
   sources:
   - url: https://raw.githubusercontent.com/containers/ramalama/main/README.md
@@ -86,3 +90,9 @@ capability:
     accessed: '2026-12-20'
     http_status: 200
     content_sha256: 141bf1fa3b0bd611deaabe5517706cdc4ad4aaa8804b660a7b64188970075f95
+  - url: https://raw.githubusercontent.com/containers/ramalama/main/docs/ramalama-serve.1.md
+    shows: In router mode "models are mounted into a container and served via llama.cpp's multi-model directory
+      feature. Requests are routed to the appropriate model based on the model name in the API request."
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: aee92373a0f8604916ae27e7cda195130469f6cde59dc9b532445b4b7e151597

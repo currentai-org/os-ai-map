@@ -69,10 +69,12 @@ capability:
     prompt cache and prefill and decode on separate machines, now through a vLLM hardware plugin as JetStream
     is retired. It runs only on Google's TPUs, where vLLM and SGLang span several vendors, so it sits one
     tier below them, level with AWS Neuron.
-  basis_detail: 'serving reach on the engine reading: chunked prefill and ragged paged attention under vLLM''s
-    scheduler, prefix caching and KV offload, multi-host model distribution with Pathways, and DCN-based
-    prefill/decode disaggregation, on TPUs only, which keeps it one below vllm. Google''s 405B throughput
-    figure is an absolute vendor measurement with no threshold here, recorded in the value'
+  basis_detail: 'serving reach on the engine reading, read on what Google''s stack itself supplies: the
+    JAX lowering, Ragged Paged Attention kernels, prefix caching and KV offload, TPU parallelism with multi-host
+    Pathways distribution, and DCN-based prefill/decode disaggregation, plus JetStream''s own serving engine
+    while it remains. vLLM''s scheduler is upstream and counts here only because the plugin implements the
+    batched paged-attention execution it drives on TPU; TPUs only, which keeps it one below vllm. Google''s
+    405B throughput figure is an absolute vendor measurement with no threshold here, recorded in the value'
   last_verified: '2026-12-20'
   sources:
   - url: https://cloud.google.com/blog/products/compute/ai-hypercomputer-inference-updates-for-google-cloud-tpu-and-gpu
@@ -83,8 +85,11 @@ capability:
     http_status: 200
     content_sha256: 709bbd610c4b9e410824432f10b96efd1a371fef8f1a572681118a022fa4770a
   - url: https://raw.githubusercontent.com/vllm-project/tpu-inference/main/README.md
-    shows: The tpu-inference feature table marks "Chunked Prefill", "Prefix Caching", "KV Cache Offload"
-      and "DCN-based P/D disaggregation" as passing, with "Compatible TPU Generations" v7x, v5e and v6e.
+    shows: The plugin is "an expressive and powerful new hardware plugin unifying JAX and PyTorch under
+      a single lowering path within the vLLM project"; its feature table marks "Chunked Prefill", "Prefix
+      Caching", "KV Cache Offload" and "DCN-based P/D disaggregation" as passing, its kernel table lists
+      Ragged Paged Attention V3, and its parallelism table covers single- and multi-host modes on TPU v7x,
+      v5e and v6e.
     accessed: '2026-12-20'
     http_status: 200
     content_sha256: b357efccc2c088d39f907fc9b16acc7b54ac64726095a8fd876267ef9910670c
