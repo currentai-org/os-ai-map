@@ -68,39 +68,50 @@ adoption:
     http_status: 200
     content_sha256: ca2f6833298a503b19c8098933792124b07b7d1b224c8867938ba4fdd3d239fa
 capability:
-  score: 4
+  score: 3
   basis: feature_matrix
-  basis_detail: documented provider coverage, task support and routing policies; placed against fireworks-inference,
-    one of the providers it routes to
-  value: 'Routes Hub models to 18 providers: Baseten, Cerebras, Cohere, DeepInfra, Fal AI, Featherless AI, Fireworks,
-    Groq, HF Inference, Novita, Nscale, OVHcloud AI Endpoints, Public AI, Replicate, Scaleway, Together, WaveSpeedAI
-    and Z.ai. Tasks span chat completion (LLM and VLM), feature extraction, text-to-image, text-to-video and speech-to-text.
-    Requests pick the fastest provider by default, or the cheapest or a named one by model-id suffix, through an
-    OpenAI-compatible endpoint.'
+  basis_detail: 'serving reach of the routing layer Hugging Face itself exposes, not the providers behind
+    it: provider selection by price, speed or reliability, provider pinning and failover, with conversation
+    pinning to keep a provider''s cache warm; it manages no serving state of its own; placed two below fireworks-inference'
+  value: One OpenAI-compatible router in front of more than twenty providers; default routing by price,
+    speed and reliability through OpenRouter, :fastest and :cheapest policies, provider pinning, failover
+    to another provider on a failed chat request, and an X-HF-Session-Id header that keeps a conversation
+    on one provider so its prompt cache applies; non-language tasks routed to fal-ai, HF Inference API,
+    Replicate and WaveSpeed.
   relative_to: fireworks-inference
-  relation: at
+  relation: two_below
   confidence: medium
-  note: Inference Providers runs no models itself, but it reaches the fastest specialist hosts, Fireworks among
-    them, and can choose between them on each request by speed or price. What it can do is roughly what those providers
-    can, so it sits alongside Fireworks rather than above the services it depends on.
-  comparison:
-    last_attested: '2026-10-13'
-    sources:
-    - url: https://artificialanalysis.ai/providers/fireworks
-      shows: The Fireworks provider page says "Fireworks offers 7 models" and "For output speed, the fastest models
-        are Nemotron 3.5 Lightning (BF16) (419 t/s), GLM-5.3-Flash (188 t/s), and MiniMax-M3 (181 t/s)", and lists
-        context windows of up to 1M tokens for Kimi K3 (max) and GLM-5.3-Flash.
-      accessed: '2026-10-13'
-      http_status: 200
-      content_sha256: 9b9e203e27506c9620438013da0a5e485fc37a4a756bbf6782117d2a14f6b22d
+  note: 'Inference Providers puts one Hugging Face key and bill in front of many inference services, including
+    Fireworks, Together AI, Groq, Cerebras and Mistral. What it adds is the choice of provider: by price,
+    speed or reliability, pinned by name, or retried elsewhere when one fails, with the language-model routing
+    done by OpenRouter. The serving itself, and its caching, belongs to the providers, so it sits two steps
+    below Fireworks, level with Triton Inference Server, which also routes and batches requests without
+    managing the engines'' state.'
+  last_verified: '2026-12-20'
   sources:
-  - url: https://huggingface.co/docs/inference-providers/index
-    shows: The provider table lists Baseten, Cerebras, Cohere, DeepInfra, Fal AI, Featherless AI, Fireworks, Groq,
-      HF Inference, Novita, Nscale, OVHcloud AI Endpoints, Public AI, Replicate, Scaleway, Together, WaveSpeedAI
-      and Z.ai across chat completion (LLM, VLM), feature extraction, text to image, text to video and speech to
-      text; "By default, our system automatically selects the fastest available provider", with ":cheapest" or a
-      provider name such as "openai/gpt-oss-120b:groq" as alternatives, and the page calls it a "Drop-in replacement
-      for the OpenAI chat completions API".
-    accessed: '2026-10-13'
+  - url: https://huggingface.co/docs/inference-providers/routing
+    shows: '"Every request goes through the Hugging Face router, which handles authentication and billing.
+      For language models, speech and embeddings, OpenRouter picks a provider serving the model."; "If a
+      provider fails on a chat request, OpenRouter retries it on another provider serving the model."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 5998508e52d22548589d34528670b10309180471d6ad67ef61f7090fbf72acce
+    content_sha256: 87a69618b93bb94b0a08cd80d58a771ef41627d277201d3c4ec05c05bf91f8e6
+  - url: https://huggingface.co/docs/inference-providers/en/index
+    shows: '"The default routing balances price, speed and reliability across the providers serving the
+      model", with ":fastest for the highest throughput, or :cheapest for the lowest price".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 6186ae2ef23f0f782d1b2ed1de855f7e54d0a194bac7c80e55d6aa98f01a2127
+  - url: https://huggingface.co/docs/inference-providers/prompt-caching
+    shows: '"A provider’s cache only helps if the next turn goes to the same provider. Send a stable UUID
+      per conversation in the X-HF-Session-Id header, and the router keeps it on the same provider."'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 7a1eb7eb862aa336f6599264f02db48f053e42ad12312edc69ebf8f2efe0e017
+  - url: https://huggingface.co/docs/inference-providers/providers
+    shows: '"Inference Providers sends each request to a provider serving the model"; language-model requests
+      go through OpenRouter to providers including Cerebras, Fireworks, Groq, Mistral and Together AI, and
+      image, video and other tasks go to fal-ai, HF Inference API, Replicate and WaveSpeed.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: c3c4c776c25638471c936931eeb3fdc3d8cdd1dd5f798ef39fab584927654bd3

@@ -114,52 +114,42 @@ adoption:
 capability:
   score: 3
   basis: feature_matrix
-  basis_detail: hosted catalog and serving features read from the service's developer documentation
-  value: OpenAI-compatible chat and completions API over a catalog of nine models (Apertus 1.5 8B and 70B with 262K
-    context, SEA-LION v4 27B and 32B, Bielik 11B); vLLM servers on partner clusters behind a gateway that load-balances,
-    routes and fails over between them; per-key rate limits from 100 to 10,000 requests per minute; also served
-    as a Hugging Face inference provider.
-  relative_to: vllm
+  basis_detail: 'serving reach of the public service as any paying customer can use it: an OpenAI-compatible
+    API over models from several publishers, load-balanced and failed over across partner clusters running
+    vLLM, with no prompt caching or dedicated deployments offered; two below fireworks-inference'
+  value: OpenAI-compatible API over models from Swiss AI (Apertus), AI Singapore (SEA-LION), Allen AI (Olmo)
+    and other partners; vLLM servers on clusters donated by national and industry partners behind a gateway
+    that handles load balancing, traffic routing and failover; four usage tiers with per-key rate limits.
+  relative_to: fireworks-inference
   relation: two_below
   confidence: medium
-  note: The service runs its models on vLLM, so its serving techniques are that engine's, and what it adds is routing,
-    failover and per-key rate limits across clusters donated by different partners. Its catalog is a handful of
-    national models of up to 70 billion parameters, and it publishes no throughput or latency figures.
-  comparison:
-    last_attested: '2026-10-13'
-    sources:
-    - url: https://cdn.jsdelivr.net/gh/vllm-project/vllm/README.md
-      shows: 'vLLM README feature list: PagedAttention, continuous batching with chunked prefill and prefix caching,
-        "Tensor, pipeline, data, expert, and context parallelism for distributed inference", speculative decoding,
-        broad quantization support and "200+ model architectures".'
-      accessed: '2026-10-13'
-      http_status: 200
-      content_sha256: 8d2e7cd8d120bcd91ddfa85ef957f7246021b4a3f46f2e1f4ccf084ec6c20026
-  last_verified: '2026-10-13'
+  note: Public AI's utility serves national and public open models, from Switzerland's Apertus to Singapore's
+    SEA-LION and Allen AI's Olmo, through one OpenAI-compatible API, balancing and failing requests over
+    across vLLM clusters donated by partners. It offers no prompt caching and no way to deploy one's own
+    model, which Fireworks and Together AI do, so it sits two tiers below them.
+  last_verified: '2026-12-20'
   sources:
   - url: https://platform.publicai.co/models
-    shows: The Available Models page lists nine catalog entries, among them swiss-ai/apertus-v1.5-8b and apertus-v1.5-70b
-      at 262K context, aisingapore/Gemma-SEA-LION-v4-27B-IT and Qwen-SEA-LION-v4-32B-IT at 128K, and speakleash/Bielik-11B-v3.0-Instruct
-      at 32K, served through "a unified, OpenAI-compatible API".
-    accessed: '2026-10-13'
+    shows: '"The Public AI Gateway provides a unified, OpenAI-compatible API for open-source models from
+      multiple inference partners", with catalog models including swiss-ai/apertus-v1.5-8b and allenai/Olmo-3-7B-Instruct.'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 53bea73eb4d2d3cb0a20df1c1f92835789690190fae5a31ade5347dadad03da0
+    content_sha256: 751c306363f1a3b01b17518ed284ba3985ed5fc80a7d75763c877f7e59dfdb1d
   - url: https://platform.publicai.co/inference-partners-faq
-    shows: The partners FAQ describes "a unified API that routes requests to open-source models hosted by inference
-      partners worldwide", with the gateway handling "load balancing, traffic routing, and failover"; partners contribute
-      GPU compute.
-    accessed: '2026-10-13'
+    shows: '"We handle load balancing, traffic routing, and failover so developers can access public AI
+      models through a single OpenAI-compatible endpoint"; the gateway "hosts models from partners including
+      Swiss AI, AISingapore, Allen AI, and others".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: f8be15c6accdb55438754ff5314cdc2e5d513d74444b3bb0d588a9199e43c4e8
-  - url: https://platform.publicai.co/plans
-    shows: 'The plans page lists four tiers with per-key limits: Free at 100 requests/minute, Plus at 200, Pro at
-      300 and Enterprise at 10,000.'
-    accessed: '2026-10-13'
-    http_status: 200
-    content_sha256: 0bc02fe3e4a6d88f6e6a735e948ae66ef0d393b71e6b98bfacf574b0df4ffc40
+    content_sha256: f6c8183e96f9f81fbb72fa1b846b72246e86b03a910ad23e8a163380168c0896
   - url: https://publicai.co/stories/utility
-    shows: The launch post says inference runs on "servers running OpenAI-compatible APIs on vLLM" across partner
-      clusters, with "A global load-balancing layer" routing requests between them.
-    accessed: '2026-10-13'
+    shows: '"Behind the scenes, inference is handled by servers running OpenAI-compatible APIs on vLLM.
+      These servers are deployed across clusters donated by national and industry partners."'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 22a9346580eeb10e95785a0426dc9e71025cce44ecf4bdeadd5640da6be14599
+    content_sha256: 069a294d3e34b79ad999ac610d06973b9e0dbf09cc565f86eead807557c9281c
+  - url: https://platform.publicai.co/plans
+    shows: '"The Public AI Gateway offers four usage tiers. Rate limits apply per API key".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 565e576dc983b561109833166aaa869403df612159bce457fd34693c10e04008

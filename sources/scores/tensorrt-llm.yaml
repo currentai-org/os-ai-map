@@ -113,37 +113,62 @@ adoption:
     http_status: 200
     content_sha256: 530cec99acc45178c7904b96996558abc6ebd43d6b2f2145ded58b96925befce
 capability:
-  score: 5
-  basis: benchmark
-  basis_detail: 'Spheron''s single-H100 head-to-head on Llama 3.3 70B Instruct at FP8 (2026): TensorRT-LLM
-    2,100 output tok/s and 105 ms TTFT at 50 concurrent requests, ahead of vLLM (1,850 tok/s) and SGLang
-    (1,920 tok/s) at every concurrency level tested on the same hardware and model. NVIDIA''s MLPerf Inference
-    v4.0 results, in which TensorRT-LLM nearly tripled GPT-J throughput on the same H100, corroborate it'
-  value: null
+  score: 4
+  basis: feature_matrix
+  basis_detail: 'serving reach on the engine reading: in-flight batching, paged KV cache with block reuse
+    and offloading, tensor, pipeline and expert parallelism across nodes, disaggregated serving and a beta
+    AutoDeploy path for Transformers models, on NVIDIA GPUs only, which keeps it one below vllm. NVIDIA''s
+    MLPerf v4.0 gain is against its own earlier round and Spheron''s single-H100 lead is a same-workload
+    comparison; neither sets a step here'
+  value: In-flight batching and paged attention; paged KV cache with block reuse, KV cache offloading and
+    an LMCache connector; tensor, pipeline and expert parallelism across GPUs and nodes; disaggregated serving
+    (beta) and wide expert parallelism; AutoDeploy (beta) for off-the-shelf Hugging Face Transformers models;
+    trtllm-serve with an OpenAI-compatible API; NVIDIA Blackwell, Hopper, Ada Lovelace and Ampere only.
+    Led vLLM and SGLang on throughput and time to first token on one H100 with Llama 3.3 70B (Spheron).
+  relative_to: vllm
+  relation: one_below
   confidence: high
-  note: NVIDIA's MLPerf Inference v4.0 recap credits TensorRT-LLM with nearly 3x more throughput on the
-    GPT-J test than the prior round. An independent H100 benchmark on Llama 3.3 70B puts it ahead of vLLM
-    and SGLang on raw throughput, though with a cold start of about 28 minutes against roughly a minute
-    for the others.
-  last_verified: '2026-09-29'
+  note: TensorRT-LLM has the full datacenter feature set, in-flight batching, a reusable and offloadable
+    prompt cache, model splitting across GPUs and nodes, and disaggregated prefill and decode, and it led
+    vLLM and SGLang on throughput in an independent single-H100 test. It runs only on NVIDIA GPUs, where
+    vLLM and SGLang also serve AMD, Intel, TPU and other accelerators, so it sits one tier below them, level
+    with LMDeploy.
+  last_verified: '2026-12-20'
   sources:
-  - url: https://www.hpcwire.com/2024/03/28/mlperf-inference-4-0-results-showcase-genai-nvidia-still-dominates/
-    shows: delivered nearly 3x more performance on the GPT-J test compared to the prior round thanks to
-      our TensorRT-LLM software
-    accessed: '2026-08-09'
+  - url: https://nvidia.github.io/TensorRT-LLM/overview.html
+    shows: '"In-Flight Batching & Paged Attention", "KV Cache Management: Paged KV cache with intelligent
+      block reuse and memory optimization", "Multi-GPU Multi-Node Inference: Seamless distributed inference
+      with tensor, pipeline, and expert parallelism across multiple GPUs and nodes", and "Disaggregated
+      Serving (Beta)".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 8488691654e14b11e3568fa9aae7ab4172163f0450be5b0458fb35b890ba4fb5
-  - url: https://developer.nvidia.com/blog/nvidia-h200-tensor-core-gpus-and-nvidia-tensorrt-llm-set-mlperf-llm-inference-records/
-    shows: NVIDIA's MLPerf Inference v4.0 post has a section headed "TensorRT-LLM nearly triples LLM inference
-      performance" and says H100 "nearly tripled performance on the GPT-J LLM test."
-    accessed: '2026-09-29'
+    content_sha256: 810083cd9946f8052e6c14e41834af49b70ad073c3dd77fe1ccbedd458abaa64
+  - url: https://raw.githubusercontent.com/NVIDIA/TensorRT-LLM/main/README.md
+    shows: TensorRT-LLM is built "to perform inference efficiently on NVIDIA GPUs", with "Prefill-Decode
+      disaggregation, Wide Expert Parallelism, Speculative Decoding".
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: f7bc63f9e94ee59dbdeb4ea02d0d20df757d49282cb6f7f22826d45f8a79ae3e
+    content_sha256: 2d7eeec5c0dc7865f0a9ae73b22c0fa42be7a195af3800aae7581607b418b251
+  - url: https://nvidia.github.io/TensorRT-LLM/reference/support-matrix.html
+    shows: The support matrix lists only NVIDIA GPU architectures, and "If a GPU architecture is not listed,
+      the TensorRT-LLM team does not develop or test the software on the architecture".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: a4b68d2605f938d1f47392fbda8dd826b71b710571d543582acaa25c83474e87
+  - url: https://nvidia.github.io/TensorRT-LLM/features/auto_deploy/auto-deploy.html
+    shows: AutoDeploy (Beta) "is designed to simplify and accelerate the deployment of PyTorch models, including
+      off-the-shelf models such as those from the Hugging Face Transformers library, to TensorRT LLM."
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 84430480ff2d6ca525224339c93aa79af7197a9ed9e23afc0884f32609b340bf
   - url: https://www.spheron.network/blog/vllm-vs-tensorrt-llm-vs-sglang-benchmarks/
-    shows: Spheron "ran all three on the same H100 80GB with Llama 3.3 70B Instruct at FP8 precision". Its
-      summary table gives TensorRT-LLM "2,100 tok/s" and "105 ms" against vLLM "1,850 tok/s" and SGLang
-      "1,920 tok/s", the article says "TensorRT-LLM leads at every concurrency level once the engine is
-      compiled", and it lists the engine build at "~28 minutes (engine compilation)".
-    accessed: '2026-12-17'
+    shows: 'Spheron''s single-H100 Llama 3.3 70B FP8 comparison: "TensorRT-LLM led on throughput and TTFT".'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: c41e0395714c8176d5998c1984acc0d46baa5a3fbb78d1ba21e9295ed4340e77
+    content_sha256: c49708fe681f913906b30981e5a014eb7d0f11c8966f72a29062b46ce57e0089
+  - url: https://developer.nvidia.com/blog/nvidia-h200-tensor-core-gpus-and-nvidia-tensorrt-llm-set-mlperf-llm-inference-records/
+    shows: '"TensorRT-LLM nearly tripled GPT-J inference performance on H100 GPUs in MLPerf Inference v4.0",
+      against its own earlier round.'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: af547e8ccf1c563b3adccbb5fc17acebfabc54a8c405289d81f575831a04a1d7

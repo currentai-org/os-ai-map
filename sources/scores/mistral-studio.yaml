@@ -71,39 +71,49 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: API reference coverage, with Artificial Analysis's independent provider measurements; placed against
-    fireworks-inference
-  value: The API reference lists chat completion, FIM, embeddings, classifiers, files, models, batch, OCR, audio
-    transcription, audio speech and realtime sessions, plus workflows, agents, conversations, libraries and observability
-    endpoints. Artificial Analysis tracks 8 models on Mistral's API; the fastest are GLM-5.2 (max) at 223 output
-    tokens/sec, Ministral 3 3B at 215 t/s and Mistral Medium 3.5 at 163 t/s.
+  basis_detail: 'serving reach of the public service as any paying customer can use it: a public API over
+    Mistral''s own models and third-party models from DeepSeek and Z.ai, with prompt caching and batch;
+    no self-serve dedicated deployments of customer weights found; placed one below fireworks-inference'
+  value: Public API over Mistral's models (Mistral 5, Large 4, Small 4, Ministral 3, OCR, Voxtral) and third-party
+    open-weight models including DeepSeek V4.1 Flash and GLM 5.3 and 5.4; prompt caching billed at 10% of
+    input price; batch at a 50% discount; predicted outputs; chat, FIM, embeddings, classifiers, OCR, audio
+    and realtime endpoints.
   relative_to: fireworks-inference
-  relation: at
+  relation: one_below
   confidence: medium
-  note: Mistral's API covers more kinds of work than most hosted inference services, from chat and code completion
-    to OCR, speech and batch jobs, and it is the first-party source for Mistral's own models. Its fastest models
-    run slower than the fastest Fireworks serves, so it sits alongside Fireworks rather than above it.
-  comparison:
-    last_attested: '2026-10-13'
-    sources:
-    - url: https://artificialanalysis.ai/providers/fireworks
-      shows: The Fireworks provider page says "Fireworks offers 7 models" and "For output speed, the fastest models
-        are Nemotron 3.5 Lightning (BF16) (419 t/s), GLM-5.3-Flash (188 t/s), and MiniMax-M3 (181 t/s)", and lists
-        context windows of up to 1M tokens for Kimi K3 (max) and GLM-5.3-Flash.
-      accessed: '2026-10-13'
-      http_status: 200
-      content_sha256: 9b9e203e27506c9620438013da0a5e485fc37a4a756bbf6782117d2a14f6b22d
+  note: Mistral's API is the first-party home of Mistral's own models and also serves third-party open models
+    such as DeepSeek V4.1 Flash and GLM 5.3, with prompt caching, batch jobs and endpoints for chat, code
+    completion, OCR and speech. It offers no self-serve way to deploy a customer's own weights on dedicated
+    capacity, which Fireworks and Together AI do, so it sits one step below them.
+  last_verified: '2026-12-20'
   sources:
+  - url: https://docs.mistral.ai/getting-started/models/
+    shows: The model list carries Mistral's own models (Mistral 5 Flash, Mistral Large 4, Mistral Small
+      4, Ministral 3, OCR, Voxtral) and third-party open-weight models, among them "DeepSeek V4.1 Flash
+      1017 ... A third-party open weight model from DeepSeek" and GLM 5.3 Flash, "A third-party multimodal
+      model from Z.ai".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 49eadcc7d3ea6468250430cd448ce78a79aa7c69837e02cd0084c0de4d477bce
+  - url: https://docs.mistral.ai/inference/conversations/advanced/prompt-caching
+    shows: '"Prompt caching lets you reuse previously computed prompt tokens when requests share the same
+      prefix"; "Cached prompt tokens are billed at 10% of the model''s standard input token price".'
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: ebb5f4330bee943974e5a6679c9f7280609305e7ae78efe2cb1b65a1166f2717
+  - url: https://docs.mistral.ai/capabilities/batch/
+    shows: Batch processing runs "asynchronous inference on large workloads at a 50% discount".
+    accessed: '2026-12-20'
+    http_status: 200
+    content_sha256: 51fed4bf0c4ddbaea261ff213c503fecbae7a44e1fe7c3952072dfec7e1bbf00
   - url: https://docs.mistral.ai/api
-    shows: The API reference navigation lists "Chat Completion", "Fim", "Embeddings", "Classifiers", "Files", "Models",
-      "Batch", "Ocr", "Audio Transcriptions", "Audio Speech", "Realtime Sessions" and "Workflows" endpoints, with
-      beta Agents, Conversations, Libraries, Connectors and Observability groups; the chat endpoint is POST /v1/chat/completions.
-    accessed: '2026-10-13'
+    shows: The API reference lists Chat Completion, FIM, Embeddings, Classifiers, OCR, Batch, Files, Models
+      (with fine-tuned model management), Realtime Sessions, Responses and Workflows endpoints.
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 4e95b80bc8f5b38318a89c3f6de2a228a3883f0473fa73d108db23619214d562
+    content_sha256: 1abf10200a7ddb5d3736ad99cb359789be481e59ef45e5ddef67abd10d1e4ab7
   - url: https://artificialanalysis.ai/providers/mistral
-    shows: The provider page says "Mistral offers 8 models" and "For output speed, the fastest models are GLM-5.2
-      (max) (223 t/s), Ministral 3 3B (215 t/s), and Mistral Medium 3.5 (163 t/s)."
-    accessed: '2026-10-13'
+    shows: '"Mistral offers 13 models" on Artificial Analysis''s provider page.'
+    accessed: '2026-12-20'
     http_status: 200
-    content_sha256: 41598f68e4ccd0291b25a875ff34fd74b714e3530e07a40cb73d60427526259d
+    content_sha256: 419fd8fc4a2c77fcae5e2111c98020e0143b41bbffda6b9f7c8024b83badd19c
