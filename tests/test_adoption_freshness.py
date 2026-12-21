@@ -170,6 +170,7 @@ def test_a_bound_match_takes_the_observation_date(tmp_path):
         "route_id": ROUTE,
         "measured_level": 3,
         "measurement_as_of": "2026-08-20",
+        "raw_value": 1234,
     }
 
 
@@ -242,6 +243,22 @@ def test_a_later_run_over_the_same_observations_rewrites_nothing(tmp_path):
     changes, _ = af.plan([_row(as_of="2026-08-20")], BOUND, root=root)
     assert changes == []
     assert _adoption(root, "widget")["derived_from"]["source_run_id"] == "an-older-run"
+
+
+def test_a_derivation_without_its_count_is_rewritten_once_to_carry_it(tmp_path):
+    """Derivations written before `raw_value` was recorded pick it up on the next agreeing run,
+    so the published page can show the count; after that the same measurement rewrites nothing."""
+    older = {k: v for k, v in af.derivation(_row(), BOUND).items() if k != "raw_value"}
+    root = _corpus(
+        tmp_path,
+        {"widget": {"last_verified": "2026-08-20", "derived_from": older, "sources": []}},
+    )
+    changes, _ = af.plan([_row(as_of="2026-08-20")], BOUND, root=root)
+    assert [c.product_slug for c in changes] == ["widget"]
+    af.apply(changes, root=root)
+    assert _adoption(root, "widget")["derived_from"]["raw_value"] == 1234
+    again, _ = af.plan([_row(as_of="2026-08-20")], BOUND, root=root)
+    assert again == []
 
 
 # ── a match is not an agreement without a run ───────────────────────────────────────────────
@@ -1275,3 +1292,36 @@ def test_a_product_this_run_did_not_date_keeps_the_record_of_the_run_that_did(tm
 def test_an_empty_observation_set_has_no_window():
     with pytest.raises(ValueError, match="no observed window"):
         observed_window([])
+
+
+def test_a_written_derivation_with_its_count_satisfies_the_score_schema(tmp_path):
+    """`derived_from` forbids keys the schema does not declare, so `raw_value` has to be one."""
+    import json
+
+    import jsonschema
+
+    root = _corpus(tmp_path, {"widget": {"last_verified": "2026-08-01", "sources": []}})
+    changes, _ = af.plan([_row()], BOUND, root=root)
+    af.apply(changes, root=root)
+    schema = json.loads((af.ROOT / "docs" / "schemas" / "score.schema.json").read_text())
+    derived_schema = schema
+    for key in ("adoption", "derived_from"):
+        derived_schema = _find_property(derived_schema, key)
+    jsonschema.validate(_adoption(root, "widget")["derived_from"], derived_schema)
+
+
+def _find_property(node, key):
+    """The first schema declared under `properties[key]`, wherever it sits."""
+    if isinstance(node, dict):
+        if isinstance(node.get("properties"), dict) and key in node["properties"]:
+            return node["properties"][key]
+        for value in node.values():
+            found = _find_property(value, key)
+            if found is not None:
+                return found
+    elif isinstance(node, list):
+        for value in node:
+            found = _find_property(value, key)
+            if found is not None:
+                return found
+    return None
