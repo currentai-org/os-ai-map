@@ -136,6 +136,34 @@ def test_a_redate_for_an_ended_product_is_rejected_unread(tmp_path):
     assert (root / "sources" / "scores" / "p.yaml").read_text() == before
 
 
+def _hold(root, since="2026-11-20"):
+    """Put p's openness on hold the way a re-read does: undated, with the condition queued."""
+    path = root / "sources" / "scores" / "p.yaml"
+    score = yaml.safe_load(path.read_text())
+    score["openness"].pop("last_verified", None)
+    path.write_text(yaml.safe_dump(score, sort_keys=False))
+    (root / "sources" / "verification_queue.yaml").write_text(yaml.safe_dump({"held": {"p": {
+        "openness": {"because": "page rights undocumented", "since": since}}}}))
+
+
+def test_a_redate_for_a_held_axis_is_rejected_unread_and_not_carried(tmp_path):
+    """A hold is released by a re-read that settles it, never by a re-date. Reported as not
+    confirmed, the proposal was carried and retried every day (101-billion-arabic-words, naab and
+    wura on #1327, with the reason "no recorded dimension to confirm")."""
+    root = _corpus(tmp_path)
+    _hold(root)
+    before = (root / "sources" / "scores" / "p.yaml").read_text()
+
+    def no_fetch(url, **kw):
+        raise AssertionError("a held axis must not be fetched")
+
+    report = proposals.apply_redate(root, [_proposal()], TODAY, fetch=no_fetch)
+    [outcome] = report["proposals"]
+    assert outcome["outcome"] == "rejected"
+    assert "held in sources/verification_queue.yaml (since 2026-11-20)" in outcome["reason"]
+    assert (root / "sources" / "scores" / "p.yaml").read_text() == before
+
+
 def test_rows_of_another_kind_are_left_for_that_kinds_run(tmp_path):
     root = _corpus(tmp_path)
     report = proposals.apply_redate(root, [_proposal(kind="registry_row")], TODAY, fetch=_same_bytes)

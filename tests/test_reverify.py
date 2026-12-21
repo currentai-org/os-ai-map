@@ -2145,3 +2145,29 @@ def test_the_worklist_puts_a_stale_peer_ahead_of_a_more_cited_dependent(tmp_path
     })
     order = [r["slug"] for r in reverify.capability_worklist(root, _LANE_DAY)]
     assert order.index("root") < order.index("mid") < order.index("leaf1")
+
+
+def test_an_undated_axis_is_reported_as_skipped_with_its_reason(tmp_path):
+    """An undated axis used to leave no trace in the result, so a caller could not tell "nothing
+    to read" from "read and settled nothing"."""
+    from build import reverify
+
+    root = _score_with_sources(tmp_path, [_src("https://a/LICENSE", "a" * 64, ["license"])],
+                               dims=("license",))
+    path = root / "sources" / "scores" / "p.yaml"
+    score = yaml.safe_load(path.read_text())
+    score["openness"].pop("last_verified", None)
+    path.write_text(yaml.safe_dump(score, sort_keys=False))
+
+    def no_fetch(url, **kw):
+        raise AssertionError("an undated axis must not be fetched")
+
+    result = reverify.reverify_product(root, "p", date(2026, 11, 23), fetch=no_fetch)
+    assert result.stamped == []
+    assert result.skipped == [("openness", "has no last_verified, so a re-date has nothing to confirm")]
+
+    (root / "sources" / "verification_queue.yaml").write_text(yaml.safe_dump({"held": {"p": {
+        "openness": {"because": "page rights undocumented", "since": "2026-11-20"}}}}))
+    result = reverify.reverify_product(root, "p", date(2026, 11, 23), fetch=no_fetch)
+    assert result.skipped == [("openness", "is held in sources/verification_queue.yaml "
+                                           "(since 2026-11-20), and a hold is settled by a read")]

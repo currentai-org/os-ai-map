@@ -1,0 +1,132 @@
+product: showui-pi
+openness:
+  score: 2
+  class: restricted
+  components:
+    weights:
+      value: open
+      detail: ungated on HF, no license declared; ShowUI-pi model.safetensors
+    data:
+      value: partial
+      detail: showlab/ShowUI-pi-data (drag trajectories) is on HF; the grounding data credited to SeeClick is a third-party
+        set
+    code:
+      value: open
+      detail: scripts/train_showui_pi.sh on the bundled LeRobot training stack
+    license:
+    - name: none-declared
+      detail: no license on the card, the model repository or the GitHub repository root
+  governing_release: showui-pi
+  confidence: high
+  note: ShowUI-π's weights, drag training data and training script are all public, but no license is declared on the checkpoint
+    or the repository. With no grant to rely on, it scores with restricted weights.
+  raw: weights:open(ungated on HF, no license declared; ShowUI-pi model.safetensors);data:partial(showlab/ShowUI-pi-data (drag
+    trajectories) is on HF; the grounding data credited to SeeClick is a third-party set);code:open(scripts/train_showui_pi.sh
+    on the bundled LeRobot training stack);license:none-declared(no license on the card, the model repository or the GitHub
+    repository root)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://huggingface.co/api/models/showlab/ShowUI-pi?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hub API record for showlab/ShowUI-pi: "gated":false, "private":false, "disabled":false, no cardData license, and
+      the weight file "model.safetensors", among six siblings with no LICENSE file.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e9946f898a96ae1a22a56a6d97555d44e531196538e7c53ba487d6080e903275
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/showlab/ShowUI-pi/raw/main/README.md
+    shows: 'Card: "a Vision-Language-Action model for GUI drag-and-drop, built on SmolVLA (500M)"; no license field or license
+      section.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 64993ab5dc8205e25bda2576055b7e252104c67d4e6eeecb33a1a9742415f67e
+    establishes:
+    - license
+  - url: https://huggingface.co/api/datasets/showlab/ShowUI-pi-data?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData
+    shows: 'Hub API record for the showlab/ShowUI-pi-data dataset: "gated":false, "private":false, "disabled":false.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: bd58625bdc3474fdbdae8e9a114dd8954978e68ef1a1b9a126c2c5099a70405e
+    establishes:
+    - data
+  - url: https://api.github.com/repos/showlab/ShowUI-Pi
+    shows: 'Repo record for showlab/ShowUI-Pi: "fork": false, "archived": false, "license": null.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 3261a43d644f0dba03b905a96d1c228641858856f7f74bce855ab3e81bc306dc
+    establishes:
+    - code
+    - license
+  - url: https://api.github.com/repos/showlab/ShowUI-Pi/git/trees/HEAD?recursive=1
+    shows: The tree holds "scripts/train_showui_pi.sh" and the bundled "lerobot/" stack with its own "lerobot/LICENSE"; there
+      is no LICENSE at the root.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 0d8f4e54a40d5329642873df2a42bf0c67a6799a380373d72dd7640beb8cef20
+    establishes:
+    - code
+    - license
+  - url: https://raw.githubusercontent.com/showlab/ShowUI-Pi/main/README.md
+    shows: 'README "Training" section: "bash scripts/train_showui_pi.sh"; acknowledgment of "SeeClick for grounding data".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 88df552ccbe80efd7020905d77d526f4f9efe2d09a11fed2714b083988f9dcef
+    establishes:
+    - code
+    - data
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is Hugging Face downloads of the one ShowUI-π checkpoint, a small count for a model released in April 2026.
+  sources:
+  - url: https://huggingface.co/api/models/showlab/ShowUI-pi?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: The model API reports downloads of 100 in the trailing 30 days for showlab/ShowUI-pi.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e9946f898a96ae1a22a56a6d97555d44e531196538e7c53ba487d6080e903275
+capability:
+  score: 1
+  basis: feature_matrix
+  basis_detail: click and drag prediction on screenshots, evaluated on the publisher's ScreenDrag benchmark and ScreenSpot-Pro
+  value: Screenshot and instruction in; click points and continuous drag trajectories out. ScreenDrag online success 26.98%
+    overall (Operator 13.27); ScreenSpot-Pro grounding. ScreenDrag's online mode replays recorded frames rather than running
+    a live application.
+  confidence: medium
+  relative_to: florence-2
+  relation: at
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://huggingface.co/microsoft/Florence-2-large/raw/main/README.md
+      shows: 'Florence-2 card, unchanged: "Florence-2 can interpret simple text prompts to perform tasks like captioning,
+        object detection, and segmentation"; zero-shot Florence-2-large COCO caption 135.6 and RefCOCO 56.3.'
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: 16212f1929e4992649d18b812e0ebf7ebbbaffd90a5ba23dfdc5c78df2f92ac2
+  note: ShowUI-π predicts where to click and how to drag on a screenshot. Its online test replays recorded screens rather
+    than running live applications, so it sits with Florence-2 at single-image perception rather than with the agents that
+    complete tasks.
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://arxiv.org/abs/2512.24965
+    shows: 'Abstract: "the first flow-based generative model as GUI dexterous hand"; ScreenDrag, "a benchmark with comprehensive
+      online and offline evaluation protocols for assessing GUI agents'' drag capabilities".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 2495d0413835871890cb63a11ab3c09e40f383e6ca1c54a08ca31d29fb2dd800
+  - url: https://arxiv.org/pdf/2512.24965
+    shows: 'Paper body: "ShowUI-π reaches 26.98" overall online success against "Operator 13.27"; appendix C.3 is titled "Data-driven
+      Closed-loop Online Evaluation", and the text notes that setting up "the OS and software applications as environment"
+      is the naive approach it does not take.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 15c655e464f2f9ed719c6cdc796777658952cff8b4529c14f337373fa1e0d8c7
+  - url: https://huggingface.co/showlab/ShowUI-pi/raw/main/README.md
+    shows: 'Card: "predict drag trajectories from a single screenshot and a natural-language instruction"; evaluation sections
+      "DEX Benchmark" and "ScreenSpot-Pro".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 64993ab5dc8205e25bda2576055b7e252104c67d4e6eeecb33a1a9742415f67e

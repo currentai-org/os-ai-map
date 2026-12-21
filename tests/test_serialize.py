@@ -1173,3 +1173,68 @@ def test_build_payload_counts_a_suite_and_its_members_once():
     assert all(r["overall_score"] == 5.0 and r["tier"] == "leading" and r["mature"]
                for r in cat["products"])
     assert cat["products"][1]["lineage"] == {"part_of": ["Suite"]}
+
+
+# ── the weekly measurement on the page ──────────────────────────────────────────────────────
+
+
+def _measured_axis(**over):
+    axis = {
+        "level": 1,
+        "reach": "<1K stars",
+        "last_verified": "2026-11-29",
+        "derived_from": {"route_id": "github.stargazers_count", "measured_level": 1,
+                         "measurement_as_of": "2026-11-29"},
+        "sources": [{"url": "https://github.com/o/r", "shows": "63 stars (July 2026)",
+                     "accessed": "2026-08-13"}],
+    }
+    axis.update(over)
+    return axis
+
+
+def test_a_machine_dated_axis_leads_with_the_measurement_that_dated_it():
+    """otari's page showed "63 stars (July 2026)" beside a November date the weekly run earned."""
+    from build.serialize import _published_adoption
+
+    prod = {"github": [{"url": "https://github.com/o/r"}]}
+    out = _published_adoption(_measured_axis(), "r", prod)
+    assert "derived_from" not in out
+    first, cited = out["sources"]
+    # The site prints the URL as the line's text, so it is the product's artifact.
+    assert first == {"url": "https://github.com/o/r",
+                     "shows": "<1K stars, from the map's weekly GitHub count",
+                     "accessed": "2026-11-29", "measured": True}
+    assert cited["shows"] == "63 stars (July 2026)"
+
+
+def test_the_measured_count_is_shown_when_the_run_recorded_it():
+    from build.serialize import measurement_source
+
+    axis = _measured_axis(level=2, reach="10K-100K", last_verified="2026-12-20",
+                          derived_from={"route_id": "pypi.downloads_30d", "measured_level": 2,
+                                        "measurement_as_of": "2026-12-20", "raw_value": 56670.0})
+    one = {"pypi": [{"url": "https://pypi.org/project/a/"}]}
+    out = measurement_source(axis, "x", one)
+    assert out["shows"] == "56,670 downloads in the last 30 days, from the map's weekly PyPI count"
+    assert out["url"] == "https://pypi.org/project/a/"
+    # Several primary listings: the first is linked and the text says the count is a sum.
+    several = {"pypi": [{"url": "https://pypi.org/project/a/"}, {"url": "https://pypi.org/project/b/"},
+                        {"url": "https://pypi.org/project/c/", "not_primary_channel": "old"}]}
+    out = measurement_source(axis, "x", several)
+    assert out["url"] == "https://pypi.org/project/a/"
+    assert out["shows"].endswith("from the map's weekly PyPI count, summed across 2 PyPI listings")
+    # Nothing declared on the route: never an empty URL, which the site renders as a self-link.
+    assert measurement_source(axis, "x", {})["url"].endswith("#how-an-adoption-date-is-earned")
+    # Truncated, never rounded up into the band above.
+    for raw, shown in ((999.9, "999.9"), (999.99, "999.9"), (1234.56, "1,234.5")):
+        axis["derived_from"]["raw_value"] = raw
+        assert measurement_source(axis, "x", one)["shows"].startswith(f"{shown} downloads")
+
+
+def test_a_measurement_the_axis_has_left_is_not_published():
+    """Re-banded by a person, or dated by a person since: the run confirmed another band or date."""
+    from build.serialize import measurement_source
+
+    assert measurement_source(_measured_axis(level=2)) is None
+    assert measurement_source(_measured_axis(last_verified="2026-12-20")) is None
+    assert measurement_source(_measured_axis(derived_from=None)) is None

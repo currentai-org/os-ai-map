@@ -295,6 +295,11 @@
               "type": "string",
               "description": "The platform run whose materialization of observations.product_adoption_current served the read the measurement came from, established by bracketing the read between two control-plane lookups (build/read_binding.py). A measurement with no run behind it is not an agreement: a current-state table cannot tell a successful collection from a failed collector whose previous table stayed readable, so data-architecture.md 4.3 forbids reading it as one. The attribution is at read grain rather than row grain, which is what issue #355 is still open on."
             },
+            "raw_value": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The count the route measured (stars, or downloads or installs over the trailing 30 days), recorded from the 2026-12-21 run on. Not part of the agreement the gate checks, which is of the band; it exists so the published page can show the figure that dated the axis (build/serialize.py measurement_source). Absent on derivations written before it was recorded, and where the route measured no count."
+            },
             "measured_level": {
               "type": "integer",
               "minimum": 0,

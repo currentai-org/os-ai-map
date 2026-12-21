@@ -95,13 +95,18 @@ adoption:
   confidence: medium
   note: The Hugging Face mirror reports zero downloads because the checkpoints are pulled as raw files rather
     than through the download API, so GitHub stars are used as the last-resort reach signal instead.
-  last_verified: '2026-09-10'
+  last_verified: '2026-12-21'
   sources:
   - url: https://api.github.com/repos/zhu-xlab/DOFA
-    shows: 'stargazers_count: 211; archived: false; fork: false.'
-    accessed: '2026-09-10'
+    shows: 'stargazers_count: 225; archived: false; fork: false.'
+    accessed: '2026-12-21'
     http_status: 200
-    content_sha256: a1ff12abe676a1666fa40d3a8b5fbae8c3e6bf6b3338d5027dbe9ab52b10a2ac
+    content_sha256: f38bda87aee9651507fafdf286b80b6a80d799a9892eae84a7ca477a78fc77d4
+  - url: https://huggingface.co/api/models/earthflow/DOFA?expand[]=downloads&expand[]=gated
+    shows: 'downloads: 0; gated: false.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 9579f6f3070923ab590b84e362de6e7b30f5ba6e2d81e2469f4a0bbedf70144c
 capability:
   score: 3
   basis: feature_matrix
@@ -117,20 +122,20 @@ capability:
     but every image is resized to one size and only wavelength conditions the model, so it does not take
     each input at its own resolution the way Clay does, which keeps it a step below Clay. Masked autoencoding,
     its pretraining objective, is not counted as generation.
-  last_verified: '2026-11-16'
+  last_verified: '2026-12-21'
   sources:
   - url: https://raw.githubusercontent.com/zhu-xlab/DOFA/master/README.md
     shows: The README states "DOFA supports input images with any number of channels", gives load examples
       for Sentinel-1 (SAR), Sentinel-2 and NAIP RGB on one loaded model, and documents "shows how to run
       image classification linear probing with DOFA" and "shows how to fine-tune DOFA for semantic segmentation
       with a UPerNet head".
-    accessed: '2026-11-16'
+    accessed: '2026-12-21'
     http_status: 200
     content_sha256: 4799d981e18f302d47f169e9b0978754d2ece59bb7f12e2ac7c42b17c07f792b
   - url: https://arxiv.org/abs/2403.15356
     shows: The abstract describes a "dynamic hypernetwork to process inputs from five distinct satellite
       sensors flexibly" and continual pretraining across the EO modalities.
-    accessed: '2026-11-16'
+    accessed: '2026-12-21'
     http_status: 200
     content_sha256: 72db1a0a76ecc48a222d4e496685abf1f1a4321a1ef7f80fd86989f0e4e48d31
   - url: https://arxiv.org/html/2403.15356
@@ -139,6 +144,6 @@ capability:
       conditions its patch embedding on wavelength (section "Wavelength-conditioned dynamic patch embedding"),
       and states that "All images are resized to" 224 by 224 pixels "and normalized using modality-specific
       statistics".'
-    accessed: '2026-11-16'
+    accessed: '2026-12-21'
     http_status: 200
     content_sha256: 857467b047bf2fd2b00e9bef6c845a8df9a03512730ecc96a280d78b6c7cc2b4

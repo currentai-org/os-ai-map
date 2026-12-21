@@ -278,6 +278,23 @@ output cannot be reproduced, reviewed or appealed, and it blocks real products a
 standard nobody agreed to. New rules belong in a rubric or a reference doc, proposed
 separately.
 
+**A recency window orders the work; it decides nothing.** A sweep may triage first what moved
+recently (a commit, a release or a Hub update within the last 12 months, say) and say so in its
+summary, but a quiet candidate is not ineligible, parked or retired for being quiet
+([R-2026-12-21-d](../rulings/log.yaml)). An archived repository is still `excluded_maintenance`;
+age alone is not.
+
+**A fork or clone is a product of its own only when it stands on its own.** Admit a substantive,
+independently distributed fork as a distinct product. Independent distribution means it is
+maintained and offered under its own name: its own releases or packages, or a documented source
+install of its own. Published binaries are not required. Substantive means a functional change
+beyond a rename, such as a new platform layer or a new capability. Exclude a thin wrapper, such as a
+client that only drives a closed product, and a duplicate variant that adds nothing functional to
+its upstream
+([R-2026-12-21-c](../rulings/log.yaml)). Record either exclusion in the resolution ledger under
+the boundary `thin-wrappers-and-duplicate-variants`, naming the upstream, so the next sweep does
+not raise it again.
+
 **A rate limit is not a finding.** HTTP 429, 403 and 5xx mean "not now", not "not here"
 (`build/fetch_source.py` treats them as transient for exactly this reason). Retry, use a
 token, or leave the field absent and say the fetch did not complete. Never record

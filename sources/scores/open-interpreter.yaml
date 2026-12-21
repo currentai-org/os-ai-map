@@ -1,0 +1,147 @@
+product: open-interpreter
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI; root LICENSE, with a NOTICE crediting OpenAI Codex
+    source:
+      value: public
+      detail: GitHub, the full Rust workspace of the Codex fork
+    core-gated:
+      value: ungated
+      detail: one Apache-2.0 LICENSE governs the tree, and the site sells no tier; providers bill for model use
+  confidence: high
+  note: 'Open Interpreter is released under Apache 2.0, the license of the Codex code it forks, and the whole agent is in
+    the public repository. Nothing is sold on top of it: users pay their model provider, if anyone.'
+  raw: license:Apache-2.0(OSI; root LICENSE, with a NOTICE crediting OpenAI Codex);source:public(GitHub, the full Rust workspace
+    of the Codex fork);core-gated:ungated(one Apache-2.0 LICENSE governs the tree, and the site sells no tier; providers bill
+    for model use)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://api.github.com/repos/openinterpreter/openinterpreter
+    shows: 'Repo record for openinterpreter/openinterpreter: "fork": false, "archived": false, "spdx_id": "Apache-2.0", "description":
+      "A coding agent for open models like Kimi K3.1 and GLM 5.3".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 536b8ae6e2a8145ac888c47a2b73c1a53f3d90fb27437fd1d93b86d255cafe53
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/openinterpreter/openinterpreter/main/LICENSE
+    shows: 'LICENSE body: the stock "Apache License", "Version 2.0, January 2004" text, byte-identical to openai/codex''s
+      LICENSE.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/openinterpreter/openinterpreter/main/NOTICE
+    shows: NOTICE opens "OpenAI Codex Copyright 2025 OpenAI" and credits Ratatui under the MIT license.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/openinterpreter/openinterpreter/main/FORK_DELTA.md
+    shows: '"Official Codex base: `6837a0f91427b6e31a8b360befacdab0552bbc36`", followed by a table of every upstream path
+      the fork changes.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a308c7eaf29ad4a20fee6eb49ac403206cacb004b78693f704e127d5ca62e570
+    establishes:
+    - source
+  - url: https://api.github.com/repos/openinterpreter/openinterpreter/git/trees/HEAD?recursive=1
+    shows: The recursive tree lists the full "codex-rs/" Rust workspace, 12,422 entries, and no enterprise, commercial or
+      separately licensed directory.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 810df828e356c8b49e21cf65ab36fc8d8b1281c1af8fe03025ed25fef51b0a04
+    establishes:
+    - source
+    - core-gated
+  - url: https://www.openinterpreter.com/
+    shows: 'Homepage: download links for the terminal agent and the desktop app, and "Third-party providers may charge for
+      model usage"; no pricing or paid plan.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e4d7f67692ca8105c6d4892da69c5b653d5f0c749ab103ce93d3f3119b39c995
+    establishes:
+    - core-gated
+adoption:
+  level: 2
+  reach: 10K-100K
+  signal_type: usage_volume
+  confidence: low
+  banded_quantity: 'about 13,994 downloads a month: 84,589 lifetime downloads of the open-interpreter-package .tar.gz archives
+    across the 34 rust-v releases since 2026-06-20, averaged over the 6.0 months since the first'
+  note: 'Adoption is read from the GitHub release archives the install script downloads, counted only on the Codex-fork releases,
+    so neither the earlier Python product''s stars nor its PyPI package enter it. It is a lifetime average rather than a trailing
+    monthly figure: growth since June would put the current rate higher, while reinstalls and upgrades inflate it.'
+  sources:
+  - url: https://api.github.com/repos/openinterpreter/openinterpreter/releases?per_page=100
+    shows: 'Releases record: 34 "rust-v" releases from 2026-06-20 to 2026-12-07, whose "open-interpreter-package-<target>.tar.gz"
+      assets sum to 84,589 downloads and whose "codex-package_SHA256SUMS" assets sum to 69,133; the Python-era "v0.x" releases
+      end with v0.4.2 on 2024-10-24.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 0685add1950f62d5fa37bf34c7bd67b40d03a6c56a9694610a08f417723bb1e8
+  - url: https://www.openinterpreter.com/install
+    shows: 'Install script: GITHUB_REPO "openinterpreter/openinterpreter", RELEASE_TAG_PREFIX "rust-v", package_asset "$PACKAGE_ASSET_STEM-$vendor_target.tar.gz"
+      with PACKAGE_ASSET_STEM "open-interpreter-package", fetched from "https://github.com/%s/releases/download/", and checksum_asset
+      "codex-package_SHA256SUMS".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: d62b0b43dd15ec7676a6bfce4057aca8a86f038a93139c362b64fbe30f6b9f36
+  - url: https://api.github.com/repos/openinterpreter/openinterpreter
+    shows: 'Repo record for openinterpreter/openinterpreter: "stargazers_count": 69108, "created_at": "2023-07-14T07:10:44Z",
+      so most stars predate the fork and are not used here.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 536b8ae6e2a8145ac888c47a2b73c1a53f3d90fb27437fd1d93b86d255cafe53
+capability:
+  score: 4
+  basis: feature_matrix
+  value: 'Autonomy: full terminal coding agent inherited from Codex (plan, edit, run); tool use: shell, MCP, skills, hooks;
+    multi-agent: subagents, on by default, with built-in roles and a /agent command; model-agnostic: yes, ten selectable harnesses
+    tuned for Kimi, GLM, Qwen, DeepSeek and others; extras: ACP server, Codex SDK compatibility, browser and native-app QA
+    skill. No published SWE-bench placement.'
+  confidence: medium
+  relative_to: codex-cli
+  relation: at
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://developers.openai.com/codex/cli
+      shows: 'Codex CLI docs, the root''s discriminating claim unchanged: "subagents" ("Ask Codex to delegate focused work
+        to specialized agents, then bring their findings back into the main terminal session"), with Sandboxing and Auto-review
+        pages; no benchmark figure.'
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: 124ec7e3f39a4cd57aa751afed2f873d7c2a5ba76dad3fda8d6d0d97ff9ec3b9
+  note: Open Interpreter keeps Codex CLI's agent loop, tools and sandboxing and adds provider choice and harness emulation
+    for cheaper models. It publishes no benchmark of its own, so it is read from features and sits level with Codex CLI.
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://www.openinterpreter.com/docs/terminal/subagents
+    shows: 'Open Interpreter''s own Subagents page: subagents "can work alongside the main session"; "The multi-agent feature
+      is enabled by default in current builds: [ features ] multi_agent = true"; "In the TUI Use: /agent"; "The main agent
+      may also spawn subagents explicitly"; a table of built-in roles such as default and worker.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: d4e0eb13b8d4cbb42af3dc3c4d635093784fd209fb632c3e20f15deee9f16d78
+  - url: https://api.github.com/repos/openinterpreter/openinterpreter/git/trees/HEAD?recursive=1
+    shows: The fork's tree carries the multi-agent code, such as "codex-rs/core/src/context/multi_agent_mode_instructions.rs"
+      and "codex-rs/core/tests/suite/spawn_agent_description.rs", and FORK_DELTA.md lists no change to it.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 810df828e356c8b49e21cf65ab36fc8d8b1281c1af8fe03025ed25fef51b0a04
+  - url: https://raw.githubusercontent.com/openinterpreter/openinterpreter/main/README.md
+    shows: '"Open Interpreter is a fork of OpenAI''s Codex, with a focus on emulating the agent harness that gets the best
+      performance out of low-cost models"; `/harness` lists native, claude-code, claude-code-bare, zcode, kimi-code, kimi-cli,
+      qwen-code, deepseek-tui, swe-agent and minimal; "Supports `exec`, MCP, skills, hooks, permissions, and `AGENTS.md`";
+      "ships with a QA skill that lets any model operate and test interfaces".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 000f11069e741f480623e939c3c5a3866ddc2ab334c1463200aa8fb59e39bd78

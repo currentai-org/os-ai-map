@@ -6225,7 +6225,7 @@ rulings:
     status: in-force
     executor: agent
     lands_in: [sources/rubrics/model.yaml]
-    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1301"]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1301", "https://github.com/currentai-org/os-ai-map/pull/1318"]
 
   - id: R-2026-12-20-f
     date: 2026-12-20
@@ -6264,3 +6264,71 @@ rulings:
     executor: none
     lands_in: []
     applied_in: []
+
+  - id: R-2026-12-21-a
+    date: 2026-12-21
+    by: ccerv1
+    venue: session
+    refs: ["#1316", orchestration_agents, agent_tools_connectors, multimodal_models]
+    question: >-
+      Where do computer-use products belong: standalone agents that see a screen and click, type or tap
+      across applications, the models behind them, and the tools that hand those controls to another agent?
+    ruling: >-
+      Standalone computer-use agents and frameworks are in scope for orchestration_agents. Models providing
+      screen perception or action prediction belong in multimodal_models; tools exposing computer controls to
+      another agent belong in agent_tools_connectors, subject to existing membership criteria. Features within
+      existing products remain part of those products.
+    status: in-force
+    executor: agent
+    lands_in: [sources/categories/orchestration_agents.yaml, sources/categories/agent_tools_connectors.yaml,
+      sources/categories/multimodal_models.yaml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1318"]
+
+  - id: R-2026-12-21-b
+    date: 2026-12-21
+    by: ccerv1
+    venue: session
+    refs: ["#1316", "#413", gui-and-device-automation]
+    question: >-
+      #413 excluded device and GUI automation from the map, and later sweeps extended that boundary to 25
+      ledger entries. Does it stand, and what happens to the entries it decided?
+    ruling: >-
+      Rescind the map-wide GUI-and-device-automation exclusion and individually reassess the affected ledger
+      entries, preserving the history of prior rulings. Proceed with a targeted registry sweep. No automatic
+      promotions, score changes, or new categories are authorized by this ruling.
+    status: in-force
+    executor: agent
+    lands_in: [sources/resolution_ledger.yaml]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1318"]
+
+  - id: R-2026-12-21-c
+    date: 2026-12-21
+    by: ccerv1
+    venue: session
+    refs: ["#1316", docs/workflows/discover-candidates.md]
+    question: >-
+      Open computer-use agents arrive as forks and clones of one another and as clients of closed products.
+      Which of them are products of their own?
+    ruling: >-
+      Admit substantive, independently distributed forks as distinct products where warranted. Exclude thin
+      wrappers and duplicate variants.
+    status: in-force
+    executor: agent
+    lands_in: [docs/workflows/discover-candidates.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1318"]
+
+  - id: R-2026-12-21-d
+    date: 2026-12-21
+    by: ccerv1
+    venue: session
+    refs: ["#1316", "#1314", docs/workflows/discover-candidates.md, docs/reference/identity.md]
+    question: >-
+      #1314 triaged only candidates with a commit or Hub update in the last 12 months. Is that window a rule
+      about which products the map admits?
+    ruling: >-
+      Treat the 12-month recency threshold as a discovery-prioritization heuristic, not an eligibility,
+      exclusion, or retirement rule.
+    status: in-force
+    executor: agent
+    lands_in: [docs/workflows/discover-candidates.md, docs/reference/identity.md]
+    applied_in: ["https://github.com/currentai-org/os-ai-map/pull/1318"]
