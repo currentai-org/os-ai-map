@@ -865,6 +865,17 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
         if abstains:
             result.skipped.append(("capability", abstains))
             axes = tuple(a for a in axes if a != "capability")
+    # An undated axis is not planned (`plan_product`), because a re-date confirms a date and
+    # there is none. Say so, rather than return a result with no trace of the axis: a caller
+    # reading an empty result cannot tell "nothing to read" from "read and settled nothing".
+    for axis in axes:
+        axis_block = score.get(axis)
+        if not isinstance(axis_block, dict) or axis_block.get("last_verified"):
+            continue
+        since = held_axes(root).get((slug, axis))
+        result.skipped.append((axis, (
+            f"is held in sources/verification_queue.yaml (since {since}), and a hold is settled "
+            "by a read" if since else "has no last_verified, so a re-date has nothing to confirm")))
     cache: dict[str, dict] = {}
     for axis, dims in plan_product(root, slug, score, axes).items():
         block = score[axis]
