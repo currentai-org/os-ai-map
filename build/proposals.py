@@ -67,7 +67,7 @@ import jsonschema
 import yaml
 
 from build import candidates, reverify
-from build.check_freshness import parse_date
+from build.check_freshness import held_axes, parse_date
 from build.vocabulary import ended_products
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -231,6 +231,7 @@ def apply_redate(root: Path, proposals: list[dict], today: date, *, dry_run: boo
     """
     schema = schema or load_schema()
     ended = ended_products(root)
+    held = held_axes(root)
     outcomes: list[Outcome] = []
     due: dict[tuple[str, str], list[dict]] = {}
     seen_ids: set[str] = set()
@@ -263,6 +264,14 @@ def apply_redate(root: Path, proposals: list[dict], today: date, *, dry_run: boo
         # that still proposes one is reading a roster without the lifecycle on it.
         if slug in ended:
             reject("the product has ended; its record is not re-verified")
+            continue
+        # A held axis is undated by design and released only by a person's re-read that settles
+        # the hold's condition (docs/reference/evidence-and-freshness.md). A re-date cannot do
+        # that, so it is refused here rather than read as not confirmed: an unconfirmed proposal
+        # is carried and tried again every day, and this one could never succeed.
+        if (slug, axis) in held:
+            reject(f"the axis is held in sources/verification_queue.yaml (since {held[(slug, axis)]}); "
+                   "a hold is released by a re-read that settles it, not by a re-date")
             continue
         verified = _last_verified(root, slug, axis)
         if verified is not None and verified >= parse_date(proposal["observed_at"]):
@@ -324,7 +333,9 @@ def _unconfirmed_reason(result: reverify.ProductResult) -> str:
     # A skip carries its reason, which for a capability axis names the lane rule it failed; the
     # agent lane reads it from the pull request, so a bare count would lose it.
     parts += [f"skipped: {reason}" for _axis, reason in result.skipped]
-    return ", ".join(parts) or "no recorded dimension to confirm"
+    # Every axis the re-verifier does not read is reported as a skip with its reason, so an empty
+    # result means it read sources and none of them settled anything either way.
+    return ", ".join(parts) or "no source behind the axis was re-read"
 
 
 def apply_new_candidate(root: Path, proposals: list[dict], today: date, **kwargs) -> dict:
@@ -382,8 +393,9 @@ def summary_markdown(report: dict) -> str:
         "axis is untouched.",
         f"- **{counts[ALREADY_CURRENT]} already current.** The axis was verified on or after the "
         "observation.",
-        f"- **{counts[REJECTED]} rejected.** The row failed the schema, named no known product, or "
-        "asked for an axis this kind may not touch.",
+        f"- **{counts[REJECTED]} rejected.** The row failed the schema, named no known product or "
+        "an ended one, asked for an axis this kind may not touch, or named an axis held in "
+        "`sources/verification_queue.yaml`.",
         "",
         "Each run rebuilds this pull request from `main` with that day's reading of the window "
         "and of every carried proposal that is not yet current or rejected. A run that reproduces "
