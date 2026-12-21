@@ -5,7 +5,7 @@ openness:
   components:
     weights:
       value: open
-      detail: Apache-2.0, ungated on HF; 32B and 8B safetensors
+      detail: Apache-2.0, ungated on HF; 32B and 8B safetensors, each SKU checked
     data:
       value: described
       detail: the technical report describes synthesized tasks and environment rollouts; no training data is released
@@ -20,17 +20,26 @@ openness:
   note: Both EvoCUA checkpoints download without an access request under Apache 2.0, and the repository carries the agent
     and the OSWorld harness used to evaluate them. The synthesized training tasks and the training pipeline are described
     in the technical report but not released.
-  raw: weights:open(Apache-2.0, ungated on HF; 32B and 8B safetensors);data:described(the technical report describes synthesized
-    tasks and environment rollouts; no training data is released);code:partial(inference agent, desktop_env and OSWorld evaluation
-    scripts; no training code);license:Apache-2.0(OSI; both checkpoints)
+  raw: weights:open(Apache-2.0, ungated on HF; 32B and 8B safetensors, each SKU checked);data:described(the technical report
+    describes synthesized tasks and environment rollouts; no training data is released);code:partial(inference agent, desktop_env
+    and OSWorld evaluation scripts; no training code);license:Apache-2.0(OSI; both checkpoints)
   last_verified: '2026-12-21'
   sources:
   - url: https://huggingface.co/api/models/meituan/EvoCUA-32B-20260105?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
     shows: 'Hub API record for meituan/EvoCUA-32B-20260105: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0",
-      siblings including "model-00001-of-00014.safetensors", "model-00002-of-00014.safetensors".'
+      and 14 weight files from "model-00001-of-00014.safetensors" to "model-00014-of-00014.safetensors".'
     accessed: '2026-12-21'
     http_status: 200
     content_sha256: 008f9e1992275f378abbb1addf31e3e3519a96c3dd986901982c26496c2f3d94
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/api/models/meituan/EvoCUA-8B-20260105?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hub API record for meituan/EvoCUA-8B-20260105: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0",
+      and 4 weight files from "model-00001-of-00004.safetensors" to "model-00004-of-00004.safetensors".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a5c95d40abb0274f83fac178e3f325b196ce8096240204c5167803398415ecb2
     establishes:
     - weights
     - license

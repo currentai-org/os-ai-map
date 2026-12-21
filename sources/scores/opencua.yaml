@@ -5,7 +5,7 @@ openness:
   components:
     weights:
       value: open
-      detail: MIT, ungated on HF; 7B, 32B and 72B safetensors
+      detail: MIT, ungated on HF; 72B, 32B and 7B safetensors, each SKU checked
     data:
       value: partial
       detail: AgentNet (xlangai/AgentNet, MIT, ungated) is released; the README also credits Moonshot AI with annotated data
@@ -21,18 +21,36 @@ openness:
   note: The three OpenCUA checkpoints download without an access request under MIT, and the AgentNet trajectory dataset they
     were trained on is public. Some annotated data came from Moonshot AI and is not released, and the training code is still
     listed as forthcoming.
-  raw: weights:open(MIT, ungated on HF; 7B, 32B and 72B safetensors);data:partial(AgentNet (xlangai/AgentNet, MIT, ungated)
-    is released; the README also credits Moonshot AI with annotated data that is not);code:partial(inference, vLLM serving
-    and AgentNet visualization code; the README lists Training Code as not yet released);license:MIT(OSI; all three checkpoints,
-    fine-tuned from Qwen2.5-VL)
+  raw: weights:open(MIT, ungated on HF; 72B, 32B and 7B safetensors, each SKU checked);data:partial(AgentNet (xlangai/AgentNet,
+    MIT, ungated) is released; the README also credits Moonshot AI with annotated data that is not);code:partial(inference,
+    vLLM serving and AgentNet visualization code; the README lists Training Code as not yet released);license:MIT(OSI; all
+    three checkpoints, fine-tuned from Qwen2.5-VL)
   last_verified: '2026-12-21'
   sources:
   - url: https://huggingface.co/api/models/xlangai/OpenCUA-72B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
     shows: 'Hub API record for xlangai/OpenCUA-72B: "gated":false, "private":false, "disabled":false, cardData "license":"mit",
-      siblings including "model-1-of-82.safetensors", "model-10-of-82.safetensors", base_model "Qwen/Qwen2.5-VL-72B-Instruct".'
+      and 82 weight files from "model-1-of-82.safetensors" to "model-9-of-82.safetensors", base_model "Qwen/Qwen2.5-VL-72B-Instruct".'
     accessed: '2026-12-21'
     http_status: 200
     content_sha256: dfd660e0d548fd54ee1e1db8117a4ead109c4ea31102ee6add2a4de1375ce2b0
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/api/models/xlangai/OpenCUA-32B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hub API record for xlangai/OpenCUA-32B: "gated":false, "private":false, "disabled":false, cardData "license":"mit",
+      and 64 weight files from "model-1-of-64.safetensors" to "model-9-of-64.safetensors".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: d1b80b0c4de06970aeda3626695f3891e482d0caea3a31b7a6d74458a4e77b5f
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/api/models/xlangai/OpenCUA-7B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hub API record for xlangai/OpenCUA-7B: "gated":false, "private":false, "disabled":false, cardData "license":"mit",
+      and 28 weight files from "model-1-of-28.safetensors" to "model-9-of-28.safetensors".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: f20b5c0b4f72d29cb238b8d94dda8ac1ed753008e688ad9ca06786a6576abf47
     establishes:
     - weights
     - license

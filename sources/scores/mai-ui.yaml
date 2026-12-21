@@ -5,7 +5,7 @@ openness:
   components:
     weights:
       value: open
-      detail: Apache-2.0, ungated on HF; 8B and 2B safetensors
+      detail: Apache-2.0, ungated on HF; 8B and 2B safetensors, each SKU checked
     data:
       value: described
       detail: the README and report describe trajectories collected on 100+ physical phones and a self-evolving data flywheel;
@@ -20,17 +20,26 @@ openness:
   confidence: high
   note: MAI-UI's two checkpoints download without an access request under Apache 2.0, with inference and evaluation code in
     the repository. The phone trajectories and the training pipeline are described but not released.
-  raw: weights:open(Apache-2.0, ungated on HF; 8B and 2B safetensors);data:described(the README and report describe trajectories
-    collected on 100+ physical phones and a self-evolving data flywheel; no training data is released);code:partial(inference,
+  raw: weights:open(Apache-2.0, ungated on HF; 8B and 2B safetensors, each SKU checked);data:described(the README and report
+    describe trajectories collected on 100+ physical phones and a self-evolving data flywheel; no training data is released);code:partial(inference,
     device-cloud framework and evaluation code; no training scripts);license:Apache-2.0(OSI; both checkpoints)
   last_verified: '2026-12-21'
   sources:
   - url: https://huggingface.co/api/models/Tongyi-MAI/MAI-UI-8B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
     shows: 'Hub API record for Tongyi-MAI/MAI-UI-8B: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0",
-      siblings including "model-00001-of-00004.safetensors", "model-00002-of-00004.safetensors".'
+      and 4 weight files from "model-00001-of-00004.safetensors" to "model-00004-of-00004.safetensors".'
     accessed: '2026-12-21'
     http_status: 200
     content_sha256: 1cf19e20e73be1cc792e6e9b2cd2c12dcc55042975953e62c7c6e0dc53fc9085
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/api/models/Tongyi-MAI/MAI-UI-2B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hub API record for Tongyi-MAI/MAI-UI-2B: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0",
+      and the weight file "model.safetensors".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 757a89113fb20d97f64323e0f1f3d4e0e61ac34ffbac1cb1fc50c6b1046fa1c8
     establishes:
     - weights
     - license
