@@ -552,13 +552,14 @@ def measurement_source(adoption: dict) -> dict | None:
     # The link is to how the measurement is made, not to an artifact. The derivation does not
     # record which artifacts the count summed, and today's declarations need not be the ones
     # measured, so linking one would attribute a past count to an artifact that may not have
-    # produced it. Nor can it be empty: the site renders every source URL as a link.
+    # produced it. Nor can it be empty: the site renders every source URL as a link. Putting it
+    # first sets payload order only; the site sorts a product's sources by URL.
     return {"url": MEASUREMENT_METHOD_URL, "shows": shows, "accessed": str(as_of),
             "measured": True}
 
 
 def _published_adoption(block: dict) -> dict:
-    """The adoption axis without `derived_from`, led by the measurement that dated it, if any."""
+    """The adoption axis without `derived_from`, plus the measurement that dated it, if any."""
     out = {k: v for k, v in block.items() if k != "derived_from"}
     measured = measurement_source(block)
     if measured is not None:

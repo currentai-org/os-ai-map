@@ -878,14 +878,16 @@ level.
 
 `derived_from` also carries `raw_value`, the count the route measured, from the 2026-12-21 run
 on. It is not part of the agreement the gate checks. It is there for the published page: the
-payload leads a machine-dated adoption axis's sources with the measurement that dated it ("1,137
+payload adds the measurement that dated it to a machine-dated adoption axis's sources ("1,137
 stars, from the map's weekly GitHub count", with the observation date), because otherwise the page
 shows only the source a person cited when the band was set, months older than the date beside it.
 A derivation written before `raw_value` was recorded publishes the recorded range instead, until
 the next agreeing run rewrites it once. The line is published only while the measurement still
 supports the axis, at the same level and the same date. The line links to this section,
 not to an artifact: the derivation does not record which artifacts the count summed, and today's
-declarations need not be the ones measured. The cited sources after it link the artifacts.
+declarations need not be the ones measured. The axis's cited sources link the artifacts. The payload
+lists the measurement first, but that fixes payload order only: the site sorts a product's sources
+by URL.
 
 Three things that date is not.
 
