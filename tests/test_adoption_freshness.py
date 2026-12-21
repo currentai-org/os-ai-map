@@ -170,6 +170,7 @@ def test_a_bound_match_takes_the_observation_date(tmp_path):
         "route_id": ROUTE,
         "measured_level": 3,
         "measurement_as_of": "2026-08-20",
+        "raw_value": 1234,
     }
 
 
@@ -242,6 +243,22 @@ def test_a_later_run_over_the_same_observations_rewrites_nothing(tmp_path):
     changes, _ = af.plan([_row(as_of="2026-08-20")], BOUND, root=root)
     assert changes == []
     assert _adoption(root, "widget")["derived_from"]["source_run_id"] == "an-older-run"
+
+
+def test_a_derivation_without_its_count_is_rewritten_once_to_carry_it(tmp_path):
+    """Derivations written before `raw_value` was recorded pick it up on the next agreeing run,
+    so the published page can show the count; after that the same measurement rewrites nothing."""
+    older = {k: v for k, v in af.derivation(_row(), BOUND).items() if k != "raw_value"}
+    root = _corpus(
+        tmp_path,
+        {"widget": {"last_verified": "2026-08-20", "derived_from": older, "sources": []}},
+    )
+    changes, _ = af.plan([_row(as_of="2026-08-20")], BOUND, root=root)
+    assert [c.product_slug for c in changes] == ["widget"]
+    af.apply(changes, root=root)
+    assert _adoption(root, "widget")["derived_from"]["raw_value"] == 1234
+    again, _ = af.plan([_row(as_of="2026-08-20")], BOUND, root=root)
+    assert again == []
 
 
 # ── a match is not an agreement without a run ───────────────────────────────────────────────

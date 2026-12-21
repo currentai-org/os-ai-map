@@ -489,6 +489,75 @@ def _without_language_coverage(capability):
     return capability
 
 
+#: How a weekly adoption route reads on the page: where it counts, and what one unit of it is.
+#: A route missing from this table still publishes, under its id, rather than not at all.
+MEASUREMENT_ROUTES = {
+    "github.stargazers_count": ("GitHub", "stars"),
+    "pypi.downloads_30d": ("PyPI", "downloads in the last 30 days"),
+    "npm.downloads_30d": ("npm", "downloads in the last 30 days"),
+    "crates.downloads_30d": ("crates.io", "downloads in the last 30 days"),
+    "huggingface_model.downloads_30d": ("Hugging Face", "downloads in the last 30 days"),
+    "huggingface_dataset.downloads_30d": ("Hugging Face", "downloads in the last 30 days"),
+    "homebrew.installs_30d": ("Homebrew", "installs in the last 30 days"),
+}
+
+
+def measurement_source(slug: str, prod: dict, adoption: dict) -> dict | None:
+    """The weekly measurement that dated this adoption axis, as a source line the page renders.
+
+    A machine-dated axis earns its date from the weekly route, not from the source a person
+    cited when the band was first set, so without this the page shows that first reading (for
+    `otari`, "63 stars (July 2026)") beside a date months later. The line is built only where
+    the measurement still supports the axis: same level, and the date it earned is the stored
+    one. A re-banded or re-dated axis has left the measurement, and publishing it would cite a
+    reading for a band the score no longer has.
+
+    It carries no digest because nothing was fetched: the count comes from the warehouse, and
+    `derived_from` in the score file is its provenance. `raw_value` is recorded by runs from
+    2026-12-21 on; an older derivation publishes the recorded range instead of a count.
+    """
+    derived = adoption.get("derived_from")
+    if not isinstance(derived, dict):
+        return None
+    as_of = derived.get("measurement_as_of")
+    if as_of is None or str(adoption.get("last_verified")) != str(as_of):
+        return None
+    if derived.get("measured_level") != adoption.get("level"):
+        return None
+    route = str(derived.get("route_id") or "")
+    where, unit = MEASUREMENT_ROUTES.get(route, (route, "counted"))
+    from build.serialize_registry import product_artifact_rows
+
+    rows, _warnings = product_artifact_rows(slug, prod)
+    kind = route.split(".", 1)[0]
+    urls = [r["artifact_url"] for r in rows
+            if r["artifact_kind"] == kind and not r["not_primary_channel"]]
+    raw = derived.get("raw_value")
+    if isinstance(raw, (int, float)) and not isinstance(raw, bool):
+        shows = f"{int(round(raw)):,} {unit}, from the map's weekly {where} count"
+    elif adoption.get("reach"):
+        reach = str(adoption["reach"])
+        # `reach` carries its own unit for stars ("<1K stars") and none for downloads ("1M-10M").
+        if unit.split()[0] not in reach:
+            reach = f"{reach} {unit}"
+        shows = f"{reach}, from the map's weekly {where} count"
+    else:
+        shows = f"From the map's weekly {where} count"
+    if len(urls) > 1:
+        shows += f", summed across {len(urls)} {where} listings"
+    return {"url": urls[0] if urls else "", "shows": shows, "accessed": str(as_of),
+            "measured": True}
+
+
+def _published_adoption(slug: str, prod: dict, block: dict) -> dict:
+    """The adoption axis without `derived_from`, led by the measurement that dated it, if any."""
+    out = {k: v for k, v in block.items() if k != "derived_from"}
+    measured = measurement_source(slug, prod, block)
+    if measured is not None:
+        out["sources"] = [measured, *(out.get("sources") or [])]
+    return out
+
+
 def _row(slug: str, prod: dict, org_slug: str, org_name: str, score: dict,
          weights: dict | None, name_map: dict | None = None,
          freshness: dict | None = None, depth: dict | None = None) -> dict:
@@ -524,7 +593,7 @@ def _row(slug: str, prod: dict, org_slug: str, org_name: str, score: dict,
         # itself plus the basis beside it. Shipping the record would put a content hash and a
         # route id in front of every reader of the map to answer a question only the audit
         # asks, and would grow a payload whose transport is already its tightest constraint.
-        "adoption": {k: v for k, v in (score["adoption"] or {}).items() if k != "derived_from"},
+        "adoption": _published_adoption(slug, prod, score["adoption"] or {}),
         # `language_coverage` and `pivot_languages` never enter this payload: they ship as a
         # separate structured data asset with the per-language view (R-2026-11-01-f). A
         # many-language suite carries one entry per language, task, component and split, and
