@@ -11,17 +11,19 @@ openness:
       detail: the Cloud AI SDK documentation's hardware architecture page, with a per-card specification
         table and the design of the SoC and its AI cores
     retail:
-      value: rentable
-      detail: rented as AWS EC2 DL2q instances, eight Qualcomm AI 100 cards each, at a published on-demand
-        price
+      value: distributor
+      detail: 'the Cloud AI 100 Ultra reaches buyers in partners'' systems: Qualcomm''s device catalog lists
+        Innodisk''s APEX-X100-Q server built on the Ultra card'
   confidence: medium
   note: Qualcomm documents the Cloud AI 100's hardware in its Cloud AI SDK documentation, with a specification
-    table for each card and a description of the chip and its AI cores, and anyone can rent the cards on
-    AWS as DL2q instances at a published price. The chip's design files are not published.
-  raw: form_factor:chipset(accelerator sold as PCIe cards; scored as the silicon);datasheets:public(the
-    Cloud AI SDK documentation's hardware architecture page, with a per-card specification table and the
-    design of the SoC and its AI cores);retail:rentable(rented as AWS EC2 DL2q instances, eight Qualcomm
-    AI 100 cards each, at a published on-demand price)
+    table for each card and a description of the chip and its AI cores. The Ultra card reaches buyers through
+    system partners, such as Innodisk's APEX-X100-Q server in Qualcomm's device catalog, and Cirrascale
+    rents it by the hour at a published price. Qualcomm publishes no card price, and the chip's design files
+    are not published.
+  raw: 'form_factor:chipset(accelerator sold as PCIe cards; scored as the silicon);datasheets:public(the
+    Cloud AI SDK documentation''s hardware architecture page, with a per-card specification table and the
+    design of the SoC and its AI cores);retail:distributor(the Cloud AI 100 Ultra reaches buyers in partners''
+    systems: Qualcomm''s device catalog lists Innodisk''s APEX-X100-Q server built on the Ultra card)'
   last_verified: '2026-12-21'
   sources:
   - url: https://qualcomm.github.io/cloud-ai-sdk-pages/latest/Getting-Started/Architecture/index.html
@@ -34,14 +36,22 @@ openness:
     - form_factor
     http_status: 200
     content_sha256: aacb5884e4f2a754a4b6c0696d7dfd6a1ce9e260cb4f1c24a95177431f4652df
-  - url: https://aws.amazon.com/ec2/instance-types/dl2q/
-    shows: 'EC2 DL2q page: "DL2q instances feature 8 Qualcomm AI 100 accelerators with 16 GiB of memory
-      per accelerator"; the dl2q.24xlarge row lists "On-Demand Price $8.919"'
+  - url: https://www.qualcomm.com/internet-of-things/device-finder/innodisk-apex-x100-q00
+    shows: 'Qualcomm device finder, Innodisk APEX-X100-Q00: "Intel-Based AI System with Qualcomm® Cloud
+      AI 100 Ultra Accelerator ... featuring 870 TOPS (INT8), 128 GB VRAM, and a 150 W" TDP'
     accessed: '2026-12-21'
     establishes:
     - retail
     http_status: 200
-    content_sha256: ae7571e3bdb1995c6594b85600064b774356629d4942959f09c1c8959e5018cd
+    content_sha256: 7b8e67031816bc7d102e896c12c2a0ebc1e9786efd6a97bb3cb84358be2fe2e5
+  - url: https://www.cirrascale.com/pricing
+    shows: 'Cirrascale pricing, Qualcomm Cloud: "Qualcomm AI 100 Ultra 128 vCPU 512GB (2) 3.84TB NVMe As
+      low as $1.59/GPUhr"'
+    accessed: '2026-12-21'
+    establishes:
+    - retail
+    http_status: 200
+    content_sha256: b084a250cc376694fdf3ea8a9d809e492363f76f39ef8e3277abebb8cb6cf291
   - url: https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Prod-Brief-QCOM-Cloud-AI-100-Ultra.pdf
     shows: 'Cloud AI 100 Ultra product brief: "Form factor: PCIe FH3/4L", "TDP: 150W", "ML capacity (INT8):
       870 TOPs"'

@@ -430,8 +430,9 @@ def test_local_scores_matches_check_rubrics_split():
     # authzen-authorization-api, and the IETF Trust Legal Provisions on the two IETF drafts. Each is
     # deferred in that category's recipe until a maintainer tiers the license.
     # 12 -> 11 on 2026-12-21, when datacenter_accelerators published: qualcomm-cloud-ai-100's vendor
-    # fact landed (a hardware architecture page in Qualcomm's Cloud AI SDK documentation, and EC2
-    # DL2q instances at a published price), so it computes on the chipset rung. Four hardware rows
+    # fact landed (a hardware architecture page in Qualcomm's Cloud AI SDK documentation, and the
+    # Ultra card in a partner server in Qualcomm's device catalog), so it computes on the chipset
+    # rung. Four hardware rows
     # stay, each on a vendor fact rather than a ruling.
     assert len(deferred) == 11
     # 517/5 -> 522/5 on 2026-08-30, when the first five products were promoted out of the
