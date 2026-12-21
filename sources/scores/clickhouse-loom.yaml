@@ -1,0 +1,120 @@
+product: clickhouse-loom
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI
+    source:
+      value: public
+      detail: Python server, workers and dashboard, with Python, TypeScript and Rust SDKs
+    core-gated:
+      value: ungated
+      detail: the 17,657-path tree has one root Apache-2.0 LICENSE, the same license in each SDK and integration, and no ee/,
+        enterprise/, commercial/ or proprietary/ path; single-user and team deployments run the same features
+  confidence: high
+  note: 'Loom is Apache-2.0 licensed, and its server, background workers, dashboard and SDKs are all published in the one
+    repository. Nothing is held back for a paid edition: a team deployment runs the same features as a single-user one. ClickHouse
+    says the project is not covered by its commercial support.'
+  raw: license:Apache-2.0(OSI);source:public(Python server, workers and dashboard, with Python, TypeScript and Rust SDKs);core-gated:ungated(the
+    17,657-path tree has one root Apache-2.0 LICENSE, the same license in each SDK and integration, and no ee/, enterprise/,
+    commercial/ or proprietary/ path; single-user and team deployments run the same features)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://raw.githubusercontent.com/ClickHouse/loom/main/LICENSE
+    shows: 'LICENSE body, read in full: the stock "Apache License", "Version 2.0, January 2004" text with no added terms.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 753dc638d90ef5dadba69e56b031039ffbbd9dc2735b95579e9d3f5591577fcf
+    establishes:
+    - license
+  - url: https://api.github.com/repos/ClickHouse/loom
+    shows: 'Repo metadata: full_name ClickHouse/loom, license spdx_id Apache-2.0, not archived, not a fork, created 2026-10-08,
+      pushed 2026-12-21.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a5e90f2eaa97b79e9f1662d088cce60c451f6192b8a6ad5bc526ac4867c9e54f
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/ClickHouse/loom/git/trees/HEAD?recursive=1
+    shows: 'Untruncated recursive tree, 17,657 entries: server/, extractor/, source_worker/, frontend/ and sdk/python, sdk/typescript
+      and sdk/rust, each SDK with its own LICENSE; no path is named ee/, enterprise/, commercial/ or proprietary/.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 64bc6e5bf1fd44b620aa31f662e1d8c6d87c1bc740cff29abed06befdfece94b
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/ClickHouse/loom/main/README.md
+    shows: The README says "Single-user and team deployments support the same Loom features, including configured LLMs and
+      embeddings. Single-user is not a reduced-feature edition", and "This is not an officially supported ClickHouse product,
+      and ClickHouse support does not cover it."
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 2e9ef796b1c9c7439649ef82eeb24ef7a6692a6a67d8f5a978eb0d763663bcb0
+    establishes:
+    - core-gated
+adoption:
+  level: 1
+  reach: <1K stars
+  signal_type: stars_fallback
+  confidence: low
+  note: Loom's server is installed as a container image or from source, neither of which publishes a download count, so GitHub
+    stars are the only signal. Its PyPI and npm packages are client SDKs that talk to a running server, so their downloads
+    count applications calling Loom rather than installs of it. The project is about ten weeks old.
+  sources:
+  - url: https://api.github.com/repos/ClickHouse/loom
+    shows: 'Repo metadata: stargazers_count 347, created 2026-10-08, not archived.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a5e90f2eaa97b79e9f1662d088cce60c451f6192b8a6ad5bc526ac4867c9e54f
+  - url: https://pypi.org/pypi/clickhouse-loom/json
+    shows: The clickhouse-loom 1.4.2 package is the "Python SDK for ClickHouse Loom, a self-hosted server that gives AI agents
+      shared long-term memory, document search and a code index", license Apache-2.0, by ClickHouse, Inc.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 61ad52f419134b5f3b582930895be6a817aa0e7091180eb2a0ac47f12b54f411
+capability:
+  score: 5
+  basis: feature_matrix
+  basis_detail: parts of the remember, consolidate, recall and forget cycle the product performs itself
+  value: recall scoped by namespace, agent and user over vector, lexical, entity-graph and verbatim legs; LLM extraction of
+    durable facts from transcripts; duplicate merging, an LLM conflict resolver that retires the older row of an update, and
+    opt-in consolidation into canonical rows; validity windows that end a fact when extraction finds a stated end, and retirement
+    of memories whose linked code is removed; semantic, procedural and episodic types beside an entity graph and typed records
+    such as decisions
+  confidence: medium
+  note: Loom pulls durable facts out of conversations itself, merges restatements, and uses a language model to retire the
+    older of two conflicting memories. It drops a fact from reads once the fact's stated end date has passed, and retires
+    a memory when the code it was linked to is deleted. It does not let memories fade with age, and it keeps one current version
+    of a fact rather than tracking two timelines. Its consolidation worker runs only where a namespace turns it on.
+  relative_to: graphiti
+  relation: at
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://raw.githubusercontent.com/getzep/graphiti/main/README.md
+      shows: 'Graphiti''s feature list: "Facts have validity windows. When information changes, old facts are invalidated
+        — not deleted", every entity and relationship "traces back to the episodes (raw data) that produced it", and its structure
+        is "entities, facts with validity windows, episodes, communities".'
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: c6d93e6dc509113f07deafd10eb03bf4ea7aa61075c7cdb67a41054b82bcde71
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://raw.githubusercontent.com/ClickHouse/loom/main/docs/concepts/memory.md
+    shows: 'The memory concepts page: "memory.set_from_messages has the LLM pick the durable facts in a transcript"; workers
+      derive "entities, deferred extraction, consolidation"; memory.search "runs several legs (vector, lexical, entity graph,
+      verbatim chunks, session digests)"; a leader-only resolver "retires the older row of an update it is sure of"; memory_type
+      includes semantic, procedural and episodic.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 81802901facc02d2c23b04d92d81a2c73ad875299d277dff89ae208da822abf1
+  - url: https://raw.githubusercontent.com/ClickHouse/loom/main/README.md
+    shows: The README says "A default read drops a row past valid_to" and "Extraction sets valid_to only when the text states
+      an end"; for memories linked to code, "retire_removed (the default) leaves a memory whose code is all gone out of search".
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 2e9ef796b1c9c7439649ef82eeb24ef7a6692a6a67d8f5a978eb0d763663bcb0
