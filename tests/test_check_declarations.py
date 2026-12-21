@@ -123,9 +123,14 @@ def test_the_real_corpus_divergences_are_renames():
 
     `torchtune` left the set on 2026-11-16, when the finetuning_code refresh re-read its
     openness sources against the declared repository's raw files.
+
+    `hindsight` joined on 2026-12-21: Vectorize took the name Hindsight AI and moved
+    vectorize-io/hindsight to hindsightai/hindsight, which the GitHub API confirmed as the same
+    repository that day. The declaration followed; its citations name the old path, which
+    redirects, until the product's axes are next re-read.
     """
     assert {f[0] for f in divergent_citations(ROOT)} == {
-        "e2b-sandbox", "fastmcp", "giskard", "librechat", "nemo-guardrails",
+        "e2b-sandbox", "fastmcp", "giskard", "hindsight", "librechat", "nemo-guardrails",
         "opencode", "sandbox-runtime", "verl",
     }
 
