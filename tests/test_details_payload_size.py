@@ -46,10 +46,10 @@ PAYLOAD = Path(__file__).resolve().parents[1] / "build" / "notebook_data.json"
 
 
 #: How many carrier cells `build/render.py` declares. The payload is split across them, and a
-#: payload needing a fifth has to FAIL here rather than lose its last chunk silently - losing a
-#: chunk breaks every Details button for the products in it, which is the 2026-08-18 failure
-#: wearing a different hat.
-CARRIER_CELLS = 4
+#: payload needing one more than this has to FAIL here rather than lose its last chunk silently -
+#: losing a chunk breaks every Details button for the products in it, which is the 2026-08-18
+#: failure wearing a different hat.
+CARRIER_CELLS = 5
 
 #: The fraction of marimo's cap below which a single carrier cell would be comfortable, and the
 #: chunking really would be premature. The whole payload sitting just under the cap is NOT that:
@@ -102,6 +102,19 @@ def test_the_payload_fits_in_the_carrier_cells_that_exist():
         f"{CARRIER_CELLS}. The last {len(chunks) - CARRIER_CELLS} would never reach the page and "
         "every Details button for the products in them would do nothing. Add a "
         "`details_chunk_{n}` cell to render.py and raise CARRIER_CELLS here."
+    )
+
+
+def test_render_declares_exactly_the_carrier_cells_counted_here():
+    """Raising CARRIER_CELLS without adding the cell would pass the test above and still drop a chunk."""
+    import re
+
+    render = (Path(__file__).resolve().parents[1] / "build" / "render.py").read_text(encoding="utf-8")
+    extra = set(int(n) for n in re.findall(r"^def details_chunk_(\d+)\(", render, flags=re.M))
+    # Carrier 1 is the `details_payload` cell itself; the rest are `details_chunk_{n}`.
+    assert extra == set(range(2, CARRIER_CELLS + 1)), (
+        f"build/render.py declares details_chunk cells {sorted(extra)}, but CARRIER_CELLS is "
+        f"{CARRIER_CELLS}, which needs exactly {list(range(2, CARRIER_CELLS + 1))}."
     )
 
 
