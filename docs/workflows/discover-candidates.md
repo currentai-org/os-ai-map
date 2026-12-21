@@ -285,9 +285,12 @@ summary, but a quiet candidate is not ineligible, parked or retired for being qu
 age alone is not.
 
 **A fork or clone is a product of its own only when it stands on its own.** Admit a substantive,
-independently distributed fork, one that ships its own releases or packages and adds more than a
-rename, as a distinct product. Exclude a thin wrapper, such as a client that only drives a closed
-product, and a duplicate variant that publishes nothing its upstream does not
+independently distributed fork as a distinct product. Independent distribution means it is
+maintained and offered under its own name: its own releases or packages, or a documented source
+install of its own. Published binaries are not required. Substantive means a functional change
+beyond a rename, such as a new platform layer or a new capability. Exclude a thin wrapper, such as a
+client that only drives a closed product, and a duplicate variant that adds nothing functional to
+its upstream
 ([R-2026-12-21-c](../rulings/log.yaml)). Record either exclusion in the resolution ledger under
 the boundary `thin-wrappers-and-duplicate-variants`, naming the upstream, so the next sweep does
 not raise it again.

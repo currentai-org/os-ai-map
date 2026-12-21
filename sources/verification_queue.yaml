@@ -1783,9 +1783,12 @@ held:
     adoption:
       because: The level was set on 2026-12-21 from a hand-read lifetime average of GitHub release-asset downloads on the Codex-fork
         releases, which sets a level but earns no date. The automatic adoption route for this repository reads stars, most of
-        which belong to the earlier Python product, so a scheduled reconciliation cannot confirm this level. It is settled once
-        four weekly readings of the repository's release counter in sources/snapshots/asset_counters.csv give a monthly increment
-        that bands at the same level, or when a person re-reads the releases.
+        which belong to the earlier Python product, so a scheduled reconciliation cannot confirm this level. Nor can the
+        repository-wide release counter in sources/snapshots/asset_counters.csv, which sums every asset on every release and
+        so mixes the earlier Python product's downloads into any increment. It is settled only by two non-reset readings,
+        at least 30 days apart, of the download counts on the open-interpreter-package-<target>.tar.gz assets of the rust-v
+        releases alone (checksum files and every earlier release excluded), or by an equivalent history filtered the same
+        way, whose increment bands at a level. Repeating the lifetime average does not settle it.
       since: '2026-12-21'
   open-sora:
     capability:

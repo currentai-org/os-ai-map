@@ -3290,11 +3290,12 @@ resolutions:
   decided_in: '#1316'
   decided_on: '2026-12-21'
   note: 'Lets any MCP agent operate a real iPhone or Android phone, and can also run tasks by itself (README);
-    its README leads with the MCP surface for other agents, so it is an agent_tools_connectors registry row
-    under R-2026-12-21-a. Previously excluded_boundary gui-and-device-automation (#1177, 2026-12-13): An MCP
-    server that lets an agent operate a real iPhone or Android phone, plus its own on-phone agent (README).
-    Device and GUI automation rather than an agent-facing tool service, as #413 ruled for mobile-next/mobile-mcp
-    and cursortouch/windows-mcp; that boundary was rescinded by R-2026-12-21-b.'
+    its desktop app''s working surface is the MCP server, with approvals, takeover and review for the external
+    agent driving the phone, so it is an agent_tools_connectors registry row under R-2026-12-21-a. Previously
+    excluded_boundary gui-and-device-automation (#1177, 2026-12-13): An MCP server that lets an agent operate
+    a real iPhone or Android phone, plus its own on-phone agent (README). Device and GUI automation rather
+    than an agent-facing tool service, as #413 ruled for mobile-next/mobile-mcp and cursortouch/windows-mcp;
+    that boundary was rescinded by R-2026-12-21-b.'
 - artifact:
     kind: huggingface_model
     id: roblox/mpeg-diffusion
@@ -3770,28 +3771,37 @@ resolutions:
   note: 'A trading-agent benchmark and analysis system whose news headlines are licensed and not distributed. A
     finance application, as #1224 ruled for zeeekh35k/ai-trading-agent.'
 - repo: ashiquranik25/alternative-drive
-  verdict: excluded_boundary
-  boundary: thin-wrappers-and-duplicate-variants
+  verdict: existing_product
+  product: alternative-drive
   decided_in: '#1316'
   decided_on: '2026-12-21'
-  note: Alternative Drive (altdrive), "a cross-platform fork of Freefall" (README) whose installers are build
-    scripts rather than published releases (README, 2026-12-21); a duplicate variant of the freefall registry
-    row, excluded under R-2026-12-21-c. The repository moved from ashiqurrahmananik/alternative-drive.
+  note: 'Alternative Drive (altdrive), "a cross-platform fork of Freefall" (README). It is distributed on its
+    own, as a branded altdrive CLI with per-platform source installers, its own guides site, and native Windows
+    and Linux clients in Rust tested in CI on all three systems. Its accessibility layers are ones Freefall''s
+    README does not document: UI Automation on Windows, and AT-SPI over D-Bus with screen capture through the
+    ScreenCast portal and PipeWire on Linux. That makes it a substantive, independently distributed fork under
+    R-2026-12-21-c, and so an orchestration_agents registry row. The repository moved from ashiqurrahmananik/alternative-drive.
+    First drafted in #1318 as a duplicate variant because it publishes no binary installers; review held that
+    source distribution qualifies.'
 - repo: virajverse/freefall
   verdict: excluded_boundary
   boundary: thin-wrappers-and-duplicate-variants
   decided_in: '#1316'
   decided_on: '2026-12-21'
-  note: A copy of walidboulanouar/freefall under the same name, adding a native Windows UI built from source,
-    with the upstream credited in its README; a duplicate variant of the freefall registry row, excluded under
-    R-2026-12-21-c.
+  note: A copy of walidboulanouar/freefall offered under the upstream's own name, Freefall, with the upstream
+    credited in its README. It adds a native Windows UI built from source and other speech backends, but it
+    is not maintained or offered as a product of its own, so it is a duplicate variant of the freefall registry
+    row under R-2026-12-21-c.
 - repo: bytedance/ui-tars-desktop
   verdict: excluded_maintenance
   decided_in: '#1316'
   decided_on: '2026-12-21'
-  note: UI-TARS-desktop and Agent TARS, the desktop app built on the UI-TARS model. The repository is archived
+  note: 'UI-TARS-desktop and Agent TARS, the desktop app built on the UI-TARS model. The repository is archived
     (GitHub API, 2026-12-21; last push 2026-10-09). In scope for orchestration_agents under R-2026-12-21-a;
-    held out only because it is archived.
+    held out only because it is archived. Agent TARS, which the repository also houses, ships on npm as @agent-tars/cli:
+    its last version, 0.3.1, was published on 2026-10-08, the day before the archive, and its registry record
+    names no successor repository (registry.npmjs.org, 2026-12-21; 2,177 downloads in the 30 days to 2026-12-20).
+    Reopen if a maintained successor appears.'
 - repo: bytebot-ai/bytebot
   verdict: excluded_maintenance
   decided_in: '#1316'
