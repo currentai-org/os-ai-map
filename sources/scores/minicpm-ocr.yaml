@@ -1,0 +1,176 @@
+product: minicpm-ocr
+openness:
+  score: 3
+  class: open_weights
+  components:
+    license:
+    - name: Apache-2.0
+      detail: weights of MiniCPM-OCR 1.0 and Jev; the Hugging Face cards declare apache-2.0
+    - name: Apache-2.0
+      detail: SDK, deployment scripts and docs in the GitHub repository
+    - name: Apache-2.0
+      detail: PP-DocLayoutV4 layout model, which the SDK downloads by default for full-page parsing
+    weights:
+      value: open
+      detail: model.safetensors for both models on Hugging Face, ungated
+    data:
+      value: closed
+      detail: the training corpus is neither published nor named in the card or the model guide
+    code:
+      value: partial
+      detail: the SDK, serving recipes and LLaMA-Factory and ms-swift fine-tuning tutorials; no training pipeline
+  confidence: high
+  note: MiniCPM-OCR's weights download from Hugging Face without a gate under Apache-2.0, and the SDK and the layout model
+    it fetches carry the same license. OpenBMB publishes inference tooling and fine-tuning tutorials but neither the training
+    data nor the pipeline that built the models, which makes it an open-weights release rather than a fully open one.
+  raw: license:Apache-2.0(weights of MiniCPM-OCR 1.0 and Jev; the Hugging Face cards declare apache-2.0)+Apache-2.0(SDK, deployment
+    scripts and docs in the GitHub repository)+Apache-2.0(PP-DocLayoutV4 layout model, which the SDK downloads by default
+    for full-page parsing);weights:open(model.safetensors for both models on Hugging Face, ungated);data:closed(the training
+    corpus is neither published nor named in the card or the model guide);code:partial(the SDK, serving recipes and LLaMA-Factory
+    and ms-swift fine-tuning tutorials; no training pipeline)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://huggingface.co/api/models/openbmb/MiniCPM-OCR-1.0?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name
+    shows: 'Hub API record: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0", "base_model":["openbmb/MiniCPM-V-4.6"],
+      "model.safetensors" in siblings, no dataset declared.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 80954548296c07cd73ff80aed905623291bbc5000e34e84e89605355040598e8
+    establishes:
+    - weights
+    - license
+    - data
+  - url: https://huggingface.co/api/models/openbmb/MiniCPM-OCR-Jev?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name
+    shows: 'Hub API record: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0", "base_model":["Qwen/Qwen3.5-2B"],
+      "model.safetensors" in siblings.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 54601206fbaf79202b8ccf2171a5865436a25a92c08439a89cd58b729947fc47
+    establishes:
+    - weights
+    - license
+  - url: https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: stock "Apache License", "Version 2.0, January 2004" text with the appendix line "Copyright
+      OpenBMB" and no added terms.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 186c8635e1f88660ec113f4935867a612e35b3124aca5c712d97e2e33d7eb677
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/README.md
+    shows: '"The entire project is released under the [Apache License 2.0](./LICENSE), including code, documentation, and
+      model weights for MiniCPM-OCR 1.0 and MiniCPM-OCR Jev."; the Fine-Tuning table links tutorials and names no training
+      data or pipeline.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e16465de0f902660c6c3a7965f6963ca40a109dd0e12bbf22ded59ebb3c14e16
+    establishes:
+    - license
+    - code
+  - url: https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/docs/minicpm_ocr_1dot0_en.md
+    shows: 'Model guide: "MiniCPM-OCR 1.0 is **specialized for OCR through training based on MiniCPM-V 4.6**"; a comment notes
+      "The exact initial checkpoint, original training data, and training stages are not yet supported by verifiable material";
+      the LLaMA-Factory and ms-swift "tutorials cover data preparation, training, and evaluation using French handwritten
+      text-line recognition".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: d78c275fc9bd452c409d842e411e7d003d9879173dbbf5d97537dcb0f30e4c54
+    establishes:
+    - data
+    - code
+  - url: https://api.github.com/repos/OpenBMB/MiniCPM-OCR/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree, "truncated": false: top-level sdk/, scripts/, docs/, webdemo/ and assets/; docs/ holds deployment
+      and fine-tuning tutorials (llamafactory_minicpm_ocr_french_en.md, swift_minicpm_ocr_french_en.md, finetune_jev_en.md),
+      with no training-data or pretraining pipeline directory.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 55a21b703a966a09eed299b20bee1166635c5747d68815f4dc5d81067c97012a
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/sdk/minicpmvocr/layouts/download.py
+    shows: The SDK's layout downloader sets LAYOUT_MODEL_URL to "paddle3.0.0/PP-DocLayoutV4_infer.tar" and its docstring reads
+      "Reuse or install the official PP-DocLayoutV4 Paddle inference model."
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 37d43f4d468ac84c695b9e46ba92986ae7d08b01e4c060959cdddc1c03e68f5c
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/PaddlePaddle/PP-DocLayoutV4
+    shows: 'Hub API record for the layout model: "gated":false, cardData "license":"apache-2.0".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 88523eab9b7feee4689b84037ec90982e2f5c6ab69bb6940042c68f01eb709a3
+    establishes:
+    - license
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 641,179 Hugging Face downloads in the trailing 30 days, summed over openbmb/MiniCPM-OCR-1.0 (515,123) and
+    openbmb/MiniCPM-OCR-Jev (126,056); GGUF, AWQ, GPTQ and DSpark draft repos excluded
+  note: MiniCPM-OCR's adoption is counted in Hugging Face downloads of its two models, the channel its weights ship through.
+    The pip SDK only sends page regions to a model served elsewhere, so its installs are left out, as are the quantized and
+    draft-model copies.
+  sources:
+  - url: https://huggingface.co/api/models/openbmb/MiniCPM-OCR-1.0?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name
+    shows: '"downloads":515123 for openbmb/MiniCPM-OCR-1.0.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 80954548296c07cd73ff80aed905623291bbc5000e34e84e89605355040598e8
+  - url: https://huggingface.co/api/models/openbmb/MiniCPM-OCR-Jev?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name
+    shows: '"downloads":126056 for openbmb/MiniCPM-OCR-Jev.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 54601206fbaf79202b8ccf2171a5865436a25a92c08439a89cd58b729947fc47
+  - url: https://pypi.org/pypi/minicpm-ocr/json
+    shows: 'PyPI summary "MiniCPM-OCR SDK: document layout + VLM orchestration frontend with pluggable inference backends",
+      Source "https://github.com/OpenBMB/MiniCPM-OCR/tree/main/sdk"; no model weights among its dependencies.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: c40e6c89d6e0a7e3186551eb4a8c34417dbf3d3d7849d328e8fa3a6548b3a0e8
+capability:
+  score: 5
+  basis: feature_matrix
+  value: document parsing of text, tables, formulas, charts and seals into Markdown and JSON in reading order, with PP-DocLayoutV4
+    layout detection run through the SDK; key information extraction that returns caller-named fields as a JSON object from
+    a prompt, run on the model directly and not validated against a schema; a companion model, Jev, that scores each OCR result
+    from 0 to 1 for review routing
+  confidence: medium
+  note: Given a list of field names in the prompt, MiniCPM-OCR returns those fields as a JSON object, so it reaches a document's
+    meaning as GLM-OCR does rather than only keeping its structure. As with GLM-OCR, nothing checks the answer against a schema,
+    and the guide tells callers to check the fields before using them.
+  relative_to: glm-ocr
+  relation: at
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://huggingface.co/zai-org/GLM-OCR/raw/main/README.md
+      shows: The peer card lists "Document Parsing & Information Extraction"; its extraction prompts "extract structured information
+        from documents. Prompts must follow a strict JSON schema", with a personal-ID template example, and "the SDK is currently
+        designed for document parsing tasks only".
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: 172334449c3df98650bc9a42781c254c64c9d466b440e2ca8ce31f99829212b2
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://huggingface.co/openbmb/MiniCPM-OCR-1.0/raw/main/README.md
+    shows: 'Recognition guide: "Structured information extraction" with prompt "Extract the "field", .... Format the output
+      as a JSON object with keys: "field", ...." and output "JSON"; parsing pipeline "assembles the recognized content into
+      the final Markdown / JSON in reading order"; "Tasks | Text, tables, formulas, charts, seals, and key information extraction".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 41397755907ff633bc4aa689c3660a1ef8e1e62b642e0944c0abccc97004ad27
+  - url: https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/docs/minicpm_ocr_1dot0_en.md
+    shows: '"MiniCPM-OCR 1.0 supports extracting specified fields from images, such as the store name and amount on a receipt";
+      "KIE can process the input image directly without generating full-document Markdown first"; "The response is model-generated
+      text; parse the JSON and check its fields and values before using it downstream."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: d78c275fc9bd452c409d842e411e7d003d9879173dbbf5d97537dcb0f30e4c54
+  - url: https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/README.md
+    shows: '"**MiniCPM-OCR Jev** is an **OCR correctness decision model** for text, formulas, and tables. Given an image and
+      its corresponding OCR result, it returns a **quality score from 0 to 1**".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e16465de0f902660c6c3a7965f6963ca40a109dd0e12bbf22ded59ebb3c14e16
