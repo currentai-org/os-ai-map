@@ -883,9 +883,9 @@ stars, from the map's weekly GitHub count", with the observation date), because 
 shows only the source a person cited when the band was set, months older than the date beside it.
 A derivation written before `raw_value` was recorded publishes the recorded range instead, until
 the next agreeing run rewrites it once. The line is published only while the measurement still
-supports the axis, at the same level and the same date. The derivation does not record which
-artifacts the count summed, so the line links an artifact only where the product declares exactly
-one on that route today.
+supports the axis, at the same level and the same date. The line carries no link: the
+derivation does not record which artifacts the count summed, and today's declarations need not
+be the ones measured. The cited sources after it carry the links.
 
 Three things that date is not.
 

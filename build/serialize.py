@@ -8,6 +8,7 @@ Reproduces the exact structure the live notebook consumes:
 from datetime import date
 from pathlib import Path
 import json
+import math
 import re
 import tomllib
 import yaml
@@ -502,7 +503,7 @@ MEASUREMENT_ROUTES = {
 }
 
 
-def measurement_source(slug: str, prod: dict, adoption: dict) -> dict | None:
+def measurement_source(adoption: dict) -> dict | None:
     """The weekly measurement that dated this adoption axis, as a source line the page renders.
 
     A machine-dated axis earns its date from the weekly route, not from the source a person
@@ -528,9 +529,11 @@ def measurement_source(slug: str, prod: dict, adoption: dict) -> dict | None:
     where, unit = MEASUREMENT_ROUTES.get(route, (route, "counted"))
     raw = derived.get("raw_value")
     if isinstance(raw, (int, float)) and not isinstance(raw, bool):
-        # Whole counts print whole; a fractional figure keeps a decimal rather than rounding
-        # across a band boundary (999.9 is not "1,000").
-        figure = f"{int(raw):,}" if float(raw).is_integer() else f"{raw:,.1f}"
+        # Whole counts print whole. A fractional figure is truncated to one decimal, never
+        # rounded: bands are lower bounds, so rounding up could print a figure in the band above
+        # the one measured (999.99 is not "1,000.0").
+        figure = (f"{int(raw):,}" if float(raw).is_integer()
+                  else f"{math.floor(raw * 10) / 10:,.1f}")
         shows = f"{figure} {unit}, from the map's weekly {where} count"
     elif adoption.get("reach"):
         reach = str(adoption["reach"])
@@ -540,23 +543,16 @@ def measurement_source(slug: str, prod: dict, adoption: dict) -> dict | None:
         shows = f"{reach}, from the map's weekly {where} count"
     else:
         shows = f"From the map's weekly {where} count"
-    # The derivation does not record which artifacts the count summed, so the link is today's
-    # declaration and is given only where that is one artifact. Where the product declares
-    # several on the route, no link and no listing count are claimed for a historical figure.
-    from build.serialize_registry import product_artifact_rows
-
-    rows, _warnings = product_artifact_rows(slug, prod)
-    kind = route.split(".", 1)[0]
-    urls = [r["artifact_url"] for r in rows
-            if r["artifact_kind"] == kind and not r["not_primary_channel"]]
-    return {"url": urls[0] if len(urls) == 1 else "", "shows": shows, "accessed": str(as_of),
-            "measured": True}
+    # No link. The derivation does not record which artifacts the count summed, and today's
+    # declarations need not be the ones measured, so linking one would attribute a past count to
+    # an artifact that may not have produced it. The cited sources after this line carry links.
+    return {"url": "", "shows": shows, "accessed": str(as_of), "measured": True}
 
 
-def _published_adoption(slug: str, prod: dict, block: dict) -> dict:
+def _published_adoption(block: dict) -> dict:
     """The adoption axis without `derived_from`, led by the measurement that dated it, if any."""
     out = {k: v for k, v in block.items() if k != "derived_from"}
-    measured = measurement_source(slug, prod, block)
+    measured = measurement_source(block)
     if measured is not None:
         out["sources"] = [measured, *(out.get("sources") or [])]
     return out
@@ -597,7 +593,7 @@ def _row(slug: str, prod: dict, org_slug: str, org_name: str, score: dict,
         # hash and a route id in front of every reader to answer a question only the audit asks.
         # What a reader needs from it ships instead as one source line: the count, where it was
         # counted and when (`measurement_source`).
-        "adoption": _published_adoption(slug, prod, score["adoption"] or {}),
+        "adoption": _published_adoption(score["adoption"] or {}),
         # `language_coverage` and `pivot_languages` never enter this payload: they ship as a
         # separate structured data asset with the per-language view (R-2026-11-01-f). A
         # many-language suite carries one entry per language, task, component and split, and

@@ -1196,11 +1196,10 @@ def test_a_machine_dated_axis_leads_with_the_measurement_that_dated_it():
     """otari's page showed "63 stars (July 2026)" beside a November date the weekly run earned."""
     from build.serialize import _published_adoption
 
-    prod = {"github": [{"url": "https://github.com/o/r"}]}
-    out = _published_adoption("r", prod, _measured_axis())
+    out = _published_adoption(_measured_axis())
     assert "derived_from" not in out
     first, cited = out["sources"]
-    assert first == {"url": "https://github.com/o/r",
+    assert first == {"url": "",
                      "shows": "<1K stars, from the map's weekly GitHub count",
                      "accessed": "2026-11-29", "measured": True}
     assert cited["shows"] == "63 stars (July 2026)"
@@ -1212,21 +1211,20 @@ def test_the_measured_count_is_shown_when_the_run_recorded_it():
     axis = _measured_axis(level=2, reach="10K-100K", last_verified="2026-12-20",
                           derived_from={"route_id": "pypi.downloads_30d", "measured_level": 2,
                                         "measurement_as_of": "2026-12-20", "raw_value": 56670.0})
-    prod = {"pypi": [{"url": "https://pypi.org/project/a/"}, {"url": "https://pypi.org/project/b/"},
-                     {"url": "https://pypi.org/project/c/", "not_primary_channel": "old"}]}
-    out = measurement_source("x", prod, axis)
+    out = measurement_source(axis)
     assert out["shows"] == "56,670 downloads in the last 30 days, from the map's weekly PyPI count"
-    # Two primary listings today, and the derivation does not say which the count summed.
+    # The derivation does not say which artifacts the count summed, so nothing is linked.
     assert out["url"] == ""
-    axis["derived_from"]["raw_value"] = 999.9
-    assert measurement_source("x", prod, axis)["shows"].startswith("999.9 downloads")
+    # Truncated, never rounded up into the band above.
+    for raw, shown in ((999.9, "999.9"), (999.99, "999.9"), (1234.56, "1,234.5")):
+        axis["derived_from"]["raw_value"] = raw
+        assert measurement_source(axis)["shows"].startswith(f"{shown} downloads")
 
 
 def test_a_measurement_the_axis_has_left_is_not_published():
     """Re-banded by a person, or dated by a person since: the run confirmed another band or date."""
     from build.serialize import measurement_source
 
-    prod = {"github": [{"url": "https://github.com/o/r"}]}
-    assert measurement_source("r", prod, _measured_axis(level=2)) is None
-    assert measurement_source("r", prod, _measured_axis(last_verified="2026-12-20")) is None
-    assert measurement_source("r", prod, _measured_axis(derived_from=None)) is None
+    assert measurement_source(_measured_axis(level=2)) is None
+    assert measurement_source(_measured_axis(last_verified="2026-12-20")) is None
+    assert measurement_source(_measured_axis(derived_from=None)) is None
