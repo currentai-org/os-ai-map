@@ -589,10 +589,10 @@ def _row(slug: str, prod: dict, org_slug: str, org_name: str, score: dict,
         "description": prod.get("description", ""),
         "openness": openness,
         # `derived_from` stays in the repository. It is the provenance of the axis's DATE --
-        # which observation snapshot re-measured the band -- and the payload publishes the date
-        # itself plus the basis beside it. Shipping the record would put a content hash and a
-        # route id in front of every reader of the map to answer a question only the audit
-        # asks, and would grow a payload whose transport is already its tightest constraint.
+        # which observation snapshot re-measured the band -- and shipping it would put a content
+        # hash and a route id in front of every reader to answer a question only the audit asks.
+        # What a reader needs from it ships instead as one source line: the count, where it was
+        # counted and when (`measurement_source`).
         "adoption": _published_adoption(slug, prod, score["adoption"] or {}),
         # `language_coverage` and `pivot_languages` never enter this payload: they ship as a
         # separate structured data asset with the per-language view (R-2026-11-01-f). A
