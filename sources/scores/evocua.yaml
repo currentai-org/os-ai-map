@@ -1,0 +1,112 @@
+product: evocua
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: Apache-2.0, ungated on HF; 32B and 8B safetensors
+    data:
+      value: described
+      detail: the technical report describes synthesized tasks and environment rollouts; no training data is released
+    code:
+      value: partial
+      detail: inference agent, desktop_env and OSWorld evaluation scripts; no training code
+    license:
+    - name: Apache-2.0
+      detail: OSI; both checkpoints
+  governing_release: evocua-20260105
+  confidence: high
+  note: Both EvoCUA checkpoints download without an access request under Apache 2.0, and the repository carries the agent
+    and the OSWorld harness used to evaluate them. The synthesized training tasks and the training pipeline are described
+    in the technical report but not released.
+  raw: weights:open(Apache-2.0, ungated on HF; 32B and 8B safetensors);data:described(the technical report describes synthesized
+    tasks and environment rollouts; no training data is released);code:partial(inference agent, desktop_env and OSWorld evaluation
+    scripts; no training code);license:Apache-2.0(OSI; both checkpoints)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://huggingface.co/api/models/meituan/EvoCUA-32B-20260105?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hub API record for meituan/EvoCUA-32B-20260105: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0",
+      siblings including "model-00001-of-00014.safetensors", "model-00002-of-00014.safetensors".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 008f9e1992275f378abbb1addf31e3e3519a96c3dd986901982c26496c2f3d94
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/meituan/EvoCUA-32B-20260105/raw/main/README.md
+    shows: 'Card front matter "license: apache-2.0"; "Our data synthesis and training approach consistently improves Computer
+      Use capability"; base model named as "Qwen3-VL-32B-Thinking (Base)".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 0fa8ab6ff374ffbecff912aff2cf1d5ac34f549688e2940503ed917d792dff16
+    establishes:
+    - weights
+    - license
+    - data
+  - url: https://api.github.com/repos/meituan/EvoCUA
+    shows: 'Repo record for meituan/EvoCUA: "fork": false, "archived": false, "spdx_id": "Apache-2.0".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 11421851673ff15158f5f1da529b798fdc40c65fac0520bb57f44eee5279b1a4
+    establishes:
+    - code
+  - url: https://api.github.com/repos/meituan/EvoCUA/git/trees/HEAD?recursive=1
+    shows: The tree holds "desktop_env/", "mm_agents/", "evaluation_examples/", "run_multienv_evocua.py" and "tech_report.pdf",
+      and no training scripts or data.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 98197d839a975f4a978fbb3b13b7d6b83c952b7aaee150df406acc2463098d44
+    establishes:
+    - code
+    - data
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is Hugging Face downloads summed across the two EvoCUA checkpoints, most of them for the 8B.
+  sources:
+  - url: https://huggingface.co/api/models/meituan/EvoCUA-32B-20260105?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: The model API reports downloads of 381 in the trailing 30 days for meituan/EvoCUA-32B-20260105.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 008f9e1992275f378abbb1addf31e3e3519a96c3dd986901982c26496c2f3d94
+  - url: https://huggingface.co/api/models/meituan/EvoCUA-8B-20260105?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: The model API reports downloads of 1,466 in the trailing 30 days for meituan/EvoCUA-8B-20260105.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a5c95d40abb0274f83fac178e3f325b196ce8096240204c5167803398415ecb2
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: desktop computer-use actions with OSWorld and WindowsAgentArena results on the model card
+  value: 'Screenshots in; mouse and keyboard actions out. EvoCUA-32B: OSWorld 56.7% and WindowsAgentArena 56.48%; EvoCUA-8B:
+    OSWorld 46.1%.'
+  confidence: high
+  relative_to: ui-tars
+  relation: at
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B/raw/main/README.md
+      shows: 'UI-TARS-1.5 card, the root''s discriminating claim unchanged: Computer Use "OSWorld" 24.6, 27.5 and 42.5 across
+        model scales, and "We are providing early research access to our top-performing UI-TARS-1.5 model".'
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: fd6ebdc23c119b356e12876c964597d2920e3a2878424a6b5a5b8706e6bc23c4
+  note: EvoCUA completes desktop tasks from screenshots and reports success rates on OSWorld and WindowsAgentArena, both run
+    on live desktops. It sits level with UI-TARS and takes no audio or video input.
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://huggingface.co/meituan/EvoCUA-32B-20260105/raw/main/README.md
+    shows: '"Released EvoCUA-32B-20260105 with **56.7%** on OSWorld"; "EvoCUA-32B achieves **56.48%** on WindowsAgentArena
+      (WAA)"; EvoCUA-8B "achieves **46.1%** on OSWorld".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 0fa8ab6ff374ffbecff912aff2cf1d5ac34f549688e2940503ed917d792dff16
+  - url: https://arxiv.org/abs/2601.15876
+    shows: arXiv abstract of the EvoCUA technical report.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: fe90cca69786c0cf826022cf40cbe8343170c2a2a811e9ec16740994abb44622

@@ -1,0 +1,124 @@
+product: mai-ui
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: Apache-2.0, ungated on HF; 8B and 2B safetensors
+    data:
+      value: described
+      detail: the README and report describe trajectories collected on 100+ physical phones and a self-evolving data flywheel;
+        no training data is released
+    code:
+      value: partial
+      detail: inference, device-cloud framework and evaluation code; no training scripts
+    license:
+    - name: Apache-2.0
+      detail: OSI; both checkpoints
+  governing_release: mai-ui-1.0
+  confidence: high
+  note: MAI-UI's two checkpoints download without an access request under Apache 2.0, with inference and evaluation code in
+    the repository. The phone trajectories and the training pipeline are described but not released.
+  raw: weights:open(Apache-2.0, ungated on HF; 8B and 2B safetensors);data:described(the README and report describe trajectories
+    collected on 100+ physical phones and a self-evolving data flywheel; no training data is released);code:partial(inference,
+    device-cloud framework and evaluation code; no training scripts);license:Apache-2.0(OSI; both checkpoints)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://huggingface.co/api/models/Tongyi-MAI/MAI-UI-8B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hub API record for Tongyi-MAI/MAI-UI-8B: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0",
+      siblings including "model-00001-of-00004.safetensors", "model-00002-of-00004.safetensors".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 1cf19e20e73be1cc792e6e9b2cd2c12dcc55042975953e62c7c6e0dc53fc9085
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/Tongyi-MAI/MAI-UI-8B/raw/main/README.md
+    shows: 'Card front matter "license: apache-2.0"; "Our device-cloud collaboration framework can dynamically select on-device
+      or cloud execution based on task execution state and data sensitivity."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a1087d2a0dde6e7ba6d79db546ee6360a5ffd95ffbc3add1478eedec603a4187
+    establishes:
+    - weights
+    - license
+  - url: https://raw.githubusercontent.com/Tongyi-MAI/MAI-UI/main/README.md
+    shows: 'README: "We build a live mobile environment of **100+** physical smartphones covering **150+** apps for task construction,
+      trajectory collection, training, and evaluation"; "[2025-12-29] Model Release" of MAI-UI-8B and MAI-UI-2B.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a77375cc0c52ea48cb913ea046b2255fb3fc4666380beea7b29fa7c3fea7629f
+    establishes:
+    - data
+  - url: https://api.github.com/repos/Tongyi-MAI/MAI-UI
+    shows: 'Repo record for Tongyi-MAI/MAI-UI: "fork": false, "archived": false; no license detected at the root.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 544a930c36f93abb183725d9537153085ad7dd08a2ba86b6037c3e4ae2d6e054
+    establishes:
+    - code
+  - url: https://api.github.com/repos/Tongyi-MAI/MAI-UI/git/trees/HEAD?recursive=1
+    shows: The tree holds "MAI-UI/LICENSE" and inference and evaluation directories, and no training scripts or data.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 5ef31a6eeb430f6329a20a742d08ea38757ec442f52c28dc5e730fa9be579475
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/Tongyi-MAI/MAI-UI/main/MAI-UI/LICENSE
+    shows: 'LICENSE body under MAI-UI/: the stock "Apache License", "Version 2.0, January 2004" text.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: bf989559906a7926b77390082e4267ff7b2b494e8f599a9dc5640319eb45c2ce
+    establishes:
+    - license
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is Hugging Face downloads summed across the 8B and 2B MAI-UI checkpoints.
+  sources:
+  - url: https://huggingface.co/api/models/Tongyi-MAI/MAI-UI-8B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: The model API reports downloads of 6,521 in the trailing 30 days for Tongyi-MAI/MAI-UI-8B.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 1cf19e20e73be1cc792e6e9b2cd2c12dcc55042975953e62c7c6e0dc53fc9085
+  - url: https://huggingface.co/api/models/Tongyi-MAI/MAI-UI-2B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: The model API reports downloads of 852 in the trailing 30 days for Tongyi-MAI/MAI-UI-2B.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 757a89113fb20d97f64323e0f1f3d4e0e61ac34ffbac1cb1fc50c6b1046fa1c8
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: Android GUI actions with AndroidWorld and MobileWorld results on the model card
+  value: Screenshots in; taps, typing, swipes and app actions out. AndroidWorld 76.7%, MobileWorld 41.7%; grounding ScreenSpot-Pro
+    73.5%, OSWorld-G 70.9%.
+  confidence: high
+  relative_to: ui-tars
+  relation: at
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B/raw/main/README.md
+      shows: 'UI-TARS-1.5 card, the root''s discriminating claim unchanged: Computer Use "OSWorld" 24.6, 27.5 and 42.5 across
+        model scales, and "We are providing early research access to our top-performing UI-TARS-1.5 model".'
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: fd6ebdc23c119b356e12876c964597d2920e3a2878424a6b5a5b8706e6bc23c4
+  note: MAI-UI completes multi-step phone tasks and reports success rates on AndroidWorld, which runs tasks in a live Android
+    emulator, and on MobileWorld. It sits level with UI-TARS and takes no audio or video input.
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://huggingface.co/Tongyi-MAI/MAI-UI-8B/raw/main/README.md
+    shows: '"it sets a new SOTA of 76.7% on AndroidWorld"; "On MobileWorld, MAI-UI obtains 41.7% success rate"; "73.5% on
+      ScreenSpot-Pro".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a1087d2a0dde6e7ba6d79db546ee6360a5ffd95ffbc3add1478eedec603a4187
+  - url: https://arxiv.org/abs/2512.22047
+    shows: arXiv abstract of the MAI-UI technical report.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a41a5c64aa55c3968d133e1e11605ea2acb7e0539654fedd9b8e5d283a94068d

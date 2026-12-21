@@ -1,0 +1,135 @@
+product: opencua
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: MIT, ungated on HF; 7B, 32B and 72B safetensors
+    data:
+      value: partial
+      detail: AgentNet (xlangai/AgentNet, MIT, ungated) is released; the README also credits Moonshot AI with annotated data
+        that is not
+    code:
+      value: partial
+      detail: inference, vLLM serving and AgentNet visualization code; the README lists Training Code as not yet released
+    license:
+    - name: MIT
+      detail: OSI; all three checkpoints, fine-tuned from Qwen2.5-VL
+  governing_release: opencua-72b
+  confidence: high
+  note: The three OpenCUA checkpoints download without an access request under MIT, and the AgentNet trajectory dataset they
+    were trained on is public. Some annotated data came from Moonshot AI and is not released, and the training code is still
+    listed as forthcoming.
+  raw: weights:open(MIT, ungated on HF; 7B, 32B and 72B safetensors);data:partial(AgentNet (xlangai/AgentNet, MIT, ungated)
+    is released; the README also credits Moonshot AI with annotated data that is not);code:partial(inference, vLLM serving
+    and AgentNet visualization code; the README lists Training Code as not yet released);license:MIT(OSI; all three checkpoints,
+    fine-tuned from Qwen2.5-VL)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://huggingface.co/api/models/xlangai/OpenCUA-72B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hub API record for xlangai/OpenCUA-72B: "gated":false, "private":false, "disabled":false, cardData "license":"mit",
+      siblings including "model-1-of-82.safetensors", "model-10-of-82.safetensors", base_model "Qwen/Qwen2.5-VL-72B-Instruct".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: dfd660e0d548fd54ee1e1db8117a4ead109c4ea31102ee6add2a4de1375ce2b0
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/xlangai/OpenCUA-72B/raw/main/README.md
+    shows: 'Card front matter "license: mit" and "base_model: - Qwen/Qwen2.5-VL-72B-Instruct"; "They are based on the Qwen2.5-VL
+      model family."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: ebe551af1008a2307d16cf68715fc1861f8c501c4981660dbe08f691cf73d787
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/api/datasets/xlangai/AgentNet?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData
+    shows: 'Hub API record for the xlangai/AgentNet dataset: "gated":false, "private":false, cardData "license":"mit", siblings
+      including "LICENSE.txt".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 784a1919059edb685be7eede37e3bdc05ad6bfa6905cf61d4a752514a34bc7ad
+    establishes:
+    - data
+  - url: https://raw.githubusercontent.com/xlang-ai/OpenCUA/main/README.md
+    shows: README roadmap "- [ ] **Training Code**"; "We are grateful to Moonshot AI for providing training infrastructure
+      and annotated data."
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 91fed11b234775bde91bb766ee65e1015897ced6668de8e80418fcee09f8f75d
+    establishes:
+    - data
+    - code
+  - url: https://api.github.com/repos/xlang-ai/OpenCUA
+    shows: 'Repo record for xlang-ai/OpenCUA: "fork": false, "archived": false, "spdx_id": "MIT".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 0f260fef41b4019bef7122ef713375486be9fa3c2b5a30201e9bd6a73dd2d566
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/xlang-ai/OpenCUA/main/LICENSE
+    shows: 'LICENSE body: "MIT License", "Copyright (c) 2025 The OpenCUA Authors", stock MIT text.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a53fdf6cdedc93c99879b2881d8626d61b09e9a03841b3dc6ebe4e267f4fb2bf
+    establishes:
+    - license
+adoption:
+  level: 2
+  reach: 10K-100K
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is Hugging Face downloads summed across the three OpenCUA checkpoints, nearly all of them for the 7B. The
+    AgentNet dataset released with the models is downloaded more often than the models are.
+  sources:
+  - url: https://huggingface.co/api/models/xlangai/OpenCUA-7B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: The model API reports downloads of 13,431 in the trailing 30 days for xlangai/OpenCUA-7B.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: f20b5c0b4f72d29cb238b8d94dda8ac1ed753008e688ad9ca06786a6576abf47
+  - url: https://huggingface.co/api/models/xlangai/OpenCUA-32B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: The model API reports downloads of 208 in the trailing 30 days for xlangai/OpenCUA-32B.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: d1b80b0c4de06970aeda3626695f3891e482d0caea3a31b7a6d74458a4e77b5f
+  - url: https://huggingface.co/api/models/xlangai/OpenCUA-72B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: The model API reports downloads of 165 in the trailing 30 days for xlangai/OpenCUA-72B.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: dfd660e0d548fd54ee1e1db8117a4ead109c4ea31102ee6add2a4de1375ce2b0
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: desktop computer-use actions with OSWorld-Verified results on the model card
+  value: 'Screenshots in; mouse and keyboard actions with reflective chain-of-thought out, run as OpenCUAAgent in the OSWorld
+    environment. OpenCUA-72B: OSWorld-Verified 45.0% average success, with OSWorld-G and ScreenSpot-Pro grounding results.'
+  confidence: high
+  relative_to: ui-tars
+  relation: at
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B/raw/main/README.md
+      shows: 'UI-TARS-1.5 card, the root''s discriminating claim unchanged: Computer Use "OSWorld" 24.6, 27.5 and 42.5 across
+        model scales, and "We are providing early research access to our top-performing UI-TARS-1.5 model".'
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: fd6ebdc23c119b356e12876c964597d2920e3a2878424a6b5a5b8706e6bc23c4
+  note: OpenCUA completes desktop tasks end to end from screenshots and reports its success rate on OSWorld-Verified, a benchmark
+    run on live desktops. It sits level with UI-TARS and, like it, takes no audio or video input.
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://huggingface.co/xlangai/OpenCUA-72B/raw/main/README.md
+    shows: '"OpenCUA-72B achieves the best performance among all open-source models with an average success rate of 45.0%"
+      on OSWorld-Verified; models "produce executable actions in the computer environments".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: ebe551af1008a2307d16cf68715fc1861f8c501c4981660dbe08f691cf73d787
+  - url: https://arxiv.org/abs/2508.09123
+    shows: 'arXiv abstract of "OpenCUA: Open Foundations for Computer-Use Agents", which introduces AgentNet and the OpenCUA
+      models.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: d7050ec6c6f73bd8a929a7d7eb94b335abe13fd22ee23261bf6318118631934f

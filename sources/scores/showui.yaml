@@ -1,0 +1,135 @@
+product: showui
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: MIT, ungated on HF; ShowUI-2B safetensors
+    data:
+      value: partial
+      detail: Show Lab's ShowUI-desktop and ShowUI-web sets are on HF; the rest of the mixture is third-party sets (AMEX,
+        GUIAct, Mind2Web, AITW, MiniWob) the release does not ship
+    code:
+      value: open
+      detail: train.py, TRAIN.md and the main/trainer.py recipe for grounding and navigation training
+    license:
+    - name: MIT
+      detail: OSI; the ShowUI-2B card license, on a Qwen2-VL-2B base; the code repository is Apache-2.0
+  governing_release: showui-2b
+  confidence: high
+  note: ShowUI-2B downloads without an access request under MIT, and the repository publishes the training code. Show Lab
+    released its own desktop and web grounding sets, but the rest of the training mixture is third-party data used as is.
+  raw: weights:open(MIT, ungated on HF; ShowUI-2B safetensors);data:partial(Show Lab's ShowUI-desktop and ShowUI-web sets
+    are on HF; the rest of the mixture is third-party sets (AMEX, GUIAct, Mind2Web, AITW, MiniWob) the release does not ship);code:open(train.py,
+    TRAIN.md and the main/trainer.py recipe for grounding and navigation training);license:MIT(OSI; the ShowUI-2B card license,
+    on a Qwen2-VL-2B base; the code repository is Apache-2.0)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://huggingface.co/api/models/showlab/ShowUI-2B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hub API record for showlab/ShowUI-2B: "gated":false, "private":false, "disabled":false, cardData "license":"mit",
+      siblings including , base_model "Qwen/Qwen2-VL-2B-Instruct".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 61fbe2492a5034e9655237a45674e787fc5bdc876e401057c4d0f151f4f1fd6a
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/showlab/ShowUI-2B/raw/main/README.md
+    shows: 'Card front matter "license: mit" and "base_model: - Qwen/Qwen2-VL-2B-Instruct".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 40946552d4ce1625d6c234b8b85b33bf70765f1c76a6e56c678cc1ac2d2a72b5
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/api/datasets/showlab/ShowUI-desktop?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData
+    shows: 'Hub API record for the showlab/ShowUI-desktop dataset: "gated":false, "private":false, "disabled":false.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 890194824a8eb63f689ca87eb7d9b4242835ca6f21f92bd7faa97fd9087aa35a
+    establishes:
+    - data
+  - url: https://huggingface.co/api/datasets/showlab/ShowUI-web?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData
+    shows: 'Hub API record for the showlab/ShowUI-web dataset: "gated":false, "private":false, "disabled":false.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a2c409a94f0f27d0f919eef1daa4ebc8dc3f7d58995d3361edc3ae510587844d
+    establishes:
+    - data
+  - url: https://raw.githubusercontent.com/showlab/ShowUI/main/README.md
+    shows: 'README: "Release the `ShowUI-web` dataset"; "Update training codes and instructions"; "Grounding and Navigation
+      training: Mind2Web, AITW, Miniwob".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 730e51422c0ebe00cb2a1a8f4510d9914b1ea735fdb06445fde2b243da80bdd4
+    establishes:
+    - data
+    - code
+  - url: https://api.github.com/repos/showlab/ShowUI
+    shows: 'Repo record for showlab/ShowUI: "fork": false, "archived": false, "spdx_id": "Apache-2.0".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 0d96bb076e5c2680c51cfc79a59257e9b8e1524dcf938ed6921c20f01a0608b2
+    establishes:
+    - code
+  - url: https://api.github.com/repos/showlab/ShowUI/git/trees/HEAD?recursive=1
+    shows: The tree holds "train.py", "TRAIN.md" and "main/trainer.py".
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a0e9b76d6d303a708762ad66cf40f4f9aa66d9ad88b6968b44b05fccadd5773e
+    establishes:
+    - code
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is Hugging Face downloads of the one ShowUI-2B checkpoint. The ShowUI-desktop grounding dataset released
+    with it is downloaded more often than the model.
+  sources:
+  - url: https://huggingface.co/api/models/showlab/ShowUI-2B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: The model API reports downloads of 1,542 in the trailing 30 days for showlab/ShowUI-2B.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 61fbe2492a5034e9655237a45674e787fc5bdc876e401057c4d0f151f4f1fd6a
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: GUI navigation with an online MiniWob result in the paper, beside offline Mind2Web and AITW
+  value: Screenshot and instruction in; click, type, select, scroll and navigation actions out. MiniWob online navigation
+    71.5% fine-tuned and 27.1% zero-shot; ScreenSpot zero-shot grounding 75.1%.
+  confidence: medium
+  relative_to: ui-tars
+  relation: at
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B/raw/main/README.md
+      shows: 'UI-TARS-1.5 card, the root''s discriminating claim unchanged: Computer Use "OSWorld" 24.6, 27.5 and 42.5 across
+        model scales, and "We are providing early research access to our top-performing UI-TARS-1.5 model".'
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: fd6ebdc23c119b356e12876c964597d2920e3a2878424a6b5a5b8706e6bc23c4
+  note: ShowUI completes tasks in MiniWob, a live web environment, though a much simpler one than the desktop and phone tests
+    UI-TARS reports. It sits level with UI-TARS.
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://arxiv.org/abs/2411.17465
+    shows: 'Abstract: "we develop a vision-language-action model in digital world, namely ShowUI"; "Navigation experiments
+      across web, mobile, and online environments".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 8f7a6498a095a87bc5cb0034564d3042b02056f1ca7ff30b90a03253b71dd433
+  - url: https://arxiv.org/pdf/2411.17465
+    shows: 'Paper body: "Online on MiniWob, an online environment with two types of actions, introduced to complement the
+      offline benchmarks and test performance in an interactive setting"; Table 5, "Results on online navigation MiniWob",
+      ShowUI 71.5 and ShowUI-ZS 27.1.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 8bc023be285e71dab992fb5aeffc2bcbcefe155a67b6ce5e6e7e3a3499bb5db5
+  - url: https://raw.githubusercontent.com/showlab/ShowUI/main/README.md
+    shows: 'README: "Support Navigation tasks: Mind2Web, AITW, Miniwob training and evaluator."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 730e51422c0ebe00cb2a1a8f4510d9914b1ea735fdb06445fde2b243da80bdd4
