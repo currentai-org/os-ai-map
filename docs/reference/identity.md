@@ -503,7 +503,7 @@ can either.
 | `existing_product` | the artifact belongs to a product already in the corpus |
 | `sku_of` | a surface or edition of a product, not a product of its own |
 | `excluded_boundary` | out of scope for the map, with the boundary named |
-| `excluded_maintenance` | archived, or unmaintained past the sweep's declared window |
+| `excluded_maintenance` | archived, or withdrawn from its host; a recency window alone is not grounds (R-2026-12-21-d) |
 | `unresolved` | identity genuinely undecided; needs a person, not a rerun |
 
 and for `product_membership`: `member_of` (this artifact's measurement belongs to
