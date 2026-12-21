@@ -490,7 +490,7 @@ def _without_language_coverage(capability):
     return capability
 
 
-#: Where a reader of the measurement line learns how the weekly count is made and what it dates.
+#: The measurement line's link when the product declares no artifact on the route it was read on.
 MEASUREMENT_METHOD_URL = (
     "https://github.com/currentai-org/os-ai-map/blob/main/docs/reference/"
     "evidence-and-freshness.md#how-an-adoption-date-is-earned"
@@ -509,7 +509,7 @@ MEASUREMENT_ROUTES = {
 }
 
 
-def measurement_source(adoption: dict) -> dict | None:
+def measurement_source(adoption: dict, slug: str = "", prod: dict | None = None) -> dict | None:
     """The weekly measurement that dated this adoption axis, as a source line the page renders.
 
     A machine-dated axis earns its date from the weekly route, not from the source a person
@@ -549,19 +549,29 @@ def measurement_source(adoption: dict) -> dict | None:
         shows = f"{reach}, from the map's weekly {where} count"
     else:
         shows = f"From the map's weekly {where} count"
-    # The link is to how the measurement is made, not to an artifact. The derivation does not
-    # record which artifacts the count summed, and today's declarations need not be the ones
-    # measured, so linking one would attribute a past count to an artifact that may not have
-    # produced it. Nor can it be empty: the site renders every source URL as a link. Putting it
-    # first sets payload order only; the site sorts a product's sources by URL.
-    return {"url": MEASUREMENT_METHOD_URL, "shows": shows, "accessed": str(as_of),
-            "measured": True}
+    # The link is the product's declared artifact on the route, which is what a reader expects to
+    # follow from a star or download count (decided 2026-12-21, over linking the method doc: the
+    # site prints the URL as the line's text, and a docs URL there read as noise). The derivation
+    # does not record which artifacts the count summed, so this is today's declaration; artifact
+    # lists rarely change after a measurement. Where the route sums several listings the first is
+    # linked and the text says how many; with none declared the line links the method doc, since
+    # the site renders every URL as a link and an empty one would point at the page itself.
+    from build.serialize_registry import product_artifact_rows
+
+    rows, _warnings = product_artifact_rows(slug, prod or {})
+    kind = route.split(".", 1)[0]
+    urls = [r["artifact_url"] for r in rows
+            if r["artifact_kind"] == kind and not r["not_primary_channel"]]
+    if len(urls) > 1:
+        shows += f", summed across {len(urls)} {where} listings"
+    return {"url": urls[0] if urls else MEASUREMENT_METHOD_URL, "shows": shows,
+            "accessed": str(as_of), "measured": True}
 
 
-def _published_adoption(block: dict) -> dict:
+def _published_adoption(block: dict, slug: str = "", prod: dict | None = None) -> dict:
     """The adoption axis without `derived_from`, plus the measurement that dated it, if any."""
     out = {k: v for k, v in block.items() if k != "derived_from"}
-    measured = measurement_source(block)
+    measured = measurement_source(block, slug, prod)
     if measured is not None:
         out["sources"] = [measured, *(out.get("sources") or [])]
     return out
@@ -602,7 +612,7 @@ def _row(slug: str, prod: dict, org_slug: str, org_name: str, score: dict,
         # hash and a route id in front of every reader to answer a question only the audit asks.
         # What a reader needs from it ships instead as one source line: the count, where it was
         # counted and when (`measurement_source`).
-        "adoption": _published_adoption(score["adoption"] or {}),
+        "adoption": _published_adoption(score["adoption"] or {}, slug, prod),
         # `language_coverage` and `pivot_languages` never enter this payload: they ship as a
         # separate structured data asset with the per-language view (R-2026-11-01-f). A
         # many-language suite carries one entry per language, task, component and split, and
