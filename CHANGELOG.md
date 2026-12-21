@@ -210,6 +210,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Fixed
 
+- The new-candidate bridge counted a candidate as already on the map when its only match was a paper
+  another product cites, so MERT-v2 was dropped for citing the YuE2 paper. A paper-only match now
+  waits for a person, and MERT joined the speech_audio registry
+  ([#1313](https://github.com/currentai-org/os-ai-map/pull/1313)).
 - The re-verification summary counted claim checks as sources: a source cited for three claims
   counted three times, so #1197 read "32 source(s)" for 32 checks on 17 sources. It now says
   claim checks and gives the number of distinct sources beside them
