@@ -490,6 +490,12 @@ def _without_language_coverage(capability):
     return capability
 
 
+#: Where a reader of the measurement line learns how the weekly count is made and what it dates.
+MEASUREMENT_METHOD_URL = (
+    "https://github.com/currentai-org/os-ai-map/blob/main/docs/reference/"
+    "evidence-and-freshness.md#how-an-adoption-date-is-earned"
+)
+
 #: How a weekly adoption route reads on the page: where it counts, and what one unit of it is.
 #: A route missing from this table still publishes, under its id, rather than not at all.
 MEASUREMENT_ROUTES = {
@@ -543,10 +549,12 @@ def measurement_source(adoption: dict) -> dict | None:
         shows = f"{reach}, from the map's weekly {where} count"
     else:
         shows = f"From the map's weekly {where} count"
-    # No link. The derivation does not record which artifacts the count summed, and today's
-    # declarations need not be the ones measured, so linking one would attribute a past count to
-    # an artifact that may not have produced it. The cited sources after this line carry links.
-    return {"url": "", "shows": shows, "accessed": str(as_of), "measured": True}
+    # The link is to how the measurement is made, not to an artifact. The derivation does not
+    # record which artifacts the count summed, and today's declarations need not be the ones
+    # measured, so linking one would attribute a past count to an artifact that may not have
+    # produced it. Nor can it be empty: the site renders every source URL as a link.
+    return {"url": MEASUREMENT_METHOD_URL, "shows": shows, "accessed": str(as_of),
+            "measured": True}
 
 
 def _published_adoption(block: dict) -> dict:

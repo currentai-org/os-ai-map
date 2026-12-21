@@ -1194,12 +1194,12 @@ def _measured_axis(**over):
 
 def test_a_machine_dated_axis_leads_with_the_measurement_that_dated_it():
     """otari's page showed "63 stars (July 2026)" beside a November date the weekly run earned."""
-    from build.serialize import _published_adoption
+    from build.serialize import MEASUREMENT_METHOD_URL, _published_adoption
 
     out = _published_adoption(_measured_axis())
     assert "derived_from" not in out
     first, cited = out["sources"]
-    assert first == {"url": "",
+    assert first == {"url": MEASUREMENT_METHOD_URL,
                      "shows": "<1K stars, from the map's weekly GitHub count",
                      "accessed": "2026-11-29", "measured": True}
     assert cited["shows"] == "63 stars (July 2026)"
@@ -1213,8 +1213,9 @@ def test_the_measured_count_is_shown_when_the_run_recorded_it():
                                         "measurement_as_of": "2026-12-20", "raw_value": 56670.0})
     out = measurement_source(axis)
     assert out["shows"] == "56,670 downloads in the last 30 days, from the map's weekly PyPI count"
-    # The derivation does not say which artifacts the count summed, so nothing is linked.
-    assert out["url"] == ""
+    # The derivation does not say which artifacts the count summed, so no artifact is linked;
+    # the site renders every URL as a link, so it is the method, never empty.
+    assert out["url"].endswith("evidence-and-freshness.md#how-an-adoption-date-is-earned")
     # Truncated, never rounded up into the band above.
     for raw, shown in ((999.9, "999.9"), (999.99, "999.9"), (1234.56, "1,234.5")):
         axis["derived_from"]["raw_value"] = raw
