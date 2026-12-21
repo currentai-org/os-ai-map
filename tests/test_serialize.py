@@ -1214,9 +1214,12 @@ def test_the_measured_count_is_shown_when_the_run_recorded_it():
                                         "measurement_as_of": "2026-12-20", "raw_value": 56670.0})
     prod = {"pypi": [{"url": "https://pypi.org/project/a/"}, {"url": "https://pypi.org/project/b/"},
                      {"url": "https://pypi.org/project/c/", "not_primary_channel": "old"}]}
-    assert measurement_source("x", prod, axis)["shows"] == (
-        "56,670 downloads in the last 30 days, from the map's weekly PyPI count, "
-        "summed across 2 PyPI listings")
+    out = measurement_source("x", prod, axis)
+    assert out["shows"] == "56,670 downloads in the last 30 days, from the map's weekly PyPI count"
+    # Two primary listings today, and the derivation does not say which the count summed.
+    assert out["url"] == ""
+    axis["derived_from"]["raw_value"] = 999.9
+    assert measurement_source("x", prod, axis)["shows"].startswith("999.9 downloads")
 
 
 def test_a_measurement_the_axis_has_left_is_not_published():

@@ -526,15 +526,12 @@ def measurement_source(slug: str, prod: dict, adoption: dict) -> dict | None:
         return None
     route = str(derived.get("route_id") or "")
     where, unit = MEASUREMENT_ROUTES.get(route, (route, "counted"))
-    from build.serialize_registry import product_artifact_rows
-
-    rows, _warnings = product_artifact_rows(slug, prod)
-    kind = route.split(".", 1)[0]
-    urls = [r["artifact_url"] for r in rows
-            if r["artifact_kind"] == kind and not r["not_primary_channel"]]
     raw = derived.get("raw_value")
     if isinstance(raw, (int, float)) and not isinstance(raw, bool):
-        shows = f"{int(round(raw)):,} {unit}, from the map's weekly {where} count"
+        # Whole counts print whole; a fractional figure keeps a decimal rather than rounding
+        # across a band boundary (999.9 is not "1,000").
+        figure = f"{int(raw):,}" if float(raw).is_integer() else f"{raw:,.1f}"
+        shows = f"{figure} {unit}, from the map's weekly {where} count"
     elif adoption.get("reach"):
         reach = str(adoption["reach"])
         # `reach` carries its own unit for stars ("<1K stars") and none for downloads ("1M-10M").
@@ -543,9 +540,16 @@ def measurement_source(slug: str, prod: dict, adoption: dict) -> dict | None:
         shows = f"{reach}, from the map's weekly {where} count"
     else:
         shows = f"From the map's weekly {where} count"
-    if len(urls) > 1:
-        shows += f", summed across {len(urls)} {where} listings"
-    return {"url": urls[0] if urls else "", "shows": shows, "accessed": str(as_of),
+    # The derivation does not record which artifacts the count summed, so the link is today's
+    # declaration and is given only where that is one artifact. Where the product declares
+    # several on the route, no link and no listing count are claimed for a historical figure.
+    from build.serialize_registry import product_artifact_rows
+
+    rows, _warnings = product_artifact_rows(slug, prod)
+    kind = route.split(".", 1)[0]
+    urls = [r["artifact_url"] for r in rows
+            if r["artifact_kind"] == kind and not r["not_primary_channel"]]
+    return {"url": urls[0] if len(urls) == 1 else "", "shows": shows, "accessed": str(as_of),
             "measured": True}
 
 

@@ -478,17 +478,19 @@ def derivation(row: Mapping, binding: Mapping) -> dict:
     afterwards is no longer the thing the run agreed with. The run id is kept because a date whose
     run cannot be named is a date §4.3 does not allow.
     """
-    return {
+    out = {
         "observation_snapshot_id": row["observation_snapshot_id"],
         "source_run_id": binding["run_id"],
         "route_id": row["route_id"],
         "measured_level": row["measured_level"],
         "measurement_as_of": _as_date(row["measurement_as_of"]),
-        # The count itself, so the published page can say what was measured and not only that
-        # the band held. Not part of the agreement: the ledger's second record is of the
-        # measurement's identity, and a band is what the gate checks.
-        "raw_value": row.get("raw_value"),
     }
+    # The count itself, so the published page can say what was measured and not only that the
+    # band held. Not part of the agreement: the ledger's second record is of the measurement's
+    # identity, and a band is what the gate checks. Omitted, not null, when the row has none.
+    if row.get("raw_value") is not None:
+        out["raw_value"] = row["raw_value"]
+    return out
 
 
 @dataclass(frozen=True)

@@ -1292,3 +1292,36 @@ def test_a_product_this_run_did_not_date_keeps_the_record_of_the_run_that_did(tm
 def test_an_empty_observation_set_has_no_window():
     with pytest.raises(ValueError, match="no observed window"):
         observed_window([])
+
+
+def test_a_written_derivation_with_its_count_satisfies_the_score_schema(tmp_path):
+    """`derived_from` forbids keys the schema does not declare, so `raw_value` has to be one."""
+    import json
+
+    import jsonschema
+
+    root = _corpus(tmp_path, {"widget": {"last_verified": "2026-08-01", "sources": []}})
+    changes, _ = af.plan([_row()], BOUND, root=root)
+    af.apply(changes, root=root)
+    schema = json.loads((af.ROOT / "docs" / "schemas" / "score.schema.json").read_text())
+    derived_schema = schema
+    for key in ("adoption", "derived_from"):
+        derived_schema = _find_property(derived_schema, key)
+    jsonschema.validate(_adoption(root, "widget")["derived_from"], derived_schema)
+
+
+def _find_property(node, key):
+    """The first schema declared under `properties[key]`, wherever it sits."""
+    if isinstance(node, dict):
+        if isinstance(node.get("properties"), dict) and key in node["properties"]:
+            return node["properties"][key]
+        for value in node.values():
+            found = _find_property(value, key)
+            if found is not None:
+                return found
+    elif isinstance(node, list):
+        for value in node:
+            found = _find_property(value, key)
+            if found is not None:
+                return found
+    return None
