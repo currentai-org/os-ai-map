@@ -946,11 +946,18 @@ def details_chunk_3(details_carrier, details_chunks, mo):
 
 @app.cell(hide_code=True)
 def details_chunk_4(details_carrier, details_chunks, mo):
-    # Four carriers is the ceiling, and `tests/test_details_payload_size.py` fails when the
-    # payload needs a fifth rather than dropping one silently - which is the failure mode this
-    # whole mechanism exists to prevent. At 2,000,000 characters each that is room for roughly
-    # twice today's corpus; adding a fifth cell is the fix when it fills.
     mo.Html(details_carrier(details_chunks[3]) if len(details_chunks) > 3 else "")
+    return
+
+
+@app.cell(hide_code=True)
+def details_chunk_5(details_carrier, details_chunks, mo):
+    # Five carriers is the ceiling, and `tests/test_details_payload_size.py` fails when the
+    # payload needs a sixth rather than dropping one silently - which is the failure mode this
+    # whole mechanism exists to prevent. The fifth was added on 2026-12-21, when the payload
+    # reached 8,077,412 base64 characters against four carriers' 8,000,000; adding a sixth
+    # cell is the fix when it fills.
+    mo.Html(details_carrier(details_chunks[4]) if len(details_chunks) > 4 else "")
     return
 
 
