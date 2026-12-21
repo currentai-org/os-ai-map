@@ -1,0 +1,129 @@
+product: phi-ground
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: MIT, ungated on HF; Phi-Ground-Any as two PyTorch .bin shards
+    data:
+      value: open
+      detail: Miaosen/Grounding-Anything-GUI, listed in the README as the training data of Phi-Ground-Any, Apache-2.0 and
+        ungated
+    code:
+      value: partial
+      detail: evaluation code and the CUActSpot benchmark; no training scripts
+    license:
+    - name: MIT
+      detail: OSI; both checkpoints, on a Phi-3.5-vision base
+  governing_release: phi-ground-any
+  confidence: high
+  note: Phi-Ground-Any downloads without an access request under MIT, and Microsoft released the synthesized grounding data
+    it was trained on. The repository carries evaluation code and the CUActSpot benchmark but not the training pipeline, so
+    the release falls short of a full recipe.
+  raw: weights:open(MIT, ungated on HF; Phi-Ground-Any as two PyTorch .bin shards);data:open(Miaosen/Grounding-Anything-GUI,
+    listed in the README as the training data of Phi-Ground-Any, Apache-2.0 and ungated);code:partial(evaluation code and
+    the CUActSpot benchmark; no training scripts);license:MIT(OSI; both checkpoints, on a Phi-3.5-vision base)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://huggingface.co/api/models/microsoft/Phi-Ground-Any?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hub API record for microsoft/Phi-Ground-Any: "gated":false, "private":false, "disabled":false, cardData "license":"mit",
+      and 2 weight files from "pytorch_model-00001-of-00002.bin" to "pytorch_model-00002-of-00002.bin"; base_model "microsoft/Phi-3.5-vision-instruct".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a20a0e6ea4afb45285596db491f4bdc0b1b0b8e67eba5ad0a1259f5f66b5d105
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/microsoft/Phi-Ground-Any/raw/main/README.md
+    shows: 'Card front matter "license: mit"; "Phi-Ground-Any-4B is one of the Phi-Ground model family, finetuned from microsoft/Phi-3.5-vision-instruct".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 666e12200e5700ad3243fcdcfa3621db587e7d5b95be3315ef79b6c4f880a7e4
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/api/datasets/Miaosen/Grounding-Anything-GUI?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData
+    shows: 'Hub API record for the Miaosen/Grounding-Anything-GUI dataset: "gated":false, "private":false, "disabled":false,
+      cardData "license":"apache-2.0".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: cf516813e6ed10da497a4773022ba560e360096f89f24bf2f4bf42d071d32cf8
+    establishes:
+    - data
+  - url: https://raw.githubusercontent.com/microsoft/Phi-Ground/main/README.md
+    shows: 'README Release Plans: "[x] Evaluation code for benchmarks", "[x] CUActSpot benchmark & code", "[x] Training data
+      of Phi-Ground-Any model"; no training code listed.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a0609394a736dc495d077cd57a2945b018123e5b3f9514d7d5bafb9e690aeae2
+    establishes:
+    - data
+    - code
+  - url: https://api.github.com/repos/microsoft/Phi-Ground
+    shows: 'Repo record for microsoft/Phi-Ground: "fork": false, "archived": false, "spdx_id": "MIT".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 15c0d68c5fc2776094656b14283976c05b0340ccb6691288bf1a13c835079dd1
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/microsoft/Phi-Ground/main/LICENSE
+    shows: 'LICENSE body: "MIT License", "Copyright (c) Microsoft Corporation.", stock MIT text.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+    establishes:
+    - license
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is Hugging Face downloads summed across Phi-Ground and Phi-Ground-Any, split almost evenly.
+  sources:
+  - url: https://huggingface.co/api/models/microsoft/Phi-Ground-Any?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: The model API reports downloads of 2,033 in the trailing 30 days for microsoft/Phi-Ground-Any.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: a20a0e6ea4afb45285596db491f4bdc0b1b0b8e67eba5ad0a1259f5f66b5d105
+  - url: https://huggingface.co/api/models/microsoft/Phi-Ground?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: The model API reports downloads of 2,016 in the trailing 30 days for microsoft/Phi-Ground.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e38ead6908aa76487c066bdf4cc260e306319059874b7b46b860d1c3de1b7019
+capability:
+  score: 1
+  basis: feature_matrix
+  basis_detail: point grounding on single screenshots, evaluated on CUActSpot and ScreenSpot-type benchmarks
+  value: 'One screenshot and instruction in; a click point or action trace out, across GUI, text, table, canvas and natural-image
+    targets. No end-to-end agent result: the paper reports grounding on CUActSpot, where Phi-Ground-Any-4B leads open models
+    under 32B.'
+  confidence: medium
+  relative_to: florence-2
+  relation: at
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://huggingface.co/microsoft/Florence-2-large/raw/main/README.md
+      shows: 'Florence-2 card, unchanged: "Florence-2 can interpret simple text prompts to perform tasks like captioning,
+        object detection, and segmentation"; zero-shot Florence-2-large COCO caption 135.6 and RefCOCO 56.3.'
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: 16212f1929e4992649d18b812e0ebf7ebbbaffd90a5ba23dfdc5c78df2f92ac2
+  note: Phi-Ground returns the point on one screenshot that an agent should act on, which is grounding rather than task completion,
+    so it sits with Florence-2 at single-image perception. Confidence is medium because its targets cover drags and drawing
+    as well as boxes and points.
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://arxiv.org/abs/2605.12501
+    shows: 'Abstract: "we propose a new benchmark CUActSpot for evaluating models'' capabilities on complex interactions across
+      five modalities: GUI, text, table, canvas, and natural image"; "our Phi-Ground-Any-4B outperforms open-source models
+      with fewer than 32B parameters".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 2bde9b6e46f6f57dfceb40f4907771e492917533e42505fe30a3ad50927062fd
+  - url: https://huggingface.co/microsoft/Phi-Ground-Any/raw/main/README.md
+    shows: 'Card input format: the model "is trained to emit the click point" for an instruction on a fixed 1680x1008 screenshot.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 666e12200e5700ad3243fcdcfa3621db587e7d5b95be3315ef79b6c4f880a7e4
