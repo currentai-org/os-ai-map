@@ -7,20 +7,45 @@ openness:
       value: chipset
       detail: accelerator sold as PCIe cards; scored as the silicon
     datasheets:
-      value: brief
-      detail: a product brief with a short specification list; no datasheet or hardware reference fetched
-  confidence: low
-  note: Qualcomm publishes a product brief with the card's headline specifications but no datasheet or hardware
-    reference, and no retail listing could be fetched to confirm who sells it. This score is provisional until both
-    are established.
-  raw: form_factor:chipset(accelerator sold as PCIe cards; scored as the silicon);datasheets:brief(a product brief
-    with a short specification list; no datasheet or hardware reference fetched)
-  last_verified: '2026-09-26'
+      value: public
+      detail: the Cloud AI SDK documentation's hardware architecture page, with a per-card specification
+        table and the design of the SoC and its AI cores
+    retail:
+      value: rentable
+      detail: rented as AWS EC2 DL2q instances, eight Qualcomm AI 100 cards each, at a published on-demand
+        price
+  confidence: medium
+  note: Qualcomm documents the Cloud AI 100's hardware in its Cloud AI SDK documentation, with a specification
+    table for each card and a description of the chip and its AI cores, and anyone can rent the cards on
+    AWS as DL2q instances at a published price. The chip's design files are not published.
+  raw: form_factor:chipset(accelerator sold as PCIe cards; scored as the silicon);datasheets:public(the
+    Cloud AI SDK documentation's hardware architecture page, with a per-card specification table and the
+    design of the SoC and its AI cores);retail:rentable(rented as AWS EC2 DL2q instances, eight Qualcomm
+    AI 100 cards each, at a published on-demand price)
+  last_verified: '2026-12-21'
   sources:
+  - url: https://qualcomm.github.io/cloud-ai-sdk-pages/latest/Getting-Started/Architecture/index.html
+    shows: 'Cloud AI SDK documentation, "Hardware architecture": per-SKU table for AI 100 Standard, Pro,
+      Ultra and AI 080 Ultra (AI cores, DDR capacity and bandwidth, SRAM, FP16 and Int8 throughput, host
+      PCIe link, TDP, form factor); "The Ultra SKU has four SoCs per card"'
+    accessed: '2026-12-21'
+    establishes:
+    - datasheets
+    - form_factor
+    http_status: 200
+    content_sha256: aacb5884e4f2a754a4b6c0696d7dfd6a1ce9e260cb4f1c24a95177431f4652df
+  - url: https://aws.amazon.com/ec2/instance-types/dl2q/
+    shows: 'EC2 DL2q page: "DL2q instances feature 8 Qualcomm AI 100 accelerators with 16 GiB of memory
+      per accelerator"; the dl2q.24xlarge row lists "On-Demand Price $8.919"'
+    accessed: '2026-12-21'
+    establishes:
+    - retail
+    http_status: 200
+    content_sha256: ae7571e3bdb1995c6594b85600064b774356629d4942959f09c1c8959e5018cd
   - url: https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Prod-Brief-QCOM-Cloud-AI-100-Ultra.pdf
-    shows: 'Cloud AI 100 Ultra product brief: "Form factor: PCIe FH3/4L", "TDP: 150W", "ML capacity (INT8): 870
-      TOPs"'
-    accessed: '2026-09-26'
+    shows: 'Cloud AI 100 Ultra product brief: "Form factor: PCIe FH3/4L", "TDP: 150W", "ML capacity (INT8):
+      870 TOPs"'
+    accessed: '2026-12-21'
     establishes:
     - datasheets
     - form_factor

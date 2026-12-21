@@ -45,11 +45,14 @@ scoring_recipe:
     pages: a datasheet with a specification table, an architecture white paper, an ISA or
     hardware reference, or developer documentation of the hardware. `brief` means product
     pages, brochures, a product brief or announcements only. The test is what the documents
-    contain, not what they are titled: SambaNova's brochure gives no chip power or interfaces,
-    IBM publishes no throughput figure for Spyre, and Qualcomm's only fetchable
-    document is a two-page product brief. `restricted` is recorded where the vendor itself says
-    the part goes only to a select group of customers (d-Matrix Corsair); a rent-only part
-    (Ironwood, Trainium3) records `retail: rentable`, which reads as buyable.
+    contain, not what they are titled: SambaNova's brochure gives no chip power or interfaces and
+    IBM publishes no throughput figure for Spyre, while Qualcomm's Cloud AI SDK documentation
+    carries a hardware architecture page with a per-card specification table and the SoC and
+    AI-core design, which is developer documentation of the hardware. `restricted` is recorded
+    where the vendor itself says the part goes only to a select group of customers (d-Matrix
+    Corsair). `retail: rentable` reads as buyable, and is recorded for a rent-only part
+    (Ironwood, Trainium3) and for a merchant part whose only fetchable channel with a published
+    price is rented capacity of the silicon (Qualcomm's Cloud AI 100, as EC2 DL2q instances).
 
     Capability, per unit sold - one package, or one card where the card is the smallest thing
     sold (d-Matrix Corsair and Qualcomm Cloud AI 100 Ultra) - read on dense throughput at 8-bit
@@ -96,11 +99,6 @@ scoring_recipe:
       because: 'SambaNova publishes a brochure and a product-page table but no datasheet giving
         the chip power or interfaces, so `datasheets` reads `brief`, and no retail listing was
         found, so `retail` is unrecorded. The chipset rung needs both `public` and `buyable`. The
-        recorded 3/documented is the lowest pair this ladder can emit.'
-    qualcomm-cloud-ai-100:
-      because: 'The only Qualcomm document that could be fetched is a two-page product brief
-        (`datasheets: brief`), and the HPE store listing for the card returned HTTP 403 on all six
-        attempts by build.fetch_source on 2026-09-27, so `retail` is unrecorded rather than guessed. The chipset rung needs both. The
         recorded 3/documented is the lowest pair this ladder can emit.'
     ibm-spyre:
       because: 'IBM publishes announcements, a research blog and a product page giving the
@@ -192,3 +190,17 @@ comments: >-
   deferred on `datasheets: brief` like SambaNova. Moore Threads' product menu and annual report
   still name the S5000 its flagship datacenter card; a successor swaps in when it ships. Eight
   rows stay in the registry.
+
+  Published 2026-12-21, when `qualcomm-cloud-ai-100` left the deferrals and made ten rows that
+  score on the chipset rung. Qualcomm's Cloud AI SDK documentation now has a hardware
+  architecture page with a per-card specification table, which reads `datasheets: public`, and
+  AWS lists DL2q instances on eight AI 100 cards at a published on-demand price, which is
+  `retail: rentable` under #753. Qualcomm's next line, Dragonfly AI200, is available only for
+  evaluation by select customers through Cirrascale, so the row stays on the Cloud AI 100 and
+  AI200 swaps in when it is generally available. The other four deferrals were re-checked the
+  same day and still lack their vendor fact: d-Matrix's Corsair page offers only a sales contact;
+  SambaNova's SN40 brochure is unchanged; IBM's z17 Technical Introduction gives a throughput
+  figure for Telum II's on-chip accelerator but none for Spyre; and the S5000 product page's
+  specification section lists form factors without figures. SambaNova's product page now calls
+  SN50 its latest RDU generation, so `sambanova-sn40l` swaps to SN50 once that part is shown
+  generally available, by the identity rule above.

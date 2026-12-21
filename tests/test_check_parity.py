@@ -429,7 +429,11 @@ def test_local_scores_matches_check_rubrics_split():
     # grantex's Orchestrum Personal Use License, the OpenID Foundation copyright license on
     # authzen-authorization-api, and the IETF Trust Legal Provisions on the two IETF drafts. Each is
     # deferred in that category's recipe until a maintainer tiers the license.
-    assert len(deferred) == 12
+    # 12 -> 11 on 2026-12-21, when datacenter_accelerators published: qualcomm-cloud-ai-100's vendor
+    # fact landed (a hardware architecture page in Qualcomm's Cloud AI SDK documentation, and EC2
+    # DL2q instances at a published price), so it computes on the chipset rung. Four hardware rows
+    # stay, each on a vendor fact rather than a ruling.
+    assert len(deferred) == 11
     # 517/5 -> 522/5 on 2026-08-30, when the first five products were promoted out of the
     # agent_tools_protocols tail registry: 5 products in, and no net change to the deferral
     # count. Two licenses the tiers plainly covered and could not name were ruled on that day -
@@ -615,9 +619,9 @@ def test_category_changed_days_ago_reads_git():
 #
 # `benchmark_eval_data` was the choice until 2026-09-28, when the #753 rulings closed
 # multipl-e, its last deferral. `datacenter_accelerators` is the choice now, and the only
-# category left that defers anything: five rows, each blocked on a fact the vendor has not
-# published (a datasheet, or open availability) rather than on a ruling, so none closes by a
-# rubric edit. Five deferrals also means `sorted(deferred)[0]` still picks a victim
+# category left that defers anything: four rows since 2026-12-21, each blocked on a fact the vendor
+# has not published (a datasheet, or open availability) rather than on a ruling, so none closes by a
+# rubric edit. Four deferrals also means `sorted(deferred)[0]` still picks a victim
 # deterministically without the list being a single item. Re-point them rather than loosening
 # them if that stops being true.
 def test_scoring_a_deferred_product_fails(monkeypatch, capsys):
