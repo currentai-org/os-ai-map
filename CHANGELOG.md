@@ -92,6 +92,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Hindsight follows its maker's rename from Vectorize to Hindsight AI: the product declares
+  hindsightai/hindsight, where its repository moved, and the `vectorize` org took the name Hindsight AI
+  and the hindsight.ai homepage and handles, keeping its slug, since Vectorize AI, Inc. is still the
+  legal name ([#1315](https://github.com/currentai-org/os-ai-map/pull/1315)).
 - A capability axis outside the depth ladder can now be recorded as unresolved: a null score with
   `status: unresolved`, a reason code and a capability hold, shown as "unresolved" with its reason
   rather than n/a, with an adoption-only overall score, no tier, never mature, and out of its
