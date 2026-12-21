@@ -1,71 +1,76 @@
 product: holo
 openness:
-  score: 3
-  class: open_weights
-  governing_release: holo-3.1
+  score: 2
+  class: restricted
+  governing_release: holo4
   components:
     weights:
       value: open
-      detail: safetensors on the Hub, ungated
+      detail: safetensors on the Hub for both Holo4 SKUs, ungated
     data:
       value: described
-      detail: the Holo3 card names a mix of open datasets, synthetic trajectories and human-annotated samples; only
-        evaluation and narrow grounding sets are published
+      detail: the Holo4 announcement gives token shares by domain for the supervised fine-tuning stage (desktop,
+        web, MCP/API, mobile, and multimodal reasoning and tool use); no corpus or reconstruction script
+        is published
     code:
       value: closed
-      detail: no code repository; quickstart guides cover integration and inference only
+      detail: no code repository; training uses the third-party prime-rl RL library rather than a published
+        H Company recipe
     license:
     - name: Apache-2.0
-      detail: OSI; every Holo3.1 checkpoint
+      detail: OSI; Holo4-35B-A3B
+    - name: CC-BY-NC-4.0
+      detail: non-OSI, commercial use prohibited; Holo4-27B, whose weights are also distributed, so it governs
+        the pair
   confidence: high
-  note: Every Holo3.1 checkpoint is released under Apache 2.0. H Company describes its training mix of synthetic
-    navigation data and reinforcement learning but publishes neither the data nor any training code.
-  raw: weights:open(safetensors on the Hub, ungated);data:described(the Holo3 card names a mix of open datasets,
-    synthetic trajectories and human-annotated samples; only evaluation and narrow grounding sets are published);code:closed(no
-    code repository; quickstart guides cover integration and inference only);license:Apache-2.0(OSI; every Holo3.1
-    checkpoint)
-  last_verified: '2026-09-26'
+  note: 'H Company''s current release is Holo4, which ships two sizes: a 35B-A3B mixture-of-experts checkpoint
+    under Apache 2.0 and a 27B dense checkpoint under the non-commercial CC BY-NC 4.0 license. Both checkpoints''
+    weights are downloadable, so the more restrictive 27B license governs the pair, which is what keeps
+    Holo at a restricted, non-commercial release even though its sibling checkpoint is openly licensed.'
+  raw: weights:open(safetensors on the Hub for both Holo4 SKUs, ungated);data:described(the Holo4 announcement
+    gives token shares by domain for the supervised fine-tuning stage (desktop, web, MCP/API, mobile, and
+    multimodal reasoning and tool use); no corpus or reconstruction script is published);code:closed(no
+    code repository; training uses the third-party prime-rl RL library rather than a published H Company
+    recipe);license:Apache-2.0(OSI; Holo4-35B-A3B)+CC-BY-NC-4.0(non-OSI, commercial use prohibited; Holo4-27B,
+    whose weights are also distributed, so it governs the pair)
+  last_verified: '2026-12-21'
   sources:
-  - url: https://huggingface.co/api/models/Hcompany/Holo-3.1-35B-A3B?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings&expand[]=private&expand[]=disabled
-    shows: 'Hub metadata for Holo-3.1-35B-A3B: gated false, 26 safetensors shards, card license apache-2.0'
-    accessed: '2026-12-12'
+  - url: https://huggingface.co/Hcompany/Holo4-35B-A3B/raw/main/README.md
+    shows: '"license: apache-2.0"; family table lists Holo4-35B-A3B as "[current]"; "The model weights are
+      available under the Apache License 2.0"'
+    accessed: '2026-12-21'
     http_status: 200
-    content_sha256: 10d050d3ebc9fb9ad11b4b736da1c0d1af56d8b3b09d7237cc6bc34fd3599064
+    content_sha256: 4f1aa5006aa9adaeb5ac549e5a5f8ea164352714a00528b1afb8602812d45b44
     establishes:
     - weights
     - license
-  - url: https://huggingface.co/api/models?author=Hcompany&limit=100
-    shows: 'Hcompany listing: all seven Holo-3.1 repositories tagged license:apache-2.0; Holo1.5-72B, Holo2-30B-A3B
-      and Holo2-235B-A22B tagged cc-by-nc-4.0'
-    accessed: '2026-09-26'
-    http_status: 200
-    content_sha256: fbb3a1e2046468319cf3e34a90410cff885ddfb3b1f273bc150c4e3f231b697e
-    establishes:
-    - license
-  - url: https://huggingface.co/Hcompany/Holo3-35B-A3B/raw/main/README.md
-    shows: '"The training pipeline utilizes a carefully curated mix of open-source datasets, large-scale synthetic
-      trajectories, and high-quality human-annotated samples"'
-    accessed: '2026-09-26'
-    http_status: 200
-    content_sha256: 0681f87b059110a4e5dff8955e9feca6c5ea118b326f729f9c0ed0fe49e42d03
-    establishes:
-    - data
-  - url: https://huggingface.co/api/datasets?author=Hcompany&limit=100
-    shows: 'Three Hcompany datasets: WebClick and DragOn (grounding benchmarks) and h_cua_perf (serving traces)'
-    accessed: '2026-09-26'
-    http_status: 200
-    content_sha256: f65eec76feb1c25aed659c198c49e2bcae28db1389f7bb0eb7518b17caa507fa
-    establishes:
-    - data
-  - url: https://huggingface.co/Hcompany/Holo-3.1-35B-A3B/raw/main/README.md
-    shows: '"License: Apache 2.0 License"; Get Started links a quickstart for integration and local inference; no
-      training code'
-    accessed: '2026-09-26'
-    http_status: 200
-    content_sha256: d99bf15b6e5cb377b1b7a75f3cd8e2b0e07d4aa3323576c0e1477afe90712d1a
-    establishes:
     - code
+  - url: https://huggingface.co/Hcompany/Holo4-27B/raw/main/README.md
+    shows: '"The model weights are available under the Non-commercial (CC BY-NC 4.0) license. This model
+      is built on Qwen3.8-27B, which Alibaba Cloud releases under the Apache License 2.0. The repository
+      includes both licenses."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 2254c1065a1d88bc491a93e060c5c55e25edc90a34c935a457b5dc1466a1c123
+    establishes:
     - license
+  - url: https://huggingface.co/api/models/Hcompany/Holo4-27B?expand[]=siblings&expand[]=gated&expand[]=private
+    shows: 'Hub record for Holo4-27B: gated false, private false, 18 safetensors shards alongside LICENSE
+      and LICENSE-APACHE'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: caee1a494455054bec9ccc800aeb9511424f493bcffc47012cb2675b282b61f9
+    establishes:
+    - weights
+  - url: https://hcompany.ai/newsroom/holo4
+    shows: '"127B tokens. About three quarters are successful agentic trajectories from our Agentic Task
+      Factory: desktop (45%), web (14%), MCP and API (12%) and mobile (3%). The rest covers multimodal reasoning,
+      GUI grounding, and text-only tool use and coding."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e24ee77a8c02834600ff1fb41ac1d04f384e7ba297f0708b18a8be6e5876fb71
+    establishes:
+    - data
 adoption:
   level: 3
   reach: 100K-1M
