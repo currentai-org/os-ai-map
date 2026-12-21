@@ -46,7 +46,10 @@ Each proposal ends in one of four outcomes, counted apart in the pull request: *
 confirmed** (the applier read the sources and could not confirm the claim), **already current**
 (the axis was verified on or after the proposal's `observed_at`, or the artifact is already on the
 map or the registry), and **rejected** (the row fails the schema, names no known product or
-category, or asks for something the kind may not touch).
+category, or asks for something the kind may not touch). A `redate` for an ended product, or for an
+axis held in `sources/verification_queue.yaml`, is rejected without a fetch: a hold is released by
+a re-read that settles its condition, which a re-date cannot do. Read as not confirmed, it was
+carried and retried every day (101-billion-arabic-words, naab and wura on #1327).
 
 State is derived, never stored. A proposal whose axis is already current applies nothing, so the
 same row read on consecutive days, or after its pull request merged, is harmless.
@@ -423,7 +426,7 @@ carry with the window (`build.proposals read --carry`), and:
 - **After it has updated or closed the pull request,** a run that was not held keeps on the carry
   only what that day's outcomes did not settle (`build.proposals retain`), leased on the SHA of its
   own first write. **Already current** (on `main`, merged with a reviewed batch or otherwise) and
-  **rejected** (the schema, the handler's refusals, a resolution-ledger ruling) are settled and
+  **rejected** (the schema, the handler's refusals including a held axis, a resolution-ledger ruling) are settled and
   dropped. **Applied** stays, because it is only in the open pull request until that merges, and
   **not confirmed** stays, because a registry that did not answer or a source that did not load is
   tried again. For `redate`, one proposal per product and axis is kept, the latest observed: they

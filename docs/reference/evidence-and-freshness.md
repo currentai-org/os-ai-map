@@ -876,6 +876,21 @@ confirmed the band it measured, so once a person re-bands the axis the confirmat
 band the score has left, and the date has to be earned again rather than inherited by the new
 level.
 
+`derived_from` also carries `raw_value`, the count the route measured, from the 2026-12-21 run
+on. It is not part of the agreement the gate checks. It is there for the published page: the
+payload adds the measurement that dated it to a machine-dated adoption axis's sources ("1,137
+stars, from the map's weekly GitHub count", with the observation date), because otherwise the page
+shows only the source a person cited when the band was set, months older than the date beside it.
+A derivation written before `raw_value` was recorded publishes the recorded range instead, until
+the next agreeing run rewrites it once. The line is published only while the measurement still
+supports the axis, at the same level and the same date. The line links the product's
+declared artifact on the route (the first, with "summed across N listings" in the text, where the
+route sums several), and this section only where none is declared. The derivation does not record
+which artifacts the count summed, so the link is today's declaration; artifact lists rarely change
+after a measurement. The payload
+lists the measurement first, but that fixes payload order only: the site sorts a product's sources
+by URL.
+
 Three things that date is not.
 
 1. **Not the run's execution date.** The date written is the OLDEST observation behind the

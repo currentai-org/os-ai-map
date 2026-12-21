@@ -60,13 +60,14 @@ adoption:
   confidence: medium
   note: The weights ship inside the repository rather than on a model hub, so no download count exists and
     GitHub stars are used as the last-resort reach signal instead.
-  last_verified: '2026-12-13'
+  last_verified: '2026-12-20'
   derived_from:
-    observation_snapshot_id: 2b401b73f31ddd2d6f1793b0bc57b24bc3bfdfb89083d6e0d8554ff491e19864
-    source_run_id: d9929f4a-cbf7-4005-9283-cdd46be227e2
+    observation_snapshot_id: fd8dce4e5decf22575b8042569be8d05f9afd8660cc4ef02e19fc71b6b755f86
+    source_run_id: 33d285f3-e590-45a2-b6af-2ec370572bea
     route_id: github.stargazers_count
     measured_level: 1
-    measurement_as_of: '2026-12-13'
+    measurement_as_of: '2026-12-20'
+    raw_value: 291
   sources:
   - url: https://api.github.com/repos/nasaharvest/presto
     shows: 'stargazers_count: 280; archived: false; fork: false.'
@@ -85,19 +86,19 @@ capability:
     and one model ingests Sentinel-1, Sentinel-2, ERA5, SRTM and Dynamic World inputs together. Its encoder-decoder
     reconstructs masked inputs rather than generating outputs, and a variable number of monthly timesteps
     is one temporal scale rather than several.
-  last_verified: '2026-11-16'
+  last_verified: '2026-12-21'
   sources:
   - url: https://raw.githubusercontent.com/nasaharvest/presto/main/README.md
     shows: Shows "construct_finetuning_model(num_outputs=1, regression=True)" adding a linear head for finetuning
       and a "jupyter notebook" demonstrating finetuning on downstream tasks; timesteps "can be any value
       between 1 and 24 (2 years of data)"; the encoder-decoder returns "reconstructed_x, reconstructed_dynamic_world
       = encoder_decoder(", and the inputs include Dynamic World classes and latitude and longitude.
-    accessed: '2026-11-16'
+    accessed: '2026-12-21'
     http_status: 200
     content_sha256: b023f4f2fc565e15100f50149c19dcd3581a5df8eeddce53be9dc044d7fb6836
   - url: https://raw.githubusercontent.com/nasaharvest/presto/main/presto/dataops/pipelines/s1_s2_era5_srtm.py
     shows: 'Defines the model''s input bands: Sentinel-1 "S1_BANDS = ["VV", "VH"]", Sentinel-2 S2_BANDS,
       "ERA5_BANDS = ["temperature_2m", "total_precipitation"]" and "SRTM_BANDS = ["elevation", "slope"]".'
-    accessed: '2026-11-16'
+    accessed: '2026-12-21'
     http_status: 200
     content_sha256: 7f371255202450ba4a63a39c90665579252976d8cd127aa866f7391c2607aaf4

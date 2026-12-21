@@ -95,30 +95,26 @@ capability:
     data sources rather than variables of one. A first-party script and templated configs let users fine-tune
     it on their own data. The small and medium releases are sizes of one model, not different scientific
     scales.
-  last_verified: '2026-11-16'
+  last_verified: '2026-12-21'
   sources:
   - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/docs/core/uma.md
     shows: States "UMA is trained on 5 different DFT datasets with different levels of theory" and that
       "the user must specify which one of the 5 embeddings they want to use"; its task table adds oc25 and
       oc22 as UMA-1.2 tasks.
-    accessed: '2026-11-16'
+    accessed: '2026-12-21'
     http_status: 200
-    content_sha256: de7834ede4c2ce52175a9cff80d06a94d50c83eb0dec5d2101a2da957c316736
+    content_sha256: fcfb0dad9b780e4b56ee5078f62aa23ecb8d201ae23c12b0cbd12c335b7b737a
   - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/README.md
     shows: The model table lists two released sizes, "uma-s-1p2p1" and "uma-m-1p1", alongside two fine-tuned
       variants for molecules and materials.
-    accessed: '2026-11-16'
+    accessed: '2026-12-21'
     http_status: 200
-    content_sha256: f5c86bcd1d7291e1eb66ecf3b7b84244031090f0371b0410f3db6209a4787243
-  - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/src/fairchem/core/scripts/create_uma_finetune_dataset.py
-    shows: First-party dataset script that prepares user structures and training configs, and logs "To run
-      finetuning, run fairchem -c" followed by the generated uma_sm_finetune_template.yaml.
-    accessed: '2026-11-16'
+    content_sha256: 2148a1e22289a49ad1f8dc36b042ff903aee85c9f4a61544f3e929eceafa8551
+  - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/docs/core/common_tasks/fine_tuning.md
+    shows: The Fine-tuning guide provides "a simple script to help generate ASE-lmdb datasets from a variety
+      of input formats (CIFs, traj, extxyz, etc.) as well as a fine-tuning YAML config that can be directly
+      used for fine-tuning", runs create_uma_finetune_dataset.py, and starts training with "fairchem -c
+      /tmp/bulk/uma_sm_finetune_template.yaml".
+    accessed: '2026-12-21'
     http_status: 200
-    content_sha256: c925b40994b5560f3c8f673230f203776ac8d5145385f4ff29ad7bfd4190edc1
-  - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/configs/uma/finetune/uma_sm_finetune_template.yaml
-    shows: 'Templated fine-tuning config setting "base_model_name: uma-s-1p1" with learning rate, batch
-      size, epochs and checkpoint cadence for a run on user data.'
-    accessed: '2026-11-16'
-    http_status: 200
-    content_sha256: 38642049a4aabc4c5deab9a9834d488cbc7a6faa3ef995b88060e49f31a372ad
+    content_sha256: d602561f526a7c8e1297b43ad7d8f81211e450fad674bea047e5981d7f0897d6
