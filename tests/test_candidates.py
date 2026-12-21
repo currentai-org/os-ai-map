@@ -277,3 +277,52 @@ def test_the_table_query_reads_each_kinds_own_columns():
     redate = proposals.table_query("currentai.proposals.proposals", "redate", 7)
     assert "category_slug, artifacts" in candidate and "product_slug" not in candidate
     assert "product_slug, axis" in redate and "category_slug" not in redate
+
+
+def _paper_product(root):
+    (root / "sources" / "products" / "song.yaml").write_text(yaml.safe_dump({
+        "name": "song", "huggingface_model": [{"url": "https://huggingface.co/lab/Song-3B"}],
+        "arxiv": [{"url": "https://arxiv.org/abs/2609.33757"}]}))
+
+
+def _hf(ident, license="cc-by-nc-4.0"):
+    return 200, {"id": ident, "author": ident.split("/")[0], "cardData": {"license": license}}
+
+
+def test_a_paper_another_product_cites_does_not_make_a_candidate_that_product(tmp_path):
+    # The YuE2 paper also describes the MERT-v2 encoder: sharing it is not being YuE.
+    root = _corpus(tmp_path)
+    _paper_product(root)
+    before = {p: p.read_text() for p in (root / "sources").rglob("*.yaml")}
+    http = _http({"/api/models/lab/Encoder-v2": _hf("lab/Encoder-v2"),
+                  "/abs/2609.33757": (200, None)})
+    report = _apply(root, [_proposal({"huggingface_model": "lab/Encoder-v2", "arxiv": "2609.33757"},
+                                     category="agent_memory")], http)
+    [p] = report["proposals"]
+    assert p["outcome"] == "not_confirmed", p["reason"]
+    assert "arxiv 2609.33757 is cited by product song" in p["reason"]
+    assert "needs a person" in p["reason"]
+    assert {q: q.read_text() for q in (root / "sources").rglob("*.yaml")} == before
+
+
+def test_an_artifact_of_its_own_on_the_map_is_still_already_current_with_a_shared_paper(tmp_path):
+    root = _corpus(tmp_path)
+    _paper_product(root)
+    http = _http({"/api/models/lab/Song-3B": _hf("lab/Song-3B"), "/abs/2609.33757": (200, None)})
+    report = _apply(root, [_proposal({"huggingface_model": "lab/Song-3B", "arxiv": "2609.33757"},
+                                     category="agent_memory")], http)
+    [p] = report["proposals"]
+    assert p["outcome"] == "already_current" and "huggingface_model" in p["reason"]
+
+
+def test_two_candidates_sharing_only_a_paper_in_one_run_leave_the_second_for_a_person(tmp_path):
+    root = _corpus(tmp_path)
+    http = _http({"/api/models/lab/One": _hf("lab/One", "mit"),
+                  "/api/models/lab/Two": _hf("lab/Two", "mit"),
+                  "/abs/2701.00001": (200, None)})
+    report = _apply(root, [
+        _proposal({"huggingface_model": "lab/One", "arxiv": "2701.00001"}, category="agent_memory", pid="one"),
+        _proposal({"huggingface_model": "lab/Two", "arxiv": "2701.00001"}, category="agent_memory", pid="two"),
+    ], http)
+    assert [p["outcome"] for p in report["proposals"]] == ["applied", "not_confirmed"]
+    assert "the proposal one in this run" in report["proposals"][1]["reason"]

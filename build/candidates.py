@@ -37,9 +37,11 @@ Every proposal ends in one outcome:
 
     applied          resolved, licensed, new, and appended (or would be, on a dry run)
     not_confirmed    could not be settled today: a registry did not answer, the license file is
-                     unidentified, the ledger holds it for a person, no free slug, or no org
-                     (an undeclared account that already publishes a product or row)
-    already_current  the map or the registry already holds it, or another proposal in this run
+                     unidentified, the ledger holds it for a person, no free slug, no org
+                     (an undeclared account that already publishes a product or row), or its only
+                     overlap with the map is a paper another product cites
+    already_current  the map or the registry already holds one of its artifacts, or another proposal
+                     in this run does; a shared paper alone does not count (see SHARED_KINDS)
     rejected         fails the schema, names no known category, no stated license, a fork, an
                      archived repository, or a resolution-ledger ruling that it is not new
 """
@@ -73,6 +75,10 @@ APPLIED, NOT_CONFIRMED, ALREADY_CURRENT, REJECTED = (
 #: The registry row's artifact keys, in the order a row writes them.
 ARTIFACT_KINDS = ("github", "huggingface_model", "huggingface_dataset", "pypi", "npm", "crates",
                   "arxiv")
+#: Artifacts several products can cite: a paper can describe a model family and a companion
+#: encoder, or a code base and its weights. A match on one of these alone does not make a candidate
+#: the product that cites it; a person decides.
+SHARED_KINDS = frozenset({"arxiv"})
 #: The first of these a candidate has is its primary artifact: it sets type, name, slug and org.
 PRIMARY_KINDS = ("huggingface_model", "huggingface_dataset", "github")
 TYPE_OF = {"huggingface_model": "model", "huggingface_dataset": "dataset", "github": "software"}
@@ -351,7 +357,8 @@ def plan_proposal(proposal: dict, corpus: Corpus, today: date, http: HttpJson,
     # Dedup, in the workflow's order: the map and the registry, then the ledger, then this run.
     keys = [(k, fold_for_proposal(k, r.ident)) for k, r in resolved.items()]
     keys += [(k, fold_for_proposal(k, v)) for k, v in proposed.items()]
-    for key in keys:
+    owned = [key for key in keys if key[0] not in SHARED_KINDS]
+    for key in owned:
         if key in corpus.artifacts:
             return ALREADY_CURRENT, f"{key[0]} {key[1]} is already {corpus.artifacts[key]}", None
     named = {(k, r.ident) for k, r in resolved.items()} | set(proposed.items())
@@ -364,9 +371,15 @@ def plan_proposal(proposal: dict, corpus: Corpus, today: date, http: HttpJson,
                               + f", decided in {ruling.get('decided_in', '?')}"), None
         if ruling and ruling.get("verdict") == "unresolved":
             return NOT_CONFIRMED, f"the resolution ledger holds {kind} {ident} for a person", None
-    for key in keys:
+    for key in owned:
         if key in seen:
             return ALREADY_CURRENT, f"the same candidate as {seen[key]} in this run", None
+    for key in keys:
+        if key[0] in SHARED_KINDS and (key in corpus.artifacts or key in seen):
+            holder = corpus.artifacts.get(key) or f"the proposal {seen[key]} in this run"
+            return NOT_CONFIRMED, (f"{key[0]} {key[1]} is cited by {holder}, but none of the "
+                                   "candidate's own artifacts is; whether it is that product or a "
+                                   "separate one needs a person"), None
 
     # The refusals that rest on what the registry says about the artifact.
     if primary.kind == "github" and primary.fork:
