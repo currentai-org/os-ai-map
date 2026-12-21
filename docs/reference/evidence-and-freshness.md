@@ -883,9 +883,11 @@ stars, from the map's weekly GitHub count", with the observation date), because 
 shows only the source a person cited when the band was set, months older than the date beside it.
 A derivation written before `raw_value` was recorded publishes the recorded range instead, until
 the next agreeing run rewrites it once. The line is published only while the measurement still
-supports the axis, at the same level and the same date. The line links to this section,
-not to an artifact: the derivation does not record which artifacts the count summed, and today's
-declarations need not be the ones measured. The axis's cited sources link the artifacts. The payload
+supports the axis, at the same level and the same date. The line links the product's
+declared artifact on the route (the first, with "summed across N listings" in the text, where the
+route sums several), and this section only where none is declared. The derivation does not record
+which artifacts the count summed, so the link is today's declaration; artifact lists rarely change
+after a measurement. The payload
 lists the measurement first, but that fixes payload order only: the site sorts a product's sources
 by URL.
 
