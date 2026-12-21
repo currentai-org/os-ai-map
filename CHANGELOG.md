@@ -92,7 +92,7 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
-- Hindsight follows its maker's rename from Vectorize to Hindsight AI: the product declares
+- Hindsight followed its maker's rename from Vectorize to Hindsight AI: the product declares
   hindsightai/hindsight, where its repository moved, and the `vectorize` org took the name Hindsight AI
   and the hindsight.ai homepage and handles, keeping its slug, since Vectorize AI, Inc. is still the
   legal name ([#1315](https://github.com/currentai-org/os-ai-map/pull/1315)).
