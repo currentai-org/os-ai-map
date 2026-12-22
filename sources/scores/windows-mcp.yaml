@@ -1,0 +1,113 @@
+product: windows-mcp
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI
+    source:
+      value: public
+      detail: GitHub, the whole server
+    core-gated:
+      value: ungated
+      detail: the README offers the full source under MIT and names no paid edition
+  confidence: high
+  note: The whole server is published under the MIT license and runs on the user's own machine. The project documents
+    no paid edition, account or license key.
+  raw: license:MIT(OSI);source:public(GitHub, the whole server);core-gated:ungated(the README offers the full source
+    under MIT and names no paid edition)
+  last_verified: '2026-12-22'
+  sources:
+  - url: https://raw.githubusercontent.com/CursorTouch/Windows-MCP/HEAD/LICENSE.md
+    shows: 'LICENSE.md body: "MIT License", "Copyright (c) 2025 JEOMON GEORGE", then the stock MIT text; no added
+      terms.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 20ced59173768e20e91a43e3a80443aa1200b129c134f07f0cc45779747a1743
+    establishes:
+    - license
+  - url: https://api.github.com/repos/CursorTouch/Windows-MCP
+    shows: 'Repo record: "fork": false, "archived": false, "spdx_id": "MIT", "description": "MCP Server for Computer
+      Use in Windows".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 8f2b56b83d871ea05e352e2a5d96b8be3c736696ab55b5968f27c30dad0d515b
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/CursorTouch/Windows-MCP/HEAD/README.md
+    shows: '"Minimal dependencies and easy setup with full source code available under MIT license." Install is
+      `uvx windows-mcp serve`, or from a clone of the repository; no license key, paid tier or hosted edition is
+      named.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: c4eea7b2998057e0576a2421948b0edb8b54f90c4757ce24f0a5ca83c6c58dd2
+    establishes:
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/CursorTouch/Windows-MCP/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree, "truncated": false: the server under src/, with tests/ and scripts/, one LICENSE.md,
+      and no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: bbb708efea52a7c354c62344f125cb32845619e4962cd24b437dbd177332fcc3
+    establishes:
+    - source
+    - core-gated
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: high
+  note: Adoption is measured by monthly PyPI downloads of `windows-mcp`, the package the README recommends installing,
+    as a proxy for use rather than a count of users. The project also reports users through Claude Desktop's extension
+    directory, but gives a running total there rather than a monthly count.
+  sources:
+  - url: https://pypistats.org/api/packages/windows-mcp/recent
+    shows: last_month = 140,188 downloads for `windows-mcp` (last_week 30,128, last_day 4,434).
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 763496f65803da54c3aeedf19f443e68a402ff372060696098124748d56d9688
+  - url: https://pypi.org/pypi/windows-mcp/json
+    shows: The PyPI record names https://github.com/CursorTouch/Windows-MCP as the repository, version 0.9.1.
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 64aed4cac31d983f081f0b86ac051f6250d2ea33dff6c43d4e2eefd2c2a0bb4b
+  - url: https://raw.githubusercontent.com/CursorTouch/Windows-MCP/HEAD/README.md
+    shows: '"Option A: Install from PyPI (Recommended)"; "Windows-MCP reached `2M+ Users` in [Claude Desktop Extensions]",
+      a total with no time window.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: c4eea7b2998057e0576a2421948b0edb8b54f90c4757ce24f0a5ca83c6c58dd2
+capability:
+  score: 3
+  basis: feature_matrix
+  value: a curated tool surface over one Windows desktop - clicking, typing, scrolling, shortcuts, app and window
+    control, PowerShell, and UI Automation snapshots with a browser DOM mode - running locally over stdio or a network
+    endpoint the user operates
+  confidence: medium
+  relative_to: playwright-mcp
+  relation: at
+  note: Windows-MCP gives an agent a curated set of tools over one system, the Windows desktop it runs on, much
+    as Playwright MCP does for a browser. Its keys and OAuth settings protect its own network endpoint; it does
+    not sign in to other services for the user or run the desktop for them.
+  comparison:
+    last_attested: '2026-12-22'
+    sources:
+    - url: https://raw.githubusercontent.com/microsoft/playwright-mcp/main/README.md
+      shows: 'The peer''s README: a tool list of browser_click, browser_close, browser_drag and others over one
+        browser, with "--storage-state <path> | path to the storage state file for isolated sessions" as a file
+        the caller supplies.'
+      accessed: '2026-12-22'
+      http_status: 200
+      content_sha256: a48e318af01a4a5eee7a0adbc59ea5e034c5e4d704ab720be5fbc7f4187a4325
+  last_verified: '2026-12-22'
+  sources:
+  - url: https://raw.githubusercontent.com/CursorTouch/Windows-MCP/HEAD/README.md
+    shows: Tools cover keyboard, mouse, window and UI state; "`use_dom=True` mode for State-Tool" for web pages.
+      Transports are stdio, SSE and streamable HTTP; `--auth-key` and `--oauth-client-id` guard the server's own
+      endpoint, with "clients must be pre-provisioned".
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: c4eea7b2998057e0576a2421948b0edb8b54f90c4757ce24f0a5ca83c6c58dd2
