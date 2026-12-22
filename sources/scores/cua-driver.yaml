@@ -1,0 +1,148 @@
+product: cua-driver
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI; repository LICENSE.md, and both published packages declare MIT
+    source:
+      value: public
+      detail: GitHub, libs/cua-driver in the trycua/cua repository
+    core-gated:
+      value: ungated
+      detail: Cua sells hosted services for other products and states that the driver is MIT
+    context:
+      perception-extension:
+        value: AGPL-3.0-only
+        detail: an optional icon detector the user installs explicitly; the driver works without it
+  confidence: high
+  note: The driver is published under the MIT license and runs standalone on the
+    user's own computer. Cua
+    charges for hosted Macs and for a relay used by its Spaces app, not for the driver. An optional screen-reading
+    extension carries an AGPL component, and nothing in the driver requires it.
+  raw: license:MIT(OSI; repository LICENSE.md, and both published packages declare MIT);source:public(GitHub, libs/cua-driver
+    in the trycua/cua repository);core-gated:ungated(Cua sells hosted services for other products and states that
+    the driver is MIT);perception-extension:AGPL-3.0-only(an optional icon detector the user installs explicitly;
+    the driver works without it)
+  last_verified: '2026-12-22'
+  sources:
+  - url: https://raw.githubusercontent.com/trycua/cua/HEAD/LICENSE.md
+    shows: 'LICENSE.md body: "MIT License", then the stock MIT text; no added terms.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: c0779290c1d4783169aa3dbfb55feb505e563ef8a004bbf55298ceffcfbda8d9
+    establishes:
+    - license
+  - url: https://api.github.com/repos/trycua/cua
+    shows: 'Repo record: "fork": false, "archived": false, "spdx_id": "MIT".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: f748d50b3fca83a225639a67c63537d519aa637dc3944f4b9d526abb3211dbb3
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/trycua/cua/HEAD/libs/cua-driver/README.md
+    shows: '"The default MIT-licensed Driver works without model artifacts"; the optional extension''s "OmniParser
+      icon detector is AGPL-3.0-only" and "Installing the extension does not change the Driver''s MIT license."
+      The layout table lists the Rust workspace and the Python and TypeScript SDKs.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 86f78b9c648dd18b2fb4269638fdc1d365d552826dd5f474af38ef0664575b65
+    establishes:
+    - license
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/trycua/cua/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree, "truncated": false: the driver under libs/cua-driver/, and no ee/, enterprise/, commercial/
+      or proprietary/ path. The apps/cua-spaces directories carry their own LICENSE files.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 0d6c4b9f3fbd85ff61f36d6c78bf48b87637a3eb63e070b3c18d2a3df3a32a8a
+    establishes:
+    - source
+    - core-gated
+  - url: https://cua.ai/pricing
+    shows: '"Cua Spaces is source-available under FSL-1.1-MIT"; "Cua Driver and Lume are MIT"; "Pro and Teams pay
+      for the hosted service around it".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 30e0ee854d5fdfa6cb28ac220bc60e9b6537d560dc50b9c585cb578774414730
+    establishes:
+    - license
+    - core-gated
+adoption:
+  level: 4
+  reach: 1M-10M
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption combines monthly downloads of the `@trycua/cua-driver` npm package and the `cua-driver` PyPI package,
+    both of which carry the driver's native runtime. Nearly all of the volume is npm,
+    where other agent tools depend on the package, so the count includes their installs as well as those of people who
+    chose the driver. Installs
+    through Cua's own script are not counted.
+  sources:
+  - url: https://api.npmjs.org/downloads/point/last-month/@trycua/cua-driver
+    shows: 'npm downloads point API: 4,550,472 downloads for `@trycua/cua-driver` over 2026-11-22 to 2026-12-21.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 2b0629c41df842a601d19dfb7af05aa5345375418cabc20e47b7a0d29ef10965
+  - url: https://pypistats.org/api/packages/cua-driver/recent
+    shows: last_month = 160,475 downloads for `cua-driver` (last_week 30,782, last_day 5,820).
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: cb82ba1a4132d3d66d7598e8daa142f806b8b690f17b720456bf94ffaa776e80
+  - url: https://registry.npmjs.org/@trycua/cua-driver/latest
+    shows: 'npm record for version 0.84.1: "Rust-backed Cua Driver SDK and embedded Node host", license MIT, repository
+      trycua/cua, with one native package per platform as optional dependencies.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 47ba29694b1766f02eab80703822f13cc0a40e2d7d1c69b8efef587476178bd8
+  - url: https://pypi.org/pypi/cua-driver/json
+    shows: 'PyPI record: "Rust-backed Cua Driver SDK and bundled executable for client applications", repository
+      https://github.com/trycua/cua.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: c7f88c91ca55c884e1703cd7e4e28b401600675e8a8218dc278426dd7f1843b1
+capability:
+  score: 3
+  basis: feature_matrix
+  value: a curated tool surface over one desktop - app and window control, window-state reads, clicking, typing,
+    scrolling, browser pages and action checks, delivered in the background by default - on macOS, Windows and Linux,
+    over MCP, a CLI or embedded SDKs
+  confidence: medium
+  relative_to: playwright-mcp
+  relation: at
+  note: Cua Driver gives an agent a curated set of tools over one system, the desktop it runs on, level with what
+    Playwright MCP does for a browser. It stores no credentials for the user and runs on their own machine; the
+    hosted Macs that expose the same tools are Cua Cloud, which Cua sells separately.
+  comparison:
+    last_attested: '2026-12-22'
+    sources:
+    - url: https://raw.githubusercontent.com/microsoft/playwright-mcp/main/README.md
+      shows: 'The peer''s README: a tool list of browser_click, browser_close, browser_drag and others over one
+        browser, with "--storage-state <path> | path to the storage state file for isolated sessions" as a file
+        the caller supplies.'
+      accessed: '2026-12-22'
+      http_status: 200
+      content_sha256: a48e318af01a4a5eee7a0adbc59ea5e034c5e4d704ab720be5fbc7f4187a4325
+  last_verified: '2026-12-22'
+  sources:
+  - url: https://cua.ai/docs/cua-driver/reference/mcp-tools
+    shows: '"cua-driver mcp serves these tools over stdio"; tools include list_apps, launch_app, get_window_state,
+      verify_state, click, type_text and scroll, with "background" as the default delivery mode.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 460c02139a85d591a34961f7583516f54b110237f5afec8d2616c3c16fd6a595
+  - url: https://cua.ai/docs/cua-driver
+    shows: '"Cua Driver is a product of its own. It needs no Cua Spaces, no VM and no sandbox, and it works on your
+      real desktop."'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 6f5ec256fee53bed3118679f348f1a781ba27ea477e06534453f91f9cc8de9ce
+  - url: https://raw.githubusercontent.com/trycua/cua/HEAD/README.md
+    shows: 'Product table: Cua Driver runs on "Your macOS, Windows, or Linux computer (free, standalone)"; Cua Cloud
+      is "Dedicated Apple silicon managed by Cua" with "the same `cua-driver` MCP tool schema".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: fba5c1ecbec2f8402c157b7671629798a94b1b25eb5958035d6e28962068d5ac
