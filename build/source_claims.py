@@ -133,10 +133,18 @@ def github_record_facts(shows: object) -> tuple[tuple[str, object], ...] | None:
 GITHUB_STATES = ("private", "archived", "fork", "disabled")
 _STATE = "|".join(GITHUB_STATES)
 #: The record fields whose value a `shows` may quote (`"spdx_id": "MIT"`), by the fact they state.
-_QUOTED_FIELDS = {"spdx_id": "license", "spdxid": "license", "license": "license", "full_name": "full_name",
+_QUOTED_FIELDS = {"spdx_id": "spdx_id", "spdxid": "spdx_id", "spdx id": "spdx_id",
+                  "license": "license", "full_name": "full_name",
                   "visibility": "visibility", "language": "language", "default_branch": "default_branch",
                   "homepage": "homepage", "pushed_at": "pushed_at", "description": "description"}
 _FIELD_BEFORE_QUOTE = re.compile(rf"\b({'|'.join(_QUOTED_FIELDS)})\s*[:=]?\s*$", re.IGNORECASE)
+#: The two forms the corpus quotes a description in without naming the field: `described as "..."`,
+#: with or without an article, and a second extract joined to it (`and a "..."`).
+_DESCRIBED_AS = re.compile(r"\bdescribed\s+as(?:\s+an?)?\s*:?\s*$", re.IGNORECASE)
+_DESCRIBED_ALSO = re.compile(r"\s*,?\s*and(?:\s+an?)?\s*", re.IGNORECASE)
+#: The record's `spdx_id` stated outside quotes, anywhere in a clause. The value keeps its case, so
+#: "the spdx_id does not reflect ..." states none.
+_SPDX_FIELD = re.compile(r"\b(?i:spdx[_ ]?id)\s*:?\s*([A-Z0][\w.+-]*\w|null)(?![\w+-])")
 _FIELD_EQUALS = re.compile(rf"\b({_STATE}|{'|'.join(_QUOTED_FIELDS)}|size)\s*=\s*", re.IGNORECASE)
 _COUNT_FIELD = re.compile(r"\b(\w+_count)\s*[:=]?\s*(\d[\d,]*)")
 _VISIBILITY_FIELD = re.compile(r"\bvisibility\s*:?\s*(public|private|internal)\b", re.IGNORECASE)
@@ -163,10 +171,13 @@ def _split_quoted(shows: object) -> tuple[list[tuple[str, str]], str]:
     parts = re.sub("[\u201c\u201d\u201e\u201f]", '"', str(shows or "")).replace("`", "").split('"')
     values: list[tuple[str, str]] = []
     text = parts[0]
+    described = False  # the previous quote was a `described as` extract
     i = 1
     while i < len(parts):
         quoted, after = parts[i].strip(), parts[i + 1] if i + 1 < len(parts) else ""
         before = _FIELD_BEFORE_QUOTE.search(text)
+        described = bool(_DESCRIBED_AS.search(text)) or (
+            described and _DESCRIBED_ALSO.fullmatch(parts[i - 1]) is not None)
         if re.fullmatch(r"\w+", quoted) and re.match(r"\s*[:=]", after):
             if re.fullmatch(r"\s*[:=]\s*", after) and i + 2 < len(parts):  # "field": "value"
                 if quoted.lower() in _QUOTED_FIELDS:
@@ -178,6 +189,8 @@ def _split_quoted(shows: object) -> tuple[list[tuple[str, str]], str]:
         else:
             if before:  # spdx_id "MIT"
                 values.append((_QUOTED_FIELDS[before.group(1).lower()], quoted))
+            elif described:
+                values.append(("description", quoted))
             text += " ; " + after
         i += 2
     return values, _FIELD_EQUALS.sub(r"\1: ", text)
@@ -191,19 +204,22 @@ def github_stated_facts(shows: object) -> tuple[tuple[str, object], ...]:
     tell that the record now contradicts part of it. A state is read as true only where the text
     says so, as a field (`archived: true`) or in words ("is archived", "a fork of"), and as false
     where it is denied ("not archived"). Wording this does not recognize states nothing. An unquoted
-    repository name is left out, because any `a/b` in prose reads as one. It can only show a
-    contradiction, never confirm a source."""
+    repository name is left out, because any `a/b` in prose reads as one. An id stated as the
+    record's own `spdx_id` is that fact, apart from a `license`, which may be a claim about the
+    product. It can only show a contradiction, never confirm a source."""
     values, text = _split_quoted(shows)
     facts: list[tuple[str, object]] = [
         (name, value[:10] if name == "pushed_at" else value.strip()) for name, value in values if value.strip()]
     facts += [(name, int(value.replace(",", ""))) for name, value in _COUNT_FIELD.findall(text)]
     facts += [("visibility", value.lower()) for value in _VISIBILITY_FIELD.findall(text)]
     facts += [("pushed_at", value) for value in _PUSHED_FIELD.findall(text)]
+    facts += [("spdx_id", value) for value in _SPDX_FIELD.findall(text)]
     for clause in _SHOWS_CLAUSE_SPLIT.split(_FIELD_COLON.sub(r"\1 ", text)):
         for pattern, read in _SHOWS_CLAUSES:
             match = pattern.fullmatch(clause.strip())
             if match:
-                facts.extend(fact for fact in read(match) if fact[0] != "full_name")
+                facts.extend(("spdx_id", value) if name == "license" and "spdx_id" in clause.lower()
+                             else (name, value) for name, value in read(match) if name != "full_name")
                 break
     facts += [(name.lower(), value.lower() == "true") for name, value in _STATE_FIELD.findall(text)]
     text = _STATE_FIELD.sub(" ; ", text)

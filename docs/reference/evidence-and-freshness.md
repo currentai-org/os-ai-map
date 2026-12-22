@@ -754,13 +754,15 @@ confirmed this way; dropping the figure, which `source` never rests on, lets the
 **A repository record that contradicts its own `shows` confirms nothing**
 (`reverify._github_record_contradiction`), whichever claim it is cited for: not by a surviving
 quote, not by a matching license id, and not by an identical digest. It contradicts the `shows` when
-it carries another value for a star count, push date, license id, description, visibility or state
-the `shows` states, or when it shows the repository private, disabled, archived, a fork or not
-publicly visible and the `shows` does not say so. A closed state counts as recorded only where the
-text asserts it ("archived true", "is archived", "a fork of"), so a source cited for an archived
-repository still confirms from an archived record. Wording the check does not recognize states
-nothing. On an identical body the stated license is left alone, for the reason given above. The
-source is listed as a disagreement, with what the record showed, and goes to the agent leg.
+it carries another value for a star count, push date, license id, description (`description "..."` or
+`described as "..."`), visibility or state the `shows` states, or when it shows the repository
+private, disabled, archived, a fork or not publicly visible and the `shows` does not say so. A
+closed state counts as recorded only where the text asserts it ("archived true", "is archived", "a
+fork of"), so a source cited for an archived repository still confirms from an archived record. Wording the check does not recognize states
+nothing. On an identical body a stated license ("license Apache-2.0") is left alone, for the reason
+given above. A stated `spdx_id` is checked there too, because it quotes the record's own field and no
+ruling on the license makes a wrong quote true. The source is listed as a disagreement, with what the
+record showed, and goes to the agent leg.
 
 A complete record showing `private`, `disabled`, `archived` or `fork` true, or a visibility other
 than public, **disagrees**: drift that the `shows` match may not rescue, listed with what the record

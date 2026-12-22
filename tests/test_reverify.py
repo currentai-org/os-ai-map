@@ -1741,14 +1741,15 @@ def test_an_abstaining_repo_record_falls_back_to_the_shows_match(tmp_path):
 
 
 def test_a_record_with_a_quoted_description_is_not_read_for_its_state(tmp_path):
-    """The record still shows the repository public, and the quoted description has changed. The
-    record check does not read this source, so the changed quote drifts as it always has."""
+    """The record still shows the repository public and the license unchanged, and the quoted
+    description has changed, so neither claim the record is cited for is confirmed."""
     shows = 'Repo metadata, not archived, described as "the open source tool-calling platform for agents"'
     record = _repo_record(description="DEPRECATED: the platform is now closed source")
     assert source_claims.github_record_facts(shows) is None
     _root, result = _github_product(tmp_path, record, shows=shows)
     assert result.reconfirmed_by_record == [] and result.reconfirmed_by_shows == []
-    assert result.drifted == [("openness", _REPO_URL)]
+    assert result.reconfirmed_by_spdx == []
+    assert result.drifted == [("openness", _REPO_URL)] * 2
     assert result.stamped == []
 
 
@@ -1860,6 +1861,62 @@ def test_an_identical_digest_does_not_reopen_a_stated_license(tmp_path):
                                     shows="Repo metadata - license Apache-2.0", digest="a" * 64,
                                     repo_establishes=("license",))
     assert ("openness", _REPO_URL) in result.unchanged
+    assert result.stamped == ["openness"]
+
+
+@pytest.mark.parametrize("stated", [
+    '"spdx_id": "MIT"', '"spdxId": "MIT"', "spdx_id MIT", "license spdx_id MIT", "license.spdx_id: MIT",
+    'license "spdx_id": "MIT"', '"license": {"spdx_id": "MIT"}', 'SPDX id "MIT"',
+    "Repo metadata reports license spdx_id MIT and a public repository",
+])
+@pytest.mark.parametrize("establishes", [("source",), ("license", "source")])
+def test_an_identical_digest_does_not_rescue_a_wrong_spdx_id(tmp_path, stated, establishes):
+    """`spdx_id` names the record's own field, so no ruling on the license makes a wrong value true."""
+    _root, result = _github_product(tmp_path, _repo_record(), shows=f"{stated}, {_DESCRIBED}",
+                                    repo_establishes=establishes, readme_establishes=("license", "source"),
+                                    digest="a" * 64)
+    assert ("openness", _REPO_URL) not in result.unchanged
+    assert {found for *_rest, found in result.disagreed} == {"spdx_id Apache-2.0, not MIT"}
+    assert result.stamped == []
+
+
+@pytest.mark.parametrize("stated, spdx_id", [
+    ('"spdx_id": "Apache-2.0"', "Apache-2.0"),
+    ("license spdx_id apache-2.0", "Apache-2.0"),
+    ("spdx_id NOASSERTION", "NOASSERTION"),
+    ('"spdx_id": null', None),
+    # What the field does not say is not read as a value of it.
+    ("the spdx_id does not reflect the carve-out", "Apache-2.0"),
+])
+def test_an_identical_digest_still_confirms_the_spdx_id_the_record_shows(tmp_path, stated, spdx_id):
+    record = _repo_record(license=None if spdx_id is None else {"spdx_id": spdx_id})
+    _root, result = _github_product(tmp_path, record, shows=f"{stated}, {_DESCRIBED}", digest="a" * 64,
+                                    repo_establishes=("license",))
+    assert ("openness", _REPO_URL) in result.unchanged
+    assert result.stamped == ["openness"]
+
+
+_CONNECTS = "A protocol for connecting any editor to any agent"
+
+
+@pytest.mark.parametrize("described", [
+    f'described as "{_CONNECTS}"', f'described as a "{_CONNECTS}"', f'described as an "{_CONNECTS}"',
+    f"described as \u201c{_CONNECTS}.\u201d",
+    f'described as an "editor to any agent" and a "{_CONNECTS}"',
+])
+@pytest.mark.parametrize("digest", ["a" * 64, "c" * 64])
+def test_a_matching_license_does_not_rescue_a_changed_description(tmp_path, described, digest):
+    shows = f"Repository metadata: spdx_id Apache-2.0, not archived, {described}"
+    changed = _repo_record(description="Closed-source editor to any agent bridge")
+    (tmp_path / "changed").mkdir()
+    _root, result = _github_product(tmp_path / "changed", changed, shows=shows, repo_establishes=("license",),
+                                    digest=digest)
+    assert [found.split(" ")[0] for *_rest, found in result.disagreed] == ["description"]
+    assert result.reconfirmed_by_spdx == [] and result.stamped == []
+
+    (tmp_path / "kept").mkdir()
+    _root, result = _github_product(tmp_path / "kept", _repo_record(description=_CONNECTS), shows=shows,
+                                    repo_establishes=("license",), digest=digest)
     assert result.stamped == ["openness"]
 
 

@@ -848,7 +848,15 @@ def _github_record_verdict(url: str, fetched: dict, shows: str = "") -> tuple[st
 def _github_fact_contradicted(payload: dict, field: str, value: object) -> bool:
     """The record carries `field` with a value other than the one a `shows` stated. A field it omits
     contradicts nothing. A license compares by its id, key or name through the alias table, as the
-    license check compares it, and a quoted description may be an extract of the record's."""
+    license check compares it. A stated `spdx_id` is a value of that one field and compares only with
+    it, and a quoted description may be an extract of the record's."""
+    if field == "spdx_id":
+        if "license" not in payload:
+            return False
+        license_record = payload["license"] or {}
+        if not isinstance(license_record, dict) or (license_record and "spdx_id" not in license_record):
+            return False
+        return str(license_record.get("spdx_id") or "null").lower() != str(value).lower()
     if field not in payload:
         return False
     have = payload[field]
@@ -871,8 +879,9 @@ def _github_record_contradiction(url: str, fetched: dict, shows: str, unchanged:
     record that. A re-dated source keeps its `shows`, so whichever claim the record is cited for, and
     however that claim would be confirmed, the stale statement would be re-dated with it.
 
-    On an `unchanged` body the stated license is left alone: a person may have ruled on a license the
-    record reports differently, and only build/check_contradictions.py sees those rulings."""
+    On an `unchanged` body a stated license is left alone: a person may have ruled on a license the
+    record reports differently, and only build/check_contradictions.py sees those rulings. A stated
+    `spdx_id` is checked there too: it quotes the record, and no ruling makes a wrong quote true."""
     if github_repo(url) is None:
         return ""
     try:
@@ -886,8 +895,8 @@ def _github_record_contradiction(url: str, fetched: dict, shows: str, unchanged:
     for name, value in facts:
         if (unchanged and name == "license") or not _github_fact_contradicted(payload, name, value):
             continue
-        have = payload[name]
-        shown = have.get("spdx_id") if name == "license" and isinstance(have, dict) else have
+        have = payload["license" if name == "spdx_id" else name]
+        shown = have.get("spdx_id") if name in ("license", "spdx_id") and isinstance(have, dict) else have
         against.append(f"{name} {str(shown).lower() if isinstance(shown, bool) else shown}, "
                        f"not {str(value).lower() if isinstance(value, bool) else value}")
     against += [f"{state} true, which the shows does not record" for state in _GITHUB_RECORD_FLAGS
