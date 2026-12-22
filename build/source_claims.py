@@ -129,6 +129,47 @@ def github_record_facts(shows: object) -> tuple[tuple[str, object], ...] | None:
     return tuple(facts)
 
 
+#: A field name in quotes, as a `shows` copies it from the record: `"archived": false`.
+_QUOTED_FIELD = re.compile(r'"(\w+)"\s*[:=]\s*')
+_COUNT_FIELD = re.compile(r"\b(\w+_count)\s*[:=]?\s*(\d[\d,]*)")
+_NEGATED_STATE = re.compile(
+    r"\b(?:not|never)\s+(?:an?\s+)?(?:private|archived|fork|disabled)\b|\bunarchived\b"
+    r"|\b(?:private|archived|fork|disabled)\b\s*[:=]?\s*false\b", re.IGNORECASE)
+
+
+def _outside_quotes(shows: object) -> str:
+    """A `shows` without its quoted text, but with a quoted field name kept as the field."""
+    text = re.sub("[\u201c\u201d\u201e\u201f]", '"', str(shows or "")).replace("`", "")
+    return re.sub(r'"[^"]*"', " ; ", _QUOTED_FIELD.sub(r"\1: ", text))
+
+
+def github_stated_facts(shows: object) -> tuple[tuple[str, object], ...]:
+    """The record facts a `shows` states outside its quotes, whatever else it says.
+
+    `github_record_facts` answers only for a `shows` made of record facts and nothing else. This
+    reads the mixed shape, a quoted description beside a star count or a push date, so a caller can
+    tell that the record now contradicts part of it. The repository name is left out, because any
+    `a/b` in prose reads as one. It can only show a contradiction, never confirm a source."""
+    text = _outside_quotes(shows)
+    facts: list[tuple[str, object]] = [
+        (field, int(value.replace(",", ""))) for field, value in _COUNT_FIELD.findall(text)]
+    for clause in _SHOWS_CLAUSE_SPLIT.split(_FIELD_COLON.sub(r"\1 ", text)):
+        for pattern, read in _SHOWS_CLAUSES:
+            match = pattern.fullmatch(clause.strip())
+            if match:
+                facts.extend(fact for fact in read(match) if fact[0] != "full_name")
+                break
+    return tuple(facts)
+
+
+def github_states_recorded(shows: object) -> frozenset[str]:
+    """The closed states (`private`, `archived`, `fork`, `disabled`) a `shows` records as true, read
+    outside its quotes. A source cited for a repository being archived still confirms from an
+    archived record."""
+    text = _NEGATED_STATE.sub(" ", _outside_quotes(shows)).lower()
+    return frozenset(s for s in ("private", "archived", "fork", "disabled") if re.search(rf"\b{s}\b", text))
+
+
 def _repo_surface(url: object) -> bool:
     """The URL is a bare repository record on GitHub's API or a repository's github.com root page,
     for any repository and with the host spelled in any case or with a port. Either shows only that

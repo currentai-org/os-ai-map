@@ -1746,6 +1746,48 @@ def test_a_record_with_a_quoted_description_is_not_read_for_its_state(tmp_path):
     assert result.stamped == []
 
 
+_DESCRIBED = 'description "A protocol for connecting any editor to any agent"'
+
+
+@pytest.mark.parametrize("shows, overrides", [
+    # The shape the 2026-12-22 rolling run re-dated with old figures (#1339).
+    (f"Repository metadata: 4,100 stars, not archived, last pushed 2026-12-12, {_DESCRIBED}", {}),
+    (f"Repository metadata: 4,264 stars, not archived, last pushed 2026-09-15, {_DESCRIBED}", {}),
+    (f"Repository metadata: spdx_id MIT, not archived, {_DESCRIBED}", {}),
+    (f"stargazers_count = 4,100, {_DESCRIBED}", {}),
+    (f'Repo record: "stargazers_count": 4100, {_DESCRIBED}', {}),
+    # A closed state, whether the source says the opposite or says nothing about it.
+    (f"Repository metadata: not archived, {_DESCRIBED}", {"archived": True}),
+    (f'Repo record: "archived": false, {_DESCRIBED}', {"archived": True}),
+    (f"Repository metadata: {_DESCRIBED}", {"archived": True}),
+    (f"Repository metadata: {_DESCRIBED}", {"private": True, "visibility": "private"}),
+    (f"Repository metadata: {_DESCRIBED}", {"disabled": True}),
+    (f"Repository metadata: {_DESCRIBED}", {"fork": True}),
+])
+def test_a_surviving_description_does_not_rescue_a_contradicted_record(tmp_path, shows, overrides):
+    _root, result = _github_product(tmp_path, _repo_record(**overrides), shows=shows, repo_establishes=("source",),
+                                    readme_establishes=("license", "source"))
+    assert result.reconfirmed_by_shows == []
+    assert result.drifted == [("openness", _REPO_URL)]
+    assert result.stamped == []
+
+
+@pytest.mark.parametrize("shows, overrides", [
+    (f"Repository metadata: 4,264 stars, not archived, last pushed 2026-12-12, {_DESCRIBED}", {}),
+    (f"Repository metadata: spdx_id Apache-2.0, not archived, not a fork, {_DESCRIBED}", {}),
+    # Prose the record cannot answer for contradicts nothing.
+    (f"Repository metadata: {_DESCRIBED}; the hosted service is separate.", {}),
+    # A source cited for the closed state still confirms from a record that shows it.
+    (f"Repository metadata: archived true, {_DESCRIBED}", {"archived": True}),
+    (f"The repository is archived, {_DESCRIBED}", {"archived": True}),
+])
+def test_a_surviving_description_still_confirms_when_the_record_agrees(tmp_path, shows, overrides):
+    _root, result = _github_product(tmp_path, _repo_record(**overrides), shows=shows, repo_establishes=("source",),
+                                    readme_establishes=("license", "source"))
+    assert result.reconfirmed_by_shows == [("openness", _REPO_URL)]
+    assert result.stamped == ["openness"]
+
+
 def test_a_confirmed_record_does_not_carry_a_drifted_companion(tmp_path):
     """The record confirms only its own position. The README beside it changed and no longer shows
     what it was cited for, so the axis is not dated."""

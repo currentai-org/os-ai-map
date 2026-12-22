@@ -79,7 +79,14 @@ from build.check_freshness import held_axes, parse_date
 from build.check_rubric import license_part, license_segments
 from build.check_verification import PLACEHOLDER_SHOWS
 from build.fetch_source import fetch as _fetch
-from build.source_claims import GITHUB_RECORD_DIMENSION, github_record_facts, github_record_positions, github_repo
+from build.source_claims import (
+    GITHUB_RECORD_DIMENSION,
+    github_record_facts,
+    github_record_positions,
+    github_repo,
+    github_stated_facts,
+    github_states_recorded,
+)
 from build.source_claims import GITHUB_REPO_RE as _GITHUB_REPO_RE
 from build.source_claims import HUB_CLAIMS as _HUB_CLAIMS
 from build.source_claims import canonical_license, openness_claims, source_dimensions
@@ -392,6 +399,10 @@ def _shows_confirms(src: dict, fetched: dict) -> bool:
     whole of it tests the curator's prose rather than the evidence. Measured 2026-09-12
     over the 25 oldest products through `build.fetch_source`: 72 sources drifted, none
     skipped, none carrying a placeholder `shows`, and the whole-sentence path confirmed 4.
+
+    A bare GitHub record has one more condition. Its quoted description can survive while the star
+    count, push date or state beside it goes stale, so a record that contradicts a stated fact is
+    never confirmed by its quotes (`_github_record_contradicts`).
     """
     shows = src.get("shows")
     if not shows or _is_placeholder_shows(shows):
@@ -402,6 +413,8 @@ def _shows_confirms(src: dict, fetched: dict) -> bool:
     body = _normalize_text(body)
     if _normalize_text(str(shows)) in body:
         return True
+    if _github_record_contradicts(str(src.get("url") or ""), fetched, str(shows)):
+        return False
     return _fragments_confirm(str(shows), body)
 
 
@@ -832,6 +845,29 @@ def _github_record_verdict(url: str, fetched: dict, shows: str = "") -> tuple[st
     if not all(_github_fact_holds(payload, name, value) for name, value in facts):
         return ABSTAINS, ""
     return CONFIRMS, ""
+
+
+def _github_record_contradicts(url: str, fetched: dict, shows: str) -> bool:
+    """The bare GitHub record at `url` contradicts something `shows` states outside its quotes, or
+    shows the repository private, disabled, archived or a fork where `shows` does not record that.
+
+    `_github_record_verdict` abstains on a `shows` with a quoted description, and the description
+    alone would then confirm the source and re-date the facts beside it. A field the record omits
+    contradicts nothing."""
+    if github_repo(url) is None:
+        return False
+    body = _read_raw_body(fetched)
+    try:
+        payload = json.loads(body or "")
+    except json.JSONDecodeError:
+        return False
+    if not isinstance(payload, dict):
+        return False
+    recorded = github_states_recorded(shows)
+    if any(payload.get(state) is True and state not in recorded for state in _GITHUB_RECORD_FLAGS):
+        return True
+    return any(name in payload and not _github_fact_holds(payload, name, value)
+               for name, value in github_stated_facts(shows))
 
 
 def _status_ok(fetched: dict) -> bool:

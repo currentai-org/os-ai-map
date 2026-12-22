@@ -740,7 +740,11 @@ when two things hold (`source_claims.github_record_positions`):
   default branch, language, homepage, star or fork count, size or last push. A `shows` with a
   quoted fragment (a description is evidence about the content, which only the `shows` match can
   test), a sentence about what the repository holds or what was left out of it, or a state recorded
-  closed ("archived true", "a fork of") keeps the `shows` match, exactly as before.
+  closed ("archived true", "a fork of") keeps the `shows` match. That match has one limit on a
+  repository record: a surviving quote does not confirm the source when the record contradicts a
+  star count, push date, license id or state written beside it, or shows the repository private,
+  disabled, archived or a fork and the `shows` does not say so
+  (`reverify._github_record_contradicts`). The source goes to the agent leg.
 - **Another digested source with content also establishes `source`.** A second repository record,
   with its host spelled in any case, and a repository's github.com root page show only that a
   repository exists, so neither counts. A README, a file tree or a file in another repository does.
