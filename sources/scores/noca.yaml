@@ -1,0 +1,186 @@
+product: noca
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI; root LICENSE, with agent/ and controllers/ carrying the same text
+    source:
+      value: public
+      detail: GitHub, the Go CLI, the Python agent and the target-side controllers
+    core-gated:
+      value: ungated
+      detail: one Apache-2.0 license covers NVIDIA's code, no enterprise or commercial directory, and NVIDIA presents it as
+        an open-source research framework with nothing sold on top
+    context:
+      sandbox-runtime:
+        value: Apache-2.0
+        detail: NVIDIA OpenShell, which every managed sandbox uses and the CLI downloads; open source under Apache-2.0
+      models:
+        value: none-bundled
+        detail: any OpenAI-compatible endpoint the user configures
+  confidence: high
+  note: NOCA's command-line tool, agent and target-side controllers are published under Apache 2.0 in one public repository,
+    and OpenShell, the NVIDIA sandbox it runs agents in, is Apache 2.0 as well. No model ships with it and NVIDIA sells no
+    edition of it, so users point it at whichever OpenAI-compatible model endpoint they choose.
+  raw: license:Apache-2.0(OSI; root LICENSE, with agent/ and controllers/ carrying the same text);source:public(GitHub, the
+    Go CLI, the Python agent and the target-side controllers);core-gated:ungated(one Apache-2.0 license covers NVIDIA's code,
+    no enterprise or commercial directory, and NVIDIA presents it as an open-source research framework with nothing sold on
+    top);sandbox-runtime:Apache-2.0(NVIDIA OpenShell, which every managed sandbox uses and the CLI downloads; open source
+    under Apache-2.0);models:none-bundled(any OpenAI-compatible endpoint the user configures)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://api.github.com/repos/NVIDIA/NOCA
+    shows: 'Repo record for NVIDIA/NOCA: "fork": false, "archived": false, "spdx_id": "Apache-2.0", "description": "NVIDIA
+      Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target
+      machines."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: c7ac2c8a683a042f1a3033a316580ee0beef61a8149fa1f1a90043498601b3e5
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: a "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved." line,
+      then the stock "Apache License", "Version 2.0, January 2004" text with the appendix filled as "Copyright 2026 NVIDIA
+      Corporation"; no added terms.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 92800f2aa40470444734acc0f9921b96ae6b103bc3975b52f4863660a756dd0f
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/agent/pyproject.toml
+    shows: The agent package "noca-agent" declares license = "Apache-2.0" and depends on "pydantic-ai-slim[openai,mcp]==2.54.0"
+      among open Python libraries; no closed or licensed package.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 762aaee9ae1dd02d2044942b8eb748e86026a7dfd0311010dcd86b1bbf080a7d
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/README.md
+    shows: 'License section: "NVIDIA-authored project code is licensed under the Apache License 2.0"; components table lists
+      the Go CLI, the Python agent "Runs inside an [OpenShell](https://github.com/NVIDIA/OpenShell) sandbox", and the VM services;
+      "No model weights are bundled."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 6393f6ebc0ce247827a05910200bc460aa45672d788ed88c7b2c58572362ab8f
+    establishes:
+    - license
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/NVIDIA/NOCA/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree, "truncated": false: agent/, controllers/, cmd/, internal/ and hosted_docs/ with agent/LICENSE
+      and controllers/LICENSE, and no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: f4e5c22fd83ab32e15e3d5672466e997be6f292b304e00921d93daa5705025aa
+    establishes:
+    - source
+    - core-gated
+  - url: https://arxiv.org/abs/2612.29645
+    shows: 'NVIDIA''s paper abstract: "We present NVIDIA-Labs Open Computer Agent (NOCA), an open-source research framework
+      for studying secure computer use."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 57c7c4165f837f10f0ca5deb81bcd5d4110f344485a6e6271abedbe14912012a
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/hosted_docs/docs/quickstart/requirements.mdx
+    shows: '"OpenShell is used by every managed agent sandbox, including Lite." The gateway "resolves the pinned **v0.1.4**
+      runtime" and "NOCA downloads and checksums the required assets into its versioned cache."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: ce23f8080fabd64d407bb516e5fb60573284a118071be4ab6fa8c00d19bccbb9
+    establishes:
+    - core-gated
+  - url: https://api.github.com/repos/NVIDIA/OpenShell
+    shows: 'Redirects to the record for ai-openshell/openshell: "fork": false, "archived": false, "spdx_id": "Apache-2.0",
+      "description": "OpenShell is the safe, private runtime for autonomous AI agents."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 6a09d8bc8b4a679c321f95c6493fe58a6d41a8e1aadb9c33b6351f52707b5aba
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/NVIDIA/OpenShell/HEAD/LICENSE
+    shows: 'OpenShell LICENSE body: "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved." then the stock
+      "Apache License", "Version 2.0, January 2004" text; no added terms.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: d07c0367e2861e7fe70fa1b679f879f4fa2f9138ade4457d44ecf8b2e135bb45
+    establishes:
+    - core-gated
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 5,699 GitHub stars on NVIDIA/NOCA
+  note: NOCA ships as release archives, an install script and a container image the CLI pulls, none of which gives a monthly
+    download figure, so GitHub stars are the only adoption signal. A star is not a use, and the project is recent, so this reading reflects
+    attention rather than measured deployment.
+  sources:
+  - url: https://api.github.com/repos/NVIDIA/NOCA
+    shows: '"stargazers_count": 5699 for NVIDIA/NOCA.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: c7ac2c8a683a042f1a3033a316580ee0beef61a8149fa1f1a90043498601b3e5
+  - url: https://api.github.com/repos/NVIDIA/NOCA/releases
+    shows: 'One release, "tag_name": "v0.0.1", "published_at": "2026-12-16T19:56:04Z", whose assets are CLI archives, controller
+      archives per platform and an install.sh script; no package registry is named.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 9350f48de8298e4b79544ac2ea759e7a07630b019626c3a4e2a8d71226a35fe7
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against openmausbot; NVIDIA's own OSWorld results cited as context
+  value: 'Computer-use agent with its own loop: a planner turns a request into a typed plan, executors act through computer,
+    browser and terminal tools on a separate target machine, and an assessor checks the result against the request; model-agnostic
+    over OpenAI-compatible endpoints, with separate planning and execution models; MCP tools; configurable tool approvals
+    and input requests; Codex and Lite modes; targets on Linux, Windows and macOS. NVIDIA reports 90.8% mean partial credit
+    on OSWorld 1.0 and 83.0% mean partial score on OSWorld 2.1.'
+  relative_to: openmausbot
+  relation: one_above
+  confidence: medium
+  note: NOCA runs its own planning, acting and checking loop across a desktop, browser and shell, and NVIDIA's paper reports
+    strong results on desktop-task benchmarks with a frontier model. That puts it a step above OpenMausBot, which gives each
+    bot a computer but leaves the decisions to the Claude Code, Codex or Grok Build agent it runs.
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://raw.githubusercontent.com/milind-soni/OpenMausBot/main/README.md
+      shows: 'The peer''s README: "Bots run on the `claude` and `codex` CLIs installed on your own machine", and "Each bot
+        can use a cloud Linux desktop, an isolated Local VM"; it cites no benchmark.'
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: de70c39df12787099a2fdf2ff6581bb50e3df17f74d65b282a593326c81b6300
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/README.md
+    shows: '"a planner proposes steps, executors act through computer, browser or terminal tools, and an assessor evaluates
+      results against task requirements"; "planning and execution roles can use different OpenAI-compatible endpoints"; "connect
+      tools from [MCP servers]".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 6393f6ebc0ce247827a05910200bc460aa45672d788ed88c7b2c58572362ab8f
+  - url: https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/agent/docs/architecture.md
+    shows: 'Roles table: the Planner "Turns the request into a typed plan. It proposes; the orchestrator validates and activates.";
+      Executors "Run one plan step each with a model and a set of tools"; the Assessor "Judges whether every requirement in
+      the request is supported by evidence."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 0facf35f4e9fa006bf9a98d0cb4d6a88f2508a5f1fe455b729bf4b3cac1b04e2
+  - url: https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/hosted_docs/docs/overview.mdx
+    shows: 'Three modes: Native, where "The NOCA agent plans and executes an autonomous task using configured model routes",
+      Codex and Lite; controllers for Computer, Browser and Terminal on the target.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: fa6950d1ffdee0f7642ab7f3b4798a5bea5d0acc7b759386692c362fb11dbecd
+  - url: https://arxiv.org/abs/2612.29645
+    shows: 'Abstract: "NOCA reaches 90.8% mean partial credit on the updated 360-task OSWorld 1.0 suite. On OSWorld 2.1 it
+      ranks first by mean partial score (83.0%) among the leaderboard entries we reviewed".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 57c7c4165f837f10f0ca5deb81bcd5d4110f344485a6e6271abedbe14912012a

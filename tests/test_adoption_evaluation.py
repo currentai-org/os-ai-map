@@ -651,11 +651,13 @@ def test_load_inputs_reads_the_declaration_off_the_registry():
     # by default, so the npm count is mostly OpenClaw's. PyPI stays the route.
     assert inputs.non_primary_artifacts["cua-driver"] == {("npm", "@trycua/cua-driver")}
     assert inputs.declared_artifacts["cua-driver"] == {"github", "pypi"}
+    # minicpm-ocr: its companion Jev scores OCR output, other publishers' included, and does no OCR.
+    assert inputs.non_primary_artifacts["minicpm-ocr"] == {("huggingface_model", "openbmb/MiniCPM-OCR-Jev")}
     # Nothing else declares one, so nothing else can have moved.
     assert set(inputs.non_primary_artifacts) == {
         "hexabot", "yomo", "afrobench", "qdrant", "milvus", "langtrace", "carla", *speech_packages,
         "zkml", *vision_packages, *traction_repos, *rulings_r, "pi-coding-agent", "kimi-code-cli", "skyrl", "muse-glimmer",
-        "muse-spark", "tinfoil", "areal", "openmausbot", "cua-driver",
+        "muse-spark", "tinfoil", "areal", "openmausbot", "cua-driver", "minicpm-ocr",
     }
 
 

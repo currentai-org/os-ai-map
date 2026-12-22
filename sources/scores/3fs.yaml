@@ -1,0 +1,122 @@
+product: 3fs
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI
+    source:
+      value: public
+    core-gated:
+      value: ungated
+      detail: README and tree name no paid edition, hosted tier, license key or enterprise directory
+  confidence: high
+  note: 3FS is released under the MIT license, and its storage, metadata and cluster-management services, clients and tools
+    all build from the public repository. The repository names no paid edition, hosted tier or license key, so nothing is
+    held back from the open code.
+  raw: license:MIT(OSI);source:public;core-gated:ungated(README and tree name no paid edition, hosted tier, license key or
+    enterprise directory)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://raw.githubusercontent.com/deepseek-ai/3FS/vnext/LICENSE
+    shows: 'LICENSE body, read in full: stock "MIT License" text with "Copyright (c) 2025-2026 DeepSeek" and "Permission is
+      hereby granted, free of charge, to any person obtaining a copy", no added terms.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: f82a1ba6f991178e42167e7ce1d251f64adeaa084e8f5a4a5ec35fd2a1dbc774
+    establishes:
+    - license
+  - url: https://api.github.com/repos/deepseek-ai/3FS
+    shows: 'Repo record for deepseek-ai/3FS: "fork": false, "archived": false, "default_branch": "vnext", "spdx_id": "MIT",
+      "pushed_at": "2026-12-21T10:01:44Z".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 3c20e43c3b546f61777fad833564afb074473eb1d2d5ca65f73cbf58af73b01f
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/deepseek-ai/3FS/vnext/README.md
+    shows: 'README builds every service from the repository ("C++ component binaries are built under `build/bin/` (`storage_main`,
+      `meta_main`, `mgmtd_main`") and closes "3FS is released under the [MIT License](LICENSE)." Searched the body for enterprise,
+      commercial, paid, license key, pricing and hosted: none.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e94f40bc50d2119c0e9d2e193b5ff309e3de5ebdbec1800c38a7a1c697d70620
+    establishes:
+    - license
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/deepseek-ai/3FS/git/trees/vnext?recursive=1
+    shows: 'Recursive tree of vnext, "truncated": false, 3,127 entries: src/, hf3fs_fuse/, hf3fs_utils/, deploy/, docker/,
+      configs/, licenses/ (third-party texts) and tests/, with no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 8f71ba2398fc8533aa3e746a2bd4a2166c1f70af05fa76f601149967dfb819d9
+    establishes:
+    - core-gated
+adoption:
+  level: 3
+  reach: '>10K stars'
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 11,495 GitHub stargazers on deepseek-ai/3FS, the product's only declared artifact
+  note: 3FS is built from source and deployed as a cluster of services rather than installed from a package registry, so GitHub
+    stars are the only adoption signal available. A Python binding with a similar name on PyPI carries no link to this repository
+    and is not counted.
+  sources:
+  - url: https://api.github.com/repos/deepseek-ai/3FS
+    shows: 'Repo metadata for deepseek-ai/3FS: "stargazers_count": 11495, "forks_count": 1261, "created_at": "2025-02-27T13:36:53Z".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 3c20e43c3b546f61777fad833564afb074473eb1d2d5ca65f73cbf58af73b01f
+  - url: https://raw.githubusercontent.com/deepseek-ai/3FS/vnext/README.md
+    shows: The README installs by building from source ("After cloning the repository, check out the submodules:" then cmake)
+      and names no pip, npm or package-registry install.
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e94f40bc50d2119c0e9d2e193b5ff309e3de5ebdbec1800c38a7a1c697d70620
+  - url: https://pypi.org/pypi/hf3fs-py-usrbio/json
+    shows: 'PyPI record for hf3fs-py-usrbio: "summary":"Python binding for hf3fs client library", "author":null, "home_page":null,
+      "project_urls":null.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 36dfafca705e84e4f69009aa9e5a784cb5ea8e4a4dc788e805b847ca4fd630f6
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: 'category feature matrix: complete storage system, distributed or cluster-capable'
+  value: 'Disaggregated file system over SSDs and RDMA: stateless metadata services on FoundationDB, CRAQ chain replication
+    and erasure coding, FUSE, USRBIO and native file and blob clients, and a KVCache client that reads the chunk store directly.
+    Complete distributed storage system rather than an index.'
+  relative_to: juicefs
+  relation: at
+  confidence: medium
+  note: 3FS is a complete distributed file system with its own metadata, storage and cluster-management services, chain replication,
+    erasure coding and a dedicated KVCache client, which puts it level with JuiceFS. Like JuiceFS it stores and serves files
+    rather than indexing or ranking them, so it stops short of Vespa, which also runs models inside its query path.
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://raw.githubusercontent.com/juicedata/juicefs/main/README.md
+      shows: The peer's README describes a "high-performance [POSIX](https://en.wikipedia.org/wiki/POSIX) file system" whose
+        metadata "can be persisted in various compatible database engines such as Redis, MySQL, and TiKV", an S3 Gateway that
+        "provides an S3-compatible interface", and a CSI driver "provided for easily using JuiceFS in Kubernetes".
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: 5ac1798ea2fce2df8a095fb8201fc7cdde263a8df24d3f7c8dee70b66af533e0
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://raw.githubusercontent.com/deepseek-ai/3FS/vnext/README.md
+    shows: '"Combines the throughput of thousands of SSDs and the network bandwidth of hundreds of storage nodes"; "Implements
+      Chain Replication with Apportioned Queries (CRAQ) for strong consistency"; "Develops stateless metadata services backed
+      by a transactional key-value store (e.g., FoundationDB)"; "Provides FUSE and USRBIO (user-space ring-based I/O) interfaces,
+      as well as native filesystem and blob clients".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e94f40bc50d2119c0e9d2e193b5ff309e3de5ebdbec1800c38a7a1c697d70620
+  - url: https://raw.githubusercontent.com/deepseek-ai/3FS/vnext/README.md
+    shows: This "`vnext` branch adds **erasure coding (EC)** support and a dedicated **[KVCache client](src/client/kvcache/lib/README.md)**";
+      in production "a dedicated 300-node 3FS instance stores ~100 PiB of KVCache".
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e94f40bc50d2119c0e9d2e193b5ff309e3de5ebdbec1800c38a7a1c697d70620

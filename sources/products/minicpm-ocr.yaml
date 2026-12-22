@@ -1,0 +1,15 @@
+name: minicpm-ocr
+display_name: MiniCPM-OCR
+type: model
+description: MiniCPM-OCR is a family of small vision-language models from OpenBMB for document parsing, trained for OCR
+  from MiniCPM-V. The main model reads text, tables, formulas, charts and seals into Markdown or JSON, and returns the fields
+  a caller names as JSON. A companion model, Jev, scores each recognized region so unreliable output can be sent for review.
+github:
+- url: https://github.com/OpenBMB/MiniCPM-OCR
+huggingface_model:
+- url: https://huggingface.co/openbmb/MiniCPM-OCR-1.0
+- url: https://huggingface.co/openbmb/MiniCPM-OCR-Jev
+  not_primary_channel: A companion model that scores OCR results, including other publishers' models' output. It does no
+    OCR itself, so its downloads are not use of the OCR model.
+comments: A separate product from minicpm-v, though it is trained from MiniCPM-V 4.6. The pip package minicpm-ocr is the
+  SDK that sends page regions to a separately served model, so it is not declared as a distribution channel.
