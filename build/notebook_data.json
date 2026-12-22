@@ -173767,14 +173767,14 @@
           "openness": {
             "score": 5,
             "class": "open_source",
-            "components": "license:Apache-2.0(OSI);source:public(the platform backend and its portal);self-host:yes(run the backend and frontend yourself);service:optional(the vendor also runs a hosted tier);core-gated:ungated(nothing withheld from the published tree)",
+            "components": "license:Apache-2.0(OSI);source:public(the platform backend and its portal);self-host:yes(run the backend and frontend yourself);service:optional(the README names a hosted tier);core-gated:ungated(nothing withheld from the published tree)",
             "confidence": "high",
             "note": "Apache-2.0 covers the whole platform, including the multi-tenant OAuth and secrets machinery that is the product's central feature, which sets it apart from the closed connector platforms it competes with. The README documents a separate hosted offering without holding back any part of the published platform, so the core is ungated.",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/aipotheosis-labs/aci/main/LICENSE",
                 "shows": "The LICENSE body: the verbatim Apache License 2.0 text.",
-                "accessed": "2026-10-20",
+                "accessed": "2026-12-22",
                 "http_status": 200,
                 "content_sha256": "62668700014f302a0a3b4e5f59cfa7f19fc2c0adcbb373ce7d9f58a2bb268298",
                 "establishes": [
@@ -173783,10 +173783,10 @@
               },
               {
                 "url": "https://api.github.com/repos/aipotheosis-labs/aci",
-                "shows": "Repository metadata: spdx_id Apache-2.0, 4,891 stars, not archived, not a fork, last pushed 2026-05-28, described as \"the open source tool-calling platform that hooks up 600+ tools into any agentic IDE or custom AI agent\".",
-                "accessed": "2026-10-20",
+                "shows": "Repository metadata: spdx_id Apache-2.0, archived true, not a fork, described as \"the open source tool-calling platform that hooks up 600+ tools into any agentic IDE or custom AI agent\".",
+                "accessed": "2026-12-22",
                 "http_status": 200,
-                "content_sha256": "3bcd6510e30e2372721a51b76c37cdb787a559a96aa8c5be54a0b6670c3ac964",
+                "content_sha256": "ee8c51b7f06f758866131fb25e9c225fee6d7bc4978259ff13d120ac875742ef",
                 "establishes": [
                   "source"
                 ]
@@ -173794,9 +173794,9 @@
               {
                 "url": "https://raw.githubusercontent.com/aipotheosis-labs/aci/main/README.md",
                 "shows": "The README names the hosted offering separately - \"Managed Service: aci.dev\" - while publishing the platform itself: \"To run the full ACI.dev platform (backend server and frontend portal) locally, follow the individual README files for each component: Backend: backend/README.md Frontend: frontend/README.md\". That multi-tenant OAuth machinery is part of the published platform, which is what makes this `ungated` under the acceptance standard rather than a claim from path absence.",
-                "accessed": "2026-10-20",
+                "accessed": "2026-12-22",
                 "http_status": 200,
-                "content_sha256": "335ac01919926bcee1be823fc0378ad4f56a927a72804ef92ade31cb7c167354",
+                "content_sha256": "457ff23b04c1e0fb3200689235d1e1f8465348e92e646e919ffba6abfa04d79e",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -173851,7 +173851,7 @@
                 "parts": [
                   {
                     "value": "optional",
-                    "detail": "the vendor also runs a hosted tier"
+                    "detail": "the README names a hosted tier"
                   }
                 ]
               }
@@ -173915,11 +173915,11 @@
               {
                 "axis": "openness",
                 "since": "2026-12-21",
-                "reason": "The aipotheosis-labs/aci repository was archived after a push on 2026-12-01 (GitHub API, 2026-12-21), and aci.dev now presents ACI.dev as an applied AI lab selling fixed-scope outcome automation to professional and financial services firms, with no mention of the tool-calling platform. Under R-2026-12-13-h archived code counts only with credible evidence that it still implements the current product, and no current product of that kind could be found. The recorded 5/open_source stands as confirmed on 2026-10-20 while an update-product pass decides whether the platform has been discontinued, which would retire the row rather than re-score it."
+                "reason": "The aipotheosis-labs/aci repository was archived after a push on 2026-12-01 (GitHub API, 2026-12-21), and aci.dev now presents ACI.dev as an applied AI lab selling fixed-scope outcome automation to professional and financial services firms, with no mention of the tool-calling platform. Under R-2026-12-13-h archived code counts only with credible evidence that it still implements the current product, and no current product of that kind could be found. The recorded 5/open_source stands as confirmed on 2026-10-20. Read again on 2026-12-22: platform.aci.dev and api.aci.dev do not resolve in DNS, while the documentation still presents the platform as available and no page found says the service has ended. That is not enough to record an ending (R-2026-11-08-k, R-2026-12-14-a). Settled by a vendor statement that the platform has ended, or by a hosted product shown to run this code."
               }
             ]
           },
-          "version_note": "The repository was last pushed 2026-05-28 while the hosted platform and docs are current, so repository activity understates it. Scope worth noting: the unified MCP server lives in a separate repository, `aipotheosis-labs/aci-mcp`, and this record scores the platform this repository holds."
+          "version_note": "The repository is archived, and the vendor's website now sells custom automation projects instead of this platform. The hosted dashboard at platform.aci.dev no longer resolves, though the documentation is still online and we found no announcement that the service has ended. The unified MCP server lives in a separate repository, `aipotheosis-labs/aci-mcp`, and this record scores the platform this repository holds."
         },
         {
           "slug": "zapier-mcp",
@@ -243807,15 +243807,15 @@
           "openness": {
             "score": 4,
             "class": "open_core",
-            "components": "license:BSD-3-Clause(OSI);enterprise-dir:Weaviate-License;source:public;core-gated:gated(Shard Self-Recovery, Namespaces and Deduplicated backups ship in the wl directory under the separate Weaviate License and need a license key to run)",
+            "components": "license:BSD-3-Clause(OSI);enterprise-dir:Weaviate-License;source:public;core-gated:gated(Shard Self-Recovery, Deduplicated backups, API key expiration and Namespaces ship in the wl directory under the separate Weaviate License and need a license key to run)",
             "confidence": "high",
-            "note": "Weaviate's LICENSE splits the repository in two: code outside the wl directory is BSD-3-Clause, while code inside it is an Enterprise Edition available only under a separate commercial license and switched on by a license key. That functionality sits inside the published tree but outside the open terms, the same shape as Meilisearch's Enterprise Edition, rather than a hosted service sold beside a complete core.",
-            "last_verified": "2026-10-07",
+            "note": "Weaviate's LICENSE splits the repository in two: code outside the wl directory is BSD-3-Clause, while code inside it makes up the paid Enterprise and Platform Editions, available only under a separate commercial license and switched on by a license key. That functionality sits inside the published tree but outside the open terms, the same shape as Meilisearch's Enterprise Edition, rather than a hosted service sold beside a complete core.",
+            "last_verified": "2026-12-22",
             "sources": [
               {
                 "url": "https://github.com/weaviate/weaviate/blob/main/LICENSE",
                 "shows": "LICENSE: outside the \"wl\" directory source code \"is licensed under the BSD-3-Clause License, as defined in LICENSE-BSD\"; within it, code \"is only available under a separate enterprise license\" and \"features are enabled via license key\".",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-22",
                 "http_status": 200,
                 "content_sha256": "bdfa69974cf4f303f93b55395e1cc555311d9a50bfd749e79bba1c304d0c3601",
                 "establishes": [
@@ -243824,10 +243824,10 @@
               },
               {
                 "url": "https://api.github.com/repos/weaviate/weaviate",
-                "shows": "Repo metadata - license spdx_id BSD-3-Clause, private false, archived false, default branch main - for weaviate/weaviate.",
-                "accessed": "2026-09-02",
+                "shows": "Repo metadata - private false, archived false, fork false, default branch main - for weaviate/weaviate.",
+                "accessed": "2026-12-22",
                 "http_status": 200,
-                "content_sha256": "1078c5859576d2966b43561611d5f4248e7e483e8cc929f39157bd86341cea86",
+                "content_sha256": "2645b9afbcaeba4cea084e1f5c51167658d8bcd445436c3b05ce05d574f5e5ab",
                 "establishes": [
                   "source"
                 ]
@@ -243835,7 +243835,7 @@
               {
                 "url": "https://github.com/weaviate/weaviate/blob/main/README.md",
                 "shows": "README License section: \"Files in our wl/ folder are only available under a commercial license with a license key issued by us\" and \"Enterprise features require a license key.\"",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-22",
                 "http_status": 200,
                 "content_sha256": "8dc0086a08ce896fca55ed99881694a5baae63a4e671489cb98c3e6a07da096a",
                 "establishes": [
@@ -243845,10 +243845,10 @@
               },
               {
                 "url": "https://docs.weaviate.io/deploy/enterprise",
-                "shows": "Enterprise Edition page: code in the wl/ directory \"is licensed under the Weaviate License\"; the features table lists Shard Self-Recovery, Namespaces and Deduplicated backups, with a \"Without a license key\" column saying what each refuses.",
-                "accessed": "2026-10-07",
+                "shows": "Enterprise Edition page: code in the wl/ directory \"is licensed under the Weaviate License\". The features table lists Shard Self-Recovery, Deduplicated backups and API key expiration under the Enterprise Edition and Namespaces under the Platform Edition, with a \"Without a license key\" column saying what each refuses.",
+                "accessed": "2026-12-22",
                 "http_status": 200,
-                "content_sha256": "9a0bfaa2773b19e4bce7afd1a46a03a507ee2ae4494a407ab6f9dfa63c28e4f3",
+                "content_sha256": "23a01ac5a711c6b585d4f1932f8f2aeda797ecb6ea11ced681ce59a9faf6fa42",
                 "establishes": [
                   "core-gated"
                 ]
@@ -243881,7 +243881,7 @@
                 "parts": [
                   {
                     "value": "gated",
-                    "detail": "Shard Self-Recovery, Namespaces and Deduplicated backups ship in the wl directory under the separate Weaviate License and need a license key to run"
+                    "detail": "Shard Self-Recovery, Deduplicated backups, API key expiration and Namespaces ship in the wl directory under the separate Weaviate License and need a license key to run"
                   }
                 ]
               },
@@ -243959,7 +243959,7 @@
           "freshness": {
             "date": "2026-10-07",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-20"
+            "latest_axis_confirmation": "2026-12-22"
           },
           "version_note": "No PyPI artifact is declared on purpose. weaviate-client (80M downloads a month, published from weaviate/weaviate-python-client) is the Python client for a self-hosted or hosted Weaviate instance, not the server; installing it gives you a way to reach a Weaviate, not a Weaviate. Declaring it would make the client's count the product's adoption on the next warehouse refresh, so the package is recorded in the resolution ledger instead and adoption reads from stars."
         },
