@@ -1,9 +1,16 @@
 name: llama-guard
 display_name: Llama Guard
 type: model
-description: Meta's input and output safety classifier built on Llama 3.1 8B. It labels both prompts and responses
-  across fourteen hazard categories aligned to the MLCommons taxonomy - violent crime, child exploitation,
-  hate, self-harm, code-interpreter abuse and others - in eight languages.
+description: Meta's safety classifier for the prompts sent to a language model and the answers it gives. The
+  current Llama Guard 4 is a 12-billion-parameter model pruned from Llama 4 Scout that reads text and several
+  images together, and labels unsafe content across fourteen hazard categories aligned to the MLCommons taxonomy,
+  from violent crime and child exploitation to code-interpreter abuse.
 huggingface_model:
+- url: https://huggingface.co/meta-llama/Llama-Guard-4-12B
 - url: https://huggingface.co/meta-llama/Llama-Guard-3-8B
-comments: The weights download only after Meta approves an access request.
+- url: https://huggingface.co/meta-llama/Llama-Guard-3-1B
+- url: https://huggingface.co/meta-llama/Llama-Guard-3-11B-Vision
+- url: https://huggingface.co/meta-llama/Meta-Llama-Guard-2-8B
+- url: https://huggingface.co/meta-llama/LlamaGuard-7b
+comments: The weights download only after Meta approves an access request. The INT8 and INT4 repositories
+  are quantizations of declared checkpoints and are not declared, and Prompt Guard is a separate product.
