@@ -1,0 +1,139 @@
+product: loyal-6gb
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: one ternary GGUF, loyal-6gb.gguf, on HF LoyalAI/loyal-6gb, ungated; it loads in a llama.cpp build patched
+        with the files in the repository's runtime folder
+    post-training-data:
+      value: closed
+      detail: the model card and the release page name no training data and link no dataset
+    code:
+      value: partial
+      detail: a llama.cpp commit pin and patch for loading the rotated ternary weights, which is inference code; no training
+        or quantization pipeline is published
+    license:
+    - name: Apache-2.0
+      detail: OSI; a LICENSE file in the repository and the card metadata
+    context:
+      base:
+        value: Qwen3.8-27B
+        detail: built on Qwen/Qwen3.8-27B, which Qwen releases under Apache-2.0, so no restriction travels from the base
+  governing_release: loyal-6gb
+  confidence: high
+  note: Loyal 6GB ships under Apache-2.0, an open-source license, as an ungated download that runs on a patched build of
+    llama.cpp. Loyal AI publishes the patch needed to run it, but not how it trained or compressed the model or the data
+    it used, so it cannot be rebuilt from public parts.
+  raw: weights:open(one ternary GGUF, loyal-6gb.gguf, on HF LoyalAI/loyal-6gb, ungated; it loads in a llama.cpp build patched
+    with the files in the repository's runtime folder);base:Qwen3.8-27B(built on Qwen/Qwen3.8-27B, which Qwen releases under
+    Apache-2.0, so no restriction travels from the base);post-training-data:closed(the model card and the release page name
+    no training data and link no dataset);code:partial(a llama.cpp commit pin and patch for loading the rotated ternary
+    weights, which is inference code; no training or quantization pipeline is published);license:Apache-2.0(OSI; a LICENSE
+    file in the repository and the card metadata)
+  last_verified: '2026-12-22'
+  sources:
+  - url: https://huggingface.co/api/models/LoyalAI/loyal-6gb?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=downloads&expand[]=downloadsAllTime&expand[]=siblings&expand[]=cardData&expand[]=baseModels&expand[]=createdAt
+    shows: 'Hub record for LoyalAI/loyal-6gb: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0"
+      and "base_model":"Qwen/Qwen3.8-27B"; files LICENSE, README.md, SHA256SUMS, loyal-6gb.gguf, runtime/llama-cpp-base-commit.txt
+      and runtime/llama-cpp-explicit-post.patch.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: b936b56a41424247782c5b50c131b5301114f876425cc84da10fbe10e09e7c84
+    establishes:
+    - weights
+    - license
+    - code
+  - url: https://huggingface.co/LoyalAI/loyal-6gb/raw/main/LICENSE
+    shows: 'The repository''s LICENSE file is the Apache License text: "Apache License", "Version 2.0, January 2004".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a
+    establishes:
+    - license
+  - url: https://huggingface.co/LoyalAI/loyal-6gb/raw/main/README.md
+    shows: 'Model card: "The file stores its ternary weights in a rotated basis, so it needs a llama.cpp build that applies
+      the matching transform at load time. Build llama.cpp at the commit in `runtime/llama-cpp-base-commit.txt` with the
+      patch in `runtime/llama-cpp-explicit-post.patch`"; "Loyal 6GB is licensed under the [Apache License 2.0]". It names
+      no training data and links no training code.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 67c1f359a2fb0b1c1a87312e0585cbcea08b06fc86869d7c9aa194f0a4fae747
+    establishes:
+    - weights
+    - license
+    - post-training-data
+    - code
+  - url: https://loyal.ai/6gb
+    shows: 'Release page, "The Loyal AI team", 6 December 2026: "We built it for the work an assistant does: following your
+      instructions, calling the right tools and seeing a job through." and "This is the first checkpoint of Loyal 6GB. We
+      are still training it." It describes no training data or method.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: b07c5fdae4c55893425edf58cd50cd77d1562ecea2a37da2d06b504ee8df0ef1
+    establishes:
+    - post-training-data
+    - code
+  - url: https://huggingface.co/api/models/Qwen/Qwen3.8-27B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=cardData&expand[]=createdAt
+    shows: 'Hub record for the base, Qwen/Qwen3.8-27B: "gated":false, cardData "license":"apache-2.0", with a LICENSE file
+      among the siblings.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: e155749b904c2072f1beea543a40406ccad8ea17e9578131f12e4dbbcc2fa54f
+    establishes:
+    - license
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 340,642 Hugging Face downloads of LoyalAI/loyal-6gb in the trailing 30 days, which on 2026-12-22 cover
+    only the six days since the repository was created on 2026-12-16
+  note: Adoption is measured as Hugging Face downloads of the one Loyal 6GB checkpoint. The model was released less than
+    a month before this reading, so the figure covers its first days rather than a full month of use.
+  sources:
+  - url: https://huggingface.co/api/models/LoyalAI/loyal-6gb?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=downloads&expand[]=downloadsAllTime&expand[]=siblings&expand[]=cardData&expand[]=baseModels&expand[]=createdAt
+    shows: 'Hub record for LoyalAI/loyal-6gb: "downloads":340642, "downloadsAllTime":340642, "createdAt":"2026-12-16T02:51:33.000Z".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: b936b56a41424247782c5b50c131b5301114f876425cc84da10fbe10e09e7c84
+capability:
+  score: 3
+  basis: benchmark
+  basis_detail: vendor-reported IFEval, IFBench, tau2-bench, tau3-bench and BFCL v3 and v4 results from the Loyal 6GB model
+    card and release page; Loyal 6GB has no Artificial Analysis Intelligence Index entry
+  value: Loyal 6GB scores 91.8 on IFEval, 75.9 on IFBench, 82.4 on tau2-bench, 84.2 on tau3-bench, 76.2 on BFCL v3 and 75.0
+    on BFCL v4, against 91.3, 71.0, 80.6, 72.8, 71.2 and 70.8 for the full-precision Qwen 3.8 27B in the same table, figures
+    the card takes from PrismML's whitepaper. Qwen's own card gives Qwen3.8-27B 79.5 on IFBench, with results on coding,
+    reasoning and vision benchmarks that Loyal does not report for its model.
+  relative_to: qwen-instruct
+  relation: one_below
+  confidence: low
+  note: Loyal 6GB is Qwen's dense 27B chat model compressed to about a ninth of its size, and on the instruction-following
+    and tool-calling tests Loyal publishes it scores close to the full model. Those are the only results it reports, all
+    from the vendor, and Qwen's own card puts the full 27B model ahead on instruction following, so it is placed a step
+    below the Qwen 3.8 family rather than level with it.
+  comparison:
+    last_attested: '2026-12-22'
+    sources:
+    - url: https://huggingface.co/Qwen/Qwen3.8-27B/raw/main/README.md
+      shows: 'Qwen3.8-27B card results table: Terminal Bench 2.1 (Terminus) 73.0, SWE-bench Pro 61.7, IFBench 79.5, GPQA
+        Diamond 89.2, HLE 30.8, LiveCodeBench v6 90.3, OSWorld-Verified 84.3.'
+      accessed: '2026-12-22'
+      http_status: 200
+      content_sha256: 7c24f46af1e0024e6ce9b799df6f4865f9200acf3b6f92b6530c37248cc9e821
+  last_verified: '2026-12-22'
+  sources:
+  - url: https://huggingface.co/LoyalAI/loyal-6gb/raw/main/README.md
+    shows: 'Benchmarks table, "Qwen 3.8 27B | Bonsai 2.5 27B | Loyal 6GB": IFEval 91.3, 90.8, 91.8; IFBench 71.0, 71.0, 75.9;
+      τ²-bench 80.6, 82.0, 82.4; BFCL v3 71.2, 72.6, 76.2; BFCL v4 70.8, 67.2, 75.0; τ³-bench 72.8, 73.9, 84.2.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 67c1f359a2fb0b1c1a87312e0585cbcea08b06fc86869d7c9aa194f0a4fae747
+  - url: https://loyal.ai/6gb
+    shows: 'Release page: "Bonsai 2.5 and Qwen 3.8 27B scores as reported in PrismML’s whitepaper"; "We rescored the original
+      τ² conversations using the updated list of required actions and responses. For τ³, we ran the updated tasks."'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: b07c5fdae4c55893425edf58cd50cd77d1562ecea2a37da2d06b504ee8df0ef1
