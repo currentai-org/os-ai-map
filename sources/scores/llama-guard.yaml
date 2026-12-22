@@ -2,88 +2,89 @@ product: llama-guard
 openness:
   score: 3
   class: open_weights
+  governing_release: llama-guard-4
   components:
     weights:
       value: open
-      detail: Llama-Guard-3-8B safetensors on HF
+      detail: Llama-Guard-4-12B safetensors on HF, after an access request
     data:
       value: not-released
     code:
       value: inference recipe public
     license:
-    - name: Llama-3.1-Community
+    - name: Llama-4-Community
       detail: NOT OSI, >700M-MAU restriction
   confidence: medium
-  note: Meta publishes the classifier's weights under the Llama 3.1 Community License, which carries use
-    restrictions and is not OSI-approved. The training data is described on the model card but not released,
-    and only the inference recipes are public.
-  raw: weights:open(Llama-Guard-3-8B safetensors on HF);data:not-released;code:inference recipe public;license:Llama-3.1-Community(NOT
-    OSI, >700M-MAU restriction)
-  last_verified: '2026-12-12'
+  note: Meta publishes the current Llama Guard 4 weights under the Llama 4 Community License, which carries
+    use restrictions and is not OSI-approved. The training data is described on the model card but not released,
+    and only inference code is public.
+  raw: weights:open(Llama-Guard-4-12B safetensors on HF, after an access request);data:not-released;code:inference
+    recipe public;license:Llama-4-Community(NOT OSI, >700M-MAU restriction)
+  last_verified: '2026-12-22'
   sources:
-  - url: https://huggingface.co/meta-llama/Llama-Guard-3-8B
-    shows: The model card's Training Data section describes the data only in prose ("In order to scale training
-      data for new categories and new capabilities such as multilingual and tool use") and links no dataset,
-      and it points to "Llama Recipes" for configuration; the embedded license requires licensees above
-      "700 million monthly active users in the preceding calendar month, you must request a license from
-      Meta".
-    accessed: '2026-12-12'
+  - url: https://huggingface.co/meta-llama/Llama-Guard-4-12B
+    shows: The model card describes the training data only in prose, "a blend of data from the Llama Guard
+      3-8B and Llama Guard 3-11B-vision models" plus multi-image and multilingual data, and links no dataset.
+      Its code is a Transformers inference snippet. The embedded license requires licensees with "greater
+      than 700 million monthly active users in the preceding calendar month" to "request a license from Meta".
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: c681d5654906e01be2310bbc9a58da226116ea6024de0377c63bc11052712877
+    content_sha256: 756ce4af75cc11c85f8b6355f8db975d3bf54ca37b7ddd877558b303263d84c0
     establishes:
     - weights
     - data
     - code
     - license
-  - url: https://huggingface.co/api/models/meta-llama/Llama-Guard-3-8B
-    shows: The Hugging Face API record for the 8B model carries the tag "license:llama3.1", is gated for
-      manual approval, and lists the weights as "model-00001-of-00004.safetensors" through "model-00004-of-00004.safetensors";
-      its cardData declares no datasets.
-    accessed: '2026-12-12'
+  - url: https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B
+    shows: The Hugging Face API record tags the repo "license:other" with license_name llama4, embeds the
+      "LLAMA 4 COMMUNITY LICENSE AGREEMENT" as its gated prompt, sets gated to manual, and lists "model-00001-of-00005.safetensors"
+      through "model-00005-of-00005.safetensors"; its cardData declares no datasets.
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: 812778b011a0dd957af3c93160c48ee78b075a7109ddac5d5f758c1ffc7beabd
+    content_sha256: cb3b348797ee9c813e95a2f975b842e6b04007c7d33d95e19a2c652fb614460a
     establishes:
     - weights
     - data
     - license
 adoption:
-  level: 2
-  reach: 10K-100K
+  level: 3
+  reach: 100K-1M
   signal_type: usage_volume
   confidence: high
-  note: Adoption is measured by Hugging Face downloads for the one artifact Meta has declared, meta-llama/Llama-Guard-3-8B.
-    No other channel is declared for the model, so this single download count is the only visible measure
-    of its use.
-  last_verified: '2026-12-20'
-  derived_from:
-    observation_snapshot_id: fd8dce4e5decf22575b8042569be8d05f9afd8660cc4ef02e19fc71b6b755f86
-    source_run_id: 33d285f3-e590-45a2-b6af-2ec370572bea
-    route_id: huggingface_model.downloads_30d
-    measured_level: 2
-    measurement_as_of: '2026-12-20'
-    raw_value: 62986
+  banded_quantity: 743,006 Hugging Face downloads in the trailing 30 days, summed across Meta's six Llama
+    Guard checkpoints; quantized builds and Prompt Guard are excluded
+  note: Adoption is measured as Hugging Face downloads of Meta's six Llama Guard checkpoints, from the first
+    release to Llama Guard 4. The current release and the small Llama Guard 3 model account for most of them.
+    Meta's own quantized builds are not counted, and Prompt Guard is scored as a separate product.
   sources:
-  - url: https://huggingface.co/api/models/meta-llama/Llama-Guard-3-8B
-    shows: 43,382 downloads in the trailing 30 days for meta-llama/Llama-Guard-3-8B
-    accessed: '2026-10-07'
+  - url: https://huggingface.co/api/models?author=meta-llama&search=Llama-Guard&limit=100
+    shows: 'Trailing-30-day downloads in Meta''s listing: Llama-Guard-4-12B 404,602, Llama-Guard-3-1B 283,089,
+      Llama-Guard-3-8B 49,360, LlamaGuard-7b 2,619, Meta-Llama-Guard-2-8B 2,052, Llama-Guard-3-11B-Vision
+      1,284. Not counted: the INT8 and INT4 builds and the three Prompt Guard repositories.'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: d030b04767cc304a8989b69b0215e5753356502535cefdbfa1f3d8ac4d405adb
+    content_sha256: c31f50e2f1f87c0f6c7f36682d953a588a29408a7dc5ab291a015036ac94f7e5
 capability:
   score: 4
   basis: feature_matrix
-  basis_detail: hazard coverage + benchmarks
-  value: 14 hazard categories for prompt and response classification, 8 languages, MLCommons-aligned taxonomy,
-    with safety checks for search and code-interpreter tool calls.
+  basis_detail: hazard coverage and input types, with the vendor's comparison against Llama Guard 3
+  value: 'Llama Guard 4 (12B): prompt and response classification over 14 MLCommons-aligned hazard categories,
+    13 for text and images and code-interpreter abuse for text only; reads several images with text; English
+    plus seven more languages. On Meta''s own test set, F1 is 61% on English and 52% on multi-image prompts,
+    8 and 17 points above Llama Guard 3.'
   confidence: medium
-  note: Llama Guard classifies both prompts and responses against a fourteen-category hazard taxonomy aligned
-    to MLCommons, in eight languages, and also screens search and code-interpreter tool calls.
-  last_verified: '2026-09-29'
+  note: Llama Guard 4 classifies both prompts and responses against a fourteen-category hazard taxonomy aligned
+    to MLCommons, and reads several images alongside text. On Meta's own tests it matches or beats Llama Guard
+    3 overall. Meta publishes no comparison with other vendors' classifiers, which is why confidence is medium.
+  last_verified: '2026-12-22'
   sources:
-  - url: https://huggingface.co/meta-llama/Llama-Guard-3-8B
-    shows: 'The model card''s chat template lists the categories from "S1: Violent Crimes" to "S14: Code
-      Interpreter Abuse", and the card says the model "was aligned to safeguard against the MLCommons standardized
-      hazards taxonomy", "provides content moderation in 8 languages" and "was optimized to support safety
-      and security for search and code interpreter tool calls".'
-    accessed: '2026-09-29'
+  - url: https://huggingface.co/meta-llama/Llama-Guard-4-12B
+    shows: 'The card lists "S1: Violent Crimes" to "S14: Code Interpreter Abuse (text only)" and calls the
+      model "a natively multimodal safety classifier with 12 billion parameters trained jointly on text and
+      multiple images", for "both LLM inputs (prompt classification) and" responses. Its table gives F1 of
+      61% English, 51% multilingual, 38% single-image and 52% multi-image, changes of 8, 0, 8 and 17 points
+      against Llama Guard 3. The languages are English and "the 7 shipped non-English languages of Llama Guard
+      3-8B". It says "We omit evals against competitor models".'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: 3ec11f770d2b0ea9a282b1cbb3316ac4cc7c500f9d069765784b3a1eade215ff
+    content_sha256: 756ce4af75cc11c85f8b6355f8db975d3bf54ca37b7ddd877558b303263d84c0

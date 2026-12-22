@@ -1,0 +1,153 @@
+product: llama-swap
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI
+    source:
+      value: public
+    core-gated:
+      value: ungated
+      detail: individual maintainer's project; no paid edition, license key or closed component in the repo, its releases
+        or its site
+  confidence: high
+  note: llama-swap is MIT licensed, and the proxy, its web interface and the scripts that build its container images all live
+    in the public repository. It is one developer's project with no paid edition or license key, so nothing is held back.
+  raw: license:MIT(OSI);source:public;core-gated:ungated(individual maintainer's project; no paid edition, license key or
+    closed component in the repo, its releases or its site)
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/LICENSE.md
+    shows: 'LICENSE.md body, read in full: stock "MIT License" text with "Copyright (c) 2024 Benson Wong" and no added terms.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 59dd69286f9e933cb08e043b903f41cec7e4e66c1a9e502d3c9f7c2481b46cd2
+    establishes:
+    - license
+  - url: https://api.github.com/repos/mostlygeek/llama-swap
+    shows: 'Repo record for mostlygeek/llama-swap: "fork": false, "archived": false, "spdx_id": "MIT", "created_at": "2024-10-04T04:06:01Z",
+      "pushed_at": "2026-12-21T16:36:02Z".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 231e5b5ba26a2211ab92cf119691473d1022818a4e13b71478e8908314b1254d
+    establishes:
+    - source
+  - url: https://api.github.com/repos/mostlygeek/llama-swap/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 1,434 entries: the Go proxy under cmd/ and internal/, the web interface
+      under ui/, docker/ build scripts, docs/ and one LICENSE.md, with no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 472aa47eb9b872e6559cdf151aa634f686bcb3a788dc4a124f85cc74697627c4
+    establishes:
+    - core-gated
+  - url: https://llama-swap.ai/
+    shows: 'Project site: install steps, features and docs links, closing with "llama-swap is open source under the MIT license.";
+      it offers no pricing, paid edition or hosted service.'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 319d375b93a107ad59d34bf5444ad4cf2b8f9eddbb66b1fa6161ac3507a1f5b8
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/README.md
+    shows: '"Built in Go for performance and simplicity, llama-swap has zero dependencies"; the Docker section says the unified
+      container has "llama-server, stable-diffusion.cpp, whisper.cpp," audio.cpp "and llama-swap all built from source".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 5a855dc16afddbe09ff1f185f9119de7ded97775b7050a13ba3f44dc2b067616
+    establishes:
+    - source
+    - core-gated
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 6,568 GitHub stargazers on mostlygeek/llama-swap, the product's only declared artifact
+  note: llama-swap ships as release binaries, a Homebrew tap and container images on GitHub's own registry, none of which
+    the map can count, so GitHub stars are the only adoption signal. A star marks attention rather than use.
+  sources:
+  - url: https://api.github.com/repos/mostlygeek/llama-swap
+    shows: 'Repo metadata for mostlygeek/llama-swap: "stargazers_count": 6568, "forks_count": 608, "created_at": "2024-10-04T04:06:01Z".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 231e5b5ba26a2211ab92cf119691473d1022818a4e13b71478e8908314b1254d
+  - url: https://api.github.com/repos/mostlygeek/llama-swap/releases?per_page=10
+    shows: 'Ten releases from v276 (2026-11-26) to v285 ("published_at": "2026-12-20T02:56:36Z"), none a pre-release, each
+      with prebuilt archives such as "llama-swap_285_linux_amd64.tar.gz" and "llama-swap_285_windows_amd64.zip".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 9c82e441d1a8187014011eb89f7a71a42adbd70b5afd15c1cfbd3e679487fc43
+  - url: https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/README.md
+    shows: Installs through "Docker", "Homebrew (macOS and Linux)", "MacPorts (macOS)", "WinGet", "From release binaries"
+      and "From source"; the Homebrew route is "brew tap mostlygeek/llama-swap", and MacPorts and WinGet are each "not an
+      official part of llama-swap".
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 5a855dc16afddbe09ff1f185f9119de7ded97775b7050a13ba3f44dc2b067616
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: 'serving reach of the layer''s own surface, on the orchestration reading: starts and stops upstream servers
+    per request by model name, runs several at once under a matrix, and its own selectors route a virtual model across local
+    or remote targets (warm picks a ready target, spillover starts the next target once active ones hold their reservation
+    count, fit picks the cheapest target to load), shipped since the public v241 and v273 releases; it manages no prompt cache,
+    KV or replica state; two below vllm'
+  value: Go proxy that launches and swaps llama.cpp (and forks), vLLM, stable-diffusion.cpp, whisper.cpp, audio.cpp, ComfyUI
+    or any OpenAI- or Anthropic-compatible server on demand; OpenAI chat, completions, responses, embeddings, audio, images
+    and realtime endpoints plus Anthropic messages; a matrix DSL for concurrent models, ttl unloads and a capacity router
+    that plans evictions; selectors with warm, pin, spillover and fit strategies; peers that forward to remote llama-swap
+    or OpenAI-compatible servers; per-model request filters, API keys, Prometheus metrics and a web UI; unified CUDA 12, CUDA
+    13 and Vulkan container images.
+  relative_to: vllm
+  relation: two_below
+  confidence: medium
+  note: llama-swap starts and stops llama.cpp, vLLM and other servers on demand behind one OpenAI- and Anthropic-compatible
+    API, and its own selectors can spread requests over several local or remote targets, spilling over to the next one as
+    load grows. It keeps no prompt cache or replica state across servers, which Dynamo and llm-d manage, so it sits two steps
+    below vLLM, alongside Lemonade and Triton.
+  comparison:
+    last_attested: '2026-12-21'
+    sources:
+    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
+      shows: The peer's README lists "Continuous batching of incoming requests, chunked prefill, prefix caching", "Disaggregated
+        prefill, decode, and encode" and "Tensor, pipeline, data, expert, and context parallelism for distributed inference".
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
+    - url: https://docs.vllm.ai/en/latest/features/disagg_prefill.html
+      shows: '"We implement disaggregated prefilling by running 2 vLLM instances. One for prefill (we call it prefill instance)
+        and one for decode (we call it decode instance), and then use a connector to transfer the prefill KV caches and results
+        from prefill instance to decode instance."'
+      accessed: '2026-12-21'
+      http_status: 200
+      content_sha256: b7da7001ad9ba194173ef844dfb8ba7e114e2db013b5dcae721d5e917a257b05
+  last_verified: '2026-12-21'
+  sources:
+  - url: https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/README.md
+    shows: '"llama-swap will extract the `model` value and load the appropriate server configuration to serve it. If the wrong
+      upstream server is running, it will be replaced with the correct one."; "using a `matrix` allows multiple models to
+      be loaded at the same time"; the web interface lets you "route requests with profiles, selectors, and peers".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 5a855dc16afddbe09ff1f185f9119de7ded97775b7050a13ba3f44dc2b067616
+  - url: https://raw.githubusercontent.com/mostlygeek/llama-swap/v285/docs/config.example.yaml
+    shows: 'Configuration reference at the v285 release tag: "warm chooses the first ready target in order"; "spillover fills
+      local or remote targets to the reservation count in order,"; "starting the next target when the active targets reach
+      that count"; "peers can be another llama-swap"; "cmd: the command to run to start the inference server."'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 5c578a21113b73d75d16d827160984f6c19d822064dc819483c2afccc61ab55a
+  - url: https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/changelog/v241.md
+    shows: 'Release notes for v241: "Introduces selector strategies and profiles", with "internal/server: implement selectors".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: 4a4954c5c8c870cfb00905f6ad9f261661f749f1a6009f937cd74e486ba47304
+  - url: https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/changelog/v273.md
+    shows: 'Release notes "v273 (Nov 15, 2026)": the "fit" selector strategy "routes each request to the target that is cheapest
+      to run right now" and "requires `routing.router.use: capacity`".'
+    accessed: '2026-12-21'
+    http_status: 200
+    content_sha256: e2f8da84111a203a17d7fe30e94de578a2d3b3b9ec9d49b745d66243df78a433
