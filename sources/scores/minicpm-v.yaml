@@ -2,108 +2,121 @@ product: minicpm-v
 openness:
   score: 3
   class: open_weights
-  governing_release: minicpm-v-4.6
+  governing_release: minicpm-v-4.7
   components:
     weights:
       value: open
-      detail: safetensors on the Hub, ungated
+      detail: safetensors on the Hub for both sizes, ungated
     data:
-      value: partial
-      detail: the RLAIF-V preference set is released under CC-BY-NC-4.0; the SFT data for 4.6 is not named
+      value: closed
+      detail: the 4.7 cards and guide name no training data; the public RLAIF-V set was used in 4.5
     code:
       value: partial
-      detail: official fine-tuning scripts for users (finetune/); OpenBMB's own training recipe is not released
+      detail: inference code and fine-tuning guides for users; OpenBMB's own training recipe is not released
     license:
     - name: Apache-2.0
-      detail: OSI; "The MiniCPM-o/V model weights and code are open-sourced under the Apache-2.0 license"
+      detail: OSI; declared on both 4.7 cards
   confidence: high
-  note: MiniCPM-V 4.6 and its code are Apache 2.0, and OpenBMB ships fine-tuning scripts. It releases its RLAIF-V
-    preference data, under a non-commercial license, but not the rest of the training mixture or its own training
-    recipe.
-  raw: weights:open(safetensors on the Hub, ungated);data:partial(the RLAIF-V preference set is released under CC-BY-NC-4.0;
-    the SFT data for 4.6 is not named);code:partial(official fine-tuning scripts for users (finetune/); OpenBMB's
-    own training recipe is not released);license:Apache-2.0(OSI; "The MiniCPM-o/V model weights and code are open-sourced
-    under the Apache-2.0 license")
-  last_verified: '2026-12-17'
+  note: Both sizes of MiniCPM-V 4.7 are Apache 2.0 with ungated weights, and OpenBMB documents how to run and fine-tune
+    them. It does not say what data 4.7 was trained on or release its own training recipe.
+  raw: weights:open(safetensors on the Hub for both sizes, ungated);data:closed(the 4.7 cards and guide name no training
+    data; the public RLAIF-V set was used in 4.5);code:partial(inference code and fine-tuning guides for users; OpenBMB's
+    own training recipe is not released);license:Apache-2.0(OSI; declared on both 4.7 cards)
+  last_verified: '2026-12-22'
   sources:
-  - url: https://huggingface.co/api/models/openbmb/MiniCPM-V-4.6?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings&expand[]=private&expand[]=disabled
-    shows: 'Hub metadata for MiniCPM-V-4.6: "gated":false, model.safetensors, card license apache-2.0'
-    accessed: '2026-12-17'
+  - url: https://huggingface.co/api/models/openbmb/MiniCPM-V-4.7-35B-A3B
+    shows: 'Hub metadata for MiniCPM-V-4.7-35B-A3B: "gated":false, safetensors weights, card license apache-2.0; its cardData
+      declares no datasets.'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: 89217c755287d93994164aaf2935f96af8621870cd45895df1d290a0abeca224
+    content_sha256: dffd4ee75dbe8a572ae99f448bd057a4f92134c367523fbc0cf8b6b59da88a48
     establishes:
     - weights
     - license
-  - url: https://huggingface.co/openbmb/MiniCPM-V-4.6/raw/main/README.md
-    shows: '"The MiniCPM-o/V model weights and code are open-sourced under the [Apache-2.0](https://github.com/OpenBMB/MiniCPM-V/blob/main/LICENSE)
-      license."; the card front matter declares license: apache-2.0 and no datasets field'
-    accessed: '2026-12-17'
+    - data
+  - url: https://huggingface.co/api/models/openbmb/MiniCPM-V-4.7-1B
+    shows: 'Hub metadata for MiniCPM-V-4.7-1B: "gated":false, safetensors weights, card license apache-2.0; its cardData
+      declares no datasets.'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: dd1e58bd92c42d5f34797e5930889bcfd17c1ef4d5bb5e8e6f5e572eddbc34f8
+    content_sha256: bc48d02af055f35635f4543b0b3e8b26f4e102964da88c0ed04d40a08db3367f
     establishes:
+    - weights
     - license
     - data
-  - url: https://huggingface.co/api/datasets/openbmb/RLAIF-V-Dataset
-    shows: 'RLAIF-V-Dataset: public, ungated, cc-by-nc-4.0; "also used in MiniCPM-V 4.5"'
-    accessed: '2026-12-17'
+  - url: https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/docs/minicpm_v4dot7_en.md
+    shows: 'The 4.7 model guide gives Transformers inference code and points to SWIFT and LLaMA-Factory for fine-tuning.
+      Searched it for a training set or training recipe: none is named.'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: 280c7ac4f7bd7dd8b335ee41e37f5b639e975cec36f6d53cf8d13790e36680ac
+    content_sha256: c9d7224dc610f4529effb6cec1aecca8c8ec2285464bd9e8e6be8e5987fb7694
     establishes:
     - data
+    - code
   - url: https://cdn.jsdelivr.net/gh/OpenBMB/MiniCPM-V@main/finetune/readme.md
     shows: '"We offer the official scripts for easy finetuning of the pretrained MiniCPM-V 4.0, MiniCPM-o 2.6, MiniCPM-V
-      2.6 ... on downstream tasks"'
-    accessed: '2026-12-17'
+      2.6 ... on downstream tasks"; 4.7 is not among them.'
+    accessed: '2026-12-22'
     http_status: 200
     content_sha256: 701a5655804778687a3096dc87c9cb7a97cd02f63689347b7bf764430d513e42
     establishes:
     - code
-  - url: https://cdn.jsdelivr.net/gh/OpenBMB/MiniCPM-V@main/LICENSE
-    shows: The repository LICENSE is the Apache License, Version 2.0
-    accessed: '2026-09-27'
+  - url: https://huggingface.co/api/datasets/openbmb/RLAIF-V-Dataset
+    shows: The RLAIF-V-Dataset card says the data "was also used in MiniCPM-V 4.5"; it does not mention 4.7.
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: 186c8635e1f88660ec113f4935867a612e35b3124aca5c712d97e2e33d7eb677
+    content_sha256: afa4103e39cce100c40acbad2928c5e8231ee2fecbc4544020141bf06cbd5e93
+    establishes:
+    - data
 adoption:
   level: 4
   reach: 1M-10M
   signal_type: usage_volume
   confidence: high
-  note: Hugging Face downloads over the trailing 30 days, summed across OpenBMB's MiniCPM-V checkpoints from 2.0
-    to 4.6, including its own quantized builds. Three speculative-decoding helper repositories the search also returns
-    are counted too, and are negligible.
-  last_verified: '2026-09-27'
+  banded_quantity: 1,523,493 Hugging Face downloads in the trailing 30 days, summed across OpenBMB's ten MiniCPM-V checkpoints;
+    quantized builds and speculative-decoding heads are excluded
+  note: Adoption is measured as Hugging Face downloads of OpenBMB's ten MiniCPM-V checkpoints, from the first release to
+    4.7. The two 4.7 models account for most of them. OpenBMB's own quantized builds and its speculative-decoding heads
+    are not counted.
   sources:
   - url: https://huggingface.co/api/models?author=openbmb&search=MiniCPM-V&limit=100
-    shows: 34 openbmb repositories matching MiniCPM-V with 1,238,521 downloads in the trailing 30 days; MiniCPM-V-4.6
-      alone 388,634
-    accessed: '2026-09-27'
+    shows: 'Trailing-30-day downloads in OpenBMB''s listing: MiniCPM-V-4.7-35B-A3B 680,429, MiniCPM-V-4.7-1B 536,577, MiniCPM-V-4.6
+      144,300, MiniCPM-V-4.6-Thinking 27,401, MiniCPM-V-4_5 73,238, MiniCPM-V-4 29,526, MiniCPM-V-2_6 16,419, MiniCPM-Llama3-V-2_5
+      13,446, MiniCPM-V-2 1,031, MiniCPM-V 1,126. Not counted: the quantized builds and the DSpark heads.'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: a540d066adcaa731d0accf97331e1ef25aedf40bfa3fa0aad04bacb756637f4c
+    content_sha256: c7cbf16775adb4d8f63af3c6b40a7487595df63b56227a1aa08a21ebe3e962e2
 capability:
   score: 3
   basis: feature_matrix
   basis_detail: single-image, multi-image and video understanding from the model card
-  value: 'MiniCPM-V 4.7 (35B-A3B and 1B): single-image, multi-image and video understanding (up to 128 frames),
-    tool calling; in Instruct mode the 35B-A3B scores higher in less inference time than Qwen3.6-35B-A3B.
-    MiniCPM-V 4.5 reports state of the art under 30B on Video-MME.'
+  value: 'MiniCPM-V 4.7 (35B-A3B and 1B): single-image, multi-image and video understanding, sampling up to 128 main frames
+    per video, and tool calling. No audio input and no GUI operation documented.'
   confidence: high
   relative_to: qwen-omni
   relation: two_below
-  note: MiniCPM-V understands single images, several images together and video, and its tool calling lets it hand
-    work to other software. It documents no GUI operation and no audio input, which puts it two steps below Qwen-Omni.
-  last_verified: '2026-09-27'
+  comparison:
+    last_attested: '2026-12-22'
+    sources:
+    - url: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct/raw/main/README.md
+      shows: '"It processes text, images, audio, and video, and delivers real-time streaming responses in both text and
+        natural speech." Audio input is the capability MiniCPM-V 4.7 does not document.'
+      accessed: '2026-12-22'
+      http_status: 200
+      content_sha256: 0e44065c4c4a27071f7239afd5b5a33af5bc2e437dd7ea9950e51aafabfde3df
+  note: MiniCPM-V understands single images, several images together and video, and its tool calling lets it hand work to
+    other software. It documents no GUI operation and no audio input, which puts it two steps below Qwen-Omni.
+  last_verified: '2026-12-22'
   sources:
-  - url: https://huggingface.co/openbmb/MiniCPM-V-4.6/raw/main/README.md
-    shows: '"It inherits the strong single-image, multi-image, and video understanding capabilities of MiniCPM-V
-      family"; a video example sets max_num_frames=128; a "Tool calling example"; "MiniCPM-V 4.6 scores
-      13 on the Artificial Analysis Intelligence Index benchmark, outperforming Qwen3.5-0.8B''s score of
-      10"'
-    accessed: '2026-12-11'
+  - url: https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B/raw/main/README.md
+    shows: 'The 35B-A3B card: "It builds on the family''s single-image, multi-image, and video understanding capabilities";
+      a video example, max_num_frames of 128 as the "Maximum number of main frames sampled from the video", and a "Tool
+      calling example". Searched for audio input and GUI benchmarks: none.'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: dd1e58bd92c42d5f34797e5930889bcfd17c1ef4d5bb5e8e6f5e572eddbc34f8
-  - url: https://arxiv.org/abs/2509.18154
-    shows: 'MiniCPM-V 4.5 abstract: surpasses GPT-4o-latest on OpenCompass and "achieves state-of-the-art performance
-      among models under 30B size" on VideoMME'
-    accessed: '2026-09-27'
+    content_sha256: 85c95f1782003035481e037250e864fa05ad03c0c9986b6a5e6b567e7e090bed
+  - url: https://huggingface.co/openbmb/MiniCPM-V-4.7-1B/raw/main/README.md
+    shows: 'The 1B card: "It builds on the family''s single-image, multi-image, and video understanding capabilities".'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: 2acb79d5da24d8797902c913e7e8188630995289ee934e93caa79aba04ea700c
+    content_sha256: 5a425bddeb4e8d6bb1a226b2f603077872e7fdad8e16fd28babc86a66f9dc437
