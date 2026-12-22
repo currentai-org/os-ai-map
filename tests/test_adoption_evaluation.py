@@ -180,7 +180,11 @@ BASELINE_SNAPSHOT_ID = "9bd4d93a6fc67a2b9d89d91adeb4bb3f4fd9b612cc26e6647c67210c
 # the ORPO model (R-2026-10-17-b). Measured rather than asserted - the row sets were dumped against main and
 # diffed: 338 rows on both sides, and the only difference is zephyr's row, which goes from level 3 to an
 # abstention because the frozen snapshot never observed the two added checkpoints.
-MEASUREMENTS_DIGEST = "227d0d98370ea9289d6c4d892dee46531d3f783042e2cc851e0c68beba4c2a29"
+# Moved 2026-12-22 when llama-guard declared Llama Guard 4 and its four other first-party checkpoints beside
+# Llama-Guard-3-8B (R-2026-10-17-b). Measured rather than asserted - the row sets were dumped against main and
+# diffed: 338 rows on both sides, and the only difference is llama-guard's row, which goes from level 3 to an
+# abstention because the frozen snapshot observed only Llama-Guard-3-8B.
+MEASUREMENTS_DIGEST = "68f0727a4b34ec37b2cfb0f47bfa2e7218c6142b191e5695ba54bf00a219ab07"
 # Moved 2026-09-01 by the areal and xtuner relabels (#435): a recorded instrument change
 # is a declaration change, which is one of the four things this digest tracks. Both
 # levels stay where they were.
@@ -809,9 +813,10 @@ def test_the_baseline_abstains_only_on_partial_coverage(measurement_rows):
     # never observed. inkling since 2026-11-13 the same way: it declares the Inkling-Small and Inkling 2
     # Small checkpoints (R-2026-10-17-b), which the snapshot never observed. zephyr since 2026-12-17 the
     # same way: it declares zephyr-7b-alpha and zephyr-7b-gemma-v0.1 (R-2026-10-17-b), which the snapshot
-    # never observed.
+    # never observed. llama-guard since 2026-12-22 the same way: it declares all six Llama Guard checkpoints
+    # (R-2026-10-17-b), and the snapshot observed only Llama-Guard-3-8B.
     assert abstained == {
-        "alia-40b", "composable-kernel", "deepseek-instruct", "glm", "inkling", "librechat", "luciole",
+        "alia-40b", "composable-kernel", "deepseek-instruct", "glm", "inkling", "librechat", "llama-guard", "luciole",
         "maple-ai", "mimo-pro", "minimax", "olmo-instruct", "qwen", "qwen-coder", "qwen-instruct", "zephyr",
     }
     for row in measurement_rows:
