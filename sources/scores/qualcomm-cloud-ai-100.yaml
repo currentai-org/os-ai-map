@@ -7,20 +7,65 @@ openness:
       value: chipset
       detail: accelerator sold as PCIe cards; scored as the silicon
     datasheets:
-      value: brief
-      detail: a product brief with a short specification list; no datasheet or hardware reference fetched
-  confidence: low
-  note: Qualcomm publishes a product brief with the card's headline specifications but no datasheet or hardware
-    reference, and no retail listing could be fetched to confirm who sells it. This score is provisional until both
-    are established.
-  raw: form_factor:chipset(accelerator sold as PCIe cards; scored as the silicon);datasheets:brief(a product brief
-    with a short specification list; no datasheet or hardware reference fetched)
-  last_verified: '2026-09-26'
+      value: public
+      detail: the Cloud AI SDK documentation's hardware architecture page, with a per-card specification
+        table and the design of the SoC and its AI cores
+    retail:
+      value: distributor
+      detail: 'the Cloud AI 100 Ultra reaches buyers in partners'' systems: Innodisk''s APEX-X100-Q server,
+        listed in Qualcomm''s device catalog, ships with the Ultra card and carries a part number to order'
+  confidence: medium
+  note: 'Qualcomm documents the Cloud AI 100''s hardware in its Cloud AI SDK documentation, with a specification
+    table for each card and a description of the chip and its AI cores. The Ultra card reaches buyers through
+    system partners: Innodisk''s APEX-X100-Q server ships with it and has its own order number, and Cirrascale
+    rents it by the hour at a published price. Qualcomm publishes no card price, and the chip''s design
+    files are not published.'
+  raw: 'form_factor:chipset(accelerator sold as PCIe cards; scored as the silicon);datasheets:public(the
+    Cloud AI SDK documentation''s hardware architecture page, with a per-card specification table and the
+    design of the SoC and its AI cores);retail:distributor(the Cloud AI 100 Ultra reaches buyers in partners''
+    systems: Innodisk''s APEX-X100-Q server, listed in Qualcomm''s device catalog, ships with the Ultra
+    card and carries a part number to order)'
+  last_verified: '2026-12-21'
   sources:
+  - url: https://qualcomm.github.io/cloud-ai-sdk-pages/latest/Getting-Started/Architecture/index.html
+    shows: 'Cloud AI SDK documentation, "Hardware architecture": per-SKU table for AI 100 Standard, Pro,
+      Ultra and AI 080 Ultra (AI cores, DDR capacity and bandwidth, SRAM, FP16 and Int8 throughput, host
+      PCIe link, TDP, form factor); "The Ultra SKU has four SoCs per card"'
+    accessed: '2026-12-21'
+    establishes:
+    - datasheets
+    - form_factor
+    http_status: 200
+    content_sha256: aacb5884e4f2a754a4b6c0696d7dfd6a1ce9e260cb4f1c24a95177431f4652df
+  - url: https://www.qualcomm.com/internet-of-things/device-finder/innodisk-apex-x100-q00
+    shows: 'Qualcomm device finder, Innodisk APEX-X100-Q00: "Intel-Based AI System with Qualcomm® Cloud
+      AI 100 Ultra Accelerator ... featuring 870 TOPS (INT8), 128 GB VRAM, and a 150 W" TDP'
+    accessed: '2026-12-21'
+    establishes:
+    - retail
+    http_status: 200
+    content_sha256: 7b8e67031816bc7d102e896c12c2a0ebc1e9786efd6a97bb3cb84358be2fe2e5
+  - url: https://www.innodisk.com/upload/file/apex-x100-q_datasheet.pdf
+    shows: 'Innodisk APEX-X100-Q datasheet: "Intel-Based AI System with Qualcomm Cloud AI 100 Ultra Accelerator";
+      "Cloud AI 100 Ultra pre-installed"; ORDER INFORMATION, Part Number "APEX-X100-Q00", "APEX-X100-Q00
+      System"'
+    accessed: '2026-12-22'
+    establishes:
+    - retail
+    http_status: 200
+    content_sha256: 2742bda48618f91358ea59b71451725f182c2f44ae3ce9ac7b229eb13e9277bc
+  - url: https://www.cirrascale.com/pricing
+    shows: 'Cirrascale pricing, Qualcomm Cloud: "Qualcomm AI 100 Ultra 128 vCPU 512GB (2) 3.84TB NVMe As
+      low as $1.59/GPUhr"'
+    accessed: '2026-12-21'
+    establishes:
+    - retail
+    http_status: 200
+    content_sha256: b084a250cc376694fdf3ea8a9d809e492363f76f39ef8e3277abebb8cb6cf291
   - url: https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Prod-Brief-QCOM-Cloud-AI-100-Ultra.pdf
-    shows: 'Cloud AI 100 Ultra product brief: "Form factor: PCIe FH3/4L", "TDP: 150W", "ML capacity (INT8): 870
-      TOPs"'
-    accessed: '2026-09-26'
+    shows: 'Cloud AI 100 Ultra product brief: "Form factor: PCIe FH3/4L", "TDP: 150W", "ML capacity (INT8):
+      870 TOPs"'
+    accessed: '2026-12-21'
     establishes:
     - datasheets
     - form_factor
