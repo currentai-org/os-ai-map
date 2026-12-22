@@ -3815,3 +3815,34 @@ resolutions:
   decided_on: '2026-12-21'
   note: An agent that operates macOS apps. The repository is archived (GitHub API, 2026-12-21; last push 2025-03-05).
     In scope for orchestration_agents under R-2026-12-21-a; held out only because it is archived.
+- artifact:
+    kind: huggingface_model
+    id: alesha-pro/muse-glimmer-1.5-30b-refusal-direction
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1326'
+  decided_on: '2026-12-21'
+  note: 'A "Control vector for runtime refusal ablation of Muse Glimmer 1.5 30B" in llama.cpp; "Weights are
+    not modified" (model card). A refusal-removal artifact for another vendor''s model, as #1151 ruled for
+    huihui-ai''s abliterated Qwen and #1224 for refusal-removal tooling, not a model line of its own.'
+- artifact:
+    kind: huggingface_model
+    id: jesdga/muse-glimmer-1.5-basalt
+  verdict: existing_product
+  relation: product_equivalence
+  resolves_to: muse-glimmer
+  decided_in: '#1326'
+  decided_on: '2026-12-21'
+  note: 'A Basalt-format model file built from meta-models/Muse-Glimmer-1.5-30B-NVFP4 and its drafter (base_model_relation
+    quantized); "Every weight is Meta''s, byte for byte" (model card). A packaging of Meta''s model, as #1224 ruled
+    for jesdga''s DeepSeek Basalt pack and #1177 for the ukisai Basalt packs; not a primary adoption artifact.'
+- repo: bndrwe/bob
+  verdict: unresolved
+  decided_in: '#1326'
+  decided_on: '2026-12-21'
+  note: '"A 3D modeling, lighting and rendering engine for AI agents" (README): a deterministic, script-driven
+    path tracer an outside agent drives from the shell or over MCP. It runs no generation model, so it does
+    not meet media_generation''s cut for software built to run, compose or serve generation models, and an
+    agent-friendly control surface alone does not make a rendering engine an AI product. Parked until a boundary
+    decision says whether agent-operated content tools belong on the map.'
