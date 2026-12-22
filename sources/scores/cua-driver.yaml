@@ -17,10 +17,9 @@ openness:
         value: AGPL-3.0-only
         detail: an optional icon detector the user installs explicitly; the driver works without it
   confidence: high
-  note: The driver is published under the MIT license and runs standalone on the
-    user's own computer. Cua
-    charges for hosted Macs and for a relay used by its Spaces app, not for the driver. An optional screen-reading
-    extension carries an AGPL component, and nothing in the driver requires it.
+  note: The driver is published under the MIT license and runs standalone on the user's own computer. Cua charges
+    for hosted Macs and for a relay used by its Spaces app, not for the driver. An optional screen-reading extension
+    carries an AGPL component, and nothing in the driver requires it.
   raw: license:MIT(OSI; repository LICENSE.md, and both published packages declare MIT);source:public(GitHub, libs/cua-driver
     in the trycua/cua repository);core-gated:ungated(Cua sells hosted services for other products and states that
     the driver is MIT);perception-extension:AGPL-3.0-only(an optional icon detector the user installs explicitly;
@@ -72,38 +71,61 @@ openness:
     - license
     - core-gated
 adoption:
-  level: 4
-  reach: 1M-10M
+  level: 3
+  reach: 100K-1M
   signal_type: usage_volume
   confidence: medium
-  note: Adoption combines monthly downloads of the `@trycua/cua-driver` npm package and the `cua-driver` PyPI package,
-    both of which carry the driver's native runtime. Nearly all of the volume is npm,
-    where other agent tools depend on the package, so the count includes their installs as well as those of people who
-    chose the driver. Installs
-    through Cua's own script are not counted.
+  note: Adoption is measured by monthly PyPI downloads of `cua-driver`, a proxy for use rather than a count of users.
+    The npm package draws far more, but most of that is OpenClaw, which installs the driver with every copy and
+    leaves the plugin that uses it off by default; the rest cannot be split between Cua's own users and other programs.
+    Installs through Cua's own script are not counted either.
   sources:
-  - url: https://api.npmjs.org/downloads/point/last-month/@trycua/cua-driver
-    shows: 'npm downloads point API: 4,550,472 downloads for `@trycua/cua-driver` over 2026-11-22 to 2026-12-21.'
-    accessed: '2026-12-22'
-    http_status: 200
-    content_sha256: 2b0629c41df842a601d19dfb7af05aa5345375418cabc20e47b7a0d29ef10965
   - url: https://pypistats.org/api/packages/cua-driver/recent
     shows: last_month = 160,475 downloads for `cua-driver` (last_week 30,782, last_day 5,820).
     accessed: '2026-12-22'
     http_status: 200
     content_sha256: cb82ba1a4132d3d66d7598e8daa142f806b8b690f17b720456bf94ffaa776e80
-  - url: https://registry.npmjs.org/@trycua/cua-driver/latest
-    shows: 'npm record for version 0.84.1: "Rust-backed Cua Driver SDK and embedded Node host", license MIT, repository
-      trycua/cua, with one native package per platform as optional dependencies.'
-    accessed: '2026-12-22'
-    http_status: 200
-    content_sha256: 47ba29694b1766f02eab80703822f13cc0a40e2d7d1c69b8efef587476178bd8
   - url: https://pypi.org/pypi/cua-driver/json
     shows: 'PyPI record: "Rust-backed Cua Driver SDK and bundled executable for client applications", repository
       https://github.com/trycua/cua.'
     accessed: '2026-12-22'
     http_status: 200
     content_sha256: c7f88c91ca55c884e1703cd7e4e28b401600675e8a8218dc278426dd7f1843b1
+  - url: https://api.npmjs.org/downloads/point/last-month/@trycua/cua-driver
+    shows: 'npm downloads point API: 4,550,472 downloads for `@trycua/cua-driver` over 2026-11-22 to 2026-12-21.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 2b0629c41df842a601d19dfb7af05aa5345375418cabc20e47b7a0d29ef10965
+  - url: https://registry.npmjs.org/@trycua/cua-driver/latest
+    shows: 'npm record for version 0.84.1: "Rust-backed Cua Driver SDK and embedded Node host", license MIT, repository
+      trycua/cua, with one native package per platform as optional dependencies.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 47ba29694b1766f02eab80703822f13cc0a40e2d7d1c69b8efef587476178bd8
+  - url: https://registry.npmjs.org/openclaw/latest
+    shows: 'npm record for openclaw 2026.12.17: "@trycua/cua-driver": "0.37.0" under dependencies, not optionalDependencies.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 94a0ed3fd3320ceff9a0acc928f216962cd5b5c36d3eade21568b09da406444a
+  - url: https://api.npmjs.org/versions/@trycua%2Fcua-driver/last-week
+    shows: 'Downloads by version over the last week: 1,006,130 in total, 337,964 of them for 0.37.0, the version
+      OpenClaw pins, though the current release is 0.84.1.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: a12c25dc9980eadebffda441ab78eb587f20477e9ad64de1c04afded42128059
+  - url: https://api.npmjs.org/versions/openclaw/last-week
+    shows: 'Downloads of openclaw by version over the last week: 1,083,531 in total. Matched to the driver version
+      each release pins, they track the driver''s own per-version counts; the pinned versions are about 65% of its
+      downloads.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 3837605e1184ea7adc763b9d0c0520fa4af2a06ae916ffe8ca40f87d56931c8b
+  - url: https://raw.githubusercontent.com/openclaw/openclaw/HEAD/extensions/cua-computer/README.md
+    shows: '"Experimental computer control through CUA Driver"; on Windows or Linux, "enable the plugin" with `openclaw
+      plugins enable cua-computer`, and on macOS choose CUA under Settings.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 7385bd02e35d5cc45f083ea0c1152073e1f0ff89834effe8276936595935e5f1
 capability:
   score: 3
   basis: feature_matrix
