@@ -129,45 +129,91 @@ def github_record_facts(shows: object) -> tuple[tuple[str, object], ...] | None:
     return tuple(facts)
 
 
-#: A field name in quotes, as a `shows` copies it from the record: `"archived": false`.
-_QUOTED_FIELD = re.compile(r'"(\w+)"\s*[:=]\s*')
+#: The record's state fields. Each is a boolean, and true is the closed state.
+GITHUB_STATES = ("private", "archived", "fork", "disabled")
+_STATE = "|".join(GITHUB_STATES)
+#: The record fields whose value a `shows` may quote (`"spdx_id": "MIT"`), by the fact they state.
+_QUOTED_FIELDS = {"spdx_id": "license", "spdxid": "license", "license": "license", "full_name": "full_name",
+                  "visibility": "visibility", "language": "language", "default_branch": "default_branch",
+                  "homepage": "homepage", "pushed_at": "pushed_at", "description": "description"}
+_FIELD_BEFORE_QUOTE = re.compile(rf"\b({'|'.join(_QUOTED_FIELDS)})\s*[:=]?\s*$", re.IGNORECASE)
+_FIELD_EQUALS = re.compile(rf"\b({_STATE}|{'|'.join(_QUOTED_FIELDS)}|size)\s*=\s*", re.IGNORECASE)
 _COUNT_FIELD = re.compile(r"\b(\w+_count)\s*[:=]?\s*(\d[\d,]*)")
-_NEGATED_STATE = re.compile(
-    r"\b(?:not|never)\s+(?:an?\s+)?(?:private|archived|fork|disabled)\b|\bunarchived\b"
-    r"|\b(?:private|archived|fork|disabled)\b\s*[:=]?\s*false\b", re.IGNORECASE)
+_VISIBILITY_FIELD = re.compile(r"\bvisibility\s*:?\s*(public|private|internal)\b", re.IGNORECASE)
+_PUSHED_FIELD = re.compile(r"\bpushed_at\s*:?\s*(\d{4}-\d{2}-\d{2})", re.IGNORECASE)
+_STATE_FIELD = re.compile(rf"\b({_STATE})\b\s*:?\s*(?:is\s+)?(true|false)\b", re.IGNORECASE)
+#: "not archived", "non-archived", "no longer private", "neither private nor a fork".
+_STATE_DENIED = re.compile(
+    rf"(?:\b(?:not|never|non|neither|no\s+longer|isn't|wasn't)\b[\s-]+"
+    rf"(?:(?:currently|yet|been|marked|as)\s+)*(?:an?\s+)?(?:{_STATE})\b"
+    rf"(?:\s*,?\s*\b(?:or|nor)\s+(?:an?\s+)?(?:{_STATE})\b)*)|\bunarchived\b", re.IGNORECASE)
+#: Wording that says the repository is in a closed state. The bare word is not enough: "private" in
+#: "a private runtime" describes the product.
+_STATE_ASSERTED = re.compile(
+    rf"\b(?:is|was|been|now|currently|marked)\s+(?:as\s+)?(?:an?\s+)?({_STATE})\b"
+    r"|\b(private|archived|disabled)\s+(?:repo|repository|since|on|by)\b|\ba\s+(fork)\s+of\b"
+    r"|\bpublic\s+(archive)\b", re.IGNORECASE)
 
 
-def _outside_quotes(shows: object) -> str:
-    """A `shows` without its quoted text, but with a quoted field name kept as the field."""
-    text = re.sub("[\u201c\u201d\u201e\u201f]", '"', str(shows or "")).replace("`", "")
-    return re.sub(r'"[^"]*"', " ; ", _QUOTED_FIELD.sub(r"\1: ", text))
+def _split_quoted(shows: object) -> tuple[list[tuple[str, str]], str]:
+    """(the record fields whose value a `shows` quotes, the text outside its quotes).
+
+    A quoted field name stays in the text as the field, so `"archived": false` reads as
+    `archived: false`. Any other quoted text is dropped: it is matched against the page, not read."""
+    parts = re.sub("[\u201c\u201d\u201e\u201f]", '"', str(shows or "")).replace("`", "").split('"')
+    values: list[tuple[str, str]] = []
+    text = parts[0]
+    i = 1
+    while i < len(parts):
+        quoted, after = parts[i].strip(), parts[i + 1] if i + 1 < len(parts) else ""
+        before = _FIELD_BEFORE_QUOTE.search(text)
+        if re.fullmatch(r"\w+", quoted) and re.match(r"\s*[:=]", after):
+            if re.fullmatch(r"\s*[:=]\s*", after) and i + 2 < len(parts):  # "field": "value"
+                if quoted.lower() in _QUOTED_FIELDS:
+                    values.append((_QUOTED_FIELDS[quoted.lower()], parts[i + 2]))
+                text += " ; " + (parts[i + 3] if i + 3 < len(parts) else "")
+                i += 4
+                continue
+            text += f" {quoted}: {after.lstrip().lstrip(':=')}"
+        else:
+            if before:  # spdx_id "MIT"
+                values.append((_QUOTED_FIELDS[before.group(1).lower()], quoted))
+            text += " ; " + after
+        i += 2
+    return values, _FIELD_EQUALS.sub(r"\1: ", text)
 
 
 def github_stated_facts(shows: object) -> tuple[tuple[str, object], ...]:
-    """The record facts a `shows` states outside its quotes, whatever else it says.
+    """The record facts a `shows` states, whatever else it says, as (field, value) pairs.
 
     `github_record_facts` answers only for a `shows` made of record facts and nothing else. This
     reads the mixed shape, a quoted description beside a star count or a push date, so a caller can
-    tell that the record now contradicts part of it. The repository name is left out, because any
-    `a/b` in prose reads as one. It can only show a contradiction, never confirm a source."""
-    text = _outside_quotes(shows)
+    tell that the record now contradicts part of it. A state is read as true only where the text
+    says so, as a field (`archived: true`) or in words ("is archived", "a fork of"), and as false
+    where it is denied ("not archived"). Wording this does not recognize states nothing. An unquoted
+    repository name is left out, because any `a/b` in prose reads as one. It can only show a
+    contradiction, never confirm a source."""
+    values, text = _split_quoted(shows)
     facts: list[tuple[str, object]] = [
-        (field, int(value.replace(",", ""))) for field, value in _COUNT_FIELD.findall(text)]
+        (name, value[:10] if name == "pushed_at" else value.strip()) for name, value in values if value.strip()]
+    facts += [(name, int(value.replace(",", ""))) for name, value in _COUNT_FIELD.findall(text)]
+    facts += [("visibility", value.lower()) for value in _VISIBILITY_FIELD.findall(text)]
+    facts += [("pushed_at", value) for value in _PUSHED_FIELD.findall(text)]
     for clause in _SHOWS_CLAUSE_SPLIT.split(_FIELD_COLON.sub(r"\1 ", text)):
         for pattern, read in _SHOWS_CLAUSES:
             match = pattern.fullmatch(clause.strip())
             if match:
                 facts.extend(fact for fact in read(match) if fact[0] != "full_name")
                 break
-    return tuple(facts)
-
-
-def github_states_recorded(shows: object) -> frozenset[str]:
-    """The closed states (`private`, `archived`, `fork`, `disabled`) a `shows` records as true, read
-    outside its quotes. A source cited for a repository being archived still confirms from an
-    archived record."""
-    text = _NEGATED_STATE.sub(" ", _outside_quotes(shows)).lower()
-    return frozenset(s for s in ("private", "archived", "fork", "disabled") if re.search(rf"\b{s}\b", text))
+    facts += [(name.lower(), value.lower() == "true") for name, value in _STATE_FIELD.findall(text)]
+    text = _STATE_FIELD.sub(" ; ", text)
+    for match in _STATE_DENIED.finditer(text):
+        denied = re.findall(_STATE, match.group().lower())
+        facts += [(name, False) for name in denied]
+    for match in _STATE_ASSERTED.finditer(_STATE_DENIED.sub(" ; ", text)):
+        name = next(group for group in match.groups() if group).lower()
+        facts.append(("archived" if name == "archive" else name, True))
+    return tuple(dict.fromkeys(facts))
 
 
 def _repo_surface(url: object) -> bool:
@@ -373,6 +419,12 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
     drops out of its batch with no change on the platform. This is what `build.serialize_rubric` exports as `source_claims`, so that
     the platform producer checks each source for the claims the repo checks it for.
 
+    A run confirms nothing from a repository record that contradicts its `shows`
+    (`reverify._github_record_contradiction`), and the producer has no such check. So every other
+    repository record that carries a claim also carries `{"dimension": <name>, "check":
+    "github_facts"}`, a check the producer does not read and reports as `changed`, until a producer
+    revision ports it. A record marked `github` is already reported that way.
+
     A required dimension that no digested source establishes holds a run back whatever the
     sources say (`ProductResult.skipped`), and the producer judges sources one at a time, so it
     cannot see that. Every digested source that carries a claim then also carries
@@ -410,6 +462,8 @@ def openness_source_claims(root: Path, slug: str, score: dict) -> list[list[dict
                                    "license_match": license_match(recorded, hub)})
                 else:
                     claims.append({"dimension": dim, "check": "shows"})
+            if claims and github_repo(src.get("url")) and position not in github:
+                claims.append({"dimension": claims[0]["dimension"], "check": "github_facts"})
             if claims and src.get("content_sha256"):
                 claims.extend(unestablished)
         out.append(claims)

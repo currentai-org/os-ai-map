@@ -1495,6 +1495,10 @@ def test_a_repo_record_beside_another_source_for_source_exports_the_github_check
     assert beside[0][1] == {"dimension": "source", "check": "github", "repo": "o/r"}
     assert beside[1] == [{"dimension": "source", "check": "shows"}]
     assert alone[0][1] == {"dimension": "source", "check": "shows"}
+    # A record the `github` check does not cover carries a marker the producer cannot read, so it
+    # proposes nothing from a record whose `shows` it cannot compare.
+    assert alone[0][2] == {"dimension": "license", "check": "github_facts"}
+    assert [c["check"] for c in beside[0]] == ["license", "github"]
     # The license claim on the record is the same either way.
     assert beside[0][0] == alone[0][0]
     assert beside[0][0]["check"] == "license" and "apache-2.0" in beside[0][0]["license_match"]
@@ -1503,13 +1507,13 @@ def test_a_repo_record_beside_another_source_for_source_exports_the_github_check
 def test_a_repo_record_beside_only_another_repo_record_keeps_the_shows_check(tmp_path):
     claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=_REPO_SHOWS),
                                     _src("https://api.github.com/repos/o/r-sdk", "b" * 64, ["source"], shows=_REPO_SHOWS)])
-    assert claims[:2] == [[{"dimension": "source", "check": "shows"}]] * 2
+    assert claims[:2] == [[{"dimension": "source", "check": "shows"}, {"dimension": "source", "check": "github_facts"}]] * 2
 
 
 def test_the_source_beside_a_repo_record_must_be_digested(tmp_path):
     claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=_REPO_SHOWS),
                                     {"url": _README_URL, "shows": "x", "establishes": ["source"]}])
-    assert claims[0] == [{"dimension": "source", "check": "shows"}]
+    assert claims[0] == [{"dimension": "source", "check": "shows"}, {"dimension": "source", "check": "github_facts"}]
 
 
 def test_the_exported_repo_is_owner_and_repo_as_the_url_spells_them(tmp_path):
@@ -1535,7 +1539,7 @@ def test_a_repo_surface_is_not_the_source_a_record_needs_beside_it(tmp_path, com
     """A repository's root page, or any bare record however its host is spelled, shows only that a
     repository exists, which is what the record already shows."""
     claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=_REPO_SHOWS), _src(companion, "b" * 64, ["source"])])
-    assert claims[0] == [{"dimension": "source", "check": "shows"}]
+    assert claims[0] == [{"dimension": "source", "check": "shows"}, {"dimension": "source", "check": "github_facts"}]
 
 
 @pytest.mark.parametrize("companion", ["https://github.com/o/r-sdk/blob/main/README.md",
@@ -1565,7 +1569,7 @@ def test_a_shows_that_is_not_a_paraphrase_of_record_fields_keeps_the_shows_check
     assert source_claims.github_record_facts(shows) is None
     claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=shows),
                                     _src(_README_URL, "b" * 64, ["source"])])
-    assert claims[0] == [{"dimension": "source", "check": "shows"}]
+    assert claims[0] == [{"dimension": "source", "check": "shows"}, {"dimension": "source", "check": "github_facts"}]
     # And the verdict, if it were ever asked, abstains whichever way the record reads.
     assert _github(tmp_path, _repo_record(), shows=shows) == (reverify.ABSTAINS, "")
     assert _github(tmp_path, _repo_record(archived=True), shows=shows) == (reverify.ABSTAINS, "")
@@ -1576,7 +1580,7 @@ def test_a_shows_naming_another_repository_keeps_the_shows_check(tmp_path, shows
     assert source_claims.github_record_facts(shows) is not None
     claims = _claims_for(tmp_path, [_src(_REPO_URL, "a" * 64, ["source"], shows=shows),
                                     _src(_README_URL, "b" * 64, ["source"])])
-    assert claims[0] == [{"dimension": "source", "check": "shows"}]
+    assert claims[0] == [{"dimension": "source", "check": "shows"}, {"dimension": "source", "check": "github_facts"}]
     # The name compares without case.
     upper = _claims_for(tmp_path / "upper", [_src(_REPO_URL, "a" * 64, ["source"], shows="Repo metadata for O/R"),
                                              _src(_README_URL, "b" * 64, ["source"])])
@@ -1714,7 +1718,9 @@ def test_an_archived_repo_record_is_drift(tmp_path):
     assert result.stamped == []
     assert result.reconfirmed_by_shows == [] and result.reconfirmed_by_record == []
     assert ("openness", _REPO_URL) in result.drifted
-    assert result.disagreed == [("openness", _REPO_URL, "source", "archived true")]
+    # The source states "archived false", so the license it is also cited for is held back with it.
+    assert result.disagreed == [("openness", _REPO_URL, "source", "archived true"),
+                                ("openness", _REPO_URL, "license", "archived true, not false")]
 
 
 def test_an_unchanged_archived_repo_record_is_not_re_dated(tmp_path):
@@ -1763,6 +1769,22 @@ _DESCRIBED = 'description "A protocol for connecting any editor to any agent"'
     (f"Repository metadata: {_DESCRIBED}", {"private": True, "visibility": "private"}),
     (f"Repository metadata: {_DESCRIBED}", {"disabled": True}),
     (f"Repository metadata: {_DESCRIBED}", {"fork": True}),
+    (f"Repository metadata: {_DESCRIBED}", {"visibility": "internal"}),
+    # A closed state the source records and the record no longer shows.
+    (f"Repository metadata: archived true, {_DESCRIBED}", {}),
+    (f'Repo record: "archived": true, {_DESCRIBED}', {}),
+    (f"The repository is archived, {_DESCRIBED}", {}),
+    (f"Repository metadata: visibility internal, {_DESCRIBED}", {}),
+    # Denied in words, and a state word that asserts nothing about the repository.
+    (f"Repository metadata: non-archived, {_DESCRIBED}", {"archived": True}),
+    (f"The repository has not been archived, {_DESCRIBED}", {"archived": True}),
+    (f"Neither private nor archived, {_DESCRIBED}", {"archived": True}),
+    (f"Not private, archived or a fork, {_DESCRIBED}", {"archived": True}),
+    (f"A private runtime for agents, {_DESCRIBED}", {"private": True, "visibility": "private"}),
+    # A quoted field value that occurs elsewhere in the record.
+    (f'Repo record: "spdx_id": "MIT", {_DESCRIBED}', {"topics": ["MIT"]}),
+    (f'Repo record: license "MIT", {_DESCRIBED}', {"topics": ["MIT"]}),
+    (f'Repo record: "default_branch": "main", {_DESCRIBED}', {"default_branch": "dev", "topics": ["main"]}),
 ])
 def test_a_surviving_description_does_not_rescue_a_contradicted_record(tmp_path, shows, overrides):
     _root, result = _github_product(tmp_path, _repo_record(**overrides), shows=shows, repo_establishes=("source",),
@@ -1780,12 +1802,72 @@ def test_a_surviving_description_does_not_rescue_a_contradicted_record(tmp_path,
     # A source cited for the closed state still confirms from a record that shows it.
     (f"Repository metadata: archived true, {_DESCRIBED}", {"archived": True}),
     (f"The repository is archived, {_DESCRIBED}", {"archived": True}),
+    (f'Repo record: "archived": true, "fork": false, {_DESCRIBED}', {"archived": True}),
+    (f"Repository metadata: private true, {_DESCRIBED}", {"private": True, "visibility": "private"}),
+    (f"Repository metadata: visibility internal, private true, {_DESCRIBED}",
+     {"private": True, "visibility": "internal"}),
+    # Quoted field values the record shows, and state words inside unrelated quoted text.
+    (f'Repo record: "spdx_id": "Apache-2.0", {_DESCRIBED}', {}),
+    (f'Topics include "archived: true" and "spdx_id MIT", {_DESCRIBED}',
+     {"topics": ["archived: true", "spdx_id MIT"]}),
 ])
 def test_a_surviving_description_still_confirms_when_the_record_agrees(tmp_path, shows, overrides):
     _root, result = _github_product(tmp_path, _repo_record(**overrides), shows=shows, repo_establishes=("source",),
                                     readme_establishes=("license", "source"))
     assert result.reconfirmed_by_shows == [("openness", _REPO_URL)]
     assert result.stamped == ["openness"]
+
+
+_STALE = f"4,100 stars, {_DESCRIBED}"
+
+
+@pytest.mark.parametrize("establishes", [("license",), ("license", "source")])
+def test_a_matching_license_does_not_rescue_a_contradicted_record(tmp_path, establishes):
+    """The served license id matches, which proves the license and not the star count beside it."""
+    _root, result = _github_product(tmp_path, _repo_record(), shows=_STALE, repo_establishes=establishes,
+                                    readme_establishes=("source",))
+    assert result.reconfirmed_by_spdx == [] and result.reconfirmed_by_shows == []
+    assert {found for *_rest, found in result.disagreed} == {"stargazers_count 4264, not 4100"}
+    assert result.stamped == []
+
+
+def test_a_matching_license_still_confirms_when_the_record_agrees(tmp_path):
+    _root, result = _github_product(tmp_path, _repo_record(), shows=f"4,264 stars, {_DESCRIBED}",
+                                    repo_establishes=("license",))
+    assert result.reconfirmed_by_spdx == [("openness", _REPO_URL)]
+    assert result.stamped == ["openness"]
+
+
+def test_a_license_stated_under_an_alias_is_not_a_contradiction(tmp_path):
+    record = _repo_record(license={"key": "apache-2.0", "name": "Apache License 2.0", "spdx_id": "Apache-2.0"})
+    _root, result = _github_product(tmp_path, record, shows=f'"license": "Apache License 2.0", {_DESCRIBED}',
+                                    repo_establishes=("license",))
+    assert result.stamped == ["openness"]
+
+
+@pytest.mark.parametrize("establishes", [("source",), ("license", "source")])
+def test_an_identical_digest_does_not_rescue_a_contradicted_record(tmp_path, establishes):
+    """The digest a previous run stamped over a stale statement must not carry it again."""
+    _root, result = _github_product(tmp_path, _repo_record(), shows=_STALE, repo_establishes=establishes,
+                                    readme_establishes=("license", "source"), digest="a" * 64)
+    assert ("openness", _REPO_URL) not in result.unchanged
+    assert result.stamped == []
+
+
+def test_an_identical_digest_does_not_reopen_a_stated_license(tmp_path):
+    """A person may have ruled on a license the record reports differently, and a run cannot see it."""
+    _root, result = _github_product(tmp_path, _repo_record(license={"spdx_id": "NOASSERTION"}),
+                                    shows="Repo metadata - license Apache-2.0", digest="a" * 64,
+                                    repo_establishes=("license",))
+    assert ("openness", _REPO_URL) in result.unchanged
+    assert result.stamped == ["openness"]
+
+
+def test_a_whole_shows_found_in_the_record_does_not_rescue_a_closed_state(tmp_path):
+    _root, result = _github_product(tmp_path, _repo_record(archived=True), repo_establishes=("source",),
+                                    shows="A protocol for connecting any editor to any agent",
+                                    readme_establishes=("license", "source"))
+    assert result.reconfirmed_by_shows == [] and result.stamped == []
 
 
 def test_a_confirmed_record_does_not_carry_a_drifted_companion(tmp_path):

@@ -128,7 +128,10 @@ it reads is published.** Three pieces keep the two in step:
    repo reads as the recorded one), `github` (a `source` claim on a GitHub repository record
    whose `shows` paraphrases only record fields, beside another source for `source`, with its
    `repo`; the producer does not port that check yet and reports the source `changed`) or
-   `shows`. An empty list means a run never reads the source, and the producer does not fetch it.
+   `shows`. Any other GitHub repository record that carries a claim also carries a `github_facts`
+   entry: a run confirms nothing from a record that contradicts its `shows`, the producer does not
+   port that comparison yet, and it reports the source `changed`. An empty list means a run never
+   reads the source, and the producer does not fetch it.
    A source also carries an `unestablished` entry for a required dimension that no digested source
    establishes. A run refuses such a product, the
    producer cannot read that check, and it reports the source `changed`. A source naming a recorded
