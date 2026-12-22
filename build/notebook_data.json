@@ -61,7 +61,8 @@
       "deployment": "Sandboxes, runtimes, and serverless model hosting.",
       "storage": "Data stores, indexes, file systems, and versioned data layers built for persisting and retrieving training, inference, and retrieval-augmented-generation data.",
       "model_hubs": "Platforms and self-hostable services whose product is hosting, indexing and distributing model artifacts from many publishers, as a registry other tools pull from by name.",
-      "edge_hardware": "Boards and chips that run model inference at the edge."
+      "edge_hardware": "Boards and chips that run model inference at the edge.",
+      "datacenter_accelerators": "Chips, cards and rack systems for training and serving AI models in the datacenter, sold or rented as silicon."
     }
   },
   "layer_order": [
@@ -176052,6 +176053,610 @@
             "basis": "verified",
             "latest_axis_confirmation": "2026-12-14"
           }
+        },
+        {
+          "slug": "windows-mcp",
+          "product": "Windows-MCP",
+          "org_slug": "cursortouch",
+          "org": "CursorTouch",
+          "type": "software",
+          "description": "Windows-MCP is an MCP server that lets an AI agent operate a Windows desktop: opening apps, clicking, typing, scrolling, running PowerShell and reading the state of each window. It works from the Windows UI Automation tree, so the model driving it does not need vision, and a DOM mode narrows the view to the content of a web page. CursorTouch develops it.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:MIT(OSI);source:public(GitHub, the whole server);core-gated:ungated(the README offers the full source under MIT and names no paid edition)",
+            "confidence": "high",
+            "note": "The whole server is published under the MIT license and runs on the user's own machine. The project documents no paid edition, account or license key.",
+            "last_verified": "2026-12-22",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/CursorTouch/Windows-MCP/HEAD/LICENSE.md",
+                "shows": "LICENSE.md body: \"MIT License\", \"Copyright (c) 2025 JEOMON GEORGE\", then the stock MIT text; no added terms.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "20ced59173768e20e91a43e3a80443aa1200b129c134f07f0cc45779747a1743",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/CursorTouch/Windows-MCP",
+                "shows": "Repo record: \"fork\": false, \"archived\": false, \"spdx_id\": \"MIT\", \"description\": \"MCP Server for Computer Use in Windows\".",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "8f2b56b83d871ea05e352e2a5d96b8be3c736696ab55b5968f27c30dad0d515b",
+                "establishes": [
+                  "license",
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/CursorTouch/Windows-MCP/HEAD/README.md",
+                "shows": "\"Minimal dependencies and easy setup with full source code available under MIT license.\" Install is `uvx windows-mcp serve`, or from a clone of the repository; no license key, paid tier or hosted edition is named.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "c4eea7b2998057e0576a2421948b0edb8b54f90c4757ce24f0a5ca83c6c58dd2",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/CursorTouch/Windows-MCP/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree, \"truncated\": false: the server under src/, with tests/ and scripts/, one LICENSE.md, and no ee/, enterprise/, commercial/ or proprietary/ path.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "bbb708efea52a7c354c62344f125cb32845619e4962cd24b437dbd177332fcc3",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "MIT",
+                    "detail": "OSI"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "GitHub, the whole server"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "the README offers the full source under MIT and names no paid edition"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 3,
+            "reach": "100K-1M",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Adoption is measured by monthly PyPI downloads of `windows-mcp`, the package the README recommends installing, as a proxy for use rather than a count of users. The project also reports users through Claude Desktop's extension directory, but gives a running total there rather than a monthly count.",
+            "sources": [
+              {
+                "url": "https://pypistats.org/api/packages/windows-mcp/recent",
+                "shows": "last_month = 140,188 downloads for `windows-mcp` (last_week 30,128, last_day 4,434).",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "763496f65803da54c3aeedf19f443e68a402ff372060696098124748d56d9688"
+              },
+              {
+                "url": "https://pypi.org/pypi/windows-mcp/json",
+                "shows": "The PyPI record names https://github.com/CursorTouch/Windows-MCP as the repository, version 0.9.1.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "64aed4cac31d983f081f0b86ac051f6250d2ea33dff6c43d4e2eefd2c2a0bb4b"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/CursorTouch/Windows-MCP/HEAD/README.md",
+                "shows": "\"Option A: Install from PyPI (Recommended)\"; \"Windows-MCP reached `2M+ Users` in [Claude Desktop Extensions]\", a total with no time window.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "c4eea7b2998057e0576a2421948b0edb8b54f90c4757ce24f0a5ca83c6c58dd2"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "feature_matrix",
+            "value": "a curated tool surface over one Windows desktop - clicking, typing, scrolling, shortcuts, app and window control, PowerShell, and UI Automation snapshots with a browser DOM mode - running locally over stdio or a network endpoint the user operates",
+            "confidence": "medium",
+            "relative_to": "playwright-mcp",
+            "relation": "at",
+            "note": "Windows-MCP gives an agent a curated set of tools over one system, the Windows desktop it runs on, much as Playwright MCP does for a browser. Its keys and OAuth settings protect its own network endpoint; it does not sign in to other services for the user or run the desktop for them.",
+            "comparison": {
+              "last_attested": "2026-12-22",
+              "sources": [
+                {
+                  "url": "https://raw.githubusercontent.com/microsoft/playwright-mcp/main/README.md",
+                  "shows": "The peer's README: a tool list of browser_click, browser_close, browser_drag and others over one browser, with \"--storage-state <path> | path to the storage state file for isolated sessions\" as a file the caller supplies.",
+                  "accessed": "2026-12-22",
+                  "http_status": 200,
+                  "content_sha256": "a48e318af01a4a5eee7a0adbc59ea5e034c5e4d704ab720be5fbc7f4187a4325"
+                }
+              ]
+            },
+            "last_verified": "2026-12-22",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/CursorTouch/Windows-MCP/HEAD/README.md",
+                "shows": "Tools cover keyboard, mouse, window and UI state; \"`use_dom=True` mode for State-Tool\" for web pages. Transports are stdio, SSE and streamable HTTP; `--auth-key` and `--oauth-client-id` guard the server's own endpoint, with \"clients must be pre-provisioned\".",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "c4eea7b2998057e0576a2421948b0edb8b54f90c4757ce24f0a5ca83c6c58dd2"
+              }
+            ]
+          },
+          "overall_score": 3.0,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.0,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-22",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-22",
+                "reason": "The initial level was set on 2026-12-22 from a hand-read count of PyPI downloads of windows-mcp, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          }
+        },
+        {
+          "slug": "agent-desktop",
+          "product": "agent-desktop",
+          "org_slug": "vercel",
+          "org": "Vercel",
+          "type": "software",
+          "description": "agent-desktop lets an AI agent see and operate desktop apps on macOS, Windows and Linux by reading each app's accessibility tree as JSON and acting on references to its elements. It has no model inside: the calling agent decides each step, through a command line, an MCP server or a C library. It can also run commands inside local macOS virtual machines. Vercel Labs maintains it.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:Apache-2.0(OSI);source:public(GitHub, the CLI, core and all three platform adapters);core-gated:ungated(the docs say no account, license key or usage metering)",
+            "confidence": "high",
+            "note": "The command line, its core and the adapters for all three operating systems are published under Apache 2.0. Vercel offers it free with no account or license key; its hosted Vercel Sandbox is a separate product that agent-desktop can run inside but does not need.",
+            "last_verified": "2026-12-22",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/vercel-labs/agent-desktop/HEAD/LICENSE",
+                "shows": "LICENSE body: the \"Apache License\", \"Version 2.0, January 2004\" text.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/vercel-labs/agent-desktop",
+                "shows": "Repo record: \"fork\": false, \"archived\": false, \"spdx_id\": \"Apache-2.0\".",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "80e51c64522d0dbce7a338609e670c26856a1711085b628a904b0b098658d9d7",
+                "establishes": [
+                  "license",
+                  "source"
+                ]
+              },
+              {
+                "url": "https://registry.npmjs.org/agent-desktop/latest",
+                "shows": "npm record for version 1.4.1: \"license\": \"Apache-2.0\", repository \"git+https://github.com/vercel-labs/agent-desktop.git\".",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "b4c4fbb6e13873bc8570b80c4a2f89731780dd4ec80347866c3f79f40d330348",
+                "establishes": [
+                  "license",
+                  "source"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/vercel-labs/agent-desktop/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree, \"truncated\": false: crates/, src/, npm/ and providers/, one LICENSE, and no ee/, enterprise/, commercial/ or proprietary/ path.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "6e3e923d007239ff8e87074395eeee4962431bc02e7c1cc99bf8d3e84fcebe8e",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://agent-browser.dev/desktop",
+                "shows": "\"Free and open source. Apache-2.0, published on npm as agent-desktop. No account, license key, or usage metering; you pay only for the model your agent runs.\"",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "b4a7b0072bb8afef76e91ac15f8e9d0273d345cc1fdf49ca74a4269d93dd1705",
+                "establishes": [
+                  "core-gated"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "OSI"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "GitHub, the CLI, core and all three platform adapters"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "the docs say no account, license key or usage metering"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 3,
+            "reach": "100K-1M",
+            "signal_type": "usage_volume",
+            "confidence": "high",
+            "note": "Adoption is measured by monthly npm downloads of `agent-desktop`, as a proxy for use rather than a count of users. The package installs the tool itself with its native binaries, and npm is the first install route in the README. Homebrew installs and direct downloads from GitHub are not included.",
+            "sources": [
+              {
+                "url": "https://api.npmjs.org/downloads/point/last-month/agent-desktop",
+                "shows": "npm downloads point API: 281,750 downloads for `agent-desktop` over 2026-11-22 to 2026-12-21.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "cd915d4f7ddaa209d93a476399fd6598f2e207881aa444aba146b25de32f53dc"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/vercel-labs/agent-desktop/HEAD/README.md",
+                "shows": "Install section opens with `npm install -g agent-desktop`; release archives and `brew install agent-desktop` are the alternatives.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "31bcfabc170483bf70d5945f52a6c077f039d378d74cf2c194488274c462f5c8"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "feature_matrix",
+            "value": "a curated command surface over one desktop - accessibility-tree snapshots with element references, clicking, typing, app and window control, notifications, clipboard and waits - on macOS, Windows and Linux, served as a CLI, over MCP or in process, with optional local macOS virtual machines",
+            "confidence": "medium",
+            "relative_to": "playwright-mcp",
+            "relation": "at",
+            "note": "agent-desktop gives an agent a curated set of commands over one system, the desktop it runs on, level with what Playwright MCP does for a browser. It holds no credentials for the user, and its sandbox commands start virtual machines on the user's own Mac rather than on a service Vercel runs.",
+            "comparison": {
+              "last_attested": "2026-12-22",
+              "sources": [
+                {
+                  "url": "https://raw.githubusercontent.com/microsoft/playwright-mcp/main/README.md",
+                  "shows": "The peer's README: a tool list of browser_click, browser_close, browser_drag and others over one browser, with \"--storage-state <path> | path to the storage state file for isolated sessions\" as a file the caller supplies.",
+                  "accessed": "2026-12-22",
+                  "http_status": 200,
+                  "content_sha256": "a48e318af01a4a5eee7a0adbc59ea5e034c5e4d704ab720be5fbc7f4187a4325"
+                }
+              ]
+            },
+            "last_verified": "2026-12-22",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/vercel-labs/agent-desktop/HEAD/README.md",
+                "shows": "\"The loop lives in your agent; agent-desktop has no model inside.\" \"`agent-desktop mcp` serves every command as an MCP tool over stdio\"; 57 operational commands across observation, element actions, windows, clipboard and waits.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "31bcfabc170483bf70d5945f52a6c077f039d378d74cf2c194488274c462f5c8"
+              },
+              {
+                "url": "https://agent-browser.dev/desktop/sandboxes",
+                "shows": "\"The agent-desktop sandbox commands manage local macOS VMs through the macos provider\"; Vercel Sandbox \"runs a hosted Linux microVM managed through the Vercel SDK instead\".",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "c685eb73bc175e681c6d51919105cffd6f1d06a4e6ab4e4e3a85ae81ae9758fe"
+              }
+            ]
+          },
+          "overall_score": 3.0,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.0,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-22",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-22",
+                "reason": "The initial level was set on 2026-12-22 from a hand-read count of npm downloads of agent-desktop, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          }
+        },
+        {
+          "slug": "cua-driver",
+          "product": "Cua Driver",
+          "org_slug": "trycua",
+          "org": "Cua",
+          "type": "software",
+          "description": "Cua Driver lets an AI agent click, type, scroll and read windows in native macOS, Windows and Linux apps, usually in the background without moving the user's pointer or taking focus. Agents reach it over MCP or a command line, and Python, TypeScript and Rust programs can embed the same runtime through its SDKs. Cua, which also makes sandboxes and hosted Macs for agents, develops it.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:MIT(OSI; repository LICENSE.md, and both published packages declare MIT);source:public(GitHub, libs/cua-driver in the trycua/cua repository);core-gated:ungated(Cua sells hosted services for other products and states that the driver is MIT);perception-extension:AGPL-3.0-only(an optional icon detector the user installs explicitly; the driver works without it)",
+            "confidence": "high",
+            "note": "The driver is published under the MIT license and runs standalone on the user's own computer. Cua charges for hosted Macs and for a relay used by its Spaces app, not for the driver. An optional screen-reading extension carries an AGPL component, and nothing in the driver requires it.",
+            "last_verified": "2026-12-22",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/trycua/cua/HEAD/LICENSE.md",
+                "shows": "LICENSE.md body: \"MIT License\", then the stock MIT text; no added terms.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "c0779290c1d4783169aa3dbfb55feb505e563ef8a004bbf55298ceffcfbda8d9",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/trycua/cua",
+                "shows": "Repo record: \"fork\": false, \"archived\": false, \"spdx_id\": \"MIT\".",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "f748d50b3fca83a225639a67c63537d519aa637dc3944f4b9d526abb3211dbb3",
+                "establishes": [
+                  "license",
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/trycua/cua/HEAD/libs/cua-driver/README.md",
+                "shows": "\"The default MIT-licensed Driver works without model artifacts\"; the optional extension's \"OmniParser icon detector is AGPL-3.0-only\" and \"Installing the extension does not change the Driver's MIT license.\" The layout table lists the Rust workspace and the Python and TypeScript SDKs.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "86f78b9c648dd18b2fb4269638fdc1d365d552826dd5f474af38ef0664575b65",
+                "establishes": [
+                  "license",
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/trycua/cua/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree, \"truncated\": false: the driver under libs/cua-driver/, and no ee/, enterprise/, commercial/ or proprietary/ path. The apps/cua-spaces directories carry their own LICENSE files.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "0d6c4b9f3fbd85ff61f36d6c78bf48b87637a3eb63e070b3c18d2a3df3a32a8a",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://cua.ai/pricing",
+                "shows": "\"Cua Spaces is source-available under FSL-1.1-MIT\"; \"Cua Driver and Lume are MIT\"; \"Pro and Teams pay for the hosted service around it\".",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "30e0ee854d5fdfa6cb28ac220bc60e9b6537d560dc50b9c585cb578774414730",
+                "establishes": [
+                  "license",
+                  "core-gated"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "MIT",
+                    "detail": "OSI; repository LICENSE.md, and both published packages declare MIT"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "GitHub, libs/cua-driver in the trycua/cua repository"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "Cua sells hosted services for other products and states that the driver is MIT"
+                  }
+                ]
+              },
+              {
+                "key": "perception-extension",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "AGPL-3.0-only",
+                    "detail": "an optional icon detector the user installs explicitly; the driver works without it"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 3,
+            "reach": "100K-1M",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "Adoption is measured by monthly PyPI downloads of `cua-driver`, a proxy for use rather than a count of users. The npm package draws far more, but most of that is OpenClaw, whose current releases install the driver and leave the plugin that uses it off by default; the rest cannot be split between Cua's own users and other programs. Installs through Cua's own script are not counted either.",
+            "sources": [
+              {
+                "url": "https://pypistats.org/api/packages/cua-driver/recent",
+                "shows": "last_month = 160,475 downloads for `cua-driver` (last_week 30,782, last_day 5,820).",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "cb82ba1a4132d3d66d7598e8daa142f806b8b690f17b720456bf94ffaa776e80"
+              },
+              {
+                "url": "https://pypi.org/pypi/cua-driver/json",
+                "shows": "PyPI record: \"Rust-backed Cua Driver SDK and bundled executable for client applications\", repository https://github.com/trycua/cua.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "c7f88c91ca55c884e1703cd7e4e28b401600675e8a8218dc278426dd7f1843b1"
+              },
+              {
+                "url": "https://api.npmjs.org/downloads/point/last-month/@trycua/cua-driver",
+                "shows": "npm downloads point API: 4,550,472 downloads for `@trycua/cua-driver` over 2026-11-22 to 2026-12-21.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "2b0629c41df842a601d19dfb7af05aa5345375418cabc20e47b7a0d29ef10965"
+              },
+              {
+                "url": "https://registry.npmjs.org/@trycua/cua-driver/latest",
+                "shows": "npm record for version 0.84.1: \"Rust-backed Cua Driver SDK and embedded Node host\", license MIT, repository trycua/cua, with one native package per platform as optional dependencies.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "47ba29694b1766f02eab80703822f13cc0a40e2d7d1c69b8efef587476178bd8"
+              },
+              {
+                "url": "https://registry.npmjs.org/openclaw/latest",
+                "shows": "npm record for openclaw 2026.12.17: \"@trycua/cua-driver\": \"0.37.0\" under dependencies, not optionalDependencies.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "94a0ed3fd3320ceff9a0acc928f216962cd5b5c36d3eade21568b09da406444a"
+              },
+              {
+                "url": "https://api.npmjs.org/versions/@trycua%2Fcua-driver/last-week",
+                "shows": "Downloads by version over the last week: 1,006,130 in total, 337,964 of them for 0.37.0, the version OpenClaw pins, though the current release is 0.84.1.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "a12c25dc9980eadebffda441ab78eb587f20477e9ad64de1c04afded42128059"
+              },
+              {
+                "url": "https://api.npmjs.org/versions/openclaw/last-week",
+                "shows": "Downloads of openclaw by version over the last week: 1,083,531 in total. Matched to the driver version each release pins, they track the driver's own per-version counts; the pinned versions are about 65% of its downloads.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "3837605e1184ea7adc763b9d0c0520fa4af2a06ae916ffe8ca40f87d56931c8b"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/openclaw/openclaw/HEAD/extensions/cua-computer/README.md",
+                "shows": "\"Experimental computer control through CUA Driver\"; on Windows or Linux, \"enable the plugin\" with `openclaw plugins enable cua-computer`, and on macOS choose CUA under Settings.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "7385bd02e35d5cc45f083ea0c1152073e1f0ff89834effe8276936595935e5f1"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "feature_matrix",
+            "value": "a curated tool surface over one desktop - app and window control, window-state reads, clicking, typing, scrolling, browser pages and action checks, delivered in the background by default - on macOS, Windows and Linux, over MCP, a CLI or embedded SDKs",
+            "confidence": "medium",
+            "relative_to": "playwright-mcp",
+            "relation": "at",
+            "note": "Cua Driver gives an agent a curated set of tools over one system, the desktop it runs on, level with what Playwright MCP does for a browser. It stores no credentials for the user and runs on their own machine; the hosted Macs that expose the same tools are Cua Cloud, which Cua sells separately.",
+            "comparison": {
+              "last_attested": "2026-12-22",
+              "sources": [
+                {
+                  "url": "https://raw.githubusercontent.com/microsoft/playwright-mcp/main/README.md",
+                  "shows": "The peer's README: a tool list of browser_click, browser_close, browser_drag and others over one browser, with \"--storage-state <path> | path to the storage state file for isolated sessions\" as a file the caller supplies.",
+                  "accessed": "2026-12-22",
+                  "http_status": 200,
+                  "content_sha256": "a48e318af01a4a5eee7a0adbc59ea5e034c5e4d704ab720be5fbc7f4187a4325"
+                }
+              ]
+            },
+            "last_verified": "2026-12-22",
+            "sources": [
+              {
+                "url": "https://cua.ai/docs/cua-driver/reference/mcp-tools",
+                "shows": "\"cua-driver mcp serves these tools over stdio\"; tools include list_apps, launch_app, get_window_state, verify_state, click, type_text and scroll, with \"background\" as the default delivery mode.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "460c02139a85d591a34961f7583516f54b110237f5afec8d2616c3c16fd6a595"
+              },
+              {
+                "url": "https://cua.ai/docs/cua-driver",
+                "shows": "\"Cua Driver is a product of its own. It needs no Cua Spaces, no VM and no sandbox, and it works on your real desktop.\"",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "6f5ec256fee53bed3118679f348f1a781ba27ea477e06534453f91f9cc8de9ce"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/trycua/cua/HEAD/README.md",
+                "shows": "Product table: Cua Driver runs on \"Your macOS, Windows, or Linux computer (free, standalone)\"; Cua Cloud is \"Dedicated Apple silicon managed by Cua\" with \"the same `cua-driver` MCP tool schema\".",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "fba5c1ecbec2f8402c157b7671629798a94b1b25eb5958035d6e28962068d5ac"
+              }
+            ]
+          },
+          "overall_score": 3.0,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.0,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-22",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-22",
+                "reason": "The initial level was set on 2026-12-22 from a hand-read count of PyPI downloads of cua-driver, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "version_note": "Scored as the standalone driver. Cua Cloud, Cua Spaces, Lume and the Cua sandbox SDK share its repository and are separate products."
         }
       ]
     },
@@ -189304,6 +189909,180 @@
             "date": "2026-12-15",
             "basis": "verified",
             "latest_axis_confirmation": "2026-12-19"
+          }
+        },
+        {
+          "slug": "clickhouse-loom",
+          "product": "ClickHouse Loom",
+          "org_slug": "clickhouse",
+          "org": "ClickHouse",
+          "type": "software",
+          "description": "ClickHouse Loom is a self-hosted memory server that a team's coding agents share over MCP, HTTP, Python or TypeScript, storing its memories in ClickHouse. An agent's lessons can be linked to the functions and files they are about, and when a later commit renames, moves or changes that code, the link follows it or the memory is flagged as changed or missing. The same server keeps a code index, document search, decision records and a history of agent runs. ClickHouse publishes it, though not as an officially supported product.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:Apache-2.0(OSI);source:public(Python server, workers and dashboard, with Python, TypeScript and Rust SDKs);core-gated:ungated(the 17,657-path tree has one root Apache-2.0 LICENSE, the same license in each SDK and integration, and no ee/, enterprise/, commercial/ or proprietary/ path; single-user and team deployments run the same features)",
+            "confidence": "high",
+            "note": "Loom is Apache-2.0 licensed, and its server, background workers, dashboard and SDKs are all published in the one repository. Nothing is held back for a paid edition: a team deployment runs the same features as a single-user one. ClickHouse says the project is not covered by its commercial support.",
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/ClickHouse/loom/main/LICENSE",
+                "shows": "LICENSE body, read in full: the stock \"Apache License\", \"Version 2.0, January 2004\" text with no added terms.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "753dc638d90ef5dadba69e56b031039ffbbd9dc2735b95579e9d3f5591577fcf",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/ClickHouse/loom",
+                "shows": "Repo metadata: full_name ClickHouse/loom, license spdx_id Apache-2.0, not archived, not a fork, created 2026-10-08, pushed 2026-12-21.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "a5e90f2eaa97b79e9f1662d088cce60c451f6192b8a6ad5bc526ac4867c9e54f",
+                "establishes": [
+                  "license",
+                  "source"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/ClickHouse/loom/git/trees/HEAD?recursive=1",
+                "shows": "Untruncated recursive tree, 17,657 entries: server/, extractor/, source_worker/, frontend/ and sdk/python, sdk/typescript and sdk/rust, each SDK with its own LICENSE; no path is named ee/, enterprise/, commercial/ or proprietary/.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "64bc6e5bf1fd44b620aa31f662e1d8c6d87c1bc740cff29abed06befdfece94b",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ClickHouse/loom/main/README.md",
+                "shows": "The README says \"Single-user and team deployments support the same Loom features, including configured LLMs and embeddings. Single-user is not a reduced-feature edition\", and \"This is not an officially supported ClickHouse product, and ClickHouse support does not cover it.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "2e9ef796b1c9c7439649ef82eeb24ef7a6692a6a67d8f5a978eb0d763663bcb0",
+                "establishes": [
+                  "core-gated"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "OSI"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "Python server, workers and dashboard, with Python, TypeScript and Rust SDKs"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "the 17,657-path tree has one root Apache-2.0 LICENSE, the same license in each SDK and integration, and no ee/, enterprise/, commercial/ or proprietary/ path; single-user and team deployments run the same features"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 1,
+            "reach": "<1K stars",
+            "signal_type": "stars_fallback",
+            "confidence": "low",
+            "note": "Loom's server is installed as a container image or from source, neither of which publishes a download count, so GitHub stars are the only signal. Its PyPI and npm packages are client SDKs that talk to a running server, so their downloads count applications calling Loom rather than installs of it. The project is about ten weeks old.",
+            "sources": [
+              {
+                "url": "https://api.github.com/repos/ClickHouse/loom",
+                "shows": "Repo metadata: stargazers_count 347, created 2026-10-08, not archived.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "a5e90f2eaa97b79e9f1662d088cce60c451f6192b8a6ad5bc526ac4867c9e54f"
+              },
+              {
+                "url": "https://pypi.org/pypi/clickhouse-loom/json",
+                "shows": "The clickhouse-loom 1.4.2 package is the \"Python SDK for ClickHouse Loom, a self-hosted server that gives AI agents shared long-term memory, document search and a code index\", license Apache-2.0, by ClickHouse, Inc.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "61ad52f419134b5f3b582930895be6a817aa0e7091180eb2a0ac47f12b54f411"
+              }
+            ]
+          },
+          "capability": {
+            "score": 5,
+            "basis": "feature_matrix",
+            "basis_detail": "parts of the remember, consolidate, recall and forget cycle the product performs itself",
+            "value": "recall scoped by namespace, agent and user over vector, lexical, entity-graph and verbatim legs; LLM extraction of durable facts from transcripts; duplicate merging, an LLM conflict resolver that retires the older row of an update, and opt-in consolidation into canonical rows; validity windows that end a fact when extraction finds a stated end, and retirement of memories whose linked code is removed; semantic, procedural and episodic types beside an entity graph and typed records such as decisions",
+            "confidence": "medium",
+            "note": "Loom pulls durable facts out of conversations itself, merges restatements, and uses a language model to retire the older of two conflicting memories. It drops a fact from reads once the fact's stated end date has passed, and retires a memory when the code it was linked to is deleted. It does not let memories fade with age, and it keeps one current version of a fact rather than tracking two timelines. Its consolidation worker runs only where a namespace turns it on.",
+            "relative_to": "graphiti",
+            "relation": "at",
+            "comparison": {
+              "last_attested": "2026-12-21",
+              "sources": [
+                {
+                  "url": "https://raw.githubusercontent.com/getzep/graphiti/main/README.md",
+                  "shows": "Graphiti's feature list: \"Facts have validity windows. When information changes, old facts are invalidated — not deleted\", every entity and relationship \"traces back to the episodes (raw data) that produced it\", and its structure is \"entities, facts with validity windows, episodes, communities\".",
+                  "accessed": "2026-12-21",
+                  "http_status": 200,
+                  "content_sha256": "c6d93e6dc509113f07deafd10eb03bf4ea7aa61075c7cdb67a41054b82bcde71"
+                }
+              ]
+            },
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/ClickHouse/loom/main/docs/concepts/memory.md",
+                "shows": "The memory concepts page: \"memory.set_from_messages has the LLM pick the durable facts in a transcript\"; workers derive \"entities, deferred extraction, consolidation\"; memory.search \"runs several legs (vector, lexical, entity graph, verbatim chunks, session digests)\"; a leader-only resolver \"retires the older row of an update it is sure of\"; memory_type includes semantic, procedural and episodic.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "81802901facc02d2c23b04d92d81a2c73ad875299d277dff89ae208da822abf1"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ClickHouse/loom/main/README.md",
+                "shows": "The README says \"A default read drops a row past valid_to\" and \"Extraction sets valid_to only when the text states an end\"; for memories linked to code, \"retire_removed (the default) leaves a memory whose code is all gone out of search\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "2e9ef796b1c9c7439649ef82eeb24ef7a6692a6a67d8f5a978eb0d763663bcb0"
+              }
+            ]
+          },
+          "overall_score": 2.6,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.6,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-21",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-21",
+                "reason": "The initial level was set on 2026-12-21 from a hand-read GitHub star count for ClickHouse/loom, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           }
         }
       ]
@@ -250650,6 +251429,2040 @@
           }
         }
       ]
+    },
+    "datacenter_accelerators": {
+      "label": "Datacenter AI accelerators",
+      "arc": "Infrastructure",
+      "layer": "infrastructure",
+      "group": "Hardware",
+      "group_slug": "hardware",
+      "stage": {
+        "num": 0,
+        "name": "Void"
+      },
+      "gaps": [
+        "void"
+      ],
+      "products": [
+        {
+          "slug": "nvidia-blackwell",
+          "product": "NVIDIA Blackwell (B200/B300, GB200/GB300 NVL72)",
+          "org_slug": "nvidia",
+          "org": "NVIDIA",
+          "type": "hardware",
+          "description": "NVIDIA Blackwell is a datacenter GPU generation for training and serving AI models, built from two reticle-sized dies in one package with HBM3E memory and fifth-generation NVLink. It ships as B200 and the Blackwell Ultra B300 in eight-GPU HGX servers, and paired with Grace CPUs in the liquid-cooled GB200 and GB300 NVL72 racks that join 72 GPUs in one NVLink domain.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(GPU generation sold as SXM modules on HGX boards and in NVL72 racks; scored as the silicon);datasheets:public(Blackwell and Blackwell Ultra datasheets plus the architecture technical brief, no registration);retail:distributor(through OEM servers such as the Dell PowerEdge XE9785 and NVIDIA partners);toolchain:closed(CUDA toolkit and user-mode driver under the NVIDIA EULA; only the kernel modules are open, under MIT);blobs:required(GSP firmware and user-space driver components)",
+            "confidence": "high",
+            "note": "NVIDIA publishes datasheets and a full architecture brief for Blackwell with no registration, and the GPUs reach buyers through OEM servers from Dell and other partners. Nothing of the design is published, and the CUDA stack that programs the part ships under NVIDIA's own license even though the Linux kernel modules are open.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/y441155802qub41q118b2852i557jem5.pdf",
+                "shows": "NVIDIA Blackwell Datasheet: HGX B200 and GB200 NVL72 specification tables, per-GPU FP8 and FP4 Tensor Core throughput, HBM3E capacity and TDP",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "ad8ed65e64974278670d8e6904c0e3020391027925e339bf28e75fdfe2d307d7"
+              },
+              {
+                "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/gl2l4l4812s5fw0p614s6i8bv6mi3vx5.pdf",
+                "shows": "NVIDIA Blackwell Architecture Technical Brief V2.1, updated to include Blackwell Ultra GB300 and HGX B300",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "df58a797c6bc4236b1877b634fe31ff8da4c82fff289605adfb5aaca424aec69"
+              },
+              {
+                "url": "https://www.nvidia.com/en-us/data-center/hgx/",
+                "shows": "\"HGX B300 and HGX B200 shipping now\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "3920775b7b6ebded8f71037791f158293367ddf86b6b613f3a073a24e165c74a"
+              },
+              {
+                "url": "https://www.dell.com/en-us/shop/ipovw/poweredge-xe9785",
+                "shows": "Dell PowerEdge XE9785 configured with \"8 NVIDIA HGX B300 NVL8 270 GB 1100W SXM6 GPUs\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "bbdc252502c9d83c0ec010f2b05207b60278fed88348c15d5b4cf323590ad3fd"
+              },
+              {
+                "url": "https://docs.nvidia.com/cuda/eula/index.html",
+                "shows": "The CUDA Toolkit End User License Agreement, NVIDIA's proprietary license for the CUDA toolkit",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "toolchain"
+                ],
+                "http_status": 200,
+                "content_sha256": "dae4884999a096f1e61e976336344e95a3705eca1a87caf519c3f70b6d859a06"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/HEAD/COPYING",
+                "shows": "open-gpu-kernel-modules COPYING: \"Except where noted otherwise, the individual files within this package are licensed as MIT\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "toolchain"
+                ],
+                "http_status": 200,
+                "content_sha256": "d8e96d29bc323000e7ba56102d77c88226a7a3d0d94e2081cb4b071ae9de4a06"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/HEAD/README.md",
+                "shows": "open-gpu-kernel-modules README: the kernel modules \"must be used with GSP firmware and user-space NVIDIA GPU driver components\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "toolchain",
+                  "blobs"
+                ],
+                "http_status": 200,
+                "content_sha256": "c2ce63aedef8c6779e59fdc46596eaa4c4b97767dce888d85d99ce2790bfbb77"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "GPU generation sold as SXM modules on HGX boards and in NVL72 racks; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "Blackwell and Blackwell Ultra datasheets plus the architecture technical brief, no registration"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "distributor",
+                    "detail": "through OEM servers such as the Dell PowerEdge XE9785 and NVIDIA partners"
+                  }
+                ]
+              },
+              {
+                "key": "toolchain",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "closed",
+                    "detail": "CUDA toolkit and user-mode driver under the NVIDIA EULA; only the kernel modules are open, under MIT"
+                  }
+                ]
+              },
+              {
+                "key": "blobs",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "required",
+                    "detail": "GSP firmware and user-space driver components"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and NVIDIA publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+                "shows": "The Blackwell architecture page, read for a usage disclosure; it states none for the generation.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "b748ca2ca58ba9b85d489747c28c0012ac96fb4ae450313c43b403ef2385a9ae"
+              }
+            ]
+          },
+          "capability": {
+            "score": 5,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "Blackwell Ultra (GB300): 15 PFLOPS dense FP4 and 5 PFLOPS dense FP8 per GPU, 279 GB HBM3E at 8 TB/s, up to 1,400 W. B200 (HGX): 4.5 PFLOPS dense FP8, 180 GB HBM3E",
+            "confidence": "high",
+            "note": "Each Blackwell Ultra GPU delivers about 5 PFLOPS of dense FP8 and 15 of dense FP4, with 279 GB of HBM3E, and 72 of them share one NVLink domain in a GB300 rack. That per-package compute and memory is the frontier the rest of this category is measured against.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/1k0p832eq8r5ca0u5383ie5o4tp3bst1.pdf",
+                "shows": "Blackwell Ultra datasheet, GB300 per GPU: \"FP4 Tensor Core 20 PFLOPS | 15 PFLOPS\", \"FP8/FP6 Tensor Core 10 PFLOPS\" (sparse; \"Dense is ½ sparse spec shown\"), \"279 GB HBM3E | 8 TB/s\", TDP up to 1,400 W",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "ccdffc064731cc160016f4c7a77ecfa37983038bcaf60e39190ba4175b39c7c8"
+              },
+              {
+                "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/y441155802qub41q118b2852i557jem5.pdf",
+                "shows": "Blackwell datasheet, HGX B200 per GPU: FP8/FP6 9 PFLOPS sparse, \"180 GB HBM3E | 7.7 TB/s\", TDP up to 1,000 W",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "ad8ed65e64974278670d8e6904c0e3020391027925e339bf28e75fdfe2d307d7"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "amd-instinct-mi350",
+          "product": "AMD Instinct MI350 Series",
+          "org_slug": "amd",
+          "org": "AMD",
+          "type": "hardware",
+          "description": "AMD Instinct MI350 Series is a datacenter GPU generation on AMD's CDNA 4 architecture, comprising the MI350X and the higher-power MI355X. Each GPU carries 288 GB of HBM3E and adds MXFP6 and MXFP4 formats for inference. The parts ship as eight-GPU OAM platforms in OEM servers and are programmed through AMD's ROCm software stack.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(GPU generation sold as OAM modules on eight-GPU platforms; scored as the silicon);datasheets:public(MI355X and MI350X datasheets, the CDNA 4 architecture white paper and the CDNA4 ISA reference guide);retail:distributor(through OEM servers such as the Dell PowerEdge XE9785);toolchain:open(ROCm under MIT, its compiler under Apache-2.0 with LLVM exceptions)",
+            "confidence": "high",
+            "note": "AMD publishes datasheets, an architecture white paper and the full CDNA 4 instruction-set reference, and the GPUs reach buyers through OEM servers such as Dell's. The ROCm stack that compiles for the part is open source, but the silicon's design is not published.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-mi355x-gpu-brochure.pdf",
+                "shows": "\"DATASHEET: AMD INSTINCT MI355X GPU\" with peak throughput by data type, 288 GB HBM3E and maximum board power",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "e1a411c53e034f3ea528a75383774a175f52ccd1a58f630d7717d1dca6a2f7c2"
+              },
+              {
+                "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna4-instruction-set-architecture.pdf",
+                "shows": "\"CDNA4 Instruction Set Architecture Reference Guide\", 5 August 2025",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "c459fb8db759006da52df57b5d7b913686ed7a68b52dc76e3f557f553a5d667f"
+              },
+              {
+                "url": "https://www.dell.com/en-us/shop/ipovw/poweredge-xe9785",
+                "shows": "Dell PowerEdge XE9785 configured with \"8 AMD Instinct MI355X 288GB 1400W OAM\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "bbdc252502c9d83c0ec010f2b05207b60278fed88348c15d5b4cf323590ad3fd"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ROCm/ROCm/HEAD/LICENSE",
+                "shows": "ROCm repository LICENSE: MIT License, Copyright 2023-2026 Advanced Micro Devices",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "toolchain"
+                ],
+                "http_status": 200,
+                "content_sha256": "a1f3488f19e24558526aaa54c30b32975d26167e5455a711a9f59959cda943c4"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/ROCm/llvm-project/HEAD/LICENSE.TXT",
+                "shows": "ROCm llvm-project LICENSE: \"Apache License v2.0 with LLVM Exceptions\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "toolchain"
+                ],
+                "http_status": 200,
+                "content_sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "GPU generation sold as OAM modules on eight-GPU platforms; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "MI355X and MI350X datasheets, the CDNA 4 architecture white paper and the CDNA4 ISA reference guide"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "distributor",
+                    "detail": "through OEM servers such as the Dell PowerEdge XE9785"
+                  }
+                ]
+              },
+              {
+                "key": "toolchain",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "ROCm under MIT, its compiler under Apache-2.0 with LLVM exceptions"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and AMD publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+                "shows": "The MI350 Series product page, read for a usage disclosure; it states none.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "2834362554c822169ec05dbe84daea1c9cd30c0d7b2dab6e74b474d32a1be8e0"
+              }
+            ]
+          },
+          "capability": {
+            "score": 5,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "MI355X: 5 PFLOPS dense OCP-FP8 (10.1 with sparsity), 10.1 PFLOPS MXFP4, 288 GB HBM3E at 8 TB/s, 1,400 W",
+            "confidence": "high",
+            "relative_to": "nvidia-blackwell",
+            "relation": "at",
+            "note": "The MI355X matches Blackwell Ultra's dense FP8 throughput at about 5 PFLOPS and carries slightly more memory, 288 GB of HBM3E at 8 TB/s. Its FP4 figure is lower than NVIDIA's, which is the one place the two generations differ materially.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+                "shows": "MI355X page: OCP-FP8 \"5 PFLOPs\", with structured sparsity \"10.1 PFLOPs\"; MXFP4 \"10.1 PFLOPs\"; 288 GB HBM3E, \"8 TB/s\"; \"1400W (TBP)\"",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "c292b5dc312aeb707c30b3422544a16bd245937ac81749e4c5076d7cff62ff64"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "google-tpu-ironwood",
+          "product": "Google TPU Ironwood (TPU7x)",
+          "org_slug": "google",
+          "org": "Google",
+          "type": "hardware",
+          "description": "Google TPU Ironwood, listed as TPU7x in Google Cloud, is Google's seventh-generation Tensor Processing Unit for training and inference. Each chip pairs two TensorCores and four SparseCores with 192 GB of HBM, and chips are joined by Google's inter-chip interconnect into large pods. It is offered as Google Cloud TPU capacity.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(TPU chip offered as Cloud TPU slices; scored as the silicon);datasheets:public(Cloud TPU documentation for TPU7x with per-chip compute, memory and interconnect);retail:rentable(rented as Cloud TPU capacity at a published per-chip-hour price; not sold as a part)",
+            "confidence": "medium",
+            "note": "Google documents Ironwood's per-chip compute, memory and interconnect in its public Cloud TPU documentation. Google does not sell the chip; it offers it only as Cloud TPU capacity that anyone can rent at a published price per chip-hour.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://cloud.google.com/tpu/docs/tpu7x",
+                "shows": "TPU7x documentation: per-chip table \"Peak compute per chip (FP8) (TFLOPs)\", \"HBM capacity per chip (GiB)\", \"HBM bandwidth per chip (GBps)\"; \"Each TPU7x chip contains two TensorCores and four SparseCores\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "31ff7a7d70fd8a5ed8bc99fbf58848718fd43defed8259d400fc74dfd423a6cc"
+              },
+              {
+                "url": "https://docs.cloud.google.com/tpu/docs/release-notes",
+                "shows": "Cloud TPU release notes: \"Generally available : TPU7x is generally available (GA).\"",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "6760c35ea42557bcaf6ed7defbc2b55ee541333f647f087fdaec94ee8702220e"
+              },
+              {
+                "url": "https://cloud.google.com/tpu/pricing",
+                "shows": "Cloud TPU pricing page: \"Prices displayed here are per chip-hour in USD\"; the table lists \"Ironwood us-central1 Iowa $12.00\" on demand, with DWS Flex-start, Calendar Mode and one- and three-year commitment prices.",
+                "accessed": "2026-09-28",
+                "http_status": 200,
+                "content_sha256": "3db91f1ff2b1469fdc105007e0dc252388102e6f50643046a47f52d0146b7a1b",
+                "establishes": [
+                  "retail"
+                ]
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "TPU chip offered as Cloud TPU slices; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "Cloud TPU documentation for TPU7x with per-chip compute, memory and interconnect"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "rentable",
+                    "detail": "rented as Cloud TPU capacity at a published per-chip-hour price; not sold as a part"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and Google publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://cloud.google.com/tpu/docs/tpu7x",
+                "shows": "The TPU7x documentation page, read for a usage disclosure; it states none.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "31ff7a7d70fd8a5ed8bc99fbf58848718fd43defed8259d400fc74dfd423a6cc"
+              }
+            ]
+          },
+          "capability": {
+            "score": 5,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "4,614 TFLOPS FP8 and 2,307 TFLOPS BF16 peak per chip, 192 GiB HBM at 7.4 TB/s",
+            "confidence": "high",
+            "relative_to": "nvidia-blackwell",
+            "relation": "at",
+            "note": "Each Ironwood chip is rated at about 4.6 PFLOPS of FP8 with 192 GiB of HBM, close to Blackwell Ultra's dense FP8 throughput and memory. Google states no sparsity for the figure.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://cloud.google.com/tpu/docs/tpu7x",
+                "shows": "TPU7x per-chip table: \"Peak compute per chip (FP8) (TFLOPs)\" 4614, \"Peak compute per chip (BF16)\" 2307, \"HBM capacity per chip (GiB)\" 192, \"HBM bandwidth per chip (GBps)\" 7380",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "31ff7a7d70fd8a5ed8bc99fbf58848718fd43defed8259d400fc74dfd423a6cc"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "cerebras-wse-3",
+          "product": "Cerebras WSE-3",
+          "org_slug": "cerebras-systems",
+          "org": "Cerebras Systems",
+          "type": "hardware",
+          "description": "Cerebras WSE-3 is a wafer-scale AI processor: one 46,225 mm² silicon wafer carrying 900,000 AI cores and 44 GB of on-wafer SRAM, rather than a chip cut from a wafer. It is sold inside Cerebras systems, the CS-3 and the rack-scale CS-4, whose WSE-3 Turbo is a higher-clocked refresh of the same wafer.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(wafer-scale processor sold inside CS-3 and CS-4 systems; scored as the silicon);datasheets:public(CS-4 datasheet with per-wafer specifications, and the wafer-scale architecture white paper);retail:open_market(CS-4 systems sold by Cerebras for installation in customers' own datacenters, first shipments this quarter)",
+            "confidence": "high",
+            "note": "Cerebras publishes a datasheet with per-wafer specifications and a white paper on the architecture, and sells its CS-4 systems for installation in customers' own datacenters. The wafer is only sold inside a Cerebras system, and none of its design is published.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://cdn.sanity.io/files/e4qjo92p/production/bb028ae2422089dfbcc9fd2455c021f3625c7a75.pdf",
+                "shows": "CS-4 datasheet: \"CS-4 Specifications\" table and \"WSE-3 Turbo (PER WAFER)\" table",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "de68d10a77a40ead10e2dc689556f2424e5227be128f75864f1fb9e61910ec8d"
+              },
+              {
+                "url": "https://cdn.sanity.io/files/e4qjo92p/production/2d7fa58e3b820715664bcf42097e86c05070c161.pdf",
+                "shows": "White paper \"The Cerebras Wafer-Scale Architecture for Deep Learning\" by Sean Lie",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "57d9b501c0fd70f33bac14f8f4d3cccc02a0edd57c91f1a5c4fc82854d090c0b"
+              },
+              {
+                "url": "https://www.cerebras.ai/cs4",
+                "shows": "CS-4 page: \"First CS-4 shipments begin this quarter.\" and \"Bring the fastest AI to your data center.\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "dbe4b528cecffe617c889badb3ae194bcd2048cbe8548a2131f8f8e980ff3e78"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "wafer-scale processor sold inside CS-3 and CS-4 systems; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "CS-4 datasheet with per-wafer specifications, and the wafer-scale architecture white paper"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open_market",
+                    "detail": "CS-4 systems sold by Cerebras for installation in customers' own datacenters, first shipments this quarter"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and Cerebras publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://www.cerebras.ai/chip",
+                "shows": "The WSE-3 Turbo chip page, read for a usage disclosure; it states none.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "d8b328419c51c00654ca33b63715aad1b1bc95f534fce0b01f99e858d2ab8a61"
+              }
+            ]
+          },
+          "capability": {
+            "score": 5,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "WSE-3 Turbo: 250 PFLOPS sparse FP16 per wafer, 900,000 cores, 44 GB on-wafer SRAM at 43.2 PB/s; three wafers per CS-4",
+            "confidence": "medium",
+            "relative_to": "nvidia-blackwell",
+            "relation": "at",
+            "note": "A single WSE-3 Turbo wafer is quoted at 250 PFLOPS of sparse FP16 with memory bandwidth in petabytes per second, far beyond any other package here. Its 44 GB of on-wafer memory is less than a Blackwell GPU carries, so large models are streamed from external memory or spread across several systems.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://cdn.sanity.io/files/e4qjo92p/production/bb028ae2422089dfbcc9fd2455c021f3625c7a75.pdf",
+                "shows": "CS-4 datasheet, per wafer: \"900,000 cores; 44 GB SRAM\", \"AI Compute 250 PFLOPS*\", \"Memory Bandwidth 43.2 PB/s\", \"*AI compute shown as sparse FP16\"",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "de68d10a77a40ead10e2dc689556f2424e5227be128f75864f1fb9e61910ec8d"
+              },
+              {
+                "url": "https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine",
+                "shows": "WSE-3 announcement: \"125 petaflops of peak AI performance through 900,000 AI optimized compute cores ... 44GB on-chip SRAM\"",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "404ba7a9e909b56b6ba2f1d335c7e47469bf50fddebd3bbd5d938f6d4c3dc5d6"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "aws-trainium3",
+          "product": "AWS Trainium3",
+          "org_slug": "amazon-web-services",
+          "org": "Amazon Web Services",
+          "type": "hardware",
+          "description": "AWS Trainium3 is Amazon Web Services' fourth-generation AI chip and its first on a 3 nm process, built for training and serving large models. Each device carries 144 GiB of HBM, and up to 144 devices join over NeuronLink in a Trn3 UltraServer. It is available only as EC2 Trn3 capacity, programmed through the Neuron SDK.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(AWS chip offered as EC2 Trn3 instances and UltraServers; scored as the silicon);datasheets:public(Neuron documentation architecture pages with per-device compute, memory and interconnect);retail:rentable(rented as EC2 Trn3 instances and UltraServers; never sold as a part);toolchain:partial(the neuronx-cc compiler is proprietary; torch-neuronx, the NKI library and vLLM integration are open repositories)",
+            "confidence": "medium",
+            "note": "AWS documents Trainium3's compute, memory and interconnect in its public Neuron documentation, and parts of the Neuron stack are open source, though the compiler is not. AWS does not sell the chip; it offers it only as EC2 Trn3 capacity that anyone can rent.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html",
+                "shows": "Neuron documentation, Trainium3: \"2,517 MXFP8/MXFP4 TFLOPS\", \"144 GiB of device memory, with 4.9 TB/sec of bandwidth\", NeuronLink-v4 at 2.56 TB/sec per device",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "347085a8a077cb7295e6c06683f8d866ab4919bfea590ac3f5c9878bc5f0d55b"
+              },
+              {
+                "url": "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/",
+                "shows": "\"AWS announces the general availability of Amazon Elastic Compute Cloud (Amazon EC2) Trn3 UltraServers powered by our fourth-generation AI chip Trainium3\"; \"Trn3 UltraServers can scale up to 144 Trainium3 chips (362 FP8 PFLOPs total) and are available in EC2 UltraClusters 3.0\".",
+                "accessed": "2026-09-28",
+                "http_status": 200,
+                "content_sha256": "a9942c486de987f201a834879c0c886e2cd70d776e2d231f792e41fe0b733a0d",
+                "establishes": [
+                  "retail"
+                ]
+              },
+              {
+                "url": "https://pypi.org/pypi/neuronx-cc/json",
+                "shows": "PyPI metadata for neuronx-cc, the Neuron compiler: \"license\": \"Proprietary\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "toolchain"
+                ],
+                "http_status": 200,
+                "content_sha256": "497dc5dcf1862b7f6f37d28b59d6b7919065823440b2a0b41f2bbd00b997771d"
+              },
+              {
+                "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/oss/index.html",
+                "shows": "Neuron open-source repositories page listing aws-neuron/torch-neuronx, aws-neuron/nki-library and vllm-project/vllm-neuron",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "toolchain"
+                ],
+                "http_status": 200,
+                "content_sha256": "2665575807c9796d2b0148d1a110affc7564661f909e62f44ab5ff8fa70d80fa"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "AWS chip offered as EC2 Trn3 instances and UltraServers; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "Neuron documentation architecture pages with per-device compute, memory and interconnect"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "rentable",
+                    "detail": "rented as EC2 Trn3 instances and UltraServers; never sold as a part"
+                  }
+                ]
+              },
+              {
+                "key": "toolchain",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "partial",
+                    "detail": "the neuronx-cc compiler is proprietary; torch-neuronx, the NKI library and vLLM integration are open repositories"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and AWS publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://aws.amazon.com/ai/machine-learning/trainium/",
+                "shows": "The Trainium product page, read for a usage disclosure; it states none for Trainium3.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "3deac880607331957c92585032f3a1d053d805f46adaf3349766f1dbce4e03c7"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "2,517 TFLOPS dense MXFP8/MXFP4, 671 TFLOPS BF16, 144 GiB HBM at 4.9 TB/s per device",
+            "confidence": "high",
+            "relative_to": "nvidia-blackwell",
+            "relation": "one_below",
+            "note": "Each Trainium3 device delivers about 2.5 PFLOPS of dense MXFP8 with 144 GiB of HBM, half of Blackwell Ultra's dense FP8 throughput with about half its memory. AWS compensates at the system level, joining up to 144 devices in one UltraServer.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html",
+                "shows": "Trainium3 device: \"2,517 MXFP8/MXFP4 TFLOPS\", \"671 BF16/FP16/TF32 TFLOPS\", \"144 GiB of device memory, with 4.9 TB/sec of bandwidth\"",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "347085a8a077cb7295e6c06683f8d866ab4919bfea590ac3f5c9878bc5f0d55b"
+              },
+              {
+                "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trn3-arch.html",
+                "shows": "\"The EC2 Trn3 Gen2 UltraServers deliver 362 PetaFLOPS of dense MXFP8 compute ... 36 servers with 4 Trainium3 devices per server\"",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "c1042fe2ed0698e01970a0de22bf89b4e0be8c81c6aa9a03e3c8e05440338d43"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "intel-gaudi-3",
+          "product": "Intel Gaudi 3",
+          "org_slug": "intel",
+          "org": "Intel",
+          "type": "hardware",
+          "description": "Intel Gaudi 3 is a datacenter AI accelerator built from two compute dies with matrix engines and programmable tensor cores, 128 GB of HBM2e and 24 integrated 200 Gb Ethernet ports for scale-out without a separate network card. It ships as an OAM module and as the HL-338 PCIe card, in OEM servers and on IBM Cloud.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(accelerator sold as OAM modules and a PCIe card; scored as the silicon);datasheets:public(Gaudi 3 white paper with the full specification table and card interfaces);retail:distributor(through OEM servers, Dell PowerEdge XE9680 and Supermicro X14)",
+            "confidence": "high",
+            "note": "Intel publishes a detailed white paper and specification table for Gaudi 3 with no registration, and the part ships in Dell and Supermicro servers. Intel publishes no design files for the accelerator itself.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf",
+                "shows": "Intel Gaudi 3 AI accelerator white paper: specification table against Gaudi 2, OAM and HL-338 PCIe card interfaces, \"up to 900W Total Device Power\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "cecab8cf5e553e81a11c06256e949570625ef3b1a5f440765ee8b3a847d5816e"
+              },
+              {
+                "url": "https://cdrdv2-public.intel.com/845118/gaudi-3-ai-accelerator-30-3-30.pdf",
+                "shows": "Intel Gaudi 3 overview, availability: \"Supermicro X14 ... Dell PowerEdge XE9680 ... Shipping Q225 Shipping Q125\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "ed24c85ab9399cf952578d06e0821ac287f80bf998b2d58c8db55d7b426035cd"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "accelerator sold as OAM modules and a PCIe card; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "Gaudi 3 white paper with the full specification table and card interfaces"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "distributor",
+                    "detail": "through OEM servers, Dell PowerEdge XE9680 and Supermicro X14"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and Intel publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://cdrdv2-public.intel.com/845118/gaudi-3-ai-accelerator-30-3-30.pdf",
+                "shows": "Intel's Gaudi 3 overview, read for a usage disclosure; it names customers but no installed base.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "ed24c85ab9399cf952578d06e0821ac287f80bf998b2d58c8db55d7b426035cd"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "1,678 TFLOPS FP8 and BF16 matrix, 128 GB HBM2e at 3.7 TB/s, up to 900 W (OAM)",
+            "confidence": "high",
+            "relative_to": "nvidia-blackwell",
+            "relation": "one_below",
+            "note": "Gaudi 3 delivers about 1.7 PFLOPS of FP8 or BF16 matrix compute with 128 GB of HBM2e. That is roughly a third of Blackwell Ultra's dense FP8 throughput with under half its memory.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf",
+                "shows": "Gaudi 3 white paper: \"1.8 PFlops of FP8 and BF16 compute, 128 GB of HBM2e memory capacity, and 3.7 TB/s\"; table \"FP8 MME TFLOPS 865 1678\"",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "cecab8cf5e553e81a11c06256e949570625ef3b1a5f440765ee8b3a847d5816e"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "d-matrix-corsair",
+          "product": "d-Matrix Corsair",
+          "org_slug": "d-matrix",
+          "org": "d-Matrix",
+          "type": "hardware",
+          "description": "d-Matrix Corsair is an inference accelerator built on digital in-memory compute, in which matrix arithmetic happens inside the SRAM that holds the weights. Each PCIe card carries two packages of four chiplets, 2 GB of this performance memory and up to 256 GB of LPDDR5 capacity memory, and computes natively in block floating-point (MX) formats.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(accelerator sold as PCIe cards, two packages per card; scored as the silicon);datasheets:public(Corsair product brief with the card specification table, and a technical white paper);retail:restricted(made available to select, qualified customers)",
+            "confidence": "medium",
+            "note": "d-Matrix publishes a specification table and a technical white paper for Corsair, but supplies it only to select, qualified customers, so it cannot simply be bought. This score is provisional until the map rules on silicon sold only to approved buyers.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://d-matrix.ai/pdf/d-Matrix-Corsair-Product-Brief-FINAL.pdf",
+                "shows": "Corsair product brief, Table 1 card specifications: \"Compute TFLOPS (8 bit dense) 2400\", \"Performance Memory 2 GB\", \"Capacity Memory Up to 256 GB\", 600 W auxiliary input",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "3bd86746cd450745542f4dc9b039f294c3d8d22b7282baf6330d0ea2cd1406bc"
+              },
+              {
+                "url": "https://d-matrix.ai/pdf/d-Matrix-WhitePaper-Technical-FINAL.pdf",
+                "shows": "d-Matrix technical white paper on the Corsair architecture",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "3f872c3923ac9d99fbd3f391bd838d3c0042482217ca6493b81767d09bbbc7fa"
+              },
+              {
+                "url": "https://www.d-matrix.ai/announcements/d-matrix-corsair-ai-inference-platform-enters-full-production-to-meet-customer-demand/",
+                "shows": "\"d-Matrix's Corsair inference platform is being made available to select, qualified customers\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "e8736cc285b860832c0d8a8b69c6eab20ab4721a46377df7895a41c580e095ec"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "accelerator sold as PCIe cards, two packages per card; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "Corsair product brief with the card specification table, and a technical white paper"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "restricted",
+                    "detail": "made available to select, qualified customers"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and d-Matrix publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://www.d-matrix.ai/product/",
+                "shows": "The Corsair product page, read for a usage disclosure; it states none.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "ace2b1ecd300da8ecc6530e13baa79d2e6f3dd0456b59e0ef3d09a3a53975531"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "Per PCIe card (two packages): 2,400 TFLOPS 8-bit dense, 9,600 TFLOPS 4-bit dense, 2 GB performance memory at 150 TB/s, up to 256 GB capacity memory at 400 GB/s",
+            "confidence": "medium",
+            "relative_to": "intel-gaudi-3",
+            "relation": "at",
+            "note": "A Corsair card delivers 2,400 TFLOPS of dense 8-bit block floating point, above Gaudi 3's FP8 figure, with in-memory bandwidth far beyond HBM. Only 2 GB of that fast memory sits on each card, so large models must be spread across many cards or served from slower LPDDR5.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://d-matrix.ai/pdf/d-Matrix-Corsair-Product-Brief-FINAL.pdf",
+                "shows": "Product brief Table 1: \"Compute TFLOPS (8 bit dense) 2400\", \"Compute TFLOPS (4 bit dense) 9600\", \"Performance Memory 2 GB\", \"Performance Memory bandwidth 150 TB/s\", \"Capacity Memory Up to 256 GB\", \"Capacity Memory bandwidth 400 GB/s\"",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "3bd86746cd450745542f4dc9b039f294c3d8d22b7282baf6330d0ea2cd1406bc"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "tenstorrent-blackhole",
+          "product": "Tenstorrent Blackhole",
+          "org_slug": "tenstorrent",
+          "org": "Tenstorrent",
+          "type": "hardware",
+          "description": "Tenstorrent Blackhole is an AI processor combining a grid of Tensix compute cores with 16 general-purpose RISC-V cores and 32 GB of GDDR6, with Ethernet links for joining chips into larger meshes. It ships as the p100 and p150 PCIe cards, sold from Tenstorrent's own store and programmed through its open-source software stack.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(processor sold as p100a and p150 PCIe cards; scored as the silicon);datasheets:public(card specifications and the Tenstorrent ISA documentation for Blackhole);retail:open_market(cards listed on tenstorrent.com with prices and an add-to-cart path);toolchain:open(TT-Metalium, the TT-MLIR compiler and TT-Forge under Apache-2.0)",
+            "confidence": "high",
+            "note": "Tenstorrent publishes card specifications and low-level ISA documentation, and sells the cards from its own online store. Its whole software stack, compiler included, is open source; what keeps it from scoring higher is that the silicon design is not published.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/tenstorrent/tt-isa-documentation/HEAD/BlackholeA0/README.md",
+                "shows": "tt-isa-documentation, Blackhole: \"Each Blackhole ASIC contains: 140x Tensix tile ... 24x DRAM tile, collectively exposing 32 GiB of GDDR6\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "f7750b350ef427978fc9990dbb82a98382b3cfa71390e2eabd49db304fba494a"
+              },
+              {
+                "url": "https://tenstorrent.com/en/hardware/cards",
+                "shows": "Cards page: \"Blackhole® p100a $999 ... Add to Cart ... In stock: Ships in 2 weeks\"; \"p150a $1,399 Active cooling p150b $1,399 Passive cooling\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "retail",
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "350d27acfbb4da7247f7b557148d4c9048496d8954e6a1df3029dcdf754b39b8"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/tenstorrent/tt-metal/HEAD/LICENSE",
+                "shows": "tt-metal LICENSE: Apache License, Version 2.0",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "toolchain"
+                ],
+                "http_status": 200,
+                "content_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/tenstorrent/tt-mlir/HEAD/LICENSE",
+                "shows": "tt-mlir LICENSE: Apache License, Version 2.0",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "toolchain"
+                ],
+                "http_status": 200,
+                "content_sha256": "c8e9ed99510a43c6cb05b6651472cc09875d29009728b97ff706072a4ac8692b"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/tenstorrent/tt-forge/HEAD/LICENSE",
+                "shows": "tt-forge LICENSE: Apache License, Version 2.0",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "toolchain"
+                ],
+                "http_status": 200,
+                "content_sha256": "ea25562d0abbeda191455e6d3d7f2ec208d89591a9b9fbd30405299cf2e1401e"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "processor sold as p100a and p150 PCIe cards; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "card specifications and the Tenstorrent ISA documentation for Blackhole"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open_market",
+                    "detail": "cards listed on tenstorrent.com with prices and an add-to-cart path"
+                  }
+                ]
+              },
+              {
+                "key": "toolchain",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "TT-Metalium, the TT-MLIR compiler and TT-Forge under Apache-2.0"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and Tenstorrent publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://tenstorrent.com/en/hardware/cards",
+                "shows": "The Blackhole cards page, read for a usage disclosure; it states none.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "350d27acfbb4da7247f7b557148d4c9048496d8954e6a1df3029dcdf754b39b8"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "p150: 664 TFLOPS BLOCKFP8, 32 GB GDDR6 at 512 GB/s, 300 W",
+            "confidence": "high",
+            "relative_to": "intel-gaudi-3",
+            "relation": "one_below",
+            "note": "Each Blackhole card delivers about 660 TFLOPS in Tenstorrent's block FP8 format with 32 GB of GDDR6 on a 300 W card. That is under half of Gaudi 3's FP8 throughput and a quarter of its memory, with no HBM.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://tenstorrent.com/en/hardware/cards",
+                "shows": "Card specification table: \"Memory 28 GB GDDR6 32 GB GDDR6 32 GB GDDR6 ... 448 GB/sec 512 GB/sec 512 GB/sec TeraFLOPS (BLOCKFP8) 664 664 664 TBP (Total Board Power) 300W\"",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "350d27acfbb4da7247f7b557148d4c9048496d8954e6a1df3029dcdf754b39b8"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "furiosa-rngd",
+          "product": "FuriosaAI RNGD",
+          "org_slug": "furiosaai",
+          "org": "FuriosaAI",
+          "type": "hardware",
+          "description": "FuriosaAI RNGD, pronounced \"renegade\", is an inference accelerator built on FuriosaAI's tensor contraction processor architecture, with 48 GB of HBM3 on a 180 W PCIe card meant for air-cooled datacenters. It supports BF16, FP8, INT8 and INT4, and ships as single cards and in eight-card NXT RNGD servers.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(accelerator sold as a PCIe card and in eight-card servers; scored as the silicon);datasheets:public(RNGD datasheet, the published specification page and the ISCA 2024 architecture paper);retail:open_market(NXT RNGD servers orderable from FuriosaAI; single cards through its access program)",
+            "confidence": "high",
+            "note": "FuriosaAI publishes a datasheet, a full specification page and a peer-reviewed paper on the chip's architecture, and takes orders for its eight-card servers directly. The chip's design files are not published.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://cdn.prod.website-files.com/69289524195a1f9e06ade49b/6979171827e7b80294ca6913_4b1b72a5b8212206153cb0e1a2ea346b_fai-datasheetRNGD-19-v1.1-A4-CMYK.pdf",
+                "shows": "RNGD datasheet: \"180 W TDP\", \"48 GB HBM3 Capacity\", \"256 MB On-chip SRAM\", \"512 TFLOPS (FP8)\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "254ec797bd09cb8c6978ed11c86a44b00679f3799d481a77587966e117cd5fd4"
+              },
+              {
+                "url": "https://furiosa.ai/download/FuriosaAI-tensor-contraction-processor-isca24",
+                "shows": "ISCA 2024 paper \"TCP: A Tensor Contraction Processor for AI Workloads\", FuriosaAI",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "a8c4ca98d8f5d192dd579438d26ff413a11769061992126391ad196e71dceef0"
+              },
+              {
+                "url": "https://cdn.prod.website-files.com/69289524195a1f9e06ade49b/6a20c7b1786d953b2ababff5_DatasheetsRNGD-Server-ENG-210x297mm-master-20260603-02.pdf",
+                "shows": "NXT RNGD Server datasheet: \"Available to order today.\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "bca97c36650428dd20a7fa4b80352756df9afbad497a04327fb94979e5ecc34d"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "accelerator sold as a PCIe card and in eight-card servers; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "RNGD datasheet, the published specification page and the ISCA 2024 architecture paper"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open_market",
+                    "detail": "NXT RNGD servers orderable from FuriosaAI; single cards through its access program"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and FuriosaAI publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://furiosa.ai/rngd",
+                "shows": "The RNGD product page, read for a usage disclosure; it states none.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "6cfa67d6b1e1c0bc09c8ef1c5d5d1229c52a126cc94941ea6fca7e5ac54dc753"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "512 TFLOPS FP8, 256 TFLOPS BF16, 512 TOPS INT8, 48 GB HBM3 at 1.5 TB/s, 180 W",
+            "confidence": "high",
+            "relative_to": "intel-gaudi-3",
+            "relation": "one_below",
+            "note": "RNGD delivers 512 TFLOPS of FP8 with 48 GB of HBM3 inside a 180 W card. That is under a third of Gaudi 3's FP8 throughput and well under half its memory, at a fifth of its power.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://furiosa.ai/renegade-spec",
+                "shows": "RNGD specification page: \"BF16 256TFLOPS FP8 512TFLOPS INT8 512TOPS INT4 1024TOPS Memory Bandwidth HBM3 1.5TB/s\", \"HBM3 48GB\", \"Thermal Design Power (TDP) 180W\"",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "cc65b382385729a31d4191c5d54b42dd56e813ce3b3cd4339dab212e9f9aedec"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "sambanova-sn40l",
+          "product": "SambaNova SN40L RDU",
+          "org_slug": "sambanova-systems",
+          "org": "SambaNova Systems",
+          "type": "hardware",
+          "description": "SambaNova SN40L is a reconfigurable dataflow unit (RDU) for inference that maps a model's operations onto the chip as a dataflow graph rather than running kernels one at a time. It uses a three-tier memory of on-chip SRAM, 64 GB of HBM2E and up to 512 GB of DDR5 to hold many models at once, and ships in SambaRack systems.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(dataflow processor sold inside SambaRack systems; scored as the silicon);datasheets:brief(a product brochure and a specification table on the product page; no datasheet with power or interfaces)",
+            "confidence": "medium",
+            "note": "SambaNova publishes a brochure and a short specification table for the SN40L, but no datasheet giving the chip's power or interfaces, and its system sales are arranged directly rather than listed. This score is provisional until the map settles how thin vendor documentation is read.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://sambanova.ai/hubfs/SambaNova%20SN40%20RDU.pdf",
+                "shows": "SambaNova SN40 RDU brochure: three-tier memory hierarchy and \"10KW Average power per SambaRack\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "95d536d64da181e2d4951a9179e3c57bf11591b4915c64f9fc192f1fdde78a3f"
+              },
+              {
+                "url": "https://sambanova.ai/products/sn40l-rdu-ai-chip",
+                "shows": "SN40L product page table comparing SN50 and SN40: compute, on-chip SRAM, HBM2E, DDR5 and scale-up",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "802ad23619a2cc4d98bc006456a6dd6ac8525ae6b35d02b82e4df057bc7eca86"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "dataflow processor sold inside SambaRack systems; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "brief",
+                    "detail": "a product brochure and a specification table on the product page; no datasheet with power or interfaces"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and SambaNova publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://sambanova.ai/products/sn40l-rdu-ai-chip",
+                "shows": "The SN40L product page, read for a usage disclosure; it states none.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "802ad23619a2cc4d98bc006456a6dd6ac8525ae6b35d02b82e4df057bc7eca86"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "640 TFLOPS per chip (precision not stated), 520 MB on-chip SRAM, 64 GB HBM2E, up to 512 GB DDR5; up to 16 RDUs per system",
+            "confidence": "medium",
+            "relative_to": "intel-gaudi-3",
+            "relation": "one_below",
+            "note": "SambaNova rates the SN40L at 640 TFLOPS without naming the precision, and its three memory tiers let a 16-chip system keep many models resident. That is well under half of Gaudi 3's matrix throughput, with half its HBM.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://sambanova.ai/products/sn40l-rdu-ai-chip",
+                "shows": "Product page table, SN50 | SN40: \"Compute 1600 TFLOPS at BF16 3200 TFLOPS at FP8 | 640 TFLOPS\"; SRAM 432 MB | 520 MB; HBM2E 64 GB | 64 GB; DDR5 up to 512 GB; scale-up up to 256 | up to 16 RDUs",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "802ad23619a2cc4d98bc006456a6dd6ac8525ae6b35d02b82e4df057bc7eca86"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "qualcomm-cloud-ai-100",
+          "product": "Qualcomm Cloud AI 100 (incl. Ultra)",
+          "org_slug": "qualcomm",
+          "org": "Qualcomm",
+          "type": "hardware",
+          "description": "Qualcomm Cloud AI 100 is a line of inference accelerator cards for datacenter servers; the Ultra model puts 64 AI cores, 576 MB of SRAM and 128 GB of LPDDR4x on one 150 W PCIe card. Qualcomm pitches it at serving models of up to about 100 billion parameters on a single card.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(accelerator sold as PCIe cards; scored as the silicon);datasheets:public(the Cloud AI SDK documentation's hardware architecture page, with a per-card specification table and the design of the SoC and its AI cores);retail:distributor(the Cloud AI 100 Ultra reaches buyers in partners' systems: Innodisk's APEX-X100-Q server, listed in Qualcomm's device catalog, ships with the Ultra card and carries a part number to order)",
+            "confidence": "medium",
+            "note": "Qualcomm documents the Cloud AI 100's hardware in its Cloud AI SDK documentation, with a specification table for each card and a description of the chip and its AI cores. The Ultra card reaches buyers through system partners: Innodisk's APEX-X100-Q server ships with it and has its own order number, and Cirrascale rents it by the hour at a published price. Qualcomm publishes no card price, and the chip's design files are not published.",
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://qualcomm.github.io/cloud-ai-sdk-pages/latest/Getting-Started/Architecture/index.html",
+                "shows": "Cloud AI SDK documentation, \"Hardware architecture\": per-SKU table for AI 100 Standard, Pro, Ultra and AI 080 Ultra (AI cores, DDR capacity and bandwidth, SRAM, FP16 and Int8 throughput, host PCIe link, TDP, form factor); \"The Ultra SKU has four SoCs per card\"",
+                "accessed": "2026-12-21",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "aacb5884e4f2a754a4b6c0696d7dfd6a1ce9e260cb4f1c24a95177431f4652df"
+              },
+              {
+                "url": "https://www.qualcomm.com/internet-of-things/device-finder/innodisk-apex-x100-q00",
+                "shows": "Qualcomm device finder, Innodisk APEX-X100-Q00: \"Intel-Based AI System with Qualcomm® Cloud AI 100 Ultra Accelerator ... featuring 870 TOPS (INT8), 128 GB VRAM, and a 150 W\" TDP",
+                "accessed": "2026-12-21",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "7b8e67031816bc7d102e896c12c2a0ebc1e9786efd6a97bb3cb84358be2fe2e5"
+              },
+              {
+                "url": "https://www.innodisk.com/upload/file/apex-x100-q_datasheet.pdf",
+                "shows": "Innodisk APEX-X100-Q datasheet: \"Intel-Based AI System with Qualcomm Cloud AI 100 Ultra Accelerator\"; \"Cloud AI 100 Ultra pre-installed\"; ORDER INFORMATION, Part Number \"APEX-X100-Q00\", \"APEX-X100-Q00 System\"",
+                "accessed": "2026-12-22",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "2742bda48618f91358ea59b71451725f182c2f44ae3ce9ac7b229eb13e9277bc"
+              },
+              {
+                "url": "https://www.cirrascale.com/pricing",
+                "shows": "Cirrascale pricing, Qualcomm Cloud: \"Qualcomm AI 100 Ultra 128 vCPU 512GB (2) 3.84TB NVMe As low as $1.59/GPUhr\"",
+                "accessed": "2026-12-21",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "b084a250cc376694fdf3ea8a9d809e492363f76f39ef8e3277abebb8cb6cf291"
+              },
+              {
+                "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Prod-Brief-QCOM-Cloud-AI-100-Ultra.pdf",
+                "shows": "Cloud AI 100 Ultra product brief: \"Form factor: PCIe FH3/4L\", \"TDP: 150W\", \"ML capacity (INT8): 870 TOPs\"",
+                "accessed": "2026-12-21",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "2f580c7881e870b1d4859253124c67def761a6bf4ea482613bee38795ff73899"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "accelerator sold as PCIe cards; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "the Cloud AI SDK documentation's hardware architecture page, with a per-card specification table and the design of the SoC and its AI cores"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "distributor",
+                    "detail": "the Cloud AI 100 Ultra reaches buyers in partners' systems: Innodisk's APEX-X100-Q server, listed in Qualcomm's device catalog, ships with the Ultra card and carries a part number to order"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and Qualcomm publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Prod-Brief-QCOM-Cloud-AI-100-Ultra.pdf",
+                "shows": "The Cloud AI 100 Ultra product brief, read for a usage disclosure; it states none.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "2f580c7881e870b1d4859253124c67def761a6bf4ea482613bee38795ff73899"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "Cloud AI 100 Ultra card: 870 INT8 TOPS, 576 MB on-die SRAM, 128 GB LPDDR4x at 548 GB/s, 150 W; no FP8 figure",
+            "confidence": "medium",
+            "relative_to": "intel-gaudi-3",
+            "relation": "one_below",
+            "note": "The Ultra card is rated at 870 INT8 TOPS with 128 GB of LPDDR4x at 150 W, and Qualcomm publishes no FP8 figure. That is about half of Gaudi 3's 8-bit throughput, with slower memory than any HBM part here.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Prod-Brief-QCOM-Cloud-AI-100-Ultra.pdf",
+                "shows": "Product brief: \"ML capacity (INT8): 870 TOPs\", \"On-die SRAM: 576 MB\", \"On-card DRAM: 128 GB LPR4x 548 GB/s\", \"TDP: 150W\"",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "2f580c7881e870b1d4859253124c67def761a6bf4ea482613bee38795ff73899"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-21"
+          }
+        },
+        {
+          "slug": "huawei-ascend-950",
+          "product": "Huawei Ascend 950 (950PR/950DT)",
+          "org_slug": "huawei",
+          "org": "Huawei",
+          "type": "hardware",
+          "description": "Huawei Ascend 950 is an AI processor whose two versions share one chip design and differ in the high-bandwidth memory packaged with it: the 950PR, with up to 128 GB, for the prefill stage of inference and recommendation, and the 950DT, with up to 144 GB at 4 TB/s, for decoding and training. It supports FP8, MXFP8, MXFP4 and Huawei's HiF8 formats and links chips over Huawei's UnifiedBus interconnect. The 950PR ships in the Atlas 350 PCIe card, and the 950DT is announced for Atlas 950 SuperPoD systems.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "governing_release": "Ascend 950 (the 950PR, shipping in the Atlas 350 card; the 950DT, sharing its design, announced for the fourth quarter of 2026)",
+            "components": "form_factor:chipset(one chip design sold as the 950PR in the Atlas 350 PCIe card, with the 950DT announced for Atlas 950 SuperPoD systems; scored as the silicon);datasheets:public(the Ascend 950 NPU architecture white paper with a per-SKU specification table, and the Atlas 350 technical specifications page);retail:open_market(Atlas 350 card on general sale; its product page links Huawei's how-to-buy price inquiry)",
+            "confidence": "high",
+            "note": "Huawei publishes an architecture white paper for the Ascend 950 with a full specification table for each version, and sells the Atlas 350 card that carries it. The chip's design files are not published.",
+            "last_verified": "2026-09-27",
+            "sources": [
+              {
+                "url": "https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%B6%E6%9E%84%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf",
+                "shows": "Ascend 950 NPU architecture white paper, table 3-1: \"HiF8/MXFP8/FP8 (TFLOPS) 919/804 | 1034/919/804\", \"Memory 容量（GB） 128/112 | 144/96\", \"Memory 带宽（TB/s） 1.6/1.4 | 4\"",
+                "accessed": "2026-09-27",
+                "establishes": [
+                  "datasheets",
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "ece3405e6a17fabdd462338fb94266558649a6407a2f28008403211387b3a927"
+              },
+              {
+                "url": "https://www.hiascend.com/hardware/accelerator-card",
+                "shows": "Atlas 350 technical specifications: \"扩高*全长*双宽（OH FL DW） PCIe标卡形态\", \"804 TFLOPS mxFP8/HiF8/mxFP6/INT8\", \"112 GB HBM，带宽1.4TB/s\", \"PCIe 5.0 x16\", \"最大功耗 ≤600W\"; a \"项目咨询\" link to e.huawei.com/cn/how-to-buy/get-price-info",
+                "accessed": "2026-09-27",
+                "establishes": [
+                  "datasheets",
+                  "form_factor",
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "efd80e1a2390e755a13e60cdc119d66a141dd342713691dfcde0ded48b34f897"
+              },
+              {
+                "url": "https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech",
+                "shows": "Huawei Connect keynote: \"The Ascend 950PR and Ascend 950DT chips will use the same Ascend 950 Die\"; the 950PR \"will support two product form factors at first: computing cards and SuperPoD servers\"; \"The Ascend 950DT chip will be available in the fourth quarter of 2026\"",
+                "accessed": "2026-09-27",
+                "establishes": [
+                  "form_factor"
+                ],
+                "http_status": 200,
+                "content_sha256": "a57b4650934cc2d2a65746fce02adca32078cade4bcb49e6f558d143e0525d63"
+              },
+              {
+                "url": "https://www.ithome.com/0/931/355.htm",
+                "shows": "IT之家: Huawei vice president Ma Haixu \"宣布搭载全新昇腾 950PR（Ascend 950PR）处理器的 Atlas 350 加速卡正式上市\"; \"作为昇腾 950 代际首款上市的硬件产品\"",
+                "accessed": "2026-09-27",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "dfb8b1ff75fb8b12397db57c5050e6e2002ac3e3d450c6692326bc5f8847fe13"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "one chip design sold as the 950PR in the Atlas 350 PCIe card, with the 950DT announced for Atlas 950 SuperPoD systems; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "the Ascend 950 NPU architecture white paper with a per-SKU specification table, and the Atlas 350 technical specifications page"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open_market",
+                    "detail": "Atlas 350 card on general sale; its product page links Huawei's how-to-buy price inquiry"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and Huawei publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-27",
+            "sources": [
+              {
+                "url": "https://www.hiascend.com/hardware/accelerator-card",
+                "shows": "The Atlas 350 product page, read for a usage disclosure; it states none.",
+                "accessed": "2026-09-27",
+                "http_status": 200,
+                "content_sha256": "efd80e1a2390e755a13e60cdc119d66a141dd342713691dfcde0ded48b34f897"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own specification",
+            "value": "804 TFLOPS FP8/MXFP8/HiF8 and 804 TOPS INT8, 425 TFLOPS BF16, 112 GB HBM at 1.4 TB/s, up to 600 W (Atlas 350, 950PR); up to 1,034 TFLOPS FP8 with 144 GB at 4 TB/s for the 950DT",
+            "confidence": "medium",
+            "relative_to": "intel-gaudi-3",
+            "relation": "one_below",
+            "comparison": {
+              "last_attested": "2026-09-27",
+              "sources": [
+                {
+                  "url": "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf",
+                  "shows": "Gaudi 3 white paper: \"1.8 PFlops of FP8 and BF16 compute, 128 GB of HBM2e memory capacity, and 3.7 TB/s\"; table \"FP8 MME TFLOPS 865 1678\"",
+                  "accessed": "2026-09-27",
+                  "http_status": 200,
+                  "content_sha256": "cecab8cf5e553e81a11c06256e949570625ef3b1a5f440765ee8b3a847d5816e"
+                }
+              ]
+            },
+            "note": "The Atlas 350 card delivers about 0.8 PFLOPS of 8-bit compute with 112 GB of HBM, under half of Gaudi 3's FP8 throughput with less memory. The 950DT's top version, about 1 PFLOPS with 144 GB, still stays near three-fifths of Gaudi 3.",
+            "last_verified": "2026-09-27",
+            "sources": [
+              {
+                "url": "https://www.hiascend.com/hardware/accelerator-card",
+                "shows": "Atlas 350 specifications: \"1561 TFLOPS mxFP4\", \"804 TFLOPS mxFP8/HiF8/mxFP6/INT8\", \"425 TFLOPS FP16/BF16\", \"112 GB HBM，带宽1.4TB/s\", \"最大功耗 ≤600W\"",
+                "accessed": "2026-09-27",
+                "http_status": 200,
+                "content_sha256": "efd80e1a2390e755a13e60cdc119d66a141dd342713691dfcde0ded48b34f897"
+              },
+              {
+                "url": "https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%B6%E6%9E%84%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf",
+                "shows": "White paper table 3-1, 昇腾 950PR | 昇腾 950DT: \"HiF8/MXFP8/FP8 (TFLOPS) 919/804 | 1034/919/804\", \"BF16/FP16 (TFLOPS) 486/425 | 547/486/425\", \"Memory 容量（GB） 128/112 | 144/96\"",
+                "accessed": "2026-09-27",
+                "http_status": 200,
+                "content_sha256": "ece3405e6a17fabdd462338fb94266558649a6407a2f28008403211387b3a927"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-27",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "moore-threads-mtt-s5000",
+          "product": "Moore Threads MTT S5000",
+          "org_slug": "moore-threads",
+          "org": "Moore Threads",
+          "type": "hardware",
+          "description": "Moore Threads MTT S5000 is a general-purpose GPU for training and serving large models, built on the PH100 chip and Moore Threads' \"PingHu\" architecture, with native FP8 and full precision up to FP64. It ships as air- and liquid-cooled OAM modules, in eight-GPU SGX5000 servers and in KUAE clusters, and is programmed through the MUSA software stack with PyTorch, vLLM and SGLang support.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "governing_release": "MTT S5000 (PingHu architecture, PH100 chip)",
+            "components": "form_factor:chipset(PH100 GPU sold as OAM modules, in eight-GPU SGX5000 servers and in KUAE clusters; scored as the silicon);datasheets:brief(product and architecture pages and the annual report; no datasheet giving the card's power, interfaces or the precision of its throughput figure);retail:open_market(sold as modules, servers and clusters through direct sales and distributors, per the annual report)",
+            "confidence": "medium",
+            "note": "Moore Threads describes the S5000 on product and architecture pages and gives its throughput and memory in its annual report, but publishes no datasheet with the card's power or interfaces. It sells the card in modules, servers and clusters. This score is provisional until the map settles how thin vendor documentation is read.",
+            "last_verified": "2026-09-27",
+            "sources": [
+              {
+                "url": "https://en.mthreads.com/product/S5000",
+                "shows": "MTT S5000 product page: OAM compute modules in liquid- and air-cooled versions, the \"MTT MGX 8-GPU\" platform and the \"MTT SGX5000 Server\"; the only TFLOPS figures are footnoted baselines, \"① Baseline 1: Dense FP16 compute 989 TFLOPs, memory bandwidth 3.35 TB/s\"",
+                "accessed": "2026-09-27",
+                "establishes": [
+                  "datasheets",
+                  "form_factor",
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "d7675ba434c3fc2b36dcc7fe4100b58f3b542b07ff9ceb87cb3945e2af4f7b41"
+              },
+              {
+                "url": "https://docs.mthreads.com/",
+                "shows": "Moore Threads documentation center: product documentation listed for the MTT S3000 and MTT S4000 under 智算中心计算卡产品; the S5000 appears only in software tutorials",
+                "accessed": "2026-09-27",
+                "establishes": [
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "8e062af16fca0573c93dec4763f3253e0cae1a2031d2396dfa419abdebb4c999"
+              },
+              {
+                "url": "https://www.mthreads.com/architecture/pinghu",
+                "shows": "\"平湖\"架构 page: tensor, memory and communication engines (TCE, TME, ACE), \"60MB 高容量的 Last Level Cache（LLC）\" and MTLink \"7 倍带宽提升\", with no throughput, memory capacity, power or interface figure for the card",
+                "accessed": "2026-09-27",
+                "establishes": [
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "b30ba240d9b47bd4a600c60774331e0b8b3f4153e350cf718061a1e285ca8862"
+              },
+              {
+                "url": "https://pdf.dfcfw.com/pdf/H2_AN202604261821587780_1.pdf",
+                "shows": "2025 annual report: \"采用公司全新一代“平湖”芯片架构的MTTS5000 及相关产品实现大规模商业化落地\"; \"公司采用直销与经销并存的销售模式…直销收入的占比为72.86%，经销收入的占比为27.14%\"",
+                "accessed": "2026-09-27",
+                "establishes": [
+                  "retail"
+                ],
+                "http_status": 200,
+                "content_sha256": "0471768febdf06421315284e1fc03b8d9a8da9c7f03be38ac7ab4d6a2a525586"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "PH100 GPU sold as OAM modules, in eight-GPU SGX5000 servers and in KUAE clusters; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "brief",
+                    "detail": "product and architecture pages and the annual report; no datasheet giving the card's power, interfaces or the precision of its throughput figure"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open_market",
+                    "detail": "sold as modules, servers and clusters through direct sales and distributors, per the annual report"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and Moore Threads publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-27",
+            "sources": [
+              {
+                "url": "https://pdf.dfcfw.com/pdf/H2_AN202604261821587780_1.pdf",
+                "shows": "The 2025 annual report, read for a usage disclosure: it reports a ten-thousand-GPU KUAE cluster in service, but no unit shipments.",
+                "accessed": "2026-09-27",
+                "http_status": 200,
+                "content_sha256": "0471768febdf06421315284e1fc03b8d9a8da9c7f03be38ac7ab4d6a2a525586"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "feature_matrix",
+            "basis_detail": "peak throughput and memory per unit from the vendor's own filing",
+            "value": "up to 1,000 TFLOPS dense AI compute per card (precision not named by the vendor; press reports it as FP8), 80 GB at 1.6 TB/s, about 800 GB/s card-to-card",
+            "confidence": "medium",
+            "relative_to": "intel-gaudi-3",
+            "relation": "one_below",
+            "comparison": {
+              "last_attested": "2026-09-27",
+              "sources": [
+                {
+                  "url": "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf",
+                  "shows": "Gaudi 3 white paper: \"1.8 PFlops of FP8 and BF16 compute, 128 GB of HBM2e memory capacity, and 3.7 TB/s\"; table \"FP8 MME TFLOPS 865 1678\"",
+                  "accessed": "2026-09-27",
+                  "http_status": 200,
+                  "content_sha256": "cecab8cf5e553e81a11c06256e949570625ef3b1a5f440765ee8b3a847d5816e"
+                }
+              ]
+            },
+            "note": "Moore Threads rates the S5000 at up to 1 PFLOPS of dense AI compute, without naming the precision, with 80 GB of memory, and puts it at about three-quarters of a 989 TFLOPS FP16 baseline. Read as its 8-bit figure, that is about three-fifths of Gaudi 3's FP8 throughput with under two-thirds of its memory.",
+            "last_verified": "2026-09-27",
+            "sources": [
+              {
+                "url": "https://pdf.dfcfw.com/pdf/H2_AN202604261821587780_1.pdf",
+                "shows": "2025 annual report: \"MTTS5000 不仅提供从FP8 到FP64 的全精度算力支持，其单卡AI（稠密）算力高达1,000TFLOPS，并配备80GB 超大显存、1.6TB/s 显存带宽及约800GB/s 的高速卡间互联带宽\"",
+                "accessed": "2026-09-27",
+                "http_status": 200,
+                "content_sha256": "0471768febdf06421315284e1fc03b8d9a8da9c7f03be38ac7ab4d6a2a525586"
+              },
+              {
+                "url": "https://finance.sina.com.cn/tech/roll/2026-02-12/doc-inhmpkar4117688.shtml",
+                "shows": "新浪科技: \"MTT S5000的单卡FP8 AI算力最高可达1000 TFLOPS\"; \"单卡配备多达80GB显存，显存带宽高达1.6TB/s\"",
+                "accessed": "2026-09-27",
+                "http_status": 200,
+                "content_sha256": "da657a9d440b67b491fa60573925345a3e0772c6b3f344df78c7d75b56b24842"
+              },
+              {
+                "url": "https://en.mthreads.com/product/S5000",
+                "shows": "Product page: \"MTT S5000 achieves over 74% of the performance of leading international flagship products ①\"; footnote \"① Baseline 1: Dense FP16 compute 989 TFLOPs, memory bandwidth 3.35 TB/s\", the comparator rather than the S5000",
+                "accessed": "2026-09-27",
+                "http_status": 200,
+                "content_sha256": "d7675ba434c3fc2b36dcc7fe4100b58f3b542b07ff9ceb87cb3945e2af4f7b41"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-27",
+            "basis": "verified"
+          }
+        },
+        {
+          "slug": "ibm-spyre",
+          "product": "IBM Spyre Accelerator",
+          "org_slug": "ibm",
+          "org": "IBM",
+          "type": "hardware",
+          "description": "IBM Spyre is an AI accelerator chip with 32 accelerator cores on a 75 W PCIe card, built to run inference beside the data held on IBM's own servers. It is sold as an adapter for IBM z17 and LinuxONE 5 mainframes, up to 48 cards per system, and for Power11 servers, up to 16.",
+          "openness": {
+            "class": "documented",
+            "score": 3,
+            "components": "form_factor:chipset(accelerator sold as a PCIe adapter for IBM systems; scored as the silicon);datasheets:brief(announcements, a research blog and a product page giving memory and power; no throughput figure published);retail:distributor(orderable only as an adapter inside IBM z17, LinuxONE 5 and Power11 systems)",
+            "confidence": "medium",
+            "note": "IBM describes Spyre in announcements, a research blog and a product page that gives its memory and power, but publishes no throughput figure, and the card can only be bought as an option for IBM's own systems. This score is provisional until the map settles how thin vendor documentation is read.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://newsroom.ibm.com/2025-10-07-ibm-introduces-the-spyre-accelerator-for-commercial-availability",
+                "shows": "IBM newsroom: \"Spyre will be generally available on October 28 for IBM z17 and LinuxONE 5 systems, and in early December for Power11 servers\"; \"each Spyre is mounted on a 75-watt PCIe card\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "retail",
+                  "form_factor",
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "72facdca5e13ca5f1d85dfae28d2b32bc8006f1b5f9fedd5d942c664c1ea2595"
+              },
+              {
+                "url": "https://research.ibm.com/blog/building-the-ibm-spyre-accelerator",
+                "shows": "IBM Research blog: \"an AI chip with 32 individual accelerator cores and 25.6 billion transistors\"",
+                "accessed": "2026-09-26",
+                "establishes": [
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "5bfecc47c0d185b9bfef81bb9000937c2ee5cf8c7601169f484ab027763ce93e"
+              },
+              {
+                "url": "https://www.ibm.com/products/linuxone/ai-processor",
+                "shows": "LinuxONE AI page: \"The IBM Spyre™ Accelerator card is a 75W PCIe Gen 5x AI accelerator with 128 GB LPDDR5 memory\"",
+                "accessed": "2026-09-27",
+                "establishes": [
+                  "datasheets"
+                ],
+                "http_status": 200,
+                "content_sha256": "040aadad8d89c85510c3bfb3a4f542cb4e149e12ae57ed785f67086e9c04c7a2"
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "form_factor",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "chipset",
+                    "detail": "accelerator sold as a PCIe adapter for IBM systems; scored as the silicon"
+                  }
+                ]
+              },
+              {
+                "key": "datasheets",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "brief",
+                    "detail": "announcements, a research blog and a product page giving memory and power; no throughput figure published"
+                  }
+                ]
+              },
+              {
+                "key": "retail",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "distributor",
+                    "detail": "orderable only as an adapter inside IBM z17, LinuxONE 5 and Power11 systems"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": null,
+            "reach": null,
+            "signal_type": "unknown",
+            "confidence": "low",
+            "note": "Silicon has no download channel to count, and IBM publishes no unit shipments or installed base for this generation. Cloud listings and benchmark submissions cover only part of this category and do not measure use, so the map leaves adoption unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://newsroom.ibm.com/2025-10-07-ibm-introduces-the-spyre-accelerator-for-commercial-availability",
+                "shows": "IBM's availability announcement, read for a usage disclosure; it states none.",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "72facdca5e13ca5f1d85dfae28d2b32bc8006f1b5f9fedd5d942c664c1ea2595"
+              }
+            ]
+          },
+          "capability": {
+            "score": null,
+            "basis": "n/a",
+            "basis_detail": "no vendor throughput figure published",
+            "value": null,
+            "confidence": "medium",
+            "note": "IBM gives Spyre's 128 GB of LPDDR5, its 32 cores and its 75 W card power, but publishes no throughput figure. Without one there is nothing to compare against the other parts here, so the map leaves capability unscored.",
+            "last_verified": "2026-09-26",
+            "sources": [
+              {
+                "url": "https://newsroom.ibm.com/2025-10-07-ibm-introduces-the-spyre-accelerator-for-commercial-availability",
+                "shows": "Announcement: 32 cores, 25.6 billion transistors, 5 nm, \"75-watt PCIe card\", up to 48 cards per IBM Z system or 16 per Power system; no throughput figure",
+                "accessed": "2026-09-26",
+                "http_status": 200,
+                "content_sha256": "72facdca5e13ca5f1d85dfae28d2b32bc8006f1b5f9fedd5d942c664c1ea2595"
+              },
+              {
+                "url": "https://www.ibm.com/products/linuxone/ai-processor",
+                "shows": "LinuxONE AI page: \"75W PCIe Gen 5x AI accelerator with 128 GB LPDDR5 memory\", \"32 (+2) cores with a 2 MB scratchpad per core\"; no throughput figure",
+                "accessed": "2026-09-27",
+                "http_status": 200,
+                "content_sha256": "040aadad8d89c85510c3bfb3a4f542cb4e149e12ae57ed785f67086e9c04c7a2"
+              }
+            ]
+          },
+          "overall_score": null,
+          "overall_basis": null,
+          "tier": null,
+          "maturity": null,
+          "mature": false,
+          "freshness": {
+            "date": "2026-09-26",
+            "basis": "verified"
+          }
+        }
+      ]
     }
   },
   "order": [
@@ -250689,7 +253502,8 @@
     "deployment",
     "storage",
     "model_hubs",
-    "edge_hardware"
+    "edge_hardware",
+    "datacenter_accelerators"
   ],
   "organizations": {
     "01-ai": {
@@ -251205,6 +254019,7 @@
         "aws-lambda",
         "aws-mcp-servers",
         "aws-neuron",
+        "aws-trainium3",
         "bedrock-guardrails",
         "firecracker",
         "gluonts",
@@ -251223,6 +254038,7 @@
       "github": [],
       "country": "US",
       "products": [
+        "amd-instinct-mi350",
         "composable-kernel",
         "lamini",
         "miopen"
@@ -252122,7 +254938,8 @@
       "github": [],
       "country": "US",
       "products": [
-        "cerebras-inference"
+        "cerebras-inference",
+        "cerebras-wse-3"
       ]
     },
     "cern": {
@@ -252297,6 +255114,19 @@
       "country": "US",
       "products": [
         "clearml"
+      ]
+    },
+    "clickhouse": {
+      "slug": "clickhouse",
+      "display_name": "ClickHouse",
+      "type": "company",
+      "homepage": "https://clickhouse.com",
+      "github": [
+        "https://github.com/ClickHouse"
+      ],
+      "country": "US",
+      "products": [
+        "clickhouse-loom"
       ]
     },
     "cline": {
@@ -252596,6 +255426,19 @@
         "postgres-mcp"
       ]
     },
+    "cursortouch": {
+      "slug": "cursortouch",
+      "display_name": "CursorTouch",
+      "type": "unknown",
+      "homepage": "",
+      "github": [
+        "https://github.com/CursorTouch"
+      ],
+      "country": "",
+      "products": [
+        "windows-mcp"
+      ]
+    },
     "cyberdatalab": {
       "slug": "cyberdatalab",
       "display_name": "CyberDataLab",
@@ -252605,6 +255448,17 @@
       "country": "ES",
       "products": [
         "nebula-dfl"
+      ]
+    },
+    "d-matrix": {
+      "slug": "d-matrix",
+      "display_name": "d-Matrix",
+      "type": "company",
+      "homepage": "https://www.d-matrix.ai",
+      "github": [],
+      "country": "US",
+      "products": [
+        "d-matrix-corsair"
       ]
     },
     "dadelani": {
@@ -253493,6 +256347,17 @@
         "openmanus"
       ]
     },
+    "furiosaai": {
+      "slug": "furiosaai",
+      "display_name": "FuriosaAI",
+      "type": "company",
+      "homepage": "https://furiosa.ai",
+      "github": [],
+      "country": "KR",
+      "products": [
+        "furiosa-rngd"
+      ]
+    },
     "galileo": {
       "slug": "galileo",
       "display_name": "Galileo",
@@ -253649,6 +256514,7 @@
         "google-dataset-search",
         "google-grounding-api",
         "google-programmable-search",
+        "google-tpu-ironwood",
         "gvisor",
         "ifeval",
         "jax",
@@ -254046,6 +256912,7 @@
       "github": [],
       "country": "CN",
       "products": [
+        "huawei-ascend-950",
         "pangu-weather"
       ]
     },
@@ -254127,6 +256994,7 @@
         "granite-guardian",
         "granite-speech",
         "ibm-spectrum-lsf",
+        "ibm-spyre",
         "ibm-watsonx-governance",
         "terramind"
       ]
@@ -254249,6 +257117,7 @@
       "country": "US",
       "products": [
         "auto-round",
+        "intel-gaudi-3",
         "intel-neural-compressor",
         "openvino"
       ]
@@ -256091,6 +258960,17 @@
         "kimi-vl"
       ]
     },
+    "moore-threads": {
+      "slug": "moore-threads",
+      "display_name": "Moore Threads",
+      "type": "company",
+      "homepage": "https://en.mthreads.com",
+      "github": [],
+      "country": "CN",
+      "products": [
+        "moore-threads-mtt-s5000"
+      ]
+    },
     "morphic": {
       "slug": "morphic",
       "display_name": "Morphic",
@@ -256569,6 +259449,7 @@
         "nemotron-omni",
         "nemotron-rerank",
         "nemotron-vl",
+        "nvidia-blackwell",
         "nvidia-flare",
         "nvidia-jetson-agx-orin",
         "nvidia-jetson-orin-nano-super-developer-kit",
@@ -257836,6 +260717,7 @@
         "aimet",
         "qualcomm-ai-engine-direct",
         "qualcomm-ai-hub-models",
+        "qualcomm-cloud-ai-100",
         "qualcomm-dragonwing-rb3-gen-2"
       ]
     },
@@ -258164,7 +261046,8 @@
       "github": [],
       "country": "US",
       "products": [
-        "sambanova-cloud"
+        "sambanova-cloud",
+        "sambanova-sn40l"
       ]
     },
     "sarvam-ai": {
@@ -259068,6 +261951,17 @@
         "tensorlake-sandbox"
       ]
     },
+    "tenstorrent": {
+      "slug": "tenstorrent",
+      "display_name": "Tenstorrent",
+      "type": "company",
+      "homepage": "https://tenstorrent.com",
+      "github": [],
+      "country": "US",
+      "products": [
+        "tenstorrent-blackhole"
+      ]
+    },
     "tenuo": {
       "slug": "tenuo",
       "display_name": "Tenuo",
@@ -259388,6 +262282,19 @@
       "country": "",
       "products": [
         "triton"
+      ]
+    },
+    "trycua": {
+      "slug": "trycua",
+      "display_name": "Cua",
+      "type": "unknown",
+      "homepage": "https://cua.ai",
+      "github": [
+        "https://github.com/trycua"
+      ],
+      "country": "",
+      "products": [
+        "cua-driver"
       ]
     },
     "tsinghua-air": {
@@ -259740,6 +262647,7 @@
       "github": [],
       "country": "US",
       "products": [
+        "agent-desktop",
         "v0",
         "vercel-ai-sdk",
         "vercel-sandbox"
@@ -260454,8 +263362,8 @@
       "vectorize": "hindsight-ai"
     }
   },
-  "n_total": 1364,
-  "n_active": 1362,
+  "n_total": 1382,
+  "n_active": 1380,
   "generated": "2026-12-22",
   "version": "0.6.0",
   "released": "2026-11-12",
@@ -260468,8 +263376,8 @@
       "total": 93491,
       "matched": 1774,
       "overlap": 859,
-      "scored": 1364,
-      "scored_outside": 505,
+      "scored": 1382,
+      "scored_outside": 523,
       "uncategorized": 91717
     },
     "top": [

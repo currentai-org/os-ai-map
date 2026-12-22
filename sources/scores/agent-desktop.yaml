@@ -1,0 +1,119 @@
+product: agent-desktop
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI
+    source:
+      value: public
+      detail: GitHub, the CLI, core and all three platform adapters
+    core-gated:
+      value: ungated
+      detail: the docs say no account, license key or usage metering
+  confidence: high
+  note: The command line, its core and the adapters for all three operating systems are published under Apache 2.0.
+    Vercel offers it free with no account or license key; its hosted Vercel Sandbox is a separate product that agent-desktop
+    can run inside but does not need.
+  raw: license:Apache-2.0(OSI);source:public(GitHub, the CLI, core and all three platform adapters);core-gated:ungated(the
+    docs say no account, license key or usage metering)
+  last_verified: '2026-12-22'
+  sources:
+  - url: https://raw.githubusercontent.com/vercel-labs/agent-desktop/HEAD/LICENSE
+    shows: 'LICENSE body: the "Apache License", "Version 2.0, January 2004" text.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+  - url: https://api.github.com/repos/vercel-labs/agent-desktop
+    shows: 'Repo record: "fork": false, "archived": false, "spdx_id": "Apache-2.0".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 80e51c64522d0dbce7a338609e670c26856a1711085b628a904b0b098658d9d7
+    establishes:
+    - license
+    - source
+  - url: https://registry.npmjs.org/agent-desktop/latest
+    shows: 'npm record for version 1.4.1: "license": "Apache-2.0", repository "git+https://github.com/vercel-labs/agent-desktop.git".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: b4c4fbb6e13873bc8570b80c4a2f89731780dd4ec80347866c3f79f40d330348
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/vercel-labs/agent-desktop/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree, "truncated": false: crates/, src/, npm/ and providers/, one LICENSE, and no ee/, enterprise/,
+      commercial/ or proprietary/ path.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 6e3e923d007239ff8e87074395eeee4962431bc02e7c1cc99bf8d3e84fcebe8e
+    establishes:
+    - source
+    - core-gated
+  - url: https://agent-browser.dev/desktop
+    shows: '"Free and open source. Apache-2.0, published on npm as agent-desktop. No account, license key, or usage
+      metering; you pay only for the model your agent runs."'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: b4a7b0072bb8afef76e91ac15f8e9d0273d345cc1fdf49ca74a4269d93dd1705
+    establishes:
+    - core-gated
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: high
+  note: Adoption is measured by monthly npm downloads of `agent-desktop`, as a proxy for use rather than a count
+    of users. The package installs the tool itself with its native binaries, and npm is the first install route
+    in the README. Homebrew installs and direct downloads from GitHub are not included.
+  sources:
+  - url: https://api.npmjs.org/downloads/point/last-month/agent-desktop
+    shows: 'npm downloads point API: 281,750 downloads for `agent-desktop` over 2026-11-22 to 2026-12-21.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: cd915d4f7ddaa209d93a476399fd6598f2e207881aa444aba146b25de32f53dc
+  - url: https://raw.githubusercontent.com/vercel-labs/agent-desktop/HEAD/README.md
+    shows: Install section opens with `npm install -g agent-desktop`; release archives and `brew install agent-desktop`
+      are the alternatives.
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 31bcfabc170483bf70d5945f52a6c077f039d378d74cf2c194488274c462f5c8
+capability:
+  score: 3
+  basis: feature_matrix
+  value: a curated command surface over one desktop - accessibility-tree snapshots with element references, clicking,
+    typing, app and window control, notifications, clipboard and waits - on macOS, Windows and Linux, served as
+    a CLI, over MCP or in process, with optional local macOS virtual machines
+  confidence: medium
+  relative_to: playwright-mcp
+  relation: at
+  note: agent-desktop gives an agent a curated set of commands over one system, the desktop it runs on, level with
+    what Playwright MCP does for a browser. It holds no credentials for the user, and its sandbox commands start
+    virtual machines on the user's own Mac rather than on a service Vercel runs.
+  comparison:
+    last_attested: '2026-12-22'
+    sources:
+    - url: https://raw.githubusercontent.com/microsoft/playwright-mcp/main/README.md
+      shows: 'The peer''s README: a tool list of browser_click, browser_close, browser_drag and others over one
+        browser, with "--storage-state <path> | path to the storage state file for isolated sessions" as a file
+        the caller supplies.'
+      accessed: '2026-12-22'
+      http_status: 200
+      content_sha256: a48e318af01a4a5eee7a0adbc59ea5e034c5e4d704ab720be5fbc7f4187a4325
+  last_verified: '2026-12-22'
+  sources:
+  - url: https://raw.githubusercontent.com/vercel-labs/agent-desktop/HEAD/README.md
+    shows: '"The loop lives in your agent; agent-desktop has no model inside." "`agent-desktop mcp` serves every
+      command as an MCP tool over stdio"; 57 operational commands across observation, element actions, windows,
+      clipboard and waits.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 31bcfabc170483bf70d5945f52a6c077f039d378d74cf2c194488274c462f5c8
+  - url: https://agent-browser.dev/desktop/sandboxes
+    shows: '"The agent-desktop sandbox commands manage local macOS VMs through the macos provider"; Vercel Sandbox
+      "runs a hosted Linux microVM managed through the Vercel SDK instead".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: c685eb73bc175e681c6d51919105cffd6f1d06a4e6ab4e4e3a85ae81ae9758fe
