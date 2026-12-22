@@ -126,7 +126,7 @@ scoring_recipe:
     \ over, or batches requests itself, without managing serving state; pinning a conversation to one backend\
     \ by a client ID does not count as state management. Dispatching each request to the model it names\
     \ is not routing. triton-inference-server, hugging-face-inference-providers, lemonade (its experimental\
-    \ per-request policy router, in the public v2026.51.5 release).\n  2  Launches engines and exposes them\
+    \ per-request policy router, in the public v2026.51.5 release), llama-swap (its own selectors spread requests over several targets by load or cost; swapping by model name alone would not count).\n  2  Launches engines and exposes them\
     \ behind one API, adding no routing, batching or state management of its own. docker-model-runner, ramalama\
     \ (its router mode dispatches by model name through llama.cpp's own multi-model feature).\nHosted services,\
     \ read on the public service as any paying customer can use it; enterprise-only, by-agreement and private-preview\
@@ -148,10 +148,8 @@ scoring_recipe:
     \ 3s two_below it (rtp-llm keeps its earlier one_below vllm inside its hold), except colibri (at ktransformers),\
     \ airllm (one_below ktransformers) and text-embeddings-inference (one_below text-generation-inference).\
     \ Hosted 4s are one_below fireworks-inference, and public-ai-inference-utility and hugging-face-inference-providers\
-    \ are two_below it. The 2s are one_below triton-inference-server.\n\nDISTRIBUTION, counted 2026-12-20\
-    \ over 52 banded products, 51 read on this ladder and rtp-llm held at its earlier band: 0 at 1, 2 at\
-    \ 2, 16 at 3, 29 at 4 (28 read on the ladder, plus rtp-llm held), 5 at 5. The widest rung is 4 at 29\
-    \ of 52 (56%; 28 of the 51 read on the ladder, 55%), above the third that triggers a review. Its wording\
+    \ are two_below it. The 2s are one_below triton-inference-server.\n\nDISTRIBUTION, counted 2026-12-22 over 53 banded products, 52 read on this ladder and rtp-llm held at its earlier band: 0 at 1, 2 at\
+    \ 2, 17 at 3, 29 at 4 (28 read on the ladder, plus rtp-llm held), 5 at 5. The widest rung is 4 at 29 of 53 (55%; 28 of the 52 read on the ladder, 54%), above the third that triggers a review. Its wording\
     \ is the four rung-4 lines above. This is the clustering case, not a loose definition: the 28 read on\
     \ the ladder span all four readings (17 engines, 3 on-device runtimes, 4 orchestration layers, 4 hosted\
     \ services) and share one capability, covering every single-machine bound in their reading, and each\
