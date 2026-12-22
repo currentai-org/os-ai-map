@@ -377,6 +377,9 @@ RULED_PACKAGES = {
     ("langflow", "pypi", "langflow"), ("n8n", "npm", "n8n"),
     # tinfoil's API SDKs count developer integrations and miss the chat app, its consumer channel.
     ("tinfoil", "pypi", "tinfoil"), ("tinfoil", "npm", "tinfoil"),
+    # cua-driver's npm SDK is a hard dependency of OpenClaw, whose plugin for it is off by default,
+    # so most installs are OpenClaw's: the transitive-dependency case, as with langsmith.
+    ("cua-driver", "npm", "@trycua/cua-driver"),
 }
 # The Pi promotion: the coding agent's first npm name, published for four releases before the
 # project moved to @mariozechner/pi-coding-agent, is declared for the record and kept out of the
