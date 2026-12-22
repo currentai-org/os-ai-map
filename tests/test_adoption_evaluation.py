@@ -647,11 +647,15 @@ def test_load_inputs_reads_the_declaration_off_the_registry():
     # installers it mainly ships through, the same shape as swe-agent's PyPI release.
     assert inputs.non_primary_artifacts["openmausbot"] == {("npm", "openmausbot")}
     assert inputs.declared_artifacts["openmausbot"] == {"github"}
+    # cua-driver: OpenClaw installs its npm SDK as a hard dependency with the plugin that uses it off
+    # by default, so the npm count is mostly OpenClaw's. PyPI stays the route.
+    assert inputs.non_primary_artifacts["cua-driver"] == {("npm", "@trycua/cua-driver")}
+    assert inputs.declared_artifacts["cua-driver"] == {"github", "pypi"}
     # Nothing else declares one, so nothing else can have moved.
     assert set(inputs.non_primary_artifacts) == {
         "hexabot", "yomo", "afrobench", "qdrant", "milvus", "langtrace", "carla", *speech_packages,
         "zkml", *vision_packages, *traction_repos, *rulings_r, "pi-coding-agent", "kimi-code-cli", "skyrl", "muse-glimmer",
-        "muse-spark", "tinfoil", "areal", "openmausbot",
+        "muse-spark", "tinfoil", "areal", "openmausbot", "cua-driver",
     }
 
 
