@@ -5,9 +5,10 @@ model that proposes `redate`s. Its Hub record check, its license check and its s
 ports of `reverify`'s, and it reads each source's claims from the `source_claims` export
 (`build/source_claims.py`). These tests run both sides over one set of inputs and require the
 same verdict, so a change to either side fails CI until the other follows
-(`docs/operations/proposals-bridge.md`, step 3). The GitHub repository record check
-(`check: github`) is the one exception: the mirrored revision does not port it and fails closed on
-it, which the last test pins until a producer revision ports it.
+(`docs/operations/proposals-bridge.md`, step 3). GitHub repository records are the one exception:
+the mirrored revision ports neither the state check (`check: github`) nor the comparison of a
+record with its `shows` (`check: github_facts`), and fails closed on both, which the last two tests
+pin until a producer revision ports them.
 
 The mirror imports the platform's `oso` package, which is not installed here; a stub with the
 names it uses at import time stands in for it. Nothing in these tests fetches anything.
@@ -362,7 +363,7 @@ _REPO = "https://api.github.com/repos/org/m"
 
 
 def test_the_github_record_check_is_a_run_only_check_until_the_producer_ports_it(tmp_path):
-    """The one place the two sides are allowed to differ, and only in the safe direction.
+    """One of the two places the sides are allowed to differ, and only in the safe direction.
 
     The export marks a `source` claim on a bare GitHub repository record `github` when another
     digested source also establishes `source`, and a run confirms it from the record's own state
@@ -382,3 +383,24 @@ def test_the_github_record_check_is_a_run_only_check_until_the_producer_ports_it
     claim = [{"dimension": "source", "check": "github", "repo": "org/m"}]
     outcome, note = mirror.judge_position(claim, "same", "same", _REPO, 200, record, "x")
     assert outcome == "changed" and "(github)" in note
+
+
+@pytest.mark.parametrize("establishes", [["source"], ["license"], ["license", "source"]])
+@pytest.mark.parametrize("stars, changed, stamps", [(4100, True, False), (4100, False, False), (4264, True, True)])
+def test_the_producer_never_proposes_a_record_it_cannot_compare_with_its_shows(tmp_path, establishes, stars, changed,
+                                                                             stamps):
+    """A `shows` with a quoted description and a star count, on a bare repository record. A run
+    confirms it only when the count still holds, whichever claim it is cited for and even on an
+    identical body. The mirrored producer has no such check, so the export marks the record
+    `github_facts` and the producer reports it `changed` every time: it can miss a product a run
+    re-dates, and never proposes one a run refuses."""
+    description = "A protocol for connecting any editor to any agent"
+    fields = {"full_name": "org/m", "private": False, "visibility": "public", "archived": False, "fork": False,
+              "disabled": False, "description": description, "license": {"spdx_id": "Apache-2.0"}}
+    record = json.dumps({**fields, "stargazers_count": 4264}).encode()
+    recorded = json.dumps({**fields, "stargazers_count": 4000}).encode() if changed else record
+    sources = [_src(_API, ["weights"], shows="the record", body=_model()),
+               _src(_README, ["source", "license"], shows="Apache License", body=_OLD),
+               _src(_REPO, establishes, shows=f'{stars:,} stars, description "{description}"', body=recorded)]
+    fresh = {_API: _model(), _README: _OLD, _REPO: record}
+    assert _agree(tmp_path, sources, fresh) == (stamps, False)
