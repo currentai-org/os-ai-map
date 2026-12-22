@@ -19219,6 +19219,284 @@
             "basis": "verified",
             "latest_axis_confirmation": "2026-12-20"
           }
+        },
+        {
+          "slug": "nanbeige",
+          "product": "Nanbeige",
+          "org_slug": "nanbeige",
+          "org": "Nanbeige",
+          "type": "model",
+          "description": "Nanbeige models are small chat and agent models from Boss Zhipin's Nanbeige Lab for coding, tool use, office work and deep research, with an optional fast mode that skips visible reasoning. Trained from scratch and then post-trained, the compact model uses a looped transformer that reuses its layers to add capacity and learns from a larger sibling through on-policy distillation.",
+          "openness": {
+            "score": 3,
+            "class": "open_weights",
+            "components": "weights:open(safetensors on HF Nanbeige/Nanbeige4.3-3B and Nanbeige/Nanbeige4.3-33B, ungated);post-training-data:described(the Nanbeige4.3-3B report describes its mid-training mixture, SFT corpus and distillation data curation without releasing them; Nanbeige publishes separate tool-use and search datasets, not this mixture);code:partial(the Venus post-training framework (Apache-2.0) is public, with general example configs and none for a Nanbeige model);license:Apache-2.0(OSI; declared in the card metadata of every Nanbeige chat checkpoint, with no LICENSE file in the repositories)",
+            "governing_release": "nanbeige4.3",
+            "confidence": "high",
+            "note": "The Nanbeige 4.3 models ship under Apache-2.0, an open-source license, with ungated weights on Hugging Face. Nanbeige also publishes the framework it trains with, but not the configurations used for these models, and the training data is only described in the 3B technical report, so neither model can be rebuilt from public parts.",
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/Nanbeige/Nanbeige4.3-3B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name",
+                "shows": "Hub record for Nanbeige/Nanbeige4.3-3B: \"gated\":false, \"private\":false, \"disabled\":false, cardData \"license\":\"apache-2.0\" and base_model Nanbeige/Nanbeige4.2-3B; files model-00001-of-00002.safetensors and model-00002-of-00002.safetensors and report.pdf, with no LICENSE file among the siblings.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "281c12830d0269bf3274ee2783674ceffd571183a475303f4891f6d2c8350d65",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/Nanbeige/Nanbeige4.3-33B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name",
+                "shows": "Hub record for Nanbeige/Nanbeige4.3-33B: \"gated\":false, cardData \"license\":\"apache-2.0\" and base_model Nanbeige/Nanbeige4.3-33B-Base; files model-00001-of-00014.safetensors through model-00014-of-00014.safetensors, with no LICENSE file.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "6442526d0fc3c4e5d5d6ac71b4c4a9ee5405428580ff01f46d2366b2c33b6174",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models?author=Nanbeige&limit=200&full=true",
+                "shows": "Nanbeige's model listing: 23 repositories, every Nanbeige4.x chat checkpoint and Nanbeige's own FP8, INT8, INT4, GPTQ-Int8 and GGUF builds tagged license:apache-2.0 and \"gated\":false.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "f6369e8c069c0687c74ae88642e6c9189e037241824ccb87ca3f3512327a339f",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B/resolve/main/report.pdf",
+                "shows": "Technical report \"Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents\", bylined \"Nanbeige Lab, Boss Zhipin\": \"Starting from Nanbeige4.2-3B-Base\", training runs mid-training, SFT, on-policy distillation and RL, and \"mid-training employs a revised data mixture with more agentic trajectories and synthesized knowledge documents\". It links no training-data release; \"We also release our training framework along with this project\", footnoted https://github.com/Nanbeige/venus. (Quotes read from a pdftotext extraction.)",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "3654c6dc153eb8ee2be0d650ed461eac78939e4a771810312e4a47f839a4c667",
+                "establishes": [
+                  "post-training-data",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/Nanbeige/venus",
+                "shows": "Repository record for Nanbeige/venus: \"fork\": false, \"archived\": false, license \"spdx_id\": \"Apache-2.0\", \"created_at\": \"2026-12-10T02:29:20Z\", described as a \"modular post-training, OPD, QAT/QAD, and agentic RL extension stack built on THUDM/slime\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "832f43c6a2f500f31eb282737d6019ad8f95d7cab997fd5c3d43a43c1ac43a61",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Nanbeige/venus/HEAD/README.md",
+                "shows": "Venus README: Venus \"is a post-training and agentic RL framework built on\" THUDM/slime, with modular on-policy distillation (`venus.opd`), declarative YAML run configs and example configs such as examples/venus_opd_grpo.yaml; it ships no Nanbeige training data.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "8a2f2d451cc5089a331b6938dba8c67ccd0368ad51b8d19ae13c770db89ffd9a",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/Nanbeige/venus/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree, \"truncated\": false, 1,059 entries: no path names Nanbeige. The Venus example configs are examples/venus_opd_grpo.yaml, venus_qat_fp8.yaml, venus_e2b_claude_code.yaml, venus_local_sandbox.yaml and venus_tcloud_offline.yaml.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "6f1760ee831af7781ab8d15cd91d01f6abd18afe559785532abd7a5e0b4466de",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/datasets?author=Nanbeige&limit=100",
+                "shows": "Nanbeige's dataset listing holds three datasets, ToolMind, ToolMind-Web-QA and SSR-RCoT-16K, each a tool-use, search or reasoning set under license:apache-2.0; none is the Nanbeige4.3 training mixture.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "f727a059eef6f1dd2b1660c962f7ffa524750725e0c092f79b7961358e3cd01d",
+                "establishes": [
+                  "post-training-data"
+                ]
+              },
+              {
+                "url": "https://arxiv.org/abs/2607.22083",
+                "shows": "\"Nanbeige4.2-3B: Unlocking Agentic Capabilities in a Compact Model\": \"Nanbeige4.2-3B is pretrained from scratch on 28T tokens with a Looped Transformer that reuses the layer stack to increase capacity without adding parameters.\" The SFT data and trajectory construction are described; no dataset release is linked.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "bcc712f4168e8c23575ba5bafd5329d31bff27433fca48d8e43723dc4f5ba45d",
+                "establishes": [
+                  "post-training-data"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B/raw/main/README.md",
+                "shows": "The 33B card calls the model \"the flagship teacher model for the Nanbeige4.3 series\" and gives results and usage; it names no training data and links no training configuration.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "964930c76fbf9566d47f23df08370073435cf66131d261256843350a5c8a83c2",
+                "establishes": [
+                  "post-training-data",
+                  "code"
+                ]
+              }
+            ],
+            "bucket": "open-ish",
+            "components_parts": [
+              {
+                "key": "weights",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "safetensors on HF Nanbeige/Nanbeige4.3-3B and Nanbeige/Nanbeige4.3-33B, ungated"
+                  }
+                ]
+              },
+              {
+                "key": "post-training-data",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "described",
+                    "detail": "the Nanbeige4.3-3B report describes its mid-training mixture, SFT corpus and distillation data curation without releasing them; Nanbeige publishes separate tool-use and search datasets, not this mixture"
+                  }
+                ]
+              },
+              {
+                "key": "code",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "partial",
+                    "detail": "the Venus post-training framework (Apache-2.0) is public, with general example configs and none for a Nanbeige model"
+                  }
+                ]
+              },
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "OSI; declared in the card metadata of every Nanbeige chat checkpoint, with no LICENSE file in the repositories"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "10K-100K",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "banded_quantity": "58,621 Hugging Face downloads in the trailing 30 days, summed across Nanbeige's six chat checkpoints; its quantized builds, draft models and base models are excluded",
+            "note": "Adoption is measured as Hugging Face downloads of Nanbeige's six chat models. Its own quantized builds are not counted, although the GGUF build of the 3B model, the format local runtimes load, is downloaded several times more often than all six together. Draft models and base models are left out too.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models?author=Nanbeige&limit=200&full=true",
+                "shows": "Trailing-30-day downloads in Nanbeige's listing: Nanbeige4.3-3B 24,522, Nanbeige4.3-33B 12,169, Nanbeige4.2-3B 8,849, Nanbeige4.1-3B 8,602, Nanbeige4-3B-Thinking-2511 2,366, Nanbeige4-3B-Thinking-2510 2,113. Not counted: the quantized builds, led by Nanbeige4.3-3B-GGUF at 267,320, and the draft and base models.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "91f347eb3152df58eb6aace3260f024e34810b79e4efc2b905357b323a5ccff8"
+              },
+              {
+                "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-Dflash2/raw/main/README.md",
+                "shows": "The Dflash2 card: \"This repository provides the official\" DFlash 2 \"block-diffusion draft model for\" Nanbeige4.3-3B, \"accelerating speculative decoding with lossless verification in\" SGLang and vLLM.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "3cbb0b3ce4eef5c0d547e279ca854fff75170fa9dce4fd8673913cf7312fbf07"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "benchmark",
+            "basis_detail": "Terminal-Bench 2.1 and SWE-bench Pro from vendor model cards; neither 4.3 model has an Artificial Analysis Intelligence Index score",
+            "value": "Nanbeige4.3-3B scores 68.57 on Terminal-Bench 2.1 and 67.85 on SWE-bench Pro, and Nanbeige4.3-33B 80.9 and 60.3. Ornith's own cards give 43.1 and 42.9 for Ornith 1.0 9B, and 46.2 and 47.5 for Ornith 1.5 9B. Nanbeige's same-harness table puts the 33B model ahead of Muse Glimmer 30B on both, at 61.8 and 51.2. In an earlier Artificial Analysis test on phones, Nanbeige4.2-3B scored 63 against 62 for Ornith-1.0-9B.",
+            "relative_to": "ornith",
+            "relation": "at",
+            "confidence": "medium",
+            "note": "Neither current Nanbeige model has an Artificial Analysis index score, so the comparison uses the two coding benchmarks Ornith is also placed by, where both Nanbeige 4.3 models score higher than Ornith does in its own model cards. Ornith leads on web browsing. All these figures come from the vendors, whose test setups can differ, so Nanbeige is placed level with Ornith and not above it.",
+            "comparison": {
+              "last_attested": "2026-12-22",
+              "sources": [
+                {
+                  "url": "https://huggingface.co/ornith-ai/Ornith-1.0-9B/raw/main/README.md",
+                  "shows": "Ornith 1.0 9B card results table: Terminal-Bench 2.1 (Terminus-2) 43.1, SWE-bench Verified 69.4, SWE-bench Pro 42.9, the figures the peer records. The digest matches the one the peer cites.",
+                  "accessed": "2026-12-22",
+                  "http_status": 200,
+                  "content_sha256": "fc6164ad80e63c2ea7e4f75d0694a3ebc095ef42537efe23ff3f4bddb6940b8a"
+                },
+                {
+                  "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B/raw/main/README.md",
+                  "shows": "Ornith 1.5 9B card results table: Terminal-Bench 2.1 (Terminus-2) 46.2, SWE-bench Pro 47.5, Toolathlon-Verified 41.2, ClawEval 66.5, NL2Repo 32.4, BrowseComp 56.4. Nanbeige's 3B card gives the same model 55.06, 47.50, 52.78, 46.50, 24.65 and 20.67, and Nanbeige4.3-3B 68.57, 67.85, 64.80, 71.97, 39.11 and 48.83.",
+                  "accessed": "2026-12-22",
+                  "http_status": 200,
+                  "content_sha256": "7a03f9b2b2d7e12e740df3bb5af43c82837aad9dd9b945de7c0a67ac4ee5998f"
+                }
+              ]
+            },
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://artificialanalysis.ai/articles/mobile-phone-intelligence-inference",
+                "shows": "\"Intelligence at pocket scale: Benchmarking small models and mobile phones\", published 2026-08-24. Intelligence \"is measured by a set of five evaluations\" (BFCL, IFBench, AA-Omniscience, GPQA Diamond, MATH-500) on 4-bit builds; \"Nanbeige4.2-3B and LFM2.5-2.6B share the top average evaluation scores (with a 16K context limit) at launch, both scoring 63, ahead of Ornith-1.0-9B on 62 and Qwen3.5 9B (Reasoning) on 61.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "2ea7304227157351c3c62cd3da56b3f9521bb0dfbc342542d298f987a5bf96f4"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/nanbeige4-3-3b",
+                "shows": "Artificial Analysis model page for Nanbeige4.3-3B, released December 2026: \"Nanbeige4.3-3B is an open weights model that can be downloaded and self-hosted.\"; the embedded record carries license Apache 2.0, weights at huggingface.co/Nanbeige/Nanbeige4.3-3B and intelligenceIndex null, so no index score is published yet.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "2f48a75e53faaa89f3b217c3189828d70c339a38ed03f24d5d34bb5a307763ec"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/nanbeige4-3-33b",
+                "shows": "Artificial Analysis model page for Nanbeige4.3-33B: the Intelligence Index reads N/A and the embedded record carries intelligenceIndex null.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "2b1d3ea3a20e57e886e006a6f1a5cd86a2b71ff115a775f3e7c2ecc5a847a9ec"
+              },
+              {
+                "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B/raw/main/README.md",
+                "shows": "Model card Main Results table: Nanbeige4.3-3B Terminal-Bench 2.1 68.57, SWE-bench Pro 67.85, GPQA Diamond 89.40, AA-LCR 79.12, Avg. 50.67; Ornith 1.5-9B 55.06, 47.50, 86.40, 65.94, Avg. 31.61. \"With only 3B non-embedding parameters, Nanbeige4.3-3B outperforms all &le;4B baselines across the board\".",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "d1b853ff81137c65fe5cb76926de3ff18bf3abcfac3aa99d85a952e94d66597e"
+              },
+              {
+                "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B/raw/main/README.md",
+                "shows": "Model card: \"We compare Nanbeige4.3-33B with recently released frontier models at around the 30B-parameter scale: Qwen3.8-27B, Muse-Glimmer-30B, and Gemma4-31B.\"; \"For each benchmark, we use the same inference hyperparameters and harness across models.\" Terminal-Bench 2.1 (Terminus 2) 80.9 against 73.0, 61.8 and 47.2; SWE-Bench Pro 60.3 against 61.7, 51.2 and 36.9.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "964930c76fbf9566d47f23df08370073435cf66131d261256843350a5c8a83c2"
+              }
+            ]
+          },
+          "overall_score": 3.4,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.4,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-21",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-22",
+                "reason": "The initial level was set on 2026-12-22 from a hand-read count of Hugging Face downloads of the six Nanbeige chat checkpoints, without Nanbeige's quantized builds. That sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "version_note": "Declares the six chat checkpoints. Nanbeige's own GGUF, FP8, INT8, INT4 and GPTQ builds are quantizations of them, the DFlash and DSpark repositories are draft models, and the base models are a separate line, so none of those are declared."
         }
       ]
     },
@@ -86497,6 +86775,256 @@
             "date": "2026-11-12",
             "basis": "verified"
           }
+        },
+        {
+          "slug": "minicpm-ocr",
+          "product": "MiniCPM-OCR",
+          "org_slug": "openbmb",
+          "org": "OpenBMB",
+          "type": "model",
+          "description": "MiniCPM-OCR is a family of small vision-language models from OpenBMB for document parsing, trained for OCR from MiniCPM-V. The main model reads text, tables, formulas, charts and seals into Markdown or JSON, and returns the fields a caller names as JSON. A companion model, Jev, scores each recognized region so unreliable output can be sent for review.",
+          "openness": {
+            "score": 3,
+            "class": "open_weights",
+            "components": "license:Apache-2.0(weights of MiniCPM-OCR 1.0 and Jev; the Hugging Face cards declare apache-2.0)+Apache-2.0(SDK, deployment scripts and docs in the GitHub repository)+Apache-2.0(PP-DocLayoutV4 layout model, which the SDK downloads by default for full-page parsing);weights:open(model.safetensors for both models on Hugging Face, ungated);data:closed(the training corpus is neither published nor named in the card or the model guide);code:partial(the SDK, serving recipes and LLaMA-Factory and ms-swift fine-tuning tutorials; no training pipeline)",
+            "confidence": "high",
+            "note": "MiniCPM-OCR's weights download from Hugging Face without a gate under Apache-2.0, and the SDK and the layout model it fetches carry the same license. OpenBMB publishes inference tooling and fine-tuning tutorials but neither the training data nor the pipeline that built the models, which makes it an open-weights release rather than a fully open one.",
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/openbmb/MiniCPM-OCR-1.0?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name",
+                "shows": "Hub API record: \"gated\":false, \"private\":false, \"disabled\":false, cardData \"license\":\"apache-2.0\", \"base_model\":[\"openbmb/MiniCPM-V-4.6\"], \"model.safetensors\" in siblings, no dataset declared.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "80954548296c07cd73ff80aed905623291bbc5000e34e84e89605355040598e8",
+                "establishes": [
+                  "weights",
+                  "license",
+                  "data"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/openbmb/MiniCPM-OCR-Jev?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name",
+                "shows": "Hub API record: \"gated\":false, \"private\":false, \"disabled\":false, cardData \"license\":\"apache-2.0\", \"base_model\":[\"Qwen/Qwen3.5-2B\"], \"model.safetensors\" in siblings.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "54601206fbaf79202b8ccf2171a5865436a25a92c08439a89cd58b729947fc47",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/LICENSE",
+                "shows": "LICENSE body, read in full: stock \"Apache License\", \"Version 2.0, January 2004\" text with the appendix line \"Copyright OpenBMB\" and no added terms.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "186c8635e1f88660ec113f4935867a612e35b3124aca5c712d97e2e33d7eb677",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/README.md",
+                "shows": "\"The entire project is released under the [Apache License 2.0](./LICENSE), including code, documentation, and model weights for MiniCPM-OCR 1.0 and MiniCPM-OCR Jev.\"; the Fine-Tuning table links tutorials and names no training data or pipeline.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "e16465de0f902660c6c3a7965f6963ca40a109dd0e12bbf22ded59ebb3c14e16",
+                "establishes": [
+                  "license",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/docs/minicpm_ocr_1dot0_en.md",
+                "shows": "Model guide: \"MiniCPM-OCR 1.0 is **specialized for OCR through training based on MiniCPM-V 4.6**\"; a comment notes \"The exact initial checkpoint, original training data, and training stages are not yet supported by verifiable material\"; the LLaMA-Factory and ms-swift \"tutorials cover data preparation, training, and evaluation using French handwritten text-line recognition\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "d78c275fc9bd452c409d842e411e7d003d9879173dbbf5d97537dcb0f30e4c54",
+                "establishes": [
+                  "data",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/OpenBMB/MiniCPM-OCR/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree, \"truncated\": false: top-level sdk/, scripts/, docs/, webdemo/ and assets/; docs/ holds deployment and fine-tuning tutorials (llamafactory_minicpm_ocr_french_en.md, swift_minicpm_ocr_french_en.md, finetune_jev_en.md), with no training-data or pretraining pipeline directory.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "55a21b703a966a09eed299b20bee1166635c5747d68815f4dc5d81067c97012a",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/sdk/minicpmvocr/layouts/download.py",
+                "shows": "The SDK's layout downloader sets LAYOUT_MODEL_URL to \"paddle3.0.0/PP-DocLayoutV4_infer.tar\" and its docstring reads \"Reuse or install the official PP-DocLayoutV4 Paddle inference model.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "37d43f4d468ac84c695b9e46ba92986ae7d08b01e4c060959cdddc1c03e68f5c",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/PaddlePaddle/PP-DocLayoutV4",
+                "shows": "Hub API record for the layout model: \"gated\":false, cardData \"license\":\"apache-2.0\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "88523eab9b7feee4689b84037ec90982e2f5c6ab69bb6940042c68f01eb709a3",
+                "establishes": [
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open-ish",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "weights of MiniCPM-OCR 1.0 and Jev; the Hugging Face cards declare apache-2.0"
+                  },
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "SDK, deployment scripts and docs in the GitHub repository"
+                  },
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "PP-DocLayoutV4 layout model, which the SDK downloads by default for full-page parsing"
+                  }
+                ]
+              },
+              {
+                "key": "weights",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "model.safetensors for both models on Hugging Face, ungated"
+                  }
+                ]
+              },
+              {
+                "key": "data",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "closed",
+                    "detail": "the training corpus is neither published nor named in the card or the model guide"
+                  }
+                ]
+              },
+              {
+                "key": "code",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "partial",
+                    "detail": "the SDK, serving recipes and LLaMA-Factory and ms-swift fine-tuning tutorials; no training pipeline"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 3,
+            "reach": "100K-1M",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "banded_quantity": "515,123 Hugging Face downloads in the trailing 30 days of openbmb/MiniCPM-OCR-1.0; the Jev companion model and the GGUF, AWQ, GPTQ and DSpark draft repos are excluded",
+            "note": "MiniCPM-OCR's adoption is counted in Hugging Face downloads of its OCR model, the channel its weights ship through. Jev, the companion that scores OCR output, also works on other publishers' results, so its downloads are left out. So are the pip SDK, which only sends page regions to a model served elsewhere, and the quantized and draft-model copies.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/openbmb/MiniCPM-OCR-1.0?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name",
+                "shows": "\"downloads\":515123 for openbmb/MiniCPM-OCR-1.0.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "80954548296c07cd73ff80aed905623291bbc5000e34e84e89605355040598e8"
+              },
+              {
+                "url": "https://huggingface.co/api/models/openbmb/MiniCPM-OCR-Jev?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name",
+                "shows": "\"downloads\":126056 for openbmb/MiniCPM-OCR-Jev, not counted.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "54601206fbaf79202b8ccf2171a5865436a25a92c08439a89cd58b729947fc47"
+              },
+              {
+                "url": "https://pypi.org/pypi/minicpm-ocr/json",
+                "shows": "PyPI summary \"MiniCPM-OCR SDK: document layout + VLM orchestration frontend with pluggable inference backends\", Source \"https://github.com/OpenBMB/MiniCPM-OCR/tree/main/sdk\"; no model weights among its dependencies.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "c40e6c89d6e0a7e3186551eb4a8c34417dbf3d3d7849d328e8fa3a6548b3a0e8"
+              }
+            ]
+          },
+          "capability": {
+            "score": 5,
+            "basis": "feature_matrix",
+            "value": "document parsing of text, tables, formulas, charts and seals into Markdown and JSON in reading order, with PP-DocLayoutV4 layout detection run through the SDK; key information extraction that returns caller-named fields as a JSON object from a prompt, run on the model directly and not validated against a schema; a companion model, Jev, that scores each OCR result from 0 to 1 for review routing",
+            "confidence": "medium",
+            "note": "Given a list of field names in the prompt, MiniCPM-OCR returns those fields as a JSON object, so it reaches a document's meaning as GLM-OCR does rather than only keeping its structure. As with GLM-OCR, nothing checks the answer against a schema, and the guide tells callers to check the fields before using them.",
+            "relative_to": "glm-ocr",
+            "relation": "at",
+            "comparison": {
+              "last_attested": "2026-12-21",
+              "sources": [
+                {
+                  "url": "https://huggingface.co/zai-org/GLM-OCR/raw/main/README.md",
+                  "shows": "The peer card lists \"Document Parsing & Information Extraction\"; its extraction prompts \"extract structured information from documents. Prompts must follow a strict JSON schema\", with a personal-ID template example, and \"the SDK is currently designed for document parsing tasks only\".",
+                  "accessed": "2026-12-21",
+                  "http_status": 200,
+                  "content_sha256": "172334449c3df98650bc9a42781c254c64c9d466b440e2ca8ce31f99829212b2"
+                }
+              ]
+            },
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0/raw/main/README.md",
+                "shows": "Recognition guide: \"Structured information extraction\" with prompt \"Extract the \"field\", .... Format the output as a JSON object with keys: \"field\", ....\" and output \"JSON\"; parsing pipeline \"assembles the recognized content into the final Markdown / JSON in reading order\"; \"Tasks | Text, tables, formulas, charts, seals, and key information extraction\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "41397755907ff633bc4aa689c3660a1ef8e1e62b642e0944c0abccc97004ad27"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/docs/minicpm_ocr_1dot0_en.md",
+                "shows": "\"MiniCPM-OCR 1.0 supports extracting specified fields from images, such as the store name and amount on a receipt\"; \"KIE can process the input image directly without generating full-document Markdown first\"; \"The response is model-generated text; parse the JSON and check its fields and values before using it downstream.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "d78c275fc9bd452c409d842e411e7d003d9879173dbbf5d97537dcb0f30e4c54"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-OCR/HEAD/README.md",
+                "shows": "\"**MiniCPM-OCR Jev** is an **OCR correctness decision model** for text, formulas, and tables. Given an image and its corresponding OCR result, it returns a **quality score from 0 to 1**\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "e16465de0f902660c6c3a7965f6963ca40a109dd0e12bbf22ded59ebb3c14e16"
+              }
+            ]
+          },
+          "overall_score": 3.8,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.8,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-21",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-22",
+                "reason": "The initial level was set on 2026-12-22 from a hand-read count of Hugging Face downloads of openbmb/MiniCPM-OCR-1.0. That sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "version_note": "A separate product from minicpm-v, though it is trained from MiniCPM-V 4.6. The pip package minicpm-ocr is the SDK that sends page regions to a separately served model, so it is not declared as a distribution channel."
         }
       ]
     },
@@ -141069,6 +141597,219 @@
             "latest_axis_confirmation": "2026-12-20"
           },
           "version_note": "Model weights are downloaded separately and keep their authors' licenses; the README notes that Qwen-Image-2.1, the one image model it runs, is for non-commercial use only."
+        },
+        {
+          "slug": "llama-swap",
+          "product": "llama-swap",
+          "org_slug": "mostlygeek",
+          "org": "mostlygeek",
+          "type": "software",
+          "description": "llama-swap is a proxy that starts and stops local inference servers on demand, so one OpenAI- and Anthropic-compatible endpoint can serve many models. It reads the model named in each request and swaps in the matching llama.cpp, vLLM, stable-diffusion.cpp or other server, with rules for running models side by side, routing to remote peers, and a web interface for logs, metrics and trying models.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:MIT(OSI);source:public;core-gated:ungated(individual maintainer's project; no paid edition, license key or closed component in the repo, its releases or its site)",
+            "confidence": "high",
+            "note": "llama-swap is MIT licensed, and the proxy, its web interface and the scripts that build its container images all live in the public repository. It is one developer's project with no paid edition or license key, so nothing is held back.",
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/LICENSE.md",
+                "shows": "LICENSE.md body, read in full: stock \"MIT License\" text with \"Copyright (c) 2024 Benson Wong\" and no added terms.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "59dd69286f9e933cb08e043b903f41cec7e4e66c1a9e502d3c9f7c2481b46cd2",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/mostlygeek/llama-swap",
+                "shows": "Repo record for mostlygeek/llama-swap: \"fork\": false, \"archived\": false, \"spdx_id\": \"MIT\", \"created_at\": \"2024-10-04T04:06:01Z\", \"pushed_at\": \"2026-12-21T16:36:02Z\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "231e5b5ba26a2211ab92cf119691473d1022818a4e13b71478e8908314b1254d",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/mostlygeek/llama-swap/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree of HEAD, \"truncated\": false, 1,434 entries: the Go proxy under cmd/ and internal/, the web interface under ui/, docker/ build scripts, docs/ and one LICENSE.md, with no ee/, enterprise/, commercial/ or proprietary/ path.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "472aa47eb9b872e6559cdf151aa634f686bcb3a788dc4a124f85cc74697627c4",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://llama-swap.ai/",
+                "shows": "Project site: install steps, features and docs links, closing with \"llama-swap is open source under the MIT license.\"; it offers no pricing, paid edition or hosted service.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "319d375b93a107ad59d34bf5444ad4cf2b8f9eddbb66b1fa6161ac3507a1f5b8",
+                "establishes": [
+                  "license",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/README.md",
+                "shows": "\"Built in Go for performance and simplicity, llama-swap has zero dependencies\"; the Docker section says the unified container has \"llama-server, stable-diffusion.cpp, whisper.cpp,\" audio.cpp \"and llama-swap all built from source\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "5a855dc16afddbe09ff1f185f9119de7ded97775b7050a13ba3f44dc2b067616",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "MIT",
+                    "detail": "OSI"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "individual maintainer's project; no paid edition, license key or closed component in the repo, its releases or its site"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "1K-10K stars",
+            "signal_type": "stars_fallback",
+            "confidence": "low",
+            "banded_quantity": "6,568 GitHub stargazers on mostlygeek/llama-swap, the product's only declared artifact",
+            "note": "llama-swap ships as release binaries, a Homebrew tap and container images on GitHub's own registry, none of which the map can count, so GitHub stars are the only adoption signal. A star marks attention rather than use.",
+            "sources": [
+              {
+                "url": "https://api.github.com/repos/mostlygeek/llama-swap",
+                "shows": "Repo metadata for mostlygeek/llama-swap: \"stargazers_count\": 6568, \"forks_count\": 608, \"created_at\": \"2024-10-04T04:06:01Z\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "231e5b5ba26a2211ab92cf119691473d1022818a4e13b71478e8908314b1254d"
+              },
+              {
+                "url": "https://api.github.com/repos/mostlygeek/llama-swap/releases?per_page=10",
+                "shows": "Ten releases from v276 (2026-11-26) to v285 (\"published_at\": \"2026-12-20T02:56:36Z\"), none a pre-release, each with prebuilt archives such as \"llama-swap_285_linux_amd64.tar.gz\" and \"llama-swap_285_windows_amd64.zip\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "9c82e441d1a8187014011eb89f7a71a42adbd70b5afd15c1cfbd3e679487fc43"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/README.md",
+                "shows": "Installs through \"Docker\", \"Homebrew (macOS and Linux)\", \"MacPorts (macOS)\", \"WinGet\", \"From release binaries\" and \"From source\"; the Homebrew route is \"brew tap mostlygeek/llama-swap\", and MacPorts and WinGet are each \"not an official part of llama-swap\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "5a855dc16afddbe09ff1f185f9119de7ded97775b7050a13ba3f44dc2b067616"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "feature_matrix",
+            "basis_detail": "serving reach of the layer's own surface, on the orchestration reading: starts and stops upstream servers per request by model name, runs several at once under a matrix, and its own selectors route a virtual model across local or remote targets (warm picks a ready target, spillover starts the next target once active ones hold their reservation count, fit picks the cheapest target to load), shipped since the public v241 and v273 releases; it manages no prompt cache, KV or replica state; two below vllm",
+            "value": "Go proxy that launches and swaps llama.cpp (and forks), vLLM, stable-diffusion.cpp, whisper.cpp, audio.cpp, ComfyUI or any OpenAI- or Anthropic-compatible server on demand; OpenAI chat, completions, responses, embeddings, audio, images and realtime endpoints plus Anthropic messages; a matrix DSL for concurrent models, ttl unloads and a capacity router that plans evictions; selectors with warm, pin, spillover and fit strategies; peers that forward to remote llama-swap or OpenAI-compatible servers; per-model request filters, API keys, Prometheus metrics and a web UI; unified CUDA 12, CUDA 13 and Vulkan container images.",
+            "relative_to": "vllm",
+            "relation": "two_below",
+            "confidence": "medium",
+            "note": "llama-swap starts and stops llama.cpp, vLLM and other servers on demand behind one OpenAI- and Anthropic-compatible API, and its own selectors can spread requests over several local or remote targets, spilling over to the next one as load grows. It keeps no prompt cache or replica state across servers, which Dynamo and llm-d manage, so it sits two steps below vLLM, alongside Lemonade and Triton.",
+            "comparison": {
+              "last_attested": "2026-12-21",
+              "sources": [
+                {
+                  "url": "https://raw.githubusercontent.com/vllm-project/vllm/main/README.md",
+                  "shows": "The peer's README lists \"Continuous batching of incoming requests, chunked prefill, prefix caching\", \"Disaggregated prefill, decode, and encode\" and \"Tensor, pipeline, data, expert, and context parallelism for distributed inference\".",
+                  "accessed": "2026-12-21",
+                  "http_status": 200,
+                  "content_sha256": "ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e"
+                },
+                {
+                  "url": "https://docs.vllm.ai/en/latest/features/disagg_prefill.html",
+                  "shows": "\"We implement disaggregated prefilling by running 2 vLLM instances. One for prefill (we call it prefill instance) and one for decode (we call it decode instance), and then use a connector to transfer the prefill KV caches and results from prefill instance to decode instance.\"",
+                  "accessed": "2026-12-21",
+                  "http_status": 200,
+                  "content_sha256": "b7da7001ad9ba194173ef844dfb8ba7e114e2db013b5dcae721d5e917a257b05"
+                }
+              ]
+            },
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/README.md",
+                "shows": "\"llama-swap will extract the `model` value and load the appropriate server configuration to serve it. If the wrong upstream server is running, it will be replaced with the correct one.\"; \"using a `matrix` allows multiple models to be loaded at the same time\"; the web interface lets you \"route requests with profiles, selectors, and peers\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "5a855dc16afddbe09ff1f185f9119de7ded97775b7050a13ba3f44dc2b067616"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/mostlygeek/llama-swap/v285/docs/config.example.yaml",
+                "shows": "Configuration reference at the v285 release tag: \"warm chooses the first ready target in order\"; \"spillover fills local or remote targets to the reservation count in order,\"; \"starting the next target when the active targets reach that count\"; \"peers can be another llama-swap\"; \"cmd: the command to run to start the inference server.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "5c578a21113b73d75d16d827160984f6c19d822064dc819483c2afccc61ab55a"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/changelog/v241.md",
+                "shows": "Release notes for v241: \"Introduces selector strategies and profiles\", with \"internal/server: implement selectors\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "4a4954c5c8c870cfb00905f6ad9f261661f749f1a6009f937cd74e486ba47304"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/mostlygeek/llama-swap/HEAD/changelog/v273.md",
+                "shows": "Release notes \"v273 (Nov 15, 2026)\": the \"fit\" selector strategy \"routes each request to the target that is cheapest to run right now\" and \"requires `routing.router.use: capacity`\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "e2f8da84111a203a17d7fe30e94de578a2d3b3b9ec9d49b745d66243df78a433"
+              }
+            ]
+          },
+          "overall_score": 2.5,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.5,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-21",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-21",
+                "reason": "The initial level was set on 2026-12-21 from a hand-read GitHub star count for mostlygeek/llama-swap, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "version_note": "No install route can be counted. Homebrew publishes analytics only for packages in its core repository, and llama-swap installs from its author's own tap. Its container images are on GitHub's registry, which reports no pull counts through its API."
         }
       ]
     },
@@ -168606,6 +169347,268 @@
             ]
           },
           "version_note": "The repository previously held the original Python Open Interpreter, a natural-language interface for controlling a computer, whose last release was in October 2024. The Codex fork replaced it, and the repository's stars and the open-interpreter PyPI package both belong to that earlier product."
+        },
+        {
+          "slug": "noca",
+          "product": "NOCA",
+          "org_slug": "nvidia",
+          "org": "NVIDIA",
+          "type": "software",
+          "description": "NOCA is a computer-use agent and command-line tool from NVIDIA's research labs for running tasks on the desktops, browsers and terminals of separate target machines. A planner, executors and an assessor drive any OpenAI-compatible model from inside an OpenShell sandbox, while the CLI provisions targets, routes model calls and records every action for inspection. It is built for studying how security controls constrain such agents.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:Apache-2.0(OSI; root LICENSE, with agent/ and controllers/ carrying the same text);source:public(GitHub, the Go CLI, the Python agent and the target-side controllers);core-gated:ungated(one Apache-2.0 license covers NVIDIA's code, no enterprise or commercial directory, and NVIDIA presents it as an open-source research framework with nothing sold on top);sandbox-runtime:Apache-2.0(NVIDIA OpenShell, which every managed sandbox uses and the CLI downloads; open source under Apache-2.0);models:none-bundled(any OpenAI-compatible endpoint the user configures)",
+            "confidence": "high",
+            "note": "NOCA's command-line tool, agent and target-side controllers are published under Apache 2.0 in one public repository, and OpenShell, the NVIDIA sandbox it runs agents in, is Apache 2.0 as well. No model ships with it and NVIDIA sells no edition of it, so users point it at whichever OpenAI-compatible model endpoint they choose.",
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://api.github.com/repos/NVIDIA/NOCA",
+                "shows": "Repo record for NVIDIA/NOCA: \"fork\": false, \"archived\": false, \"spdx_id\": \"Apache-2.0\", \"description\": \"NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "c7ac2c8a683a042f1a3033a316580ee0beef61a8149fa1f1a90043498601b3e5",
+                "establishes": [
+                  "license",
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/LICENSE",
+                "shows": "LICENSE body, read in full: a \"Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.\" line, then the stock \"Apache License\", \"Version 2.0, January 2004\" text with the appendix filled as \"Copyright 2026 NVIDIA Corporation\"; no added terms.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "92800f2aa40470444734acc0f9921b96ae6b103bc3975b52f4863660a756dd0f",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/agent/pyproject.toml",
+                "shows": "The agent package \"noca-agent\" declares license = \"Apache-2.0\" and depends on \"pydantic-ai-slim[openai,mcp]==2.54.0\" among open Python libraries; no closed or licensed package.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "762aaee9ae1dd02d2044942b8eb748e86026a7dfd0311010dcd86b1bbf080a7d",
+                "establishes": [
+                  "license",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/README.md",
+                "shows": "License section: \"NVIDIA-authored project code is licensed under the Apache License 2.0\"; components table lists the Go CLI, the Python agent \"Runs inside an [OpenShell](https://github.com/NVIDIA/OpenShell) sandbox\", and the VM services; \"No model weights are bundled.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "6393f6ebc0ce247827a05910200bc460aa45672d788ed88c7b2c58572362ab8f",
+                "establishes": [
+                  "license",
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/NVIDIA/NOCA/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree, \"truncated\": false: agent/, controllers/, cmd/, internal/ and hosted_docs/ with agent/LICENSE and controllers/LICENSE, and no ee/, enterprise/, commercial/ or proprietary/ path.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "f4e5c22fd83ab32e15e3d5672466e997be6f292b304e00921d93daa5705025aa",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://arxiv.org/abs/2612.29645",
+                "shows": "NVIDIA's paper abstract: \"We present NVIDIA-Labs Open Computer Agent (NOCA), an open-source research framework for studying secure computer use.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "57c7c4165f837f10f0ca5deb81bcd5d4110f344485a6e6271abedbe14912012a",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/hosted_docs/docs/quickstart/requirements.mdx",
+                "shows": "\"OpenShell is used by every managed agent sandbox, including Lite.\" The gateway \"resolves the pinned **v0.1.4** runtime\" and \"NOCA downloads and checksums the required assets into its versioned cache.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "ce23f8080fabd64d407bb516e5fb60573284a118071be4ab6fa8c00d19bccbb9",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/NVIDIA/OpenShell",
+                "shows": "Redirects to the record for ai-openshell/openshell: \"fork\": false, \"archived\": false, \"spdx_id\": \"Apache-2.0\", \"description\": \"OpenShell is the safe, private runtime for autonomous AI agents.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "6a09d8bc8b4a679c321f95c6493fe58a6d41a8e1aadb9c33b6351f52707b5aba",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/NVIDIA/OpenShell/HEAD/LICENSE",
+                "shows": "OpenShell LICENSE body: \"Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.\" then the stock \"Apache License\", \"Version 2.0, January 2004\" text; no added terms.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "d07c0367e2861e7fe70fa1b679f879f4fa2f9138ade4457d44ecf8b2e135bb45",
+                "establishes": [
+                  "core-gated"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "OSI; root LICENSE, with agent/ and controllers/ carrying the same text"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "GitHub, the Go CLI, the Python agent and the target-side controllers"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "one Apache-2.0 license covers NVIDIA's code, no enterprise or commercial directory, and NVIDIA presents it as an open-source research framework with nothing sold on top"
+                  }
+                ]
+              },
+              {
+                "key": "sandbox-runtime",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "NVIDIA OpenShell, which every managed sandbox uses and the CLI downloads; open source under Apache-2.0"
+                  }
+                ]
+              },
+              {
+                "key": "models",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "none-bundled",
+                    "detail": "any OpenAI-compatible endpoint the user configures"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "1K-10K stars",
+            "signal_type": "stars_fallback",
+            "confidence": "low",
+            "banded_quantity": "5,699 GitHub stars on NVIDIA/NOCA",
+            "note": "NOCA ships as release archives, an install script and a container image the CLI pulls, none of which gives a monthly download figure, so GitHub stars are the only adoption signal. A star is not a use, and the project is recent, so this reading reflects attention rather than measured deployment.",
+            "sources": [
+              {
+                "url": "https://api.github.com/repos/NVIDIA/NOCA",
+                "shows": "\"stargazers_count\": 5699 for NVIDIA/NOCA.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "c7ac2c8a683a042f1a3033a316580ee0beef61a8149fa1f1a90043498601b3e5"
+              },
+              {
+                "url": "https://api.github.com/repos/NVIDIA/NOCA/releases",
+                "shows": "One release, \"tag_name\": \"v0.0.1\", \"published_at\": \"2026-12-16T19:56:04Z\", whose assets are CLI archives, controller archives per platform and an install.sh script; no package registry is named.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "9350f48de8298e4b79544ac2ea759e7a07630b019626c3a4e2a8d71226a35fe7"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "feature_matrix",
+            "basis_detail": "category feature matrix, placed against openmausbot; NVIDIA's own OSWorld results cited as context",
+            "value": "Computer-use agent with its own loop: a planner turns a request into a typed plan, executors act through computer, browser and terminal tools on a separate target machine, and an assessor checks the result against the request; model-agnostic over OpenAI-compatible endpoints, with separate planning and execution models; MCP tools; configurable tool approvals and input requests; Codex and Lite modes; targets on Linux, Windows and macOS. NVIDIA reports 90.8% mean partial credit on OSWorld 1.0 and 83.0% mean partial score on OSWorld 2.1.",
+            "relative_to": "openmausbot",
+            "relation": "one_above",
+            "confidence": "medium",
+            "note": "NOCA runs its own planning, acting and checking loop across a desktop, browser and shell, and NVIDIA's paper reports strong results on desktop-task benchmarks with a frontier model. That puts it a step above OpenMausBot, which gives each bot a computer but leaves the decisions to the Claude Code, Codex or Grok Build agent it runs.",
+            "comparison": {
+              "last_attested": "2026-12-21",
+              "sources": [
+                {
+                  "url": "https://raw.githubusercontent.com/milind-soni/OpenMausBot/main/README.md",
+                  "shows": "The peer's README: \"Bots run on the `claude` and `codex` CLIs installed on your own machine\", and \"Each bot can use a cloud Linux desktop, an isolated Local VM\"; it cites no benchmark.",
+                  "accessed": "2026-12-21",
+                  "http_status": 200,
+                  "content_sha256": "de70c39df12787099a2fdf2ff6581bb50e3df17f74d65b282a593326c81b6300"
+                }
+              ]
+            },
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/README.md",
+                "shows": "\"a planner proposes steps, executors act through computer, browser or terminal tools, and an assessor evaluates results against task requirements\"; \"planning and execution roles can use different OpenAI-compatible endpoints\"; \"connect tools from [MCP servers]\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "6393f6ebc0ce247827a05910200bc460aa45672d788ed88c7b2c58572362ab8f"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/agent/docs/architecture.md",
+                "shows": "Roles table: the Planner \"Turns the request into a typed plan. It proposes; the orchestrator validates and activates.\"; Executors \"Run one plan step each with a model and a set of tools\"; the Assessor \"Judges whether every requirement in the request is supported by evidence.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "0facf35f4e9fa006bf9a98d0cb4d6a88f2508a5f1fe455b729bf4b3cac1b04e2"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/hosted_docs/docs/overview.mdx",
+                "shows": "Three modes: Native, where \"The NOCA agent plans and executes an autonomous task using configured model routes\", Codex and Lite; controllers for Computer, Browser and Terminal on the target.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "fa6950d1ffdee0f7642ab7f3b4798a5bea5d0acc7b759386692c362fb11dbecd"
+              },
+              {
+                "url": "https://arxiv.org/abs/2612.29645",
+                "shows": "Abstract: \"NOCA reaches 90.8% mean partial credit on the updated 360-task OSWorld 1.0 suite. On OSWorld 2.1 it ranks first by mean partial score (83.0%) among the leaderboard entries we reviewed\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "57c7c4165f837f10f0ca5deb81bcd5d4110f344485a6e6271abedbe14912012a"
+              }
+            ]
+          },
+          "overall_score": 3.4,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.4,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-21",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-21",
+                "reason": "The initial level was set on 2026-12-21 from a hand-read GitHub star count for NVIDIA/NOCA, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          }
         }
       ]
     },
@@ -245480,6 +246483,187 @@
             ]
           },
           "version_note": "The unscoped qmd package on npm is an unrelated placeholder from another publisher."
+        },
+        {
+          "slug": "3fs",
+          "product": "3FS",
+          "org_slug": "deepseek",
+          "org": "DeepSeek",
+          "type": "software",
+          "description": "3FS is a distributed file system for AI training and inference that pools the SSDs and RDMA network bandwidth of many storage nodes into one shared namespace. Applications reach it through a FUSE mount or a zero-copy native client, metadata sits in a transactional key-value store such as FoundationDB, and a dedicated client serves it as a KVCache store for LLM inference. DeepSeek develops it.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:MIT(OSI);source:public;core-gated:ungated(README and tree name no paid edition, hosted tier, license key or enterprise directory)",
+            "confidence": "high",
+            "note": "3FS is released under the MIT license, and its storage, metadata and cluster-management services, clients and tools all build from the public repository. The repository names no paid edition, hosted tier or license key, so nothing is held back from the open code.",
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/deepseek-ai/3FS/vnext/LICENSE",
+                "shows": "LICENSE body, read in full: stock \"MIT License\" text with \"Copyright (c) 2025-2026 DeepSeek\" and \"Permission is hereby granted, free of charge, to any person obtaining a copy\", no added terms.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "f82a1ba6f991178e42167e7ce1d251f64adeaa084e8f5a4a5ec35fd2a1dbc774",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/deepseek-ai/3FS",
+                "shows": "Repo record for deepseek-ai/3FS: \"fork\": false, \"archived\": false, \"default_branch\": \"vnext\", \"spdx_id\": \"MIT\", \"pushed_at\": \"2026-12-21T10:01:44Z\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "3c20e43c3b546f61777fad833564afb074473eb1d2d5ca65f73cbf58af73b01f",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/deepseek-ai/3FS/vnext/README.md",
+                "shows": "README builds every service from the repository (\"C++ component binaries are built under `build/bin/` (`storage_main`, `meta_main`, `mgmtd_main`\") and closes \"3FS is released under the [MIT License](LICENSE).\" Searched the body for enterprise, commercial, paid, license key, pricing and hosted: none.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "e94f40bc50d2119c0e9d2e193b5ff309e3de5ebdbec1800c38a7a1c697d70620",
+                "establishes": [
+                  "license",
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/deepseek-ai/3FS/git/trees/vnext?recursive=1",
+                "shows": "Recursive tree of vnext, \"truncated\": false, 3,127 entries: src/, hf3fs_fuse/, hf3fs_utils/, deploy/, docker/, configs/, licenses/ (third-party texts) and tests/, with no ee/, enterprise/, commercial/ or proprietary/ path.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "8f71ba2398fc8533aa3e746a2bd4a2166c1f70af05fa76f601149967dfb819d9",
+                "establishes": [
+                  "core-gated"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "MIT",
+                    "detail": "OSI"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "README and tree name no paid edition, hosted tier, license key or enterprise directory"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 3,
+            "reach": ">10K stars",
+            "signal_type": "stars_fallback",
+            "confidence": "low",
+            "banded_quantity": "11,495 GitHub stargazers on deepseek-ai/3FS, the product's only declared artifact",
+            "note": "3FS is built from source and deployed as a cluster of services rather than installed from a package registry, so GitHub stars are the only adoption signal available. A Python binding with a similar name on PyPI carries no link to this repository and is not counted.",
+            "sources": [
+              {
+                "url": "https://api.github.com/repos/deepseek-ai/3FS",
+                "shows": "Repo metadata for deepseek-ai/3FS: \"stargazers_count\": 11495, \"forks_count\": 1261, \"created_at\": \"2025-02-27T13:36:53Z\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "3c20e43c3b546f61777fad833564afb074473eb1d2d5ca65f73cbf58af73b01f"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/deepseek-ai/3FS/vnext/README.md",
+                "shows": "The README installs by building from source (\"After cloning the repository, check out the submodules:\" then cmake) and names no pip, npm or package-registry install.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "e94f40bc50d2119c0e9d2e193b5ff309e3de5ebdbec1800c38a7a1c697d70620"
+              },
+              {
+                "url": "https://pypi.org/pypi/hf3fs-py-usrbio/json",
+                "shows": "PyPI record for hf3fs-py-usrbio: \"summary\":\"Python binding for hf3fs client library\", \"author\":null, \"home_page\":null, \"project_urls\":null.",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "36dfafca705e84e4f69009aa9e5a784cb5ea8e4a4dc788e805b847ca4fd630f6"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "feature_matrix",
+            "basis_detail": "category feature matrix: complete storage system, distributed or cluster-capable",
+            "value": "Disaggregated file system over SSDs and RDMA: stateless metadata services on FoundationDB, CRAQ chain replication and erasure coding, FUSE, USRBIO and native file and blob clients, and a KVCache client that reads the chunk store directly. Complete distributed storage system rather than an index.",
+            "relative_to": "juicefs",
+            "relation": "at",
+            "confidence": "medium",
+            "note": "3FS is a complete distributed file system with its own metadata, storage and cluster-management services, chain replication, erasure coding and a dedicated KVCache client, which puts it level with JuiceFS. Like JuiceFS it stores and serves files rather than indexing or ranking them, so it stops short of Vespa, which also runs models inside its query path.",
+            "comparison": {
+              "last_attested": "2026-12-21",
+              "sources": [
+                {
+                  "url": "https://raw.githubusercontent.com/juicedata/juicefs/main/README.md",
+                  "shows": "The peer's README describes a \"high-performance [POSIX](https://en.wikipedia.org/wiki/POSIX) file system\" whose metadata \"can be persisted in various compatible database engines such as Redis, MySQL, and TiKV\", an S3 Gateway that \"provides an S3-compatible interface\", and a CSI driver \"provided for easily using JuiceFS in Kubernetes\".",
+                  "accessed": "2026-12-21",
+                  "http_status": 200,
+                  "content_sha256": "5ac1798ea2fce2df8a095fb8201fc7cdde263a8df24d3f7c8dee70b66af533e0"
+                }
+              ]
+            },
+            "last_verified": "2026-12-21",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/deepseek-ai/3FS/vnext/README.md",
+                "shows": "\"Combines the throughput of thousands of SSDs and the network bandwidth of hundreds of storage nodes\"; \"Implements Chain Replication with Apportioned Queries (CRAQ) for strong consistency\"; \"Develops stateless metadata services backed by a transactional key-value store (e.g., FoundationDB)\"; \"Provides FUSE and USRBIO (user-space ring-based I/O) interfaces, as well as native filesystem and blob clients\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "e94f40bc50d2119c0e9d2e193b5ff309e3de5ebdbec1800c38a7a1c697d70620"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/deepseek-ai/3FS/vnext/README.md",
+                "shows": "This \"`vnext` branch adds **erasure coding (EC)** support and a dedicated **[KVCache client](src/client/kvcache/lib/README.md)**\"; in production \"a dedicated 300-node 3FS instance stores ~100 PiB of KVCache\".",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "e94f40bc50d2119c0e9d2e193b5ff309e3de5ebdbec1800c38a7a1c697d70620"
+              }
+            ]
+          },
+          "overall_score": 3.4,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.4,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-21",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-21",
+                "reason": "The initial level was set on 2026-12-21 from a hand-read GitHub star count for deepseek-ai/3FS, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          }
         }
       ]
     },
@@ -255738,6 +256922,7 @@
       ],
       "country": "CN",
       "products": [
+        "3fs",
         "deepgemm",
         "deepseek",
         "deepseek-chat",
@@ -259034,6 +260219,19 @@
         "morphic"
       ]
     },
+    "mostlygeek": {
+      "slug": "mostlygeek",
+      "display_name": "mostlygeek",
+      "type": "individual",
+      "homepage": "",
+      "github": [
+        "https://github.com/mostlygeek"
+      ],
+      "country": "",
+      "products": [
+        "llama-swap"
+      ]
+    },
     "mozilla-ai": {
       "slug": "mozilla-ai",
       "display_name": "Mozilla AI",
@@ -259140,6 +260338,17 @@
       "country": "",
       "products": [
         "naijavoices"
+      ]
+    },
+    "nanbeige": {
+      "slug": "nanbeige",
+      "display_name": "Nanbeige",
+      "type": "lab",
+      "homepage": "",
+      "github": [],
+      "country": "CN",
+      "products": [
+        "nanbeige"
       ]
     },
     "nanonets": {
@@ -259499,6 +260708,7 @@
         "nemotron-omni",
         "nemotron-rerank",
         "nemotron-vl",
+        "noca",
         "nvidia-blackwell",
         "nvidia-flare",
         "nvidia-jetson-agx-orin",
@@ -259831,6 +261041,7 @@
       "products": [
         "minicpm",
         "minicpm-o",
+        "minicpm-ocr",
         "minicpm-v",
         "ultrafeedback",
         "voxcpm"
@@ -263412,8 +264623,8 @@
       "vectorize": "hindsight-ai"
     }
   },
-  "n_total": 1382,
-  "n_active": 1380,
+  "n_total": 1387,
+  "n_active": 1385,
   "generated": "2026-12-22",
   "version": "0.6.0",
   "released": "2026-11-12",
@@ -263426,8 +264637,8 @@
       "total": 93491,
       "matched": 1774,
       "overlap": 859,
-      "scored": 1382,
-      "scored_outside": 523,
+      "scored": 1387,
+      "scored_outside": 528,
       "uncategorized": 91717
     },
     "top": [
