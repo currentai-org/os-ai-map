@@ -34,40 +34,41 @@ openness:
     and Slack alerts on a self-hosted instance need an enterprise license key;tracing, evals, datasets,
     SQL query and dashboards run on the Apache-2.0 self-hosted build without a key;managed Laminar Cloud
     is hosting
-  last_verified: '2026-12-09'
+  last_verified: '2026-12-21'
   sources:
   - url: https://github.com/lmnr-ai/lmnr
     shows: Repository page. The license sidebar resolves LICENSE.md to Apache-2.0 (spdxId "Apache-2.0"),
       there is no ee/ or enterprise directory in the root listing, and the root carries docker-compose.yml
       plus four variants (full, local-build, local-dev, local-dev-full), which is the self-host path.
-    accessed: '2026-08-13'
+    accessed: '2026-12-21'
     http_status: 200
-    content_sha256: 49fb50ae757fad987cecba03257c1e834fa1499bd5e561efbb43c46e2e6e5b53
+    content_sha256: d4695d7e3ecf687d6bb7d6296b1a4d00e3ccd1174f1ff8e2aa074e51e4bb52b8
     establishes:
     - license
     - source
     - core_gated
   - url: https://docs.laminar.sh/hosting-options
-    shows: Self-hosting options page, whose note says "Signals, signal event clusters, and email and Slack
-      alerts require an enterprise license key" and whose Helm plus license option "Unlocks Signals, signal
-      event clusters, and email and Slack alerts".
-    accessed: '2026-12-09'
+    shows: 'the self-hosting overview: the Docker Compose default images "are licensed under Apache 2.0
+      and don''t include the enterprise features." The Helm chart deploys separate Enterprise Edition images
+      (frontend-ee, app-server-ee, frontend-ee-basepath, pii-redactor-ee) by default, and "They are licensed
+      under the Laminar Enterprise License (Elastic License 2.0)."'
+    accessed: '2026-12-21'
     http_status: 200
-    content_sha256: cd8f812aa51580d15f100e343d38912cf8fc5c15082f7d70c8a3cbcc1afe4ba7
+    content_sha256: 09d835cf1b74946fe5cee2a94df808fb709f3bc672a6e2b243a0b488ff9ae4c2
     establishes:
     - core-gated
   - url: https://docs.laminar.sh/self-hosting/configuration
     shows: Self-hosting configuration reference, whose Slack section says the instance "authenticates to
       the broker with an" enterprise license key set in laminar.yaml.
-    accessed: '2026-12-09'
+    accessed: '2026-12-21'
     http_status: 200
-    content_sha256: bc16f2a62e5c5893fe73ff0f37b1ec42cfa2e87d097a62c0c4b6464290baaf36
+    content_sha256: bed7e90d242c762f9e695d0224fcdca6ea5124fd63187259f0f584c5eaf2d27c
     establishes:
     - core-gated
   - url: https://raw.githubusercontent.com/lmnr-ai/lmnr/main/LICENSE.md
     shows: The repository LICENSE.md is the unmodified text of the "Apache License" "Version 2.0, January
       2004", with no separate enterprise license text in the file.
-    accessed: '2026-12-09'
+    accessed: '2026-12-21'
     http_status: 200
     content_sha256: 1a685639e91804f1cd605a42f27b7440d5db02ba63daa289a1854f8ac87e6bdf
     establishes:
@@ -75,7 +76,7 @@ openness:
   - url: https://raw.githubusercontent.com/lmnr-ai/lmnr/main/README.md
     shows: README self-hosting section, which tells readers to "clone the repo and start the services with
       docker compose".
-    accessed: '2026-12-09'
+    accessed: '2026-12-21'
     http_status: 200
     content_sha256: f74af249002c69744fe6ca8e937cc79549e1a44a2151b03e8fffe5b7d50c3e14
     establishes:
@@ -83,7 +84,7 @@ openness:
   - url: https://raw.githubusercontent.com/lmnr-ai/lmnr/main/frontend/lib/license/index.ts
     shows: getBrokerLicenseKey() requires a verified, non-expired LMNR_LICENSE_KEY from the environment
       or stored instance settings; the Slack-broker-connect route rejects the connection without it.
-    accessed: '2026-12-09'
+    accessed: '2026-12-21'
     http_status: 200
     content_sha256: 9e93a42f48f71a4c07b23d42dc7064498e037030c4fead6399a2ac5235f7ec81
     establishes:
