@@ -64,24 +64,39 @@ adoption:
     http_status: 200
     content_sha256: c316ac369f78a7563a74753d897ea9d8122fd971ba9597a1c07232d1f9d40e82
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
   basis_detail: 'category feature matrix: MCP server/client SDK feature breadth'
-  value: 'of the Model Context Protocol at version 2025-11-25: both roles, the full primitive set, and all
-    three transports - "MCP-Go supports stdio, SSE and streamable-HTTP transport layers"'
+  value: 'of the Model Context Protocol at version 2026-07-28: both roles, the full primitive set (tools,
+    resources, prompts), three transports (stdio, SSE and streamable HTTP), and the optional features -
+    elicitation, sampling and roots'
   relative_to: mcp-python-sdk
   relation: at
   confidence: medium
-  note: 'MCP Go implements both roles, the full primitive set and all three transports, matching mcp-python-sdk.
-    What is missing is confirmation of the optional features each role can add - sampling, roots and elicitation
-    - and a specification target current with the latest release: its README covers 2025-11-25, one revision
-    behind 2026-07-28.'
-  last_verified: '2026-09-17'
+  note: MCP Go implements both roles, the full primitive set, three transports and all three optional features,
+    matching mcp-python-sdk. Its documentation says it speaks the current 2026-07-28 specification and every
+    earlier one, and the released code builds elicitation, sampling and roots requests for it. The README
+    still names 2025-11-25 as the version implemented, so the two pages disagree and the more specific one
+    is followed here.
+  last_verified: '2026-12-22'
   sources:
   - url: https://raw.githubusercontent.com/mark3labs/mcp-go/main/README.md
-    shows: 'The README''s Transports section: "MCP-Go supports stdio, SSE and streamable-HTTP transport layers."
-      Server and client construction, tools, resources and prompts all appear, along with task capabilities
-      configured through `server.WithTaskCapabilities`.'
-    accessed: '2026-09-17'
+    shows: 'The README: "MCP-Go supports stdio, SSE and streamable-HTTP transport layers." It documents
+      tools, resources and prompts, and still says "mcp-go implements the Model Context Protocol specification
+      version 2025-11-25".'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: f30204e0f9820d993ea8779c09478472f187e908c75bef40f69fe3244a4d3f68
+    content_sha256: de491c152c55ec82fd1cb18a20fb0b248048b92d3b210392c83c68427b0b27b9
+  - url: https://raw.githubusercontent.com/mark3labs/mcp-go/main/www/docs/pages/protocol-2026-07-28.mdx
+    shows: 'The page on the 2026-07-28 revision: "mcp-go speaks this revision and every earlier one, deciding
+      which to use per connection." It covers servers, clients and multi round-trip requests.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: fb84cd427c1c7d43b95422ff8a5e9374466f3b3dcc9a189b9aee1b62a1d6231c
+  - url: https://raw.githubusercontent.com/mark3labs/mcp-go/main/server/mrtr.go
+    shows: 'The request builder has one method per feature: "Elicit asks the client to collect information
+      from the user", "Sample asks the client to run an LLM completion" and "Roots asks the client for its
+      list of roots".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 5ffb524b3383eae05422c252ee7d5145ecc33a0ed77cb71bf07164756cdd7708

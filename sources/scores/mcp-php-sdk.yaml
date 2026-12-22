@@ -59,25 +59,38 @@ adoption:
     http_status: 200
     content_sha256: 717cc22b3a4f2bcb3ba2fd0f0cb8e22c5a8ec35903867a8480162c6e718514e6
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
-  value: 'of the Model Context Protocol at versions 2026-07-28 and 2025-11-25: both roles, the full primitive
-    set (tools, resources, resource templates, prompts), stdio and HTTP transports, with conformance measured
-    weekly against the MCP Conformance Test Framework for both revisions'
+  value: 'of the Model Context Protocol at version 2026-07-28: both roles, the full primitive set (tools,
+    resources, prompts), stdio and HTTP transports, and the optional features - elicitation, sampling and
+    roots'
   confidence: medium
   relative_to: mcp-python-sdk
   relation: at
-  note: 'MCP PHP SDK implements both roles, the full primitive set and two transports, and its documentation
-    names the current specification revision - unlike the C# and Kotlin SDKs. What is missing is the optional
-    features: sampling, roots and elicitation are not named anywhere in the documentation read.'
-  last_verified: '2026-09-17'
+  note: MCP PHP SDK implements both roles, the full primitive set and two transports against the current
+    2026-07-28 specification, and now documents all three optional features on the client and server side.
+    On the current revision a server returns those requests to the client rather than sending them. The
+    project still calls itself experimental until its first major release, so its interfaces may change.
+  last_verified: '2026-12-22'
   sources:
   - url: https://raw.githubusercontent.com/modelcontextprotocol/php-sdk/main/README.md
-    shows: 'The README: "a framework-agnostic API for implementing MCP servers and clients in PHP" covering
-      "tools, resources, prompts, STDIO and HTTP transports, sessions, authorization, and both protocol eras
-      (the initialize handshake and the stateless 2026-07-28 revision)", with a conformance table carrying
-      rows for 2026-07-28 and 2025-11-25 "Measured weekly against the MCP Conformance Test Framework". It also
-      states "Until the first major release, this SDK is considered experimental".'
-    accessed: '2026-09-17'
+    shows: 'The README: "implementing MCP servers and clients in PHP — tools, resources, prompts, STDIO
+      and HTTP transports, sessions, authorization, and both protocol eras (the initialize handshake and
+      the stateless 2026-07-28 revision)". It adds that "Until the first major release, this SDK is considered"
+      experimental.'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: b205f7d2c4bc8f6954a124a16d839cc9fe05774b827376738844a74fe447e7af
+    content_sha256: 4ab3959a04e2d157a7ef5d0cb6c6f033b025d3c0e263fc8da23cc83fec39fd9a
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/php-sdk/main/docs/client/server-requests.md
+    shows: The client page has sections for Elicitation, Sampling and Roots. On 2026-07-28 the server "returns
+      elicitation, sampling and roots requests in an" input_required result, "and the client answers them
+      with the same request handlers".
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: a5b42a2d9117fb0e73c24d47e8c4c9a8616d4b71b7310002e1c721bce170c351
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/php-sdk/main/docs/handlers/input-required.md
+    shows: 'The server page: "return an InputRequiredResult naming what you need, and read the answer off
+      RequestContext when the call comes back".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 5e7f3a1b2425e165de6f3752a622eca19a23d09599c07ba8b8d9bb1fdf79c322

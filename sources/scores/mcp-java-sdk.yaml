@@ -60,23 +60,25 @@ adoption:
     http_status: 200
     content_sha256: a76a2579638b80b713e8e1d0b1368c70af543682add3d62a0ef54027e8bc52c3
 capability:
-  score: null
-  basis: n/a
-  value: null
-  confidence: medium
-  note: 'No score is given because the primitive set cannot be confirmed: the README covers both roles and
-    three transports but links the primitive list to a features page that 404s, and the project''s GitHub
-    Pages site serves only a stub. The SDK passes 40 of 40 server conformance scenarios against the 2025-11-25
-    suite, which is a different claim from enumerating which primitives are implemented.'
-  last_verified: '2026-09-17'
+  score: 4
+  basis: feature_matrix
+  value: 'of the Model Context Protocol at version 2026-07-28: both roles, the full primitive set (tools,
+    resources, prompts), stdio and Streamable HTTP, and elicitation; sampling and roots are supported on
+    the server side only at 2026-07-28 and on both sides at 2025-11-25'
+  confidence: high
+  note: 'MCP Java SDK implements both roles, the full primitive set and two transports for the current 2026-07-28
+    specification, and its documentation now lists what each implementation supports. What keeps it a step
+    below mcp-python-sdk is the client: at the current revision it cannot answer sampling or roots requests,
+    although it can on older ones.'
+  last_verified: '2026-12-22'
+  relative_to: mcp-python-sdk
+  relation: one_below
   sources:
-  - url: https://raw.githubusercontent.com/modelcontextprotocol/java-sdk/main/README.md
-    shows: 'The README: "MCP supports both clients ... and servers ... The SDK provides support for both sides",
-      with "STDIO transports for inter-process communication using pipes" and "Streaming transports such as
-      Server-Sent Events and Streamable HTTP". It names no target specification version outside a conformance
-      command line (--spec-version 2025-11-25) and does not enumerate tools, resources or prompts, linking
-      to a separate features page instead. Conformance: Server "40/40 passed (100%)", Client "3/4 scenarios,
-      9/10 checks passed".'
-    accessed: '2026-09-17'
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/java-sdk/main/docs/index.md
+    shows: The feature table gives Tools, Resources and Prompts as supported in both the "Modern, for the
+      stateless" 2026-07-28 implementation and the legacy one, with Sampling and Roots marked "Server only"
+      for the modern one. It names "STDIO, and Streamable HTTP on the JDK HttpClient (client) and the Servlet
+      API (server)".
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: 91ddf4dad6ad32586ba12f0ccb3f88fccc9461736a1c6ed97980c960fae592cb
+    content_sha256: d713292eb271b8067e0ba0ac5a263a4bfba0448e989eec20d9972f09482a6af2

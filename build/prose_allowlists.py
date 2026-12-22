@@ -16,10 +16,14 @@ DATES_THAT_ARE_PRODUCT_FACTS = {
     # band 5 asks for the current one. The date is the product's own version string, true
     # whether or not anybody re-reads the record, and removing it would delete the denominator
     # the band is computed from. `mcp-apps` carries its own extension spec version, 2026-01-26.
+    ("fastmcp", "capability"),
     ("mcp-apps", "capability"),
+    ("mcp-csharp-sdk", "capability"),
     ("mcp-go", "capability"),
     ("mcp-go-sdk", "capability"),
     ("mcp-java-sdk", "capability"),
+    ("mcp-kotlin-sdk", "capability"),
+    ("mcp-php-sdk", "capability"),
     ("mcp-python-sdk", "capability"),
     ("mcp-rust-sdk", "capability"),
     ("mcp-swift-sdk", "capability"),
