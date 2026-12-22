@@ -27409,14 +27409,14 @@
             "components": "weights:open(gated downloadable checkpoint files);data:open(training TFRecords for all 12 predicted modalities published in a public, unauthenticated Google Cloud Storage bucket (alphagenome-datasets) that the alphagenome_research data loader reads from);code:partial(Apache-2.0 API client, examples, and notebook; no training pipeline);license:AlphaGenome-Model-Terms(non-commercial use only)",
             "confidence": "high",
             "note": "A separate Google DeepMind repository publishes the model's JAX implementation with a loader for its training files, and those files sit in a public Google Cloud Storage bucket that anyone can list and download without signing in. The downloadable checkpoint is still covered by the AlphaGenome Model Terms, which forbid commercial use.",
-            "last_verified": "2026-12-09",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://huggingface.co/api/models/google/alphagenome-all-folds",
                 "shows": "JSON carries \"gated\":\"auto\",\"private\":false,\"disabled\":false and siblings including \"_CHECKPOINT_METADATA\", \"manifest.ocdbt\" and \"ocdbt.process_0/...\" weight-shard files.",
-                "accessed": "2026-12-09",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "c5bd74cbb3a996f19c98e168b899807d72ebcff9592b22d2b90673a9751f0709",
+                "content_sha256": "8a2fb3ca80717c77f77c3c0a1f236bc49a6b4710b798510bdf1919b20ce19628",
                 "establishes": [
                   "weights",
                   "license"
@@ -27425,7 +27425,7 @@
               {
                 "url": "https://raw.githubusercontent.com/google-deepmind/alphagenome/main/README.md",
                 "shows": "README links [**Model code**](https://github.com/google-deepmind/alphagenome_research) as a separate repository, and describes this (google-deepmind/alphagenome) repository as client-side code, examples and documentation for the API; no pretraining corpus or pipeline is described here.",
-                "accessed": "2026-12-09",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "b32ec0779256d902538c2bec7046b4e940b3bbbea733f85401fda21626761191",
                 "establishes": [
@@ -27436,9 +27436,9 @@
               {
                 "url": "https://deepmind.google.com/science/alphagenome/model-terms",
                 "shows": "The fetched HTML is a client-rendered app shell (title \"AlphaGenome\"; meta description only). It contains no readable Model Terms text -- no match anywhere in the body for 'License', 'Grant', 'Licensor', 'WARRANTY', 'hereby grants' or similar -- only Google frontend bootstrap JS (e.g. a 'boq_deepmind-alphanucleo-web_...' bundle id) and an embedded config string for the separate Atlas downloads page reading '\\\"Downloadable artifacts for non-commercial use only\\\"'.",
-                "accessed": "2026-12-09",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "2d3777e910462bd22465aa01ae4227bbfec3b8e33f3dc65b49b849ff52ed05be",
+                "content_sha256": "5b1bcc83500601e823d7d05f5391241ff8672d5b9ad07d5fd141e64a076c24b8",
                 "establishes": [
                   "license"
                 ]
@@ -27446,7 +27446,7 @@
               {
                 "url": "https://storage.googleapis.com/storage/v1/b/alphagenome-datasets/o?delimiter=/&prefix=v1/train/ALL_FOLDS/HOMO_SAPIENS/TRAIN/&maxResults=100",
                 "shows": "Unauthenticated GCS JSON API lists prefixes ATAC/, CAGE/, CHIP_HISTONE/, CHIP_TF/, CONTACT_MAPS/, DNASE/, PROCAP/, RNA_SEQ/, SPLICE_JUNCTIONS/, SPLICE_SITES/, SPLICE_SITE_USAGE/ under v1/train/ALL_FOLDS/HOMO_SAPIENS/TRAIN/, with real object entries (size, md5Hash, mediaLink) for the training TFRecord shards.",
-                "accessed": "2026-12-09",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "0500c70b6afc53687e8f0ad5c6b71397f0de40fb722357c6ed0a906fd87b9b88",
                 "establishes": [
@@ -27560,9 +27560,8 @@
           "maturity": 2.7,
           "mature": false,
           "freshness": {
-            "date": "2026-12-09",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-21"
+            "date": "2026-12-21",
+            "basis": "verified"
           },
           "version_note": "The repository documents both API and local-checkpoint surfaces; the downloadable model remains subject to separate non-commercial terms."
         },
@@ -32666,70 +32665,69 @@
           "org_slug": "h-company",
           "org": "H Company",
           "type": "model",
-          "description": "Holo is H Company's family of vision-language models for computer-use agents, fine-tuned from Qwen bases to read screens and act on web, desktop and mobile interfaces. The current Holo3.1 release comes in 0.8B, 4B, 9B and 35B-A3B sizes with native function calling and FP8, NVFP4 and GGUF builds. H Company's larger Holo3-122B model is available only through its API.",
+          "description": "Holo is H Company's family of vision-language models for computer-use agents, fine-tuned from Qwen bases to read screens and act on web, desktop and mobile interfaces. The current Holo4 release ships two sizes, a 35B-A3B mixture-of-experts checkpoint and a 27B dense checkpoint, both with native function calling and FP8, NVFP4 and GGUF builds. H Company's smaller Holo3.1 checkpoints (0.8B to 9B) remain the latest release at those sizes.",
           "openness": {
-            "score": 3,
-            "class": "open_weights",
-            "governing_release": "holo-3.1",
-            "components": "weights:open(safetensors on the Hub, ungated);data:described(the Holo3 card names a mix of open datasets, synthetic trajectories and human-annotated samples; only evaluation and narrow grounding sets are published);code:closed(no code repository; quickstart guides cover integration and inference only);license:Apache-2.0(OSI; every Holo3.1 checkpoint)",
+            "score": 2,
+            "class": "restricted",
+            "governing_release": "holo4",
+            "components": "weights:open(safetensors on the Hub for both Holo4 SKUs, ungated);data:described(the Holo4 announcement gives token shares by domain for the supervised fine-tuning stage (desktop, web, MCP/API, mobile, and multimodal reasoning and tool use); no corpus or reconstruction script is published);code:closed(no code repository; training uses the third-party prime-rl RL library rather than a published H Company recipe);license:Apache-2.0(OSI; Holo4-35B-A3B)+CC-BY-NC-4.0(non-OSI, commercial use prohibited; Holo4-27B, whose weights are also distributed, so it governs the pair)",
             "confidence": "high",
-            "note": "Every Holo3.1 checkpoint is released under Apache 2.0. H Company describes its training mix of synthetic navigation data and reinforcement learning but publishes neither the data nor any training code.",
-            "last_verified": "2026-09-26",
+            "note": "H Company's current release is Holo4, which ships two sizes: a 35B-A3B mixture-of-experts checkpoint under Apache 2.0 and a 27B dense checkpoint under the non-commercial CC BY-NC 4.0 license. Both checkpoints' weights are downloadable, so the more restrictive 27B license governs the pair, which is what keeps Holo at a restricted, non-commercial release even though its sibling checkpoint is openly licensed.",
+            "last_verified": "2026-12-21",
             "sources": [
               {
-                "url": "https://huggingface.co/api/models/Hcompany/Holo-3.1-35B-A3B?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings&expand[]=private&expand[]=disabled",
-                "shows": "Hub metadata for Holo-3.1-35B-A3B: gated false, 26 safetensors shards, card license apache-2.0",
-                "accessed": "2026-12-12",
+                "url": "https://huggingface.co/Hcompany/Holo4-35B-A3B/raw/main/README.md",
+                "shows": "\"license: apache-2.0\"; family table lists Holo4-35B-A3B as \"[current]\"; \"The model weights are available under the Apache License 2.0\"",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "10d050d3ebc9fb9ad11b4b736da1c0d1af56d8b3b09d7237cc6bc34fd3599064",
+                "content_sha256": "4f1aa5006aa9adaeb5ac549e5a5f8ea164352714a00528b1afb8602812d45b44",
                 "establishes": [
-                  "weights",
+                  "license",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/Hcompany/Holo4-27B/raw/main/README.md",
+                "shows": "\"The model weights are available under the Non-commercial (CC BY-NC 4.0) license. This model is built on Qwen3.8-27B, which Alibaba Cloud releases under the Apache License 2.0. The repository includes both licenses.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "2254c1065a1d88bc491a93e060c5c55e25edc90a34c935a457b5dc1466a1c123",
+                "establishes": [
                   "license"
                 ]
               },
               {
-                "url": "https://huggingface.co/api/models?author=Hcompany&limit=100",
-                "shows": "Hcompany listing: all seven Holo-3.1 repositories tagged license:apache-2.0; Holo1.5-72B, Holo2-30B-A3B and Holo2-235B-A22B tagged cc-by-nc-4.0",
-                "accessed": "2026-09-26",
+                "url": "https://huggingface.co/api/models/Hcompany/Holo4-27B?expand[]=siblings&expand[]=gated&expand[]=private",
+                "shows": "Hub record for Holo4-27B: gated false, private false, 18 safetensors shards alongside LICENSE and LICENSE-APACHE",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "fbb3a1e2046468319cf3e34a90410cff885ddfb3b1f273bc150c4e3f231b697e",
+                "content_sha256": "caee1a494455054bec9ccc800aeb9511424f493bcffc47012cb2675b282b61f9",
                 "establishes": [
-                  "license"
+                  "weights"
                 ]
               },
               {
-                "url": "https://huggingface.co/Hcompany/Holo3-35B-A3B/raw/main/README.md",
-                "shows": "\"The training pipeline utilizes a carefully curated mix of open-source datasets, large-scale synthetic trajectories, and high-quality human-annotated samples\"",
-                "accessed": "2026-09-26",
+                "url": "https://huggingface.co/api/models/Hcompany/Holo4-35B-A3B?expand[]=siblings&expand[]=gated&expand[]=private",
+                "shows": "Hub record for Holo4-35B-A3B: gated false, private false, 26 safetensors shards alongside LICENSE",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "0681f87b059110a4e5dff8955e9feca6c5ea118b326f729f9c0ed0fe49e42d03",
+                "content_sha256": "d161d1abacd0c1ff3d5dfe0c322b5d9df15ad6b9afc0dd9e4a1bcbe3611870f5",
+                "establishes": [
+                  "weights"
+                ]
+              },
+              {
+                "url": "https://hcompany.ai/newsroom/holo4",
+                "shows": "\"127B tokens. About three quarters are successful agentic trajectories from our Agentic Task Factory: desktop (45%), web (14%), MCP and API (12%) and mobile (3%). The rest covers multimodal reasoning, GUI grounding, and text-only tool use and coding.\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "e24ee77a8c02834600ff1fb41ac1d04f384e7ba297f0708b18a8be6e5876fb71",
                 "establishes": [
                   "data"
-                ]
-              },
-              {
-                "url": "https://huggingface.co/api/datasets?author=Hcompany&limit=100",
-                "shows": "Three Hcompany datasets: WebClick and DragOn (grounding benchmarks) and h_cua_perf (serving traces)",
-                "accessed": "2026-09-26",
-                "http_status": 200,
-                "content_sha256": "f65eec76feb1c25aed659c198c49e2bcae28db1389f7bb0eb7518b17caa507fa",
-                "establishes": [
-                  "data"
-                ]
-              },
-              {
-                "url": "https://huggingface.co/Hcompany/Holo-3.1-35B-A3B/raw/main/README.md",
-                "shows": "\"License: Apache 2.0 License\"; Get Started links a quickstart for integration and local inference; no training code",
-                "accessed": "2026-09-26",
-                "http_status": 200,
-                "content_sha256": "d99bf15b6e5cb377b1b7a75f3cd8e2b0e07d4aa3323576c0e1477afe90712d1a",
-                "establishes": [
-                  "code",
-                  "license"
                 ]
               }
             ],
-            "bucket": "open-ish",
+            "bucket": "closed",
             "components_parts": [
               {
                 "key": "weights",
@@ -32737,7 +32735,7 @@
                 "parts": [
                   {
                     "value": "open",
-                    "detail": "safetensors on the Hub, ungated"
+                    "detail": "safetensors on the Hub for both Holo4 SKUs, ungated"
                   }
                 ]
               },
@@ -32747,7 +32745,7 @@
                 "parts": [
                   {
                     "value": "described",
-                    "detail": "the Holo3 card names a mix of open datasets, synthetic trajectories and human-annotated samples; only evaluation and narrow grounding sets are published"
+                    "detail": "the Holo4 announcement gives token shares by domain for the supervised fine-tuning stage (desktop, web, MCP/API, mobile, and multimodal reasoning and tool use); no corpus or reconstruction script is published"
                   }
                 ]
               },
@@ -32757,7 +32755,7 @@
                 "parts": [
                   {
                     "value": "closed",
-                    "detail": "no code repository; quickstart guides cover integration and inference only"
+                    "detail": "no code repository; training uses the third-party prime-rl RL library rather than a published H Company recipe"
                   }
                 ]
               },
@@ -32767,7 +32765,11 @@
                 "parts": [
                   {
                     "value": "Apache-2.0",
-                    "detail": "OSI; every Holo3.1 checkpoint"
+                    "detail": "OSI; Holo4-35B-A3B"
+                  },
+                  {
+                    "value": "CC-BY-NC-4.0",
+                    "detail": "non-OSI, commercial use prohibited; Holo4-27B, whose weights are also distributed, so it governs the pair"
                   }
                 ]
               }
@@ -32779,7 +32781,6 @@
             "signal_type": "usage_volume",
             "confidence": "medium",
             "note": "Hugging Face downloads over the trailing 30 days, summed across H Company's Holo1 to Holo3.1 checkpoints, including its own quantized builds. Most of it is the GGUF build of the 35B model, and use of the hosted API is not counted.",
-            "last_verified": "2026-09-26",
             "sources": [
               {
                 "url": "https://huggingface.co/api/models?author=Hcompany&limit=100",
@@ -32793,14 +32794,47 @@
           "capability": {
             "score": 4,
             "basis": "feature_matrix",
-            "basis_detail": "computer-use actions on web, desktop and mobile with AndroidWorld and OSWorld results from H Company",
-            "value": "Screens in; GUI actions and native function calls out on web, desktop and mobile. Holo3.1-35B-A3B reaches 79.3% on AndroidWorld; Holo3-35B-A3B scores 77.8% on OSWorld-Verified.",
+            "basis_detail": "computer-use actions on web, desktop and mobile, with OSWorld and AndroidWorld results from H Company",
+            "value": "Screens in; GUI actions and native function calls out on web, desktop and mobile. Holo4-27B reaches 85.2% on OSWorld and 85.1% on AndroidWorld, and Holo4-35B-A3B 80.8% and 77.6%; on the longer OSWorld 2.0 workflows they score 61.7% and 30.9%.",
             "confidence": "medium",
             "relative_to": "ui-tars",
             "relation": "at",
-            "note": "Holo is built to operate computers: it reads screenshots and returns actions or function calls on web, desktop and mobile, with strong vendor-reported AndroidWorld and OSWorld-Verified scores. It is level with UI-TARS, and like it takes no audio input.",
-            "last_verified": "2026-09-26",
+            "note": "Holo is built to operate computers: it reads screenshots and returns actions or function calls on web, desktop and mobile, with strong vendor-reported OSWorld and AndroidWorld scores for both Holo4 sizes. It is level with UI-TARS, and like it takes no audio input.",
+            "comparison": {
+              "last_attested": "2026-12-22",
+              "sources": [
+                {
+                  "url": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B/raw/main/README.md",
+                  "shows": "UI-TARS-1.5-7B card, unchanged since 2026-09-27: \"an open-source multimodal agent built upon a powerful vision-language model\"; Model Scale Comparison, OSWorld 27.5 for UI-TARS-1.5-7B. No audio input is described.",
+                  "accessed": "2026-12-22",
+                  "http_status": 200,
+                  "content_sha256": "fd6ebdc23c119b356e12876c964597d2920e3a2878424a6b5a5b8706e6bc23c4"
+                },
+                {
+                  "url": "https://arxiv.org/abs/2501.12326",
+                  "shows": "UI-TARS paper abstract: \"a native GUI agent model that solely perceives the screenshots as input and performs human-like interactions (e.g., keyboard and mouse operations)\"",
+                  "accessed": "2026-12-22",
+                  "http_status": 200,
+                  "content_sha256": "377e7bb57e05e4269277d0be484ae2e8b746334a31f6212d0b51256a13e471a2"
+                }
+              ]
+            },
+            "last_verified": "2026-12-21",
             "sources": [
+              {
+                "url": "https://hcompany.ai/newsroom/holo4",
+                "shows": "Holo4 release, benchmark table: OSWorld \"85.2 %\" (27B) and \"80.8 %\" (35B-A3B); AndroidWorld \"85.1 %\" and \"77.6 %\"; \"on OSWorld 2.0, Holo4 27B scores 61.7% against 81.8% for Opus 5.5, and Holo4 35B-A3B reaches 30.9%\"; \"Click, code and call tools across desktop, web and mobile\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "e24ee77a8c02834600ff1fb41ac1d04f384e7ba297f0708b18a8be6e5876fb71"
+              },
+              {
+                "url": "https://huggingface.co/Hcompany/Holo4-35B-A3B/raw/main/README.md",
+                "shows": "Holo4-35B-A3B model card: \"On OSWorld, *Holo4*-27B scores 85.2% at $0.08 per task\"; \"On OSWorld 2.0, *Holo4*-27B scores 61.7% at $1.22 per task, and *Holo4*-35B-A3B scores 30.9% at $0.61 per task\"",
+                "accessed": "2026-12-21",
+                "http_status": 200,
+                "content_sha256": "4f1aa5006aa9adaeb5ac549e5a5f8ea164352714a00528b1afb8602812d45b44"
+              },
               {
                 "url": "https://www.hcompany.ai/holo3.1",
                 "shows": "\"On AndroidWorld, our 35B-A3B model improves from 67% to 79.3%\"; \"native support for function-calling protocols\"",
@@ -32823,10 +32857,20 @@
           "maturity": 3.7,
           "mature": false,
           "freshness": {
-            "date": "2026-09-26",
-            "basis": "verified"
+            "date": "2026-12-21",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-21",
+                "reason": "The scored release moved to Holo4 in #1330, which declares the Holo4-35B-A3B and Holo4-27B base checkpoints; H Company's FP8, NVFP4 and GGUF builds of them are not declared. Re-read on 2026-12-21 from the Hugging Face author listing: the Holo-line repositories (Holo1 to Holo4, excluding the separate Holotron models) sum to about 331,000 downloads in the trailing 30 days, 239,588 of them Holo-3.1-35B-A3B-GGUF and 17,650 Holo4-35B-A3B-GGUF, which keeps level 3. The record sums H Company's own quantized repositories, which are not declared artifacts, so whether the declared Holo4 artifacts or the author-wide sum should carry the band is an update-product call. The level and the 2026-09-26 date stand until it is made."
+              }
+            ]
           },
-          "version_note": "Scored on Holo3.1. Some earlier Holo sizes carry a non-commercial or Qwen Research license rather than Apache 2.0."
+          "version_note": "Scored on Holo4. The 35B-A3B checkpoint is Apache-2.0; the 27B checkpoint is CC-BY-NC-4.0, which governs the pair. Some earlier and smaller Holo sizes carry a non-commercial or Qwen Research license too."
         },
         {
           "slug": "kimi-vl",
@@ -47935,14 +47979,14 @@
             "components": "weights:closed(no weights are distributed; served only as a hosted app and API);data:closed;code:closed;license:Proprietary(OpenAI API terms; hosted access only)",
             "confidence": "high",
             "note": "GPT Image is available only through OpenAI's API and ChatGPT. No weights, training data or code are published.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://developers.openai.com/api/docs/guides/image-generation.md",
                 "shows": "\"The API lets you generate and edit images from text prompts using gpt-image-2.5-sunburst and gpt-image-2.5-flare\"; access may require \"API Organization Verification\".",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "280e6c129fecf61a9e13e7e9173ca84e02f74ecfeacf1c7fbd6f9bed4989fd1d",
+                "content_sha256": "539e5e58982ca1346d1b65f89d0832279961daf340b186a7483679fbf711603f",
                 "establishes": [
                   "weights",
                   "data",
@@ -47953,9 +47997,9 @@
               {
                 "url": "https://developers.openai.com/api/docs/models",
                 "shows": "Models catalog: \"GPT-Image-2.5 Sunburst Our most capable model for image generation and editing\"; served as API models with no download.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "355d5900a0228e5121b30ab116a968aadb0a4d1ee1a22890545f4df513be4ae9",
+                "content_sha256": "13bf9bcd588ed9f73416ece0e57333e861a3e0f3ac25a1229c2141a6f67e3454",
                 "establishes": [
                   "weights"
                 ]
@@ -47963,9 +48007,9 @@
               {
                 "url": "https://community.openai.com/t/introducing-gpt-images-2-5-in-the-api-and-chatgpt/1395897",
                 "shows": "OpenAI Developer Community announcement: \"ChatGPT Images 2.5 is rolling out today to all ChatGPT, ChatGPT Work, and Codex users across desktop, mobile, and web.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "f574cbf56f38269442f42b981920166a693ebdad2b44c8d2c5e724dd6d6c0abf",
+                "content_sha256": "1008af9517056fc47934c0b38dc23d4ae5c8c7ad6680631ad1e6316e10242ac1",
                 "establishes": [
                   "weights"
                 ]
@@ -48056,7 +48100,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-21"
           }
         },
         {
@@ -51728,12 +51772,12 @@
             "governing_release": "HunyuanVideo 1.5",
             "confidence": "high",
             "note": "Tencent's community license allows commercial use but does not apply at all in the European Union, the United Kingdom or South Korea, and requires a separate license for the very largest services. HunyuanVideo 1.5 publishes its full training pipeline, while the training data is described but not released. The Tencent Hunyuan Community License bounds commercial use and excludes the EU, UK and South Korea, and a territorial exclusion caps a license at use_bounded.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo-1.5/main/LICENSE",
                 "shows": "License body: \"TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT\"; \"THIS LICENSE AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KOREA\"; licensees \"greater than 100 million monthly active users ... must request a license from Tencent\".",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "c38236952096107a4adbc164f44cd1768745b0a20090ea858e0954c96a6b8391",
                 "establishes": [
@@ -51743,9 +51787,9 @@
               {
                 "url": "https://huggingface.co/api/models?author=tencent&sort=downloads&direction=-1&limit=100&search=HunyuanVideo",
                 "shows": "Hugging Face listing of HunyuanVideo repositories: HunyuanVideo, HunyuanVideo-1.5 and HunyuanVideo-I2V public, license tencent-hunyuan-community.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "a836c184d928960e15f2de7e22eb8b6974c512f13bdcb284c66ae6295202135f",
+                "content_sha256": "b4f1ef094eb360dcd71a7e8b530b658ce34e4b0aa721bd3bf4d91add9369b20a",
                 "establishes": [
                   "weights"
                 ]
@@ -51753,7 +51797,7 @@
               {
                 "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo-1.5/main/README.md",
                 "shows": "README: \"We now open-source the training code for HunyuanVideo-1.5! The training script (train.py) provides a full training pipeline\"; the model is credited to \"meticulous data curation\", with no dataset released.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "57eed52d56216c2e0b60f0e926267a0708fc18de2109e5a60a01d8ccac6e49dc",
                 "establishes": [
@@ -51854,9 +51898,9 @@
           "maturity": 1.6,
           "mature": false,
           "freshness": {
-            "date": "2026-09-26",
+            "date": "2026-10-25",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-10-25",
+            "latest_axis_confirmation": "2026-12-21",
             "unconfirmed_axes": [
               "capability"
             ],
@@ -51882,7 +51926,6 @@
             "components": "weights:open(mochi-1-preview downloads from Hugging Face without a gate);data:closed(the README says only that the model was trained from scratch; no data is described or released);code:partial(inference harness and a LoRA fine-tuning trainer; no pretraining code);license:Apache-2.0(OSI; weights and code)",
             "confidence": "high",
             "note": "Mochi 1 is released under Apache 2.0, with no gate on the checkpoint. Genmo publishes inference and LoRA fine-tuning code but not the pretraining pipeline or data.",
-            "last_verified": "2026-09-26",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/genmoai/mochi/main/LICENSE",
@@ -52009,17 +52052,22 @@
           "maturity": 1.6,
           "mature": false,
           "freshness": {
-            "date": "2026-09-26",
+            "date": "2026-11-22",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-11-22",
             "unconfirmed_axes": [
-              "capability"
+              "capability",
+              "openness"
             ],
             "verification_holds": [
               {
                 "axis": "capability",
                 "since": "2026-12-17",
                 "reason": "Last confirmed on 2026-09-26 from the Artificial Analysis text-to-video without-audio board as served that day (content sha256 0e027bf87769ed949482bac6260ded38ccd69ea81e4e397f8669b9f877f899a9), which showed \"Mochi 1\" 73rd of 86, in the lower half: the reading behind band 2. Its edge moved from one below ltx to one below minimax-hailuo because ltx now reads 2; MiniMax H3 sat above the lower half then and does now. On 2026-12-17 neither AA-Video-T2V-Silent v2.1 (48 models) nor AA-Video-T2V v2.1 (45) lists a Mochi entry (content sha256 62798419f03bfdf70c802d09b8eb937417d6a9b69d3de1bf901055529827d34a). A board that stops listing a model has not placed it behind, so the score stands as confirmed then rather than moving to the no-entry rung. A current comparable read of Mochi 1 settles it."
+              },
+              {
+                "axis": "openness",
+                "since": "2026-12-21",
+                "reason": "On 2026-12-21 github.com/genmoai/mochi and its raw LICENSE answer HTTP 404 and the Hugging Face API for genmo/mochi-1-preview answers 401, so none of the three citations behind the recorded 3/open_weights can be read again. Last confirmed on 2026-09-26, when the LICENSE (Apache-2.0), the ungated Hub record and the README were read. Under the lapse rule the score stands as confirmed then. Check again by 2027-01-04 for a moved repository or checkpoint, or another first-party distribution of Mochi 1. Mochi 2 (announced 2026-12-14) is a different line and does not replace Mochi 1 without a successor check."
               }
             ]
           }
@@ -55139,14 +55187,14 @@
             "components": "weights:closed(no weights are distributed; served only as a hosted app and API);data:closed;code:closed;license:Proprietary(Gemini API terms, which bar attempts to extract or replicate the model)",
             "confidence": "high",
             "note": "Lyria is available only through Google's API and apps, and Google's terms forbid extracting the model. Google has released a separate, smaller open model, Magenta RealTime, but no Lyria weights, data or code.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://ai.google.dev/gemini-api/docs/music-generation",
                 "shows": "\"Lyria 3.5 is Google's family of music generation models, available through the Gemini API.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "09827f88e09cca9e144d3ab1fb7cea937ea3b1d4f6a4c9c177b1741d142020c7",
+                "content_sha256": "b8c09b1b494d04a707f26ab3628b11fc6373328b258c9a431d111efd49e1ccce",
                 "establishes": [
                   "weights",
                   "data",
@@ -55157,9 +55205,9 @@
               {
                 "url": "https://deepmind.google/models/lyria/",
                 "shows": "Model page: \"Try in Gemini\", \"Try in YouTube Shorts\"; \"Magenta RealTime Our Lyria open model\" is listed as a separate release.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "64f9d74393a52555e7bd292c88b5c7e8062eca5cb86c23ced40fa794c1d6a3ee",
+                "content_sha256": "e736a40349b035c51b3a1b884d1c3f3962e3b52f9aea98e2fb115eb6f598b552",
                 "establishes": [
                   "weights"
                 ]
@@ -55167,9 +55215,9 @@
               {
                 "url": "https://ai.google.dev/gemini-api/terms",
                 "shows": "Gemini API terms: users may not \"reverse engineer, extract or replicate any component of the Services\".",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "423de29fe8c2b5c0ce499a9bc88a42fe15ae485e501dd0a5ab45776718f2b234",
+                "content_sha256": "9a407d70c6c00a234487dc15cffe9a4a9439785d33c515a8d600ca9235b1a2b6",
                 "establishes": [
                   "license"
                 ]
@@ -55269,7 +55317,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-17"
+            "latest_axis_confirmation": "2026-12-21"
           },
           "version_note": "Magenta RealTime, which Google describes as its open Lyria model, is a separate open-weight release and is not part of this entry."
         },
@@ -60569,14 +60617,14 @@
             "components": "weights:open(every N1.7 checkpoint is ungated safetensors on the Hub; the Cosmos-Reason2-2B backbone they load sits behind an automatic click-through gate);data:partial(the N1.7 task fine-tunes train on public benchmark sets (Bridge, Fractal, DROID, LIBERO); the 13-dataset pretraining mixture is not released);code:open(Apache-2.0 training and fine-tuning code in the repository);license:NVIDIA-Open-Model-License(every N1.7 checkpoint: the base, GR00T-H-N1.7 and the task fine-tunes);superseded:noncommercial(GR00T-H (the N1.6 surgical release) and the N1.5 Assemble_Trocar fine-tune are under the NVIDIA OneWay Noncommercial License; earlier releases, not scored)",
             "confidence": "medium",
             "note": "Every checkpoint in the current N1.7 release, the humanoid GR00T-H-N1.7 included, can be used commercially under NVIDIA's Open Model License, and the training code is Apache-2.0. The pretraining mixture is not released. The older N1.6 GR00T-H and an N1.5 surgical fine-tune are still on the Hub under a non-commercial license; they belong to earlier releases and do not set the score.",
-            "last_verified": "2026-09-27",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://huggingface.co/nvidia/GR00T-N1.7-3B/raw/main/README.md",
                 "shows": "GR00T-N1.7-3B card: \"This model is released under the NVIDIA Open Model License Agreement\" and \"is ready for commercial/non-commercial use\"; the family lists SimplerEnv Bridge, SimplerEnv Fractal, DROID and LIBERO post-trained models on public datasets; \"Total number of datasets: 13\" in the training mixture.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "7d0a4423a5a5bc7ac35f9ab4c1f64eb3f74f7592418a8dc5c80702b48455c788",
+                "content_sha256": "d161fffe934aa018c9b37564191e3fda8a726d0f03ba90964dda3fc85ac67360",
                 "establishes": [
                   "license",
                   "data"
@@ -60585,9 +60633,9 @@
               {
                 "url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
                 "shows": "NVIDIA Open Model License: \"Models are commercially usable. You are free to create and distribute Derivative Models.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "5e919bff659cf802b510b0157a254c2abd21b730f44c639515cb7599c20a67d1",
+                "content_sha256": "8b88a8f9d1b151adfbd5ec614b1d0b2ed44da19aa0f64cae24fb04bc114f6d2b",
                 "establishes": [
                   "license"
                 ]
@@ -60595,7 +60643,7 @@
               {
                 "url": "https://huggingface.co/nvidia/GR00T-H/raw/main/README.md",
                 "shows": "GR00T-H card, history: \"This is the N1.6 non-commercially usable version of GR00T-H. Please see GR00T-H-N1.7 for the newer and commercially usable version\"; license_link NVIDIA-OneWay-Noncommercial-License-22Mar2022.pdf.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "55602778248865bf2715c82a8423daa911c10ad9d5692c4ff3830a14c732b790",
                 "establishes": [
@@ -60605,7 +60653,7 @@
               {
                 "url": "https://developer.download.nvidia.com/licenses/NVIDIA-OneWay-Noncommercial-License-22Mar2022.pdf",
                 "shows": "NVIDIA OneWay Noncommercial License, 3.3 Use Limitation: \"The Work and any derivative works thereof only may be used or intended for use non-commercially\", meaning for research or evaluation.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "4ff203c3f7997c7fed287a463d733f794934a79cfabb2936008fca0bcc8ad3d6",
                 "establishes": [
@@ -60615,9 +60663,9 @@
               {
                 "url": "https://huggingface.co/api/models/nvidia/GR00T-N1.7-3B",
                 "shows": "Hub API for nvidia/GR00T-N1.7-3B: gated false; safetensors weight files in siblings.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "fabbbc2e50f312339f2235735d05afc4b2dc9d7a53444a004298c380f941f072",
+                "content_sha256": "a518307c9b991d7091afe01f3aa7019e4b68a5c3a91c88f0e7f2137830a0ee38",
                 "establishes": [
                   "weights"
                 ]
@@ -60625,9 +60673,9 @@
               {
                 "url": "https://ungh.cc/repos/NVIDIA/Isaac-GR00T/files/main",
                 "shows": "Repository tree: gr00t/experiment/launch_train.py, launch_finetune.py, trainer.py and getting_started/finetune_new_embodiment.md.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "9d01a2465e458b4b28b46040c2037eafa6023bf1337044574067fa95d0245069",
+                "content_sha256": "5c37f406c2fa969155fb6014186df1dae0535065922c108a06a151b51a8f80b1",
                 "establishes": [
                   "code"
                 ]
@@ -60635,7 +60683,7 @@
               {
                 "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim/raw/main/README.md",
                 "shows": "PhysicalAI-Robotics-GR00T-X-Embodiment-Sim card: \"We provide a set of datasets used for post-training of GR00T N1\", CC-BY-4.0.",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "cfcbb2c6b229f39a8e293fb43ed0ab33f1ad7cadba3bcc363fbb60a5c62bc862",
                 "establishes": [
@@ -60645,9 +60693,9 @@
               {
                 "url": "https://raw.githubusercontent.com/NVIDIA/Isaac-GR00T/main/README.md",
                 "shows": "Isaac-GR00T README: \"We just released GR00T N1.7 General Availability, the latest version of GR00T N1\"; N1.6 and N1.5 listed as \"Previous releases\"; the checkpoint table lists GR00T-N1.7-3B and the LIBERO, DROID, SimplerEnv-Bridge and SimplerEnv-Fractal fine-tunes; the License section gives the code as Apache 2.0 and the model weights as the NVIDIA Open Model License; it says every GR00T checkpoint loads the gated Cosmos-Reason2-2B backbone on first use; launch_finetune.py for fine-tuning on a new embodiment.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "62f6c55a356be039287416f97e03a3b5541052d038a3daec208ea9ff8045a067",
+                "content_sha256": "929972230c8d3c4ceb7e7ef4e0795b3ef8d13b5f8c936ffae25fcd31f8b1a524",
                 "establishes": [
                   "license",
                   "code",
@@ -60657,9 +60705,9 @@
               {
                 "url": "https://huggingface.co/nvidia/GR00T-H-N1.7/raw/main/README.md",
                 "shows": "GR00T-H-N1.7 card: license_name nvidia-open-model-license, base_model nvidia/GR00T-N1.7-3B; \"It builds on the GR00T N1.7 VLA foundation\"; \"This model is ready for commercial use.\"",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "63f6ddc25a6012dd74038af98fbe9dcb4db88221ca9c8468dfe32d1c954b9d90",
+                "content_sha256": "f23f167b0d5ef062fa9ed7dcb4b3c8974d7353913166d28e1c2c75dde122f925",
                 "establishes": [
                   "license"
                 ]
@@ -60667,9 +60715,9 @@
               {
                 "url": "https://huggingface.co/api/models/nvidia/Cosmos-Reason2-2B",
                 "shows": "Hub API for nvidia/Cosmos-Reason2-2B, the GR00T N1.7 backbone: gated \"auto\"; license_name nvidia-open-model-license.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "eb4db1b1c3d30b9bbd517f638aa55637e75928801ff5860cdbff9f59f859dc77",
+                "content_sha256": "d7b36524de02524812c4e1e9accae8858f4852822e022bbf487c5a265b9d0e13",
                 "establishes": [
                   "weights"
                 ]
@@ -60684,7 +60732,7 @@
               {
                 "url": "https://huggingface.co/nvidia/GR00T-N1.5-3B_Assemble_Trocar/raw/main/README.md",
                 "shows": "GR00T-N1.5-3B_Assemble_Trocar card, history: developed based on GR00T N1.5; \"This model is ready for non-commercial use\"; governed by the NVIDIA-OneWay-Noncommercial-License-22Mar2022.pdf.",
-                "accessed": "2026-09-27",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "4eab8a6c974e3c0e566b14dc8038627f448e5bac0499938fb0d1ffbcdd7d1f5d"
               }
@@ -60802,7 +60850,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-09-27"
+            "latest_axis_confirmation": "2026-12-21"
           }
         },
         {
@@ -99843,14 +99891,14 @@
             "components": "license:odc-by(card metadata and API tag);access:auto(automatic approval after agreeing to share contact information);dataset_card:present(card describes both versions, fields and the processing library)",
             "confidence": "high",
             "note": "The corpus carries an attribution-only data license, and access is granted automatically once a user shares contact details on the Hub. The detailed processing steps are in blog posts rather than on the card or in a paper.",
-            "last_verified": "2026-12-14",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/lightonai/ArabicWeb24",
                 "shows": "\"You need to agree to share your contact information to access this dataset\"; \"We are releasing two datasets versions\".",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "ae1558e52a9836d006e80eeb032e46c701ac07b8869505f436f2c52640842faa",
+                "content_sha256": "466c3e0a145719507bb67683b3a9cb4f3898757410e976bb989bc017f7f38bca",
                 "establishes": [
                   "availability",
                   "documentation"
@@ -99859,9 +99907,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/lightonai/ArabicWeb24",
                 "shows": "API JSON: \"gated\": \"auto\"; tag license:odc-by.",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "623d36d9d2135ed220d3ab303e1b3cd297383630d61ba7f2134020f03701af9c",
+                "content_sha256": "64b46018aa26d51772ea07461031686076bc75af30675e8a8e308e0c013e0f6e",
                 "establishes": [
                   "availability",
                   "license"
@@ -99953,7 +100001,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2026-12-21"
           },
           "version_note": "The card headline says more than 39 billion tokens while its body says more than 28 billion for the cleaned version; the description uses the body figure."
         },
@@ -99973,12 +100021,12 @@
             "components": "license:not-clearly-stated-on-card(no license in the card, the API tags, or any repository file (the repo holds only HeDC4.csv and README.md));access:public(ungated on the Hub);dataset_card:partial(two-sentence summary and a citation; collection is described only in the paper)",
             "confidence": "high",
             "note": "The corpus downloads without a sign-up, but no license is stated anywhere, so the terms of reuse are unknown. The card is a two-line summary, and how the crawl was cleaned is explained only in the HeRo paper.",
-            "last_verified": "2026-12-14",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/HeNLP/HeDC4/raw/main/README.md",
                 "shows": "Full card: \"A Hebrew Deduplicated and Cleaned Common Crawl Corpus. A thoroughly cleaned and approximately deduplicated dataset for unsupervised learning.\" No license field.",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "cdd5b121adca722c927269b9c28ab01ad208d6e343480b182697e0de3d4f8ac2",
                 "establishes": [
@@ -99989,9 +100037,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/HeNLP/HeDC4",
                 "shows": "API JSON: \"gated\": false; no license tag; files .gitattributes, HeDC4.csv, README.md.",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "e8d1d94539b409fc37952798dd191c1f37673a794e90c93fc67968164e2648a2",
+                "content_sha256": "52d4e0edf0987c21a44f0017bf0247c0658ebd674c8455b151c70f2695bb69ee",
                 "establishes": [
                   "availability",
                   "license"
@@ -100090,7 +100138,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2026-12-21"
           }
         },
         {
@@ -100394,12 +100442,12 @@
             "components": "license:mixed-per-subset(Text keeps each source's license: CC-BY 4.0 (IGC subcorpora and others, 2.52B tokens), CC-BY-SA 4.0 (Wikimedia), Icelandic Copyright Law (state gazette, out-of-copyright books), Gutenberg terms. CC0-1.0, the Hugging Face tag, covers the collection and metadata.);access:public(Hugging Face gated: false.);dataset_card:present(Per-source datasheets, domain and license tables.)",
             "confidence": "high",
             "note": "Most of the text comes from the Gigaword subcorpora under CC BY 4.0, the rest from Wikimedia projects, out-of-copyright books and the state gazette, and the repository downloads without a gate. There is no single license for the text; each source's datasheet names its own.",
-            "last_verified": "2026-12-14",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/danish-foundation-models/icelandic-dynaword/raw/main/README.md",
                 "shows": "License table: CC-BY 4.0 2.52B tokens; Icelandic Copyright Law 102.80M; CC-BY-SA 4.0 47.70M; \"The collection of datasets (metadata, quality control, etc.) is licensed under CC-0.\"",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "61c3cc6e6df54dae804191a4e72c900b686f3d621a6d463aeca98183f1dcfaa8",
                 "establishes": [
@@ -100410,9 +100458,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/danish-foundation-models/icelandic-dynaword",
                 "shows": "\"gated\":false, license cc0-1.0",
-                "accessed": "2026-12-14",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "7a128a51c65de8dc98de3ff817e42f6fd0dd76ccabe081d49b27f07637b46ab6",
+                "content_sha256": "7c3a2537ebe1f11787aa402033747b9d89e399885fdc02b5b7ddec2ed2b7eb55",
                 "establishes": [
                   "availability",
                   "license"
@@ -100511,7 +100559,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2026-12-21"
           }
         },
         {
@@ -100951,12 +100999,12 @@
             "components": "license:Kaitiakitanga-License(Requires permission to access or use and forbids commercial use without explicit grant.);access:manual(access by request to Te Hiku Media, which prioritizes requests from Indigenous communities);dataset_card:no(No card; the owner's blog describes the corpus in outline.)",
             "confidence": "high",
             "note": "Te Hiku Media holds the recordings under its own stewardship license and grants access on request, giving priority to Indigenous communities. The license bars commercial use unless Te Hiku Media grants it explicitly, case by case, so commercial use stays with the community rather than being open to anyone.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/TeHikuMedia/Kaitiakitanga-License/master/LICENSE.md",
                 "shows": "\"You must contact us and seek permission to access, use, contribute towards, or modify code in this repository\"; \"You may not use code ... for commercial purposes unless we explicitly grant you the right\".",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "c9b4b2e8e7c0b0bbd309a7f930b941c5160b8643a1b59de35a5db2cc4daad3c2",
                 "establishes": [
@@ -100967,7 +101015,7 @@
               {
                 "url": "https://raw.githubusercontent.com/TeHikuMedia/Kaitiakitanga-License/master/README.md",
                 "shows": "\"You need permission from Te Reo Irirangi o Te Hiku o Te Ika (Te Hiku Media) if you would like to use or adapt this license.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "aed7eb9b126930780f0a75e2f98ede5531ca40d8e912e33120c05e68cdc02fa3",
                 "establishes": [
@@ -100977,9 +101025,9 @@
               {
                 "url": "https://tehiku.nz/te-hiku-tech/te-hiku-dev-korero/25141/data-sovereignty-and-the-kaitiakitanga-license",
                 "shows": "\"We will prioritise requests from Indigenous communities and individuals/organisations that are committed to supporting Indigenous communities\".",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "daeddd4ee8d1fddc41d6cc51574cb4738b06218a41bdb40e3dcc725b5edc2ea1",
+                "content_sha256": "3783d4c0e307dcc3f11b281d96dbbbfff777c7d7ee54c6ac06397f9f3c9d971e",
                 "establishes": [
                   "availability"
                 ]
@@ -100987,9 +101035,9 @@
               {
                 "url": "https://blog.papareo.nz/whisper-is-another-case-study-in-colonisation/",
                 "shows": "\"Our labelled te reo Māori speech corpus is upwards of 500 hours\"; \"We treat data as taonga\".",
-                "accessed": "2026-09-26",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "b47474a92c6e96cfa8b67aebe7bd9218709d2a8b716bd360ebfc6d82a10be706",
+                "content_sha256": "33692a29c1a53dbd5f71486a668a4a66b9ca0ae6a2fd28591e9f4ce2b8588473",
                 "establishes": [
                   "availability",
                   "documentation"
@@ -101082,7 +101130,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-09-26"
+            "latest_axis_confirmation": "2026-12-21"
           }
         },
         {
@@ -164264,23 +164312,12 @@
             "components": "license:Apache-2.0(OSI, everything outside `ee/`);source:public;ee/-auth-directories-under-Mastra-Enterprise-License;Mastra-Platform-hosted-tier-commercial;core-gated:gated(RBAC, SSO, FGA and the agent builder live in ee/-scoped directories under the Mastra Enterprise License, and the auth features are switched on at runtime by MASTRA_LICENSE_KEY, validated against the Mastra license server)",
             "confidence": "high",
             "note": "Mastra's framework is Apache-2.0 outside a set of ee/ directories that carry RBAC, SSO, fine-grained authorization and the agent builder under the separate Mastra Enterprise License, with the auth features activated only once MASTRA_LICENSE_KEY validates against Mastra's license server. Because those are real features withheld from the open license, not merely a hosted platform sold beside it, Mastra is open core rather than fully open source.",
-            "last_verified": "2026-09-29",
+            "last_verified": "2026-12-21",
             "sources": [
-              {
-                "url": "https://github.com/mastra-ai/mastra/blob/main/LICENSE.md",
-                "shows": "LICENSE.md: \"All content that resides under any directory named 'ee/' within this repository\" - listing packages/core/src/auth/ee/ and packages/server/src/server/auth/ee/ - \"is licensed under the license defined in ee/LICENSE\", while everything \"not mentioned\" in those directories or restrictions \"is available under the 'Apache License 2.0'\". This preamble ahead of the Apache text is why GitHub's classifier reports NOASSERTION for the repo.",
-                "accessed": "2026-07-30",
-                "http_status": 200,
-                "content_sha256": "f3e088854ab54991f81a9b4a0b8343d33a80124c091dfb5c962e67b589f0e1bd",
-                "establishes": [
-                  "license",
-                  "core-gated"
-                ]
-              },
               {
                 "url": "https://raw.githubusercontent.com/mastra-ai/mastra/main/LICENSE.md",
                 "shows": "The root LICENSE.md maps the repository to two licenses: \"All content that resides under any directory named\" ee/ directories \"is licensed under the license defined in\" ee/LICENSE, while \"Content outside of the above-mentioned directories or restrictions is\" under the Apache License 2.0.",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "f0351b469d1548e547882f01d2486a90f6bd0ff3c89defec841bbf5641265776",
                 "establishes": [
@@ -164292,9 +164329,9 @@
               {
                 "url": "https://registry.npmjs.org/@mastra/core",
                 "shows": "Registry metadata for @mastra/core reads \"bugs\":{\"url\":\"https://github.com/mastra-ai/mastra/issues\"},\"license\":\"Apache-2.0\",\"homepage\":\"https://mastra.ai\", so the published package carries the OSI license.",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "88a14bca666023bcfbd08e8d747fb72c4cc38f6ca084023d7ddc5f0c50b0a0b8",
+                "content_sha256": "7a38d2e7c3b5904ea658414822c562e50f9404e7bc5cbe0a7942bb0768f0f211",
                 "establishes": [
                   "license"
                 ]
@@ -164302,9 +164339,9 @@
               {
                 "url": "https://raw.githubusercontent.com/mastra-ai/mastra/main/README.md",
                 "shows": "The README states \"This repository uses a dual-license model:\" Apache-2.0 for the core framework and the Mastra Enterprise License for ee/ directories that \"require a valid enterprise license for production use\".",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "3cf7ca8d2c00593f8f452fc1ac1f75f8269f1df9c98cbaca59409271a4ffa7e8",
+                "content_sha256": "5d99fbc826bb397b16a4808d2430e7ac200cdf75dc6681d01998d0a1c4c53546",
                 "establishes": [
                   "license",
                   "source",
@@ -164314,9 +164351,9 @@
               {
                 "url": "https://mastra.ai/",
                 "shows": "The site FAQ says \"core framework is open source under the Apache 2.0 license. Enterprise features are source-available under the Mastra Enterprise License\".",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "5aec737515ffdf103e275ee2e44362e4a8ddad9eb6e4baa0d0f0ba2823aee549",
+                "content_sha256": "b75fbe9f17bb9312ee0b861a588783fbe8e405439946dfeea82f53ff4c8f3815",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -164325,7 +164362,7 @@
               {
                 "url": "https://raw.githubusercontent.com/mastra-ai/mastra/main/ee/LICENSE",
                 "shows": "The ee/LICENSE states \"Enterprise Features are made available in source-available form. They are not open source.\" and bars Production Use without a license.",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "96bc23758db3694296e7b91774b0c7109a3bb8394cceac58a058080ecf8d32cc",
                 "establishes": [
@@ -164335,9 +164372,9 @@
               {
                 "url": "https://raw.githubusercontent.com/mastra-ai/mastra/main/packages/_internals/auth/src/ee/license.ts",
                 "shows": "The license.ts source opens \"License validation for EE features.\" and treats \"Server says invalid/revoked/expired\" as EE features disabled, so a key checked against the license server switches the features on.",
-                "accessed": "2026-09-29",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "774f3dede2eeeceb7e0f212021fb25ea3df1a8bb9285d4f8b54bb47f3c85d99f",
+                "content_sha256": "2c22608fdc041b670200d5b7027ed8979c4e98f51b66538e069fd4df75de7cfb",
                 "establishes": [
                   "core-gated"
                 ]
@@ -164451,7 +164488,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-09-29"
+            "latest_axis_confirmation": "2026-12-21"
           },
           "version_note": "GitHub's license classifier cannot read the split license file; the score was read from the file body."
         },
@@ -172702,7 +172739,6 @@
             "components": "license:Apache-2.0(OSI);source:public(the platform backend and its portal);self-host:yes(run the backend and frontend yourself);service:optional(the vendor also runs a hosted tier);core-gated:ungated(nothing withheld from the published tree)",
             "confidence": "high",
             "note": "Apache-2.0 covers the whole platform, including the multi-tenant OAuth and secrets machinery that is the product's central feature, which sets it apart from the closed connector platforms it competes with. The README documents a separate hosted offering without holding back any part of the published platform, so the core is ungated.",
-            "last_verified": "2026-10-20",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/aipotheosis-labs/aci/main/LICENSE",
@@ -172840,8 +172876,17 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-17",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-10-20"
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "openness"
+            ],
+            "verification_holds": [
+              {
+                "axis": "openness",
+                "since": "2026-12-21",
+                "reason": "The aipotheosis-labs/aci repository was archived after a push on 2026-12-01 (GitHub API, 2026-12-21), and aci.dev now presents ACI.dev as an applied AI lab selling fixed-scope outcome automation to professional and financial services firms, with no mention of the tool-calling platform. Under R-2026-12-13-h archived code counts only with credible evidence that it still implements the current product, and no current product of that kind could be found. The recorded 5/open_source stands as confirmed on 2026-10-20 while an update-product pass decides whether the platform has been discontinued, which would retire the row rather than re-score it."
+              }
+            ]
           },
           "version_note": "The repository was last pushed 2026-05-28 while the hosted platform and docs are current, so repository activity understates it. Scope worth noting: the unified MCP server lives in a separate repository, `aipotheosis-labs/aci-mcp`, and this record scores the platform this repository holds."
         },
@@ -197868,14 +197913,14 @@
             "components": "license:Apache-2.0(OSI);source:public(Rust core + TS UI);core-gated:gated(the self-hosting docs say Signals, signal event clusters, and email and Slack alerts require an enterprise license key (LMNR_LICENSE_KEY); the repo LICENSE.md is Apache-2.0 with no ee/ directory, and the Slack integration for self-hosters brokers through Laminar Cloud with that key);SDKs:Apache-2.0;Signals, signal event clusters and email and Slack alerts on a self-hosted instance need an enterprise license key;tracing, evals, datasets, SQL query and dashboards run on the Apache-2.0 self-hosted build without a key;managed Laminar Cloud is hosting",
             "confidence": "medium",
             "note": "Laminar's source is Apache-2.0 and public, and tracing, evals, datasets and SQL query run when self-hosted without a key. Signals, signal event clusters and email and Slack alerts on a self-hosted instance need an enterprise license key from Laminar, which is why Laminar is open core rather than fully open source.",
-            "last_verified": "2026-12-09",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://github.com/lmnr-ai/lmnr",
                 "shows": "Repository page. The license sidebar resolves LICENSE.md to Apache-2.0 (spdxId \"Apache-2.0\"), there is no ee/ or enterprise directory in the root listing, and the root carries docker-compose.yml plus four variants (full, local-build, local-dev, local-dev-full), which is the self-host path.",
-                "accessed": "2026-08-13",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "49fb50ae757fad987cecba03257c1e834fa1499bd5e561efbb43c46e2e6e5b53",
+                "content_sha256": "d4695d7e3ecf687d6bb7d6296b1a4d00e3ccd1174f1ff8e2aa074e51e4bb52b8",
                 "establishes": [
                   "license",
                   "source",
@@ -197884,10 +197929,10 @@
               },
               {
                 "url": "https://docs.laminar.sh/hosting-options",
-                "shows": "Self-hosting options page, whose note says \"Signals, signal event clusters, and email and Slack alerts require an enterprise license key\" and whose Helm plus license option \"Unlocks Signals, signal event clusters, and email and Slack alerts\".",
-                "accessed": "2026-12-09",
+                "shows": "the self-hosting overview: the Docker Compose default images \"are licensed under Apache 2.0 and don't include the enterprise features.\" The Helm chart deploys separate Enterprise Edition images (frontend-ee, app-server-ee, frontend-ee-basepath, pii-redactor-ee) by default, and \"They are licensed under the Laminar Enterprise License (Elastic License 2.0).\"",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "cd8f812aa51580d15f100e343d38912cf8fc5c15082f7d70c8a3cbcc1afe4ba7",
+                "content_sha256": "09d835cf1b74946fe5cee2a94df808fb709f3bc672a6e2b243a0b488ff9ae4c2",
                 "establishes": [
                   "core-gated"
                 ]
@@ -197895,9 +197940,9 @@
               {
                 "url": "https://docs.laminar.sh/self-hosting/configuration",
                 "shows": "Self-hosting configuration reference, whose Slack section says the instance \"authenticates to the broker with an\" enterprise license key set in laminar.yaml.",
-                "accessed": "2026-12-09",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "bc16f2a62e5c5893fe73ff0f37b1ec42cfa2e87d097a62c0c4b6464290baaf36",
+                "content_sha256": "bed7e90d242c762f9e695d0224fcdca6ea5124fd63187259f0f584c5eaf2d27c",
                 "establishes": [
                   "core-gated"
                 ]
@@ -197905,7 +197950,7 @@
               {
                 "url": "https://raw.githubusercontent.com/lmnr-ai/lmnr/main/LICENSE.md",
                 "shows": "The repository LICENSE.md is the unmodified text of the \"Apache License\" \"Version 2.0, January 2004\", with no separate enterprise license text in the file.",
-                "accessed": "2026-12-09",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "1a685639e91804f1cd605a42f27b7440d5db02ba63daa289a1854f8ac87e6bdf",
                 "establishes": [
@@ -197915,7 +197960,7 @@
               {
                 "url": "https://raw.githubusercontent.com/lmnr-ai/lmnr/main/README.md",
                 "shows": "README self-hosting section, which tells readers to \"clone the repo and start the services with docker compose\".",
-                "accessed": "2026-12-09",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "f74af249002c69744fe6ca8e937cc79549e1a44a2151b03e8fffe5b7d50c3e14",
                 "establishes": [
@@ -197925,7 +197970,7 @@
               {
                 "url": "https://raw.githubusercontent.com/lmnr-ai/lmnr/main/frontend/lib/license/index.ts",
                 "shows": "getBrokerLicenseKey() requires a verified, non-expired LMNR_LICENSE_KEY from the environment or stored instance settings; the Slack-broker-connect route rejects the connection without it.",
-                "accessed": "2026-12-09",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "9e93a42f48f71a4c07b23d42dc7064498e037030c4fead6399a2ac5235f7ec81",
                 "establishes": [
@@ -198061,7 +198106,7 @@
           "freshness": {
             "date": "2026-09-14",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-09"
+            "latest_axis_confirmation": "2026-12-21"
           }
         },
         {
@@ -229792,14 +229837,14 @@
             "components": "license:Apache-2.0(OSI);source:public(the control plane and the SDKs both build from this repo);core-gated:ungated(a 2,504-entry recursive tree carries a root LICENSE plus flyteplugins/LICENSE and flytestdlib/LICENSE, and no path matching enterprise, ee, commercial or proprietary)",
             "confidence": "high",
             "note": "Flyte's orchestrator is published under Apache-2.0, and Union.ai's managed platform sits beside it as a separate commercial product rather than a gate on the core. A full scan of the repository tree finds a governing Apache-2.0 license plus two component licenses under flyteplugins and flytestdlib, and no enterprise, ee or commercial path.",
-            "last_verified": "2026-12-13",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://github.com/flyteorg/flyte",
                 "shows": "Repository page for flyteorg/flyte: Apache-2.0 license, public and unarchived, described as 'Dynamic, resilient AI orchestration'. Establishes the license and that the source is public.",
-                "accessed": "2026-12-13",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "e1d1fe2f030b4aab5dd4fc6cb7c7c28f59c26075a42edebc1123706bb10d1074",
+                "content_sha256": "5b4c58e3a1f9f30773dbfa7921b1afd0b0a078ff0029d39954b4f8225a006890",
                 "establishes": [
                   "license",
                   "source"
@@ -229808,9 +229853,9 @@
               {
                 "url": "https://api.github.com/repos/flyteorg/flyte/git/trees/main?recursive=1",
                 "shows": "Full untruncated recursive tree of the default branch, 2,504 entries. Licenses are the root LICENSE plus flyteplugins/LICENSE and flytestdlib/LICENSE. No path matches enterprise, ee, commercial or proprietary. A tree lists paths; it is cited for that and for nothing about the vendor's offerings.",
-                "accessed": "2026-12-13",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "574c6dc19cd0b6685152c9ff4480ad2dda0ef0a93994bd3bdd9b81a63d1362db",
+                "content_sha256": "eedde99302dc430d7c51e57e4b84df97ab285aacf01dacc9d9c19dda0cae0d30",
                 "establishes": [
                   "source"
                 ]
@@ -229818,9 +229863,9 @@
               {
                 "url": "https://www.union.ai/",
                 "shows": "Union.ai's homepage, presenting its own runtime as a separate commercial product deployed into the customer's cloud rather than as a fuller edition of Flyte. Establishes that the commercial offering sits beside the open orchestrator.",
-                "accessed": "2026-12-13",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "34b3ef069636e517da933e2dac5dfc4c5eb85be66bd042106d6f760264c95294",
+                "content_sha256": "312bc38ed76c415ea86fb2d255809fccab8fc486cc58ee1c91d429a9a3e31b08",
                 "establishes": [
                   "core-gated"
                 ]
@@ -229917,7 +229962,7 @@
           "freshness": {
             "date": "2026-09-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-13"
+            "latest_axis_confirmation": "2026-12-21"
           },
           "version_note": "Union.ai, founded by Flyte's creators, sells a managed platform beside it and hosts the project's documentation."
         },
@@ -231993,14 +232038,14 @@
             "components": "license:Proprietary;service:proprietary(Google Cloud managed service);source:closed(no implementation is published; pipelines are authored with the open KFP or TFX SDK but executed by a closed service)",
             "confidence": "high",
             "note": "Vertex AI Pipelines is a managed Google Cloud service. The authoring SDKs are open, Kubeflow Pipelines and TFX, both scored elsewhere on this map, but the service that executes the pipeline is unpublished and cannot be self-hosted.",
-            "last_verified": "2026-12-09",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://cloud.google.com/vertex-ai/docs/pipelines/introduction",
                 "shows": "Google's own introduction: the service 'lets you automate, monitor, and govern your machine learning (ML) systems in a serverless manner by using ML pipelines to orchestrate your ML workflows', batch-running pipelines defined with the Kubeflow Pipelines or TensorFlow Extended framework. Establishes a managed serverless service authored through open SDKs but executed by a closed one.",
-                "accessed": "2026-12-09",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "69be40a51060c0a3474a42fa5de8020df60ba0509a464aa26711c90323f88733",
+                "content_sha256": "c56d3d2264cec4e84f55865ae21f87e627b4f7cb7638ff807585cc4501faacf3",
                 "establishes": [
                   "source",
                   "license"
@@ -232084,7 +232129,7 @@
           "freshness": {
             "date": "2026-09-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-09"
+            "latest_axis_confirmation": "2026-12-21"
           },
           "version_note": "Google's documentation renamed this to Agent Platform Pipelines during 2026 and the cloud.google.com/vertex-ai/docs/pipelines path now redirects to a gemini-enterprise-agent-platform URL. The slug keeps the name the corpus already uses for Google's other Vertex products; the rename is a corpus-wide question rather than this record's."
         },
@@ -232101,14 +232146,14 @@
             "components": "license:Proprietary;service:proprietary(Microsoft Azure managed service);source:closed(no implementation is published; the azure-ai-ml SDK is a client)",
             "confidence": "high",
             "note": "A managed Azure service. Microsoft publishes a CLI extension and a Python SDK for authoring pipelines, but the service that runs them is unpublished and cannot be self-hosted.",
-            "last_verified": "2026-12-09",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-ml-pipelines",
                 "shows": "Microsoft Learn: 'An Azure Machine Learning pipeline is a workflow that automates a complete machine learning task', broken into components whose dependencies Azure Machine Learning manages, authored through the Azure CLI ml extension or the azure-ai-ml Python SDK. Establishes a managed service with a client SDK and no published implementation.",
-                "accessed": "2026-12-09",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "04de84c45fdf98f2d0af12ab63ed024823207fea79afc10db684040f2cf48bf0",
+                "content_sha256": "e5856356e62101ce451a8a2b4176b4e8013fde31f9a700d830131d7f756eb4cd",
                 "establishes": [
                   "source",
                   "license"
@@ -232192,7 +232237,7 @@
           "freshness": {
             "date": "2026-09-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-09"
+            "latest_axis_confirmation": "2026-12-21"
           },
           "version_note": "Managed Azure service with no self-hostable implementation."
         },
@@ -232445,14 +232490,14 @@
             "components": "license:Proprietary;service:proprietary(IBM commercial suite, licensed per site);source:closed(no implementation is published; IBM's open repositories are API wrappers and integrations around the closed scheduler)",
             "confidence": "high",
             "note": "IBM Spectrum LSF is a commercial suite with no published implementation. IBM's GitHub repositories are a Python API wrapper and integration code that drive the scheduler rather than implement it, so no license can substitute for the missing source.",
-            "last_verified": "2026-12-12",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://www.ibm.com/products/hpc-workload-management",
                 "shows": "IBM's own product page: 'IBM Spectrum LSF Suites is a workload management platform and job scheduler for distributed high performance computing (HPC)', sold as a suite with a separately downloadable Community Edition. Establishes a commercial product with no published implementation.",
-                "accessed": "2026-12-12",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "e384036d0257cfafdbc14ff91d22d80cd0edf03e8976a6f69462651014117fa0",
+                "content_sha256": "39a6d7cbcf1c203fb39eb1cdd4c2aa31fadc3ef38e04d972ecd21f86a14cb6ed",
                 "establishes": [
                   "source",
                   "license"
@@ -232555,7 +232600,7 @@
           "freshness": {
             "date": "2026-09-16",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-12"
+            "latest_axis_confirmation": "2026-12-21"
           },
           "version_note": "IBM publishes LSF's documentation on ibm.com/docs, which returns HTTP 403 to this repository's fetcher on every header combination while serving curl normally - a TLS-level block rather than a policy, and the site is client-rendered besides. The evidence here is drawn from IBM-published sources that are reachable: the product page on ibm.com/products, and IBM's own lsf-python-api examples on GitHub."
         },
@@ -232572,14 +232617,14 @@
             "components": "license:Proprietary;service:proprietary(Alibaba Cloud managed service);source:closed(no implementation is published)",
             "confidence": "high",
             "note": "A managed Alibaba Cloud service. Nothing about the orchestration implementation is published and it cannot be self-hosted.",
-            "last_verified": "2026-12-12",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://www.alibabacloud.com/help/en/pai/what-is-dlc",
                 "shows": "Alibaba Cloud's DLC overview: \"DLC (Deep Learning Containers) runs on Kubernetes and provides a ready-to-use training environment for distributed deep learning workloads\", run on compute bought as a resource quota (\"Purchase Lingjun or general-purpose compute resources with a subscription commitment\") or as public resources, and built on \"the proprietary AIMaster fault-tolerance engine\" and \"The proprietary AI training acceleration framework\". Establishes a managed service with no published implementation.",
-                "accessed": "2026-12-12",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "577813d2d943312ca9e00c9bbb4718b1290fa6f597c3a5fffd766df9057e1950",
+                "content_sha256": "1eb9935a5979b3dd4f14b7bceeb157f545d31def42e80ba39ab8225d51a53925",
                 "establishes": [
                   "source",
                   "license"
@@ -232663,7 +232708,7 @@
           "freshness": {
             "date": "2026-09-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-12"
+            "latest_axis_confirmation": "2026-12-21"
           }
         },
         {
@@ -232679,7 +232724,6 @@
             "components": "license:Proprietary;service:proprietary(Union.ai commercial platform, deployed into the customer's cloud);source:closed(no source is published for the Union control plane; flyteorg/flyte is Flyte, a different product with its own record)",
             "confidence": "high",
             "note": "Union is closed because the source of the control-plane product it runs is not published, even though it deploys into the customer's own cloud. The open flyteorg/flyte repository is Flyte, a different product with its own separate record, so it does not count as Union's source.",
-            "last_verified": "2026-12-09",
             "sources": [
               {
                 "url": "https://www.union.ai/",
@@ -232783,8 +232827,17 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-15",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-09"
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "openness"
+            ],
+            "verification_holds": [
+              {
+                "axis": "openness",
+                "since": "2026-12-21",
+                "reason": "Union's homepage footer now links a \"Community License\" at unionai-oss/flyte2-ui/UNION-LICENSE.txt. The repository is a Next.js \"control plane UI for Flyte 2-compatible deployments\" under the Union License, which forbids offering the software as a hosted service and forbids circumventing its license-key functionality. That reads as source-available code from Union, but nothing fetched shows that this console is the UI that ships in Union's production control plane rather than a console for Flyte 2 deployments generally. If it is, Union reads partial source under a restrictive license; until then the recorded 1/closed of 2026-12-09 stands."
+              }
+            ]
           },
           "version_note": "The commercial product beside Flyte, from the same organization; both are on this map, as ray and anyscale-fine-tuning already are."
         }
@@ -238899,24 +238952,14 @@
             "components": "license:Apache-2.0;source:public;LF-AI&Data-governed(Zilliz-Cloud is managed hosting, not gated core);core-gated:ungated",
             "confidence": "high",
             "note": "Milvus is published in full under Apache-2.0, and the same repository builds the standalone and distributed deployments people run themselves. Zilliz, its main contributor, sells Zilliz Cloud as a managed service beside it rather than as a tier holding part of the engine back.",
-            "last_verified": "2026-09-28",
+            "last_verified": "2026-12-21",
             "sources": [
-              {
-                "url": "https://github.com/milvus-io/milvus/blob/master/LICENSE",
-                "shows": "Full Apache License 2.0 text (11,357 bytes), served from raw.githubusercontent for the master branch.",
-                "accessed": "2026-08-13",
-                "http_status": 200,
-                "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-                "establishes": [
-                  "license"
-                ]
-              },
               {
                 "url": "https://github.com/milvus-io/milvus",
                 "shows": "Repo page - \"Apache-2.0 license\", 45,627 stargazers, docker-compose standalone install in the README, Zilliz Cloud referenced as the managed service rather than as a tier holding functionality back. No enterprise directory or separately licensed tree.",
-                "accessed": "2026-08-13",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "35f8f51c1fec1c38b1261ac74d373d403a03f7626275874277e2adbfece05d31",
+                "content_sha256": "53aab6ad63070dcf781fdc2d5891c228982664659aa47e2ea10e5df8663ec536",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -238925,9 +238968,9 @@
               {
                 "url": "https://en.wikipedia.org/wiki/Milvus_(vector_database)",
                 "shows": "Infobox license Apache License 2.0; joined LF AI & Data January 2020 and \"became a graduate in June 2021\", citing the foundation's graduation announcement.",
-                "accessed": "2026-08-13",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "edcc1d107b4e9016ed9e74e0cb31a651afbdb691a1cef1dd408f77bbdd1ec76e",
+                "content_sha256": "976b34f2bc28de235c7b7c2ee2facc80379ac1ff8ef991b2de801acd8a9b0e7a",
                 "establishes": [
                   "license"
                 ]
@@ -238935,7 +238978,7 @@
               {
                 "url": "https://raw.githubusercontent.com/milvus-io/milvus/master/LICENSE",
                 "shows": "The master-branch LICENSE file is the full Apache License text, headed \"Apache License\" and \"Version 2.0, January 2004\".",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
                 "establishes": [
@@ -238945,9 +238988,9 @@
               {
                 "url": "https://raw.githubusercontent.com/milvus-io/milvus/master/README.md",
                 "shows": "The README says the project is hosted \"under [LF AI & Data Foundation]\" and \"distributed with [Apache 2.0]\", with Zilliz as its major contributor, documents \"Standalone mode\" and Milvus Lite for self-hosting, and names Zilliz Cloud only as the managed option: \"Milvus is available as a fully managed service on Zilliz Cloud\". Searched the body for enterprise edition, license key and commercial license: none; the word enterprise appears only where it describes the open build's security features and its users.",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "8fedcdc9023fcd061a54405bf0d83afb4516c7ec053b2efd22476473ce10153f",
+                "content_sha256": "586b76b1753bc3f62be7697ec2d33fcb92b0e6070c818959397f1067a8b3f2c5",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -239075,7 +239118,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-09-30"
+            "latest_axis_confirmation": "2026-12-21"
           }
         },
         {
@@ -239091,7 +239134,7 @@
             "components": "license:Apache-2.0(OSI, engine core);source:public(Rust);managed-tier:Qdrant Cloud (hosted, paid + free tier);core-gated:ungated(one LICENSE file and no ee/, enterprise/ or commercial/ path at the repository root or among the lib/ crates. The pricing table marks Shard Splitting absent from open source and the documentation calls resharding Cloud-only, but the code is in lib/collection and turns on with the cluster.resharding_enabled setting, off by default, with no license check. GPU Indexing is marked as included in open source, so what is sold is operations around the engine)",
             "confidence": "high",
             "note": "Qdrant's engine ships under Apache-2.0 from a repository with one license file and no enterprise directory. Resharding, which the pricing page and documentation reserve for Qdrant Cloud, is in the open source behind a configuration switch that is off by default, and what the paid tier otherwise adds is operations such as SLAs, managed backups and SSO.",
-            "last_verified": "2026-09-28",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://github.com/qdrant/qdrant/blob/master/LICENSE",
@@ -239106,9 +239149,9 @@
               {
                 "url": "https://api.github.com/repos/qdrant/qdrant/contents",
                 "shows": "Root tree: one LICENSE beside Cargo.toml, config, docs, lib, openapi, pkg, src, tests and tools. No ee/, enterprise/, commercial/ or proprietary/ path and no second license file, so no part of the engine ships under different terms.",
-                "accessed": "2026-08-12",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "51e6e9f7f3e531723ccca47d30d99ec65b3a5e9ed234e89d56090684c2592963",
+                "content_sha256": "b3c6d1d606f03692b722f6b54024f98a47e688455879b8862512ba7a68c08e3e",
                 "establishes": [
                   "license",
                   "source",
@@ -239118,9 +239161,9 @@
               {
                 "url": "https://api.github.com/repos/qdrant/qdrant/contents/lib",
                 "shows": "The engine's crates: api, blobstore, bm25, collection, common, edge, gpu, macros, posting_list, quantization, segment, shard, sparse, storage, trififo, uio-grpc-client, wal. GPU indexing is the gpu crate, published here, which is the first of the two features the pricing table marks as absent from OSS.",
-                "accessed": "2026-08-12",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "d013ec1713962a5a1e26e776883f0383db3f993854db7385bd02021fc62e2010",
+                "content_sha256": "ad929bfd86ccd3c6028a83a3715719ec7fca72fb94ba2b0e162d8da30d658f6a",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -239129,9 +239172,9 @@
               {
                 "url": "https://qdrant.tech/pricing/",
                 "shows": "The pricing comparison marks \"Uptime SLA\", \"Topology Aware Multi AZ Setup\" and \"Enterprise SSO Authentication\" absent from open source and lists \"Custom automation\" for its backups. Of the engine rows, \"GPU Indexing\" is checked for open source and \"Shard Splitting\" is not; \"Cloud Inference\" is a hosted embedding service.",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "a035ddb4030687cca9438b823ddeb28701c6effe42d2df1bedb871578abf7193",
+                "content_sha256": "51da359315a63d5ab176c8777226b56509136c429e067fa09cd7f333037809b4",
                 "establishes": [
                   "core-gated"
                 ]
@@ -239139,7 +239182,7 @@
               {
                 "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/LICENSE",
                 "shows": "The master-branch LICENSE file is the full Apache License text, headed \"Apache License\" and \"Version 2.0, January 2004\".",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "210b508429e913d9de5301f90508bc2cbf5b2281de5b45e607c04d58f0f3bd8f",
                 "establishes": [
@@ -239149,7 +239192,7 @@
               {
                 "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/README.md",
                 "shows": "The README states \"Qdrant is licensed under the Apache License, Version 2.0\", gives a \"docker run -p 6333:6333 qdrant/qdrant\" self-hosted start, and names the hosted service as an alternative: \"Qdrant is also available as a fully managed\" Qdrant Cloud with a free tier. Searched the body for enterprise, license key and commercial license: none.",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "f1455d12252bf40235ad0128d8e98b2cd6d42583e441ac832b01f4daf08df2e4",
                 "establishes": [
@@ -239160,9 +239203,9 @@
               {
                 "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/lib/gpu/Cargo.toml",
                 "shows": "The manifest of the lib/gpu crate, the engine's GPU indexing code, declares the crate Apache-2.0 with authors \"Qdrant Team <info@qdrant.tech>\", and its gpu feature pulls in the Vulkan bindings \"dep:ash\".",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "2c91a27b7dd831baa22f0c432cd01e295a569e0f41d7176e544cc44deaabee71",
+                "content_sha256": "4bfd4a5caedd0202d3aca986059cf3933fb0e4e822749f20ca9b4d1de3860796",
                 "establishes": [
                   "core-gated"
                 ]
@@ -239170,9 +239213,9 @@
               {
                 "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/lib/collection/src/collection/resharding.rs",
                 "shows": "The collection-level resharding implementation, published in the open repository: it defines \"pub struct AbortReshardingScope\" and documents the consensus operations that \"might trigger resharding abort\". This is the shard-splitting mechanism the pricing table lists as absent from open source.",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "2879ab8739367428cd0698df3b0724f739da80fd2847622a7d5db50e107aa60c",
+                "content_sha256": "10fc80dabec1106e48144cb7873ff821ea0c4f65e516d6dc1d7048b357074cee",
                 "establishes": [
                   "core-gated"
                 ]
@@ -239180,9 +239223,9 @@
               {
                 "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/src/settings.rs",
                 "shows": "The cluster settings carry resharding as a plain configuration flag, \"pub resharding_enabled: bool, // disabled by default\". Searched the file for license: none.",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "e874f1a86552d8de7ff15a448b1c3882449bd5258675cc75f2257a39271aeaf2",
+                "content_sha256": "fcd43dcbe45c4050727cacd0ce60eff0c4265e7644648cec7a4b8ac7f828e78a",
                 "establishes": [
                   "core-gated"
                 ]
@@ -239190,9 +239233,9 @@
               {
                 "url": "https://qdrant.tech/documentation/scaling/distributed_deployment/",
                 "shows": "The distributed-deployment guide says Qdrant Cloud \"offers the ability to automatically rebalance and to reshard your collections, which is not available in self-hosted Qdrant\".",
-                "accessed": "2026-09-28",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "dc4b0bfd95c6bc769e64cca1356a7ea94c5a5743d77878f14b1f29640502e91f",
+                "content_sha256": "060ffa291e423fcd138732b75c017586fa97c114c20b4dc1a9c528d5e3b192a4",
                 "establishes": [
                   "core-gated"
                 ]
@@ -239331,7 +239374,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-09-30"
+            "latest_axis_confirmation": "2026-12-21"
           }
         },
         {
@@ -243810,12 +243853,12 @@
             "components": "license:Apache-2.0(OSI);source:public;core-gated:ungated",
             "confidence": "high",
             "note": "Apache-2.0 license body confirmed. The repository is public and unarchived and builds the CLI, the Rust core and the Oxen Server, and the README describes no paid tier, enterprise edition or license-gated build beside it - Oxen Hub is a separately sold hosted service rather than a piece withheld from the published code.",
-            "last_verified": "2026-10-07",
+            "last_verified": "2026-12-21",
             "sources": [
               {
                 "url": "https://github.com/Oxen-AI/Oxen/blob/main/LICENSE",
                 "shows": "LICENSE file is the verbatim Apache-2.0 text.",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "117fd1fb0a70a3dce4ea53a15eefbd7510e7f71276c9d014d7b0cd398d0ad9e9",
                 "establishes": [
@@ -243825,9 +243868,9 @@
               {
                 "url": "https://api.github.com/repos/Oxen-AI/Oxen",
                 "shows": "Repo metadata - license spdx_id Apache-2.0, private false, archived false, default branch main - for Oxen-AI/Oxen.",
-                "accessed": "2026-09-02",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "06363b965bf1ed4ae161bf3b4168f8c83d0d4ed20731f5a7e14724e3dcbd5fd2",
+                "content_sha256": "28d2079dada728b09b9a3ae95979189e8df08b4d1b15b512f83a49ddfdee838c",
                 "establishes": [
                   "license",
                   "source"
@@ -243836,9 +243879,9 @@
               {
                 "url": "https://github.com/Oxen-AI/Oxen/blob/main/README.md",
                 "shows": "README describes a git-like data version control system with a self-hostable Oxen Server, with no paid tier, enterprise edition or license-key-gated build beside the Apache-2.0 code, only the separately sold Oxen Hub.",
-                "accessed": "2026-10-07",
+                "accessed": "2026-12-21",
                 "http_status": 200,
-                "content_sha256": "2808d9f2c928b79e2b4117adb8f96079be4cc91998b0d4743322f14e61f7966f",
+                "content_sha256": "4fbd3981d0bfecde1902d67c4721e57b191d3123d070b8cfa5a4ea5f47c345f4",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -243947,7 +243990,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-10-07"
+            "latest_axis_confirmation": "2026-12-21"
           }
         },
         {
