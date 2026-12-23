@@ -38,54 +38,57 @@ scoring_recipe:
     checker: build/check_rubric.py
   note: "Capability here measures HOW MUCH OF A NAMED SPECIFICATION the product implements, and\nthe denominator\
     \ is the specification at a stated version rather than anything the curator chooses.\nThree dimensions,\
-    \ all enumerable from the spec text itself:\n\n  ROLE        client, server, or both\n  PRIMITIVES  the\
-    \ REQUIRED set the cited version defines - for MCP: tools, resources, prompts.\n              Sampling,\
-    \ roots and elicitation are OPTIONAL features, and they belong to band 5\n              rather than to\
-    \ this dimension; an earlier draft listed them in both places, which\n              made the difference\
-    \ between bands 4 and 5 unreadable.\n  TRANSPORTS  the spec's own list - for MCP: stdio, Streamable HTTP,\
-    \ SSE\n\n  1  one role, one primitive. Enough to speak the protocol, not to build on it.\n  3  one role\
-    \ with that role's full primitive set, OR both roles with a partial set.\n  4  both roles, the full primitive\
-    \ set, and more than one transport.\n  5  band 4, plus every optional feature the cited version defines\
-    \ FOR THE ROLES IMPLEMENTED, with\n     the cited version being the newest the specification has published\
-    \ on the date recorded.\n\nEvery record names the spec version it was read against and lists which primitives\
-    \ and transports\nit found, so the band is recomputable from the record without re-reading the product.\
-    \ WHERE THE\nPRODUCT DOES NOT STATE A VERSION the record says so rather than guessing, and band 5 is then\
-    \ out of\nreach on the version leg by construction - which is a fact about what the project publishes,\
-    \ and it\nis recorded as that rather than as a capability finding. The newest published version on\n2026-09-17\
-    \ is 2026-07-28; the specification repository lists 2024-11-05, 2025-03-26, 2025-06-18,\n2025-11-25 and\
-    \ 2026-07-28.\n\nWHAT ABSTAINS, and why it is not a gap. The SPECIFICATIONS abstain: `model-context-protocol`,\n\
-    `agent2agent-protocol` and `agent-client-protocol` are the documents this ladder measures other\nthings\
-    \ against, and a wire protocol is not benchmarked - the settled policy `model-context-protocol`\nalready\
-    \ carries. `mcp-registry` abstains for a different reason: it is the protocol's discovery\nservice rather\
-    \ than an implementation of the client-server contract, so role, primitives and\ntransports have nothing\
-    \ to say about it. Eight of the twenty abstain, which is high, and it is what\nan honest reading of a specification\
-    \ layer looks like: four of them ARE specifications, three are\nthe extension spec, the packaging format\
-    \ and the registry, and one is an SDK whose primitives no\nreachable document enumerates.\n\nTRANSPORT\
-    \ BREADTH IS PART OF THE QUANTITY HERE and is explicitly packaging in\n`agent_tools_connectors` next door.\
-    \ That is not a contradiction. For something implementing the\nprotocol, which transports it speaks is\
-    \ part of what the spec defines and what an implementation is\njudged on. For a connector, the transport\
-    \ is how it is delivered and says nothing about what it\nadapts.\n\nTHE DISTRIBUTION, reported because\
-    \ band 4 holds more than a third of what is banded. Of twenty\nproducts, eight abstain and twelve carry\
-    \ a band: 1 at band 1, 1 at band 3, 8 at band 4, 2 at band 5\n- widest rung 67% of the banded twelve. This\
-    \ is the CLUSTERING case rather than a loose\ndefinition, and the cluster is real: an SDK for this protocol\
-    \ exists to implement both roles, the\nfull primitive set and more than one transport, so that is what\
-    \ nearly all of them do. The ladder\nstill separates them, and the separations are the interesting part\
-    \ of this category:\n\n  BAND 5 is reached by the official Go and Rust SDKs, and only by them, because\
-    \ band 5 needs the\n  CURRENT specification revision plus the optional features - and the two of them cite\
-    \ 2026-07-28\n  and document sampling, elicitation and roots against it.\n  BAND 4 holds eight SDKs that\
-    \ each miss one leg, and the leg differs: the C# and Kotlin SDKs\n  document every optional feature but\
-    \ name no version; the Swift SDK documents everything and\n  targets 2025-11-25, which the specification\
-    \ has since superseded; the PHP SDK names the current\n  revision but documents no optional features; mcp-go\
-    \ enumerates through 2025-11-25.\n  BAND 3 holds mcp-inspector alone, a client with no server role. The\
-    \ Java SDK would sit here on\n  its roles and transports and does not, because no reachable document enumerates\
-    \ its primitives\n  and a band needs the evidence rather than the absence of it; it abstains instead.\n\
-    \  BAND 1 holds fastapi-mcp: one role, one primitive.\n\nThat spread is what a version-and-feature ladder\
-    \ buys over a coverage judgement. Every one of those\ndistinctions is a sentence in a document somebody\
-    \ can re-read.\n\nEIGHT ABSTENTIONS, two fifths of the roster. Four are specifications - MCP, A2A, the\
-    \ Agent Client\nProtocol and AG-UI. MCP Apps is an extension with its own dated specification, MCP Bundles\
-    \ is a\npackaging format, and the MCP Registry is the discovery service: none of them implements the\n\
-    client-server contract this ladder measures. The eighth is the Java SDK, which does implement it -\nit\
-    \ abstains for want of a document, not for want of a product, and its record says what would close\nit."
+    \ all enumerable from the spec text itself:\n\n  ROLE        client, server, or both\n  PRIMITIVES \
+    \ the REQUIRED set the cited version defines - for MCP: tools, resources, prompts.\n              Sampling,\
+    \ roots and elicitation are OPTIONAL features, and they belong to band 5\n              rather than\
+    \ to this dimension; an earlier draft listed them in both places, which\n              made the difference\
+    \ between bands 4 and 5 unreadable.\n  TRANSPORTS  the spec's own list - for MCP: stdio, Streamable\
+    \ HTTP, SSE\n\n  1  one role, one primitive. Enough to speak the protocol, not to build on it.\n  3\
+    \  one role with that role's full primitive set, OR both roles with a partial set.\n  4  both roles,\
+    \ the full primitive set, and more than one transport.\n  5  band 4, plus every optional feature the\
+    \ cited version defines FOR THE ROLES IMPLEMENTED, with\n     the cited version being the newest the\
+    \ specification has published on the date recorded.\n\nEvery record names the spec version it was read\
+    \ against and lists which primitives and transports\nit found, so the band is recomputable from the\
+    \ record without re-reading the product. WHERE THE\nPRODUCT DOES NOT STATE A VERSION the record says\
+    \ so rather than guessing, and band 5 is then out of\nreach on the version leg by construction - which\
+    \ is a fact about what the project publishes, and it\nis recorded as that rather than as a capability\
+    \ finding. The newest published version on\n2026-12-22 is 2026-07-28; the specification repository lists\
+    \ 2024-11-05, 2025-03-26, 2025-06-18,\n2025-11-25 and 2026-07-28.\n\nWHAT ABSTAINS, and why it is not\
+    \ a gap. The SPECIFICATIONS abstain: `model-context-protocol`,\n`agent2agent-protocol` and `agent-client-protocol`\
+    \ are the documents this ladder measures other\nthings against, and a wire protocol is not benchmarked\
+    \ - the settled policy `model-context-protocol`\nalready carries. `mcp-registry` abstains for a different\
+    \ reason: it is the protocol's discovery\nservice rather than an implementation of the client-server\
+    \ contract, so role, primitives and\ntransports have nothing to say about it. Ten of the twenty-three\
+    \ abstain, which is high, and it is what\nan honest reading of a specification layer looks like: none\
+    \ of the ten is an implementation of the\nclient-server contract.\n\nTRANSPORT BREADTH IS PART OF THE\
+    \ QUANTITY HERE and is explicitly packaging in\n`agent_tools_connectors` next door. That is not a contradiction.\
+    \ For something implementing the\nprotocol, which transports it speaks is part of what the spec defines\
+    \ and what an implementation is\njudged on. For a connector, the transport is how it is delivered and\
+    \ says nothing about what it\nadapts.\n\nTHE DISTRIBUTION, reported because band 5 holds more than a\
+    \ third of what is banded. Counted\n2026-12-22: of twenty-three products, ten abstain and thirteen carry\
+    \ a band: 1 at band 1, 1 at\nband 3, 2 at band 4, 9 at band 5 - widest rung 69% of the banded thirteen.\
+    \ The wording of band 5 is\nunchanged since the category was created. This is the CLUSTERING case rather\
+    \ than a loose\ndefinition: the rung asks for one named revision and three named features, and each\
+    \ of the nine\ndocuments all of them. What moved is the products. On 2026-09-17 only the Go and Rust\
+    \ SDKs named the\ncurrent revision and documented the optional features against it; the rest have since\
+    \ shipped\nreleases or documentation for 2026-07-28, which is what SDKs do in the months after a revision.\n\
+    \n  BAND 5 holds the official Python, TypeScript, Go, Rust, C#, Swift and PHP SDKs, plus mcp-go and\n\
+    \  FastMCP. Each names 2026-07-28 and documents sampling, roots and elicitation for both roles.\n  BAND\
+    \ 4 holds two SDKs that each miss one leg, and the leg differs: the Kotlin SDK documents every\n  optional\
+    \ feature and lists 2026-07-28 as in progress; the Java SDK implements 2026-07-28, but its\n  client\
+    \ answers sampling and roots only on earlier revisions.\n  BAND 3 holds mcp-inspector alone, a client\
+    \ with no server role.\n  BAND 1 holds fastapi-mcp: one role, one primitive.\n\nSAMPLING AND ROOTS ARE\
+    \ DEPRECATED at 2026-07-28 (SEP-2577) and still count here. The revision keeps\nboth in the specification\
+    \ and fully functional for at least twelve months, so they are features the\ncited version defines,\
+    \ which is what band 5 asks for. The specification also advises new\nimplementations not to add them,\
+    \ so once a published revision removes them the band stops asking for\nthem, and the Java SDK's distance\
+    \ from band 5 closes without its changing. The same rule works the\nother way: a newer revision takes\
+    \ every band-5 record back to the version leg until it is re-read.\n\nTEN ABSTENTIONS. MCP, A2A, the\
+    \ Agent Client Protocol, AG-UI, A2UI, the Universal Commerce Protocol\nand x402 are protocols or specifications.\
+    \ MCP Apps is an extension with its own dated specification,\nMCP Bundles is a packaging format, and\
+    \ the MCP Registry is the discovery service: none of them\nimplements the client-server contract this\
+    \ ladder measures. The Java SDK abstained until 2026-12-22\nfor want of a document listing its primitives,\
+    \ and its documentation now carries one."
 comments: 'Created 2026-09-17 by splitting `agent_tools_protocols`, which closed #430''s last
 
   open question. That category had lost its document converters to `document_conversion` and its

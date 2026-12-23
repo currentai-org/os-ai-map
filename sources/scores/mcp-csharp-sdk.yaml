@@ -75,32 +75,41 @@ adoption:
     http_status: 200
     content_sha256: 0311d3600f4b9897e381598fda6030bae76a500df01775e43b3f385ee2020961
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
-  value: 'of the Model Context Protocol, version not stated by the product: both roles, the full primitive
-    set (tools, prompts, resources, plus logging and completions), and all three transports - stdio, Streamable
-    HTTP and legacy SSE, the last disabled by default'
+  value: 'of the Model Context Protocol at version 2026-07-28: both roles, the full primitive set (tools,
+    resources, prompts), three transports (stdio, Streamable HTTP and legacy SSE, the last disabled by default),
+    and the optional features - roots, sampling and elicitation'
   confidence: medium
   relative_to: mcp-python-sdk
   relation: at
-  note: MCP C# SDK implements both roles, the full primitive set and all three transports, putting it level
-    with mcp-python-sdk. All three optional features are documented, but the documentation names no target
-    specification version, describing only runtime negotiation between client and server, so the missing
-    version citation is the only gap left.
-  last_verified: '2026-09-17'
+  note: MCP C# SDK implements both roles, the full primitive set, three transports and all three optional
+    features, level with mcp-python-sdk. Its versioning page now names the current 2026-07-28 specification,
+    which its documentation previously left unstated. On a stateless server the older direct calls for sampling
+    and roots raise an error, and a tool returns the request to the client instead.
+  last_verified: '2026-12-22'
   sources:
   - url: https://raw.githubusercontent.com/modelcontextprotocol/csharp-sdk/main/docs/concepts/capabilities/capabilities.md
-    shows: 'The capabilities documentation: server capabilities "Tools - Server exposes callable tools", "Prompts
-      - Server exposes prompt templates", "Resources - Server exposes readable resources", plus Logging and
-      Completions; client capabilities "Roots", "Sampling" and "Elicitation". It frames versioning as negotiation:
-      "During connection setup, the client and server negotiate a mutually supported MCP protocol version."'
-    accessed: '2026-09-17'
+    shows: The capabilities page lists the client capabilities Roots, "Client can provide filesystem root
+      URIs", Sampling, "Client can handle LLM sampling requests", and Elicitation, "Client can present forms
+      or URLs to the user", and the server capabilities Tools, Prompts, Resources, Logging and Completions.
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: 0b8f36a30288f142fd013c8bee443a4113ba017216544a253e636e7823bf6742
+    content_sha256: 3f5e84e21daea168f72dff3c95f8294ba24135df279aca5e076da28129dbdac6
   - url: https://raw.githubusercontent.com/modelcontextprotocol/csharp-sdk/main/docs/concepts/transports/transports.md
-    shows: 'The transports documentation: "Three transport mechanisms are supported: stdio, Streamable HTTP,
-      and SSE (Server-Sent Events, legacy)", with "Legacy SSE endpoints (/sse and /message) are disabled by
-      default".'
-    accessed: '2026-09-17'
+    shows: 'The transports page: "Three transport mechanisms are supported".'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: d283a3bac246cb41d98ad123e3a958679c484dbe671a206cd7b0d7684575517d
+    content_sha256: c747dd07cb2d1580419e0c6458ee8f56fb2cdc88d5efdba71e124466df34fa59
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/csharp-sdk/main/docs/versioning.md
+    shows: 'The versioning page: "The 2.0.0 SDK implements the 2026-07-28 MCP specification revision while
+      retaining compatibility with peers that negotiate" earlier revisions.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 0c1bc8243011e2011f55ff019fad9f434aac3dacdc8e8ce53e3cbe72393b5bbe
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/csharp-sdk/main/docs/concepts/mrtr/mrtr.md
+    shows: Multi round-trip requests "let a server tool request input from the client" for elicitation,
+      sampling or roots. "The C# SDK client prefers 2026-07-28 by default".
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: a6eee3aaad6a461d13d13359da8937d42400c79819072e044e74e31382bf1c65

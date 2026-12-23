@@ -72,23 +72,27 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  value: 'of the Model Context Protocol, version not stated by the product: both roles, the full primitive
-    set (prompts, resources, tools, plus logging and completions), and four transports - stdio, SSE, Streamable
-    HTTP and WebSocket'
-  confidence: medium
+  value: 'of the Model Context Protocol at version 2025-11-25: both roles, the full primitive set (prompts,
+    resources, tools, plus logging and completions), four transports - stdio, SSE, Streamable HTTP and WebSocket
+    - and the optional features sampling, roots and elicitation; support for 2026-07-28 is in progress'
+  confidence: high
   relative_to: mcp-python-sdk
-  relation: at
-  note: MCP Kotlin SDK implements both roles, the full primitive set and four transports - stdio, SSE, Streamable
-    HTTP and WebSocket - matching mcp-python-sdk. All three optional features are documented, but the README
-    names no dated specification revision, only linking to the "latest," the same gap as the C# SDK.
-  last_verified: '2026-09-17'
+  relation: one_below
+  note: 'MCP Kotlin SDK implements both roles, the full primitive set, four transports and all three optional
+    features. What keeps it a step below mcp-python-sdk is the specification version: its roadmap says 2025-11-25
+    is implemented except for authorization, and that support for the current 2026-07-28 revision is still
+    in progress.'
+  last_verified: '2026-12-22'
   sources:
   - url: https://raw.githubusercontent.com/modelcontextprotocol/kotlin-sdk/main/README.md
-    shows: 'The README: "Build MCP clients that can connect to any MCP server" and "Create MCP servers that
-      expose resources, prompts, and tools", a feature table covering Prompts, Resources and Tools, and "Use
-      standard transports like stdio, SSE, Streamable HTTP, and WebSocket". The client capability table lists
-      sampling, roots and elicitation. No dated specification revision appears; it links to the specification''s
-      "latest".'
-    accessed: '2026-09-17'
+    shows: 'The README: "Create MCP servers that expose resources, prompts, and tools" and "Use standard
+      transports like stdio, SSE, Streamable HTTP, and WebSocket". Its client capability table lists sampling,
+      roots and elicitation.'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: 8a8aa430249df40cb8853fb35903e40ec8d2e2addc390b6c6558918035e23965
+    content_sha256: 22f0b0c3060eb3f3584390cf4a17defdaab058c8617a750fcafc261699399f0f
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/kotlin-sdk/main/ROADMAP.md
+    shows: The roadmap says 2025-11-25 "is implemented except for authorization" and 2026-07-28 "is in progress".
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 50b6648cb9c3f346b7b0f100e894a96c82d994ea564b1c02b7cfec2cad70ff4e
