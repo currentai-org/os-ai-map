@@ -5,11 +5,12 @@ openness:
   components:
     weights:
       value: open
-      detail: BF16 safetensors on HF meta-models/Muse-Glimmer-30B, ungated, with first-party GGUF and ExecuTorch
-        builds
+      detail: BF16 safetensors on HF meta-models/Muse-Glimmer-1.5-30B, ungated, with first-party GGUF, ExecuTorch,
+        NVFP4 and INT4 builds
     data:
       value: closed
-      detail: the card names its sources only as public, third-party and Meta product data, and releases none
+      detail: the card names its sources only as public, third-party and Meta product data, and releases
+        none
     code:
       value: partial
       detail: chat template and model configuration on the Hub only, no training or post-training code
@@ -19,70 +20,58 @@ openness:
     context:
       usage-policy:
         value: conduct
-        detail: USAGE_POLICY.md beside the weights lists prohibited uses and says the model is not intended for
-          anyone under 18, and the Apache-2.0 LICENSE does not refer to it
-  governing_release: Muse-Glimmer-30B
+        detail: USAGE_POLICY.md beside the weights lists prohibited uses and says the model is not intended
+          for anyone under 18, and the Apache-2.0 LICENSE does not refer to it
+  governing_release: Muse-Glimmer-1.5-30B
   confidence: high
-  note: Muse Glimmer's weights download from Hugging Face without a gate under Apache-2.0, in full precision and
-    in Meta's own 4-bit builds. Meta publishes neither the training data nor any training code, so the model can
-    be run and fine-tuned but not rebuilt.
-  raw: weights:open(BF16 safetensors on HF meta-models/Muse-Glimmer-30B, ungated, with first-party GGUF and ExecuTorch
-    builds);data:closed(the card names its sources only as public, third-party and Meta product data, and releases
-    none);code:partial(chat template and model configuration on the Hub only, no training or post-training code);license:Apache-2.0(OSI,
-    the LICENSE file in every Muse Glimmer repository);usage-policy:conduct(USAGE_POLICY.md beside the weights lists
-    prohibited uses and says the model is not intended for anyone under 18, and the Apache-2.0 LICENSE does not
-    refer to it)
-  last_verified: '2026-10-19'
+  note: Muse Glimmer 1.5's weights download from Hugging Face without a gate under Apache-2.0, in full precision
+    and in Meta's own 4-bit builds. Meta publishes neither the training data nor any training code, so the
+    model can be run and fine-tuned but not rebuilt.
+  raw: weights:open(BF16 safetensors on HF meta-models/Muse-Glimmer-1.5-30B, ungated, with first-party GGUF,
+    ExecuTorch, NVFP4 and INT4 builds);data:closed(the card names its sources only as public, third-party
+    and Meta product data, and releases none);code:partial(chat template and model configuration on the
+    Hub only, no training or post-training code);license:Apache-2.0(OSI, the LICENSE file in every Muse
+    Glimmer repository);usage-policy:conduct(USAGE_POLICY.md beside the weights lists prohibited uses and
+    says the model is not intended for anyone under 18, and the Apache-2.0 LICENSE does not refer to it)
+  last_verified: '2026-12-23'
   sources:
-  - url: https://huggingface.co/api/models/meta-models/Muse-Glimmer-30B
-    shows: 'Hugging Face API record for meta-models/Muse-Glimmer-30B: `gated: false`, `private: false`, cardData
-      license `apache-2.0`, files model-00001-of-00002.safetensors and model-00002-of-00002.safetensors beside LICENSE,
-      USAGE_POLICY.md and chat_template.jinja. No dataset tag and no training scripts among the files.'
-    accessed: '2026-10-19'
+  - url: https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B
+    shows: 'Hugging Face API record for meta-models/Muse-Glimmer-1.5-30B: `gated: false`, `private: false`,
+      tag license:apache-2.0, twelve safetensors weight files beside LICENSE, USAGE_POLICY.md and chat_template.jinja.
+      No dataset tag and no training scripts among the files.'
+    accessed: '2026-12-23'
     http_status: 200
-    content_sha256: 9e070889ade4e2397516b12a0ca2fa217eaf830361c61b02d8b911d213b6bf9c
-    establishes:
+    content_sha256: 413f3976dd30a033b12a594ecfd456a51280ce7e9232dbe44872935b27c57876
+    establishes: &id001
     - weights
     - data
     - code
     - license
-  - url: https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/main/LICENSE
-    shows: 'LICENSE file: the Apache License text, "Version 2.0, January 2004", through "END OF TERMS AND CONDITIONS"
-      and the standard appendix, with no added terms.'
-    accessed: '2026-10-19'
+  - url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/LICENSE
+    shows: 'LICENSE file: the Apache License text, Version 2.0, January 2004, with no added terms, byte-identical
+      to the one in the Muse Glimmer 1.0 repository.'
+    accessed: '2026-12-23'
     http_status: 200
     content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
     establishes:
     - license
-  - url: https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/main/README.md
-    shows: 'Raw model card: front matter "license: apache-2.0"; "Training Data: Multimodal content sourced from
-      publicly available data, data provided by third parties and information from Meta''s products and services";
-      the "Released Artifacts" table lists weights, two 4-bit builds, the DFlash drafter and the perception encoder,
-      "All artifacts are released under Apache 2.0". No training code is linked.'
-    accessed: '2026-10-19'
+  - url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md
+    shows: 'Raw model card: front matter license: apache-2.0; training data "Multimodal content sourced
+      from publicly available data, data provided by third parties and information from Meta''s products
+      and services"; "All artifacts are released under Apache 2.0", covering the BF16 weights, the INT4
+      and NVFP4 builds, the drafters and the perception encoder. It links an inference engine and no training
+      code.'
+    accessed: '2026-12-23'
     http_status: 200
-    content_sha256: 5894e358c58f4f8425645a5b0b890468ecb3e6b049c2e941648db077c4b7df58
-    establishes:
-    - weights
-    - data
-    - code
-    - license
-  - url: https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/main/USAGE_POLICY.md
-    shows: '"Muse Glimmer Usage Policy": "You should not use, or allow others to use, Muse Glimmer to" violate the
-      law, assist military, weapons or critical-infrastructure uses, or deceive others, and "Muse Glimmer is not
-      intended for individuals under the age of 18". No limit on commercial use.'
-    accessed: '2026-10-19'
+    content_sha256: 3b95f2f4f54dddb7096d71d6218dcf711b7c1f815610d5baa50c3ec329ca42d6
+    establishes: *id001
+  - url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/USAGE_POLICY.md
+    shows: 'Muse Glimmer Usage Policy: "You should not use, or allow others to use, Muse Glimmer to" violate
+      the law or others'' rights, and "Muse Glimmer is not intended for individuals under the age of 18".
+      It sets no limit on commercial use.'
+    accessed: '2026-12-23'
     http_status: 200
-    content_sha256: 98a14dab9fd97de1666dc8589d399efab1e7fc3ba4e6230d037d6637ba9481d3
-  - url: https://huggingface.co/api/models?author=meta-models&limit=50
-    shows: 'The meta-models listing: Muse-Glimmer-30B, Muse-Glimmer-30B-GGUF, Muse-Glimmer-30B-ExecuTorch-PTE and
-      Muse-Glimmer-30B-assistant all carry the tag license:apache-2.0, created 2026-08-09 and 2026-08-10. The two
-      Muse-Spark-Open repositories in the same listing carry license:other.'
-    accessed: '2026-10-19'
-    http_status: 200
-    content_sha256: 5d0239d3dd9d80ac3e4b02c6c2ba078f6a92ee5b575e0615090b949123066188
-    establishes:
-    - license
+    content_sha256: d04f6dc1bba1bdef906c089b0e1b773dbdcc2189165f8ee776ba8f54081056af
 adoption:
   level: 3
   reach: 100K-1M
@@ -91,14 +80,6 @@ adoption:
   note: Adoption is measured as Hugging Face downloads summed across Meta's full-precision, GGUF and ExecuTorch
     builds of Muse Glimmer, most of them for the GGUF build. The speculative-decoding drafter is left out of the
     sum, because it is an auxiliary checkpoint that cannot run the model on its own, not a way to get the model.
-  last_verified: '2026-12-20'
-  derived_from:
-    observation_snapshot_id: fd8dce4e5decf22575b8042569be8d05f9afd8660cc4ef02e19fc71b6b755f86
-    source_run_id: 33d285f3-e590-45a2-b6af-2ec370572bea
-    route_id: huggingface_model.downloads_30d
-    measured_level: 3
-    measurement_as_of: '2026-12-20'
-    raw_value: 332182
   sources:
   - url: https://huggingface.co/api/models/meta-models/Muse-Glimmer-30B
     shows: 234,792 downloads in the trailing 30 days for meta-models/Muse-Glimmer-30B
@@ -122,40 +103,56 @@ adoption:
     http_status: 200
     content_sha256: 4299ccbb78deb94d89ce0d845dbc17fc673637bea2b3f792d6e14a1d803be2c2
 capability:
-  score: 3
+  score: 4
   basis: benchmark
   basis_detail: Artificial Analysis Intelligence Index
-  value: 'Muse Glimmer (High) scores 17 on the Artificial Analysis Intelligence Index against a median of 8 for
-    open-weight models of similar size, ranked #14 of 141 in that group. o3 scores 20 and Mistral Medium 3.5 scores
-    14.'
-  relative_to: o-series
+  value: Muse Glimmer 1.5 (Xhigh) scores 31 on the Artificial Analysis Intelligence Index v5.1, first of
+    the six open-weight models with 4B–40B parameters (median 17). Muse Glimmer 1.0 scores 6 on the same
+    index, Grok 4.7 34 and Claude Haiku 5.5 34.
+  relative_to: grok
   relation: at
   confidence: high
-  note: Muse Glimmer scores well above most open-weight models of its size on the Artificial Analysis index, ahead
-    of Mistral Medium 3.5, a model four times its size, and a little behind o3. That places it level with OpenAI's
-    o-series.
+  note: This score reads Muse Glimmer 1.5, the current release. On the same version of the Artificial Analysis
+    index the earlier release scores 6 and this one 31, so the rise comes from the model and not from a
+    change in the tests. It sits three points behind Grok 4.7, ahead of it on terminal, science and hard-reasoning
+    tasks and behind it on factual recall and business workflows, which places it level with Grok.
   comparison:
-    last_attested: '2026-10-19'
+    last_attested: '2026-12-23'
     sources:
-    - url: https://artificialanalysis.ai/models/o3
-      shows: '"o3 scores 20 on the Artificial Analysis Intelligence Index, placing it below average among comparable
-        models (median: 27)"; Intelligence rank "# 159 / 217". The score the peer records is unchanged; the digest
-        drifts because the page carries live pricing.'
-      accessed: '2026-10-19'
+    - url: https://artificialanalysis.ai/models/grok-4-7
+      shows: '"Grok 4.7 (Xhigh) scores 34 on the Artificial Analysis Intelligence Index"; Intelligence rank
+        "# 58 / 72" among models priced above $1 per 1M tokens (median 47); the index is v5.1.'
+      accessed: '2026-12-23'
       http_status: 200
-      content_sha256: 095d8696a96b137021cd12d51683e7c6b99ce91137c21fabc8d4cbabaf517334
-  last_verified: '2026-10-19'
+      content_sha256: 9b71c4cdca259abc2ddf0e4a1c4a35398e7188541cc034af38aa82597c9ab552
+  last_verified: '2026-12-23'
   sources:
+  - url: https://artificialanalysis.ai/models/muse-glimmer-1-5
+    shows: '"Muse Glimmer 1.5 (Xhigh) scores 31 on the Artificial Analysis Intelligence Index, placing it
+      well above average among other open weights models with 4B–40B parameters (median: 17)"; Intelligence
+      rank "# 1 / 6"; the index is v5.1.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: 6228807f8f382bbc137da85efc710c3722bd89857b4433d93f286ffb7df6876d
   - url: https://artificialanalysis.ai/models/muse-glimmer
-    shows: '"Muse Glimmer (High) scores 17 on the Artificial Analysis Intelligence Index, placing it well above
-      average among other open weight models of similar size (median: 8)"; Intelligence rank "# 14 / 141"; the embedded
-      record gives intelligenceIndex 17.48, license "Apache 2.0" and weights at huggingface.co/meta-models/Muse-Glimmer-30B.'
-    accessed: '2026-10-19'
+    shows: '"Muse Glimmer (High) scores 6 on the Artificial Analysis Intelligence Index, placing it at the
+      lower end among other open weights models with 4B–40B parameters (median: 17)"; the page marks the
+      model deprecated and names Muse Glimmer 1.5 as the newer release.'
+    accessed: '2026-12-23'
     http_status: 200
-    content_sha256: 3a73c86fb23823e25edbee31d7cc1b2d5e1c407f4f8d68bc09624e2add58ded9
-  - url: https://artificialanalysis.ai/models/mistral-medium-3-5
-    shows: '"Mistral Medium 3.5 scores 14 on the Artificial Analysis Intelligence Index, placing it well above average
-      among other open weight models of similar size (median: 8)"; Intelligence rank "# 8 / 67".'
-    accessed: '2026-10-19'
+    content_sha256: c9b3eb273412fd7686e13a49b242c5535237c4ca238fc1225a33b44c6ca90945
+  - url: https://artificialanalysis.ai/leaderboards/models
+    shows: 'Embedded model records on index v5.1, Muse Glimmer 1.5 (Xhigh) against Grok 4.7 (Xhigh): index
+      31.0 and 34.0, Terminal-Bench 4.1 35% and 24%, Terminal-Bench-Science 18% and 11%, HLE-Diamond 25%
+      and 23%, FrontierCode 2.0 26% and 29%, AutomationBench 55% and 69%, AA-Omniscience accuracy 21% and
+      43%. The digest drifts between fetches because the page carries live pricing and throughput figures.'
+    accessed: '2026-12-23'
     http_status: 200
-    content_sha256: 252327bc81e4ab7363128e2237b3505554ea04dd8cebc1d65bf8e355fd4d703c
+    content_sha256: cdcb7f2de744ec69ead2b5ee8e39b1e253397dca78ed702fd0d20a73a69a2d1b
+  - url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md
+    shows: 'Model card results table, Muse Glimmer 1.5 against Muse Glimmer 1.0: Artificial Analysis Intelligence
+      Index v5.0.2 34 against 6, Terminal-Bench 4.1 34.9 against 0.5, FrontierCode-AA 2.0 26.2 against 1.3,
+      OSWorld v2.1 32.1 against 1.9. Qwen4-35B-A3B scores 25 on the same index.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: 3b95f2f4f54dddb7096d71d6218dcf711b7c1f815610d5baa50c3ec329ca42d6

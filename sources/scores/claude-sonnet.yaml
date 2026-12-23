@@ -65,20 +65,52 @@ adoption:
     http_status: 200
     content_sha256: 5503456d02b60fb6526a3d1960edeb60ec15a0f816309caedaf4bb236feae4d5
 capability:
-  score: 4
+  score: 5
   basis: benchmark
-  basis_detail: SWE-bench Verified
-  value: null
+  basis_detail: Artificial Analysis Intelligence Index
+  value: Claude Sonnet 5.6 (Max) scores 59 on the Artificial Analysis Intelligence Index v5.1, against a
+    median of 47 for models priced above $1 per 1M tokens. GPT-6.3 Astra scores 61, Claude Fable 5.2 62
+    and Claude Opus 5.6 65, each at its highest effort setting.
   confidence: medium
-  note: Anthropic reports that Sonnet 5.5 scores 70.6% on Terminal-Bench 4.0 and, at maximum effort, performs
-    comparably to Opus 5.5 on several evaluations. Anthropic also states that Opus 5.5 remains clearly stronger
-    at complex, open-ended work, which keeps Sonnet a step below Opus.
-  last_verified: '2026-09-29'
+  note: This score reads Claude Sonnet 5.6, the current release, at its highest effort setting, the same
+    setting used for the models it is compared with. It scores two points behind GPT-6.3 Astra on the Artificial
+    Analysis index, and in Anthropic's own table leads it on coding and business workflows and trails it
+    on science tasks, which places it level with GPT-6. Requests its safeguards block go to the weaker Sonnet
+    5.5, so that does not raise the score.
+  comparison:
+    last_attested: '2026-12-23'
+    sources:
+    - url: https://artificialanalysis.ai/models/gpt-6-3-astra
+      shows: '"GPT-6.3 Astra (Max) scores 61 on the Artificial Analysis Intelligence Index, placing it well
+        above average among other models with a blended price above $1 per 1M tokens (median: 47)"; Intelligence
+        rank "# 4 / 72"; the index is v5.1.'
+      accessed: '2026-12-23'
+      http_status: 200
+      content_sha256: 911f2aeef34a724d4f467a5fc28f08169a5bc76cf1c6db7ae4ffa4922df53081
+  last_verified: '2026-12-23'
+  relative_to: gpt-6
+  relation: at
   sources:
-  - url: https://www.anthropic.com/claude-sonnet-5-5
-    shows: 'Sonnet 5.5 (September 28, 2026): "Sonnet 5.5 scores 70.6% on Terminal-Bench 4.0"; "Opus 5.5
-      remains clearly stronger at complex, open-ended work requiring sustained judgment". No SWE-bench Verified
-      figure appears.'
-    accessed: '2026-09-29'
+  - url: https://artificialanalysis.ai/models/claude-sonnet-5-6
+    shows: '"Claude Sonnet 5.6 (Max, Default Fallback) scores 59 on the Artificial Analysis Intelligence
+      Index, placing it well above average among other models with a blended price above $1 per 1M tokens
+      (median: 47)"; the index is v5.1.'
+    accessed: '2026-12-23'
     http_status: 200
-    content_sha256: 5503456d02b60fb6526a3d1960edeb60ec15a0f816309caedaf4bb236feae4d5
+    content_sha256: d1508bffaf03b722456bd0bcddd732a7223d0da7450a00902c5079f97f1608d6
+  - url: https://artificialanalysis.ai/leaderboards/models
+    shows: 'Embedded model records on index v5.1, highest setting of each: Claude Opus 5.6 64.8, Claude
+      Fable 5.2 61.6, GPT-6.3 Astra 61.5, Claude Sonnet 5.6 59.1, Gemini 4 Neon 59.1. Claude Sonnet 5.6
+      by effort: Low 45.9, Medium 49.1, High 54.2, Xhigh 57.4, Max 59.1. The digest drifts between fetches
+      because the page carries live pricing and throughput figures.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: cdcb7f2de744ec69ead2b5ee8e39b1e253397dca78ed702fd0d20a73a69a2d1b
+  - url: https://www.anthropic.com/claude-sonnet-5-6
+    shows: 'Anthropic''s launch table, Claude Sonnet 5.6 against GPT-6.3 Astra: AA Intelligence Index v5.1
+      59 and 61, Terminal-Bench 4.1 67.9% and 67.3%, FrontierCode 2.0 Main 52.1% and 44.1%, Terminal-Bench-Science
+      0.1 74.9% and 78.9%, AutomationBench 1.5 50.0% and 45.0%. On the fallback: "Requests blocked on Sonnet
+      5.6 will be redirected to Sonnet 5.5". Vendor-reported.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: 3cabfd7a84c4915104a8e958a4435b74367b71ef592a96602774e22f44011d2a
