@@ -173381,21 +173381,21 @@
             "value": "a catalogue spanning more than 1,500 applications, with per-end-user OAuth, API keys and tokens stored and refreshed by the platform, and a hosted MCP endpoint per session",
             "confidence": "medium",
             "note": "Composio supports many different systems, manages every credential itself rather than leaving that to the caller, and hosts execution end to end. A connector that does either for a single service does less.",
-            "last_verified": "2026-12-15",
+            "last_verified": "2026-12-22",
             "sources": [
               {
                 "url": "https://docs.composio.dev/docs",
                 "shows": "The platform overview: \"tool search over 1,500+ apps, surfaced just in time with the right scope\", \"Composio stores and refreshes each user's credentials\" and \"Expose a Composio session through a hosted MCP endpoint\", with per-user connections illustrated across Slack, Gmail and Linear.",
-                "accessed": "2026-12-15",
+                "accessed": "2026-12-22",
                 "http_status": 200,
-                "content_sha256": "e518439d293728410fc20ecb1e7699182893eb640a390371a97129df62bc6ede"
+                "content_sha256": "7fd35698251cc82f9ec8e1008684b11ea1075090ca3b3db66f5f2e1aaaca0300"
               },
               {
                 "url": "https://docs.composio.dev/docs/authentication",
                 "shows": "The authentication page: \"OAuth2, Bearer token, API key, or Basic Auth\" and \"their credentials (OAuth tokens or API keys) linked to your userID\".",
-                "accessed": "2026-12-15",
+                "accessed": "2026-12-22",
                 "http_status": 200,
-                "content_sha256": "ca8e675321f7e43c23b10ce273f6034600770b608d8bc60feb1b01301323c545"
+                "content_sha256": "030e009e4210ba22d30c6caf6d1da5819a4ee15e8fb3d2e509e6b731797dba50"
               }
             ]
           },
@@ -173407,7 +173407,7 @@
           "freshness": {
             "date": "2026-11-21",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-22"
           }
         },
         {
@@ -173625,12 +173625,12 @@
             "components": "license:Apache-2.0(OSI; the servers and the Strata aggregator);source:public(the MCP servers and Strata, not the platform around them);self-host:yes(docker pull the servers, pipx install strata-mcp);service:primary(the hosted platform is where the credential brokering runs);core-gated:gated(the OAuth brokering the product is sold on is hosted-only; the open-source path documents no authentication step)",
             "confidence": "high",
             "note": "Klavis publishes real software under Apache-2.0 - the MCP servers and the Strata aggregator - but withholds the part it is sold on: OAuth performed for the end user, with the resulting grant held by the hosted platform. Local Strata documents no authentication step at all, so that gap between what ships and what the product does makes this open core rather than open source.",
-            "last_verified": "2026-09-17",
+            "last_verified": "2026-12-22",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/Klavis-AI/klavis/main/LICENSE",
                 "shows": "The LICENSE body: the verbatim Apache License 2.0 text.",
-                "accessed": "2026-09-17",
+                "accessed": "2026-12-22",
                 "http_status": 200,
                 "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
                 "establishes": [
@@ -173639,12 +173639,42 @@
               },
               {
                 "url": "https://api.github.com/repos/Klavis-AI/klavis",
-                "shows": "Repository metadata: spdx_id Apache-2.0, 5,804 stars, not archived, not a fork, last pushed 2026-06-01, description \"Klavis AI: MCP integration platforms that let AI agents use tools reliably at any scale\".",
-                "accessed": "2026-09-17",
+                "shows": "Repository metadata: spdx_id Apache-2.0, archived true, not a fork, description \"[DEPRECATED] Legacy Klavis AI MCP integrations. See klavis.ai for RL environments and training data.\"",
+                "accessed": "2026-12-22",
                 "http_status": 200,
-                "content_sha256": "99c0856916a0ad7ea623d86833370f0e6fa9872226745aac10d1fcc2b1ef6175",
+                "content_sha256": "f396dcdeabb0cb598de93f5bbc7e3c1fde76f0cce1c3e70002b8afe74b079b19",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://www.klavis.ai/docs/concepts/strata.md",
+                "shows": "The Strata documentation offers three ways to use it: the website, the API, or the open source in the Klavis-AI/klavis repository \"on your own data!\". The vendor still presents the archived code as one way to run the current product.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "8faca61c6f2b343ae4d91a7fdb2ed4ca4a7dfe66576c0846c8bb3ff7ab1fdb77",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Klavis-AI/klavis/main/README.md",
+                "shows": "The README: \"This repository is deprecated and is no longer under active development\", and the notice \"does not announce a shutdown of the hosted MCP service. Existing customers can continue to access the MCP Platform through the Product menu\". It still gives the self-host commands, `docker pull ghcr.io/klavis-ai/github-mcp-server:latest` and `pipx install strata-mcp`.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "f858797d63982ebaa30e0afddd6b18d7db7a2429e8a2d498d291b2a746195d4a",
                 "establishes": [
                   "source",
+                  "self-host"
+                ]
+              },
+              {
+                "url": "https://www.klavis.ai/docs/quickstart.md",
+                "shows": "The quickstart: the hosted API returns \"oauthUrls: Authorization links for services that require OAuth authentication\", while the Open Source tab installs `strata-mcp` and runs `strata add` and `strata` with no authorization step.",
+                "accessed": "2026-12-22",
+                "http_status": 200,
+                "content_sha256": "41afeff291ae0087ff9c4a1524a1347fb8a593d1b8404f5fac19544b7a0b280c",
+                "establishes": [
                   "core-gated"
                 ]
               }
@@ -173727,22 +173757,22 @@
             "confidence": "medium",
             "relative_to": "composio",
             "relation": "at",
-            "note": "Klavis performs OAuth for the end user and holds the resulting grant itself, with the create-server call returning authorization links for the user to complete, level with Composio, the other platform built the same way. Strata run locally has no OAuth step, so this reflects the hosted platform as sold rather than the self-hostable aggregator alone.",
-            "last_verified": "2026-09-17",
+            "note": "Klavis performs OAuth for the end user and holds the resulting grant itself, with the create-server call returning authorization links for the user to complete, level with Composio, the other platform built the same way. Strata run locally has no OAuth step, so this reflects the hosted platform as documented rather than the self-hostable aggregator alone.",
+            "last_verified": "2026-12-22",
             "sources": [
               {
                 "url": "https://www.klavis.ai/docs/quickstart.md",
                 "shows": "The hosted quickstart: the create-server response carries \"oauthUrls: Authorization links for services that require OAuth authentication\" and \"apiKeyUrls\", and the worked code opens them - `webbrowser.open(oauth_url)` then \"Press Enter after completing {server_name} OAuth authorization\". It warns \"DO NOT share your access token or direct URL publicly as they provide access to your connected accounts and data\". The Open Source tab covers local Strata - `strata add`, stdio mode - with no OAuth step.",
-                "accessed": "2026-09-17",
+                "accessed": "2026-12-22",
                 "http_status": 200,
-                "content_sha256": "c642566be6894fc9f1f845b6055e6e4ceb111ad5fcdacbcb28df35a222ba2c26"
+                "content_sha256": "41afeff291ae0087ff9c4a1524a1347fb8a593d1b8404f5fac19544b7a0b280c"
               },
               {
                 "url": "https://raw.githubusercontent.com/Klavis-AI/klavis/main/README.md",
-                "shows": "The README: \"MCP Integrations - 100+ prebuilt integrations out-of-the-box, with OAuth support\", with a cloud-hosted option at klavis.ai and self-hosting via `ghcr.io/klavis-ai/github-mcp-server` and `pipx install strata-mcp`.",
-                "accessed": "2026-09-17",
+                "shows": "The README: \"100+ prebuilt integrations out-of-the-box, with OAuth support\", and the notice that the repository's deprecation \"does not announce a shutdown of the hosted MCP service. Existing customers can continue to access the MCP Platform through the Product menu\".",
+                "accessed": "2026-12-22",
                 "http_status": 200,
-                "content_sha256": "32deea8cf68374690944b289a2144f20dbf9063f45b4887a982e107f52ac1609"
+                "content_sha256": "f858797d63982ebaa30e0afddd6b18d7db7a2429e8a2d498d291b2a746195d4a"
               }
             ]
           },
@@ -173753,9 +173783,10 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-17",
-            "basis": "verified"
+            "basis": "verified",
+            "latest_axis_confirmation": "2026-12-22"
           },
-          "version_note": "The repository was last pushed 2026-06-01 while the hosted product and its documentation are current, so repository activity understates this one."
+          "version_note": "Klavis has archived its open repository as deprecated and now sells training environments and data. Its README says this is not a shutdown of the hosted MCP platform and that existing customers keep access, so the entry is read as an active hosted product."
         },
         {
           "slug": "aci-dev",
@@ -264657,7 +264688,7 @@
   },
   "n_total": 1387,
   "n_active": 1385,
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "version": "0.6.0",
   "released": "2026-11-12",
   "contract": 2,
