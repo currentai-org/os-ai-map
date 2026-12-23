@@ -13,22 +13,22 @@ openness:
     - name: Proprietary
       detail: API and Google apps only
   confidence: high
-  note: Google offers Gemini 4 only as a hosted service, with no downloadable weights, published training
-    data or training code. The Gemini API terms bar extracting or replicating the underlying models, including
-    their weights, and Google lists Gemma separately as its open models.
+  note: Google offers Gemini 4 only as a hosted service, with no downloadable weights or training code.
+    Its model cards describe the kinds of post-training data used but name no dataset and release none.
+    The Gemini API terms bar extracting or replicating the underlying models, including their weights, and
+    Google lists Gemma separately as its open models.
   raw: weights:closed;data:closed;code:closed;license:Proprietary(API and Google apps only)
   last_verified: '2026-12-23'
   sources:
   - url: https://deepmind.google/models/gemini/
-    shows: DeepMind's Gemini page presents Gemini Helium, Neon, Hydrogen and Carbon, with links to try
-      them in Gemini, Google AI Studio and Google Antigravity, and files Gemma separately under "Open
-      models". No weight download is offered for Gemini.
+    shows: DeepMind's Gemini page presents Gemini Helium, Neon, Hydrogen and Carbon, with links to try them
+      in Gemini, Google AI Studio and Google Antigravity, and files Gemma separately under "Open models".
+      No weight download is offered for Gemini.
     accessed: '2026-12-23'
     http_status: 200
     content_sha256: 2628b5d10da15d750e241c608c836b44ef81de7ebd2ecf32bc034a5dd9554abe
     establishes:
     - weights
-    - data
     - code
     - license
   - url: https://ai.google.dev/gemini-api/terms
@@ -50,6 +50,26 @@ openness:
     establishes:
     - weights
     - code
+  - url: https://deepmind.google/models/model-cards/gemini-4-argon/
+    shows: 'Model card for Gemini 4 Argon, which the Carbon card names as its base: "The post-training dataset
+      included different types of instruction tuning data, reinforcement learning data, and human-preference
+      data", drawn in part from "licensed data accessed via commercial agreements" and user data. It names
+      no dataset and links no release of the training data.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: 3caa0fe0615b919e307e9048b20b8e01ef865b6ca97240d442bee37a26aa527f
+    establishes:
+    - data
+  - url: https://deepmind.google/models/model-cards/gemini-4-neon/
+    shows: 'Model card for Gemini 4 Neon: "Gemini 4 Neon is adapted from Gemini 4 Carbon", with the training
+      dataset referred to the Carbon card. Its distribution section says "Our models are available to downstream
+      providers via an application program interface (API) and subject to relevant terms of use".'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: ab6072c3bc49ed23e51a743bf8c7f2da34fb286743eab0f691e4db7b0c73419f
+    establishes:
+    - weights
+    - data
 adoption:
   level: 5
   reach: null
