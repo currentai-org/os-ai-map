@@ -630,9 +630,12 @@ def test_load_inputs_reads_the_declaration_off_the_registry():
     # SkyRL declares its two pre-merge package names and the environment library its extras pull in.
     assert inputs.non_primary_artifacts["skyrl"] == {
         ("pypi", "skyrl-tx"), ("pypi", "skyrl-train"), ("pypi", "skyrl-gym")}
-    # Muse Glimmer declares its speculative-decoding drafter, an auxiliary checkpoint, not a distribution.
+    # Muse Glimmer declares its speculative-decoding drafters, auxiliary checkpoints, not distributions.
     assert inputs.non_primary_artifacts["muse-glimmer"] == {
-        ("huggingface_model", "meta-models/Muse-Glimmer-30B-assistant")}
+        ("huggingface_model", "meta-models/Muse-Glimmer-30B-assistant"),
+        ("huggingface_model", "meta-models/Muse-Glimmer-1.5-30B-assistant"),
+        ("huggingface_model", "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant"),
+        ("huggingface_model", "meta-models/Muse-Glimmer-1.5-30B-INT4-assistant")}
     # R-2026-10-20-a: muse-spark bands on reported traction. Its Hub weights are one SKU of a line
     # whose primary channel, the hosted model in Meta's apps and API, publishes no count.
     assert inputs.non_primary_artifacts["muse-spark"] == {

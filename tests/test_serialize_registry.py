@@ -394,9 +394,13 @@ RETIRED_NAMES = {("pi-coding-agent", "npm", "@mariozechner/coding-agent"),
 # training extras depend on, so counting it would count those installs twice.
 MERGED_PACKAGES = {("skyrl", "pypi", "skyrl-tx"), ("skyrl", "pypi", "skyrl-train"),
                    ("skyrl", "pypi", "skyrl-gym")}
-# Muse Glimmer's promotion: its speculative-decoding drafter is an auxiliary checkpoint that cannot
-# provide the model's capability on its own, so it is not a distribution of the product.
-DRAFTER_REPOS = {("muse-glimmer", "huggingface_model", "meta-models/Muse-Glimmer-30B-assistant")}
+# Muse Glimmer's promotion: a speculative-decoding drafter is an auxiliary checkpoint that cannot
+# provide the model's capability on its own, so it is not a distribution of the product. Muse Glimmer
+# 1.5 ships three, one for each weight format.
+DRAFTER_REPOS = {("muse-glimmer", "huggingface_model", "meta-models/Muse-Glimmer-30B-assistant"),
+                 ("muse-glimmer", "huggingface_model", "meta-models/Muse-Glimmer-1.5-30B-assistant"),
+                 ("muse-glimmer", "huggingface_model", "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant"),
+                 ("muse-glimmer", "huggingface_model", "meta-models/Muse-Glimmer-1.5-30B-INT4-assistant")}
 # R-2026-10-20-a: muse-spark bands on reported traction. Muse Spark Open's Hub weights are one SKU of
 # a line whose primary channel, the hosted model in Meta's apps and API, publishes no count.
 OPEN_SKU_REPOS = {("muse-spark", "huggingface_model", "meta-models/Muse-Spark-Open-816B-A42B"),
