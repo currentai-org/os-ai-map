@@ -105,25 +105,55 @@ adoption:
     http_status: 200
     content_sha256: 6d6f8c232f68238fe065bd4f1feb7c9ea73fe1d5970402aaa6edc4f3d89ae300
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
-  value: 'of the Model Context Protocol, version not stated by the product: both roles - "Servers ... Clients
-    ..." - the full primitive set (tools, resources, prompts) and managed transport negotiation across the
-    standard transports'
-  confidence: medium
-  note: FastMCP implements both MCP roles and the full primitive set of tools, resources and prompts, managing
-    transport negotiation for the caller - matching mcp-python-sdk, into which its 1.0 version was folded.
-    What is missing is confirmation of the optional features - sampling, roots and elicitation - and a stated
-    spec version, neither of which the documentation confirms.
-  last_verified: '2026-09-17'
+  value: 'of the Model Context Protocol at version 2026-07-28: both roles, the full primitive set (tools,
+    resources, prompts), stdio, Streamable HTTP and SSE, and the optional features - elicitation, sampling
+    and roots'
+  confidence: high
+  note: FastMCP implements both MCP roles, the full primitive set, three transports and all three optional
+    features, matching mcp-python-sdk, into which its 1.0 version was folded. Its documentation now names
+    the current 2026-07-28 specification. FastMCP 4 removed the older call that pushed a sampling request
+    to the client; a tool returns the request instead, and the client library answers it.
+  last_verified: '2026-12-22'
   sources:
-  - url: https://gofastmcp.com/getting-started/welcome
-    shows: 'The documentation''s three pillars: "Servers - Expose Python functions, data, and instructions
-      as MCP tools, resources, and prompts", "Clients - Connect to any MCP server", and Apps. The overview
-      states that "transport negotiation, authentication, and protocol lifecycle are managed for you", and
-      the Clients section documents a Transports reference.'
-    accessed: '2026-09-17'
+  - url: https://raw.githubusercontent.com/PrefectHQ/fastmcp/main/README.md
+    shows: The README says Servers "wrap your Python functions into MCP-compliant tools, resources, and
+      prompts" and Clients "connect to any server with full protocol support".
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: bb0cdb563e5ef5703f5607e576f2c62632ccde5c89223e4004560718bd9f5f78
+    content_sha256: 7000ae92e7a7520dcc9dc0a7232bb61056100bdf61fcdeea0c008008c632d942
+  - url: https://raw.githubusercontent.com/PrefectHQ/fastmcp/main/docs/clients/client.mdx
+    shows: The client page describes a modern era, "protocol version 2026-07-28 and later", beside the older
+      one, and says "A FastMCP server serves both eras".
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 98d24de5d84e576e2c1662588c35d17c8e2cb58e6d2dc4d6000480e2c41b1ebb
+  - url: https://raw.githubusercontent.com/PrefectHQ/fastmcp/main/docs/servers/elicitation.mdx
+    shows: 'The elicitation page: "A ListRootsRequest or a CreateMessageRequest sits in input_requests exactly
+      as an ElicitRequest does", and "One map can mix all three".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: f98b584f72803f42d1f3a48f902532abbbca5fa476bafcfa5ee9e5741accbae0
+  - url: https://raw.githubusercontent.com/PrefectHQ/fastmcp/main/docs/deployment/running-server.mdx
+    shows: 'The deployment page: "STDIO (Standard Input/Output) is the default transport for FastMCP servers",
+      with "HTTP Transport (Streamable)" and an SSE transport "still supported for backward compatibility".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 9f2bd6fe0e70f27511a1a3e218dc00b4e52a33ffca8c76d49dda89ac9651defa
+  - url: https://raw.githubusercontent.com/PrefectHQ/fastmcp/main/docs/clients/elicitation.mdx
+    shows: 'The client page on protocol version 2026-07-28 and later: the client "fulfils each round''s
+      requests using the callbacks you already configured (your `elicitation_handler`, `sampling_handler`,
+      and roots) and repeats until the call reaches a terminal result".'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: 9088749dae937679a863054c2900f92c05798c1f5c7304c9c3b6d8549ec62bbe
+  - url: https://raw.githubusercontent.com/PrefectHQ/fastmcp/main/docs/clients/roots.mdx
+    shows: 'The client roots page: "a modern (`2026-07-28`) server has no such channel, so it returns a
+      roots request and `fastmcp.Client` fulfils it from the same registration and re-issues the call with
+      the answer attached".'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: 26c14b5a2eff094c17905b7168a08b59a137965228c30a1de5c408427ee79767
   relative_to: mcp-python-sdk
   relation: at

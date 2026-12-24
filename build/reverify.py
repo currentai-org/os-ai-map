@@ -79,7 +79,14 @@ from build.check_freshness import held_axes, parse_date
 from build.check_rubric import license_part, license_segments
 from build.check_verification import PLACEHOLDER_SHOWS
 from build.fetch_source import fetch as _fetch
-from build.source_claims import GITHUB_RECORD_DIMENSION, github_record_facts, github_record_positions, github_repo
+from build.source_claims import (
+    GITHUB_RECORD_DIMENSION,
+    GITHUB_STATES,
+    github_record_facts,
+    github_record_positions,
+    github_repo,
+    github_stated_facts,
+)
 from build.source_claims import GITHUB_REPO_RE as _GITHUB_REPO_RE
 from build.source_claims import HUB_CLAIMS as _HUB_CLAIMS
 from build.source_claims import canonical_license, openness_claims, source_dimensions
@@ -226,9 +233,10 @@ class ProductResult:
     # records too: a `source` claim confirmed by the record's own state, beside another source
     # for `source` (`_github_record_verdict`).
     reconfirmed_by_record: list[tuple[str, str]] = field(default_factory=list)
-    # A Hub or GitHub record that read cleanly and showed the claim's condition failing, as
-    # (axis, url, dimension, what it showed). Every entry is also in `drifted`, which is what
-    # holds the axis back and sends the source to the agent leg; this list only says why.
+    # A Hub or GitHub record that read cleanly and showed the claim's condition failing, or a
+    # GitHub record that contradicts its own `shows`, as (axis, url, dimension, what it showed).
+    # Every entry is also in `drifted`, which is what holds the axis back and sends the source to
+    # the agent leg; this list only says why.
     disagreed: list[tuple[str, str, str, str]] = field(default_factory=list)
     transient: list[tuple[str, str]] = field(default_factory=list)
     skipped: list[tuple[str, str]] = field(default_factory=list)
@@ -392,6 +400,9 @@ def _shows_confirms(src: dict, fetched: dict) -> bool:
     whole of it tests the curator's prose rather than the evidence. Measured 2026-09-12
     over the 25 oldest products through `build.fetch_source`: 72 sources drifted, none
     skipped, none carrying a placeholder `shows`, and the whole-sentence path confirmed 4.
+
+    A GitHub repository record whose quoted description survives beside a stale star count never
+    reaches this: `reverify_product` holds it back first (`_github_record_contradiction`).
     """
     shows = src.get("shows")
     if not shows or _is_placeholder_shows(shows):
@@ -738,7 +749,7 @@ def _hub_access_verdict(dim: str, url: str, fetched: dict, key: str, value: obje
 
 #: The record's state fields, each of which must be present as a boolean. A record that omits
 #: one is incomplete, and an omitted field is not a "no".
-_GITHUB_RECORD_FLAGS = ("private", "archived", "fork", "disabled")
+_GITHUB_RECORD_FLAGS = GITHUB_STATES
 
 
 def _github_fact_holds(payload: dict, field: str, value: object) -> bool:
@@ -832,6 +843,69 @@ def _github_record_verdict(url: str, fetched: dict, shows: str = "") -> tuple[st
     if not all(_github_fact_holds(payload, name, value) for name, value in facts):
         return ABSTAINS, ""
     return CONFIRMS, ""
+
+
+def _github_fact_contradicted(payload: dict, field: str, value: object) -> bool:
+    """The record carries `field` with a value other than the one a `shows` stated. A field it omits
+    contradicts nothing. A license compares by its id, key or name through the alias table, as the
+    license check compares it. A stated `spdx_id` is a value of that one field and compares only with
+    it, and a quoted description may be an extract of the record's."""
+    if field == "spdx_id":
+        if "license" not in payload:
+            return False
+        license_record = payload["license"] or {}
+        if not isinstance(license_record, dict) or (license_record and "spdx_id" not in license_record):
+            return False
+        return str(license_record.get("spdx_id") or "null").lower() != str(value).lower()
+    if field not in payload:
+        return False
+    have = payload[field]
+    if field == "license":
+        if not isinstance(have, dict):
+            return str(value).lower() not in ("null", "none")
+        return canonical_license(str(value), hub=False) not in {
+            canonical_license(str(have[k]), hub=False) for k in ("spdx_id", "key", "name") if have.get(k)}
+    if field == "description":
+        stated = _normalize_text(html.unescape(str(value))).rstrip(" .,;")  # a comma or period inside the quotes
+        return stated not in _normalize_text(html.unescape(str(have or "")))
+    return not _github_fact_holds(payload, field, value)
+
+
+def _github_record_contradiction(url: str, fetched: dict, shows: str, unchanged: bool = False) -> str:
+    """What the bare GitHub record at `url` shows against its `shows`, or "" when nothing.
+
+    Either the record contradicts a fact the `shows` states (`github_stated_facts`), or it shows the
+    repository private, disabled, archived, a fork or not publicly visible and the `shows` does not
+    record that. A re-dated source keeps its `shows`, so whichever claim the record is cited for, and
+    however that claim would be confirmed, the stale statement would be re-dated with it.
+
+    On an `unchanged` body a stated license is left alone: a person may have ruled on a license the
+    record reports differently, and only build/check_contradictions.py sees those rulings. A stated
+    `spdx_id` is checked there too: it quotes the record, and no ruling makes a wrong quote true."""
+    if github_repo(url) is None:
+        return ""
+    try:
+        payload = json.loads(_read_raw_body(fetched) or "")
+    except json.JSONDecodeError:
+        return ""
+    if not isinstance(payload, dict):
+        return ""
+    facts = github_stated_facts(shows)
+    against = []
+    for name, value in facts:
+        if (unchanged and name == "license") or not _github_fact_contradicted(payload, name, value):
+            continue
+        have = payload["license" if name == "spdx_id" else name]
+        shown = have.get("spdx_id") if name in ("license", "spdx_id") and isinstance(have, dict) else have
+        against.append(f"{name} {str(shown).lower() if isinstance(shown, bool) else shown}, "
+                       f"not {str(value).lower() if isinstance(value, bool) else value}")
+    against += [f"{state} true, which the shows does not record" for state in _GITHUB_RECORD_FLAGS
+                if payload.get(state) is True and not any(name == state for name, _ in facts)]
+    visibility = str(payload.get("visibility") or "public").strip().lower()
+    if visibility != "public" and not any(name == "visibility" for name, _ in facts) \
+            and not (visibility == "private" and ("private", True) in facts):
+        against.append(f"visibility {visibility}, which the shows does not record")
+    return "; ".join(against)
 
 
 def _status_ok(fetched: dict) -> bool:
@@ -929,6 +1003,13 @@ def reverify_product(root: Path, slug: str, today: date, axes: tuple[str, ...] =
                     verdict, found = _spdx_verdict(url, got, recorded_license)
                 else:
                     verdict, found = ABSTAINS, ""
+                # A repository record that contradicts its own `shows` confirms nothing, whichever
+                # claim it is read for and whatever would confirm it: a matching license id proves
+                # the license, not the star count stated beside it.
+                if verdict not in (DISAGREES, REFUTES):
+                    against = _github_record_contradiction(url, got, src.get("shows") or "", unchanged)
+                    if against:
+                        verdict, found = DISAGREES, against
                 # A byte-identical body is not a pass on a Hub or GitHub record whose fields
                 # contradict the claim: the contradiction was already there when the source was
                 # recorded, and re-dating it would re-affirm it. The check runs on the unchanged

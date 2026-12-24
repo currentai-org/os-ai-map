@@ -1,0 +1,155 @@
+product: gemini-4
+openness:
+  score: 1
+  class: closed
+  components:
+    weights:
+      value: closed
+    data:
+      value: closed
+    code:
+      value: closed
+    license:
+    - name: Proprietary
+      detail: API and Google apps only
+  confidence: high
+  note: Google offers Gemini 4 only as a hosted service, with no downloadable weights or training code.
+    Its model cards describe the kinds of post-training data used but name no dataset and release none.
+    The Gemini API terms bar extracting or replicating the underlying models, including their weights, and
+    Google lists Gemma separately as its open models.
+  raw: weights:closed;data:closed;code:closed;license:Proprietary(API and Google apps only)
+  last_verified: '2026-12-23'
+  sources:
+  - url: https://deepmind.google/models/gemini/
+    shows: DeepMind's Gemini page presents Gemini Helium, Neon, Hydrogen and Carbon, with links to try them
+      in Gemini, Google AI Studio and Google Antigravity, and files Gemma separately under "Open models".
+      No weight download is offered for Gemini.
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: 2628b5d10da15d750e241c608c836b44ef81de7ebd2ecf32bc034a5dd9554abe
+    establishes:
+    - weights
+    - code
+    - license
+  - url: https://ai.google.dev/gemini-api/terms
+    shows: 'Gemini API Additional Terms: "You also may not attempt to reverse engineer, extract or replicate
+      any component of the Services, including the underlying data or models (e.g., parameter weights)".'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: a6b1f08b6b865b38e59646635364b1b1e509181f98d55ba2997066a4998543aa
+    establishes:
+    - weights
+    - license
+  - url: https://aistudio.google.com/docs/models
+    shows: 'Gemini API models page, heading "Gemini 4": Gemini Carbon, Neon and Helium are listed by hosted
+      model code. Gemini 3.8 Flash sits under "Gemini 3" as "Our previous-generation Flash model". Searched
+      the body for weights, open source and downloads of the models: none.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: 783de1bf95681e67aaa9e6ac7740b111328e3dc7d014225c28ba7df6ba85a8ea
+    establishes:
+    - weights
+    - code
+  - url: https://deepmind.google/models/model-cards/gemini-4-argon/
+    shows: 'Model card for Gemini 4 Argon, which the Carbon card names as its base: "The post-training dataset
+      included different types of instruction tuning data, reinforcement learning data, and human-preference
+      data", drawn in part from "licensed data accessed via commercial agreements" and user data. It names
+      no dataset and links no release of the training data.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: 3caa0fe0615b919e307e9048b20b8e01ef865b6ca97240d442bee37a26aa527f
+    establishes:
+    - data
+  - url: https://deepmind.google/models/model-cards/gemini-4-neon/
+    shows: 'Model card for Gemini 4 Neon: "Gemini 4 Neon is adapted from Gemini 4 Carbon", with the training
+      dataset referred to the Carbon card. Its distribution section says "Our models are available to downstream
+      providers via an application program interface (API) and subject to relevant terms of use".'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: ab6072c3bc49ed23e51a743bf8c7f2da34fb286743eab0f691e4db7b0c73419f
+    establishes:
+    - weights
+    - data
+adoption:
+  level: 5
+  reach: null
+  signal_type: reported_traction
+  banded_quantity: the Gemini app's users offered a Gemini 4 model free of charge, which Google puts at
+    hundreds of millions, not a count of Gemini 4's active users
+  confidence: medium
+  note: Gemini 4 models run in the Gemini app. Google made its Tasks feature, running on Hydrogen, free
+    to hundreds of millions of people in six countries, and then released Helium to all users of the app.
+    The level reads that reach. Google has published no count of people using Gemini 4 itself.
+  last_verified: '2026-12-23'
+  sources:
+  - url: https://gemini.google/release-notes/
+    shows: 'Gemini app release notes, 2026.11.17: "Tasks in Gemini is rolling out free of charge for hundreds
+      of millions of users in the US, India, Canada, Australia, Japan, and Korea, running on our new Hydrogen
+      4 model". No count of Gemini 4 users is given.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: d3acd0baf349b22db6802f4414a9d94a6ad080a7589fbd7a7b0285a899d1cd2c
+  - url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+    shows: 'Google''s Helium launch post, December 18, 2026: "Starting today, Helium is rolling out globally
+      across our developer, enterprise, and consumer surfaces" and "Try Helium in the Gemini app for all
+      users". No user figure is given.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: bc923858ce6200d557732746acc046b2ee3fd4157d261cbb5e17e7f08ca40f6f
+capability:
+  score: 5
+  basis: benchmark
+  basis_detail: Artificial Analysis Intelligence Index
+  value: 'Gemini 4 Neon (Xhigh) scores 59 on the Artificial Analysis Intelligence Index v5.1, ranked #7
+    of the 72 configurations priced above $1 per 1M tokens (median 47). Gemini 4 Carbon (High) scores
+    55, Gemini Helium (Xhigh) 55 and Gemini 4 Hydrogen (Xhigh) 50. GPT-6.3 Astra scores 61 and Claude
+    Opus 5.6 leads at 65.'
+  relative_to: gpt-6
+  relation: at
+  confidence: high
+  note: This score reads Gemini Neon, the highest-scoring generally available Gemini 4 model on the Artificial
+    Analysis index, although Google calls Carbon its strongest reasoning model. Neon sits in the leading
+    group, two points behind GPT-6.3 Astra. It leads Astra on business workflows, matches it on terminal
+    tasks and trails it on science, which places it level with GPT-6.
+  comparison:
+    last_attested: '2026-12-23'
+    sources:
+    - url: https://artificialanalysis.ai/models/gpt-6-3-astra
+      shows: '"GPT-6.3 Astra (Max) scores 61 on the Artificial Analysis Intelligence Index, placing it
+        well above average among other models with a blended price above $1 per 1M tokens (median: 47)";
+        Intelligence rank "# 4 / 72"; the index is v5.1.'
+      accessed: '2026-12-23'
+      http_status: 200
+      content_sha256: 911f2aeef34a724d4f467a5fc28f08169a5bc76cf1c6db7ae4ffa4922df53081
+  last_verified: '2026-12-23'
+  sources:
+  - url: https://artificialanalysis.ai/models/gemini-4-neon
+    shows: '"Gemini 4 Neon (Xhigh) scores 59 on the Artificial Analysis Intelligence Index, placing it
+      well above average among other models with a blended price above $1 per 1M tokens (median: 47)";
+      Intelligence rank "# 7 / 72"; the index is v5.1.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: bce82d14b310aa07f896bf531df853cadf23ddd94201608f805524c8da7edc3b
+  - url: https://artificialanalysis.ai/models/gemini-4-carbon
+    shows: '"Gemini 4 Carbon (High) scores 55 on the Artificial Analysis Intelligence Index, placing it
+      well above average among other models with a blended price above $1 per 1M tokens (median: 47)";
+      Intelligence rank "# 17 / 72".'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: d36395ae0f6ac4fd0a890d976c0f41380a0f40d45f5de699fdcd72e4ac80a628
+  - url: https://artificialanalysis.ai/leaderboards/models
+    shows: 'Embedded model records on index v5.1, highest setting of each: Claude Opus 5.6 64.8, Claude
+      Fable 5.2 61.6, GPT-6.3 Astra 61.5, Gemini 4 Neon 59.1, Gemini 4 Carbon 55.1, Gemini Helium 54.8,
+      Gemini 4 Hydrogen 49.9. Neon against Astra by test: AutomationBench 89% and 82%, Terminal-Bench
+      4.1 65% and 66%, HLE-Diamond 71% and 74%, Terminal-Bench-Science 70% and 83%. The digest drifts
+      between fetches because the page carries live pricing and throughput figures.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: cdcb7f2de744ec69ead2b5ee8e39b1e253397dca78ed702fd0d20a73a69a2d1b
+  - url: https://aistudio.google.com/docs/choosing-a-model
+    shows: Google's model guide compares Gemini Carbon, Neon and Helium as its general-purpose models
+      beside Gemini 3.5 Flash-Lite. Its upgrade table sends gemini-3.8-flash users to gemini-helium and
+      gemini-3.1-pro-preview users to gemini-4-neon, or gemini-4-carbon for the hardest problems.
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: b4e6668ddc93cdc9652a8e49927d2fca7a9602ff350de3d2b13361219306c457

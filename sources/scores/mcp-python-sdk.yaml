@@ -78,21 +78,36 @@ adoption:
     http_status: 200
     content_sha256: f969df13f1c89b38b15d36d7e3580fd78143d04c39f3d5062f979b737e318dfb
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
-  value: 'of the Model Context Protocol at version 2026-07-28: BOTH roles, the full primitive set (tools, resources,
-    prompts) and all three standard transports (stdio, Streamable HTTP, SSE)'
-  confidence: medium
-  note: The SDK supports both roles, the full set of tools, resources and prompts, and every standard transport,
-    against the 2026-07-28 specification. Unlike the official Go and Rust SDKs, its documentation does not
-    enumerate the optional features - sampling, roots and elicitation - though the gap may be a documentation
-    omission rather than a missing implementation.
-  last_verified: '2026-09-17'
+  value: 'of the Model Context Protocol at version 2026-07-28: both roles, the full primitive set (tools,
+    resources, prompts), all three standard transports (stdio, Streamable HTTP, SSE), and the optional features
+    - sampling, roots and elicitation'
+  confidence: high
+  note: 'The SDK supports both roles, the full set of tools, resources and prompts, and every standard transport,
+    against the current 2026-07-28 specification. It also documents all three optional features: a server
+    can ask the client for a completion, for its workspace folders or for user input, and the client answers
+    each through a callback. The specification has deprecated sampling and roots, and the SDK keeps both
+    working on every version it speaks.'
+  last_verified: '2026-12-22'
   sources:
   - url: https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md
-    shows: 'The README states the coverage in one sentence each: "Build MCP servers that expose tools, resources,
-      and prompts to any MCP host", "Build MCP clients that connect to any MCP server", "Speak every standard
-      transport: stdio, Streamable HTTP, and SSE".'
-    accessed: '2026-09-17'
+    shows: 'The README: "Build MCP servers that expose tools, resources, and prompts to any MCP host", "Build
+      MCP clients that connect to any MCP server", "Speak every standard transport: stdio, Streamable HTTP,
+      and SSE", and "v2 supports the 2026-07-28 protocol version".'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: 87df4643ed5cb0e962c235ab19487fc9490f79392a63adc46427d5126d207259
+    content_sha256: 00a07234db37f4ddb51ae976a3d23e3b98c6509befcaca75f2aee327912edd09
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/docs/handlers/sampling-and-roots.md
+    shows: 'On sampling and roots: "Both still work, on every protocol version the SDK speaks." It adds
+      that "At 2026-07-28 the request is delivered inside the multi-round-trip flow", and that "the client
+      answers both requests with the callbacks it already has".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: e84c01f51f650f5b98b91561fb85549808dc88f01bee9e546f3e34bfcc60ca24
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/docs/client/callbacks.md
+    shows: 'The client callbacks page: "An elicitation callback is async (context, params) -> ElicitResult",
+      with form and URL modes.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: bf5b97e97f9d60c90aff91031480bd3153e921c05e34f90c84be618ea9fcd3d5

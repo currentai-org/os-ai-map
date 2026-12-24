@@ -107,22 +107,44 @@ adoption:
     http_status: 200
     content_sha256: a5daab95266dd756f2c613e07ac16b5636554268822c6a8c52e7caebcb051610
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
-  value: 'of the Model Context Protocol at version 2026-07-28: both roles, the full primitive set, and Streamable
-    HTTP plus stdio'
-  confidence: medium
-  note: 'This SDK matches mcp-python-sdk''s coverage of the protocol: both roles, the full primitive set
-    and more than one transport. Its README cites the current 2026-07-28 specification, so the version is
-    not the limit; the documentation does not enumerate the optional features that version defines for the
-    roles implemented - sampling, roots and elicitation - so they remain unconfirmed rather than absent.'
-  last_verified: '2026-09-17'
+  value: 'of the Model Context Protocol at version 2026-07-28: both roles, the full primitive set (tools,
+    resources, prompts), Streamable HTTP and stdio, and the optional features - sampling, roots and elicitation'
+  confidence: high
+  note: 'This SDK matches mcp-python-sdk''s coverage of the protocol: both roles, the full primitive set,
+    more than one transport and all three optional features, against the current 2026-07-28 specification.
+    A server asks for user input, a completion or the client''s roots by returning the request from its
+    handler, and the same handler still serves older connections.'
+  last_verified: '2026-12-22'
   sources:
   - url: https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md
-    shows: The README documents client and server construction, tools, resources and prompts, and the Streamable
-      HTTP and stdio transports, across Node, Bun and Deno.
-    accessed: '2026-09-17'
+    shows: The README says the main branch is the stable release line, implementing the 2026-07-28 MCP spec,
+      and lists "server libraries (tools/resources/prompts, Streamable HTTP, stdio, auth helpers)" beside
+      client libraries.
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: ecda9a1a30f74de6f843078d5b61bb3b4b63459987ab6c1ec55748f8154d43ae
+    content_sha256: d776beb7f1d0194da22e7d82cc84d869bd4ae805ba5d8283b69f57dec5b64dd6
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/docs/servers/input-required.md
+    shows: 'The page names a builder for each request a handler can return: "inputRequired.elicit (form),
+      inputRequired.elicitUrl (out-of-band URL), inputRequired.createMessage (sampling), and inputRequired.listRoots()".
+      It notes that "Sampling and roots are deprecated as of protocol revision 2026-07-28 (SEP-2577)".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 8696a0c2704109a6739b2a118bd07289b2dc28c579fa1065946a3b7babd2a380
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/docs/clients/server-requests.md
+    shows: The client page shows handlers for elicitation/create and sampling/createMessage and says "The
+      same handler answers a request the server pushes to your client and a request the SDK fulfils for
+      you inside a `callTool()` round".
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: 434879ff0f69e43b3fb23bae852033463bab1f0f3a18ac9ef908b9f88371677c
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/docs/clients/roots.md
+    shows: 'The client roots page: "On a 2026-07-28 connection there is no server-to-client request channel;
+      the same handler fulfils a `roots/list` request embedded in an `input_required` result". It marks
+      roots deprecated as of that revision.'
+    accessed: '2026-12-23'
+    http_status: 200
+    content_sha256: a3c0e0f9622e3e4e5dbe3e4c2ddd8ecc2e221faeaa8daa0346f2419d988a6d0d
   relative_to: mcp-python-sdk
   relation: at

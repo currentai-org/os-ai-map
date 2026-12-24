@@ -93,22 +93,27 @@ capability:
   score: 3
   basis: feature_matrix
   value: 'of the Model Context Protocol, version not stated by the product: the CLIENT role only, exercising
-    the full primitive set of a server under test, through three surfaces - a web UI, a scriptable CLI and
-    a terminal UI - from one binary'
+    the full primitive set (tools, resources, prompts) of a server under test, through a web UI, a scriptable
+    CLI, a terminal UI and an experimental connection CLI'
   confidence: medium
-  note: MCP Inspector implements the client role only, exercising a server's full primitive set through
-    three surfaces - a web UI, a CLI and a terminal UI - from one binary. What keeps it a step below SDKs
-    such as the MCP Python SDK is the missing server role, not any missing feature, and the README does
-    not state which specification version it targets.
-  last_verified: '2026-09-17'
+  note: MCP Inspector implements the client role only, exercising a server's tools, resources and prompts
+    through a web UI, a CLI, a terminal UI and an experimental connection tool. What keeps it a step below
+    SDKs such as the MCP Kotlin SDK is the missing server role, and its README does not state which specification
+    version it targets.
+  last_verified: '2026-12-22'
   sources:
   - url: https://raw.githubusercontent.com/modelcontextprotocol/inspector/main/README.md
-    shows: 'The README: "A developer tool for inspecting Model Context Protocol (MCP) servers", shipping as
-      one package with three client surfaces - a Vite and React web app, "a scriptable command-line client
-      for automation, CI, and fast agent feedback loops", and an Ink terminal UI - all run through one `mcp-inspector`
-      binary. It inspects servers; it does not implement one.'
-    accessed: '2026-09-17'
+    shows: 'The README: "It ships as a single package, @modelcontextprotocol/inspector, that provides four
+      ways to inspect a server", namely Web, CLI, TUI and the experimental mcpdo. It inspects servers and
+      does not implement one.'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: e79271cb4a25e8314c76118bdd56c9d8a2e47dcdcb8c0df5c90bc7909935fcc4
-  relative_to: mcp-python-sdk
+    content_sha256: d79c6c80caf0f2aaf51744b3936b28d7724b70f4cbe9d675551422bbedd325fb
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/inspector/main/clients/web/README.md
+    shows: 'The web client documentation: "The Tools, Resources, Prompts, Skills and Events screens each
+      expose a".'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 95f3316ae03d02596b576ea6a59a63ce0313a197d7a7f9ca8976ecbccdfb3eed
+  relative_to: mcp-kotlin-sdk
   relation: one_below

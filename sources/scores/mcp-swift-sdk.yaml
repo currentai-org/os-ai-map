@@ -65,24 +65,37 @@ adoption:
     http_status: 200
     content_sha256: 3ef2a82a22be93b368a6ad8a0170b4f08bdcdae6292a7f0280d737a8f94bee0e
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
-  value: 'of the Model Context Protocol at version 2025-11-25: both roles, the full primitive set (tools, resources
-    with subscriptions, prompts), stdio, Streamable HTTP stateless and stateful, in-memory and network transports,
-    and all three optional features - sampling, elicitation and roots, each documented on both sides'
+  value: 'of the Model Context Protocol at version 2026-07-28: both roles, the full primitive set (tools,
+    resources, prompts), stdio and Streamable HTTP plus an in-process transport, and the optional features
+    - sampling, roots and elicitation, each documented on both sides'
   confidence: high
   relative_to: mcp-python-sdk
   relation: at
-  note: MCP Swift SDK implements both roles, the full primitive set and all three optional features - sampling,
-    elicitation and roots - the fullest coverage of the family. Its README targets the 2025-11-25 revision
-    rather than the current 2026-07-28 one, which is what keeps it from full credit.
-  last_verified: '2026-09-17'
+  note: MCP Swift SDK implements both roles, the full primitive set and all three optional features. Its
+    1.0 release added the current 2026-07-28 specification beside the older session-based versions, closing
+    the version gap that had kept it behind the Go and Rust SDKs. The project reports full conformance scores
+    for client and server at both of the latest revisions.
+  last_verified: '2026-12-22'
   sources:
   - url: https://raw.githubusercontent.com/modelcontextprotocol/swift-sdk/main/README.md
-    shows: 'The README: "This Swift SDK implements both client and server components according to the 2025-11-25
-      (latest) version of the MCP specification." The transport table lists StdioTransport, HTTPClientTransport,
-      StatelessHTTPServerTransport, StatefulHTTPServerTransport, InMemoryTransport and NetworkTransport, and
-      Sampling, Elicitation and Roots each have their own documented sections.'
-    accessed: '2026-09-17'
+    shows: 'The README: "The SDK serves two protocol eras at once", with a table giving 2026-07-28 for the
+      stateless era. "The conformance tier score is 100% for clients and servers at 2025-11-25 and 2026-07-28".'
+    accessed: '2026-12-22'
     http_status: 200
-    content_sha256: ad833069a6dbbaa6db3b01a1150b69f013d076ab2c5434ce14b69dd1a050c493
+    content_sha256: c2cc3131d726bf7a70a8e9b655a3213b6450a7b4e7db39f9d8cd8fd0f1dfee51
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/swift-sdk/main/docs/client.md
+    shows: The client documentation has sections for Roots, Sampling and Elicitation, and says that at 2026-07-28
+      "Roots, sampling and elicitation arrive as input requests". "A client usually launches a server and
+      talks to it over stdio, or connects to a Streamable HTTP endpoint".
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 30f5b502845f247673a6aeb3ee9e1ad802de59197be2834e04886739f96ba9a7
+  - url: https://raw.githubusercontent.com/modelcontextprotocol/swift-sdk/main/docs/server.md
+    shows: 'The server documentation has sections for Tools, Prompts and Resources, and says a handler "sometimes
+      needs input from the client: a user confirmation, a model completion or the client''s roots", which
+      it returns as an input request.'
+    accessed: '2026-12-22'
+    http_status: 200
+    content_sha256: 4bf621574578bbbb5a053254c30e242f2f3526b961dbd61fc40d123c3e986950

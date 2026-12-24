@@ -740,7 +740,8 @@ when two things hold (`source_claims.github_record_positions`):
   default branch, language, homepage, star or fork count, size or last push. A `shows` with a
   quoted fragment (a description is evidence about the content, which only the `shows` match can
   test), a sentence about what the repository holds or what was left out of it, or a state recorded
-  closed ("archived true", "a fork of") keeps the `shows` match, exactly as before.
+  closed ("archived true", "a fork of") keeps the `shows` match, unless the record contradicts it
+  (below).
 - **Another digested source with content also establishes `source`.** A second repository record,
   with its host spelled in any case, and a repository's github.com root page show only that a
   repository exists, so neither counts. A README, a file tree or a file in another repository does.
@@ -749,6 +750,19 @@ A re-dated source keeps its `shows`, so the record must still show **every fact 
 states**: a star count, a last-push date or a license id that differs from the record abstains, and
 the agent leg reads the source. In practice a `shows` that records a moving figure will rarely be
 confirmed this way; dropping the figure, which `source` never rests on, lets the record carry it.
+
+**A repository record that contradicts its own `shows` confirms nothing**
+(`reverify._github_record_contradiction`), whichever claim it is cited for: not by a surviving
+quote, not by a matching license id, and not by an identical digest. It contradicts the `shows` when
+it carries another value for a star count, push date, license id, description (`description "..."` or
+`described as "..."`), visibility or state the `shows` states, or when it shows the repository
+private, disabled, archived, a fork or not publicly visible and the `shows` does not say so. A
+closed state counts as recorded only where the text asserts it ("archived true", "is archived", "a
+fork of"), so a source cited for an archived repository still confirms from an archived record. Wording the check does not recognize states
+nothing. On an identical body a stated license ("license Apache-2.0") is left alone, for the reason
+given above. A stated `spdx_id` is checked there too, because it quotes the record's own field and no
+ruling on the license makes a wrong quote true. The source is listed as a disagreement, with what the
+record showed, and goes to the agent leg.
 
 A complete record showing `private`, `disabled`, `archived` or `fork` true, or a visibility other
 than public, **disagrees**: drift that the `shows` match may not rescue, listed with what the record
@@ -763,7 +777,9 @@ only its own position: a product is re-dated only when every source for every cl
 The export marks such a claim `check: github` with the record's `repo`, so the platform producer is
 told which claims a run reads this way. The producer revision this repository mirrors does not port
 the check: it reads `github` as a check it does not know and reports the source `changed`, so it
-proposes no product that rests on one until a later producer revision ports it. The weekly run still
+proposes no product that rests on one until a later producer revision ports it. Every other
+repository record that carries a claim is marked `check: github_facts` as well, for the same reason:
+the producer cannot compare a record with its `shows`, so it proposes nothing from one. The weekly run still
 re-dates such a product, so the gap delays a date and never writes a wrong one.
 
 A changed digest therefore does not invalidate evidence whose cited extract is still present,

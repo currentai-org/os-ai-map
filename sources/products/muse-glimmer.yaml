@@ -2,15 +2,33 @@ name: muse-glimmer
 display_name: Muse Glimmer
 type: model
 description: Muse Glimmer is a 30-billion-parameter open-weight model from Meta Superintelligence Labs, distilled
-  from Muse Spark and built to run agentic tasks locally on consumer hardware. A dense transformer with a 1.8-billion-parameter
-  vision encoder, it reads text and images, writes text, holds a 131k-token context and takes a reasoning strength
-  set per request. Meta also publishes 4-bit GGUF and ExecuTorch builds and a speculative-decoding drafter.
+  from Muse Spark and built to run agentic tasks locally on consumer hardware. The current release, Muse Glimmer
+  1.5, reads text, images and video, writes text, holds a context of about one million tokens and takes a reasoning
+  strength set per request. Meta also publishes 4-bit builds in GGUF, ExecuTorch, NVFP4 and INT4 formats, with
+  speculative-decoding drafters.
 huggingface_model:
+- url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+- url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF
+- url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-ExecuTorch
+- url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4
+- url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4
+- url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-assistant
+  not_primary_channel: An auxiliary speculative-decoding checkpoint that speeds up generation beside the main
+    weights. It cannot provide the model's capability on its own, so it is not a distribution of the product
+    and is left out of the download figure. The GGUF and ExecuTorch builds carry their own drafter files.
+- url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant
+  not_primary_channel: An auxiliary speculative-decoding checkpoint that speeds up generation beside the main
+    weights. It cannot provide the model's capability on its own, so it is not a distribution of the product
+    and is left out of the download figure. The GGUF and ExecuTorch builds carry their own drafter files.
+- url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4-assistant
+  not_primary_channel: An auxiliary speculative-decoding checkpoint that speeds up generation beside the main
+    weights. It cannot provide the model's capability on its own, so it is not a distribution of the product
+    and is left out of the download figure. The GGUF and ExecuTorch builds carry their own drafter files.
 - url: https://huggingface.co/meta-models/Muse-Glimmer-30B
 - url: https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF
 - url: https://huggingface.co/meta-models/Muse-Glimmer-30B-ExecuTorch-PTE
 - url: https://huggingface.co/meta-models/Muse-Glimmer-30B-assistant
   not_primary_channel: An auxiliary speculative-decoding checkpoint that speeds up generation beside the main
-    weights. It cannot provide the model's capability on its own, so it is not a distribution of the product and
-    is left out of the download figure. The GGUF and ExecuTorch builds carry their own drafter files.
+    weights. It cannot provide the model's capability on its own, so it is not a distribution of the product
+    and is left out of the download figure. The GGUF and ExecuTorch builds carry their own drafter files.
 comments: Scored apart from Muse Spark, the larger Meta model it is distilled from, which has its own entry.
