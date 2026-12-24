@@ -3846,3 +3846,85 @@ resolutions:
     not meet media_generation''s cut for software built to run, compose or serve generation models, and an
     agent-friendly control surface alone does not make a rendering engine an AI product. Parked until a boundary
     decision says whether agent-operated content tools belong on the map.'
+- repo: microsoft/intelligent-terminal
+  verdict: excluded_boundary
+  boundary: coding-agent-developer-tooling
+  decided_in: '#1357'
+  decided_on: '2026-12-24'
+  note: 'An experimental fork of Windows Terminal that docks an ACP agent CLI (GitHub Copilot CLI by default,
+    or Claude, Codex, Gemini and others) in a pane and tracks agent sessions; it calls itself "a local transport
+    layer" with no agent of its own (README). Tooling around coding agents, as #1224 ruled for juggler-ai/juggler.'
+- repo: Mukicheung/SymHost
+  verdict: excluded_boundary
+  boundary: coding-agent-developer-tooling
+  decided_in: '#1357'
+  decided_on: '2026-12-24'
+  note: 'A web workbench, multi-host console and iOS client for Antigravity, Claude Code and Codex CLI sessions,
+    with shared chat recall and a token ledger (README). Tooling around coding agents, as #1313 ruled for
+    wrr-studio/Openbar.'
+- repo: zernio-dev/madison
+  verdict: excluded_boundary
+  boundary: domain-applications
+  decided_in: '#1357'
+  decided_on: '2026-12-24'
+  note: '"An open source AI agent for your Google and Meta ads" that reads ad accounts through the Zernio Ads
+    API (README). An application of agents to paid media, as #1224 ruled for zeeekh35k/ai-trading-agent.'
+- repo: dream-num/openworkspace
+  verdict: excluded_boundary
+  boundary: domain-applications
+  decided_in: '#1357'
+  decided_on: '2026-12-24'
+  note: A self-hosted office and collaboration suite (Drive, Docs, Chat, Meet, Mail, Calendar) with a built-in
+    copilot and workspace agent, which can also run "without AI entirely" (README). A workplace application
+    with agent features, not an orchestration framework.
+- repo: kividbio/kividb
+  verdict: unresolved
+  decided_in: '#1357'
+  decided_on: '2026-12-24'
+  note: Proposed for storage. A Redis 8.10-compatible in-memory key-value database that also ships Redis Stack-style
+    full-text and vector search (README). Storage excludes plain Redis as a general-purpose store but admits its
+    search module, RediSearch, so whether a Redis-compatible server with search built in is in scope is a maintainer's
+    call.
+- artifact:
+    kind: huggingface_model
+    id: aimlapi/Muse-Glimmer-1.5-30B-Uncensored-Abliterated
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1357'
+  decided_on: '2026-12-24'
+  note: 'Abliterated GGUF quantizations of meta-models/Muse-Glimmer-1.5-30B (tags uncensored and abliterated,
+    base_model quantized). A derivative of another publisher''s model, as #1313 ruled for
+    OpenUncensored/Muse-Glimmer-1.5-30B-Uncensored.'
+- artifact:
+    kind: huggingface_model
+    id: Ash-Eriga/Qwen4-35B-A3B-Thinkingless
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1357'
+  decided_on: '2026-12-24'
+  note: 'A zero-training rank-1 edit to seven layers of Qwen/Qwen4-35B-A3B that shortens its reasoning, shipped
+    merged and as adapters (model card). A modification of another vendor''s model, as #1224 ruled for
+    wolledotai/qwen4-35b-a3b-tablefree.'
+- artifact:
+    kind: huggingface_model
+    id: Eas00000n/RepressedMouse
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1357'
+  decided_on: '2026-12-24'
+  note: A persona fine-tune of google/gemma-4-12B-it that writes joke captions for anime images (model card,
+    base_model finetune). A minor fine-tune of another vendor's model with no capability proposition of its own.
+- artifact:
+    kind: huggingface_model
+    id: latentport/LPTune-Qwen4-35b-Efficient
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1357'
+  decided_on: '2026-12-24'
+  note: An adapter for Qwen/Qwen4-35B-A3B that edits its recurrent state once per response to cut output
+    tokens, with no change to the model's weights (model card). A companion of another vendor's model, not a
+    model line.
