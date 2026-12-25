@@ -1,0 +1,200 @@
+product: deepseek-math
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: FP8 safetensors on HF deepseek-ai/DeepSeek-Math-V2, ungated
+    post-training-data:
+      value: described
+      detail: the DeepSeekMath-V2 paper describes the 17,503 AoPS proof problems and the expert-scored proofs used for cold-start
+        RL without releasing them; deepseek-ai publishes no dataset for this model
+    code:
+      value: partial
+      detail: proof generation and verification inference scripts in the GitHub repository; no training or RL code
+    license:
+    - name: Apache-2.0
+      detail: OSI; the LICENSE file in the Hugging Face and GitHub repositories is the Apache 2.0 text, covering the repository
+        and the weights
+    context:
+      prior-release:
+        value: DeepSeekMath 7B instruct and RL, DeepSeek-Model-License
+        detail: the 2024 checkpoints, under the DeepSeek model license with use-based restrictions and MIT-licensed code;
+          an earlier release, so it does not govern
+  governing_release: deepseek-math-v2
+  confidence: high
+  note: DeepSeekMath-V2's weights are published on Hugging Face under Apache-2.0, an open-source license that covers the repository
+    and the weights alike. DeepSeek releases the code that generates and checks proofs, but not its reinforcement-learning
+    pipeline or the expert-graded proofs it trained on, which the paper describes only in outline.
+  raw: weights:open(FP8 safetensors on HF deepseek-ai/DeepSeek-Math-V2, ungated);post-training-data:described(the DeepSeekMath-V2
+    paper describes the 17,503 AoPS proof problems and the expert-scored proofs used for cold-start RL without releasing them;
+    deepseek-ai publishes no dataset for this model);code:partial(proof generation and verification inference scripts in the
+    GitHub repository; no training or RL code);license:Apache-2.0(OSI; the LICENSE file in the Hugging Face and GitHub repositories
+    is the Apache 2.0 text, covering the repository and the weights);prior-release:DeepSeekMath 7B instruct and RL, DeepSeek-Model-License(the
+    2024 checkpoints, under the DeepSeek model license with use-based restrictions and MIT-licensed code; an earlier release,
+    so it does not govern)
+  last_verified: '2026-12-25'
+  sources:
+  - url: https://huggingface.co/api/models/deepseek-ai/DeepSeek-Math-V2?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name
+    shows: 'Hub record for deepseek-ai/DeepSeek-Math-V2: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0";
+      files model-00001-of-000163.safetensors through model-00163-of-000163.safetensors, LICENSE and inference/generate.py,
+      tagged fp8.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: eaba5fb3c5fdca2c25e0b996f61bef40d27fc71fddee36b3126adb6377fc648c
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/deepseek-ai/DeepSeek-Math-V2/raw/main/LICENSE
+    shows: The unmodified Apache License, Version 2.0 text, with the appendix notice "Copyright (c) 2023 DeepSeek". Same digest
+      as the LICENSE file in the GitHub repository.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 9debfe045c2a2755a52d0ae1087605d15770fe6636798c09efd93c1dc732ef28
+    establishes:
+    - license
+  - url: https://huggingface.co/deepseek-ai/DeepSeek-Math-V2/raw/main/README.md
+    shows: 'Model card: "DeepSeekMath-V2 is built on top of DeepSeek-V3.2-Exp-Base."; "This repository and the model weights
+      are licensed under [the Apache License, Version 2.0 (Apache 2.0)](LICENSE)." It links no training data or training code.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 80a3fb436883c9f7ba659eae2dd50fb42c5a387f06fcded088a7fb805e93071d
+    establishes:
+    - license
+    - post-training-data
+    - code
+  - url: https://raw.githubusercontent.com/deepseek-ai/DeepSeek-Math-V2/HEAD/LICENSE
+    shows: The Apache License, Version 2.0 text, "Copyright (c) 2023 DeepSeek", byte-identical to the Hugging Face copy.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 9debfe045c2a2755a52d0ae1087605d15770fe6636798c09efd93c1dc732ef28
+    establishes:
+    - license
+  - url: https://api.github.com/repos/deepseek-ai/DeepSeek-Math-V2
+    shows: 'Repository record for deepseek-ai/DeepSeek-Math-V2: "fork": false, "archived": false, license "spdx_id": "Apache-2.0",
+      "created_at": "2025-11-27T06:12:26Z", "pushed_at": "2025-12-01T07:01:42Z".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: b192b79927c97bc01ad21450debf913fa521c688ba721e8909eccc0ef4ec4116
+    establishes:
+    - license
+    - code
+  - url: https://api.github.com/repos/deepseek-ai/DeepSeek-Math-V2/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree, "truncated": false, 25 entries: DeepSeekMath_V2.pdf, LICENSE, README.md, figures/, inference/
+      (generate.py, main.py, math_templates.py, run.sh, utils.py), inputs/ (CMO2024, CMO2025, IMO2025 and Putnam2024 problem
+      files) and outputs/; no training script or training data.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 1ee99c8a7121acdab0553aa66d7cfa2f7f5187e10a5baa7d0094d7de57c4d4e0
+    establishes:
+    - code
+    - post-training-data
+  - url: https://arxiv.org/pdf/2511.22570
+    shows: 'DeepSeekMath-V2 paper: "We crawled problems from Art of Problem Solving (AoPS) contests ... totaling 17,503 problems",
+      "had mathematical experts score each proof", and RL starts from "a version of DeepSeek-V3.2-Exp-SFT"; no dataset release
+      is linked. (Quotes read from a pdftotext extraction.)'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 20ffcdebcbb88f24a7f84369fa1d71e2ec584b4d4a0e2e53c958d419103d6c11
+    establishes:
+    - post-training-data
+    - code
+  - url: https://huggingface.co/api/datasets?author=deepseek-ai&limit=100
+    shows: deepseek-ai's dataset listing holds two datasets, DeepSeek-Prover-V1 and DeepSeek-ProverBench; neither is DeepSeekMath-V2
+      training data.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 16a8eba39dea46f2c2d6ce760dd0986b5e8eb504db919e2a037ca33f6b003b08
+    establishes:
+    - post-training-data
+  - url: https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-instruct?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name
+    shows: 'Hub record for deepseek-ai/deepseek-math-7b-instruct: "gated":false, cardData "license":"other", "license_name":"deepseek",
+      "license_link" to DeepSeek-Math/blob/main/LICENSE-MODEL; created 2024-02-05.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 4865ef9a448eef93c6644e6c7513e9b836b6b9675a6f55fdfc78ef4f8f7c560b
+    establishes:
+    - license
+  - url: https://huggingface.co/deepseek-ai/deepseek-math-7b-instruct/raw/main/README.md
+    shows: 'Card for the 7B instruct model, byte-identical to the RL model''s: "This code repository is licensed under the
+      MIT License. The use of DeepSeekMath models is subject to the Model License. DeepSeekMath supports commercial use."'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: de4eedde6aeb07474f30656659b013994d792e7098b7582a1613f6b28c4db5c7
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/deepseek-ai/DeepSeek-Math/HEAD/LICENSE-MODEL
+    shows: 'DeepSeek License Agreement for the 7B models: "5. Use-based restrictions. The restrictions set forth in Attachment
+      A are considered Use-based restrictions. Therefore You cannot use the Model and the Derivatives of the Model for the
+      specified restricted uses."'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: a3a0e9449cb691a12f4de1d03725fd41326614fdeaf5d80b28c51187da0bed0e
+    establishes:
+    - license
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 6,146 Hugging Face downloads in the trailing 30 days, summed across DeepSeekMath-V2 and the DeepSeekMath
+    7B instruct and RL checkpoints; the 7B base model is excluded
+  note: Adoption is measured as Hugging Face downloads of DeepSeekMath-V2 and the 7B instruct and RL models, added together.
+    The 7B base model is left out as a pretrained checkpoint, and quantized builds by other publishers are not counted.
+  sources:
+  - url: https://huggingface.co/api/models?author=deepseek-ai&search=math&full=true
+    shows: 'Trailing-30-day downloads in deepseek-ai''s math listing: DeepSeek-Math-V2 2,134, deepseek-math-7b-instruct 2,007,
+      deepseek-math-7b-rl 2,005. Not counted: deepseek-math-7b-base at 2,618 and the ESFT-gate-math-lite and ESFT-token-math-lite
+      expert-tuning checkpoints.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 786a04ef751294ca48b8f23dedfdb927cc22585a3e1d25f2c07a05167d96d792
+capability:
+  score: 4
+  basis: benchmark
+  basis_detail: IMO-ProofBench and graded IMO 2025, CMO 2024 and Putnam 2024 proofs in the DeepSeekMath-V2 paper; the model
+    has no Artificial Analysis Intelligence Index entry
+  value: DeepSeekMath-V2 (Heavy, with scaled test-time compute) scores 99.0 on IMO-ProofBench Basic and 61.9 on Advanced,
+    graded by DeepSeek's experts; DeepMind's graders give DeepSeek R1 29.0 and 3.8 and Gemini Deep Think (IMO Gold) 89.0 and
+    65.7. With the same search it solved 5 of 6 IMO 2025 problems (83.3% of points), scored 73.8% on CMO 2024 and 118 of 120
+    on Putnam 2024.
+  relative_to: deepseek-r1
+  relation: at
+  confidence: medium
+  note: DeepSeekMath-V2 has no Artificial Analysis index score, so it is compared with DeepSeek-R1 on IMO-ProofBench, an olympiad
+    proof benchmark on which DeepSeek reports it far ahead of R1's independently graded result. It is placed level with R1
+    rather than above it because DeepSeek's own experts graded its proofs and it publishes no results outside mathematics.
+  comparison:
+    last_attested: '2026-12-25'
+    sources:
+    - url: https://huggingface.co/deepseek-ai/DeepSeek-R1
+      shows: 'DeepSeek-R1 card benchmark table, R1 column: AIME 2024 (Pass@1) 79.8, MATH-500 (Pass@1) 97.3, LiveCodeBench
+        (Pass@1-COT) 65.9, SWE Verified (Resolved) 49.2, and GPQA Diamond 71.5 in the eval results, the figures the peer records.'
+      accessed: '2026-12-25'
+      http_status: 200
+      content_sha256: ab9abde43993503c33baf8a90178076453186618fd123f393de37f7e7525333f
+    - url: https://arxiv.org/pdf/2511.01846
+      shows: 'Luong et al., "Towards Robust Mathematical Reasoning", Table 6, expert evaluation on IMO-Proof Bench: DeepSeek
+        R1 (queried 2025-09-16) Basic 29.0%, Advanced 3.8%; Gemini Deep Think (IMO Gold) 89.0% and 65.7%. (Read from a pdftotext
+        extraction.)'
+      accessed: '2026-12-25'
+      http_status: 200
+      content_sha256: 2fec8ddd80a48ed8bc840cf6114ecf8f45500d92d56ebee0a3150a8be023eb67
+  last_verified: '2026-12-25'
+  sources:
+  - url: https://arxiv.org/pdf/2511.22570
+    shows: 'Figure 3, IMO-ProofBench expert evaluation: DeepSeekMath-V2 (Heavy) 99.0 Basic and 61.9 Advanced, against Gemini
+      Deep Think (IMO Gold) 89.0 and 65.7 and DeepSeek R1 29.0 and 3.8, "sourced from Luong et al. (2025), with the exception
+      of DeepSeekMath-V2, which was evaluated by our experts". Table 1: IMO 2025 83.3%, CMO 2024 73.8%, Putnam 2024 98.3%.
+      (Read from a pdftotext extraction.)'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 20ffcdebcbb88f24a7f84369fa1d71e2ec584b4d4a0e2e53c958d419103d6c11
+  - url: https://huggingface.co/deepseek-ai/DeepSeek-Math-V2/raw/main/README.md
+    shows: 'Model card: "Our resulting model, DeepSeekMath-V2, demonstrates strong theorem-proving capabilities, achieving
+      gold-level scores on IMO 2025 and CMO 2024 and a near-perfect 118/120 on Putnam 2024 with scaled test-time compute.";
+      results are reported only on mathematics benchmarks.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 80a3fb436883c9f7ba659eae2dd50fb42c5a387f06fcded088a7fb805e93071d

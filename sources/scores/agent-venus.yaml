@@ -1,0 +1,233 @@
+product: agent-venus
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: safetensors on HF inclusionAI/Agent-Venus-35BA3B and inclusionAI/Agent-Venus-125BA6B, both ungated
+    post-training-data:
+      value: described
+      detail: the technical report and README describe three post-training stages (mid-training with safety examples, supervised
+        fine-tuning that masks the loss on flawed turns, and safety annealing with capability replay) without releasing the
+        data, and none of inclusionAI's Venus datasets is this mixture
+    code:
+      value: partial
+      detail: the Agent-Venus repository (Apache-2.0) holds evaluation prompts, tool definitions, the Venus Browser harness
+        and a computer-use skill, with no post-training scripts or configs
+    license:
+    - name: Apache-2.0
+      detail: OSI, Agent-Venus-35BA3B, with the full Apache 2.0 text as the model repository's LICENSE
+    context:
+      base:
+        value: Qwen4-35B-A3B
+      checkpoints:
+        value: Agent-Venus-125BA6B, Qwen-Community-License-1.0
+        detail: the larger model, tuned from Qwen3.8-Flash-Next, ships Qwen's license unchanged, so model-as-a-service and
+          AI coding or office assistant businesses need a separate license from Qwen for commercial use. The 35B model is
+          tuned from a different base and can be taken instead, so this license does not govern
+  governing_release: Agent-Venus-35BA3B
+  confidence: high
+  note: Agent-Venus-35BA3B ships under Apache-2.0, an open-source license, and its terms are the ones read here, while the
+    capability score reads the larger Agent-Venus-125BA6B. Anyone can take the 35B model instead of the 125B, whose Qwen community
+    license makes hosted-model and AI coding or office assistant businesses get a separate license before commercial use.
+    The training stages are described but the data is not released, and the repository holds evaluation and serving code rather
+    than training code.
+  raw: weights:open(safetensors on HF inclusionAI/Agent-Venus-35BA3B and inclusionAI/Agent-Venus-125BA6B, both ungated);post-training-data:described(the
+    technical report and README describe three post-training stages (mid-training with safety examples, supervised fine-tuning
+    that masks the loss on flawed turns, and safety annealing with capability replay) without releasing the data, and none
+    of inclusionAI's Venus datasets is this mixture);code:partial(the Agent-Venus repository (Apache-2.0) holds evaluation
+    prompts, tool definitions, the Venus Browser harness and a computer-use skill, with no post-training scripts or configs);license:Apache-2.0(OSI,
+    Agent-Venus-35BA3B, with the full Apache 2.0 text as the model repository's LICENSE);base:Qwen4-35B-A3B;checkpoints:Agent-Venus-125BA6B,
+    Qwen-Community-License-1.0(the larger model, tuned from Qwen3.8-Flash-Next, ships Qwen's license unchanged, so model-as-a-service
+    and AI coding or office assistant businesses need a separate license from Qwen for commercial use. The 35B model is tuned
+    from a different base and can be taken instead, so this license does not govern)
+  last_verified: '2026-12-25'
+  sources:
+  - url: https://huggingface.co/api/models/inclusionAI/Agent-Venus-35BA3B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name
+    shows: 'Hub record for inclusionAI/Agent-Venus-35BA3B: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0",
+      "base_model":"Qwen/Qwen4-35B-A3B", "base_model_relation":"finetune"; files model-00000-of-00141.safetensors through
+      model-00140-of-00141.safetensors and LICENSE.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 0535bada94999363e6db2011d0a719569a1c49b4cb9f90dfb8b88b6b45767155
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/raw/main/LICENSE
+    shows: The Apache License, "Version 2.0, January 2004", in full.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/inclusionAI/Agent-Venus-125BA6B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name
+    shows: 'Hub record for inclusionAI/Agent-Venus-125BA6B: "gated":false, "private":false, "disabled":false, cardData "license":"other",
+      "license_name":"qwen-community-1.0", "base_model":"Qwen/Qwen3.8-Flash-Next"; files model-00000-of-00163.safetensors
+      through model-00162-of-00163.safetensors and LICENSE.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 4370e1621b31fd63c13f109e003f17681d54ac496bedef27b31742b73f5a7caf
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/raw/main/LICENSE
+    shows: Titled "Qwen Community License 1.0", "Copyright (c) 2026 Qwen". A licensee that "conducts a Model as a Service
+      or AI Work Assistant business" must "obtain a separate license from Qwen before Using the Software or its derivative
+      works for any commercial purpose"; internal use is excepted. The digest matches the Qwen3.8-Flash-Next LICENSE.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: a0dc422560841fd68e06d974907f8b4c709bca44a67daad2b528437bdf676c08
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/inclusionAI/Agent-Venus/HEAD/README.md
+    shows: 'Repository README: "Post-training has three stages. **Mid-training** introduces safety examples alongside tasks
+      from all four domains. **Supervised fine-tuning** masks the loss on flawed turns ... **Safety annealing** mixes safety
+      examples with capability replay at a 1:15 token ratio." The Reproduction section links the benchmark codebook and the
+      Venus Browser harness; no training data or training scripts are linked.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: ef7110768ee79ee22e56d0c0872626d2b4e41331a48937c540a26306fcebf527
+    establishes:
+    - post-training-data
+    - code
+  - url: https://arxiv.org/html/2612.39625v1
+    shows: 'Technical report, Venus Team, Ant Group: "We use TorchTurbo" (footnoted https://github.com/inclusionAI/TorchTurbo)
+      "to post-train Agent-Venus on superpods built with domestically developed AI accelerators" and "We release and evaluate
+      two model scales produced with our three-stage post-training recipe". The only code release it names is the SaaS-Bench
+      and WebArena-Verified harness: "Code is released in our GitHub repository." No data release is linked.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 83f726fbfc5f20b3105eea7c8e8758bdd5a9c25fb06d5a9790d67f05ee2a23af
+    establishes:
+    - post-training-data
+    - code
+  - url: https://api.github.com/repos/inclusionAI/Agent-Venus
+    shows: 'Repository record for inclusionAI/Agent-Venus: "fork": false, "archived": false, license "spdx_id": "Apache-2.0",
+      "created_at": "2026-12-22T08:10:09Z", "pushed_at": "2026-12-25T08:36:04Z".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: fe9b1498c2843f8514d3679f10a245df5b2a583ce3b4c1afbd649397147ec371
+    establishes:
+    - code
+  - url: https://api.github.com/repos/inclusionAI/Agent-Venus/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree, "truncated": false, 199 entries under venus-browser/, skills/, codebook/, benchmarks/ and assets/,
+      plus LICENSE, LEGAL.md and the READMEs; no training script, training config or dataset.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 9820584b13cd9a20a64c9ca99f03d79783fb3ba2d92b3fa263bfa965bad90531
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/inclusionAI/Agent-Venus/HEAD/LICENSE
+    shows: The Apache License, Version 2.0, in full, covering the repository code.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - code
+  - url: https://huggingface.co/api/datasets?author=inclusionAI&search=venus&limit=100
+    shows: inclusionAI's Venus datasets are VenusBench-GD, VenusBench-CAPTCHA and Skill-Venus-Data; none is the Agent-Venus
+      post-training mixture.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 9ee3addbb8d811c8bd4daa993ca7839510a18eb3232fd2d394a3de44c6520d64
+    establishes:
+    - post-training-data
+  - url: https://huggingface.co/datasets/inclusionAI/Skill-Venus-Data/raw/main/README.md
+    shows: 'Skill-Venus Data card: "Skill-Venus: Towards Agent-Oriented Skill Search", a skill corpus, retrieval and end-to-end
+      benchmarks, and training examples for skill retrievers, released with its own paper (arXiv 2611.38132).'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: f6b0492f8e35dccdef099d9b35a846fdff241f97fb0631799f6abb4bb1f97e81
+    establishes:
+    - post-training-data
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: low
+  banded_quantity: 3,882 Hugging Face downloads in the trailing 30 days, summed across Agent-Venus-35BA3B and Agent-Venus-125BA6B,
+    both published on 2026-12-22
+  note: Adoption is measured as Hugging Face downloads of the two Agent-Venus models, summed. Both were published days before
+    this reading, so the monthly window covers only their first days on the Hub and says little yet about sustained use.
+  sources:
+  - url: https://huggingface.co/api/models?author=inclusionAI&search=Agent-Venus&limit=100&full=true
+    shows: 'inclusionAI''s Agent-Venus listing holds two repositories: Agent-Venus-35BA3B with "downloads":2300 and Agent-Venus-125BA6B
+      with "downloads":1582, both "gated":false and created 2026-12-22. inclusionAI publishes no quantized builds of either.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 952434a473cfb8919884bf6c35ae5dbabd44fffc0821c2d684c0aa602e4350ec
+capability:
+  score: 4
+  basis: benchmark
+  basis_detail: inclusionAI's 20-benchmark agent capability table on the model cards; neither Agent-Venus model has an Artificial
+    Analysis Intelligence Index score
+  value: Agent-Venus-125BA6B averages 68.2 across the 20 capability benchmarks on its card and Agent-Venus-35BA3B 64.3, against
+    61.0 for Qwen3.8-Flash-Next and 57.3 for Qwen4-35B-A3B in the same table; the 125B model scores 88.8 on Terminal-Bench
+    2.1, 34.3 on Terminal-Bench 4.1 and 85.9 on OSWorld-Verified. On the Artificial Analysis index, Muse Glimmer 1.5 scores
+    31 and Qwen4-35B-A3B 24.
+  relative_to: muse-glimmer
+  relation: at
+  confidence: medium
+  note: This score reads Agent-Venus-125BA6B, the stronger of the two models. Neither model has an Artificial Analysis score,
+    so the comparison runs through Qwen4-35B-A3B, which the smaller Agent-Venus model and Muse Glimmer each beat in their
+    makers' own tests. The two vendors' test setups differ widely, even for that shared base model, so Agent-Venus is placed
+    level with Muse Glimmer and not above it.
+  comparison:
+    last_attested: '2026-12-25'
+    sources:
+    - url: https://artificialanalysis.ai/models/muse-glimmer-1-5
+      shows: '"Muse Glimmer 1.5 (Xhigh) scores 31 on the Artificial Analysis Intelligence Index, placing it well above average
+        among other open weights models with 4B–40B parameters (median: 17)"; Intelligence rank "# 1 / 6"; the index is v5.1.1.'
+      accessed: '2026-12-25'
+      http_status: 200
+      content_sha256: 129afd36586a42b960c3e93665da9c67b6332b9f231ae8b8042643787804ad4e
+    - url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md
+      shows: 'Muse Glimmer 1.5 card results table against Qwen4-35B-A3B: Artificial Analysis Intelligence Index (v5.0.2) 34
+        against 25, AutomationBench (AA) 65.0 against 57.9, Terminal-Bench 4.1 (AA) 34.9 against 21.2, OSWorld v2.1 32.1 against
+        17.2. The digest matches the one the peer cites.'
+      accessed: '2026-12-25'
+      http_status: 200
+      content_sha256: 3b95f2f4f54dddb7096d71d6218dcf711b7c1f815610d5baa50c3ec329ca42d6
+  last_verified: '2026-12-25'
+  sources:
+  - url: https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/raw/main/README.md
+    shows: 'Capability table, 20 benchmarks: "Mean" 64.7 DeepSeek-V4.1-Flash-1017, 61.3 GLM-5.3-Flash, 60.8 Hy4-Flash, 61.0
+      Qwen3.8-Flash-Next, 57.3 Qwen4-35B-A3B, 64.3 Agent-Venus-35BA3B, 68.2 Agent-Venus-125BA6B; the 125B row reads Terminal-Bench
+      2.1 88.8, Terminal-Bench 4.1 34.3, OSWorld-Verified 85.9. "The 35B model outperforms Qwen4-35B-A3B on 19 benchmarks
+      and ties it on WebArena-Verified."'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: ba06a1b8db92013b7b6c9917269fc4a101e20dc7fd174aa975f08835fe6dc5b4
+  - url: https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/raw/main/README.md
+    shows: The 35B card carries the same capability table, with Agent-Venus-35BA3B at MCP-Atlas 85.7, Terminal-Bench 2.1 86.7,
+      OSWorld-Verified 83.1 and a mean of 64.3.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 694bc1cb5996c518ff930ae7d0a4ecbfdd1aed7c9de0e0a551b252a64b27c839
+  - url: https://raw.githubusercontent.com/inclusionAI/Agent-Venus/HEAD/benchmarks/README.md
+    shows: 'Evaluation protocols: "Terminal-Bench 2.1 | Mean Pass@1 over five runs with Terminus 2."; Terminal-Bench 4.1 uses
+      mini-SWE-agent, "We use the Artificial Analysis score for Qwen3.8-Flash-Next"; OSWorld 2.1 scores for Hy4-Flash, GLM-5.3-Flash
+      and Qwen3.8-Flash-Next "are full-set partial scores from Tencent''s Hy4-Flash model card."'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 17cfa73fcd249fc1d2e90547de638f100d4794896b9e42f500bc08fd97c464cf
+  - url: https://arxiv.org/abs/2612.39625
+    shows: 'Abstract: "Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with
+      6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone"; submitted
+      23 Dec 2026.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 94a3b88a7108668edd5cc7e0583abc9cc9c6f38939a3cb00723324c3f8cfbbf0
+  - url: https://artificialanalysis.ai/models/qwen4-35b-a3b
+    shows: '"Qwen4 35B A3B (Xhigh) scores 24 on the Artificial Analysis Intelligence Index, placing it well above average
+      among other open weights models with 4B–40B parameters (median: 17)"; the index is v5.1.1.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 58b3c3d6ff99ee18fc86e3c06c5a0ac83a43eee4945ecf35da75cb8a7fe4726b
+  - url: https://artificialanalysis.ai/leaderboards/models
+    shows: The leaderboard's embedded model records carry no Agent-Venus entry; Muse Glimmer 1.5 reads intelligenceIndex 30.96.
+      The digest drifts between fetches because the page carries live pricing and throughput figures.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 213187cfcc70d2e262228355498a932b28542fc56d2add6f49731a07838735d4

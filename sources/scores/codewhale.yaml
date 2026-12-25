@@ -1,0 +1,197 @@
+product: codewhale
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI; root LICENSE, copyright DeepSeek-TUI Contributors
+    source:
+      value: public
+      detail: GitHub, the full Rust workspace for the engine, terminal app, web client and npm wrapper
+    core-gated:
+      value: ungated
+      detail: one MIT LICENSE, no enterprise directory, and the FAQ and terms say nothing is sold
+    context:
+      service:
+        value: optional
+        detail: invite-only cloud computers and account features, offered at no charge
+  confidence: medium
+  note: Codewhale's engine, terminal app, local web client and editor server all build from one public repository under MIT,
+    and the project's FAQ and terms say nothing is for sale; cloud computers are an invite-only account feature with no charge.
+    The desktop app is a free download whose own shell is in none of the organization's public repositories, though it runs
+    the same published engine.
+  raw: license:MIT(OSI; root LICENSE, copyright DeepSeek-TUI Contributors);source:public(GitHub, the full Rust workspace for
+    the engine, terminal app, web client and npm wrapper);service:optional(invite-only cloud computers and account features,
+    offered at no charge);core-gated:ungated(one MIT LICENSE, no enterprise directory, and the FAQ and terms say nothing is
+    sold)
+  last_verified: '2026-12-25'
+  sources:
+  - url: https://api.github.com/repos/codewhale-hq/Codewhale
+    shows: 'Repo record for codewhale-hq/Codewhale: "fork": false, "archived": false, "spdx_id": "MIT", "description": "Open-source
+      agent for terminal, web, and desktop. Contributions always welcome!".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: e7c8f6590febd2de9b86ef1a709d119956c38b17dbbbc63cde8d6ecea6ec51f4
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/LICENSE
+    shows: 'LICENSE body: the stock "MIT License" text, "Copyright (c) 2024-2025 DeepSeek-TUI Contributors".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 25b5d5a7553af7604772f65aac936540d7e9f5562a9e6a8ca9d02e4f628e9d51
+    establishes:
+    - license
+  - url: https://api.github.com/repos/codewhale-hq/Codewhale/git/trees/HEAD?recursive=1
+    shows: The recursive tree, not truncated, lists 6,236 entries including 46 Rust crates under "crates/" (engine, tui, app-server,
+      sandbox, mcp, cloud-facts) and no ee, enterprise, commercial or proprietary path.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: c94c5193c15ea93aacf713e2ffdb1401f561d8dc149e83e633e3cecab0c717a3
+    establishes:
+    - source
+    - core-gated
+  - url: https://codewhale.net/en/faq
+    shows: 'FAQ, "How much does Codewhale cost?": "The agent and the terminal app are free and MIT licensed. The desktop app
+      is free to download. With your own API key you pay the provider directly".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 663b1ac34dbbd8238acb653ff9824980a2bda000508cbc5b9be2e800030c3815
+    establishes:
+    - core-gated
+  - url: https://codewhale.net/en/legal/terms
+    shows: 'Terms of service: "Nothing in Codewhale is for sale right now"; cloud computers "are available only to accounts
+      we have given access. We do not charge for that access"; "Using Codewhale on your own computer with your own model provider
+      does not depend on this access."'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: a8321c8ce767cfcfbf2322b97d99d60ac93a9e0b7d1c605f3cbdd584923631a4
+    establishes:
+    - core-gated
+  - url: https://api.github.com/orgs/codewhale-hq/repos?per_page=100
+    shows: 'The organization''s ten public repositories: Codewhale, codewhale-plugin-marketplace, codewhale-cu-plugin, codewhale-ratatui,
+      four GPUI component forks or libraries, CodeWhale-VSCode and .github; none holds a desktop app.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 48786f0f201338267c0c16b066f1d5246f73c12d802d22ad1ba2e1059f03a658
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/web/data/desktop-published-release.json
+    shows: 'Desktop release record for "v0.10.5": signed .dmg images, a .deb and an AppImage, each served from "https://downloads.codewhale.net/desktop/"
+      rather than GitHub releases.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 7030b089e281b844d48068373fc341f8cb939ab170b6981a106e478331b2dd33
+    establishes:
+    - source
+adoption:
+  level: 2
+  reach: 10K-100K
+  signal_type: usage_volume
+  confidence: low
+  banded_quantity: 'about 45,000 downloads a month: 503,874 lifetime downloads of the main codewhale-<target> binaries (deepseek-<target>
+    before the 0.8.41 rename) across 140 GitHub releases since 2026-01-20, averaged over the 11.1 months to 2026-12-25'
+  note: Adoption is read from downloads of the main binary on GitHub releases, which the install script, the npm wrapper and
+    in-place updates all fetch, counted back through the releases published as DeepSeek TUI. It is a lifetime average rather
+    than a trailing monthly figure, and it leaves out the desktop app, which downloads from the vendor's own server, while
+    upgrades and reinstalls push it up.
+  sources:
+  - url: https://api.github.com/repos/codewhale-hq/Codewhale/releases?per_page=100
+    shows: 'Releases page 1: 100 releases from v0.6.5 (2026-04-27) to v0.10.5 (2026-12-09), whose codewhale-<target> binaries
+      sum to 324,407 downloads and deepseek-<target> binaries to 178,213; checksum manifests and codew and codewhale-tui companions
+      are excluded.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 9023f27c344c75c76bbe23ce4ff4fcae422a8107eae2d6ce58c764ce025a5358
+  - url: https://api.github.com/repos/codewhale-hq/Codewhale/releases?per_page=100&page=2
+    shows: 'Releases page 2: the 43 oldest releases, v0.1.0 (2026-01-20) to v0.6.3 (2026-04-27), whose deepseek-<target> binaries
+      sum to 1,254 downloads.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: a5371a2ff273c3d82f381137705ce600252f642d6ec206c8574bb8c658f8c058
+  - url: https://codewhale.net/install.sh
+    shows: 'Install script: "release_base=\"https://github.com/$repo/releases/download/$version\"", "cli_asset=\"codewhale-$target\"",
+      "manifest_asset=\"codewhale-artifacts-sha256.txt\"".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 83388374e7bf63e0cf65b3be77fd2a76c7b68cc1af7571608e383a1bc0e6907f
+  - url: https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/npm/codewhale/scripts/install.js
+    shows: The npm wrapper's postinstall downloads the release binary from GitHub through "releaseAssetUrl(assetName, version,
+      repo)" and checks it against "codewhale-artifacts-sha256.txt".
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 987db90ee6d2688a48bb3bf2c9202be4c4732502814bc851026c6420b2b1eaf3
+  - url: https://api.npmjs.org/downloads/point/last-month/codewhale
+    shows: 14,092 downloads of codewhale from 2026-11-25 to 2026-12-24; each install fetches the same release binaries counted
+      above.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: b86309147e151133c037c8b901efcd74f96435d6c0f5a6eb7f70dd6bbcbf768e
+  - url: https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/docs/PRODUCT.md
+    shows: '"Install: official GitHub Releases first." and "npm and Cargo are secondary packaging routes".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 89c9b529cea46daa50b35e8e0926e53e0357ed054882b5b37c9cb620f9caa860
+capability:
+  score: 4
+  basis: feature_matrix
+  value: 'Autonomy: terminal and desktop coding agent that plans, edits and runs commands under Ask, Accept Edits, Plan, Auto-Review
+    and Full Access modes, with Seatbelt or bubblewrap sandboxing and /undo receipts; tool use: shell, MCP, skills, hooks,
+    plugins, optional macOS Computer Use; multi-agent: sub-agents with typed roles, Fleets across local, SSH and ACP workers,
+    and workflows; model-agnostic: 50 built-in provider routes plus OpenAI-compatible and local runtimes; extras: headless
+    exec, local web client, Runtime API, ACP server, GitHub PR review. No published benchmark result.'
+  confidence: medium
+  relative_to: openhands
+  relation: one_below
+  comparison:
+    last_attested: '2026-12-25'
+    sources:
+    - url: https://index.openhands.dev/issue-resolution
+      shows: 'OpenHands Index Issue Resolution leaderboard, the root''s discriminating claim unchanged: "claude-fable-5 (SDK
+        v1.18.1)", "Average Score: 95.800"; "MiniMax-M3 (SDK v1.18.1)", "Average Score: 76.400", "Openness: open".'
+      accessed: '2026-12-25'
+      http_status: 200
+      content_sha256: 3550670d64c73e1130c24114f0a31178e3542f38c7bf9876aa6842f9c3370b93
+    - url: https://raw.githubusercontent.com/OpenHands/OpenHands/main/README.md
+      shows: 'OpenHands README: "Run OpenHands, Claude Code, Codex, Gemini, Pi, OpenCode, or any ACP-compatible agent across
+        local, remote, and cloud backends."'
+      accessed: '2026-12-25'
+      http_status: 200
+      content_sha256: 8c04b4df8eefb8ea2a182568b1d659ee40759fea55ed744677b82abc5e0e2b73
+  note: 'Codewhale covers what a full coding agent is expected to do: it plans, edits and runs commands under approval modes
+    and an OS sandbox, delegates to sub-agents and fleets, takes MCP servers, skills, hooks and plugins, and serves editors
+    over the Agent Client Protocol. It sits a step below OpenHands because it publishes no benchmark result, so nothing places
+    it among the measured leaders.'
+  last_verified: '2026-12-25'
+  sources:
+  - url: https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/README.md
+    shows: 'README: "Sub-agents, Fleets, and workflows"; "MCP, skills, hooks, and plugins"; "50+ built-in providers and local
+      models"; entry points `codewhale exec`, `codewhale web`, `codewhale review --pr N`, `codewhale app-server --http` and
+      `codewhale serve --acp`; "All entry points share one Rust engine".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: b8cec4430b6b3b8404020e4f19097e05442646efbb0bb0db476bf80201ffeed3
+  - url: https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/docs/SUBAGENTS.md
+    shows: '"a parent launches a focused `general`, `explore`, `planner`, `reviewer`, `implement`, `test`, or `advisor` through
+      `agent` and gets back an `agent_id`".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 0a441a3540f9b7d5102314edab803580e99ad34b0967dab3dde0909ecb2734cd
+  - url: https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/docs/FLEET.md
+    shows: '"Agent fleet is the local-first roster and member-selection layer for durable multi-worker runs"; "SSH, Tailscale,
+      and external ACP/CLI workers launch a headless `codewhale exec` run".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 6735936bdc9acb243eaed316d2789faf929c3ac3ed37bc3d7f39794fdf74f272
+  - url: https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/docs/SANDBOX.md
+    shows: 'Platform table: Seatbelt on macOS "Automatic when the runtime probe succeeds", Bubblewrap on Linux "Default when
+      installed", and "No OS wrapper" on Windows.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 85c317510c28165ae80a8e088d5a24d5ae3c3b419806ee4cc101d68893dffc69
+  - url: https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/docs/PRODUCT.md
+    shows: '"Absent, do not fabricate: testimonials, customer logos, benchmarks, pricing or session video."'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 89c9b529cea46daa50b35e8e0926e53e0357ed054882b5b37c9cb620f9caa860
