@@ -14,27 +14,32 @@ openness:
       detail: training, fine-tuning and inference
     license:
     - name: Apache-2.0
-      detail: repository license; no separate checkpoint terms
+      detail: openpi repository code
+    - name: Gemma-License
+      detail: checkpoint weights; openpi's own weight loader initializes the PaliGemma backbone from Google's
+        released PaliGemma checkpoint before Physical Intelligence's robot-data pretraining
   confidence: medium
-  note: The weights and the full training code are public under Apache-2.0, but the more than ten thousand hours
-    of robot data the base models learned from are not. LeRobot's Hub copies of the same checkpoints are marked
-    with Google's Gemma terms, which Physical Intelligence's own repository does not mention.
-  raw: weights:open(public GCS bucket);data:closed(10k+ hours of robot data, not released);code:open(training, fine-tuning
-    and inference);license:Apache-2.0(repository license; no separate checkpoint terms)
-  last_verified: '2026-09-26'
+  note: The repository code and training pipeline are Apache-2.0, but the base and expert checkpoints are
+    built on Google's PaliGemma, whose terms carry forward to any model built from its weights. The more
+    than ten thousand hours of robot data the checkpoints were further trained on is not published.
+  raw: weights:open(public GCS bucket);data:closed(10k+ hours of robot data, not released);code:open(training,
+    fine-tuning and inference);license:Apache-2.0(openpi repository code)+Gemma-License(checkpoint weights;
+    openpi's own weight loader initializes the PaliGemma backbone from Google's released PaliGemma checkpoint
+    before Physical Intelligence's robot-data pretraining)
+  last_verified: '2026-12-25'
   sources:
   - url: https://cdn.jsdelivr.net/gh/Physical-Intelligence/openpi/LICENSE
     shows: 'LICENSE: the Apache License, Version 2.0 text.'
-    accessed: '2026-09-26'
+    accessed: '2026-12-25'
     http_status: 200
     content_sha256: 43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1
     establishes:
     - license
   - url: https://cdn.jsdelivr.net/gh/Physical-Intelligence/openpi/README.md
-    shows: 'README: base checkpoints pi0_base, pi0_fast_base and pi05_base and expert checkpoints download from
-      gs://openpi-assets; "pre-trained on 10k+ hours of robot data" with no dataset named; fine-tuning guide and
-      configs; no separate license for the checkpoints.'
-    accessed: '2026-09-26'
+    shows: 'README: base checkpoints pi0_base, pi0_fast_base and pi05_base and expert checkpoints download
+      from gs://openpi-assets; "pre-trained on 10k+ hours of robot data" with no dataset named; fine-tuning
+      guide and configs; no separate license for the checkpoints.'
+    accessed: '2026-12-25'
     http_status: 200
     content_sha256: 567fc57766bd736664f50126cab8145af4071ca16cc5e238f2b11e369169c3b5
     establishes:
@@ -44,16 +49,41 @@ openness:
     - license
   - url: https://ungh.cc/repos/Physical-Intelligence/openpi/files/main
     shows: 'Repository tree: training and fine-tuning scripts and configs in the repository.'
-    accessed: '2026-09-26'
+    accessed: '2026-12-25'
     http_status: 200
     content_sha256: 1f15381ec4762c5c6fbe6df11e2790a792feeb8d8593ea4ce6bfe187d1cfe6be
     establishes:
     - code
   - url: https://huggingface.co/api/models/lerobot/pi0_base
-    shows: 'Hub API for LeRobot''s port lerobot/pi0_base: license gemma.'
-    accessed: '2026-09-26'
+    shows: 'Hub API for LeRobot''''s port lerobot/pi0_base: cardData license "gemma", base_model "google/paligemma-3b-pt-224".'
+    accessed: '2026-12-25'
     http_status: 200
-    content_sha256: a1f8678c8e1e0e33bc5be3366f3f23136fd28f3a1512ad9656137ac38d0ba580
+    content_sha256: be46a036fda6c345f32dc4e373962c68a73d667d8e97622efd9d3d051090f447
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/Physical-Intelligence/openpi/main/src/openpi/models/pi0.py
+    shows: 'Model source: "import openpi.models.gemma as _gemma" and the architecture builds a PaliGemma
+      module (self.PaliGemma = nnx.Dict(llm=llm, img=img)), not a lookalike.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 24b32d7c6ed5e409459afa8ca5af96a4dae09c2dcdf48e828907e411f4f12342
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/Physical-Intelligence/openpi/main/src/openpi/training/weight_loaders.py
+    shows: PaliGemmaWeightLoader "Loads weights from the official PaliGemma checkpoint", downloading gs://vertex-model-garden-paligemma-us/paligemma/pt_224.npz
+      before Physical Intelligence's own training runs on top of it.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: a54ac3222f81f8c6233241bc16b6f369c9416cdaa83f7058f96f7ddcfde1a3b4
+    establishes:
+    - license
+  - url: https://ai.google.dev/gemma/terms
+    shows: Gemma Terms of Use, Appendix names PaliGemma and PaliGemma 2 as covered models, and section 1.1(e)
+      defines a Model Derivative to include a model created by transferring the patterns of Gemma's weights
+      to make it perform similarly.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 9296cfd65baa0f25d3f96330942aaab57659a8fe8ad0dbfe776d57a5ddd08069
     establishes:
     - license
 adoption:
