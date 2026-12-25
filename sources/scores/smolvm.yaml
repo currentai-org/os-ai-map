@@ -1,0 +1,194 @@
+product: smolvm
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI; smolvm's own code and the bundled libkrun VMM fork
+    - name: LGPL-2.1
+      detail: OSI, LGPL-2.1-only; the libkrunfw library that carries the guest kernel, shipped in every release bundle
+    - name: GPL-2.0
+      detail: OSI, GPL-2.0-only; the Linux guest kernel inside libkrunfw, with its source in the pinned submodule
+    source:
+      value: public
+      detail: Rust engine, CLI, guest agent and Kubernetes shim, with the libkrun and libkrunfw forks pinned as submodules
+    core-gated:
+      value: ungated
+      detail: smol machines, inc. sells smol cloud as a separate hosted service whose terms exclude the Apache-2.0 engine,
+        and the repository tree has no enterprise path or license key
+    context:
+      service:
+        value: smol cloud, a usage-billed hosted microVM service sold beside the engine
+  confidence: high
+  note: smolvm is Apache-2.0, and the libraries it bundles, the libkrun virtual machine monitor and a guest Linux kernel,
+    are published under open source licenses in forks pinned to each release. Its company sells a hosted cloud for running
+    the same machines, but the engine and command-line tool run locally with nothing held back and no agreement with the
+    vendor.
+  raw: license:Apache-2.0(OSI; smolvm's own code and the bundled libkrun VMM fork)+LGPL-2.1(OSI, LGPL-2.1-only; the libkrunfw
+    library that carries the guest kernel, shipped in every release bundle)+GPL-2.0(OSI, GPL-2.0-only; the Linux guest kernel
+    inside libkrunfw, with its source in the pinned submodule);source:public(Rust engine, CLI, guest agent and Kubernetes shim,
+    with the libkrun and libkrunfw forks pinned as submodules);service:smol cloud, a usage-billed hosted microVM service sold
+    beside the engine;core-gated:ungated(smol machines, inc. sells smol cloud as a separate hosted service whose terms exclude
+    the Apache-2.0 engine, and the repository tree has no enterprise path or license key)
+  last_verified: '2026-12-25'
+  sources:
+  - url: https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: stock "Apache License" "Version 2.0, January 2004" text, with the appendix line "Copyright
+      2024-2025 smolvm contributors" and no added terms.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: ac6a4050f2f415a02f3c223ddee932a07de627bc143059e9a1ea9df088e46909
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/THIRD-PARTY-NOTICES.md
+    shows: '"Release bundles also ship the following third-party libraries": libkrun under "Apache License 2.0" and libkrunfw
+      under "LGPL-2.1-only (library), GPL-2.0-only (the Linux kernel it bundles)", each from a smol-machines fork pinned as
+      a submodule; virglrenderer, MoltenVK, libepoxy, crun and the Alpine guest image carry MIT, Apache-2.0, GPL or LGPL terms.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 6ad01094d9656f2835d8cd39902729dd3d36496067e90e49926e074cebc2c578
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/smol-machines/libkrunfw/HEAD/README.md
+    shows: 'License section of the libkrunfw fork: the "Linux kernel" is "GPL-2.0-only", and "Library code, including automatically-generated
+      code" is "LGPL-2.1-only".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 9c701c7fe74f9558bb314e2a41bc2164d994a106eae67684eac19f9aa2580409
+    establishes:
+    - license
+  - url: https://api.github.com/repos/smol-machines/smolvm
+    shows: 'Repo record for smol-machines/smolvm: "fork": false, "archived": false, "language": "Rust", "spdx_id": "Apache-2.0",
+      "created_at": "2025-12-18T23:25:15Z", "pushed_at": "2026-12-25T14:37:37Z".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 8d3c56fa1fc5030d800d1220626437c639ee627830e067fba756a323fa4d396c
+    establishes:
+    - source
+  - url: https://api.github.com/repos/smol-machines/smolvm/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 1,415 entries: src/, crates/ (agent, checkpoint, network, CUDA shims,
+      containerd shim), libkrun and libkrunfw submodules, lib/ with provenance files for the bundled libraries, and one root
+      LICENSE, with no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 55c656232cf506168a54eb7c984e1d9f3610f1ee1e11c328bd49555a433ca5a7
+    establishes:
+    - source
+    - core-gated
+  - url: https://smolmachines.com/terms
+    shows: 'Terms of Service for the hosted platform, "operated by smol machines, inc.": "The open-source smolvm engine is
+      licensed separately under Apache-2.0 and is not covered by these terms; running it yourself needs no agreement with
+      us."'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 68e9a9f70381527269bcb87f68b91b92f4288dc2f1b7848a5b36d20dbf7d6cf4
+    establishes:
+    - core-gated
+  - url: https://smolmachines.com/faq
+    shows: '"smolvm is the open-source engine and CLI for running isolated Linux virtual machines locally. smol cloud is the
+      managed service for running smolvm-based workloads in the cloud."; teams "can also run smolvm on their own servers."'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 4607b678a038cd51f0ef5a5ceed598eaa5005316ecabf1f47db0dcabbffd6049
+    establishes:
+    - core-gated
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 7,490 GitHub stargazers on smol-machines/smolvm, the product's only declared artifact
+  note: smolvm installs from its vendor's own Homebrew tap, an install script and release archives on GitHub, none of which
+    publishes a usage count the map can read, so GitHub stars are the only adoption signal. A star marks attention rather
+    than use, and the separately packaged smolmachines SDKs, which embed the engine, are not counted here.
+  sources:
+  - url: https://api.github.com/repos/smol-machines/smolvm
+    shows: 'Repo metadata for smol-machines/smolvm: "stargazers_count": 7490, "forks_count": 409, "created_at": "2025-12-18T23:25:15Z".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 8d3c56fa1fc5030d800d1220626437c639ee627830e067fba756a323fa4d396c
+  - url: https://api.github.com/repos/smol-machines/smolvm/releases?per_page=10
+    shows: 'Ten releases from v1.45.0 ("published_at": "2026-12-22T10:33:54Z") to v1.45.9 (2026-12-25), none a pre-release,
+      each with archives such as "smolvm-1.45.9-darwin-arm64.tar.gz", "smolvm-1.45.9-linux-x86_64.tar.gz" and "smolvm-1.45.9-windows-x86_64.zip".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 2af0369242a3d3c074e0da9f0960cd75a77b2cc3ca24d9a94800258c3ef4c1eb
+  - url: https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/README.md
+    shows: 'Install section: "brew install smol-machines/tap/smolvm" and "curl -sSL https://smolmachines.com/install.sh |
+      bash", with Windows run from the "windows-x86_64" release; the SDKs install as "npm install smolmachines", "pip install
+      smolmachines" and "cargo add smolmachines", with "Source and docs:" pointing to smol-machines/smol.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: f1bd9437ee973ae8a9d94e68d88f873b82ba5ea5c1ce885b2b3417f625a8509e
+  - url: https://raw.githubusercontent.com/smol-machines/homebrew-tap/HEAD/README.md
+    shows: 'The tap README: "brew install smol-machines/tap/smolvm" "installs the self-contained release tarball (the smolvm
+      wrapper, its binary, the libkrun libraries, and the guest agent rootfs)".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: c07c03c329d2fb05afede63c6503f4f426e0a11ebf2d3e46bf94ac03e1cb55ad
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: 'isolation strength read from the README and docs: a hardware-virtualized VM with its own guest kernel per
+    workload on KVM, Hypervisor.framework or WHP, project-published boot under 200 ms to agent ready, memory returned to
+    the host through a balloon, live copy-on-write branching and portable checkpoints, and a containerd shim for Kubernetes
+    pods; single-host engine with no fleet of its own; one below firecracker'
+  value: 'isolation:hardware-virtualized microVM with its own guest kernel per workload (libkrun VMM on KVM, Hypervisor.framework
+    or Windows Hypervisor Platform), networking off by default with host allow-lists and credential substitution; cold-start:project-published
+    figure only, under 200 ms to agent ready, no independent measurement; overhead:elastic guest memory through virtio balloon
+    on macOS and Linux, idle vCPUs sleep in the hypervisor; persistence:persistent machines, live copy-on-write branches,
+    checkpoints of RAM, CPU state and disks that resume on another host, single-file .smolmachine packs; runtime breadth:any
+    OCI image, Vulkan and CUDA API remoting for GPU work, nested virtualization; scale:single-host engine and embeddable library,
+    Kubernetes pods as microVMs through a containerd shim v2 RuntimeClass, no published fleet figure'
+  relative_to: firecracker
+  relation: one_below
+  confidence: medium
+  note: smolvm runs each workload in its own virtual machine and guest kernel through libkrun, and can branch or checkpoint
+    a running machine and resume it on another host. Its isolation matches Firecracker's, but it is a single-host engine with
+    a Kubernetes shim and no record of Firecracker's fleet scale, which puts it a step below, beside Kata Containers.
+  comparison:
+    last_attested: '2026-12-25'
+    sources:
+    - url: https://firecracker-microvm.github.io/
+      shows: 'Project site: "On KVM, boot a microVM in <125ms and create up to 150 per second per host." and "On KVM, <5 MiB
+        overhead per microVM. Pack thousands on a single server with built-in rate limiters."; it lists AWS Lambda MicroVMs
+        as a managed service built on Firecracker.'
+      accessed: '2026-12-25'
+      http_status: 200
+      content_sha256: a06199b90ab9c64343013d03242283b44be6c3e131c84add8f7597fa5ae83127
+    - url: https://raw.githubusercontent.com/firecracker-microvm/firecracker/main/README.md
+      shows: '"Firecracker was developed at Amazon Web Services to accelerate the speed and efficiency of services like AWS
+        Lambda and AWS Fargate."'
+      accessed: '2026-12-25'
+      http_status: 200
+      content_sha256: ebc829a2d1f49cd654d009410a7597ddfadfe3c31bc8d2c7a142fd8cbdde9ce3
+  last_verified: '2026-12-25'
+  sources:
+  - url: https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/README.md
+    shows: '"Each workload runs in a hardware-virtualized VM with its own guest kernel"; libkrun "is the VMM" and libkrunfw
+      "supplies the guest kernel"; "memory is elastic via virtio balloon"; the comparison table gives smolvm''s boot time
+      as "<200ms to agent ready"; "branches are copy-on-write children of a live machine".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: f1bd9437ee973ae8a9d94e68d88f873b82ba5ea5c1ce885b2b3417f625a8509e
+  - url: https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/docs/branching.md
+    shows: '"A branch is a live fork: an independent copy-on-write child that resumes with the source''s running processes,
+      memory, and disk."; batch branching with "--count 8" and "--parallel 8".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 155e6c3d270f7800017c3bb18e34f325a43fef690b8132f76bf472b13f8c82a7
+  - url: https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/docs/kubernetes.md
+    shows: 'smolvm ships a "containerd shim v2", "so Kubernetes runs a pod as its own microVM through a `RuntimeClass`, the
+      same integration point Kata uses."'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: b3e7567e256a034c41990f288e0ce97c39bf0c37524ae9e4e69f7fe26566450a
+  - url: https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/docs/security-model.md
+    shows: '"smolvm strengthens the guest/host boundary by giving each workload a separate VM and guest kernel. It is not,
+      by itself, a hardened multi-user control plane"; the CLI and VMM processes "run with the permissions of the invoking
+      host user".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: aa081637b3ddb1f5d9a3804b44624b0909795b8b6f529f3b232e773f21cf9df3
