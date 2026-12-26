@@ -2473,11 +2473,12 @@ held:
       since: '2026-10-07'
   smolvm:
     adoption:
-      because: The initial level was set on 2026-12-25 from a hand-read GitHub star count for smol-machines/smolvm, which sets
-        a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That
-        run's re-dating PR dates the axis and releases this hold.
+      because: The level was set on 2026-12-26 from a hand-read count of GitHub release-asset downloads of the smolvm-<version>-<platform>
+        archives released in the trailing 30 days, which sets a level but earns no date. No scheduled reconciliation can date
+        the axis, because its route for this product reads GitHub stars, a different instrument. The axis takes the read-based
+        path. An update-product pass that re-reads the release counts and finds the same level dates it and releases this
+        hold.
       since: '2026-12-25'
-      settled_by: scheduled_reconciliation
   spec-kit:
     adoption:
       because: Not a re-band. The record bands on a download count no bridged route reads, so the reconciliation
