@@ -19754,6 +19754,582 @@
             ]
           },
           "version_note": "Declares the six chat checkpoints. Nanbeige's own GGUF, FP8, INT8, INT4 and GPTQ builds are quantizations of them, the DFlash and DSpark repositories are draft models, and the base models are a separate line, so none of those are declared."
+        },
+        {
+          "slug": "agent-venus",
+          "product": "Agent-Venus",
+          "org_slug": "inclusion-ai",
+          "org": "inclusionAI (Ant Group)",
+          "type": "model",
+          "description": "Agent-Venus models are multimodal mixture-of-experts agents for tool use, terminal and file work, web browsing and search, and desktop computer use. The family has two models post-trained on different Qwen bases: a 125B model with 6B active parameters on Qwen3.8-Flash-Next and a 35B model with 3B active on Qwen4-35B-A3B. Ant Group's Venus team runs safety training in the same task environments as capability training.",
+          "openness": {
+            "score": 3,
+            "class": "open_weights",
+            "components": "weights:open(safetensors on HF inclusionAI/Agent-Venus-35BA3B and inclusionAI/Agent-Venus-125BA6B, both ungated);post-training-data:described(the technical report and README describe three post-training stages (mid-training with safety examples, supervised fine-tuning that masks the loss on flawed turns, and safety annealing with capability replay) without releasing the data, and none of inclusionAI's Venus datasets is this mixture);code:partial(the Agent-Venus repository (Apache-2.0) holds evaluation prompts, tool definitions, the Venus Browser harness and a computer-use skill, with no post-training scripts or configs);license:Apache-2.0(OSI, Agent-Venus-35BA3B, with the full Apache 2.0 text as the model repository's LICENSE);base:Qwen4-35B-A3B;checkpoints:Agent-Venus-125BA6B, Qwen-Community-License-1.0(the larger model, tuned from Qwen3.8-Flash-Next, ships Qwen's license unchanged, so model-as-a-service and AI coding or office assistant businesses need a separate license from Qwen for commercial use. The 35B model is tuned from a different base and can be taken instead, so this license does not govern)",
+            "governing_release": "Agent-Venus-35BA3B",
+            "confidence": "high",
+            "note": "Agent-Venus-35BA3B ships under Apache-2.0, an open-source license, and its terms are the ones read here, while the capability score reads the larger Agent-Venus-125BA6B. Anyone can take the 35B model instead of the 125B, whose Qwen community license makes hosted-model and AI coding or office assistant businesses get a separate license before commercial use. The training stages are described but the data is not released, and the repository holds evaluation and serving code rather than training code.",
+            "last_verified": "2026-12-25",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/inclusionAI/Agent-Venus-35BA3B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name",
+                "shows": "Hub record for inclusionAI/Agent-Venus-35BA3B: \"gated\":false, \"private\":false, \"disabled\":false, cardData \"license\":\"apache-2.0\", \"base_model\":\"Qwen/Qwen4-35B-A3B\", \"base_model_relation\":\"finetune\"; files model-00000-of-00141.safetensors through model-00140-of-00141.safetensors and LICENSE.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "0535bada94999363e6db2011d0a719569a1c49b4cb9f90dfb8b88b6b45767155",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/raw/main/LICENSE",
+                "shows": "The Apache License, \"Version 2.0, January 2004\", in full.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/inclusionAI/Agent-Venus-125BA6B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name",
+                "shows": "Hub record for inclusionAI/Agent-Venus-125BA6B: \"gated\":false, \"private\":false, \"disabled\":false, cardData \"license\":\"other\", \"license_name\":\"qwen-community-1.0\", \"base_model\":\"Qwen/Qwen3.8-Flash-Next\"; files model-00000-of-00163.safetensors through model-00162-of-00163.safetensors and LICENSE.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "4370e1621b31fd63c13f109e003f17681d54ac496bedef27b31742b73f5a7caf",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/raw/main/LICENSE",
+                "shows": "Titled \"Qwen Community License 1.0\", \"Copyright (c) 2026 Qwen\". A licensee that \"conducts a Model as a Service or AI Work Assistant business\" must \"obtain a separate license from Qwen before Using the Software or its derivative works for any commercial purpose\"; internal use is excepted. The digest matches the Qwen3.8-Flash-Next LICENSE.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "a0dc422560841fd68e06d974907f8b4c709bca44a67daad2b528437bdf676c08",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/inclusionAI/Agent-Venus/HEAD/README.md",
+                "shows": "Repository README: \"Post-training has three stages. **Mid-training** introduces safety examples alongside tasks from all four domains. **Supervised fine-tuning** masks the loss on flawed turns ... **Safety annealing** mixes safety examples with capability replay at a 1:15 token ratio.\" The Reproduction section links the benchmark codebook and the Venus Browser harness; no training data or training scripts are linked.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "ef7110768ee79ee22e56d0c0872626d2b4e41331a48937c540a26306fcebf527",
+                "establishes": [
+                  "post-training-data",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://arxiv.org/html/2612.39625v1",
+                "shows": "Technical report, Venus Team, Ant Group: \"We use TorchTurbo\" (footnoted https://github.com/inclusionAI/TorchTurbo) \"to post-train Agent-Venus on superpods built with domestically developed AI accelerators\" and \"We release and evaluate two model scales produced with our three-stage post-training recipe\". The only code release it names is the SaaS-Bench and WebArena-Verified harness: \"Code is released in our GitHub repository.\" No data release is linked.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "83f726fbfc5f20b3105eea7c8e8758bdd5a9c25fb06d5a9790d67f05ee2a23af",
+                "establishes": [
+                  "post-training-data",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/inclusionAI/Agent-Venus",
+                "shows": "Repository record for inclusionAI/Agent-Venus: \"fork\": false, \"archived\": false, license \"spdx_id\": \"Apache-2.0\", \"created_at\": \"2026-12-22T08:10:09Z\", \"pushed_at\": \"2026-12-25T08:36:04Z\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "fe9b1498c2843f8514d3679f10a245df5b2a583ce3b4c1afbd649397147ec371",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/inclusionAI/Agent-Venus/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree, \"truncated\": false, 199 entries under venus-browser/, skills/, codebook/, benchmarks/ and assets/, plus LICENSE, LEGAL.md and the READMEs; no training script, training config or dataset.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "9820584b13cd9a20a64c9ca99f03d79783fb3ba2d92b3fa263bfa965bad90531",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/inclusionAI/Agent-Venus/HEAD/LICENSE",
+                "shows": "The Apache License, Version 2.0, in full, covering the repository code.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/datasets?author=inclusionAI&search=venus&limit=100",
+                "shows": "inclusionAI's Venus datasets are VenusBench-GD, VenusBench-CAPTCHA and Skill-Venus-Data; none is the Agent-Venus post-training mixture.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "9ee3addbb8d811c8bd4daa993ca7839510a18eb3232fd2d394a3de44c6520d64",
+                "establishes": [
+                  "post-training-data"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/datasets/inclusionAI/Skill-Venus-Data/raw/main/README.md",
+                "shows": "Skill-Venus Data card: \"Skill-Venus: Towards Agent-Oriented Skill Search\", a skill corpus, retrieval and end-to-end benchmarks, and training examples for skill retrievers, released with its own paper (arXiv 2611.38132).",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "f6b0492f8e35dccdef099d9b35a846fdff241f97fb0631799f6abb4bb1f97e81",
+                "establishes": [
+                  "post-training-data"
+                ]
+              }
+            ],
+            "bucket": "open-ish",
+            "components_parts": [
+              {
+                "key": "weights",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "safetensors on HF inclusionAI/Agent-Venus-35BA3B and inclusionAI/Agent-Venus-125BA6B, both ungated"
+                  }
+                ]
+              },
+              {
+                "key": "post-training-data",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "described",
+                    "detail": "the technical report and README describe three post-training stages (mid-training with safety examples, supervised fine-tuning that masks the loss on flawed turns, and safety annealing with capability replay) without releasing the data, and none of inclusionAI's Venus datasets is this mixture"
+                  }
+                ]
+              },
+              {
+                "key": "code",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "partial",
+                    "detail": "the Agent-Venus repository (Apache-2.0) holds evaluation prompts, tool definitions, the Venus Browser harness and a computer-use skill, with no post-training scripts or configs"
+                  }
+                ]
+              },
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "OSI, Agent-Venus-35BA3B, with the full Apache 2.0 text as the model repository's LICENSE"
+                  }
+                ]
+              },
+              {
+                "key": "base",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "Qwen4-35B-A3B"
+                  }
+                ]
+              },
+              {
+                "key": "checkpoints",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "Agent-Venus-125BA6B, Qwen-Community-License-1.0",
+                    "detail": "the larger model, tuned from Qwen3.8-Flash-Next, ships Qwen's license unchanged, so model-as-a-service and AI coding or office assistant businesses need a separate license from Qwen for commercial use. The 35B model is tuned from a different base and can be taken instead, so this license does not govern"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 1,
+            "reach": "<10K",
+            "signal_type": "usage_volume",
+            "confidence": "low",
+            "banded_quantity": "3,882 Hugging Face downloads in the trailing 30 days, summed across Agent-Venus-35BA3B and Agent-Venus-125BA6B, both published on 2026-12-22",
+            "note": "Adoption is measured as Hugging Face downloads of the two Agent-Venus models, summed. Both were published days before this reading, so the monthly window covers only their first days on the Hub and says little yet about sustained use.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models?author=inclusionAI&search=Agent-Venus&limit=100&full=true",
+                "shows": "inclusionAI's Agent-Venus listing holds two repositories: Agent-Venus-35BA3B with \"downloads\":2300 and Agent-Venus-125BA6B with \"downloads\":1582, both \"gated\":false and created 2026-12-22. inclusionAI publishes no quantized builds of either.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "952434a473cfb8919884bf6c35ae5dbabd44fffc0821c2d684c0aa602e4350ec"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "benchmark",
+            "basis_detail": "inclusionAI's 20-benchmark agent capability table on the model cards; neither Agent-Venus model has an Artificial Analysis Intelligence Index score",
+            "value": "Agent-Venus-125BA6B averages 68.2 across the 20 capability benchmarks on its card and Agent-Venus-35BA3B 64.3, against 61.0 for Qwen3.8-Flash-Next and 57.3 for Qwen4-35B-A3B in the same table; the 125B model scores 88.8 on Terminal-Bench 2.1, 34.3 on Terminal-Bench 4.1 and 85.9 on OSWorld-Verified. On the Artificial Analysis index, Muse Glimmer 1.5 scores 31 and Qwen4-35B-A3B 24.",
+            "relative_to": "muse-glimmer",
+            "relation": "at",
+            "confidence": "medium",
+            "note": "This score reads Agent-Venus-125BA6B, the stronger of the two models. Neither model has an Artificial Analysis score, so the comparison runs through Qwen4-35B-A3B, which the smaller Agent-Venus model and Muse Glimmer each beat in their makers' own tests. The two vendors' test setups differ widely, even for that shared base model, so Agent-Venus is placed level with Muse Glimmer and not above it.",
+            "comparison": {
+              "last_attested": "2026-12-25",
+              "sources": [
+                {
+                  "url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+                  "shows": "\"Muse Glimmer 1.5 (Xhigh) scores 31 on the Artificial Analysis Intelligence Index, placing it well above average among other open weights models with 4B–40B parameters (median: 17)\"; Intelligence rank \"# 1 / 6\"; the index is v5.1.1.",
+                  "accessed": "2026-12-25",
+                  "http_status": 200,
+                  "content_sha256": "129afd36586a42b960c3e93665da9c67b6332b9f231ae8b8042643787804ad4e"
+                },
+                {
+                  "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md",
+                  "shows": "Muse Glimmer 1.5 card results table against Qwen4-35B-A3B: Artificial Analysis Intelligence Index (v5.0.2) 34 against 25, AutomationBench (AA) 65.0 against 57.9, Terminal-Bench 4.1 (AA) 34.9 against 21.2, OSWorld v2.1 32.1 against 17.2. The digest matches the one the peer cites.",
+                  "accessed": "2026-12-25",
+                  "http_status": 200,
+                  "content_sha256": "3b95f2f4f54dddb7096d71d6218dcf711b7c1f815610d5baa50c3ec329ca42d6"
+                }
+              ]
+            },
+            "last_verified": "2026-12-25",
+            "sources": [
+              {
+                "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/raw/main/README.md",
+                "shows": "Capability table, 20 benchmarks: \"Mean\" 64.7 DeepSeek-V4.1-Flash-1017, 61.3 GLM-5.3-Flash, 60.8 Hy4-Flash, 61.0 Qwen3.8-Flash-Next, 57.3 Qwen4-35B-A3B, 64.3 Agent-Venus-35BA3B, 68.2 Agent-Venus-125BA6B; the 125B row reads Terminal-Bench 2.1 88.8, Terminal-Bench 4.1 34.3, OSWorld-Verified 85.9. \"The 35B model outperforms Qwen4-35B-A3B on 19 benchmarks and ties it on WebArena-Verified.\"",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "ba06a1b8db92013b7b6c9917269fc4a101e20dc7fd174aa975f08835fe6dc5b4"
+              },
+              {
+                "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/raw/main/README.md",
+                "shows": "The 35B card carries the same capability table, with Agent-Venus-35BA3B at MCP-Atlas 85.7, Terminal-Bench 2.1 86.7, OSWorld-Verified 83.1 and a mean of 64.3.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "694bc1cb5996c518ff930ae7d0a4ecbfdd1aed7c9de0e0a551b252a64b27c839"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/inclusionAI/Agent-Venus/HEAD/benchmarks/README.md",
+                "shows": "Evaluation protocols: \"Terminal-Bench 2.1 | Mean Pass@1 over five runs with Terminus 2.\"; Terminal-Bench 4.1 uses mini-SWE-agent, \"We use the Artificial Analysis score for Qwen3.8-Flash-Next\"; OSWorld 2.1 scores for Hy4-Flash, GLM-5.3-Flash and Qwen3.8-Flash-Next \"are full-set partial scores from Tencent's Hy4-Flash model card.\"",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "17cfa73fcd249fc1d2e90547de638f100d4794896b9e42f500bc08fd97c464cf"
+              },
+              {
+                "url": "https://arxiv.org/abs/2612.39625",
+                "shows": "Abstract: \"Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone\"; submitted 23 Dec 2026.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "94a3b88a7108668edd5cc7e0583abc9cc9c6f38939a3cb00723324c3f8cfbbf0"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+                "shows": "\"Qwen4 35B A3B (Xhigh) scores 24 on the Artificial Analysis Intelligence Index, placing it well above average among other open weights models with 4B–40B parameters (median: 17)\"; the index is v5.1.1.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "58b3c3d6ff99ee18fc86e3c06c5a0ac83a43eee4945ecf35da75cb8a7fe4726b"
+              },
+              {
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "shows": "The leaderboard's embedded model records carry no Agent-Venus entry; Muse Glimmer 1.5 reads intelligenceIndex 30.96. The digest drifts between fetches because the page carries live pricing and throughput figures.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "213187cfcc70d2e262228355498a932b28542fc56d2add6f49731a07838735d4"
+              }
+            ]
+          },
+          "overall_score": 3.1,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.1,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-25",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-25",
+                "reason": "The initial level was set on 2026-12-25 from a hand-read count of Hugging Face downloads of the two Agent-Venus checkpoints, which were published on 2026-12-22, so the trailing 30-day window covered about three days. That sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          }
+        },
+        {
+          "slug": "deepseek-math",
+          "product": "DeepSeekMath",
+          "org_slug": "deepseek",
+          "org": "DeepSeek",
+          "type": "model",
+          "description": "DeepSeekMath-V2 writes natural-language mathematical proofs and grades them with a verifier trained in the same pipeline, re-prompting itself to fix the issues its own check finds. Built on DeepSeek-V3.2-Exp-Base, it targets theorem proving rather than final-answer problems. DeepSeek began the line in 2024 with DeepSeekMath 7B, whose instruct and RL models, the latter trained with DeepSeek's GRPO method, remain published.",
+          "openness": {
+            "score": 3,
+            "class": "open_weights",
+            "components": "weights:open(FP8 safetensors on HF deepseek-ai/DeepSeek-Math-V2, ungated);post-training-data:described(the DeepSeekMath-V2 paper describes the 17,503 AoPS proof problems and the expert-scored proofs used for cold-start RL without releasing them; deepseek-ai publishes no dataset for this model);code:partial(proof generation and verification inference scripts in the GitHub repository; no training or RL code);license:Apache-2.0(OSI; the LICENSE file in the Hugging Face and GitHub repositories is the Apache 2.0 text, covering the repository and the weights);prior-release:DeepSeekMath 7B instruct and RL, DeepSeek-Model-License(the 2024 checkpoints, under the DeepSeek model license with use-based restrictions and MIT-licensed code; an earlier release, so it does not govern)",
+            "governing_release": "deepseek-math-v2",
+            "confidence": "high",
+            "note": "DeepSeekMath-V2's weights are published on Hugging Face under Apache-2.0, an open-source license that covers the repository and the weights alike. DeepSeek releases the code that generates and checks proofs, but not its reinforcement-learning pipeline or the expert-graded proofs it trained on, which the paper describes only in outline.",
+            "last_verified": "2026-12-25",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-Math-V2?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name",
+                "shows": "Hub record for deepseek-ai/DeepSeek-Math-V2: \"gated\":false, \"private\":false, \"disabled\":false, cardData \"license\":\"apache-2.0\"; files model-00001-of-000163.safetensors through model-00163-of-000163.safetensors, LICENSE and inference/generate.py, tagged fp8.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "eaba5fb3c5fdca2c25e0b996f61bef40d27fc71fddee36b3126adb6377fc648c",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/deepseek-ai/DeepSeek-Math-V2/raw/main/LICENSE",
+                "shows": "The unmodified Apache License, Version 2.0 text, with the appendix notice \"Copyright (c) 2023 DeepSeek\". Same digest as the LICENSE file in the GitHub repository.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "9debfe045c2a2755a52d0ae1087605d15770fe6636798c09efd93c1dc732ef28",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/deepseek-ai/DeepSeek-Math-V2/raw/main/README.md",
+                "shows": "Model card: \"DeepSeekMath-V2 is built on top of DeepSeek-V3.2-Exp-Base.\"; \"This repository and the model weights are licensed under [the Apache License, Version 2.0 (Apache 2.0)](LICENSE).\" It links no training data or training code.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "80a3fb436883c9f7ba659eae2dd50fb42c5a387f06fcded088a7fb805e93071d",
+                "establishes": [
+                  "license",
+                  "post-training-data",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-Math-V2/HEAD/LICENSE",
+                "shows": "The Apache License, Version 2.0 text, \"Copyright (c) 2023 DeepSeek\", byte-identical to the Hugging Face copy.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "9debfe045c2a2755a52d0ae1087605d15770fe6636798c09efd93c1dc732ef28",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/deepseek-ai/DeepSeek-Math-V2",
+                "shows": "Repository record for deepseek-ai/DeepSeek-Math-V2: \"fork\": false, \"archived\": false, license \"spdx_id\": \"Apache-2.0\", \"created_at\": \"2025-11-27T06:12:26Z\", \"pushed_at\": \"2025-12-01T07:01:42Z\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "b192b79927c97bc01ad21450debf913fa521c688ba721e8909eccc0ef4ec4116",
+                "establishes": [
+                  "license",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/deepseek-ai/DeepSeek-Math-V2/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree, \"truncated\": false, 25 entries: DeepSeekMath_V2.pdf, LICENSE, README.md, figures/, inference/ (generate.py, main.py, math_templates.py, run.sh, utils.py), inputs/ (CMO2024, CMO2025, IMO2025 and Putnam2024 problem files) and outputs/; no training script or training data.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "1ee99c8a7121acdab0553aa66d7cfa2f7f5187e10a5baa7d0094d7de57c4d4e0",
+                "establishes": [
+                  "code",
+                  "post-training-data"
+                ]
+              },
+              {
+                "url": "https://arxiv.org/pdf/2511.22570",
+                "shows": "DeepSeekMath-V2 paper: \"We crawled problems from Art of Problem Solving (AoPS) contests ... totaling 17,503 problems\", \"had mathematical experts score each proof\", and RL starts from \"a version of DeepSeek-V3.2-Exp-SFT\"; no dataset release is linked. (Quotes read from a pdftotext extraction.)",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "20ffcdebcbb88f24a7f84369fa1d71e2ec584b4d4a0e2e53c958d419103d6c11",
+                "establishes": [
+                  "post-training-data",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/datasets?author=deepseek-ai&limit=100",
+                "shows": "deepseek-ai's dataset listing holds two datasets, DeepSeek-Prover-V1 and DeepSeek-ProverBench; neither is DeepSeekMath-V2 training data.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "16a8eba39dea46f2c2d6ce760dd0986b5e8eb504db919e2a037ca33f6b003b08",
+                "establishes": [
+                  "post-training-data"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-instruct?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name",
+                "shows": "Hub record for deepseek-ai/deepseek-math-7b-instruct: \"gated\":false, cardData \"license\":\"other\", \"license_name\":\"deepseek\", \"license_link\" to DeepSeek-Math/blob/main/LICENSE-MODEL; created 2024-02-05.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "4865ef9a448eef93c6644e6c7513e9b836b6b9675a6f55fdfc78ef4f8f7c560b",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-instruct/raw/main/README.md",
+                "shows": "Card for the 7B instruct model, byte-identical to the RL model's: \"This code repository is licensed under the MIT License. The use of DeepSeekMath models is subject to the Model License. DeepSeekMath supports commercial use.\"",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "de4eedde6aeb07474f30656659b013994d792e7098b7582a1613f6b28c4db5c7",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-Math/HEAD/LICENSE-MODEL",
+                "shows": "DeepSeek License Agreement for the 7B models: \"5. Use-based restrictions. The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore You cannot use the Model and the Derivatives of the Model for the specified restricted uses.\"",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "a3a0e9449cb691a12f4de1d03725fd41326614fdeaf5d80b28c51187da0bed0e",
+                "establishes": [
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open-ish",
+            "components_parts": [
+              {
+                "key": "weights",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "FP8 safetensors on HF deepseek-ai/DeepSeek-Math-V2, ungated"
+                  }
+                ]
+              },
+              {
+                "key": "post-training-data",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "described",
+                    "detail": "the DeepSeekMath-V2 paper describes the 17,503 AoPS proof problems and the expert-scored proofs used for cold-start RL without releasing them; deepseek-ai publishes no dataset for this model"
+                  }
+                ]
+              },
+              {
+                "key": "code",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "partial",
+                    "detail": "proof generation and verification inference scripts in the GitHub repository; no training or RL code"
+                  }
+                ]
+              },
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "OSI; the LICENSE file in the Hugging Face and GitHub repositories is the Apache 2.0 text, covering the repository and the weights"
+                  }
+                ]
+              },
+              {
+                "key": "prior-release",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "DeepSeekMath 7B instruct and RL, DeepSeek-Model-License",
+                    "detail": "the 2024 checkpoints, under the DeepSeek model license with use-based restrictions and MIT-licensed code; an earlier release, so it does not govern"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 1,
+            "reach": "<10K",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "banded_quantity": "6,146 Hugging Face downloads in the trailing 30 days, summed across DeepSeekMath-V2 and the DeepSeekMath 7B instruct and RL checkpoints; the 7B base model is excluded",
+            "note": "Adoption is measured as Hugging Face downloads of DeepSeekMath-V2 and the 7B instruct and RL models, added together. The 7B base model is left out as a pretrained checkpoint, and quantized builds by other publishers are not counted.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models?author=deepseek-ai&search=math&full=true",
+                "shows": "Trailing-30-day downloads in deepseek-ai's math listing: DeepSeek-Math-V2 2,134, deepseek-math-7b-instruct 2,007, deepseek-math-7b-rl 2,005. Not counted: deepseek-math-7b-base at 2,618 and the ESFT-gate-math-lite and ESFT-token-math-lite expert-tuning checkpoints.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "786a04ef751294ca48b8f23dedfdb927cc22585a3e1d25f2c07a05167d96d792"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "benchmark",
+            "basis_detail": "IMO-ProofBench and graded IMO 2025, CMO 2024 and Putnam 2024 proofs in the DeepSeekMath-V2 paper; the model has no Artificial Analysis Intelligence Index entry",
+            "value": "DeepSeekMath-V2 (Heavy, with scaled test-time compute) scores 99.0 on IMO-ProofBench Basic and 61.9 on Advanced, graded by DeepSeek's experts; DeepMind's graders give DeepSeek R1 29.0 and 3.8 and Gemini Deep Think (IMO Gold) 89.0 and 65.7. With the same search it solved 5 of 6 IMO 2025 problems (83.3% of points), scored 73.8% on CMO 2024 and 118 of 120 on Putnam 2024.",
+            "relative_to": "deepseek-r1",
+            "relation": "at",
+            "confidence": "medium",
+            "note": "DeepSeekMath-V2 has no Artificial Analysis index score, so it is compared with DeepSeek-R1 on IMO-ProofBench, an olympiad proof benchmark on which DeepSeek reports it far ahead of R1's independently graded result. It is placed level with R1 rather than above it because DeepSeek's own experts graded its proofs and it publishes no results outside mathematics.",
+            "comparison": {
+              "last_attested": "2026-12-25",
+              "sources": [
+                {
+                  "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+                  "shows": "DeepSeek-R1 card benchmark table, R1 column: AIME 2024 (Pass@1) 79.8, MATH-500 (Pass@1) 97.3, LiveCodeBench (Pass@1-COT) 65.9, SWE Verified (Resolved) 49.2, and GPQA Diamond 71.5 in the eval results, the figures the peer records.",
+                  "accessed": "2026-12-25",
+                  "http_status": 200,
+                  "content_sha256": "ab9abde43993503c33baf8a90178076453186618fd123f393de37f7e7525333f"
+                },
+                {
+                  "url": "https://arxiv.org/pdf/2511.01846",
+                  "shows": "Luong et al., \"Towards Robust Mathematical Reasoning\", Table 6, expert evaluation on IMO-Proof Bench: DeepSeek R1 (queried 2025-09-16) Basic 29.0%, Advanced 3.8%; Gemini Deep Think (IMO Gold) 89.0% and 65.7%. (Read from a pdftotext extraction.)",
+                  "accessed": "2026-12-25",
+                  "http_status": 200,
+                  "content_sha256": "2fec8ddd80a48ed8bc840cf6114ecf8f45500d92d56ebee0a3150a8be023eb67"
+                }
+              ]
+            },
+            "last_verified": "2026-12-25",
+            "sources": [
+              {
+                "url": "https://arxiv.org/pdf/2511.22570",
+                "shows": "Figure 3, IMO-ProofBench expert evaluation: DeepSeekMath-V2 (Heavy) 99.0 Basic and 61.9 Advanced, against Gemini Deep Think (IMO Gold) 89.0 and 65.7 and DeepSeek R1 29.0 and 3.8, \"sourced from Luong et al. (2025), with the exception of DeepSeekMath-V2, which was evaluated by our experts\". Table 1: IMO 2025 83.3%, CMO 2024 73.8%, Putnam 2024 98.3%. (Read from a pdftotext extraction.)",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "20ffcdebcbb88f24a7f84369fa1d71e2ec584b4d4a0e2e53c958d419103d6c11"
+              },
+              {
+                "url": "https://huggingface.co/deepseek-ai/DeepSeek-Math-V2/raw/main/README.md",
+                "shows": "Model card: \"Our resulting model, DeepSeekMath-V2, demonstrates strong theorem-proving capabilities, achieving gold-level scores on IMO 2025 and CMO 2024 and a near-perfect 118/120 on Putnam 2024 with scaled test-time compute.\"; results are reported only on mathematics benchmarks.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "80a3fb436883c9f7ba659eae2dd50fb42c5a387f06fcded088a7fb805e93071d"
+              }
+            ]
+          },
+          "overall_score": 3.1,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.1,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-25",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-25",
+                "reason": "The initial level was set on 2026-12-25 from a hand-read count of Hugging Face downloads of DeepSeekMath-V2 and the DeepSeekMath 7B instruct and RL checkpoints, without the 7B base model. That sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "version_note": "Declares DeepSeekMath-V2 and the 7B instruct and RL checkpoints. The 7B base model is a pretrained checkpoint, and DeepSeek's Prover models are a separately named line, so neither is declared."
         }
       ]
     },
@@ -170205,6 +170781,277 @@
               }
             ]
           }
+        },
+        {
+          "slug": "codewhale",
+          "product": "Codewhale",
+          "org_slug": "codewhale-hq",
+          "org": "Shannon Labs",
+          "type": "software",
+          "description": "Codewhale is a coding agent written in Rust whose single engine runs behind a terminal app, a local web client, a headless runner for scripts and CI, and an Agent Client Protocol server for editors. It connects to hosted model providers, OpenAI-compatible endpoints and local runtimes such as Ollama, delegates work to sub-agents and fleets, and records receipts that let a user undo a turn. Shannon Labs builds it.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:MIT(OSI; root LICENSE, copyright DeepSeek-TUI Contributors);source:public(GitHub, the full Rust workspace for the engine, terminal app, web client and npm wrapper);service:optional(invite-only cloud computers and account features, offered at no charge);core-gated:ungated(one MIT LICENSE, no enterprise directory, and the FAQ and terms say nothing is sold)",
+            "confidence": "medium",
+            "note": "Codewhale's engine, terminal app, local web client and editor server all build from one public repository under MIT, and the project's FAQ and terms say nothing is for sale; cloud computers are an invite-only account feature with no charge. The score covers that published agent. The separate desktop app is a free download that runs the same engine, but its own shell is in none of the organization's public repositories.",
+            "last_verified": "2026-12-25",
+            "sources": [
+              {
+                "url": "https://api.github.com/repos/codewhale-hq/Codewhale",
+                "shows": "Repo record for codewhale-hq/Codewhale: \"fork\": false, \"archived\": false, \"spdx_id\": \"MIT\", \"description\": \"Open-source agent for terminal, web, and desktop. Contributions always welcome!\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "e7c8f6590febd2de9b86ef1a709d119956c38b17dbbbc63cde8d6ecea6ec51f4",
+                "establishes": [
+                  "license",
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/LICENSE",
+                "shows": "LICENSE body: the stock \"MIT License\" text, \"Copyright (c) 2024-2025 DeepSeek-TUI Contributors\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "25b5d5a7553af7604772f65aac936540d7e9f5562a9e6a8ca9d02e4f628e9d51",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/codewhale-hq/Codewhale/git/trees/HEAD?recursive=1",
+                "shows": "The recursive tree, not truncated, lists 6,236 entries including 46 Rust crates under \"crates/\" (engine, tui, app-server, sandbox, mcp, cloud-facts) and no ee, enterprise, commercial or proprietary path.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "c94c5193c15ea93aacf713e2ffdb1401f561d8dc149e83e633e3cecab0c717a3",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://codewhale.net/en/faq",
+                "shows": "FAQ, \"How much does Codewhale cost?\": \"The agent and the terminal app are free and MIT licensed. The desktop app is free to download. With your own API key you pay the provider directly\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "663b1ac34dbbd8238acb653ff9824980a2bda000508cbc5b9be2e800030c3815",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://codewhale.net/en/legal/terms",
+                "shows": "Terms of service: \"Nothing in Codewhale is for sale right now\"; cloud computers \"are available only to accounts we have given access. We do not charge for that access\"; \"Using Codewhale on your own computer with your own model provider does not depend on this access.\"",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "a8321c8ce767cfcfbf2322b97d99d60ac93a9e0b7d1c605f3cbdd584923631a4",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://api.github.com/orgs/codewhale-hq/repos?per_page=100",
+                "shows": "The organization's ten public repositories: Codewhale, codewhale-plugin-marketplace, codewhale-cu-plugin, codewhale-ratatui, four GPUI component forks or libraries, CodeWhale-VSCode and .github; none holds a desktop app.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "48786f0f201338267c0c16b066f1d5246f73c12d802d22ad1ba2e1059f03a658",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/web/data/desktop-published-release.json",
+                "shows": "Desktop release record for \"v0.10.5\": signed .dmg images, a .deb and an AppImage, each served from \"https://downloads.codewhale.net/desktop/\" rather than GitHub releases.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "7030b089e281b844d48068373fc341f8cb939ab170b6981a106e478331b2dd33",
+                "establishes": [
+                  "source"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "MIT",
+                    "detail": "OSI; root LICENSE, copyright DeepSeek-TUI Contributors"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "GitHub, the full Rust workspace for the engine, terminal app, web client and npm wrapper"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "one MIT LICENSE, no enterprise directory, and the FAQ and terms say nothing is sold"
+                  }
+                ]
+              },
+              {
+                "key": "service",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "optional",
+                    "detail": "invite-only cloud computers and account features, offered at no charge"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "10K-100K",
+            "signal_type": "usage_volume",
+            "confidence": "low",
+            "banded_quantity": "about 45,000 downloads a month: 503,874 lifetime downloads of the main codewhale-<target> binaries (deepseek-<target> before the 0.8.41 rename) across 140 GitHub releases since 2026-01-20, averaged over the 11.1 months to 2026-12-25",
+            "note": "Adoption is read from downloads of the main binary on GitHub releases, which the install script, the npm wrapper and in-place updates all fetch, counted back through the releases published as DeepSeek TUI. It is a lifetime average rather than a trailing monthly figure, and it leaves out the desktop app, which downloads from the vendor's own server, while upgrades and reinstalls push it up.",
+            "sources": [
+              {
+                "url": "https://api.github.com/repos/codewhale-hq/Codewhale/releases?per_page=100",
+                "shows": "Releases page 1: 100 releases from v0.6.5 (2026-04-27) to v0.10.5 (2026-12-09), whose codewhale-<target> binaries sum to 324,407 downloads and deepseek-<target> binaries to 178,213; checksum manifests and codew and codewhale-tui companions are excluded.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "9023f27c344c75c76bbe23ce4ff4fcae422a8107eae2d6ce58c764ce025a5358"
+              },
+              {
+                "url": "https://api.github.com/repos/codewhale-hq/Codewhale/releases?per_page=100&page=2",
+                "shows": "Releases page 2: the 43 oldest releases, v0.1.0 (2026-01-20) to v0.6.3 (2026-04-27), whose deepseek-<target> binaries sum to 1,254 downloads.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "a5371a2ff273c3d82f381137705ce600252f642d6ec206c8574bb8c658f8c058"
+              },
+              {
+                "url": "https://codewhale.net/install.sh",
+                "shows": "Install script: \"release_base=\\\"https://github.com/$repo/releases/download/$version\\\"\", \"cli_asset=\\\"codewhale-$target\\\"\", \"manifest_asset=\\\"codewhale-artifacts-sha256.txt\\\"\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "83388374e7bf63e0cf65b3be77fd2a76c7b68cc1af7571608e383a1bc0e6907f"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/npm/codewhale/scripts/install.js",
+                "shows": "The npm wrapper's postinstall downloads the release binary from GitHub through \"releaseAssetUrl(assetName, version, repo)\" and checks it against \"codewhale-artifacts-sha256.txt\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "987db90ee6d2688a48bb3bf2c9202be4c4732502814bc851026c6420b2b1eaf3"
+              },
+              {
+                "url": "https://api.npmjs.org/downloads/point/last-month/codewhale",
+                "shows": "14,092 downloads of codewhale from 2026-11-25 to 2026-12-24; each install fetches the same release binaries counted above.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "b86309147e151133c037c8b901efcd74f96435d6c0f5a6eb7f70dd6bbcbf768e"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/docs/PRODUCT.md",
+                "shows": "\"Install: official GitHub Releases first.\" and \"npm and Cargo are secondary packaging routes\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "89c9b529cea46daa50b35e8e0926e53e0357ed054882b5b37c9cb620f9caa860"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "feature_matrix",
+            "value": "Autonomy: terminal coding agent that plans, edits and runs commands under Ask, Accept Edits, Plan, Auto-Review and Full Access modes, with Seatbelt or bubblewrap sandboxing and /undo receipts; tool use: shell, MCP, skills, hooks, plugins, optional macOS Computer Use; multi-agent: sub-agents with typed roles, Fleets across local, SSH and ACP workers, and workflows; model-agnostic: 50 built-in provider routes plus OpenAI-compatible and local runtimes; extras: headless exec, local web client, Runtime API, ACP server, GitHub PR review. No published benchmark result.",
+            "confidence": "medium",
+            "relative_to": "openhands",
+            "relation": "one_below",
+            "comparison": {
+              "last_attested": "2026-12-25",
+              "sources": [
+                {
+                  "url": "https://index.openhands.dev/issue-resolution",
+                  "shows": "OpenHands Index Issue Resolution leaderboard, the root's discriminating claim unchanged: \"claude-fable-5 (SDK v1.18.1)\", \"Average Score: 95.800\"; \"MiniMax-M3 (SDK v1.18.1)\", \"Average Score: 76.400\", \"Openness: open\".",
+                  "accessed": "2026-12-25",
+                  "http_status": 200,
+                  "content_sha256": "3550670d64c73e1130c24114f0a31178e3542f38c7bf9876aa6842f9c3370b93"
+                },
+                {
+                  "url": "https://raw.githubusercontent.com/OpenHands/OpenHands/main/README.md",
+                  "shows": "OpenHands README: \"Run OpenHands, Claude Code, Codex, Gemini, Pi, OpenCode, or any ACP-compatible agent across local, remote, and cloud backends.\"",
+                  "accessed": "2026-12-25",
+                  "http_status": 200,
+                  "content_sha256": "8c04b4df8eefb8ea2a182568b1d659ee40759fea55ed744677b82abc5e0e2b73"
+                }
+              ]
+            },
+            "note": "Codewhale covers what a full coding agent is expected to do: it plans, edits and runs commands under approval modes and an OS sandbox, delegates to sub-agents and fleets, takes MCP servers, skills, hooks and plugins, and serves editors over the Agent Client Protocol. It sits a step below OpenHands because it publishes no benchmark result, so nothing places it among the measured leaders.",
+            "last_verified": "2026-12-25",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/README.md",
+                "shows": "README: \"Sub-agents, Fleets, and workflows\"; \"MCP, skills, hooks, and plugins\"; \"50+ built-in providers and local models\"; entry points `codewhale exec`, `codewhale web`, `codewhale review --pr N`, `codewhale app-server --http` and `codewhale serve --acp`; \"All entry points share one Rust engine\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "b8cec4430b6b3b8404020e4f19097e05442646efbb0bb0db476bf80201ffeed3"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/docs/SUBAGENTS.md",
+                "shows": "\"a parent launches a focused `general`, `explore`, `planner`, `reviewer`, `implement`, `test`, or `advisor` through `agent` and gets back an `agent_id`\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "0a441a3540f9b7d5102314edab803580e99ad34b0967dab3dde0909ecb2734cd"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/docs/FLEET.md",
+                "shows": "\"Agent fleet is the local-first roster and member-selection layer for durable multi-worker runs\"; \"SSH, Tailscale, and external ACP/CLI workers launch a headless `codewhale exec` run\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "6735936bdc9acb243eaed316d2789faf929c3ac3ed37bc3d7f39794fdf74f272"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/docs/SANDBOX.md",
+                "shows": "Platform table: Seatbelt on macOS \"Automatic when the runtime probe succeeds\", Bubblewrap on Linux \"Default when installed\", and \"No OS wrapper\" on Windows.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "85c317510c28165ae80a8e088d5a24d5ae3c3b419806ee4cc101d68893dffc69"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/docs/PRODUCT.md",
+                "shows": "\"Absent, do not fabricate: testimonials, customer logos, benchmarks, pricing or session video.\"",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "89c9b529cea46daa50b35e8e0926e53e0357ed054882b5b37c9cb620f9caa860"
+              }
+            ]
+          },
+          "overall_score": 3.4,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.4,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-25",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-25",
+                "reason": "The level was set on 2026-12-25 from a hand-read lifetime average of GitHub release-asset downloads of the main codewhale-<target> binaries (deepseek-<target> before the 0.8.41 rename), which sets a level but earns no date. The npm route the warehouse measures counts only one of the channels that fetch those binaries, so its reading is a partial match, not an agreement. Nor can the repository-wide release counter in sources/snapshots/asset_counters.csv confirm it, since it also sums checksum manifests and the codew and codewhale-tui companion binaries. It is settled only by two non-reset readings, at least 30 days apart, of the download counts on the codewhale-<target> release binaries alone, or by an equivalent history filtered the same way, whose increment bands at a level. Repeating the lifetime average does not settle it."
+              }
+            ]
+          },
+          "version_note": "The project was called DeepSeek TUI until release 0.8.41. Its earlier deepseek-tui npm and crates packages are not declared here, though its release history under the old name is counted. This record covers the published agent; the separate Codewhale desktop app, a free download, runs the same engine but its own source is not public."
         }
       ]
     },
@@ -211715,6 +212562,223 @@
             "latest_axis_confirmation": "2026-12-14"
           },
           "version_note": "The README recommends installing from source, so PyPI downloads undercount use. tiny corp also sells the tinybox, a deep learning computer, which is a separate product and not scored here."
+        },
+        {
+          "slug": "burn",
+          "product": "Burn",
+          "org_slug": "tracel-ai",
+          "org": "Tracel AI",
+          "type": "software",
+          "description": "Burn is a tensor library and deep learning framework written in Rust that covers training and inference in one codebase. Its CubeCL backends compile kernels for CUDA, ROCm, Metal, Vulkan, WebGPU and CPU, with autodiff and automatic kernel fusion added as backend decorators, while a pure-Rust backend runs in WebAssembly and on no_std embedded targets. ONNX models import as native Rust code. Tracel AI develops it.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:Apache-2.0/MIT(dual-licensed at the user's choice across the workspace, and the CubeCL and CubeK crates the GPU backends need carry the same terms);source:public(tracel-ai/burn);core-gated:ungated(no ee, enterprise, commercial or proprietary path in the tree, and Tracel Console and Metabolic are separate products)",
+            "confidence": "high",
+            "note": "Burn is dual-licensed under MIT or Apache-2.0 at the user's choice, as are the CubeCL and CubeK compute crates its GPU backends are built on, and the whole framework is in the public repository. Tracel's hosted console for experiment tracking and its upcoming deployment engine are separate products, and neither holds back any part of Burn itself.",
+            "last_verified": "2026-12-25",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/tracel-ai/burn/main/LICENSE-APACHE",
+                "shows": "The Apache License, Version 2.0 text, unmodified, with the appendix filled in as \"Copyright 2022 Nathaniel Simard & Burn Framework Contributors\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "a9cfa8a88b2c2b7c9a5f2ef159522b706ea8aaa76448438d98c89c3217e90378",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/tracel-ai/burn/main/LICENSE-MIT",
+                "shows": "\"MIT License\" under \"Copyright (c) 2022 Nathaniel Simard & Burn Framework Contributors\": \"Permission is hereby granted, free of charge, to any person obtaining a copy\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "ef31f0b689aa7e2edb5883c7617361de37b05030389e876d91be6c2f2306bb35",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/tracel-ai/burn/main/Cargo.toml",
+                "shows": "Workspace manifest with members \"crates/*\" and, under [workspace.package], license = \"MIT OR Apache-2.0\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "4f9867917c003bc252fd478111acae6fd5c05a6bbaac2dc5f4cb673821d7735c",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/tracel-ai/burn/main/README.md",
+                "shows": "\"Burn is distributed under the terms of either the MIT License or the Apache License, Version 2.0. Unless otherwise noted, this applies to all contents of this repository\"; of its ecosystem table, \"Every project here is open-source\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "f2e29b82e5f8e5480d5da8e1b065acd26fe98c3baa92a961ee78ace023137627",
+                "establishes": [
+                  "license",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/tracel-ai/burn/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree of tracel-ai/burn, 3,091 paths, not truncated: the burn, burn-core, burn-tensor, burn-autodiff, burn-cubecl, burn-train and other workspace crates, with no ee/, enterprise/, commercial/ or proprietary/ path.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "9fd31afa933900c48cb1aaf3a788d5014d0befd45bd0b1cdcee62a6d81f90bc0",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/tracel-ai/burn",
+                "shows": "Repository record for tracel-ai/burn: \"archived\": false, \"fork\": false, \"pushed_at\": \"2026-12-25T02:04:27Z\", homepage https://burn.dev; GitHub labels the license Apache-2.0 only.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "730ed3753e149e508a084425837ee179551d3c809fd7201038ae08aed35869e1",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://tracel.ai/about/",
+                "shows": "Tracel builds \"CubeCL to write kernels for any GPU or CPU, Burn to train and run models, and Metabolic to deploy them\"; one engineer \"Builds Tracel Console, with a focus on experiment tracking and model management\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "aa838fc6e92f647d6e54c49331e94ce68cb31e593289bd525b92ad4edfdf2f3b",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://crates.io/api/v1/crates/cubecl",
+                "shows": "The cubecl crate, repository github.com/tracel-ai/cubecl, newest version 0.12.0-pre.4, license \"MIT OR Apache-2.0\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "44a4ab22327a6e9bc05eed7b7b7dbff2fd0cd86a4ec38908e1929af273fa9a0a",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://crates.io/api/v1/crates/cubek",
+                "shows": "The cubek crate, repository github.com/tracel-ai/cubek, newest version 0.4.0-pre.4, license \"MIT OR Apache-2.0\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "4e73d5ea46099cace3c9ea1a45c7027dfc5acd925c4ac960ce9d24f3c78d03da",
+                "establishes": [
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0/MIT",
+                    "detail": "dual-licensed at the user's choice across the workspace, and the CubeCL and CubeK crates the GPU backends need carry the same terms"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "tracel-ai/burn"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "no ee, enterprise, commercial or proprietary path in the tree, and Tracel Console and Metabolic are separate products"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 3,
+            "reach": "100K-1M",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "Adoption is measured as crates.io downloads of the burn crate, the framework's entry point. The backend and component crates it pulls in as dependencies are left out so the same builds are not counted twice, and the count includes automated builds as well as people.",
+            "sources": [
+              {
+                "url": "https://crates.io/api/v1/crates/burn/downloads",
+                "shows": "Daily downloads of the burn crate, all versions, sum to 559,191 between 2026-11-25 and 2026-12-24.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "ca8cd702b535393f72fc543d292076d5c6100cc0845521fc4e60dc4f5d0075bf"
+              },
+              {
+                "url": "https://crates.io/api/v1/crates/burn",
+                "shows": "The burn crate names https://github.com/tracel-ai/burn as its repository: 3,020,319 downloads all-time and 1,531,166 recent_downloads (trailing 90 days); newest version 0.23.0-pre.4, latest stable 0.22.1.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "fe7d1ede2a9c8303ca16cf00377f4c4fced96acedc3d954c6960425d349e4f0b"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "feature_matrix",
+            "basis_detail": "Feature comparison with tinygrad, another framework that owns its kernel compiler and targets several hardware vendors",
+            "value": "Rust tensor library and deep learning framework: dynamic graphs JIT-compiled with automatic kernel fusion; autodiff as a backend decorator, with gradient checkpointing; CubeCL backends for CUDA, ROCm, Metal, Vulkan, WebGPU and CPU covering NVIDIA, AMD, Apple, Intel and Qualcomm GPUs; a pure-Rust Flex backend for WebAssembly and no_std; nn, optim, dataset, vision and RL crates and a training loop with a terminal dashboard; ONNX import to Rust code over a limited operator set; a remote-execution backend for distributed computation, in beta.",
+            "relative_to": "tinygrad",
+            "relation": "at",
+            "confidence": "medium",
+            "note": "Burn trains and runs models end to end on its own kernel compiler across NVIDIA, AMD, Apple, Intel and Qualcomm GPUs, browsers and embedded devices, the same breadth tinygrad reaches with its own stack. Its distributed execution is still in beta and its ONNX import covers a limited set of operators, so it does not yet match the distributed training and model ecosystem of the largest frameworks.",
+            "comparison": {
+              "last_attested": "2026-12-25",
+              "sources": [
+                {
+                  "url": "https://raw.githubusercontent.com/tinygrad/tinygrad/master/README.md",
+                  "shows": "tinygrad is \"an end-to-end deep learning stack\": \"Tensor library with autograd\", \"IR and compiler that fuse and lower kernels\", \"JIT + graph execution\", \"nn / optim / datasets for real training\"; accelerators OpenCL, CPU, METAL, CUDA, AMD, NV, QCOM and WEBGPU.",
+                  "accessed": "2026-12-25",
+                  "http_status": 200,
+                  "content_sha256": "9e15846511796f1e7f6ac1e2d05b653130038aa69f5b39e5748e98bb5122d3a2"
+                }
+              ]
+            },
+            "last_verified": "2026-12-25",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/tracel-ai/burn/main/README.md",
+                "shows": "Supported backends table: CUDA, ROCm, Metal, Vulkan and WebGPU across Nvidia, AMD, Apple, Intel and Qualcomm, plus Cpu (CubeCL) and Flex, which runs on Wasm and no-std; \"Remote (Beta): Backend decorator for remote backend execution, useful for distributed computations\"; burn-onnx supports a \"limited set of ONNX operators\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "f2e29b82e5f8e5480d5da8e1b065acd26fe98c3baa92a961ee78ace023137627"
+              }
+            ]
+          },
+          "overall_score": 3.4,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.4,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-25",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-25",
+                "reason": "The initial level was set on 2026-12-25 from a hand-read crates.io daily download series for the burn crate, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          }
         }
       ]
     },
@@ -240394,6 +241458,257 @@
             "basis": "verified",
             "latest_axis_confirmation": "2026-12-20"
           }
+        },
+        {
+          "slug": "smolvm",
+          "product": "smolvm",
+          "org_slug": "smol-machines",
+          "org": "smol machines",
+          "type": "software",
+          "description": "smolvm boots OCI images as microVMs, each with its own Linux guest kernel, on macOS, Linux and Windows. Written in Rust on the libkrun virtual machine monitor, it runs as a command-line tool or an embedded library, can branch or checkpoint a running machine and resume it elsewhere, and packs a machine into one executable file. smol machines builds it and sells a hosted cloud for the same machines.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:Apache-2.0(OSI; smolvm's own code and the bundled libkrun VMM fork)+LGPL-2.1(OSI, LGPL-2.1-only; the libkrunfw library that carries the guest kernel, shipped in every release bundle)+GPL-2.0(OSI, GPL-2.0-only; the Linux guest kernel inside libkrunfw, with its source in the pinned submodule);source:public(Rust engine, CLI, guest agent and Kubernetes shim, with the libkrun and libkrunfw forks pinned as submodules);service:smol cloud, a usage-billed hosted microVM service sold beside the engine;core-gated:ungated(smol machines, inc. sells smol cloud as a separate hosted service whose terms exclude the Apache-2.0 engine, and the repository tree has no enterprise path or license key)",
+            "confidence": "high",
+            "note": "smolvm is Apache-2.0, and the libraries it bundles, the libkrun virtual machine monitor and a guest Linux kernel, are published under open source licenses in forks pinned to each release. Its company sells a hosted cloud for running the same machines, but the engine and command-line tool run locally with nothing held back and no agreement with the vendor.",
+            "last_verified": "2026-12-25",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/LICENSE",
+                "shows": "LICENSE body, read in full: stock \"Apache License\" \"Version 2.0, January 2004\" text, with the appendix line \"Copyright 2024-2025 smolvm contributors\" and no added terms.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "ac6a4050f2f415a02f3c223ddee932a07de627bc143059e9a1ea9df088e46909",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/THIRD-PARTY-NOTICES.md",
+                "shows": "\"Release bundles also ship the following third-party libraries\": libkrun under \"Apache License 2.0\" and libkrunfw under \"LGPL-2.1-only (library), GPL-2.0-only (the Linux kernel it bundles)\", each from a smol-machines fork pinned as a submodule; virglrenderer, MoltenVK, libepoxy, crun and the Alpine guest image carry MIT, Apache-2.0, GPL or LGPL terms.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "6ad01094d9656f2835d8cd39902729dd3d36496067e90e49926e074cebc2c578",
+                "establishes": [
+                  "license",
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/smol-machines/libkrunfw/HEAD/README.md",
+                "shows": "License section of the libkrunfw fork: the \"Linux kernel\" is \"GPL-2.0-only\", and \"Library code, including automatically-generated code\" is \"LGPL-2.1-only\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "9c701c7fe74f9558bb314e2a41bc2164d994a106eae67684eac19f9aa2580409",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/smol-machines/smolvm",
+                "shows": "Repo record for smol-machines/smolvm: \"fork\": false, \"archived\": false, \"language\": \"Rust\", \"spdx_id\": \"Apache-2.0\", \"created_at\": \"2025-12-18T23:25:15Z\", \"pushed_at\": \"2026-12-25T14:37:37Z\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "8d3c56fa1fc5030d800d1220626437c639ee627830e067fba756a323fa4d396c",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/smol-machines/smolvm/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree of HEAD, \"truncated\": false, 1,415 entries: src/, crates/ (agent, checkpoint, network, CUDA shims, containerd shim), libkrun and libkrunfw submodules, lib/ with provenance files for the bundled libraries, and one root LICENSE, with no ee/, enterprise/, commercial/ or proprietary/ path.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "55c656232cf506168a54eb7c984e1d9f3610f1ee1e11c328bd49555a433ca5a7",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://smolmachines.com/terms",
+                "shows": "Terms of Service for the hosted platform, \"operated by smol machines, inc.\": \"The open-source smolvm engine is licensed separately under Apache-2.0 and is not covered by these terms; running it yourself needs no agreement with us.\"",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "68e9a9f70381527269bcb87f68b91b92f4288dc2f1b7848a5b36d20dbf7d6cf4",
+                "establishes": [
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://smolmachines.com/faq",
+                "shows": "\"smolvm is the open-source engine and CLI for running isolated Linux virtual machines locally. smol cloud is the managed service for running smolvm-based workloads in the cloud.\"; teams \"can also run smolvm on their own servers.\"",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "4607b678a038cd51f0ef5a5ceed598eaa5005316ecabf1f47db0dcabbffd6049",
+                "establishes": [
+                  "core-gated"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "OSI; smolvm's own code and the bundled libkrun VMM fork"
+                  },
+                  {
+                    "value": "LGPL-2.1",
+                    "detail": "OSI, LGPL-2.1-only; the libkrunfw library that carries the guest kernel, shipped in every release bundle"
+                  },
+                  {
+                    "value": "GPL-2.0",
+                    "detail": "OSI, GPL-2.0-only; the Linux guest kernel inside libkrunfw, with its source in the pinned submodule"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "Rust engine, CLI, guest agent and Kubernetes shim, with the libkrun and libkrunfw forks pinned as submodules"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "smol machines, inc. sells smol cloud as a separate hosted service whose terms exclude the Apache-2.0 engine, and the repository tree has no enterprise path or license key"
+                  }
+                ]
+              },
+              {
+                "key": "service",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "smol cloud, a usage-billed hosted microVM service sold beside the engine"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "10K-100K",
+            "signal_type": "usage_volume",
+            "confidence": "low",
+            "banded_quantity": "at least 20,017 downloads in the trailing 30 days: smolvm-<version>-<platform> archives of the 50 GitHub releases published since 2026-11-26, read 2026-12-26",
+            "note": "The Homebrew tap and install script both fetch the release archives on GitHub, so adoption counts downloads of the archives released in the last thirty days. That is a floor, since downloads of older releases are left out, but it also counts upgrades, reinstalls and automated jobs. The separately packaged smolmachines SDKs, which embed the engine, are not counted here.",
+            "sources": [
+              {
+                "url": "https://api.github.com/repos/smol-machines/smolvm/releases?per_page=100",
+                "shows": "Releases page 1: 100 releases, v1.25.1 to v1.45.13. The smolvm-<version>-<platform> .tar.gz and .zip archives of the 50 published from 2026-12-01 (v1.38.0) to 2026-12-26 (v1.45.13), every release since 2026-11-26T17:28Z, sum to 20,017 downloads; checksum files are excluded.",
+                "accessed": "2026-12-26",
+                "http_status": 200,
+                "content_sha256": "f01ab89a64e5e61b347746c38f1772322de5608bb3a635155e1a753da21835be"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/README.md",
+                "shows": "Install section: \"brew install smol-machines/tap/smolvm\" and \"curl -sSL https://smolmachines.com/install.sh | bash\", with Windows run from the \"windows-x86_64\" release; the SDKs install as \"npm install smolmachines\", \"pip install smolmachines\" and \"cargo add smolmachines\", with \"Source and docs:\" pointing to smol-machines/smol.",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "f1bd9437ee973ae8a9d94e68d88f873b82ba5ea5c1ce885b2b3417f625a8509e"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/smol-machines/homebrew-tap/HEAD/README.md",
+                "shows": "The tap README: \"brew install smol-machines/tap/smolvm\" \"installs the self-contained release tarball (the smolvm wrapper, its binary, the libkrun libraries, and the guest agent rootfs)\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "c07c03c329d2fb05afede63c6503f4f426e0a11ebf2d3e46bf94ac03e1cb55ad"
+              }
+            ]
+          },
+          "capability": {
+            "score": 4,
+            "basis": "feature_matrix",
+            "basis_detail": "isolation strength read from the README and docs: a hardware-virtualized VM with its own guest kernel per workload on KVM, Hypervisor.framework or WHP, project-published boot under 200 ms to agent ready, memory returned to the host through a balloon, live copy-on-write branching and portable checkpoints, and a containerd shim for Kubernetes pods; single-host engine with no fleet of its own; one below firecracker",
+            "value": "isolation:hardware-virtualized microVM with its own guest kernel per workload (libkrun VMM on KVM, Hypervisor.framework or Windows Hypervisor Platform), networking off by default with host allow-lists and credential substitution; cold-start:project-published figure only, under 200 ms to agent ready, no independent measurement; overhead:elastic guest memory through virtio balloon on macOS and Linux, idle vCPUs sleep in the hypervisor; persistence:persistent machines, live copy-on-write branches, checkpoints of RAM, CPU state and disks that resume on another host, single-file .smolmachine packs; runtime breadth:any OCI image, Vulkan and CUDA API remoting for GPU work, nested virtualization; scale:single-host engine and embeddable library, Kubernetes pods as microVMs through a containerd shim v2 RuntimeClass, no published fleet figure",
+            "relative_to": "firecracker",
+            "relation": "one_below",
+            "confidence": "medium",
+            "note": "smolvm runs each workload in its own virtual machine and guest kernel through libkrun, and can branch or checkpoint a running machine and resume it on another host. Like Firecracker it isolates with hardware virtualization, but its own security documentation says it is not a hardened multi-user control plane, and it is a single-host engine with a Kubernetes shim and no record of Firecracker's fleet scale. That puts it a step below, beside Kata Containers.",
+            "comparison": {
+              "last_attested": "2026-12-25",
+              "sources": [
+                {
+                  "url": "https://firecracker-microvm.github.io/",
+                  "shows": "Project site: \"On KVM, boot a microVM in <125ms and create up to 150 per second per host.\" and \"On KVM, <5 MiB overhead per microVM. Pack thousands on a single server with built-in rate limiters.\"; it lists AWS Lambda MicroVMs as a managed service built on Firecracker.",
+                  "accessed": "2026-12-25",
+                  "http_status": 200,
+                  "content_sha256": "a06199b90ab9c64343013d03242283b44be6c3e131c84add8f7597fa5ae83127"
+                },
+                {
+                  "url": "https://raw.githubusercontent.com/firecracker-microvm/firecracker/main/README.md",
+                  "shows": "\"Firecracker was developed at Amazon Web Services to accelerate the speed and efficiency of services like AWS Lambda and AWS Fargate.\"",
+                  "accessed": "2026-12-25",
+                  "http_status": 200,
+                  "content_sha256": "ebc829a2d1f49cd654d009410a7597ddfadfe3c31bc8d2c7a142fd8cbdde9ce3"
+                }
+              ]
+            },
+            "last_verified": "2026-12-25",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/README.md",
+                "shows": "\"Each workload runs in a hardware-virtualized VM with its own guest kernel\"; libkrun \"is the VMM\" and libkrunfw \"supplies the guest kernel\"; \"memory is elastic via virtio balloon\"; the comparison table gives smolvm's boot time as \"<200ms to agent ready\"; \"branches are copy-on-write children of a live machine\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "f1bd9437ee973ae8a9d94e68d88f873b82ba5ea5c1ce885b2b3417f625a8509e"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/docs/branching.md",
+                "shows": "\"A branch is a live fork: an independent copy-on-write child that resumes with the source's running processes, memory, and disk.\"; batch branching with \"--count 8\" and \"--parallel 8\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "155e6c3d270f7800017c3bb18e34f325a43fef690b8132f76bf472b13f8c82a7"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/docs/kubernetes.md",
+                "shows": "smolvm ships a \"containerd shim v2\", \"so Kubernetes runs a pod as its own microVM through a `RuntimeClass`, the same integration point Kata uses.\"",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "b3e7567e256a034c41990f288e0ce97c39bf0c37524ae9e4e69f7fe26566450a"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/docs/security-model.md",
+                "shows": "\"smolvm strengthens the guest/host boundary by giving each workload a separate VM and guest kernel. It is not, by itself, a hardened multi-user control plane\"; the CLI and VMM processes \"run with the permissions of the invoking host user\".",
+                "accessed": "2026-12-25",
+                "http_status": 200,
+                "content_sha256": "aa081637b3ddb1f5d9a3804b44624b0909795b8b6f529f3b232e773f21cf9df3"
+              }
+            ]
+          },
+          "overall_score": 2.8,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.8,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-25",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-25",
+                "reason": "The level was set on 2026-12-26 from a hand-read count of GitHub release-asset downloads of the smolvm-<version>-<platform> archives released in the trailing 30 days, which sets a level but earns no date. No scheduled reconciliation can date the axis, because its route for this product reads GitHub stars, a different instrument. The axis takes the read-based path. An update-product pass that re-reads the release counts and finds the same level dates it and releases this hold."
+              }
+            ]
+          },
+          "version_note": "The smolmachines packages on npm, PyPI and crates.io embed this engine, but they are published from the separate smol SDK repository and also act as the client for the vendor's cloud, so none is declared here."
         }
       ]
     },
@@ -257233,6 +258548,19 @@
         "coder-oss"
       ]
     },
+    "codewhale-hq": {
+      "slug": "codewhale-hq",
+      "display_name": "Shannon Labs",
+      "type": "company",
+      "homepage": "https://codewhale.net",
+      "github": [
+        "https://github.com/codewhale-hq"
+      ],
+      "country": "US",
+      "products": [
+        "codewhale"
+      ]
+    },
     "cognition": {
       "slug": "cognition",
       "display_name": "Cognition",
@@ -257730,6 +259058,7 @@
         "deepseek-coder",
         "deepseek-harness",
         "deepseek-instruct",
+        "deepseek-math",
         "deepseek-ocr",
         "deepseek-r1",
         "deepseek-vl",
@@ -259082,6 +260411,7 @@
       ],
       "country": "CN",
       "products": [
+        "agent-venus",
         "cula",
         "ming-omni"
       ]
@@ -263558,6 +264888,19 @@
         "textblob"
       ]
     },
+    "smol-machines": {
+      "slug": "smol-machines",
+      "display_name": "smol machines",
+      "type": "company",
+      "homepage": "https://smolmachines.com",
+      "github": [
+        "https://github.com/smol-machines"
+      ],
+      "country": "",
+      "products": [
+        "smolvm"
+      ]
+    },
     "snorkel-ai": {
       "slug": "snorkel-ai",
       "display_name": "Snorkel AI",
@@ -264307,6 +265650,19 @@
       "country": "IN",
       "products": [
         "traccia"
+      ]
+    },
+    "tracel-ai": {
+      "slug": "tracel-ai",
+      "display_name": "Tracel AI",
+      "type": "company",
+      "homepage": "https://tracel.ai",
+      "github": [
+        "https://github.com/tracel-ai"
+      ],
+      "country": "CA",
+      "products": [
+        "burn"
       ]
     },
     "traceloop": {
@@ -265425,8 +266781,8 @@
       "vectorize": "hindsight-ai"
     }
   },
-  "n_total": 1389,
-  "n_active": 1387,
+  "n_total": 1394,
+  "n_active": 1392,
   "generated": "2026-12-26",
   "version": "0.6.0",
   "released": "2026-11-12",
@@ -265439,8 +266795,8 @@
       "total": 93491,
       "matched": 1774,
       "overlap": 859,
-      "scored": 1389,
-      "scored_outside": 530,
+      "scored": 1394,
+      "scored_outside": 535,
       "uncategorized": 91717
     },
     "top": [
