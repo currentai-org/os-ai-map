@@ -3943,3 +3943,63 @@ resolutions:
   note: An adapter for Qwen/Qwen4-35B-A3B that edits its recurrent state once per response to cut output
     tokens, with no change to the model's weights (model card). A companion of another vendor's model, not a
     model line.
+- artifact:
+    kind: huggingface_model
+    id: inclusionAI/Ling-3.3-flash-dspark
+  verdict: existing_product
+  relation: product_equivalence
+  resolves_to: ling
+  decided_in: '#1364'
+  decided_on: '2026-12-26'
+  note: 'The draft model inclusionAI publishes to accelerate Ling-3.3-flash by speculative decoding (base_model
+    inclusionAI/Ling-3.3-flash on its card). A companion of the ling registry row, as #1151 ruled for Nanbeige''s
+    own draft model, not a product of its own.'
+- artifact:
+    kind: huggingface_model
+    id: tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8
+  verdict: unresolved
+  decided_in: '#1364'
+  decided_on: '2026-12-26'
+  note: 'Tencent''s speculative-decoding draft model for DeepSeek-V4.1-Flash-1214, per its card. As #937 noted for
+    radixark/kimi-k3-dspark and #1313 for tencent/Qwen4-35B-A3B-DSpine2-b8, no scope rule yet says whether a
+    speculator trained by a third party is a product; a person decides.'
+- artifact:
+    kind: huggingface_model
+    id: voyager-so/TRELLIS.2-Turbo
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1364'
+  decided_on: '2026-12-26'
+  note: 'A third-party few-step distillation of microsoft/TRELLIS.2-4B (base_model finetune), which its card calls
+    a drop-in weight swap with the same architecture, VAEs and image encoder. media_generation''s ruling (3) holds
+    that derivative checkpoints are not products, as #937 ruled for lightx2v/minimax-h3-turbo.'
+- repo: fairlearn/fairlearn
+  verdict: unresolved
+  decided_in: '#1364'
+  decided_on: '2026-12-26'
+  note: 'Proposed for classic_ml_cv. A fairness-assessment library, already found by the 2026-09-26 assurance-evidence
+    sweep, which parked the responsible_ai_measurement proposal (#30) and wrote no registry rows for its fairness
+    tools. No category holds them yet, so it waits on a fairness category, not on more evidence about Fairlearn.'
+- repo: farrashaykar/AnywhereMCP
+  verdict: unresolved
+  decided_in: '#1364'
+  decided_on: '2026-12-26'
+  note: 'Proposed for agent_authorization. It calls itself a self-hosted MCP gateway, with per-client tokens, human
+    approvals, memory and scheduled jobs (README). R-2026-10-09-d parks MCP gateways until a gateway-specific pass,
+    and a gateway that enforces authorization is not thereby an authorization product.'
+- repo: context-dot-dev/blood-browser
+  verdict: excluded_boundary
+  boundary: generic-browser-automation
+  decided_in: '#1364'
+  decided_on: '2026-12-26'
+  note: 'A headless browser "built for scraping and automation" (README), with an MCP server as one of several
+    interfaces. #413 excludes generic browser automation unless the product is packaged specifically as an agent
+    tool, as it ruled for h4ckf0r0day/obscura.'
+- repo: pingdotgg/t3os
+  verdict: unresolved
+  decided_in: '#1364'
+  decided_on: '2026-12-26'
+  note: 'Proposed for orchestration_agents. An installer that turns a spare PC into an Ubuntu machine for coding agents
+    (README), with no agent loop of its own. deployment covers sandboxes and runtimes and bands on isolation, which
+    this deliberately does not provide. No category clearly holds an operating system for agents; a person decides.'
