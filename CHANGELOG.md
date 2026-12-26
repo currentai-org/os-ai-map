@@ -57,7 +57,8 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   ([#1265](https://github.com/currentai-org/os-ai-map/pull/1265)).
 - Wan (hosted) and Tencent HY 3D in Image, video, 3D & music generation, split from `wan` and
   `hunyuan-3d`, which now cover only the downloadable Wan 2.1/2.2 and Hunyuan3D models and are re-scored
-  on them (openness 1 -> 3 for both, wan capability 4 -> 2, held); the hosted releases are scored on
+  on them (openness 1 -> 3 for both, wan capability 4 -> 2, held, after 5 -> 4
+  in [#1253](https://github.com/currentai-org/os-ai-map/pull/1253)); the hosted releases are scored on
   the new products (R-2026-12-17-t) ([#1264](https://github.com/currentai-org/os-ai-map/pull/1264)).
 - IndicCOPA, IndicQA, IndicSentiment and IndicXParaphrase in Language-specific evaluation sets, each
   linked to IndicXTREME by `lineage.part_of` (R-2026-11-18-e). The category's capability gap no longer
@@ -129,8 +130,8 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   ([#1351](https://github.com/currentai-org/os-ai-map/pull/1351)).
 - Muse Glimmer's capability moved from 3 to 4 on version 1.5, and Claude Sonnet's from 4 to 5 on
   Sonnet 5.6 ([#1348](https://github.com/currentai-org/os-ai-map/pull/1348)).
-- The MCP SDKs were re-read together against the top capability band. The C#, Go, PHP, Python, Swift
-  and TypeScript SDKs and FastMCP moved from 4 to 5, and the Java SDK received its first capability
+- The MCP SDKs were re-read together against the top capability band. The C#, PHP, Python, Swift
+  and TypeScript SDKs, mcp-go and FastMCP moved from 4 to 5, and the Java SDK received its first capability
   score, 4 ([#1345](https://github.com/currentai-org/os-ai-map/pull/1345)).
 - Llama Guard and MiniCPM-V moved to their current releases, and Llama Guard's adoption rose from 2
   to 3 because all six of its checkpoints are now counted
@@ -140,9 +141,9 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   ([#1330](https://github.com/currentai-org/os-ai-map/pull/1330)).
 - Inference code has a written capability ladder based on serving reach: which models, load, model
   size and hardware a product can serve. On it, Fireworks, Together and Sonar moved from 4 to 5;
-  ds4, LightLLM, MLX-LM, MLX-VLM and Text Generation Inference from 3 to 4; Cerebras, Groq and
-  LocalAI from 5 to 4; Core ML, Hugging Face Inference Providers, Qualcomm AI Engine Direct, Triton
-  and ZML from 4 to 3; and Docker Model Runner and RamaLama from 3 to 2
+  ds4, LightLLM, MLX-LM, MLX-VLM and Text Generation Inference from 3 to 4; Cerebras, Groq,
+  LocalAI and TensorRT-LLM from 5 to 4; Core ML, Hugging Face Inference Providers, Qualcomm AI
+  Engine Direct, Triton and ZML from 4 to 3; and Docker Model Runner and RamaLama from 3 to 2
   ([#1306](https://github.com/currentai-org/os-ai-map/pull/1306)).
 - AReaL's adoption moved from 1 to 2 on GitHub stars, and Mathpix (4) and PhysioNet (3) received
   their first adoption levels from the user totals they publish
@@ -161,8 +162,8 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   [#1276](https://github.com/currentai-org/os-ai-map/pull/1276),
   [#1283](https://github.com/currentai-org/os-ai-map/pull/1283),
   [#1284](https://github.com/currentai-org/os-ai-map/pull/1284)).
-- Mistral OCR and Amazon Textract moved from 4 to 5 on capability, because both now extract the
-  fields a user asks for ([#1276](https://github.com/currentai-org/os-ai-map/pull/1276)).
+- Mistral OCR, Reducto and Amazon Textract moved from 4 to 5 on capability, because each now
+  extracts the fields a user asks for ([#1276](https://github.com/currentai-org/os-ai-map/pull/1276)).
 - Voyage's embedding models were split: the hosted line stays as `voyage-embeddings` and moved from
   3 to 1/closed on openness, and the downloadable model is the new `voyage-nano`, at 3/open_weights
   ([#1263](https://github.com/currentai-org/os-ai-map/pull/1263)).
@@ -173,8 +174,8 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   and its gaps from resiliency to adoption and openness. The Tulu 3 SFT mixture moved from 5 to
   4/open because part of it is non-commercial
   ([#1250](https://github.com/currentai-org/os-ai-map/pull/1250)).
-- Image, video and speech capability was re-read on current leaderboards. ElevenLabs moved from 4 to
-  5. MiniMax Hailuo moved from 5 to 3, Qwen-Image from 4 to 3, and CosyVoice, F5-TTS, IndexTTS,
+- Image, video and speech capability was re-read on current leaderboards and shared benchmarks.
+  ElevenLabs moved from 4 to 5. MiniMax Hailuo moved from 5 to 3, Qwen-Image from 4 to 3, and CosyVoice, F5-TTS, IndexTTS,
   Kokoro, LTX, Pocket TTS, Stable Audio, Veo, VoxCPM, Z-Image and Zonos from 3 to 2
   ([#1215](https://github.com/currentai-org/os-ai-map/pull/1215),
   [#1229](https://github.com/currentai-org/os-ai-map/pull/1229),
