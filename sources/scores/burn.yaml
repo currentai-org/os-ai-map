@@ -1,0 +1,163 @@
+product: burn
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0/MIT
+      detail: dual-licensed at the user's choice across the workspace, and the CubeCL and CubeK crates
+        the GPU backends need carry the same terms
+    source:
+      value: public
+      detail: tracel-ai/burn
+    core-gated:
+      value: ungated
+      detail: no ee, enterprise, commercial or proprietary path in the tree, and Tracel Console and Metabolic
+        are separate products
+  confidence: high
+  note: Burn is dual-licensed under MIT or Apache-2.0 at the user's choice, as are the CubeCL and CubeK
+    compute crates its GPU backends are built on, and the whole framework is in the public repository.
+    Tracel's hosted console for experiment tracking and its upcoming deployment engine are separate products,
+    and neither holds back any part of Burn itself.
+  raw: license:Apache-2.0/MIT(dual-licensed at the user's choice across the workspace, and the CubeCL
+    and CubeK crates the GPU backends need carry the same terms);source:public(tracel-ai/burn);core-gated:ungated(no
+    ee, enterprise, commercial or proprietary path in the tree, and Tracel Console and Metabolic are separate
+    products)
+  last_verified: '2026-12-25'
+  sources:
+  - url: https://raw.githubusercontent.com/tracel-ai/burn/main/LICENSE-APACHE
+    shows: The Apache License, Version 2.0 text, unmodified, with the appendix filled in as "Copyright
+      2022 Nathaniel Simard & Burn Framework Contributors".
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: a9cfa8a88b2c2b7c9a5f2ef159522b706ea8aaa76448438d98c89c3217e90378
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/tracel-ai/burn/main/LICENSE-MIT
+    shows: '"MIT License" under "Copyright (c) 2022 Nathaniel Simard & Burn Framework Contributors": "Permission
+      is hereby granted, free of charge, to any person obtaining a copy".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: ef31f0b689aa7e2edb5883c7617361de37b05030389e876d91be6c2f2306bb35
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/tracel-ai/burn/main/Cargo.toml
+    shows: Workspace manifest with members "crates/*" and, under [workspace.package], license = "MIT OR
+      Apache-2.0".
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 4f9867917c003bc252fd478111acae6fd5c05a6bbaac2dc5f4cb673821d7735c
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/tracel-ai/burn/main/README.md
+    shows: '"Burn is distributed under the terms of either the MIT License or the Apache License, Version
+      2.0. Unless otherwise noted, this applies to all contents of this repository"; of its ecosystem
+      table, "Every project here is open-source".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: f2e29b82e5f8e5480d5da8e1b065acd26fe98c3baa92a961ee78ace023137627
+    establishes:
+    - license
+    - core-gated
+  - url: https://api.github.com/repos/tracel-ai/burn/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of tracel-ai/burn, 3,091 paths, not truncated: the burn, burn-core, burn-tensor,
+      burn-autodiff, burn-cubecl, burn-train and other workspace crates, with no ee/, enterprise/, commercial/
+      or proprietary/ path.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 9fd31afa933900c48cb1aaf3a788d5014d0befd45bd0b1cdcee62a6d81f90bc0
+    establishes:
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/tracel-ai/burn
+    shows: 'Repository record for tracel-ai/burn: "archived": false, "fork": false, "pushed_at": "2026-12-25T02:04:27Z",
+      homepage https://burn.dev; GitHub labels the license Apache-2.0 only.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 730ed3753e149e508a084425837ee179551d3c809fd7201038ae08aed35869e1
+    establishes:
+    - source
+  - url: https://tracel.ai/about/
+    shows: Tracel builds "CubeCL to write kernels for any GPU or CPU, Burn to train and run models, and
+      Metabolic to deploy them"; one engineer "Builds Tracel Console, with a focus on experiment tracking
+      and model management".
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: aa838fc6e92f647d6e54c49331e94ce68cb31e593289bd525b92ad4edfdf2f3b
+    establishes:
+    - core-gated
+  - url: https://crates.io/api/v1/crates/cubecl
+    shows: The cubecl crate, repository github.com/tracel-ai/cubecl, newest version 0.12.0-pre.4, license
+      "MIT OR Apache-2.0".
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 44a4ab22327a6e9bc05eed7b7b7dbff2fd0cd86a4ec38908e1929af273fa9a0a
+    establishes:
+    - license
+  - url: https://crates.io/api/v1/crates/cubek
+    shows: The cubek crate, repository github.com/tracel-ai/cubek, newest version 0.4.0-pre.4, license
+      "MIT OR Apache-2.0".
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: 4e73d5ea46099cace3c9ea1a45c7027dfc5acd925c4ac960ce9d24f3c78d03da
+    establishes:
+    - license
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is measured as crates.io downloads of the burn crate, the framework's entry point. The
+    backend and component crates it pulls in as dependencies are left out so the same builds are not counted
+    twice, and the count includes automated builds as well as people.
+  sources:
+  - url: https://crates.io/api/v1/crates/burn/downloads
+    shows: Daily downloads of the burn crate, all versions, sum to 559,191 between 2026-11-25 and 2026-12-24.
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: ca8cd702b535393f72fc543d292076d5c6100cc0845521fc4e60dc4f5d0075bf
+  - url: https://crates.io/api/v1/crates/burn
+    shows: 'The burn crate names https://github.com/tracel-ai/burn as its repository: 3,020,319 downloads
+      all-time and 1,531,166 recent_downloads (trailing 90 days); newest version 0.23.0-pre.4, latest
+      stable 0.22.1.'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: fe7d1ede2a9c8303ca16cf00377f4c4fced96acedc3d954c6960425d349e4f0b
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: Feature comparison with tinygrad, another framework that owns its kernel compiler and
+    targets several hardware vendors
+  value: 'Rust tensor library and deep learning framework: dynamic graphs JIT-compiled with automatic
+    kernel fusion; autodiff as a backend decorator, with gradient checkpointing; CubeCL backends for CUDA,
+    ROCm, Metal, Vulkan, WebGPU and CPU covering NVIDIA, AMD, Apple, Intel and Qualcomm GPUs; a pure-Rust
+    Flex backend for WebAssembly and no_std; nn, optim, dataset, vision and RL crates and a training loop
+    with a terminal dashboard; ONNX import to Rust code over a limited operator set; a remote-execution
+    backend for distributed computation, in beta.'
+  relative_to: tinygrad
+  relation: at
+  confidence: medium
+  note: Burn trains and runs models end to end on its own kernel compiler across NVIDIA, AMD, Apple, Intel
+    and Qualcomm GPUs, browsers and embedded devices, the same breadth tinygrad reaches with its own stack.
+    Its distributed execution is still in beta and its ONNX import covers a limited set of operators,
+    so it does not yet match the distributed training and model ecosystem of the largest frameworks.
+  comparison:
+    last_attested: '2026-12-25'
+    sources:
+    - url: https://raw.githubusercontent.com/tinygrad/tinygrad/master/README.md
+      shows: 'tinygrad is "an end-to-end deep learning stack": "Tensor library with autograd", "IR and
+        compiler that fuse and lower kernels", "JIT + graph execution", "nn / optim / datasets for real
+        training"; accelerators OpenCL, CPU, METAL, CUDA, AMD, NV, QCOM and WEBGPU.'
+      accessed: '2026-12-25'
+      http_status: 200
+      content_sha256: 9e15846511796f1e7f6ac1e2d05b653130038aa69f5b39e5748e98bb5122d3a2
+  last_verified: '2026-12-25'
+  sources:
+  - url: https://raw.githubusercontent.com/tracel-ai/burn/main/README.md
+    shows: 'Supported backends table: CUDA, ROCm, Metal, Vulkan and WebGPU across Nvidia, AMD, Apple,
+      Intel and Qualcomm, plus Cpu (CubeCL) and Flex, which runs on Wasm and no-std; "Remote (Beta): Backend
+      decorator for remote backend execution, useful for distributed computations"; burn-onnx supports
+      a "limited set of ONNX operators".'
+    accessed: '2026-12-25'
+    http_status: 200
+    content_sha256: f2e29b82e5f8e5480d5da8e1b065acd26fe98c3baa92a961ee78ace023137627
