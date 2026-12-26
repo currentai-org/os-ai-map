@@ -16,8 +16,15 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-26
+
 ### Added
 
+- Codewhale in Orchestration & agents, Burn in Core ML frameworks & libraries, smolvm in Deployment, and DeepSeekMath
+  and Agent-Venus in Fine-tuned / chat models, promoted from candidate rows
+  ([#1361](https://github.com/currentai-org/os-ai-map/pull/1361)).
+- Candidate rows for Ling (Fine-tuned / chat models), Dardo and Kalino (both Orchestration & agents)
+  ([#1364](https://github.com/currentai-org/os-ai-map/pull/1364)).
 - Gemini 4 in Fine-tuned / chat models as its own record, scored 1/closed on openness and 5 on
   adoption and capability. Gemini Pro and Gemini Flash keep their records while their API products
   are live ([#1349](https://github.com/currentai-org/os-ai-map/pull/1349)).
@@ -126,6 +133,9 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- pi0's record now says its weights carry Google's Gemma terms, because they are built on PaliGemma. Its
+  code stays Apache-2.0, and its openness stays 3/open_weights
+  ([#1360](https://github.com/currentai-org/os-ai-map/pull/1360)).
 - Danish Dynaword's capability moved from 2 to 3
   ([#1351](https://github.com/currentai-org/os-ai-map/pull/1351)).
 - Muse Glimmer's capability moved from 3 to 4 on version 1.5, and Claude Sonnet's from 4 to 5 on
@@ -311,6 +321,8 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Fixed
 
+- 35 holds now say when their axis was last confirmed, at what score and from which sources. Those
+  dates had been removed without a record of them ([#1365](https://github.com/currentai-org/os-ai-map/pull/1365)).
 - The new-candidate bridge counted a candidate as already on the map when its only match was a paper
   another product cites, so MERT-v2 was dropped for citing the YuE2 paper. A paper-only match now
   waits for a person, and MERT joined the speech_audio registry
@@ -1257,7 +1269,8 @@ Initial release: the first full snapshot of the AI Stack Map corpus, at the star
 **458 products across 15 categories**, from **249 organizations**, each scored on openness,
 adoption, and capability. Tagged at commit `2e9d6eb`.
 
-[unreleased]: https://github.com/currentai-org/os-ai-map/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/currentai-org/os-ai-map/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/currentai-org/os-ai-map/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/currentai-org/os-ai-map/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/currentai-org/os-ai-map/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/currentai-org/os-ai-map/compare/v0.3.0...v0.4.0
