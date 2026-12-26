@@ -100,9 +100,10 @@ adoption:
   signal_type: stars_fallback
   confidence: low
   banded_quantity: 7,490 GitHub stargazers on smol-machines/smolvm, the product's only declared artifact
-  note: smolvm installs from its vendor's own Homebrew tap, an install script and release archives on GitHub, none of which
-    publishes a usage count the map can read, so GitHub stars are the only adoption signal. A star marks attention rather
-    than use, and the separately packaged smolmachines SDKs, which embed the engine, are not counted here.
+  note: The band is read from GitHub stars, which mark attention rather than use. The Homebrew tap and install script both
+    fetch the release archives on GitHub, whose lifetime downloads average about 10,000 a month since the first release. That
+    is the bottom edge of the same level and counts upgrades and reinstalls, so it supports the band rather than setting
+    it. The separately packaged smolmachines SDKs, which embed the engine, are not counted here.
   sources:
   - url: https://api.github.com/repos/smol-machines/smolvm
     shows: 'Repo metadata for smol-machines/smolvm: "stargazers_count": 7490, "forks_count": 409, "created_at": "2025-12-18T23:25:15Z".'
@@ -115,6 +116,21 @@ adoption:
     accessed: '2026-12-25'
     http_status: 200
     content_sha256: 2af0369242a3d3c074e0da9f0960cd75a77b2cc3ca24d9a94800258c3ef4c1eb
+  - url: https://api.github.com/repos/smol-machines/smolvm/releases?per_page=100
+    shows: 'Releases page 1: 100 releases, v1.25.1 to v1.45.13, whose smolvm platform archives sum to 56,174 downloads.'
+    accessed: '2026-12-26'
+    http_status: 200
+    content_sha256: 01403f45a88912dbf601a1e90798efdb057861dad147b6561337940b1f8abdbc
+  - url: https://api.github.com/repos/smol-machines/smolvm/releases?per_page=100&page=2
+    shows: 'Releases page 2: 100 releases, v1.2.4 to v1.25.0, whose smolvm platform archives sum to 37,790 downloads.'
+    accessed: '2026-12-26'
+    http_status: 200
+    content_sha256: 127ae06c21122ecaf6f4940234bb51b9b264a057be9ea9443e5d4e906d493543
+  - url: https://api.github.com/repos/smol-machines/smolvm/releases?per_page=100&page=3
+    shows: 'Releases page 3: 65 releases, v0.1.0 to v1.2.3, whose smolvm platform archives sum to 16,453 downloads.'
+    accessed: '2026-12-26'
+    http_status: 200
+    content_sha256: 457e0555c89e3740b4a45a5b4aa8ad7acbdfd257665440327fa54258cca2a663
   - url: https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/README.md
     shows: 'Install section: "brew install smol-machines/tap/smolvm" and "curl -sSL https://smolmachines.com/install.sh |
       bash", with Windows run from the "windows-x86_64" release; the SDKs install as "npm install smolmachines", "pip install
