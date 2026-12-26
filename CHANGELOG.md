@@ -18,13 +18,47 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- Gemini 4 in Fine-tuned / chat models as its own record, scored 1/closed on openness and 5 on
+  adoption and capability. Gemini Pro and Gemini Flash keep their records while their API products
+  are live ([#1349](https://github.com/currentai-org/os-ai-map/pull/1349)).
+- Agent memory & context stores was published as a category, with 25 researched products: open
+  memory layers such as Mem0, Graphiti and Cognee, and four closed services. Claude-Mem and
+  ClickHouse Loom joined it later. It stands at stage 3, with an adoption gap
+  ([#1109](https://github.com/currentai-org/os-ai-map/pull/1109),
+  [#1236](https://github.com/currentai-org/os-ai-map/pull/1236),
+  [#1322](https://github.com/currentai-org/os-ai-map/pull/1322)).
+- Agent identity & authorization was published as a category, with 28 researched products including
+  Tenuo, Cordum, MCP Auth, the AuthZEN and ID-JAG standards and four closed services. It stands at
+  stage 3, with an adoption gap ([#1110](https://github.com/currentai-org/os-ai-map/pull/1110)).
+- Datacenter AI accelerators was published as a category. It stands at stage 0, because no
+  datacenter accelerator publishes its design, so it has no fully open option
+  ([#1322](https://github.com/currentai-org/os-ai-map/pull/1322)).
+- Nine computer-use products: Open Interpreter in Orchestration & agents, and AutoGLM-Phone, EvoCUA,
+  GUI-Owl, MAI-UI, OpenCUA, Phi-Ground, ShowUI and ShowUI-Pi in Multimodal models. Windows-MCP,
+  agent-desktop and Cua Driver, which hand a computer's controls to another agent, joined Agent
+  tools & connectors ([#1318](https://github.com/currentai-org/os-ai-map/pull/1318),
+  [#1341](https://github.com/currentai-org/os-ai-map/pull/1341)).
+- Fourteen products promoted from candidate rows: 3FS and QMD (storage), llama-swap, AirLLM and
+  colibri (inference code), MiniCPM-OCR (document conversion), NOCA and OpenMausBot (orchestration &
+  agents), Nanbeige (chat models), Needle and XLM-RoBERTa (pretrained models), Odysseus and apfel
+  (UI & API) and Agent Substrate (deployment)
+  ([#1156](https://github.com/currentai-org/os-ai-map/pull/1156),
+  [#1236](https://github.com/currentai-org/os-ai-map/pull/1236),
+  [#1293](https://github.com/currentai-org/os-ai-map/pull/1293),
+  [#1336](https://github.com/currentai-org/os-ai-map/pull/1336),
+  [#1343](https://github.com/currentai-org/os-ai-map/pull/1343)).
+- Tinfoil in UI & API, scored 2/source_available on openness
+  ([#1139](https://github.com/currentai-org/os-ai-map/pull/1139)).
+- Wikidata in Training & synthetic datasets, scored 5/open on openness
+  ([#1044](https://github.com/currentai-org/os-ai-map/pull/1044)).
 - A persistent adoption disagreement queue, `sources/snapshots/adoption_disagreements.yaml`. The
   weekly reconciliation records each disagreement there, with when it was first and last seen, its
   consecutive weeks and its status, and marks it resolved rather than deleting it. It re-bands nothing
   ([#1265](https://github.com/currentai-org/os-ai-map/pull/1265)).
 - Wan (hosted) and Tencent HY 3D in Image, video, 3D & music generation, split from `wan` and
   `hunyuan-3d`, which now cover only the downloadable Wan 2.1/2.2 and Hunyuan3D models and are re-scored
-  on them (openness 1 -> 3 for both, wan capability 4 -> 2, held); the hosted releases are scored on
+  on them (openness 1 -> 3 for both, wan capability 4 -> 2, held, after 5 -> 4
+  in [#1253](https://github.com/currentai-org/os-ai-map/pull/1253)); the hosted releases are scored on
   the new products (R-2026-12-17-t) ([#1264](https://github.com/currentai-org/os-ai-map/pull/1264)).
 - IndicCOPA, IndicQA, IndicSentiment and IndicXParaphrase in Language-specific evaluation sets, each
   linked to IndicXTREME by `lineage.part_of` (R-2026-11-18-e). The category's capability gap no longer
@@ -92,6 +126,69 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Danish Dynaword's capability moved from 2 to 3
+  ([#1351](https://github.com/currentai-org/os-ai-map/pull/1351)).
+- Muse Glimmer's capability moved from 3 to 4 on version 1.5, and Claude Sonnet's from 4 to 5 on
+  Sonnet 5.6 ([#1348](https://github.com/currentai-org/os-ai-map/pull/1348)).
+- The MCP SDKs were re-read together against the top capability band. The C#, PHP, Python, Swift
+  and TypeScript SDKs, mcp-go and FastMCP moved from 4 to 5, and the Java SDK received its first capability
+  score, 4 ([#1345](https://github.com/currentai-org/os-ai-map/pull/1345)).
+- Llama Guard and MiniCPM-V moved to their current releases, and Llama Guard's adoption rose from 2
+  to 3 because all six of its checkpoints are now counted
+  ([#1338](https://github.com/currentai-org/os-ai-map/pull/1338)).
+- Holo's openness moved from 3/open_weights to 2/restricted because Holo4, its new governing
+  release, ships its 27B model under a non-commercial license
+  ([#1330](https://github.com/currentai-org/os-ai-map/pull/1330)).
+- Inference code has a written capability ladder based on serving reach: which models, load, model
+  size and hardware a product can serve. On it, Fireworks, Together and Sonar moved from 4 to 5;
+  ds4, LightLLM, MLX-LM, MLX-VLM and Text Generation Inference from 3 to 4; Cerebras, Groq,
+  LocalAI and TensorRT-LLM from 5 to 4; Core ML, Hugging Face Inference Providers, Qualcomm AI
+  Engine Direct, Triton and ZML from 4 to 3; and Docker Model Runner and RamaLama from 3 to 2
+  ([#1306](https://github.com/currentai-org/os-ai-map/pull/1306)).
+- AReaL's adoption moved from 1 to 2 on GitHub stars, and Mathpix (4) and PhysioNet (3) received
+  their first adoption levels from the user totals they publish
+  ([#1300](https://github.com/currentai-org/os-ai-map/pull/1300),
+  [#1302](https://github.com/currentai-org/os-ai-map/pull/1302)).
+- SurfSense's openness moved from 2 to 5/open_source after it relicensed its remaining restricted
+  code under Apache-2.0, and Thunderbolt's from 5 to 2/source_available because its admin component
+  carries no license ([#1298](https://github.com/currentai-org/os-ai-map/pull/1298)).
+- WURA's capability moved from 3 to 2 because its text is under ten billion tokens, and NCHLT, which
+  is placed level with it, moved with it
+  ([#1288](https://github.com/currentai-org/os-ai-map/pull/1288)).
+- Adoption levels re-read against current figures: Harvard Dataverse from 4 to 5, Exa from 3 to 4,
+  Chandra from 1 to 2, Marker from 3 to 2 and LitGPT from 2 to 1; Serper received its first level, 4
+  ([#1272](https://github.com/currentai-org/os-ai-map/pull/1272),
+  [#1273](https://github.com/currentai-org/os-ai-map/pull/1273),
+  [#1276](https://github.com/currentai-org/os-ai-map/pull/1276),
+  [#1283](https://github.com/currentai-org/os-ai-map/pull/1283),
+  [#1284](https://github.com/currentai-org/os-ai-map/pull/1284)).
+- Mistral OCR, Reducto and Amazon Textract moved from 4 to 5 on capability, because each now
+  extracts the fields a user asks for ([#1276](https://github.com/currentai-org/os-ai-map/pull/1276)).
+- Voyage's embedding models were split: the hosted line stays as `voyage-embeddings` and moved from
+  3 to 1/closed on openness, and the downloadable model is the new `voyage-nano`, at 3/open_weights
+  ([#1263](https://github.com/currentai-org/os-ai-map/pull/1263)).
+- FLUX's openness moved from 2 to 3/open_weights, read on FLUX 3 Image Klein
+  ([#1255](https://github.com/currentai-org/os-ai-map/pull/1255)).
+- TRELLIS's openness moved from 5 to 2/restricted, because exporting a textured mesh needs a
+  non-commercial renderer. This moved Image, video, 3D & music generation from stage 4 to stage 3,
+  and its gaps from resiliency to adoption and openness. The Tulu 3 SFT mixture moved from 5 to
+  4/open because part of it is non-commercial
+  ([#1250](https://github.com/currentai-org/os-ai-map/pull/1250)).
+- Image, video and speech capability was re-read on current leaderboards and shared benchmarks.
+  ElevenLabs moved from 4 to 5. MiniMax Hailuo moved from 5 to 3, Qwen-Image from 4 to 3, and CosyVoice, F5-TTS, IndexTTS,
+  Kokoro, LTX, Pocket TTS, Stable Audio, Veo, VoxCPM, Z-Image and Zonos from 3 to 2
+  ([#1215](https://github.com/currentai-org/os-ai-map/pull/1215),
+  [#1229](https://github.com/currentai-org/os-ai-map/pull/1229),
+  [#1241](https://github.com/currentai-org/os-ai-map/pull/1241),
+  [#1254](https://github.com/currentai-org/os-ai-map/pull/1254),
+  [#1257](https://github.com/currentai-org/os-ai-map/pull/1257)).
+- NVIDIA Run:ai's openness moved from 1/closed to 5/open_source on its public repository, and it
+  received its first adoption level, 1
+  ([#1181](https://github.com/currentai-org/os-ai-map/pull/1181)).
+- Nine scientific AI models moved one step on capability: AlphaGenome (2 to 3) and Clay (3 to 4) up,
+  and Geneformer, Pangu-Weather, Prithvi-EO, Prithvi WxC, scGPT, Surya and TerraMind down
+  ([#1077](https://github.com/currentai-org/os-ai-map/pull/1077),
+  [#1080](https://github.com/currentai-org/os-ai-map/pull/1080)).
 - Hindsight followed its maker's rename from Vectorize to Hindsight AI: the product declares
   hindsightai/hindsight, where its repository moved, and the org `vectorize` became `hindsight-ai`
   (Hindsight AI, hindsight.ai), with `vectorize` kept as an alias and the vectorize-io and vectorize.io
