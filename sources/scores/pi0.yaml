@@ -16,16 +16,16 @@ openness:
     - name: Apache-2.0
       detail: openpi repository code
     - name: Gemma-License
-      detail: checkpoint weights; openpi's own weight loader initializes the PaliGemma backbone from Google's
-        released PaliGemma checkpoint before Physical Intelligence's robot-data pretraining
+      detail: checkpoint weights, built on Google's PaliGemma; openpi ships the Gemma terms as LICENSE_GEMMA.txt and
+        LeRobot tags its port of pi0_base as gemma
   confidence: medium
   note: The repository code and training pipeline are Apache-2.0, but the base and expert checkpoints are
     built on Google's PaliGemma, whose terms carry forward to any model built from its weights. The more
     than ten thousand hours of robot data the checkpoints were further trained on is not published.
   raw: weights:open(public GCS bucket);data:closed(10k+ hours of robot data, not released);code:open(training,
-    fine-tuning and inference);license:Apache-2.0(openpi repository code)+Gemma-License(checkpoint weights;
-    openpi's own weight loader initializes the PaliGemma backbone from Google's released PaliGemma checkpoint
-    before Physical Intelligence's robot-data pretraining)
+    fine-tuning and inference);license:Apache-2.0(openpi repository code)+Gemma-License(checkpoint weights, built on
+    Google's PaliGemma; openpi ships the Gemma terms as LICENSE_GEMMA.txt and LeRobot tags its port of pi0_base as
+    gemma)
   last_verified: '2026-12-25'
   sources:
   - url: https://cdn.jsdelivr.net/gh/Physical-Intelligence/openpi/LICENSE
@@ -70,11 +70,19 @@ openness:
     establishes:
     - license
   - url: https://raw.githubusercontent.com/Physical-Intelligence/openpi/main/src/openpi/training/weight_loaders.py
-    shows: PaliGemmaWeightLoader "Loads weights from the official PaliGemma checkpoint", downloading gs://vertex-model-garden-paligemma-us/paligemma/pt_224.npz
-      before Physical Intelligence's own training runs on top of it.
+    shows: Defines a PaliGemmaWeightLoader that "Loads weights from the official PaliGemma checkpoint" so as to
+      "support the action expert which is used by the Pi0 model".
     accessed: '2026-12-25'
     http_status: 200
     content_sha256: a54ac3222f81f8c6233241bc16b6f369c9416cdaa83f7058f96f7ddcfde1a3b4
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/Physical-Intelligence/openpi/main/LICENSE_GEMMA.txt
+    shows: 'openpi''s root carries the "Gemma Terms of Use", last modified February 21, 2024, beside its Apache-2.0
+      LICENSE.'
+    accessed: '2026-12-26'
+    http_status: 200
+    content_sha256: 3e2c24001f9ef57bf7ec959a3658fbb49cdad113cdf394c264da9d16f9bdd132
     establishes:
     - license
   - url: https://ai.google.dev/gemma/terms
