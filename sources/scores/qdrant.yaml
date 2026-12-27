@@ -32,21 +32,25 @@ openness:
     and the documentation calls resharding Cloud-only, but the code is in lib/collection and turns on with
     the cluster.resharding_enabled setting, off by default, with no license check. GPU Indexing is marked
     as included in open source, so what is sold is operations around the engine)
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-27'
   sources:
   - url: https://github.com/qdrant/qdrant/blob/master/LICENSE
     shows: Apache-2.0 license text
-    accessed: '2026-06-04'
+    accessed: '2026-12-27'
+    http_status: 200
+    content_sha256: 210b508429e913d9de5301f90508bc2cbf5b2281de5b45e607c04d58f0f3bd8f
   - url: https://github.com/qdrant/qdrant
     shows: v1.18.2 (4 Jun 2026); Qdrant Cloud managed tier with free option
-    accessed: '2026-06-04'
+    accessed: '2026-12-27'
+    http_status: 200
+    content_sha256: b2bd16f96fb21d61b96023e3cdf567851afe315a3f056a16535b0cb0b7ecf013
   - url: https://api.github.com/repos/qdrant/qdrant/contents
     shows: 'Root tree: one LICENSE beside Cargo.toml, config, docs, lib, openapi, pkg, src, tests and tools.
       No ee/, enterprise/, commercial/ or proprietary/ path and no second license file, so no part of the
       engine ships under different terms.'
-    accessed: '2026-12-21'
+    accessed: '2026-12-27'
     http_status: 200
-    content_sha256: b3c6d1d606f03692b722f6b54024f98a47e688455879b8862512ba7a68c08e3e
+    content_sha256: 87b49ee162d5916b60439517c25641d65a977635f7dd19f422af3818cc9f6bd8
     establishes:
     - license
     - source
@@ -56,9 +60,9 @@ openness:
       quantization, segment, shard, sparse, storage, trififo, uio-grpc-client, wal. GPU indexing is the
       gpu crate, published here, which is the first of the two features the pricing table marks as absent
       from OSS.'
-    accessed: '2026-12-21'
+    accessed: '2026-12-27'
     http_status: 200
-    content_sha256: ad929bfd86ccd3c6028a83a3715719ec7fca72fb94ba2b0e162d8da30d658f6a
+    content_sha256: 07f2106aca114b970ffdc103080f178ab38d9fa8daab3d465b11a80c253e0398
     establishes:
     - source
     - core-gated
@@ -67,15 +71,15 @@ openness:
       Authentication" absent from open source and lists "Custom automation" for its backups. Of the engine
       rows, "GPU Indexing" is checked for open source and "Shard Splitting" is not; "Cloud Inference" is
       a hosted embedding service.
-    accessed: '2026-12-21'
+    accessed: '2026-12-27'
     http_status: 200
-    content_sha256: 51da359315a63d5ab176c8777226b56509136c429e067fa09cd7f333037809b4
+    content_sha256: 18cebf261044c65b27934fcf202e6954c8f192ec754976d138611260005de94e
     establishes:
     - core-gated
   - url: https://raw.githubusercontent.com/qdrant/qdrant/master/LICENSE
     shows: The master-branch LICENSE file is the full Apache License text, headed "Apache License" and "Version
       2.0, January 2004".
-    accessed: '2026-12-21'
+    accessed: '2026-12-27'
     http_status: 200
     content_sha256: 210b508429e913d9de5301f90508bc2cbf5b2281de5b45e607c04d58f0f3bd8f
     establishes:
@@ -85,7 +89,7 @@ openness:
       run -p 6333:6333 qdrant/qdrant" self-hosted start, and names the hosted service as an alternative:
       "Qdrant is also available as a fully managed" Qdrant Cloud with a free tier. Searched the body for
       enterprise, license key and commercial license: none.'
-    accessed: '2026-12-21'
+    accessed: '2026-12-27'
     http_status: 200
     content_sha256: f1455d12252bf40235ad0128d8e98b2cd6d42583e441ac832b01f4daf08df2e4
     establishes:
@@ -94,7 +98,7 @@ openness:
   - url: https://raw.githubusercontent.com/qdrant/qdrant/master/lib/gpu/Cargo.toml
     shows: The manifest of the lib/gpu crate, the engine's GPU indexing code, declares the crate Apache-2.0
       with authors "Qdrant Team <info@qdrant.tech>", and its gpu feature pulls in the Vulkan bindings "dep:ash".
-    accessed: '2026-12-21'
+    accessed: '2026-12-27'
     http_status: 200
     content_sha256: 4bfd4a5caedd0202d3aca986059cf3933fb0e4e822749f20ca9b4d1de3860796
     establishes:
@@ -103,7 +107,7 @@ openness:
     shows: 'The collection-level resharding implementation, published in the open repository: it defines
       "pub struct AbortReshardingScope" and documents the consensus operations that "might trigger resharding
       abort". This is the shard-splitting mechanism the pricing table lists as absent from open source.'
-    accessed: '2026-12-21'
+    accessed: '2026-12-27'
     http_status: 200
     content_sha256: 10fc80dabec1106e48144cb7873ff821ea0c4f65e516d6dc1d7048b357074cee
     establishes:
@@ -111,7 +115,7 @@ openness:
   - url: https://raw.githubusercontent.com/qdrant/qdrant/master/src/settings.rs
     shows: 'The cluster settings carry resharding as a plain configuration flag, "pub resharding_enabled:
       bool, // disabled by default". Searched the file for license: none.'
-    accessed: '2026-12-21'
+    accessed: '2026-12-27'
     http_status: 200
     content_sha256: fcd43dcbe45c4050727cacd0ce60eff0c4265e7644648cec7a4b8ac7f828e78a
     establishes:
@@ -119,9 +123,9 @@ openness:
   - url: https://qdrant.tech/documentation/scaling/distributed_deployment/
     shows: The distributed-deployment guide says Qdrant Cloud "offers the ability to automatically rebalance
       and to reshard your collections, which is not available in self-hosted Qdrant".
-    accessed: '2026-12-21'
+    accessed: '2026-12-27'
     http_status: 200
-    content_sha256: 060ffa291e423fcd138732b75c017586fa97c114c20b4dc1a9c528d5e3b192a4
+    content_sha256: 3b3cfe26c1100a9d487e4105567e2be4507ffebf48cb7ed7c5ef700fc434d0e0
     establishes:
     - core-gated
 adoption:
