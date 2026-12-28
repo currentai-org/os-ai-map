@@ -82,27 +82,28 @@ capability:
     not just its size, so an eight-GPU job that must run inside one node is placed only where that holds.
     Its manual describes cell types representing topology above the node level, but that is a description
     rather than evidence that one job is ever granted a reserved multi-machine set.
-  last_verified: '2026-09-15'
+  last_verified: '2026-12-28'
   sources:
   - url: https://raw.githubusercontent.com/microsoft/hivedscheduler/master/README.md
     shows: 'HiveD''s own README: ''HiveD is a scheduler for deep learning workloads'', a Kubernetes scheduler
       extender for multi-tenant GPU clusters, whose ''killer feature'' is topology-aware resource guarantee
       - the example given is an eight-GPU job that must run within a single node and cannot be allocated by
       a scheduler that guarantees only a count.'
-    accessed: '2026-09-15'
+    accessed: '2026-12-28'
     http_status: 200
     content_sha256: d08ece93c6dde960540ecd69ad53ec6814cc52d1a1e1062d09b0be1b4ebbcea5
   - url: https://github.com/microsoft/pai
-    shows: Repository page for microsoft/pai, establishing that the platform being scored is the one HiveD
-      schedules for.
-    accessed: '2026-09-15'
+    shows: Repository page for microsoft/pai, the platform HiveD schedules for; it lists "hivedscheduler
+      is a Kubernetes Scheduler Extender for Multi-Tenant GPU clusters" among its standalone components
+      and carries the banner "This repository was archived by the owner on Oct 19, 2026. It is now read-only."
+    accessed: '2026-12-28'
     http_status: 200
-    content_sha256: 91b92dd3f53f455893bf1cb07995efb50f8cef1ebdb1506907a26d8d718e8531
+    content_sha256: 59730f5dba4d7cfb8cde6f78923b7871628563a3551875687bba9ef95c284210
   - url: https://raw.githubusercontent.com/microsoft/hivedscheduler/master/doc/user-manual.md
     shows: 'HiveD''s user manual: a cellType ''defines a resource topology of a skuType'', with skuTypes as
       leaf cellTypes that ''do not have internal topology anymore'' and larger cellTypes composed above them.
       Establishes that the guaranteed unit is a topology cell rather than a GPU count, and that cells exist
       above the single-node level.'
-    accessed: '2026-09-15'
+    accessed: '2026-12-28'
     http_status: 200
     content_sha256: b4140035b19168633fbdf15d4d2585bdd8d966c173daa4009a0c765d833c73d4
