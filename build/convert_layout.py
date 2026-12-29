@@ -373,6 +373,19 @@ def generates(root: Path = ROOT) -> bool:
     return (root / "data" / "products").is_dir()
 
 
+def record_path(root: Path, directory: str, slug: str) -> Path:
+    """The file to edit for one product, organization or category, whether or not it exists yet.
+
+    Its file in `sources/` is what everything reads. Once that is a generated file, an edit there
+    would be overwritten, so a command that writes asks here, and `generate` brings the copy up to
+    date afterwards.
+    """
+    if not generates(root):
+        return root / "sources" / directory / f"{slug}.yaml"
+    shard = slug[:1] if directory in data_format.SHARDED else ""
+    return root / "data" / directory / shard / f"{slug}.yaml"
+
+
 def _load_data(root: Path, context_root: Path) -> tuple[Tree, dict]:
     """`data/` under `root` as text, and the scores, ladders and artifact types to read it with."""
     _, unreadable = data_format.load(root)

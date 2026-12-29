@@ -26,7 +26,7 @@ asks of a sweep, deterministically, and writes only what it derived itself:
   person who merges the pull request is the approval.
 - **Writes are appends.** A row is appended to `sources/registry/<category>.yaml` as text, after
   a comment naming the proposal, so the rows people wrote are never reformatted. A new org gets
-  `sources/organizations/<org>.yaml` with `type: unknown` and its handle in
+  `data/organizations/<first character>/<org>.yaml` with `type: unknown` and its handle in
   `sources/org_handles.yaml`, inserted in order.
 
 It never touches `tests/fixtures/identity_edges_pass.json`, and needs no regeneration: that
@@ -61,6 +61,7 @@ from typing import Callable
 
 import yaml
 
+from build import convert_layout
 from build.identity import fold_for_proposal, fold_handle, id_from_url
 from build.resolution import NOT_A_NEW_PRODUCT, artifact_of, relation_of
 from build.resolution import load as load_ledger
@@ -449,9 +450,12 @@ def append_row(root: Path, plan: Plan) -> None:
 
 
 def write_org(root: Path, record: dict) -> None:
-    path = root / "sources" / "organizations" / f"{record['name']}.yaml"
+    path = convert_layout.record_path(root, "organizations", record["name"])
     if path.exists():
         raise ValueError(f"{path} exists")
+    if convert_layout.generates(root):  # where each product names its owner instead
+        record = {key: value for key, value in record.items() if key != "products"}
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=100))
 
 

@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from build import check_corpus_diff, convert_layout, declaration_version
+from build import apply_attributes, candidates, check_corpus_diff, convert_layout, declaration_version, prose_edit
 from build.convert_layout import CannotConvert
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -182,9 +182,10 @@ def test_the_review_sheet_reads_a_commit_whose_generated_files_are_behind(repo):
 GENERATE = "uv run python -m build.convert_layout generate"
 #: Reads the committed files on purpose, before `generate` replaces them.
 EDITS = "Stop if a generated file was edited by hand"
-#: What a pull request, a merge or a release reads or publishes. The scheduled workflows read what
-#: the bot committed.
-WORKFLOWS = ("validate", "registry", "regenerate", "scoring-trace", "huggingface", "identity-eval")
+#: What a pull request, a merge or a release reads or publishes, and the one scheduled workflow
+#: that writes to data/. The other scheduled ones read what the bot committed.
+WORKFLOWS = ("validate", "registry", "regenerate", "scoring-trace", "huggingface", "identity-eval",
+             "proposals")
 
 
 def workflow(name: str) -> dict:
@@ -200,14 +201,15 @@ def test_sources_are_generated_before_anything_reads_them(name):
         assert first == GENERATE, job
 
 
-def run_step(name: str, step: str, repo: Path, tmp_path: Path) -> subprocess.CompletedProcess:
+def run_step(name: str, step: str, repo: Path, tmp_path: Path,
+             **env: str) -> subprocess.CompletedProcess:
     """One step of a workflow, run by bash as GitHub runs it, with the PR's base set to main."""
     steps = [s for job in workflow(name)["jobs"].values() for s in job["steps"]]
     script = next(s["run"] for s in steps if s.get("name") == step)
-    script = script.replace("${{ github.base_ref }}", "main")
+    script = script.replace("${{ github.base_ref }}", "main").replace("${{ github.repository }}", "o/r")
     return subprocess.run(["bash", "-e", "-c", script], cwd=repo, capture_output=True, text=True,
                           env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path),
-                               "GITHUB_OUTPUT": str(tmp_path / "output")})
+                               "GITHUB_OUTPUT": str(tmp_path / "output"), **env})
 
 
 @pytest.fixture
@@ -256,6 +258,87 @@ def test_a_pull_request_cannot_edit_a_generated_file(published, tmp_path):
     shutil.rmtree(published / "data" / "products")
     commit(published, "as before the switch, when sources/ is edited by hand")
     assert run_step("validate", guard, published, tmp_path).returncode == 0
+
+
+@pytest.fixture
+def commands(tmp_path) -> str:
+    """A PATH on which `uv` and `gh` succeed and do nothing, for steps that call them."""
+    folder = tmp_path / "bin"
+    folder.mkdir()
+    for name in ("uv", "gh"):
+        (folder / name).write_text("#!/bin/sh\ntouch review-sheet.md\necho tail-batch\n")
+        (folder / name).chmod(0o755)
+    return f"{folder}:/usr/bin:/bin"
+
+
+UPDATE = "Update the one rolling pull request for this kind"
+BRIDGE = {"KIND": "new-candidate", "BRANCH": "proposals/new-candidate", "EXPECTED": "", "OPEN": "",
+          "SUPERSEDING": ""}
+
+
+def test_a_proposed_organization_is_committed_in_data_without_the_generated_files(
+        published, tmp_path, commands):
+    candidates.write_org(published, {"name": "nova-lab", "display_name": "Nova Lab",
+                                     "type": "unknown", "products": []})
+    convert_layout.generate(published)
+    done = run_step("proposals", UPDATE, published, tmp_path, PATH=commands, **BRIDGE)
+    assert done.returncode == 0, done.stderr
+    changed = git(published, "diff", "--name-only", "main", "proposals/new-candidate")
+    assert changed == "data/organizations/n/nova-lab.yaml"
+
+
+def test_generated_files_that_are_behind_are_not_taken_for_a_proposal(published, tmp_path, commands):
+    add_product(published, "nova")
+    commit(published, "merged, and the bot has not run yet")
+    convert_layout.generate(published)
+    done = run_step("proposals", UPDATE, published, tmp_path, PATH=commands, **BRIDGE)
+    assert done.returncode == 0 and "Nothing applied" in done.stdout, done.stderr
+
+
+def test_a_proposed_organization_goes_to_sources_while_that_is_edited_by_hand(
+        published, tmp_path, commands):
+    """As after undoing the switch."""
+    shutil.rmtree(published / "data" / "products")
+    commit(published, "undo the switch")
+    git(published, "push", "--quiet")
+    candidates.write_org(published, {"name": "nova-lab", "display_name": "Nova Lab",
+                                     "type": "unknown", "products": []})
+    done = run_step("proposals", UPDATE, published, tmp_path, PATH=commands, **BRIDGE)
+    assert done.returncode == 0, done.stderr
+    changed = git(published, "diff", "--name-only", "main", "proposals/new-candidate")
+    assert changed == "sources/organizations/nova-lab.yaml"
+
+
+# --- the commands that write a record ---------------------------------------------------------
+
+
+def test_a_prose_edit_survives_generating(repo, monkeypatch):
+    monkeypatch.setattr(prose_edit, "ROOT", repo)
+    add_product(repo, "nova", description="An old description.")
+    assert prose_edit.edit_description("nova", "A server for language models.") is None
+    convert_layout.generate(repo)
+    generated = yaml.safe_load((repo / "sources" / "products" / "nova.yaml").read_text())
+    assert generated["description"] == "A server for language models."
+
+
+def test_a_steward_is_added_and_replaced_among_the_organizations(repo, tmp_path):
+    add_product(repo, "nova")
+    ledger = tmp_path / "steward.jsonl"
+
+    def steward(name: str) -> apply_attributes.Report:
+        ledger.write_text(f'{{"slug": "nova", "steward": "{name}", "confidence": "high", '
+                          '"evidence": "https://example.org/governance"}\n')
+        report = apply_attributes.apply("steward", [ledger], root=repo, write=True, overwrite=True)
+        convert_layout.generate(repo)
+        return report
+
+    generated = repo / "sources" / "products" / "nova.yaml"
+    assert not steward("birch-lab").failed
+    assert yaml.safe_load(generated.read_text())["steward"] == "birch-lab"
+    assert steward("birch-lab").count(apply_attributes.UNCHANGED) == 1
+    assert steward("acme-ai").failed, "acme-ai owns it"
+    assert not steward("commons-foundation").failed
+    assert yaml.safe_load(generated.read_text())["steward"] == "commons-foundation"
 
 
 # --- an edit merged into a generated file -----------------------------------------------------
