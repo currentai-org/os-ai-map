@@ -29,7 +29,7 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 - Products, organizations and categories are now edited in `data/`, one file each. Their files in
   `sources/` are generated copies with the same content, and a pull request that edits one fails.
   A product may now be in no category, which leaves it off the public map
-  ([#PRNUM](https://github.com/currentai-org/os-ai-map/pull/PRNUM)).
+  ([#1404](https://github.com/currentai-org/os-ai-map/pull/1404)).
 
 ### Removed
 
