@@ -4,10 +4,10 @@ How a product, an organization, a category and an override are written under `da
 that adding or changing a product touches that product's file and no shared list, so two pull
 requests never collide on a roster.
 
-**`sources/` is still where products are edited.** Of what this page describes, only
-`data/artifact_types.yaml` exists today. Keep adding and editing products in `sources/`, through
-the workflows in [`../README.md`](../README.md). The build is ready to run from `data/`, and starts
-to once `data/products/` exists ([Building from `data/`](#building-from-data)).
+**Edit products, organizations and categories here.** Their files in `sources/` are generated from
+these ([Building from `data/`](#building-from-data)), and a pull request that edits one fails.
+Scores, rubrics, candidate rows and everything else in `sources/` are still edited there. The
+workflows in [`../README.md`](../README.md) say which files each task touches.
 
 | File | Holds |
 |---|---|
@@ -55,11 +55,13 @@ tags:
   the day the previous one stops. Dates are optional until a product changes hands. Then the earlier
   owner needs an `end_date` and the new one a `start_date`. Neither can be in the future: record a change
   once it has happened.
-- **Category.** One, or none once `data/products/` exists. A product with no category gets no overall score and is not
+- **Category.** One, or none. A product with no category gets no overall score and is not
   published, and `build.validate` names it in a warning. It can name a shared openness ladder in
   `openness_rules`, because it has no category to take one from.
-- **Display order.** The product's place in its category, lowest first. Equal numbers are allowed
-  and sort by slug.
+- **Display order.** The product's place in its category, lowest first. The numbers go up in tens,
+  so a product can go between two others without changing them. Equal numbers are allowed and sort
+  by slug, and a product with none goes last. To add one at the end, give it ten more than the
+  highest: `grep -rl '^category: <slug>$' data/products | xargs grep -h '^display_order' | sort -t' ' -k2 -n | tail -1`.
 - **Scores.** They stay out of this file. A product with no score file says `unscored: true`, so
   that a lost score file is an error.
 - **Old slugs** stay in `aliases`. Combining products into one means listing all their artifacts
@@ -120,9 +122,9 @@ A category's list follows `display_order`, and an organization's is sorted by sl
 
 ## Building from `data/`
 
-Once `data/products/` exists, the files in `sources/products/`, `sources/organizations/` and
-`sources/categories/` are generated from `data/`, and everything that reads them works unchanged.
-Scores, rubrics, tail rows and the other files in `sources/` are still edited there.
+The files in `sources/products/`, `sources/organizations/` and `sources/categories/` are generated
+from `data/`, and everything that reads them works unchanged. They are generated for as long as
+`data/products/` exists.
 
 ```bash
 uv run python -m build.convert_layout generate          # rewrite them from data/
@@ -140,5 +142,18 @@ uv run python -m build.convert_layout generate --check  # fail if they are out o
 - **A change merged into a generated file**, from a pull request that was checked before the switch,
   stops `regenerate.yml`, which names the file. Make the change in `data/`. If `data/` is already
   right, run the workflow by hand with `discard_edits` on.
-- **Undoing the switch** means removing the products, organizations and categories from `data/`. The
-  last generated files are then the ones to edit.
+- **Commands that write a record** (`build.prose_edit`, `build.apply_attributes` and the proposals
+  bridge) write to `data/`. Run `generate` after them.
+
+### Going back to editing `sources/`
+
+`data/` can stop being the source at any time, without losing an edit made there:
+
+1. Run `generate` on the latest `main`, and read what it lists as `LEFT OUT`. That is what the older
+   layout can't hold, and it stays only in git history.
+2. Delete `data/products/`, `data/organizations/` and `data/categories/`, and commit that together
+   with the generated files. CI accepts them in that pull request, because nothing generates them
+   any more.
+3. Revert the guides to what they said before the switch.
+
+The build, the workflows and the commands above then use `sources/` again, with no change to code.

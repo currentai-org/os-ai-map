@@ -16,11 +16,11 @@ asks for belongs in the score file.
 - Enough **primary-source evidence** to score openness, and to say what it is.
 
 ## Files this changes
-Four, and all in the same PR:
-1. `sources/products/<slug>.yaml` — the product record.
+Two, or three with a new org, and all in the same PR:
+1. `data/products/<first character>/<slug>.yaml` — the product record, which names its category, its
+   place in it (`display_order`) and its owner. See [`../reference/data-format.md`](../reference/data-format.md).
 2. `sources/scores/<slug>.yaml` — its three-axis score.
-3. `sources/categories/<cat>.yaml` — append the slug to the roster.
-4. `sources/organizations/<org>.yaml` — append the slug to the roster (create the org file if new; a new org that is an institution sets `country` to its ISO 3166-1 alpha-2 code, and an individual leaves it unset; where no primary page states an institution's seat, add a `country: null` row with the reason to a `docs/sweeps/<sweep>/countries/` ledger, which `tests/test_org_country.py` checks — see [`../reference/identity.md`](../reference/identity.md#country-steward-and-languages)).
+3. `data/organizations/<first character>/<org>.yaml` — only for a new org (one that that is an institution sets `country` to its ISO 3166-1 alpha-2 code, and an individual leaves it unset; where no primary page states an institution's seat, add a `country: null` row with the reason to a `docs/sweeps/<sweep>/countries/` ledger, which `tests/test_org_country.py` checks — see [`../reference/identity.md`](../reference/identity.md#country-steward-and-languages)).
 
 **And `sources/org_handles.yaml`, whenever the org is new.** The handle-coverage ratchet in
 `build/identity_eval.py` counts orgs-with-a-handle over orgs-with-artifacts per platform, so a
@@ -32,7 +32,7 @@ the `huggingface` namespace is unambiguous. The handle is the ACCOUNT name and n
 org slug (`fair-forward` publishes code under `datenlabor-bmz`); where it does not, say why in a
 `note`. See [`../reference/identity.md`](../reference/identity.md#handles-are-ownership-evidence-not-adoption-evidence).
 
-**A fifth, when the product starts life as a discovered candidate.** If a row for this slug
+**One more, when the product starts life as a discovered candidate.** If a row for this slug
 exists in `sources/registry/<cat>.yaml` — put there by
 [`discover-candidates.md`](discover-candidates.md) — that row **comes out** in the same PR. A
 slug may live in exactly one tier, so adding the head product without removing the tail row
@@ -51,8 +51,10 @@ workflow that clears its row, so this is the only place it happens.
 1. **Pick the slug.** Kebab-case, and it names the **tier the vendor sells**, not a version or
    size — see [`../reference/identity.md`](../reference/identity.md). Slugs are immutable.
 2. **Write the product file.** For a brand-new file, `yaml.safe_dump(..., sort_keys=False,
-   allow_unicode=True)` is fine. Declare artifacts as typed top-level arrays of `{url: ...}`;
-   `docs/schemas/product.schema.json` is the authoritative key list.
+   allow_unicode=True)` is fine. Declare `artifacts` as a list of `{type, url}`;
+   `data/artifact_types.yaml` lists the types and `docs/schemas/data/product.schema.json` is the
+   authoritative key list. Set `category`, `display_order` and `organizations` here: no other file
+   lists the product.
 3. **Verify against PRIMARY sources.** Never assert a 2025+ release from memory; confirm it
    against the vendor HF org / blog / registry. If it cannot be confirmed, mark it SKIP rather
    than guess. Read the LICENSE **body** for the OSI call (a custom copyright line makes a
@@ -101,14 +103,12 @@ workflow that clears its row, so this is the only place it happens.
    `megatron-lm` and `pytorch` at `tensorflow` both carry bare edges, and re-dating either made it
    outrun its own root, which `check_capability` rejected. The middle clause severs the chain rather
    than pushing the obligation upstream, so the rule does not recurse.
-6. **Update both rosters** (category and org), and the org file if the org is new — and with it
-   `sources/org_handles.yaml`, per the note above. A slug
-   appears in exactly one of each. **If the product came from a registry row, delete that row
-   now** — see the fifth file above. If it was the last row in the file, leave `products: []`
+6. **Write the org file if the org is new** — and with it `sources/org_handles.yaml`, per the note
+   above. Then run `uv run python -m build.convert_layout generate`, because every check reads the
+   copies it writes to `sources/`. **If the product came from a registry row, delete that row
+   now** — see the note above. If it was the last row in the file, leave `products: []`
    rather than deleting the file: the file pairs with a category, not with its contents.
-7. **For a batch,** generate the files with a small script (dump for new files, and a helper
-   that inserts `- <slug>` lines under existing `products:` blocks so their formatting is
-   preserved). Never load-modify-dump an existing corpus file. Re-check the one hand-authored
+7. **For a batch,** generate the files with a small script, all of them new. Never load-modify-dump an existing corpus file. Re-check the one hand-authored
    thing a batch disturbs: category straplines.
 
 ## Validation
@@ -128,6 +128,7 @@ own docstring for the promotion that discovered this the expensive way.
 The individual gates below are what preflight runs, listed so a failure can be re-run alone:
 
 ```bash
+uv run python -m build.convert_layout generate   # first, after any edit in data/
 uv run python -m build.validate            # must print 0 error(s)
 uv run python -m build.check_recipe        # the ladder accepts the new score
 uv run python -m build.check_verification  # producible pair; invariant if you dated it
@@ -151,11 +152,12 @@ sources to the changes your work makes. Commit your changes before opening the P
 sheet accurately reports which products you touched and detects any silent rewrites in untouched
 products.
 
-Preview only, never commit: `build/notebook_data.json`, `notebooks/ai-stack-map.py` (bot-owned).
+Preview only, never commit: `build/notebook_data.json`, `notebooks/ai-stack-map.py`, and the products,
+organizations and categories in `sources/` (bot-owned).
 
 ## Expected PR contents
-The four files above — five when a discovered candidate's registry row comes out — and nothing
-generated. A one-line note per product on the evidence that settled its openness score.
+The files above, with the registry row removed when the product was a discovered candidate, and
+nothing generated. A one-line note per product on the evidence that settled its openness score.
 
 ## Stop and escalate when
 - The product needs a **new category** → do [`edit-category.md`](edit-category.md) first (and a

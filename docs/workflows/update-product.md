@@ -16,7 +16,7 @@ flowchart TD
     B -->|Identity: name, aliases, artifacts, version bucket| C["Update the product record"]
     B -->|Description or comments only| D["Refresh product prose"]
     B -->|Score evidence or a score value| E["Re-verify the affected axes"]
-    B -->|Which category or org it belongs to| F["Update the rosters"]
+    B -->|Which category or org it belongs to| F["Change its category or owner"]
     B -->|Announced an end date, still works| S["Declare an end-of-life date"]
     B -->|Service ended, no successor| X["Record that the product ended"]
     B -->|Retired / superseded by another product| R["Record a retirement alias"]
@@ -29,11 +29,10 @@ flowchart TD
 ## The routes
 
 ### Update the product record — identity, artifacts, version bucket
-Edit `sources/products/<slug>.yaml` surgically (never load-modify-dump). The editable fields:
-`display_name`, `aliases`, `version_in_identity`, and the **typed artifact arrays**. There is no
-single `artifacts` field — artifacts are declared as top-level arrays of `{url: ...}` per kind:
-`github`, `npm`, `pypi`, `crates`, `go`, `huggingface_model`, `huggingface_dataset`, `arxiv`
-(`product.schema.json` is authoritative). **The slug never changes** — it names the tier, and a
+Edit `data/products/<first character>/<slug>.yaml` surgically (never load-modify-dump), then run
+`uv run python -m build.convert_layout generate` so the checks see it. The editable fields:
+`display_name`, `aliases`, `version_in_identity`, and `artifacts`, a list of `{type, url}` with the
+types in `data/artifact_types.yaml` (`docs/schemas/data/product.schema.json` is authoritative). **The slug never changes** — it names the tier, and a
 new release of the same tier extends this record rather than creating a new one (this is how a
 version bump like "add v1.5" is handled). See [`../reference/identity.md`](../reference/identity.md).
 A change to `type` is not a record edit — it can select a different openness ladder, so **escalate
@@ -65,14 +64,16 @@ A score change is evidence work, and it earns a date. Do **not** just edit the n
 - **The schema or meaning of the axis is changing** (not this product's value, but what the axis
   records): stop and use [`migrate-axis.md`](migrate-axis.md).
 
-### Update the rosters — category or organization membership
-Move the slug between `sources/categories/*.yaml` and/or `sources/organizations/*.yaml`. A slug
-appears in exactly one of each. See [`edit-category.md`](edit-category.md) for the category side.
+### Change its category or owner
+Both are fields of the product's own file. For a category, change `category` and set `display_order`
+to its place in the new one. For an owner, end the old one and add the new one with their dates,
+as [`../reference/data-format.md`](../reference/data-format.md#a-product) shows. See
+[`edit-category.md`](edit-category.md) for the category side.
 
 ### Declare an end-of-life date — the product is ending but still works
 A product with an announced end date is neither a normal record nor a retirement: it still works
 and still has users, and retirement here means aliasing the slug onto a successor a withdrawal
-does not have. Add `end_of_life` to `sources/products/<slug>.yaml` with the day service stops,
+does not have. Add `end_of_life` to `data/products/<first character>/<slug>.yaml` with the day service stops,
 the page that announces it, and a quote from that page:
 ```yaml
 end_of_life:
@@ -81,7 +82,7 @@ end_of_life:
   shows: "'The service will remain active until December 31, 2026'"
   accessed: '2026-08-13'
 ```
-Nothing else changes. The product stays on its category and org rosters and keeps its scores, and
+Nothing else changes. The product keeps its category, its owner and its scores, and
 the date moves no score and no category stage — if the sunset has actually moved usage, that is
 the axis route below, written as an adoption level with a source. Nothing fires when the date
 passes either — no gate compares the date to today. When you meet a record whose date has gone
@@ -111,7 +112,7 @@ product is not a successor; a genuine one is the retirement alias below instead.
    `date` out. The day you read the notice is the confirmation, not the ending: never write it
    into `date`, and do not repeat it as `on_or_before`, since `ended.confirmed` already bounds the
    ending there.
-3. **Write the record** in `sources/products/<slug>.yaml`, through `build.components`
+3. **Write the record** in `data/products/<first character>/<slug>.yaml`, through `build.components`
    (`add_document_field`, or `set_document_field` when the product already declares an end date):
    ```yaml
    end_of_life:
@@ -147,7 +148,7 @@ A slug is retired by being recorded as an **alias** on the product that replaced
 deleted — `check_retirement` fails a slug that leaves the payload without a redirect. The one
 exception is a record the maintainer has ruled should not be on the map (identity.md, "A record
 taken off the map"). Add the
-retired slug to the successor's `aliases`, and remove its own files. See
+retired slug to the successor's `aliases`, and remove its product and score files. See
 [`../reference/identity.md`](../reference/identity.md). Validate:
 ```bash
 uv run python -m build.validate
@@ -178,6 +179,7 @@ The individual gates below are what preflight runs, listed so a failure can be r
 Run the checks named by the route you took (above), plus the baseline that applies to every
 change:
 ```bash
+uv run python -m build.convert_layout generate   # first, after any edit in data/
 uv run python -m build.validate            # always — 0 error(s)
 # then, per route:
 uv run python -m build.check_artifacts     # identity / artifacts changed
@@ -186,7 +188,8 @@ uv run python -m build.check_payload       # an end-of-life date or an ending wa
 uv run python -m build.check_verification  # an axis was re-dated
 uv run pytest -q -n auto -m "not serial" && uv run pytest -q -m serial                           # org membership or artifacts changed
 ```
-Never commit `build/notebook_data.json` or `notebooks/` (bot-owned).
+Never commit `build/notebook_data.json`, `notebooks/`, or the products, organizations and categories
+in `sources/` (bot-owned).
 
 The pytest line is not optional on the identity and membership routes. Handle coverage is a
 ratchet over orgs-with-a-handle / orgs-with-artifacts, per platform, so **adding an artifact of a

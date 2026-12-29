@@ -5,7 +5,7 @@ This file provides guidance to coding agents and assistants when working in this
 ## Project Overview
 
 `os-ai-map` is the public data + modeling home behind the AI Stack Map. It holds curated
-YAML (`sources/`), warehouse SQL and fetchers (`warehouse/`), a deterministic build
+YAML (`data/` and `sources/`), warehouse SQL and fetchers (`warehouse/`), a deterministic build
 pipeline (`build/`), and the published notebook (`notebooks/`).
 
 There is no front-end in this repo. The website lives in the `aipotluck.org` monorepo
@@ -16,7 +16,13 @@ activity there is not a signal of real work.
 ## Directory map
 
 ```
-sources/               Curated YAML: organizations, categories, head products, scores, tail registry
+data/                  Products, organizations and categories, one file each, checked by build/data_format.py,
+                       and the shared list of artifact types (data/artifact_types.yaml). EDIT THESE, not
+                       their copies in sources/. See docs/reference/data-format.md.
+sources/               Curated YAML: scores, tail registry, rubrics and the files below.
+                       sources/products, sources/organizations and sources/categories are GENERATED from
+                       data/ by `build.convert_layout generate` and committed by a bot after a merge.
+                       A PR that contains one fails.
 sources/taxonomy.yaml  Arc grouping + cross-category display order
 sources/allowlists/    Draining allowlists. undigested_sources.txt grandfathers the sources
                        cited before the digest discipline; anything NOT listed must carry a
@@ -39,12 +45,6 @@ sources/rubrics/       Shared scoring ladders. A category inherits one with
                        is the example). build/rubrics.py resolves either form.
                        license-to-tier lives here, because whether AGPL is `osi` is
                        a fact about AGPL, not about one category.
-data/                  The one-file-per-product format, checked by build/data_format.py. Only the shared
-                       list of artifact types (data/artifact_types.yaml) is here so far, and products
-                       are still edited in sources/. build/convert_layout.py converts between the two
-                       and stops when anything has no place. Once data/products/ exists, its
-                       `generate` command writes the products, organizations and categories in
-                       sources/ from data/. See docs/reference/data-format.md.
 warehouse/assets.yaml  The GOVERNED asset inventory: governed outputs (Gap Map publications),
                        repo-owned computation and data, and temporary repo-owned compatibility
                        shims only — NOT one entry per platform table (ADR-003).
@@ -99,8 +99,8 @@ The shared helpers are code APIs rather than commands and answer nothing: `vocab
 `rubrics`, `warehouse`, `components`, `freshness_payload`. Read their docstrings.
 
 ```
-Notebook build     validate -> serialize -> render, plus freshness_payload and update_readme.
-                   sources/ in, build/notebook_data.json and notebooks/ai-stack-map.py out.
+Notebook build     convert_layout generate -> validate -> serialize -> render, plus
+                   freshness_payload and update_readme. data/ and sources/ in, build/notebook_data.json and notebooks/ai-stack-map.py out.
 
 Config bridge out  serialize_registry, serialize_rubric, publish_registry.
                    Identity and rubric tables, pushed to OSO as static models.
@@ -206,28 +206,25 @@ including the copies that are deliberately kept and why.
 
 ## Data model
 
-The curated source set is four full-record YAML concerns in `sources/`, a compact tail
-registry, plus the single `sources/taxonomy.yaml` manifest:
+The curated source set is products, organizations and categories in `data/`, scores and a compact
+tail registry in `sources/`, plus the single `sources/taxonomy.yaml` manifest.
+`docs/reference/data-format.md` specifies the files in `data/`:
 
 - **organizations**: one file per org (`name`=slug, `display_name`, `type`, `homepage`,
-  optional `country` (ISO 3166-1 alpha-2), `github` typed-url array and `comments` string). Owns the `products:` roster: a list of product slugs that belong to this org. A product
-  slug must appear in exactly one org roster (validated).
-- **categories**: one file per stack-map category (`name`=slug, `display_name`). Owns the
-  ordered product roster (`products:` array). Order equals display order. One product
-  appears in exactly one category. Category files no longer carry `arc` or cross-category
-  `order`. Optional `comments` string for curator notes.
+  optional `country` (ISO 3166-1 alpha-2), `github` typed-url array and `comments` string). It
+  lists no products: each product names its owner.
+- **categories**: one file per stack-map category (`name`=slug, `display_name`, its weights and
+  scoring rules). It lists no products, and carries no `arc` or cross-category `order`. Optional
+  `comments` string for curator notes.
 - **products**: one file per product. `name` is the slug (kebab-case); `display_name` is
-  the human label. Products do NOT carry an `org:` field; org membership is declared in
-  the org file. No `flags` field; flag-style judgments are left to analyst downstream
-  business logic. Open artifacts are declared as typed top-level arrays of `{url: ...}`
-  objects: `github`, `npm`, `pypi`, `crates`, `go`, `huggingface_model`,
-  `huggingface_dataset`, `arxiv`. Only keys with entries are included; `product.schema.json`
-  is the authoritative list. Four further optional keys are not artifacts and are documented
-  in the schema: `aliases`, `lineage`, `version_in_identity`, `artifact_exceptions`. Two more
-  identity attributes, `steward` (an org slug, only when governance sits outside the owning org)
-  and `languages` (ISO 639-3, datasets only), are specified in `docs/reference/identity.md`. Optional
-  `comments` is a free-text string for provenance and scoring notes (version, license, last
-  release date).
+  the human label. `category` and `display_order` place it on the map, in one category or none.
+  `organizations` names its owner, and a `steward` only when governance sits outside the owner.
+  `artifacts` is a list of `{type, url}`, with the types in `data/artifact_types.yaml`. A product
+  with no score file says `unscored: true`. No `flags` field; flag-style judgments are left to
+  analyst downstream business logic. Optional keys that are not artifacts are documented in
+  `docs/schemas/data/product.schema.json`: `aliases`, `lineage`, `version_in_identity`,
+  `artifact_exceptions`, and `languages` (ISO 639-3, datasets only; `docs/reference/identity.md`).
+  Optional `comments` is a free-text string for provenance and scoring notes.
 - **scores**: one file per product (same slug) with `openness`, `adoption`, `capability`.
   Every non-null score value requires a `sources:` citation entry.
 - **registry**: one file per category with compact signal-only tail products. Each row owns
@@ -252,14 +249,15 @@ hyphenated kebab-case (`llama-3-1`).
 ## Build pipeline
 
 ```bash
+uv run python -m build.convert_layout generate   # data/ -> its copies in sources/, after any edit in data/
 uv run python -m build.validate        # validate sources/ (must print "0 error(s)")
 uv run python -m build.serialize       # sources/ -> build/notebook_data.json
 uv run python -m build.render          # -> notebooks/ai-stack-map.py
 uv run marimo export html notebooks/ai-stack-map.py -o /tmp/preview.html
 ```
 
-Serialize/render locally for preview only. Do not commit `build/notebook_data.json` or
-`notebooks/ai-stack-map.py`: a bot regenerates them on merge to main, and CI blocks PRs
+Serialize/render locally for preview only. Do not commit `build/notebook_data.json`,
+`notebooks/ai-stack-map.py` or the generated files in `sources/`: a bot regenerates them on merge to main, and CI blocks PRs
 that hand-edit them.
 
 ### Layer-2: scores computed from evidence, not authored
@@ -329,15 +327,16 @@ retired, the frozen copy still listed 300 repos the site had delisted (169 of th
 for sources needing credentials or shaping a UDM cannot do, or for genuinely fixed
 reference data.
 
-## Writing to `sources/`
+## Writing to `data/` and `sources/`
 
-One policy, three cases. Normative:
+A product, an organization or a category is edited in `data/`, and its copy in `sources/` is
+generated. One policy, three cases. Normative:
 
 1. **A new file** — `yaml.safe_dump(..., sort_keys=False, allow_unicode=True)`. Fine; there is
    no existing formatting to destroy.
 2. **An existing corpus file** — `build/components.py` for `openness.components`, and surgical
    single-field edits (`set_document_field`) for everything else.
-3. **Never load-modify-dump a file in `sources/`.** The corpus prose is hand-wrapped; a
+3. **Never load-modify-dump a file in either.** The corpus prose is hand-wrapped; a
    round-trip through PyYAML rewraps every string and buries the one change you meant. A
    hand-rolled line splice is not the fallback either — it shipped a 7-product defect, which is
    why `set_document_field` exists.
@@ -346,14 +345,17 @@ After any `components` edit, regenerate `raw` or CI fails.
 
 ### Traps worth knowing before you start
 
-- **Adding a product touches four files**: product, score, category roster, org roster. The
-  long-tail counts and the corpus goldens are derived or bot-regenerated on merge.
+- **Adding a product touches two files**: the product in `data/` and its score. A new org adds its
+  own file and its handles. The long-tail counts and the corpus goldens are derived or
+  bot-regenerated on merge.
 - **Every schema sets `additionalProperties: false`.** An invented field fails `validate`
   rather than being ignored — there is no `litmus` field on a category.
 - **Counts written in prose drift.** Regenerate a number before repeating it; `check_recipe`,
   `check_freshness` and `sweep_status` print the live ones.
-- **`notebooks/ai-stack-map.py` and `build/notebook_data.json` are bot-owned.** Preview
-  locally, leave them out of the commit; CI blocks hand edits.
+- **A stale copy in `sources/` hides your edit.** The build reads the copies, so run
+  `build.convert_layout generate` after editing `data/` and after pulling `main`.
+- **`notebooks/ai-stack-map.py`, `build/notebook_data.json` and the products, organizations and
+  categories in `sources/` are bot-owned.** Preview locally, leave them out of the commit; CI blocks hand edits.
 - **The scoring-chain SQL is not in this repo.** It lives on the OSO platform, and its deploy
   script and `.sql` sit one directory up in `currentai-org/{tools,udms}/`, not under version
   control. See `docs/operations/deploy-models.md`.
@@ -373,7 +375,7 @@ After any `components` edit, regenerate `raw` or CI fails.
 
 ## Editor posture (read-only on the warehouse)
 
-Editors (curators, analysts) work only in `sources/`, `docs/`, and `notebooks/`. They
+Editors (curators, analysts) work only in `data/`, `sources/`, `docs/`, and `notebooks/`. They
 open PRs. They do not:
 
 - Run MCP tools.
@@ -396,8 +398,8 @@ Claude Code session discovers them by name; if yours does not list them, read
 |-------|------------|----------|
 | `discover-candidates` | Sweep for products the map does not have yet | `docs/workflows/discover-candidates.md` |
 | `add-product` | Add a new product | `docs/workflows/add-product.md` |
-| `update-product` | Change an existing product (identity, prose, a score, rosters, retirement) | `docs/workflows/update-product.md` |
-| `edit-category` | Create a category, or change its definition/weights/roster | `docs/workflows/edit-category.md` |
+| `update-product` | Change an existing product (identity, prose, a score, its category or owner, retirement) | `docs/workflows/update-product.md` |
+| `edit-category` | Create a category, or change its definition, weights or product order | `docs/workflows/edit-category.md` |
 | `promote-category` | Turn a preliminary category's seed roster into published head products | `docs/workflows/promote-category.md` |
 | `refresh-category` | Re-verify a whole category, scores and prose, to the PR | `docs/workflows/refresh-category.md` |
 | `migrate-axis` | Change an axis's schema or meaning corpus-wide (script-only) | `docs/workflows/migrate-axis.md` |

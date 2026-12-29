@@ -10,9 +10,9 @@ merge. Normative. When a rule here changes, change the guide first and make the 
 
 ## The slug is the identity
 
-A product's slug is its filename stem, its key in every roster, its join to
+A product's slug is its filename stem, its key in every generated list, its join to
 `sources/scores/<slug>.yaml`, and what deep links are built on. So it has to be stable, and the
-rule that makes it stable is mechanical: **a slug may leave `sources/products/` only by
+rule that makes it stable is mechanical: **a slug may leave `data/products/` only by
 appearing as an alias on the product that replaced it.** `build/validate.py` enforces both
 directions — an alias may not collide with a live slug, and no two products may claim the same
 one.
@@ -117,8 +117,7 @@ Between live and retired there is a third state: the product still works, still 
 stops on a date somebody has announced. Retirement does not fit it. Retirement here is
 implemented as aliasing a dead slug onto the product that replaced it, and a withdrawal has no
 successor to point at, so the mechanism has nothing to attach to. Dropping the record instead is
-not available either: the gates require a product in exactly one category roster and exactly one
-org roster, and a single-product organization goes with it.
+not available either: its page would go while people still use the product.
 
 So the product keeps its record and declares the date:
 
@@ -138,8 +137,8 @@ a different date from a page saying the service is switched off.
 
 ### What it changes, and what it does not
 
-**Identity is untouched.** The slug stays live, the product stays in exactly one category roster
-and one org roster, its organization stays resolvable, and its score files stay where they are.
+**Identity is untouched.** The slug stays live, the product keeps its category and
+its owner, its organization stays resolvable, and its score files stay where they are.
 That is the whole difference from retirement, and it is what makes declaring one cheap.
 
 **No number moves.** Openness, adoption and capability read the same. So do the derived
@@ -188,7 +187,7 @@ A product whose service has stopped, with no genuine successor, keeps its record
 product, its category or how open it was, and it is lifecycle policy rather than part of any
 rubric.
 
-- **Kept:** the slug, the record, its places on one category roster and one org roster, its
+- **Kept:** the slug, the record, its category and its owner, its
   scores, its evidence and its observations, as they stood when last checked. Nothing is deleted
   and nothing is re-scored.
 - **Left out:** the category's stage and gaps; the active product counts (the payload's
@@ -550,7 +549,7 @@ with a citation rather than having to unpick a guess.
 
 `sources/org_handles.yaml` (`registry.org_handles` when published) records which platform
 accounts and domains an organization publishes under — `github`, `huggingface`, `homepage_domain`
-— one row per `{org, platform, handle}`. It lives outside `sources/organizations/*.yaml`
+— one row per `{org, platform, handle}`. It lives outside `data/organizations/`
 deliberately: an organization's own file is a declaration and folds into
 `declaration_version_id`, but who owns which account is evidence established independently of
 that declaration, revisable without re-keying it. `build/declaration_version.py` classifies
@@ -749,16 +748,16 @@ why a field stays unset. `tests/test_org_country.py` fails any `company`, `lab`,
 
 ### Steward
 
-Set `steward` only when governance has moved away from the owner: a project donated to a
-foundation, a standard whose maintainers now sit in a consortium. The owning org stays the one
-whose roster lists the product, because it is who built or ships it. A product the owner still
+Add an organization with the role `steward` to a product only when governance has moved away from the owner: a project donated to a
+foundation, a standard whose maintainers now sit in a consortium. The org with the role `owner` stays the
+owner, because it is who built or ships it. A product the owner still
 governs carries no `steward`, and `build/validate.py` refuses one equal to the owning org rather
 than store the same fact twice. These attributes replaced the `governance` clause that openness
 components once recorded under `context`; a record carrying it fails `build/check_components.py`.
 
 The value is the slug of an org file, and everything else about the steward (its `type`, its
 `country`) is read from that record and never copied onto the product. A body that only stewards
-is recorded as an org with an empty `products` roster. The payload carries the slug, and its
+is an organization file like any other. The payload carries the slug, and its
 `organizations` block lists every steward of a published product alongside the orgs that own
 one, so the slug always resolves: `build/check_payload.py` fails a steward with no entry there,
 and the Neon `products.steward` column is a foreign key to `organizations`.
@@ -846,7 +845,7 @@ reaches the same places: the payload (resolved to display names, rendered as "Pa
 registry's `product_lineage` table and the Neon `lineage_relation` enum. Unlike those three it is
 not free text. `build/validate.py` holds it to four rules:
 
-- **Every entry names another product in `sources/products/`.** Not an alias and not a free-text
+- **Every entry names another product in `data/products/`.** Not an alias and not a free-text
   name, because a group is built from rows on the map.
 - **Member and suite are both `type: dataset`.** The ruling that introduced the relation
   (R-2026-10-30-e) concerned evaluation suites and their member sets. Using it for a software

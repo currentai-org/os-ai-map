@@ -436,8 +436,8 @@ rubric or the curation density changes materially.
 ## Where it lives
 
 - **Computed** in `build/serialize.py` (`_stage_and_gaps`), from the per-product scores in
-  `sources/scores/`, the per-category `weights` in `sources/categories/`, and the lineage
-  groups `lineage_groups` reads from `lineage.part_of` in `sources/products/`.
+  `sources/scores/`, the per-category `weights` in `data/categories/`, and the lineage
+  groups `lineage_groups` reads from `lineage.part_of` in `data/products/`.
 - **Emitted** into `build/notebook_data.json` per category (`stage`, `gaps`). The
   plain-language definitions of every stage, gap and score tier ship in the payload's top-level
   `descriptions` block (`descriptions.stages`, `descriptions.gaps`, `descriptions.tiers`, plus
