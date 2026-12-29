@@ -1,0 +1,25 @@
+name: milvus
+display_name: Milvus
+type: software
+category: storage
+display_order: 30
+organizations:
+- name: zilliz
+  role: owner
+- name: lf-ai-and-data
+  role: steward
+description: Milvus is a distributed vector database for approximate nearest-neighbor search over billions
+  of vectors. Hybrid search combines vector similarity with scalar filtering and BM25 full-text search, over
+  index types from HNSW to DiskANN. The project belongs to the LF AI & Data Foundation, and Zilliz, its main
+  contributor, runs the managed Zilliz Cloud service.
+artifacts:
+- type: repo
+  url: https://github.com/milvus-io/milvus
+- type: package
+  url: https://pypi.org/project/pymilvus
+  not_primary_channel: The Python client for querying a running Milvus cluster. Its installs can vary independently
+    of server deployments, so its downloads measure the client rather than the database.
+artifact_exceptions:
+  pypi_repo_mismatch: pymilvus is the Python client, published from milvus-io/pymilvus; the product is the
+    vector database at milvus-io/milvus. The client's downloads are not a measure of server deployments,
+    which is why the artifact is declared not_primary_channel.

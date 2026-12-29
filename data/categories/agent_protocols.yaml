@@ -1,0 +1,104 @@
+name: agent_protocols
+display_name: Agent protocols & SDKs
+description: 'The specification layer agents talk over, and the software that implements it: the protocols
+  themselves, the SDKs that speak them in each language, the tooling that exercises them, and the registry
+  that lists what is out there.'
+weights:
+  adopt: 0.6
+  cap: 0.4
+scoring_recipe:
+  version: 1
+  extends: software
+  derived_from:
+    method: shared software ladder, verified against the hand-authored scores
+    checker: build/check_rubric.py
+  note: "Capability here measures HOW MUCH OF A NAMED SPECIFICATION the product implements, and\nthe denominator\
+    \ is the specification at a stated version rather than anything the curator chooses.\nThree dimensions,\
+    \ all enumerable from the spec text itself:\n\n  ROLE        client, server, or both\n  PRIMITIVES \
+    \ the REQUIRED set the cited version defines - for MCP: tools, resources, prompts.\n              Sampling,\
+    \ roots and elicitation are OPTIONAL features, and they belong to band 5\n              rather than\
+    \ to this dimension; an earlier draft listed them in both places, which\n              made the difference\
+    \ between bands 4 and 5 unreadable.\n  TRANSPORTS  the spec's own list - for MCP: stdio, Streamable\
+    \ HTTP, SSE\n\n  1  one role, one primitive. Enough to speak the protocol, not to build on it.\n  3\
+    \  one role with that role's full primitive set, OR both roles with a partial set.\n  4  both roles,\
+    \ the full primitive set, and more than one transport.\n  5  band 4, plus every optional feature the\
+    \ cited version defines FOR THE ROLES IMPLEMENTED, with\n     the cited version being the newest the\
+    \ specification has published on the date recorded.\n\nEvery record names the spec version it was read\
+    \ against and lists which primitives and transports\nit found, so the band is recomputable from the\
+    \ record without re-reading the product. WHERE THE\nPRODUCT DOES NOT STATE A VERSION the record says\
+    \ so rather than guessing, and band 5 is then out of\nreach on the version leg by construction - which\
+    \ is a fact about what the project publishes, and it\nis recorded as that rather than as a capability\
+    \ finding. The newest published version on\n2026-12-22 is 2026-07-28; the specification repository lists\
+    \ 2024-11-05, 2025-03-26, 2025-06-18,\n2025-11-25 and 2026-07-28.\n\nWHAT ABSTAINS, and why it is not\
+    \ a gap. The SPECIFICATIONS abstain: `model-context-protocol`,\n`agent2agent-protocol` and `agent-client-protocol`\
+    \ are the documents this ladder measures other\nthings against, and a wire protocol is not benchmarked\
+    \ - the settled policy `model-context-protocol`\nalready carries. `mcp-registry` abstains for a different\
+    \ reason: it is the protocol's discovery\nservice rather than an implementation of the client-server\
+    \ contract, so role, primitives and\ntransports have nothing to say about it. Ten of the twenty-three\
+    \ abstain, which is high, and it is what\nan honest reading of a specification layer looks like: none\
+    \ of the ten is an implementation of the\nclient-server contract.\n\nTRANSPORT BREADTH IS PART OF THE\
+    \ QUANTITY HERE and is explicitly packaging in\n`agent_tools_connectors` next door. That is not a contradiction.\
+    \ For something implementing the\nprotocol, which transports it speaks is part of what the spec defines\
+    \ and what an implementation is\njudged on. For a connector, the transport is how it is delivered and\
+    \ says nothing about what it\nadapts.\n\nTHE DISTRIBUTION, reported because band 5 holds more than a\
+    \ third of what is banded. Counted\n2026-12-22: of twenty-three products, ten abstain and thirteen carry\
+    \ a band: 1 at band 1, 1 at\nband 3, 2 at band 4, 9 at band 5 - widest rung 69% of the banded thirteen.\
+    \ The wording of band 5 is\nunchanged since the category was created. This is the CLUSTERING case rather\
+    \ than a loose\ndefinition: the rung asks for one named revision and three named features, and each\
+    \ of the nine\ndocuments all of them. What moved is the products. On 2026-09-17 only the Go and Rust\
+    \ SDKs named the\ncurrent revision and documented the optional features against it; the rest have since\
+    \ shipped\nreleases or documentation for 2026-07-28, which is what SDKs do in the months after a revision.\n\
+    \n  BAND 5 holds the official Python, TypeScript, Go, Rust, C#, Swift and PHP SDKs, plus mcp-go and\n\
+    \  FastMCP. Each names 2026-07-28 and documents sampling, roots and elicitation for both roles.\n  BAND\
+    \ 4 holds two SDKs that each miss one leg, and the leg differs: the Kotlin SDK documents every\n  optional\
+    \ feature and lists 2026-07-28 as in progress; the Java SDK implements 2026-07-28, but its\n  client\
+    \ answers sampling and roots only on earlier revisions.\n  BAND 3 holds mcp-inspector alone, a client\
+    \ with no server role.\n  BAND 1 holds fastapi-mcp: one role, one primitive.\n\nSAMPLING AND ROOTS ARE\
+    \ DEPRECATED at 2026-07-28 (SEP-2577) and still count here. The revision keeps\nboth in the specification\
+    \ and fully functional for at least twelve months, so they are features the\ncited version defines,\
+    \ which is what band 5 asks for. The specification also advises new\nimplementations not to add them,\
+    \ so once a published revision removes them the band stops asking for\nthem, and the Java SDK's distance\
+    \ from band 5 closes without its changing. The same rule works the\nother way: a newer revision takes\
+    \ every band-5 record back to the version leg until it is re-read.\n\nTEN ABSTENTIONS. MCP, A2A, the\
+    \ Agent Client Protocol, AG-UI, A2UI, the Universal Commerce Protocol\nand x402 are protocols or specifications.\
+    \ MCP Apps is an extension with its own dated specification,\nMCP Bundles is a packaging format, and\
+    \ the MCP Registry is the discovery service: none of them\nimplements the client-server contract this\
+    \ ladder measures. The Java SDK abstained until 2026-12-22\nfor want of a document listing its primitives,\
+    \ and its documentation now carries one."
+comments: 'Created 2026-09-17 by splitting `agent_tools_protocols`, which closed #430''s last
+
+  open question. That category had lost its document converters to `document_conversion` and its
+
+  retrieval layer to `search_retrieval`, and what remained was still two things: the specification
+
+  layer and the connector layer, measured on quantities that do not convert into one another.
+
+
+  TWO LADDER DESIGNS FOR A SINGLE COMBINED CATEGORY WERE WRITTEN AND BOTH FAILED REVIEW, both on the
+
+  same point - a connector''s capability can only be stated as a proportion of its target, the targets
+
+  are incomparable, and any rule loose enough to span them can be gamed by narrowing the target. The
+
+  repository''s own rule applied: a rule that takes more than two attempts to state consistently is
+
+  drawing a line that is not there. The line that IS there is the one between implementing a
+
+  specification and adapting a system, and it is now a category boundary.
+
+
+  BOUNDARY against `agent_tools_connectors`: this category holds the contract and what implements it;
+
+  that one holds what adapts a system an agent does not own. `lightpanda` is the case worth stating -
+
+  it implements the DOM and the Chrome DevTools Protocol, which is a specification, and it is NOT
+
+  here, because the specification is a browser''s rather than an agent protocol''s and the product is
+
+  used as a browser an agent drives.'
+strapline: 'The specification layer is open all the way down: every product here publishes its source under
+  an OSI licence - the wire protocols, their SDKs, an extension spec, a packaging format, a registry and the
+  tooling around them. Nothing here is closed, which is true of no other category on this map. Read
+  it beside the connectors next door, where the same protocols are wrapped in products that hold your credentials
+  - and where, encouragingly, most of those publish their source too: the standard is a commons, and so far
+  the convenience largely is as well.'

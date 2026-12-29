@@ -1,0 +1,28 @@
+name: flan-collection
+display_name: FLAN Collection (v2)
+type: dataset
+category: training_synthetic_datasets
+display_order: 350
+organizations:
+- name: google-research
+  role: owner
+languages: [eng]
+description: Google Research's instruction-tuning compilation drawing on P3, Super-NaturalInstructions and
+  chain-of-thought data, which trained Flan-T5 and Flan-PaLM. It remains a building block for later instruction
+  mixes, including the Tulu 3 SFT mixture and Olmo 3's Dolci.
+artifacts:
+- type: repo
+  url: https://github.com/google-research/FLAN
+- type: dataset
+  url: https://huggingface.co/datasets/ai2-adapt-dev/flan_v2_converted
+lineage:
+  derived_from:
+  - P3
+  - Super-NaturalInstructions
+  - chain-of-thought collections
+  trains:
+  - tulu
+  - olmo-instruct
+  - marin
+comments: The recipe repository is the primary artifact; the widely used Hugging Face conversion carries a
+  card documenting the conversion rather than the tasks.

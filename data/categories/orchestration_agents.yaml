@@ -1,0 +1,62 @@
+name: orchestration_agents
+display_name: Orchestration & agents
+description: "Frameworks and agents that plan and execute tasks."
+strapline: Open frameworks, closed agents. The SDKs are open-core; the marquee coding agents are proprietary.
+weights:
+  adopt: 0.3
+  cap: 0.7
+scoring_recipe:
+  version: 1
+  extends: software
+  derived_from:
+    method: shared software ladder, verified against the hand-authored scores
+    verified_on: '2026-08-12'
+    checker: build/check_rubric.py
+  # Held back rather than scored. The shared ladder has no `otherwise` rule, so
+  # these already abstain; declaring them here records WHY, and keeps the
+  # reproduction count honest by excluding them from it rather than counting
+  # them as passes.
+  #
+  # Six of the eleven deferrals here were closed on 2026-08-11 by an evidence sweep that
+  # read each repo and pricing page and transcribed `source` and `core-gated` into keys the
+  # ladder reads: codex-cli, claude-code, cursor, haystack, langgraph, hexabot. Four more
+  # closed the same day on a ruling rather than on new evidence.
+  #
+  # langchain, llama-index, pydantic-ai and zed each recorded 4/open_core on the strength of
+  # a `commercial:` clause naming a paid product the vendor also sells - LangSmith,
+  # LlamaCloud, Logfire, Zed Pro. A read of all four repos found no enterprise directory and
+  # no package the published source cannot build, and a read of all four pricing pages found
+  # the paid tier selling a SEPARATE service rather than a withheld feature. The owner ruled
+  # that selling something alongside an ungated core is not gating, following the `otari`
+  # correction, and all four moved to 5/open_source. The rule is now written down in
+  # sources/rubrics/software.yaml under `core_gated` and in docs/reference/openness.md,
+  # so the next sweep reads it instead of having to infer it from otari's record - which is
+  # how these four were found, and is not a method that scales to a parallel sweep.
+  #
+  # langgraph is the control and did not move: it looks identical from outside and is
+  # genuinely gated, because its Agent Server ships as a closed Elastic-2.0 wheel behind a
+  # LANGGRAPH_CLOUD_LICENSE_KEY. LiteLLM is the other side of the same line, its open_core
+  # resting on an `enterprise-dir` these four do not have.
+  #
+  # The last one, `openhands`, closed on 2026-08-12 and it is litellm's shape rather than
+  # langchain's. The gate was recorded under `enterprise-dir: separate-license`, a key the
+  # ladder does not read. A repo read confirmed it: the monorepo LICENSE opens "Portions of
+  # this software are licensed as follows" and carves everything under enterprise/ out to
+  # enterprise/LICENSE, which is PolyForm Free Trial License 1.0.0, and that directory's
+  # README says outright "This is NOT an open source license. Usage is limited to 30 days per
+  # calendar year without a commercial license." The enterprise server now lives in its own
+  # active repo under the same license while the core stays MIT. `core-gated: gated`
+  # transcribed, and the recorded 4/open_core reproduces. Nothing deferred here now.
+comments: >-
+  COMPUTER USE IS IN SCOPE, by R-2026-12-21-a (#1316). A standalone agent or framework that itself plans
+  and carries out clicks, keystrokes, taps or commands on a computer belongs here, whether it works across
+  applications or through a single interface such as one phone or one web page: Agent S, UFO, Open
+  Interpreter and the open Skydive alternatives are examples. The test is whether the product runs the loop
+  that decides and acts. A product that wraps another agent to verify, constrain or replay what it does,
+  without planning itself, is not that loop. Three neighbors take the rest. A model that perceives a screen or predicts the next
+  action (UI-TARS, GUI-Owl, OmniParser's parsers) goes to multimodal_models. A tool that hands computer
+  controls to another agent, such as an MCP server for a desktop or a phone, goes to agent_tools_connectors
+  under that category's own criteria. A computer-use feature inside an existing product, such as Skydive in
+  ChatGPT, stays part of that product. Under R-2026-12-21-c a substantive, independently distributed fork is
+  a product of its own, while a thin client for a closed product, or a fork that ships nothing of its own, is
+  not.
