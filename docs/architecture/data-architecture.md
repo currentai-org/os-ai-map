@@ -63,8 +63,8 @@ These decisions are part of the specification. Changing one requires an explicit
 
 ADR-006 is the decision. The repository owns the public rules: prompts, formulas, evals, screening
 limits and human decisions. OSO holds and runs the scoring code, which applies those rules and adds
-none of its own. Agents produce facts and never pick a score directly. A person approves every
-change to the rules.
+none of its own. Agents produce facts and, once a score has switched, never pick it directly. A
+person approves every change to the rules.
 
 Each score moves to this arrangement at its own switch, which a person approves:
 

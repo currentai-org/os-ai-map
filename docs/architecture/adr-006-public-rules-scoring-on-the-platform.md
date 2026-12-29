@@ -25,10 +25,13 @@
 3. **Agents produce facts. They never pick a score directly.** An agent answers a specific question
    and cites its evidence. A fixed formula turns the answers into the score, so the same facts and
    the same rules always give the same score. This covers capability: an agent may judge whether a
-   product meets a checklist item, and may not choose the 1 to 5 level.
+   product meets a checklist item, and may not choose the 1 to 5 level. Until a score switches, an
+   agent may still propose a value for it in a pull request that a person merges.
 4. **A person approves every change to the rules.** That includes a change to a prompt, a formula,
    an eval, a screening limit or the LLM model that reads the prompts. Prompt and model versions
-   are pinned, and a changed prompt, formula or model passes the evals before it is used.
+   are pinned, and a changed prompt, formula or model passes the evals before it is used. Where the
+   platform cannot pin a model version, a check holds the answers of any version nobody approved. A
+   score that uses an LLM cannot switch until one of the two is in place.
 5. **Every score records what produced it:** the version of the rules, as a commit of this
    repository, the run, the evidence, and the LLM model and prompt version where one was used.
 6. **Current facts and scores come from the API.** The repository does not carry a running copy.
@@ -51,6 +54,9 @@ one, and a change is accepted through a pull request that a person merges.
 A score switches when a person approves the switch, after the platform's results have run beside
 the accepted ones. The last accepted results are kept, so that a switched score can go back to them.
 `data-architecture.md` AD-1 records which scores have switched.
+
+Rulings in force also hold for a score until it switches. The pull request that makes a switch records
+the ruling that replaces any of them, in `docs/rulings/log.yaml`.
 
 Nothing is deleted from the repository because of this ADR. A file leaves only after its copy on the
 platform is proven complete and a person approves the deletion.
