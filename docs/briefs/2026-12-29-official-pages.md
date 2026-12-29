@@ -1,7 +1,7 @@
 # Official pages for products with no artifact, 2026-12-29
 
 At `3c533e5`, 201 products declare no artifact in `sources/products/`. This brief proposes an official
-page for each one, or says why there isn't one (#1387). It changes no product, score or schema: product
+page for each one, or says why there isn't one (#1387). The list changes no product, score or schema: product
 files have no field for a page yet, so the list waits here until the new file format (#1382) can hold it.
 
 The full list is the sibling file `docs/briefs/2026-12-29-official-pages.csv`, one row per product.
@@ -10,27 +10,18 @@ The full list is the sibling file `docs/briefs/2026-12-29-official-pages.csv`, o
 
 | Status | Products | Meaning |
 |---|---|---|
-| `proposed` | 185 | The page opened and is about this product |
-| `check` | 10 | The page opened but covers more or less than the product |
-| `not_opened` | 2 | The likely page could not be opened, so it is unconfirmed |
+| `proposed` | 195 | The page opened and is about this product. Any limit is in the row's note |
+| `not_opened` | 2 | An address is proposed, but neither check could open it |
 | `exception` | 4 | No page of the product's own was found |
 
-No row has been reviewed by a person yet. The `reviewed` column is empty for a maintainer to fill in.
+An independent agent checked 41 of the first list's rows: the 27 whose copies were old or undated, and 14
+others. It also checked the 16 rows that were open questions. Its corrections are included. No person has
+reviewed a row yet, so the `reviewed` column is empty for a maintainer to fill in.
 
 ## Rows that need a decision
 
 | Product | Status | Question |
 |---|---|---|
-| apheris-networks | `check` | Each network has its own page and none covers them all. Is the AI Structural Biology page acceptable? |
-| fireworks-inference | `check` | The page covers the whole Fireworks platform. Is it specific enough? |
-| github-copilot-ide | `check` | It has the same page as github-copilot. Can two products share one? |
-| gpt-6 | `check` | The page introduces the Astra tier only. Is it acceptable for the family? |
-| grok | `check` | The page covers one Grok 4.20 variant only. Is it acceptable for the line? |
-| huawei-ascend-950 | `check` | The page covers the 950PR and not the 950DT. |
-| ibm-spyre | `check` | The page covers IBM Z and LinuxONE and not Power. |
-| o-series | `check` | The page covers o3, and o4-mini has its own page. |
-| te-hiku-media-reo-maori-corpus | `check` | The page describes the recording project and not the whole corpus. |
-| together-inference-engine | `check` | The page covers the inference services without using this product name. |
 | deepseek-chat | `not_opened` | Someone needs to open chat.deepseek.com in a browser. |
 | poe | `not_opened` | Someone needs to open poe.com in a browser. The site does not allow automated reading of it. |
 | anthropic-internal-coding-evals | `exception` | A private test set. The row holds the public document its score file cites. |
@@ -63,12 +54,12 @@ from the page in each product's row.
 
 ## How the pages were chosen and read
 
-- Pages already cited in a product's score file came first, and 135 of the 201 rows use one. The rest
+- Pages already cited in a product's score file came first, and 132 of the 201 rows use one. The rest
   came from the vendor's own site or a search limited to it.
 - A product page was preferred over documentation, and documentation over an announcement.
 - `artifact_type` is `model` for a product of type `model` and `homepage` for everything else.
 - Each page was read by a fetch tool that summarizes the page, not in a browser. It often returns a
   stored copy, so `page_read` is the date of the copy that was read. 21 copies are from before December,
-  and 6 have no date. Those rows are the ones most worth opening again.
+  and 6 have no date.
 - The notes report what the page said when read. No quote or content hash was recorded, so a row is not
   evidence for a score.
