@@ -39,6 +39,9 @@ sources/rubrics/       Shared scoring ladders. A category inherits one with
                        is the example). build/rubrics.py resolves either form.
                        license-to-tier lives here, because whether AGPL is `osi` is
                        a fact about AGPL, not about one category.
+data/                  The one-file-per-product format, checked by build/data_format.py. Only the shared
+                       list of artifact types (data/artifact_types.yaml) is here so far, and the build
+                       still reads sources/. See docs/reference/data-format.md.
 warehouse/assets.yaml  The GOVERNED asset inventory: governed outputs (Gap Map publications),
                        repo-owned computation and data, and temporary repo-owned compatibility
                        shims only — NOT one entry per platform table (ADR-003).
@@ -73,7 +76,7 @@ docs/reference/        Concepts + normative rules (openness, adoption, capabilit
                        identity, evidence-and-freshness, gap-analysis, queries, notebook-design)
 docs/operations/       Maintainer deploy/publish runbooks
 docs/rulings/          The maintainer's decision log (log.yaml). Read it before asking anything
-docs/schemas/          JSON Schemas for the source files (four concerns + taxonomy)
+docs/schemas/          JSON Schemas for the source files (four concerns + taxonomy); data/ inside it covers the data/ format
 skills/                Agent skills for common editor workflows
 tests/                 pytest suite for build helpers and serializer behavior
 ```

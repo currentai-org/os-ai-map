@@ -70,6 +70,7 @@ both read as authoritative. This applies within a file as much as across them.
 | Doc | What it governs |
 |---|---|
 | [`reference/identity.md`](reference/identity.md) | Slugs, aliases, the assessed product's boundary, and how releases combine into a tier |
+| [`reference/data-format.md`](reference/data-format.md) | The one-file-per-product format under `data/`, which the build doesn't read yet |
 | [`reference/openness.md`](reference/openness.md) | The openness ladders, license tiers, and classes |
 | [`reference/adoption.md`](reference/adoption.md) | The adoption bands and instruments |
 | [`reference/capability.md`](reference/capability.md) | The capability axis and the peer-comparison instrument |

@@ -43,6 +43,10 @@ jobs:
         run: uv sync --locked
       - name: Validate sources (schema + cross-file invariants)
         run: uv run python -m build.validate
+      # The one-file-per-product format under data/. Its own step because the registry serializers
+      # import build.validate and don't read data/. See docs/reference/data-format.md.
+      - name: Validate data/ (one file per product)
+        run: uv run python -m build.data_format
       - name: Corpus goldens check (stale fingerprint is a notice; producer drift fails)
         run: uv run python -m build.goldens --check
 

@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/currentai-org/os-ai-map/docs/schemas/data/category.schema.json",
+  "title": "Category (one file per category)",
+  "type": "object",
+  "description": "data/categories/<slug>.yaml. The category's definition and scoring rules. Its products aren't listed here: each product names its category and its place in it. See docs/reference/data-format.md.",
+  "required": [
+    "name",
+    "display_name"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "$ref": "../category.schema.json#/properties/name"
+    },
+    "display_name": {
+      "$ref": "../category.schema.json#/properties/display_name"
+    },
+    "description": {
+      "$ref": "../category.schema.json#/properties/description"
+    },
+    "strapline": {
+      "$ref": "../category.schema.json#/properties/strapline"
+    },
+    "weights": {
+      "$ref": "../category.schema.json#/properties/weights"
+    },
+    "scoring_recipe": {
+      "$ref": "../category.schema.json#/properties/scoring_recipe"
+    },
+    "disclosure_gap": {
+      "$ref": "../category.schema.json#/properties/disclosure_gap"
+    },
+    "comments": {
+      "$ref": "../category.schema.json#/properties/comments"
+    },
+    "preferred_signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Which metrics this category prefers for an axis, best first, by `metric_id`. Nothing reads it yet, and the ids aren't checked, because the list of metrics isn't in this repository.",
+      "properties": {
+        "adoption": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          }
+        },
+        "capability": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          }
+        }
+      }
+    }
+  }
+}
