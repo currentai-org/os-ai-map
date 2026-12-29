@@ -117,7 +117,7 @@ comments. A field or a comment with no place in `data/` stops the run, and nothi
 
 A record already in the output that would change also stops the run. It may hold an edit that the
 other layout doesn't have yet, or can't hold. `--overwrite` replaces it, so give that only when
-nothing in the output is worth keeping. To bring over a product written the old way, convert to an
+nothing in the output is worth keeping. To bring over a product written in `sources/`, convert to an
 empty directory and copy its file from there, then set its `display_order`.
 
 Going back to `sources/`, what the older layout never had is left out and listed: past owners and
