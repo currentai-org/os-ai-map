@@ -285,6 +285,8 @@ cap who may use the artifact, or at what scale — not on the license family's r
   revenue may run the model in production for commercial output. Distributing the model or a
   derivative stays non-commercial, which does not change the 3/2 answer, and unlike the Higgs
   grant it does not exclude hosting the model or using it in a product.
+  The ACE Music v1 Flash Community License is one as well: commercial use is free below USD 500K in
+  yearly revenue, and offering the model as a music-generation service needs a separate license.
 - **GLM-5.3-License** (`glm`) lands in `use_bounded` too. It is the MIT grant with one added
   condition: a licensee running a model-as-a-service business whose group revenue exceeds USD 10
   billion over any twelve months must pass Z.ai's security review before any commercial use. That is

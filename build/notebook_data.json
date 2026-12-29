@@ -47119,6 +47119,298 @@
           }
         },
         {
+          "slug": "haru",
+          "product": "Haru",
+          "org_slug": "higurashi-ai",
+          "org": "higurashi",
+          "type": "model",
+          "description": "Haru is a full-duplex spoken dialogue model: it listens and speaks at the same time, taking a 133 ms frame of the caller's audio and returning a frame of its own speech and text at each step. A text card sets its character and a short reference clip its voice, in nine languages. The family has a dense 4B base model and a 122B mixture-of-experts preview, both built on Qwen3.5 by the Tokyo company higurashi.",
+          "openness": {
+            "score": 3,
+            "class": "open_weights",
+            "components": "weights:open(bfloat16 safetensors on HF higurashi-ai/Haru-122B-A10B-Preview and higurashi-ai/Haru-4B, both ungated);data:described(the Haru-4B post describes pretraining on over 40 million hours of speech in more than 160 languages, 13 million hours of it separated two-speaker dialogue, and the 122B card a 300-hour synthetic dialogue set for fine-tuning; higurashi publishes no dataset);code:partial(inference code (PyTorch, MLX, a vLLM-Omni plugin and llama.cpp) and a web demo in the Haru repository; no training code);license:Apache-2.0(OSI; the code and both checkpoints, with the full Apache 2.0 text as the 122B repository's LICENSE. The audio codec holds Microsoft's MIT-licensed VibeVoice tokenizer);base:Qwen3.5-122B-A10B and Qwen3.5-4B(both Apache-2.0 on their Hub cards)",
+            "governing_release": "Haru-122B-A10B-Preview",
+            "confidence": "high",
+            "note": "Both Haru checkpoints and the inference code are released under Apache-2.0, an open-source license that allows commercial use, on Apache-2.0 Qwen bases. higurashi describes the speech it trained on without releasing it, and says its training code will follow later.",
+            "last_verified": "2026-12-28",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/higurashi-ai/Haru-122B-A10B-Preview?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=createdAt&expand[]=lastModified&expand[]=baseModels&expand[]=cardData",
+                "shows": "Hub record for higurashi-ai/Haru-122B-A10B-Preview: \"gated\":false,\"private\":false,\"disabled\":false, cardData \"license\":\"apache-2.0\", \"base_model\":\"Qwen/Qwen3.5-122B-A10B\",\"base_model_relation\":\"finetune\"; files model-00001-of-00101.safetensors through model-00101-of-00101.safetensors, LICENSE and LICENSE-MIT.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "47a4de583c527ed24e81730178a5f8a7e5108e27fd5aacd5575ce57cd4e00c61",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/higurashi-ai/Haru-4B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=config&expand[]=baseModels",
+                "shows": "Hub record for higurashi-ai/Haru-4B: \"gated\":false,\"private\":false,\"disabled\":false, cardData \"license\":\"apache-2.0\"; files model.safetensors, config.json and tokenizer.json.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "3bf3335720f61332381ed06cb8c07ff3772f903078579b5fc56fbdd1765ebfd4",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview/raw/main/LICENSE",
+                "shows": "The Apache License, \"Version 2.0, January 2004\", in full, with the appendix line \"Copyright 2026 Alibaba Cloud\" carried over from the Qwen base.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview/raw/main/LICENSE-MIT",
+                "shows": "MIT License, \"Copyright (c) 2025 Microsoft\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "98a96c38494df4963951e32b81ec4effebe4c8a812ab8d9e7d185d59e86fe2fc",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview/raw/main/README.md",
+                "shows": "Model card: \"It is **continually pretrained from [Qwen/Qwen3.5-122B-A10B]\"; \"a short fine-tuning that makes conversations more stable, on 300 hours of synthetic full-duplex dialogue, together with real two-channel conversation recordings.\" and \"Details will be published later.\"; \"The weights are released under the Apache License 2.0. The audio codec (`codec.*`) holds the parameters of the [VibeVoice](https://github.com/microsoft/VibeVoice) acoustic tokenizer\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "ba7974008cf02794d7c8303122332dc222eaacd75d79f7e6a2957d2c085a102d",
+                "establishes": [
+                  "license",
+                  "data"
+                ]
+              },
+              {
+                "url": "https://blog.higurashi.ai/melte/haru4b/",
+                "shows": "Haru-4B post: \"Haru-4B is pretrained using over 40 million hours of speech, covering more than 160 languages\"; \"We use over 13 million hours of separated full-duplex dialogue data\"; \"We plan to release a more detailed technical report and training code.\"",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "8e42e8f37e98a3a1c24f9b7fa4ae4c774a85fa99dd6e59829d852f124cd82610",
+                "establishes": [
+                  "data",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/datasets?author=higurashi-ai&limit=100",
+                "shows": "higurashi-ai's dataset listing is empty.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "establishes": [
+                  "data"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/higurashi-ai/Haru/HEAD/README.md",
+                "shows": "Repository README: \"This repository contains the inference code for **Haru-4B**, a pretrained base model, and **Haru-122B-A10B-Preview**\"; \"The code and the Haru-4B and Haru-122B-A10B-Preview weights are released under the Apache License 2.0.\"",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "aba2cb177e1b546d3901804a265ce627d454ec4f9e5622f50b3e451749e8d2ec",
+                "establishes": [
+                  "code",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/higurashi-ai/Haru",
+                "shows": "Repository record for higurashi-ai/Haru: \"fork\": false, \"archived\": false, license \"spdx_id\": \"Apache-2.0\", \"created_at\": \"2026-11-12T11:15:42Z\", \"pushed_at\": \"2026-12-08T05:49:06Z\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "3b6ccc58f652d49244595d44780028b4c1802a591535f6780b3b0b14ecea0e7c",
+                "establishes": [
+                  "code",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/higurashi-ai/Haru/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree, \"truncated\": false, 284 entries under haru/, haru_mlx/, haru_vllm/, haru_llama/ and client/, plus LICENSE, README.md and THIRD_PARTY_NOTICES.md; no training script, training config or dataset.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "d07a1b06cb212b4120ba10f08c46e79ee18b779fcaec64df4050a97da4ff1609",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/higurashi-ai/Haru/HEAD/LICENSE",
+                "shows": "The Apache License, Version 2.0, in full, covering the repository code.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "establishes": [
+                  "code",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/Qwen/Qwen3.5-122B-A10B?expand[]=cardData",
+                "shows": "Hub record for Qwen/Qwen3.5-122B-A10B: cardData \"license\":\"apache-2.0\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "e88ec5a34ac03f04a48cefb28ea9a27c997d8e14dd11509da96b4bc961108d2e",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/Qwen/Qwen3.5-4B?expand[]=cardData",
+                "shows": "Hub record for Qwen/Qwen3.5-4B: cardData \"license\":\"apache-2.0\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "0369725be61a44f817b72cabf28b3d116e2f4bb9a68ef8351098ee78bab8b9eb",
+                "establishes": [
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "open-ish",
+            "components_parts": [
+              {
+                "key": "weights",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "bfloat16 safetensors on HF higurashi-ai/Haru-122B-A10B-Preview and higurashi-ai/Haru-4B, both ungated"
+                  }
+                ]
+              },
+              {
+                "key": "data",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "described",
+                    "detail": "the Haru-4B post describes pretraining on over 40 million hours of speech in more than 160 languages, 13 million hours of it separated two-speaker dialogue, and the 122B card a 300-hour synthetic dialogue set for fine-tuning; higurashi publishes no dataset"
+                  }
+                ]
+              },
+              {
+                "key": "code",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "partial",
+                    "detail": "inference code (PyTorch, MLX, a vLLM-Omni plugin and llama.cpp) and a web demo in the Haru repository; no training code"
+                  }
+                ]
+              },
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apache-2.0",
+                    "detail": "OSI; the code and both checkpoints, with the full Apache 2.0 text as the 122B repository's LICENSE. The audio codec holds Microsoft's MIT-licensed VibeVoice tokenizer"
+                  }
+                ]
+              },
+              {
+                "key": "base",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "Qwen3.5-122B-A10B and Qwen3.5-4B",
+                    "detail": "both Apache-2.0 on their Hub cards"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "10K-100K",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "banded_quantity": "20,406 Hugging Face downloads in the trailing 30 days, summed across Haru-4B and Haru-122B-A10B-Preview; higurashi's NVFP4 and GGUF builds of the 122B model are excluded",
+            "note": "Adoption is measured as Hugging Face downloads of Haru-4B and Haru-122B-A10B-Preview, added together. higurashi's NVFP4 and GGUF builds of the 122B model are quantizations and are left out; counting them would leave the total in the same range.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models?author=higurashi-ai&limit=100",
+                "shows": "Trailing-30-day downloads in higurashi-ai's model listing: Haru-4B 18,482, Haru-122B-A10B-Preview 1,924. Not counted: the quantized Haru-122B-A10B-Preview-GGUF at 71,208 and Haru-122B-A10B-Preview-NVFP4 at 1,204, and FastDialogueSidon at 0.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "5de2ff8d58821f624834302eb893453bf522d49c74570b670e48164d08d1f187"
+              }
+            ]
+          },
+          "capability": {
+            "score": 5,
+            "basis": "feature_matrix",
+            "basis_detail": "real-time full-duplex speech-to-speech",
+            "value": "Listens and speaks at the same time in one model, taking one 133 ms frame of user audio and producing one frame of its own audio and text per step; higurashi reports about 65 ms end-to-end latency for Haru-4B on an Apple M1 Max MacBook, before up to 133 ms of audio framing.",
+            "relative_to": "moshi",
+            "relation": "at",
+            "confidence": "medium",
+            "note": "Haru holds a live two-way spoken conversation in nine languages, listening while it speaks, as Moshi does. higurashi releases both checkpoints for research and says they do not follow instructions the way an assistant does.",
+            "comparison": {
+              "last_attested": "2026-12-28",
+              "sources": [
+                {
+                  "url": "https://raw.githubusercontent.com/kyutai-labs/moshi/HEAD/README.md",
+                  "shows": "Moshi README: \"is a speech-text foundation model and **full-duplex** spoken dialogue framework\"; \"with a practical overall latency as low as 200ms on an L4 GPU.\" The digest matches the copy Moshi's capability cites.",
+                  "accessed": "2026-12-28",
+                  "http_status": 200,
+                  "content_sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9"
+                }
+              ]
+            },
+            "last_verified": "2026-12-28",
+            "sources": [
+              {
+                "url": "https://huggingface.co/higurashi-ai/Haru-4B/raw/main/README.md",
+                "shows": "Haru-4B card: \"it listens and speaks at the same time, the way people do on a phone call.\"; \"Every 133 ms the model takes one frame of the user's audio and produces one frame of its own audio and text.\"; \"does not follow instructions the way an assistant does.\"",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "c39e053e4b08954c1f809a2e77430c6e3878e35eb46a1e514c845de953bd8f93"
+              },
+              {
+                "url": "https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview/raw/main/README.md",
+                "shows": "Haru-122B-A10B-Preview card: \"a full-duplex spoken dialogue model: it listens and speaks at the same time\"; \"It can stop answering in some conversations and stay silent\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "ba7974008cf02794d7c8303122332dc222eaacd75d79f7e6a2957d2c085a102d"
+              },
+              {
+                "url": "https://blog.higurashi.ai/melte/haru4b/",
+                "shows": "Haru-4B post: \"On a MacBook with Apple M1 Max, our native Swift app with optimized custom Metal kernels achieves an end-to-end latency of approximately 65 ms\"; \"audio framing introduces up to 133 ms of additional algorithmic latency.\"",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "8e42e8f37e98a3a1c24f9b7fa4ae4c774a85fa99dd6e59829d852f124cd82610"
+              }
+            ]
+          },
+          "overall_score": 3.8,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.8,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-28",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-28",
+                "reason": "The initial level was set on 2026-12-28 from a hand-read count of Hugging Face downloads of Haru-4B and Haru-122B-A10B-Preview, without higurashi's NVFP4 and GGUF quantizations of the 122B model. That sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "version_note": "Declares Haru-122B-A10B-Preview and Haru-4B. higurashi's NVFP4 and GGUF repositories are quantized builds of the 122B model, and FastDialogueSidon is a separate speech-separation model, so none of them is declared."
+        },
+        {
           "slug": "nemo",
           "product": "NVIDIA NeMo Speech",
           "org_slug": "nvidia",
@@ -55524,6 +55816,269 @@
             "latest_axis_confirmation": "2026-12-17"
           },
           "version_note": "SAM 3D Body recovers human body meshes, which is reconstruction rather than generation, so it is not part of this entry; the Segment Anything segmentation models are a separate product. Encoder weights were added in June 2026."
+        },
+        {
+          "slug": "flito",
+          "product": "FLiTo",
+          "org_slug": "apple",
+          "org": "Apple",
+          "type": "model",
+          "description": "FLiTo is Apple's fast image-to-3D model, turning a single photograph of an object into 3D Gaussians with view-dependent appearance, and into a mesh, in one to four steps. It is distilled from a slower flow-matching generator built on LiTo, Apple's 3D tokenizer, and runs on NVIDIA GPUs and on Macs with Apple silicon. The release includes the distillation training recipes alongside the checkpoints.",
+          "openness": {
+            "score": 2,
+            "class": "restricted",
+            "governing_release": "FLiTo",
+            "components": "weights:open(the 1-step and two 4-step generators, the flow-matching and MeanFlow teachers and the LiTo tokenizer checkpoints on the Hub, ungated);data:partial(the train, validation and test object lists over the public Objaverse and Objaverse-XL collections ship in the repository; the rendered training shards are not released, and the render notebook does not reproduce the pipeline that made them);code:open(the distillation recipes, the MeanFlow teacher recipe and scripts/train.py, beside the demo and inference code);license:Apple-AMLR(Apple Machine Learning Research Model license on the checkpoints; non-commercial research only. The repository code is under Apple's separate sample-code license);optional-preprocessing:bria-rmbg-2.0(the demo removes the background with BRIA RMBG-2.0 by default, licensed for non-commercial use, but skips it for an image that already has transparency, and its --rembg_model flag accepts a permissively licensed remover such as u2net, so it does not govern)",
+            "confidence": "high",
+            "note": "The FLiTo checkpoints carry Apple's research-model license, which limits use to non-commercial scientific research and excludes any commercial product or service. Apple publishes the training recipes and the object lists it trained on, but not the rendered training data.",
+            "last_verified": "2026-12-28",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/apple/FLiTo?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag",
+                "shows": "Hub record for apple/FLiTo: \"gated\":false, \"private\":false, \"disabled\":false, cardData \"license\":\"apple-amlr\", \"pipeline_tag\":\"image-to-3d\"; files flito_1step.ckpt, flito_4step_dmdinit.ckpt, flito_4step_mfinit.ckpt, flito_teacher_fm.ckpt, flito_teacher_meanflow.ckpt, lito_new.ckpt and LICENSE; created 2026-12-14.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "b550c8225e77108398e8baaabca5ade8d9018120bebfe95d59a9251c75cc551f",
+                "establishes": [
+                  "weights",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/apple/FLiTo/raw/main/LICENSE",
+                "shows": "Apple Machine Learning Research Model license: use is granted \"exclusively for Research Purposes\", which \"does not include any commercial exploitation, product development or use in any commercial product or service\". Byte-identical to LICENSE_MODEL in the GitHub repository.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "343c50837f76e2536440b8fd0faf5038cf75e883b49334b79a2f826f55510c5b",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-flito/main/LICENSE_MODEL",
+                "shows": "LICENSE_MODEL: the Apple Machine Learning Research Model license text, \"Copyright (C) 2026 Apple Inc.\", the same bytes as the Hub copy.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "343c50837f76e2536440b8fd0faf5038cf75e883b49334b79a2f826f55510c5b",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/apple/FLiTo/raw/main/README.md",
+                "shows": "Model card: \"These checkpoints are released under the Apple Machine Learning Research Model license\"; \"The demo's default background remover, BRIA RMBG-2.0, is licensed for non-commercial use only.\"",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "08f2f9c823e6aecc2ffcad931064068e54901ff5de0791904518fdc65c88bed4",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-flito/main/LICENSE",
+                "shows": "Repository LICENSE: Apple's sample-code license, granting use, reproduction, modification and redistribution of the Apple Software \"with or without modifications\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "1100f00f045b24ddfa329dcaf24326db8e66080848b61cfaf96668062e862f75",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/apple-aiml-research/ml-flito",
+                "shows": "Repository record for apple-aiml-research/ml-flito: \"fork\": false, \"archived\": false, license \"spdx_id\": \"NOASSERTION\", \"created_at\": \"2026-12-15T17:19:01Z\", \"pushed_at\": \"2026-12-21T18:18:21Z\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "cb17b04e43b2ef31a9c4eeb5e237a5f8efc95404df403c5cb85e796db6ec24b2",
+                "establishes": [
+                  "license",
+                  "code"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/apple-aiml-research/ml-flito/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree, \"truncated\": false: scripts/train.py, configs/flito/ (flito_1step, flito_4step_dmdinit, flito_4step_dmdinit_stage1 and flito_4step_mfinit), configs/teachers/lito_meanflow.yaml, assets/data_splits/obj_split_dict.json and objxl_split_dict.json, and notebooks/render_data.ipynb.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "e2ba7602a03001ed0af7c5fd11074b6283f9fbd13a5ea3e1373b15ed75c094d2",
+                "establishes": [
+                  "code",
+                  "data"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-flito/main/README.md",
+                "shows": "README: the repository contains \"the training recipes: the FLiTo distillation recipes, and the MeanFlow LiTo teacher two of them start from\"; the data splits are \"84,825 Objaverse and 155,275 ObjaverseXL training objects\"; the render notebook \"is a starting point for building a dataset, not the pipeline that rendered ours\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "215a57badeeb8005e0f89caf5b76057054d9bf4b4602d5c6b213e58faa161cb3",
+                "establishes": [
+                  "code",
+                  "data"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-flito/main/demos/flito/fastapi_flito_demo.py",
+                "shows": "Demo source: rembg_model_name = \"bria-rmbg\" by default; an RGBA input with transparency skips removal; --rembg_model help: \"The default, bria-rmbg (BRIA RMBG-2.0), is licensed for non-commercial use only (CC BY-NC 4.0); use e.g. u2net for a permissively licensed model.\"",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "2868e0e0e7a33d744984d9830937c7726962b01a681a35b421f3aadefc8b2c86",
+                "establishes": [
+                  "license"
+                ]
+              }
+            ],
+            "bucket": "closed",
+            "components_parts": [
+              {
+                "key": "weights",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "the 1-step and two 4-step generators, the flow-matching and MeanFlow teachers and the LiTo tokenizer checkpoints on the Hub, ungated"
+                  }
+                ]
+              },
+              {
+                "key": "data",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "partial",
+                    "detail": "the train, validation and test object lists over the public Objaverse and Objaverse-XL collections ship in the repository; the rendered training shards are not released, and the render notebook does not reproduce the pipeline that made them"
+                  }
+                ]
+              },
+              {
+                "key": "code",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "open",
+                    "detail": "the distillation recipes, the MeanFlow teacher recipe and scripts/train.py, beside the demo and inference code"
+                  }
+                ]
+              },
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "Apple-AMLR",
+                    "detail": "Apple Machine Learning Research Model license on the checkpoints; non-commercial research only. The repository code is under Apple's separate sample-code license"
+                  }
+                ]
+              },
+              {
+                "key": "optional-preprocessing",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "bria-rmbg-2.0",
+                    "detail": "the demo removes the background with BRIA RMBG-2.0 by default, licensed for non-commercial use, but skips it for an image that already has transparency, and its --rembg_model flag accepts a permissively licensed remover such as u2net, so it does not govern"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 3,
+            "reach": "100K-1M",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "banded_quantity": "105,671 Hugging Face downloads of apple/FLiTo in the trailing 30 days, all of them since the repository was created on 2026-12-14",
+            "note": "Adoption is measured as Hugging Face downloads of the FLiTo repository. The Hub counts a request for any of its six generator and teacher checkpoints as a download, so one user who compares several generators side by side, or runs a training recipe, counts more than once, and ten public Spaces that host the demo fetch the checkpoints too.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/api/models/apple/FLiTo?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag",
+                "shows": "Hub record for apple/FLiTo: \"downloads\":105671, \"downloadsAllTime\":105671, \"library_name\":\"ml-flito\", \"createdAt\":\"2026-12-14T20:22:01.000Z\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "b550c8225e77108398e8baaabca5ade8d9018120bebfe95d59a9251c75cc551f"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/huggingface/huggingface.js/main/packages/tasks/src/model-libraries.ts",
+                "shows": "Hub library registry entry \"ml-flito\": countDownloads: `path:flito_*.ckpt`, so every request for a flito_*.ckpt file counts as a download.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "a60e1cc5f4866118e5a83afb4344a9e7fa34a09906e717d519cc405cd916611e"
+              },
+              {
+                "url": "https://huggingface.co/api/models/apple/FLiTo?expand[]=spaces&expand[]=downloads&expand[]=likes&expand[]=trendingScore",
+                "shows": "Hub record for apple/FLiTo: ten Spaces use the model, among them \"townbox/FLiTo\", \"mikeaskew4/FLiTo-direct\" and \"javipercor/FLiTo-Studio\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "dc25e968d4849546ee2585b378c4f3b013a1f85aa09cba3b925c01ce66929a27"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "benchmark",
+            "basis_detail": "FLiTo paper (arXiv 2612.29504, ICLR 2027), Table 1: input-view and novel-view image metrics and Uni3D geometry alignment on 1,000 held-out Objaverse-XL objects, against TRELLIS and SAM 3D Objects, which the 3D Arena image-to-3D render board ranks; no FLiTo entry on either 3D Arena board",
+            "value": "FLiTo 4-step (DMD init) against 25-step SAM 3D Objects in the paper's Table 1: novel-view FID 10.21 against 18.36 and KID 0.886 against 3.46 (lower is better), PickScore 19.66 against 19.59, HPS 4.065 against 4.047, Uni3D 0.383 against 0.392. Against 25-step TRELLIS: FID 10.21 against 12.48, KID 0.886 against 1.31, HPS 4.065 against 4.348, Uni3D 0.383 against 0.390. On the 3D Arena render board, 25 entries as served 2026-12-28, TRELLIS-3DGS is 2nd and SAM-3D-Objects-3DGS 12th; FLiTo is not listed.",
+            "relative_to": "sam-3d",
+            "relation": "at",
+            "confidence": "low",
+            "note": "FLiTo is not ranked on the public image-to-3D arena, so it is placed on its authors' comparison. There its 4-step model beats SAM 3D Objects, just above the arena's midpoint, and TRELLIS, near its top, on novel-view image quality, while trailing both slightly on geometry alignment. The results come from Apple's own run on its own held-out objects rather than from arena votes.",
+            "comparison": {
+              "last_attested": "2026-12-28",
+              "sources": [
+                {
+                  "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
+                  "shows": "Re-read of the peer: \"SAM-3D-Objects-3DGS\" 12th of 25 on the render board (score 1269, 1456 votes), in its upper half.",
+                  "accessed": "2026-12-28",
+                  "http_status": 200,
+                  "content_sha256": "9da92a62343e08e08f2df3e0cc67d417033f885f6b545dca99aaccb3138b8e6d"
+                }
+              ]
+            },
+            "last_verified": "2026-12-28",
+            "sources": [
+              {
+                "url": "https://arxiv.org/html/2612.29504v1",
+                "shows": "Table 1, \"Quantitative comparison of few-step 3D generation methods\": ours (DMD init) novel-view FID 10.21, KID 0.886, pick 19.66, hps 4.065, uni3d 0.383; SAM3D 18.36, 3.46, 19.59, 4.047, 0.392; TRELLIS 12.48, 1.31, 19.59, 4.348, 0.390. \"We use the same evaluation set as LiTo (chang2026lito), which contains 1000 unseen objects from ObjaverseXL.\"",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "8dd84bec890b0d0f444ae886d49487136c10b240dd21a8818b60778e66fb1f53"
+              },
+              {
+                "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render",
+                "shows": "Render board, 25 entries: \"TRELLIS-3DGS\" 2nd (score 1401), \"TRELLIS\" 6th, \"SAM-3D-Objects-3DGS\" 12th (score 1269); no FLiTo entry.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "9da92a62343e08e08f2df3e0cc67d417033f885f6b545dca99aaccb3138b8e6d"
+              },
+              {
+                "url": "https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology",
+                "shows": "Topology board, 23 entries; no FLiTo entry.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "1849a711566ffcbc6c748809b9802afbb9560067f91fb41382030f37d919778e"
+              }
+            ]
+          },
+          "overall_score": 3.0,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 3.0,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-28",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-28",
+                "reason": "The initial level was set on 2026-12-28 from a hand-read count of Hugging Face downloads of apple/FLiTo, 105,671 in the trailing 30 days, all of them since the repository was created on 2026-12-14. That sets a level but earns no date. The figure sits about 6% above the 100,000 lower bound, and the Hub counts a request for any of the six flito_*.ckpt files as a download. Every download counted so far stays inside the 30-day window until about 2027-01-13, so a launch-month spike or repeat fetches could carry a reading below it only after that. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          },
+          "version_note": "The LiTo tokenizer it decodes through, and the multi-step LiTo generator it is distilled from, ship in the same repositories as part of this release; LiTo's own repository, apple-aiml-research/ml-lito, trains the tokenizer and is not declared here."
         },
         {
           "slug": "triposg",
@@ -158059,6 +158614,227 @@
               }
             ]
           }
+        },
+        {
+          "slug": "claude-code-router",
+          "product": "Claude Code Router",
+          "org_slug": "musistudio",
+          "org": "musistudio",
+          "type": "software",
+          "description": "Claude Code Router is a local model gateway that gives coding agents such as Claude Code, Codex and OpenCode one endpoint and sends each request to the provider the user picks, whether OpenRouter, DeepSeek or any OpenAI-, Anthropic- or Gemini-compatible service. Routing rules add retries, key rotation and fallback models, and request logs record tokens, latency and cost. It runs as a desktop app, an npm command-line tool or a Docker image.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:MIT(OSI; root LICENSE, copyright 2025 musistudio);source:public(GitHub, the desktop app, CLI, web UI and core gateway packages; the protocol engine it bundles builds from the MIT-licensed The-NeXT-AI/ai-gateway repository at a pinned public commit);core-gated:ungated(one root MIT LICENSE, no ee, enterprise, commercial or proprietary path, and the README asks for donations and sponsorship but describes no paid tier)",
+            "confidence": "medium",
+            "note": "Claude Code Router's desktop app, command-line tool and web interface build from one public repository under MIT, and the protocol engine it bundles comes from a separate MIT repository by the same developer, which release builds check out at a pinned public commit. Nothing is sold beside it; the project asks only for donations and sponsorship.",
+            "last_verified": "2026-12-28",
+            "sources": [
+              {
+                "url": "https://api.github.com/repos/musistudio/claude-code-router",
+                "shows": "Repo record for musistudio/claude-code-router: \"fork\": false, \"archived\": false, \"spdx_id\": \"MIT\", \"description\": \"One local control plane for every AI agent: route across models, fuse new capabilities, orchestrate tools, and stay fully in control.\", owner \"type\": \"User\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "ac2d12fad2f216c2b609e0eefe79b0bd7cee2d606ff9971b814f8ac19a1f8687",
+                "establishes": [
+                  "license",
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/musistudio/claude-code-router/main/LICENSE",
+                "shows": "LICENSE body: the stock \"MIT License\" text, \"Copyright (c) 2025 musistudio\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "20e078455c0d684ded1ed410cbc48c59b9b1da14a3a72ba9ec6301db1fdc9bb4",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/musistudio/claude-code-router/git/trees/HEAD?recursive=1",
+                "shows": "The recursive tree, not truncated, lists 1,105 entries, including packages/cli, packages/core (with src/gateway, src/routing and src/providers), packages/electron and packages/ui, and no ee, enterprise, commercial or proprietary path.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "7ee8a8a194eb9e07b6594f7ef6911b08401f4e528434cc5894f546d8526a51ae",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/musistudio/claude-code-router/main/.github/actions/prepare-release-gateway/action.yml",
+                "shows": "Release action \"Build and verify upstream gateway source for release artifacts\": checks out \"repository: The-NeXT-AI/ai-gateway\" at \"ref: 0a2c0abd48d2144ed0ac2ce4d954a661c51ffcb1\", applies the two CCR patches, then runs \"npm run build\" and \"npm pack\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "7f0bee237e16ece787e37c83a86cb15845a2a85d0562f40f0cc4167cdeadc1f1",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/the-next-ai/ai-gateway",
+                "shows": "Repo record for The-NeXT-AI/ai-gateway: \"private\": false, \"fork\": false, \"archived\": false, \"spdx_id\": \"MIT\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "4d74fdf77f769312f3939fda5ef4e8dc79e14f27880e98fcc3e5481dc591cb6f",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/The-NeXT-AI/ai-gateway/commits/0a2c0abd48d2144ed0ac2ce4d954a661c51ffcb1",
+                "shows": "Commit 0a2c0abd, 2026-10-09, \"Fix Anthropic tool IDs, virtual model streaming and raw traces\", public in The-NeXT-AI/ai-gateway on branch feat/v1.0.22.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "0b0ea5b5fc3e2cbee901e5627d7182910d4ae5f6498f88137fcb5691900a64d5",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/musistudio/claude-code-router/main/packages/cli/package.json",
+                "shows": "npm CLI manifest: \"name\": \"@musistudio/claude-code-router\", \"license\": \"MIT\", \"bin\": {\"ccr\": \"dist/main/cli.js\"}, with \"@the-next-ai/ai-gateway\": \"^1.0.21\" among its dependencies.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "36a4fff4e056178b53dc1f2b24adb3500c79afe7998ed16e8f61169c979fd12f",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/musistudio/claude-code-router/main/README.md",
+                "shows": "README, \"Support & Sponsoring\": \"If you find this project helpful, please consider sponsoring its development\", with Ko-fi, PayPal, Alipay and WeChat Pay links, and \"This project is licensed under the [MIT License](LICENSE).\"",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "1e202b89934571f0102d68e7fbff5d7502bdd4405e6381abb7bcea51f044aebf",
+                "establishes": [
+                  "core-gated"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "MIT",
+                    "detail": "OSI; root LICENSE, copyright 2025 musistudio"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "GitHub, the desktop app, CLI, web UI and core gateway packages; the protocol engine it bundles builds from the MIT-licensed The-NeXT-AI/ai-gateway repository at a pinned public commit"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "one root MIT LICENSE, no ee, enterprise, commercial or proprietary path, and the README asks for donations and sponsorship but describes no paid tier"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "10K-100K",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "banded_quantity": "72,962 npm downloads of @musistudio/claude-code-router from 2026-11-28 to 2026-12-27",
+            "note": "Adoption is measured by monthly npm downloads of @musistudio/claude-code-router, the command-line build of the gateway, as a proxy for use rather than a count of users. Downloads of the desktop app, which the README recommends and which installs from GitHub releases, and locally built Docker images are not included.",
+            "sources": [
+              {
+                "url": "https://api.npmjs.org/downloads/point/last-month/@musistudio/claude-code-router",
+                "shows": "npm downloads point API: 72,962 downloads for @musistudio/claude-code-router over 2026-11-28 to 2026-12-27.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "b37df3818f7dcf9660c2c1beaff310b56d685ca1428c264d7883c72e6d827a4f"
+              },
+              {
+                "url": "https://registry.npmjs.org/@musistudio/claude-code-router",
+                "shows": "Registry record: \"latest\": \"3.1.6\", license MIT, repository \"git+ssh://git@github.com/musistudio/claude-code-router.git\", 96 versions since 2025-06-10.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "b0b55db6b535bd6293c2fa7933c6b2fa704bd8cd68de0e9d1d86d937ccd78c62"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/musistudio/claude-code-router/main/README.md",
+                "shows": "Quick Start lists \"Desktop app (recommended)\" from GitHub releases, then \"npm install -g @musistudio/claude-code-router@latest\", which \"starts the same gateway and a browser-based management UI without Electron\", then Docker.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "1e202b89934571f0102d68e7fbff5d7502bdd4405e6381abb7bcea51f044aebf"
+              }
+            ]
+          },
+          "capability": {
+            "score": 3,
+            "basis": "feature_matrix",
+            "value": "Providers: OpenAI Chat and Responses, Anthropic Messages, Gemini, OpenRouter, DeepSeek, SiliconFlow, Moonshot, Mistral, Z.AI, Bailian and custom compatible endpoints, with protocol probing, model discovery and credential pools; routing: conditions on headers and bodies, rewrites, retries and ordered fallbacks; access: client keys with expiry and request, token and image limits; observability: request logs with resolved route, latency, tokens, estimated cost and agent traces; extensions: Fusion vision and web search, ToolHub over MCP servers, gateway plugins; profiles for ten coding agents. A local gateway for one user; no published benchmark.",
+            "confidence": "medium",
+            "relative_to": "otari",
+            "relation": "at",
+            "comparison": {
+              "last_attested": "2026-12-28",
+              "sources": [
+                {
+                  "url": "https://cdn.jsdelivr.net/gh/mozilla-ai/otari@main/README.md",
+                  "shows": "Otari README: \"Route one endpoint to 40+ providers, issue virtual keys, enforce budgets, and track usage\", and \"Claude Code, Codex, OpenCode and pi are connected\" through \"otari setup\".",
+                  "accessed": "2026-12-28",
+                  "http_status": 200,
+                  "content_sha256": "1359124ba47567388ac862c93a73690300cf1b49f878643a6e1d9a3b45061ad1"
+                },
+                {
+                  "url": "https://blog.mozilla.ai/otari-own-your-ai-stack/",
+                  "shows": "Otari launch post: \"Virtual API keys: Hashed, named, optionally-expiring keys bound to a user\", \"Per-user spending caps with configurable reset windows\" and \"Sandboxed code execution. A Docker-isolated Python REPL\".",
+                  "accessed": "2026-12-28",
+                  "http_status": 200,
+                  "content_sha256": "35ae28f98b151377d17c87b60fc89c21636dcde709ca06d9f37c9daec8f8612c"
+                }
+              ]
+            },
+            "note": "Claude Code Router puts many provider protocols and custom endpoints behind one local endpoint, with rule-based routing, retries and fallbacks, client keys with usage limits, and request logs with cost, which matches what Otari offers with its virtual keys, budgets and usage tracking. It is built for one developer's machine rather than as an organization-wide gateway with team budgets and guardrails, which is what sets the leading gateways a step higher.",
+            "last_verified": "2026-12-28",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/musistudio/claude-code-router/main/README.md",
+                "shows": "README, \"Core capabilities\": \"Presets and custom endpoints; protocol probing; model discovery; connectivity checks\", \"conditions on headers and bodies; prefixes; rewrites; retries; ordered fallbacks\", \"Separate CCR client keys with expiration and local request, token, and image limits\", and \"Fusion models; ToolHub\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "1e202b89934571f0102d68e7fbff5d7502bdd4405e6381abb7bcea51f044aebf"
+              }
+            ]
+          },
+          "overall_score": 2.3,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.3,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-28",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-28",
+                "reason": "The initial level was set on 2026-12-28 from a hand-read count of npm downloads of @musistudio/claude-code-router, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
+          }
         }
       ]
     },
@@ -170836,6 +171612,199 @@
             ]
           },
           "version_note": "The project was called DeepSeek TUI until release 0.8.41. Its earlier deepseek-tui npm and crates packages are not declared here, though its release history under the old name is counted. This record covers the published agent; the separate Codewhale desktop app, a free download, runs the same engine but its own source is not public."
+        },
+        {
+          "slug": "firstmate",
+          "product": "firstmate",
+          "org_slug": "kunchenguid",
+          "org": "Kun Chen",
+          "type": "software",
+          "description": "firstmate runs a crew of coding agents from one conversation. The user talks to a lead agent, the first mate, which hands each task to a crewmate working in its own git worktree and terminal window, watches the crew, and brings back pull requests, local merges or written reports. The product is a folder of instructions, skills and shell scripts that Claude Code, Codex, OpenCode, Cursor, Pi and other terminal agents follow. Kun Chen builds it.",
+          "openness": {
+            "score": 5,
+            "class": "open_source",
+            "components": "license:MIT(OSI);source:public(the instructions, skills, shell scripts and tests that make up the product are the repository a user clones);no managed tier; model-agnostic;core-gated:ungated(a personal project with no paid tier or hosted edition, and the repository tree has no enterprise path or license key)",
+            "confidence": "high",
+            "note": "firstmate is MIT-licensed, and the product is the public repository itself, which a user clones and runs inside their own coding agent. Nothing is sold beside it; the coding agents it directs bill through their own vendors.",
+            "last_verified": "2026-12-28",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/kunchenguid/firstmate/main/LICENSE",
+                "shows": "LICENSE body, read in full: the standard \"MIT License\" text under \"Copyright (c) 2026 Kun Chen\", with no added terms.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "945016bd37e1ba7211622ef60ee1d23ab727896ba7710edd21e8fbe983863969",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kunchenguid/firstmate/main/README.md",
+                "shows": "\"There is no app to install: this repository is the product, a folder of instructions, skills and scripts your agent follows.\"; \"By default everything runs on your computer, with the agents and subscriptions you already have.\"",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "792b71e12e547114fcdde8b90bff91d466745e961b9c7924dcb42cf984c62b31",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/kunchenguid/firstmate",
+                "shows": "Repo record for kunchenguid/firstmate: \"fork\": false, \"archived\": false, \"language\": \"Shell\", \"spdx_id\": \"MIT\", \"created_at\": \"2026-06-12T03:21:10Z\", \"pushed_at\": \"2026-12-28T11:25:35Z\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "c799245b139d838fb7c8e820591043843d2e193be596b4e2ea1137b91442a9e6",
+                "establishes": [
+                  "source"
+                ]
+              },
+              {
+                "url": "https://api.github.com/repos/kunchenguid/firstmate/git/trees/HEAD?recursive=1",
+                "shows": "Recursive tree of HEAD, \"truncated\": false, 1,021 entries: AGENTS.md, bin/ with the supervision and backend scripts, skills/, per-harness folders such as .claude/ and .codex/, docs/ and tests/, and one root LICENSE, with no ee/, enterprise/, commercial/ or proprietary/ path.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "eaeb8f0c8ab280955dc1ee36ddbd003086ce8b54fd7b519bf3b88b2e05bf3cec",
+                "establishes": [
+                  "source",
+                  "core-gated"
+                ]
+              }
+            ],
+            "bucket": "open",
+            "components_parts": [
+              {
+                "key": "license",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "MIT",
+                    "detail": "OSI"
+                  }
+                ]
+              },
+              {
+                "key": "source",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "public",
+                    "detail": "the instructions, skills, shell scripts and tests that make up the product are the repository a user clones"
+                  }
+                ]
+              },
+              {
+                "key": "core-gated",
+                "context": false,
+                "parts": [
+                  {
+                    "value": "ungated",
+                    "detail": "a personal project with no paid tier or hosted edition, and the repository tree has no enterprise path or license key"
+                  }
+                ]
+              },
+              {
+                "key": null,
+                "context": false,
+                "parts": [
+                  {
+                    "value": "no managed tier"
+                  }
+                ]
+              },
+              {
+                "key": null,
+                "context": false,
+                "parts": [
+                  {
+                    "value": "model-agnostic"
+                  }
+                ]
+              }
+            ]
+          },
+          "adoption": {
+            "level": 2,
+            "reach": "1K-10K stars",
+            "signal_type": "stars_fallback",
+            "confidence": "low",
+            "note": "GitHub stars are the signal read for firstmate, which publishes no package or release and is installed by cloning its repository. A star is not a use, so this shows attention rather than usage.",
+            "sources": [
+              {
+                "url": "https://api.github.com/repos/kunchenguid/firstmate",
+                "shows": "Repo record for kunchenguid/firstmate: \"stargazers_count\": 9827, \"forks_count\": 2938.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "c799245b139d838fb7c8e820591043843d2e193be596b4e2ea1137b91442a9e6"
+              },
+              {
+                "url": "https://api.github.com/repos/kunchenguid/firstmate/releases?per_page=100",
+                "shows": "The releases list is empty, so there are no release downloads to count.",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d"
+              }
+            ]
+          },
+          "capability": {
+            "score": 2,
+            "basis": "feature_matrix",
+            "basis_detail": "category feature matrix, placed against yylo",
+            "value": "Coordinates terminal coding agents from one conversation - a lead agent hands each task to a crewmate in its own git worktree and terminal window, across eight supported coding agents and ten session backends; a zero-token watcher wakes the lead only when a crewmate needs it; results come back as pull requests, local merges or written reports; optional second mates extend the crew to other machines. Not an agent itself, and no standardized benchmark result.",
+            "relative_to": "yylo",
+            "relation": "at",
+            "confidence": "medium",
+            "note": "firstmate directs coding agents the user already runs rather than being one, and sits with YYLO, which coordinates agent sessions at the same layer. firstmate carries each task through to a pull request or a report, while YYLO adds validation receipts and a durable engineering record. Neither has third-party benchmark coverage.",
+            "comparison": {
+              "last_attested": "2026-12-28",
+              "sources": [
+                {
+                  "url": "https://yylo.dev",
+                  "shows": "YYLO \"coordinates multi-harness agent sessions, enforces deterministic safeguards, and makes every task and merge inspectable\"; \"YYLO routes work to an agent and preserves its worktree, model, and session provenance\"; PR and deployment are \"product direction—not claims about the current release\".",
+                  "accessed": "2026-12-28",
+                  "http_status": 200,
+                  "content_sha256": "a8ee3f19ed393fe324a49934c09be4de592fa1714ff6e228dc553c7f5a273ea5"
+                }
+              ]
+            },
+            "last_verified": "2026-12-28",
+            "sources": [
+              {
+                "url": "https://raw.githubusercontent.com/kunchenguid/firstmate/main/README.md",
+                "shows": "\"It runs a crew of agents for you, each in its own clean git worktree, and brings back pull requests ready for your review.\"; \"Works with Claude Code, Grok, Pi, Oh My Pi, Codex, OpenCode, Cursor and Antigravity, on macOS and Linux.\"",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "792b71e12e547114fcdde8b90bff91d466745e961b9c7924dcb42cf984c62b31"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/kunchenguid/firstmate/main/docs/architecture.md",
+                "shows": "\"firstmate is an agent distro for running a crew of agents.\"; it \"supervises the fleet with a zero-token event-driven watcher, and brings you finished PRs, approved local merges, or investigation reports\"; \"Optional secondmates extend this to persistent local or whole-home remote second mates\".",
+                "accessed": "2026-12-28",
+                "http_status": 200,
+                "content_sha256": "1f7d0a4dcf8d7b188834a26d04a7cf89e68ab615fd0bac8942bae660ab7494dc"
+              }
+            ]
+          },
+          "overall_score": 2.0,
+          "overall_basis": "adoption_and_capability",
+          "tier": null,
+          "maturity": 2.0,
+          "mature": false,
+          "freshness": {
+            "date": "2026-12-28",
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-28",
+                "reason": "The initial level was set on 2026-12-28 from a hand-read GitHub star count for kunchenguid/firstmate, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold. The count read was 9,827, close to the 10,000 line, so a reconciliation that measures more than 10,000 stars moves the level to 3 instead of dating level 2."
+              }
+            ]
+          },
+          "version_note": "There are no tagged releases or published packages, so the entry is read against the repository head."
         }
       ]
     },
@@ -257322,6 +258291,7 @@
         "coremltools",
         "depth-pro",
         "fastvlm",
+        "flito",
         "mlx",
         "mlx-lm",
         "pfl-research"
@@ -259945,6 +260915,19 @@
         "hidream"
       ]
     },
+    "higurashi-ai": {
+      "slug": "higurashi-ai",
+      "display_name": "higurashi",
+      "type": "company",
+      "homepage": "https://www.higurashi.ai",
+      "github": [
+        "https://github.com/higurashi-ai"
+      ],
+      "country": "JP",
+      "products": [
+        "haru"
+      ]
+    },
     "hindsight-ai": {
       "slug": "hindsight-ai",
       "display_name": "Hindsight AI",
@@ -260596,6 +261579,19 @@
       "country": "US",
       "products": [
         "kueue"
+      ]
+    },
+    "kunchenguid": {
+      "slug": "kunchenguid",
+      "display_name": "Kun Chen",
+      "type": "individual",
+      "homepage": "",
+      "github": [
+        "https://github.com/kunchenguid"
+      ],
+      "country": "",
+      "products": [
+        "firstmate"
       ]
     },
     "kvcache-ai": {
@@ -262184,6 +263180,19 @@
       "country": "",
       "products": [
         "mjlab"
+      ]
+    },
+    "musistudio": {
+      "slug": "musistudio",
+      "display_name": "musistudio",
+      "type": "individual",
+      "homepage": "",
+      "github": [
+        "https://github.com/musistudio"
+      ],
+      "country": "",
+      "products": [
+        "claude-code-router"
       ]
     },
     "musubi-labs": {
@@ -266545,8 +267554,8 @@
       "vectorize": "hindsight-ai"
     }
   },
-  "n_total": 1392,
-  "n_active": 1388,
+  "n_total": 1396,
+  "n_active": 1392,
   "generated": "2026-12-29",
   "version": "0.7.0",
   "released": "2026-12-26",
@@ -266559,8 +267568,8 @@
       "total": 96323,
       "matched": 1815,
       "overlap": 882,
-      "scored": 1392,
-      "scored_outside": 510,
+      "scored": 1396,
+      "scored_outside": 514,
       "uncategorized": 94508
     },
     "top": [
