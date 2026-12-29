@@ -10,7 +10,7 @@ The receipt (`warehouse/audits/platform_models.json`) records, for every deploye
 its fully-qualified table, model id, the platform revision hash, a sha256 of the source
 (never the source body), the language, and the internal `currentai.*` tables it reads --
 including an explicit empty list. The repository is public and most of the org's models are not
-its own, so models outside `named_datasets` are counted, never named. From it, `consumers_from_receipt` derives the
+its own, so tables `naming_rule` refuses are counted, never named. From it, `consumers_from_receipt` derives the
 platform-only consumer edges that `warehouse/assets.yaml` carries, and
 `tests/test_assets_inventory.py` gates the inventory against the receipt rather than the
 other way round.
@@ -39,6 +39,7 @@ import sys
 import urllib.error
 import warnings
 from collections import Counter
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -107,8 +108,7 @@ def fetch_models(token: str, query=graphql) -> list[dict]:
     return list(models.values())
 
 
-# Platform datasets built for this map that no contract here names yet. A dataset outside this list,
-# the inventory, the dependency contracts and the committed receipt is counted, not named.
+# Platform datasets built for this map that no contract here names yet.
 NAMED_DATASETS = frozenset({
     "int_gap_map",
     "int_gap_map_evidence",
@@ -121,28 +121,34 @@ def dataset_of(table: str) -> str:
     return table.removeprefix("currentai.").split(".")[0]
 
 
-def named_datasets(committed: dict | None) -> set[str]:
-    """Datasets the receipt may name: this list, plus everything the repository already names."""
-    tables = set(A.by_table())
-    tables |= {d["table"] for d in A.dependencies() if d["table"].startswith("currentai.")}
-    for m in (committed or {}).get("models") or []:
-        tables |= {m["table"], *m["internal_reads"]}
-    return NAMED_DATASETS | {dataset_of(t) for t in tables}
+def naming_rule(committed: dict | None) -> Callable[[str], bool]:
+    """Whether the receipt may name a table; one it may not is counted instead.
+
+    Any table in a dataset the inventory, the contracts or NAMED_DATASETS covers. The committed
+    receipt vouches only for the exact tables it lists: their datasets can be unrelated to the map,
+    and a new model there is not public yet.
+    """
+    tracked = set(A.by_table())
+    tracked |= {d["table"] for d in A.dependencies() if d["table"].startswith("currentai.")}
+    datasets = NAMED_DATASETS | {dataset_of(t) for t in tracked}
+    listed = {t for m in (committed or {}).get("models") or []
+              for t in (m["table"], *m["internal_reads"])}
+    return lambda table: table in listed or dataset_of(table) in datasets
 
 
-def withhold_unnamed(receipt: dict, named: set[str]) -> dict:
-    """The receipt with every dataset outside `named` reduced to counts.
+def withhold_unnamed(receipt: dict, may_name: Callable[[str], bool]) -> dict:
+    """The receipt with every table `may_name` refuses reduced to counts.
 
     `withheld.readers` keeps, per in-scope table, how many withheld models read it, so a table only
     they read is not mistaken for an unread one.
     """
     models, readers, hidden = [], Counter(), 0
     for m in receipt["models"]:
-        if m["dataset"] not in named:
+        if not may_name(m["table"]):
             hidden += 1
             readers.update(m["in_scope_reads"])
             continue
-        reads = [r for r in m["internal_reads"] if dataset_of(r) in named]
+        reads = [r for r in m["internal_reads"] if may_name(r)]
         row = {**m, "internal_reads": reads}
         if len(reads) < len(m["internal_reads"]):
             row["withheld_reads"] = len(m["internal_reads"]) - len(reads)
@@ -401,13 +407,13 @@ def main(argv: list[str] | None = None, query=graphql) -> int:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")  # a parse warning can quote a model's source
             audited = build_receipt(fetch_models(token, query), as_of)
+        fresh = withhold_unnamed(audited, naming_rule(committed))
     except Exception as error:
         if args.show_errors:
             raise
         print(f"audit failed: {describe_failure(error)}. Details are withheld because CI logs are "
               "public; run it locally with --show-errors to see them.", file=sys.stderr)
         return 2
-    fresh = withhold_unnamed(audited, named_datasets(committed))
 
     if args.check:
         if committed is None:

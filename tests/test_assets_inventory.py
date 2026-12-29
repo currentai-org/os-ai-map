@@ -1071,7 +1071,7 @@ def test_the_receipt_counts_models_outside_the_map_without_naming_them():
         ("unrelated.page", ["currentai.registry.products"]),
         ("unrelated.other", ["currentai.registry.products", "currentai.registry.categories"]),
     )
-    public = AU.withhold_unnamed(receipt, AU.named_datasets(None))
+    public = AU.withhold_unnamed(receipt, AU.naming_rule(None))
     assert "unrelated" not in json.dumps(public)
     assert [m["table"] for m in public["models"]] == ["currentai.stg_os_ai_map.products"]
     assert public["models"][0]["withheld_reads"] == 1
@@ -1086,7 +1086,7 @@ def test_the_receipt_counts_models_outside_the_map_without_naming_them():
     RuntimeError('GraphQL error: [{"message": "model unrelated.page is broken"}]'),
     {"id": "1", "name": "page", "dataset": {"name": "unrelated"}, "latestRevision": 7},
 ])
-def test_a_failed_audit_names_no_model_in_its_output(monkeypatch, capsys, answer):
+def test_a_failed_audit_names_no_model_in_its_output(monkeypatch, capsys, tmp_path, answer):
     """CI logs are public, and a platform error or a traceback can quote any model."""
     def query(_document, _variables, _token):
         if isinstance(answer, Exception):
@@ -1095,6 +1095,7 @@ def test_a_failed_audit_names_no_model_in_its_output(monkeypatch, capsys, answer
                                "pageInfo": {"hasNextPage": False, "endCursor": None}}}
 
     monkeypatch.setenv("OSO_API_KEY", "secret-key")
+    monkeypatch.setattr(AU, "RECEIPT", tmp_path / "platform_models.json")
     assert AU.main([], query=query) == 2
     printed = "".join(capsys.readouterr())
     assert "audit failed" in printed
@@ -1103,9 +1104,24 @@ def test_a_failed_audit_names_no_model_in_its_output(monkeypatch, capsys, answer
 
 def test_a_receipt_keeps_every_name_the_committed_one_already_has():
     committed = AU.load_receipt()
-    public = AU.withhold_unnamed(committed, AU.named_datasets(committed))
+    public = AU.withhold_unnamed(committed, AU.naming_rule(committed))
     assert public["models"] == committed["models"]
     assert public["withheld"]["models"] == 0
+
+
+def test_a_committed_table_does_not_vouch_for_the_rest_of_its_dataset():
+    """A dataset can be in the receipt and unrelated to the map, so a new model there, or a new
+    read of one, is not public yet."""
+    committed = _audited(("unrelated.known", ["currentai.unrelated.known_input"]))
+    fresh = _audited(
+        ("unrelated.known", ["currentai.unrelated.known_input", "currentai.unrelated.new_input"]),
+        ("unrelated.new_model", ["currentai.registry.products"]),
+    )
+    public = AU.withhold_unnamed(fresh, AU.naming_rule(committed))
+    assert "new_input" not in json.dumps(public) and "new_model" not in json.dumps(public)
+    assert [m["internal_reads"] for m in public["models"]] == [["currentai.unrelated.known_input"]]
+    assert public["models"][0]["withheld_reads"] == 1
+    assert public["withheld"] == {"models": 1, "readers": {"currentai.registry.products": 1}}
 
 
 def test_a_table_only_withheld_models_read_is_not_a_retirement_candidate(monkeypatch, tmp_path):
