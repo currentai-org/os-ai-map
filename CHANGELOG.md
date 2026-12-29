@@ -20,7 +20,7 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 - A format for one file per product, organization, category and score override, with a shared list
   of artifact types in `data/artifact_types.yaml`. The build still reads `sources/`
-  ([#PRNUM](https://github.com/currentai-org/os-ai-map/pull/PRNUM)).
+  ([#1393](https://github.com/currentai-org/os-ai-map/pull/1393)).
 
 ## [0.7.0] - 2026-12-26
 
