@@ -82,8 +82,9 @@ the URL and never written.
 - **Model families** list each published model, with a `release_date` where it is known.
   `main_model` is the URL of the main current one, and it has to be in the product's own list.
 
-A product with no artifact is a warning, not an error. So is a link that names nothing that can be
-measured, such as a GitHub account instead of a repository.
+A product with no artifact is an error, except for the few in `NO_ARTIFACT` in `build/data_format.py`, which
+are a warning. A link that names nothing that can be measured, such as a GitHub account instead of a
+repository, is a warning too.
 
 ## Overrides
 
