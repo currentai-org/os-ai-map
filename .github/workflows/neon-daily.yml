@@ -58,6 +58,20 @@ jobs:
           # The branch, not the commit this run was queued for: by the time it starts, a newer
           # payload may already be live, and the queued commit would put the older one back.
           ref: main
+      # A regeneration that failed leaves the same pair behind for as long as it stays broken, and
+      # one that started since the wait is about to. Asked after the checkout so the answer covers
+      # the tree this run loads. Only the newest run counts: one displaced in the queue is
+      # cancelled in favor of a newer one, so a cancelled newest run was stopped by hand and
+      # regenerated nothing. Failing here keeps the last good map up under its real date.
+      - name: Refuse a payload its regeneration did not finish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NEWEST=$(gh run list -R "$GITHUB_REPOSITORY" --workflow regenerate.yml --branch main --limit 1 --json status,conclusion --jq '.[] | .status + "/" + .conclusion')
+          if [ "$NEWEST" != "completed/success" ]; then
+            echo "The newest regeneration is '$NEWEST', not a success, so the payload on main may not match its sources. Not loading it." >&2
+            exit 1
+          fi
       - uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true

@@ -6,6 +6,7 @@ instance, that nothing outside the map's own schemas changes, is one string test
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -52,6 +53,38 @@ def test_the_daily_load_reads_main_as_it_is_when_the_run_starts():
     assert steps[checkout]["with"]["ref"] == "main"
     waits = next(i for i, s in enumerate(steps) if "regenerate.yml" in s.get("run", ""))
     assert waits < checkout, "a payload checked out before the wait is the one being replaced"
+
+
+@pytest.mark.parametrize(
+    ("newest", "loads"),
+    [
+        ({"status": "completed", "conclusion": "success"}, True),
+        ({"status": "completed", "conclusion": "failure"}, False),
+        ({"status": "completed", "conclusion": "cancelled"}, False),
+        ({"status": "in_progress", "conclusion": ""}, False),
+        (None, False),
+    ],
+)
+def test_a_payload_whose_regeneration_did_not_succeed_is_not_loaded(newest, loads, tmp_path):
+    """After a failed regeneration main holds new sources beside the old payload. Loading it would
+    put today's date on a stale map, or a mismatched one live (#811)."""
+    steps = workflow("neon-daily")["jobs"]["publish"]["steps"]
+    guard = next(i for i, s in enumerate(steps) if s.get("name", "").startswith("Refuse a payload"))
+    checkout = next(i for i, s in enumerate(steps) if s.get("uses", "").startswith("actions/checkout"))
+    load = next(i for i, s in enumerate(steps) if "build.publish_neon" in s.get("run", ""))
+    assert checkout < guard < load
+
+    # A `gh` that answers with this run list, filtered through the step's own --jq.
+    (tmp_path / "runs.json").write_text(json.dumps([newest] if newest else []))
+    gh = tmp_path / "gh"
+    gh.write_text(f'#!/bin/bash\nexec jq -r "${{@: -1}}" "{tmp_path}/runs.json"\n')
+    gh.chmod(0o755)
+    env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_REPOSITORY": "owner/repo"}
+    ran = subprocess.run(
+        ["bash", "-e", "-c", steps[guard]["run"]], env=env, capture_output=True, text=True, check=False
+    )
+    assert (ran.returncode == 0) is loads, ran.stderr
+    assert loads or "Not loading it" in ran.stderr
 
 
 @pytest.mark.parametrize(("name", "job"), [("neon-daily", "publish"), ("neon-freshness", "check")])

@@ -1737,10 +1737,11 @@ dormant, no platform table yet              <!-- count:dormant_assets -->1
 logical assets in warehouse/assets.yaml     <!-- count:assets -->37
 ```
 
-The staged eight are `observations.source_runs` and `observations.product_adoption_baseline`
+The staged nine are `observations.source_runs` and `observations.product_adoption_baseline`
 (both Phase 2), the Phase-3 `registry.axis_assessments` candidate, the Phase-1 identity
 outputs `registry.resolution_ledger`, `registry.product_aliases`, `registry.org_handles` and
-`registry.model_families`, and `registry.product_score_notes`: tracked assets whose tables do
+`registry.model_families`, `registry.product_score_notes`, and `registry.publish_loads`, the
+record of which commit each registry table was loaded from: tracked assets whose tables do
 not exist on the platform yet. The notes table is the one axis of the notebook payload the
 warehouse cannot serve, staged so `notebooks/ai-stack-map.py` can stop inlining 3.8 MB of
 JSON and read its prose from `currentai.registry` like everything else.
