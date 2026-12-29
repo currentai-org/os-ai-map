@@ -47,15 +47,55 @@ RECEIPT = A.ROOT / "warehouse" / "audits" / "platform_models.json"
 
 # latestRevision.code is fetched to extract references and to digest, but is NEVER written to
 # the receipt -- provenance is the platform `hash` plus a sha256 of the source.
-Q_MODELS = """query($where: JSON){ dataModels(where:$where){ edges{ node{
+# The platform returns 50 models unless asked for more, and 100 at most.
+PAGE_SIZE = 100
+Q_MODELS = """query($where: JSON, $first: Int, $after: String){
+  dataModels(where:$where, first:$first, after:$after){
+    totalCount pageInfo{ hasNextPage endCursor } edges{ node{
   id name dataset{ id name }
   latestRevision{ code language hash }
 } } } }"""
+Q_MODEL_IDS = """query($where: JSON, $first: Int, $after: String){
+  dataModels(where:$where, first:$first, after:$after){
+    totalCount pageInfo{ hasNextPage endCursor } edges{ node{ id } } } }"""
 
 
-def fetch_models(token: str) -> list[dict]:
-    data = graphql(Q_MODELS, {"where": {"org_id": {"eq": ORG_ID}}}, token)
-    return [e["node"] for e in data["dataModels"]["edges"]]
+def read_all_pages(document: str, token: str, query) -> tuple[dict[str, dict], int]:
+    """Every node by id, and the platform's own count as of the last page."""
+    nodes: dict[str, dict] = {}
+    after = None
+    while True:
+        page = query(
+            document,
+            {"where": {"org_id": {"eq": ORG_ID}}, "first": PAGE_SIZE, "after": after},
+            token,
+        )["dataModels"]
+        nodes.update((e["node"]["id"], e["node"]) for e in page["edges"])
+        if not page["pageInfo"]["hasNextPage"]:
+            return nodes, page["totalCount"]
+        after = page["pageInfo"]["endCursor"]
+
+
+def fetch_models(token: str, query=graphql) -> list[dict]:
+    """Every deployed model in the org, or a refusal; never a partial list.
+
+    A census that misses a model reports a table only that model reads as unread. Pages go by
+    position, so a deletion mid-read skips a live model while the deleted one is still held, and
+    the count agrees. A second read, of ids alone, is what exposes that.
+    """
+    models, total = read_all_pages(Q_MODELS, token, query)
+    if len(models) != total:
+        raise RuntimeError(
+            f"fetched {len(models)} deployed models but the platform counts {total}; "
+            "run the audit again"
+        )
+    recheck, _ = read_all_pages(Q_MODEL_IDS, token, query)
+    if models.keys() != recheck.keys():
+        raise RuntimeError(
+            f"two reads of the deployed models disagree on {len(models.keys() ^ recheck.keys())} "
+            "of them; run the audit again"
+        )
+    return list(models.values())
 
 
 def _producer_tables() -> set[str]:
