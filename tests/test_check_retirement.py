@@ -6,6 +6,7 @@ import pytest
 
 import build.check_retirement as cr
 from build.check_retirement import RetirementCheckError, _previous_payload, main
+from build.review_queue import load_rulings
 
 
 def _init_repo(root: Path) -> None:
@@ -110,6 +111,26 @@ def test_exits_zero_when_a_retired_slug_is_aliased(tmp_path, monkeypatch):
     _commit_payload(tmp_path, _payload(["a", "b"]))
     _write_new_payload(tmp_path, _payload(["a"], aliases={"b": "a"}))
     assert main() == 0
+
+
+def test_a_withdrawn_slug_passes_and_does_not_excuse_another(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cr, "ROOT", tmp_path)
+    monkeypatch.setattr(cr, "WITHDRAWN", {"b": "R-2026-01-01-a"})
+    _init_repo(tmp_path)
+    _commit_payload(tmp_path, _payload(["a", "b", "c"]))
+    _write_new_payload(tmp_path, _payload(["a", "c"]))
+    assert main() == 0
+    assert "b withdrawn with no redirect (R-2026-01-01-a)" in capsys.readouterr().out
+    _write_new_payload(tmp_path, _payload(["a"]))
+    assert main() == 1
+    assert "\n  c\n" in capsys.readouterr().err
+
+
+def test_every_withdrawn_slug_cites_a_ruling_and_is_off_the_map():
+    rulings = {r["id"] for r in load_rulings(cr.ROOT)}
+    for slug, ruling in cr.WITHDRAWN.items():
+        assert ruling in rulings, f"{slug} cites {ruling}, which is not in docs/rulings/log.yaml"
+        assert not (cr.ROOT / "sources" / "products" / f"{slug}.yaml").exists()
 
 
 def test_exits_zero_on_a_first_run_with_no_committed_payload(tmp_path, monkeypatch, capsys):

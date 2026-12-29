@@ -143,8 +143,10 @@ uv run pytest -q tests/test_verification_queue_consistency.py
 ```
 
 ### Record a retirement alias — the product was superseded
-A slug is retired only by being recorded as an **alias** on the product that replaced it, never
-deleted — `check_retirement` fails a slug that leaves the payload without a redirect. Add the
+A slug is retired by being recorded as an **alias** on the product that replaced it, never just
+deleted — `check_retirement` fails a slug that leaves the payload without a redirect. The one
+exception is a record the maintainer has ruled should not be on the map (identity.md, "A record
+withdrawn from the map"). Add the
 retired slug to the successor's `aliases`, and remove its own files. See
 [`../reference/identity.md`](../reference/identity.md). Validate:
 ```bash
