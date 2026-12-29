@@ -1066,6 +1066,26 @@ assets:
   status: active
   materialized: true
   verified_at: '2026-08-20'
+- id: registry.publish_loads
+  table: currentai.registry.publish_loads
+  kind: registry
+  authority: repo
+  population: gap_map
+  release_path: false
+  role: governed-data
+  consumer_checks:
+    repository: checked
+    platform_notebooks: checked
+    platform_models: checked
+    external: unknown
+  external_consumers: none_confirmed
+  grain: one row per registry table loaded by the last complete publish, naming the commit it was built from
+  producer: build/publish_registry.py
+  refresh: CI push on merge to main, after every other registry table has loaded
+  dataset_id: 6b735d7b-e38e-41e8-a951-d4d7f3fbf331
+  status: staged
+  materialized: false
+  verified_at: '2026-12-29'
 - id: registry.resolution_ledger
   table: currentai.registry.resolution_ledger
   kind: registry
