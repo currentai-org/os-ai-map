@@ -1,0 +1,100 @@
+# The one-file-per-product format
+
+How a product, an organization, a category and an override are written under `data/`. The aim is
+that adding or changing a product touches that product's file and no shared list, so two pull
+requests never collide on a roster.
+
+**`sources/` is still what the build reads.** Of what this page describes, only
+`data/artifact_types.yaml` exists today. Keep adding and editing products in `sources/`, through
+the workflows in [`../README.md`](../README.md).
+
+| File | Holds |
+|---|---|
+| `data/products/<first character>/<slug>.yaml` | One product: its owner, category, artifacts and description |
+| `data/organizations/<first character>/<slug>.yaml` | One organization, without a list of products |
+| `data/categories/<slug>.yaml` | One category's definition and scoring rules, without a list of products |
+| `data/overrides/<product>-<axis>.yaml` | One person's exception to a score |
+| `data/artifact_types.yaml` | The shared list of artifact types |
+
+The schemas in `docs/schemas/data/` define every field. `build/data_format.py` checks the rules
+that span fields and files, and the `validate` workflow runs it on every pull request. Working
+examples of every case below are in `tests/fixtures/data_format/data/`.
+
+```bash
+uv run python -m build.data_format
+uv run python -m build.data_format --root tests/fixtures/data_format
+```
+
+## A product
+
+```yaml
+name: relay-server
+display_name: Relay Server
+type: software
+category: serving
+display_order: 10
+organizations:
+- name: birch-lab
+  role: owner
+  end_date: '2026-03-01'
+- name: acme-ai
+  role: owner
+  start_date: '2026-03-01'
+artifacts:
+- type: repo
+  url: https://github.com/example-acme/relay-server
+- type: package
+  url: https://pypi.org/project/relay-server
+tags:
+- partner:serving
+```
+
+- **Organizations.** A role is `owner` or `steward`. There is one owner on any date, and exactly
+  one with no `end_date`. A role holds up to its `end_date` and not on it, so a new owner starts on
+  the day the previous one stops. Dates are optional until a product changes hands. Then the earlier
+  owner needs an `end_date` and the new one a `start_date`.
+- **Category.** One, or none. A product with no category can name a shared openness ladder in
+  `openness_rules`, because it has no category to take one from.
+- **Display order.** The product's place in its category, lowest first. Equal numbers are allowed
+  and sort by slug.
+- **Scores.** They stay out of this file. A product with no score file says `unscored: true`, so
+  that a lost score file is an error.
+- **Old slugs** stay in `aliases`. Combining products into one means listing all their artifacts
+  in the one that remains and adding the retired slugs there.
+
+## Artifacts
+
+An artifact is something published at its own address. Each has a `type` from
+`data/artifact_types.yaml` and a `url`. Where it comes from, such as GitHub or PyPI, is read from
+the URL and never written.
+
+- **A new type, or a new source for a type,** is one entry in `data/artifact_types.yaml`.
+- **Homepages** are the product's own page, not just the company's domain. A product with no other
+  artifact uses its homepage. A closed model's official page is a `model`.
+- **Shared artifacts** are listed by every product they belong to. Each can name the
+  `main_product`, and all that name one have to agree.
+- **Model families** list each published model, with a `release_date` where it is known.
+  `main_model` is the URL of the main current one, and it has to be in the product's own list.
+
+A product with no artifact is a warning, not an error. So is a link that names nothing that can be
+measured, such as a GitHub account instead of a repository.
+
+## Overrides
+
+An override records that a person decided a score should differ from what the rules give. It needs
+a `reason` and a `review_date`. A review date that has passed is a warning. Nothing applies
+overrides yet, so writing one changes no score.
+
+## Where the older fields go
+
+| Field in `sources/` | Place in `data/` |
+|---|---|
+| `github`, `pypi`, `npm`, `huggingface_model` and the other artifact fields | `artifacts`, by the `artifact_kind` in `data/artifact_types.yaml` |
+| `steward` | `organizations`, with the role `steward` |
+| An organization's `products` | `organizations` on each product, with the role `owner` |
+| A category's `products` | `category` and `display_order` on each product |
+| Every other field | The same field |
+
+The order of an organization's `products` list has no place. It carries no meaning, and only the
+Hugging Face export shows it. A list generated from these files is sorted by slug.
+`sources/taxonomy.yaml` still decides where a category sits.

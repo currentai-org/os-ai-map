@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/currentai-org/os-ai-map/docs/schemas/data/product.schema.json",
+  "title": "Product (one file per product)",
+  "type": "object",
+  "description": "data/products/<first character>/<slug>.yaml. Everything the map declares about a product, in one file: who owns it, where it sits and what it publishes, with no roster elsewhere. A field carried over unchanged from the older layout points at that layout's schema, which stays its one definition. Rules that span files are in build/data_format.py; the guide is docs/reference/data-format.md.",
+  "required": [
+    "name",
+    "display_name",
+    "type",
+    "organizations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "$ref": "../product.schema.json#/properties/name"
+    },
+    "display_name": {
+      "$ref": "../product.schema.json#/properties/display_name"
+    },
+    "type": {
+      "$ref": "../product.schema.json#/properties/type"
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "The one category the product sits in, by slug. One value, never a list. Leave it out for a product that fits no category: it is still a product, but it gets no overall score."
+    },
+    "display_order": {
+      "type": "integer",
+      "description": "Position within the category, lowest first. Two products may share a number, and ties sort by slug, so two pull requests that add to one category never conflict. A product with no number sorts last. Number in steps of ten to leave room."
+    },
+    "openness_rules": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Only for a product with no category: the shared openness ladder to score it on, by its file name in sources/rubrics/. A product with a category takes its ladder from there."
+    },
+    "unscored": {
+      "const": true,
+      "description": "The product is listed but has no scores yet. Written on purpose, so that a score file that went missing is an error and not a silent gap. Remove it when the product gets its scores."
+    },
+    "organizations": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Every organization link, past and present. Exactly one owner has no `end_date`: the current one. Use the `unknown` organization when the owner isn't known.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "The organization's slug."
+          },
+          "role": {
+            "enum": [
+              "owner",
+              "steward"
+            ],
+            "description": "`owner` built or ships the product. `steward` governs it, and is written only when that isn't the owner, such as a foundation a project was donated to."
+          },
+          "start_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The first day the role held. Leave it out if it isn't known. ISO 8601, quoted in YAML."
+          },
+          "end_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The day the role stopped, which is also the day a successor's role starts, so the role holds up to this day and not on it. Leave it out while the role holds. ISO 8601, quoted in YAML."
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Everything the product publishes at its own address, in one list. A product with no other artifact uses its homepage.",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "description": "An `artifact_type` from data/artifact_types.yaml, which is the only list of them."
+          },
+          "url": {
+            "$ref": "../product.schema.json#/definitions/url/properties/url"
+          },
+          "release_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "When the artifact was first released, mainly for models. ISO 8601, quoted in YAML."
+          },
+          "main_product": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Only on an artifact that several products list: the slug of the one it mainly belongs to. That product has to list the artifact too, and every product that names a main product has to name the same one."
+          },
+          "not_primary_channel": {
+            "$ref": "../product.schema.json#/definitions/url/properties/not_primary_channel"
+          }
+        }
+      }
+    },
+    "main_model": {
+      "allOf": [
+        {
+          "$ref": "../product.schema.json#/definitions/url/properties/url"
+        }
+      ],
+      "description": "Only on `type: model`: the family's main current model, as the URL of one of this product's own `model` artifacts."
+    },
+    "checklist": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "The capability checklist for this kind of product, by its file name in data/checklists/. No checklist exists yet, so no product can name one."
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]*:[a-z0-9][a-z0-9_-]*$"
+      },
+      "description": "Labels from another taxonomy, each with the namespace it comes from, such as `partner:tag`."
+    },
+    "aliases": {
+      "$ref": "../product.schema.json#/properties/aliases"
+    },
+    "description": {
+      "$ref": "../product.schema.json#/properties/description"
+    },
+    "comments": {
+      "$ref": "../product.schema.json#/properties/comments"
+    },
+    "version_in_identity": {
+      "$ref": "../product.schema.json#/properties/version_in_identity"
+    },
+    "languages": {
+      "$ref": "../product.schema.json#/properties/languages"
+    },
+    "lineage": {
+      "$ref": "../product.schema.json#/properties/lineage"
+    },
+    "end_of_life": {
+      "$ref": "../product.schema.json#/properties/end_of_life"
+    },
+    "artifact_exceptions": {
+      "$ref": "../product.schema.json#/properties/artifact_exceptions"
+    }
+  },
+  "dependencies": {
+    "display_order": [
+      "category"
+    ],
+    "openness_rules": {
+      "not": {
+        "required": [
+          "category"
+        ]
+      }
+    }
+  }
+}

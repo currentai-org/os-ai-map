@@ -53,6 +53,7 @@ RUN, SKIP, CI_ONLY = "LOCAL_RUN", "LOCAL_SKIP", "CI_ONLY"
 PLAN: dict[str, tuple[str, str]] = {
     "Install dependencies": (SKIP, "the local environment is already synced; `uv run` resolves it per call"),
     "Validate sources (schema + cross-file invariants)": (RUN, ""),
+    "Validate data/ (one file per product)": (RUN, ""),
     "Run tests": (RUN, ""),
     "Verification gates (invariant, digests, producible-pairs)": (RUN, ""),
     "Persistent disagreement queue": (RUN, ""),

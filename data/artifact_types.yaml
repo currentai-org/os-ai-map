@@ -1,0 +1,75 @@
+# Every type of artifact the map knows, and where each can come from. The one list: product files
+# (docs/reference/data-format.md) may only use a type named here.
+#
+# To add a type, or a new place an existing type comes from, add an entry. Nothing else in the
+# format changes. An existing `artifact_type` or `artifact_source` never changes its meaning.
+#
+# url_format        The canonical URL, with {placeholders} for the parts that vary. Everything
+#                   before the first placeholder is what identifies the source. A source with no
+#                   url_format is any web page.
+# other_url_formats Other URLs the same source uses.
+# artifact_kind     What the older layout calls these artifacts: the field in sources/products/ or
+#                   sources/registry/, and `artifact_kind` in the registry tables. A type or
+#                   source that the older layout never had leaves it out.
+version: 1
+types:
+- artifact_type: repo
+  name: Repository
+  description: A source code repository.
+  sources:
+  - artifact_source: github
+    url_format: https://github.com/{owner}/{name}
+    artifact_kind: github
+- artifact_type: model
+  name: Model
+  description: One published model. A closed model with no download page uses its maker's official page for that model.
+  sources:
+  - artifact_source: hugging_face
+    url_format: https://huggingface.co/{owner}/{name}
+    artifact_kind: huggingface_model
+  - artifact_source: web
+- artifact_type: dataset
+  name: Dataset
+  description: One published dataset.
+  sources:
+  - artifact_source: hugging_face
+    url_format: https://huggingface.co/datasets/{owner}/{name}
+    artifact_kind: huggingface_dataset
+- artifact_type: paper
+  name: Paper
+  description: A research paper.
+  sources:
+  - artifact_source: arxiv
+    url_format: https://arxiv.org/abs/{id}
+    artifact_kind: arxiv
+- artifact_type: package
+  name: Package
+  description: Something installed from a package registry, including container images.
+  sources:
+  - artifact_source: pypi
+    url_format: https://pypi.org/project/{name}
+    artifact_kind: pypi
+  - artifact_source: npm
+    url_format: https://www.npmjs.com/package/{name}
+    artifact_kind: npm
+  - artifact_source: crates
+    url_format: https://crates.io/crates/{name}
+    artifact_kind: crates
+  - artifact_source: homebrew
+    url_format: https://formulae.brew.sh/formula/{name}
+    artifact_kind: homebrew
+  - artifact_source: docker_hub
+    url_format: https://hub.docker.com/r/{owner}/{name}
+    other_url_formats:
+    - https://hub.docker.com/_/{name}
+    artifact_kind: docker
+  - artifact_source: go
+    url_format: https://pkg.go.dev/{module}
+    artifact_kind: go
+- artifact_type: homepage
+  name: Homepage
+  description: >-
+    The product's own page, not just its organization's domain. It identifies a product and is not measured.
+  sources:
+  - artifact_source: web
+    artifact_kind: homepage
