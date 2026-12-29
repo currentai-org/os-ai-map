@@ -41,7 +41,8 @@ sources/rubrics/       Shared scoring ladders. A category inherits one with
                        a fact about AGPL, not about one category.
 data/                  The one-file-per-product format, checked by build/data_format.py. Only the shared
                        list of artifact types (data/artifact_types.yaml) is here so far, and the build
-                       still reads sources/. See docs/reference/data-format.md.
+                       still reads sources/. build/convert_layout.py converts between the two and
+                       stops when anything has no place. See docs/reference/data-format.md.
 warehouse/assets.yaml  The GOVERNED asset inventory: governed outputs (Gap Map publications),
                        repo-owned computation and data, and temporary repo-owned compatibility
                        shims only — NOT one entry per platform table (ADR-003).
