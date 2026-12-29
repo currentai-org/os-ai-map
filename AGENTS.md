@@ -121,6 +121,11 @@ Gates              check_*, one module per question. Four families:
                                 upstream's latest sweep; the history-capture workflow,
                                 not in preflight or CI)
                      payload    check_payload, check_retirement, check_parity
+                                check_outputs (builds the website file, the website
+                                database tables, the Hugging Face tables and the tables sent
+                                to Artio from two refs, and names every field that differs;
+                                run by hand before merging a change to the source layout or
+                                the build that should move nothing, not in CI)
                      coverage   check_routing, check_artifacts
                      prose      check_prose_diff (a prose pass moved only prose; run locally,
                                 not in CI), product_prose (no Verified line in comments)
