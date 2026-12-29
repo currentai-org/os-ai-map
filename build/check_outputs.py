@@ -175,6 +175,13 @@ def build_checkout() -> dict:
     from build.serialize import build_payload
     from build.validate import load_sources
 
+    if (ROOT / "data" / "products").is_dir():
+        from build import convert_layout  # here, because a ref from before it has no such module
+
+        differing, _, _ = convert_layout.generate(ROOT, write=False)
+        if differing:
+            raise CannotBuild(f"{len(differing)} file(s) in sources/ are out of date with data/. "
+                              f"Run `uv run python -m build.convert_layout generate` first.")
     sources = load_sources(ROOT)
     frozen = json.loads((ROOT / "sources" / "snapshots" / "long_tail.json").read_text())
     payload = build_payload(sources, frozen, generated=PINNED_DATE,
@@ -230,6 +237,13 @@ def build_ref(ref: str) -> dict:
             module = tree / "build" / Path(__file__).name
             if not module.exists():
                 shutil.copy(__file__, module)
+            if (tree / "data" / "products").is_dir():
+                # The commit may not carry its generated files yet (build/convert_layout.py).
+                done = subprocess.run([sys.executable, "-m", "build.convert_layout", "generate"],
+                                      cwd=tree, capture_output=True, text=True)
+                if done.returncode:
+                    raise CannotBuild(f"could not generate sources/ at {ref}:\n"
+                                      f"{done.stdout or done.stderr}")
             done = subprocess.run([sys.executable, "-m", "build.check_outputs", "--save", str(saved)],
                                   cwd=tree, capture_output=True, text=True)
             if done.returncode:

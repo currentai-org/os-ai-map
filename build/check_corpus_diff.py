@@ -47,8 +47,11 @@ from pathlib import Path
 
 import yaml
 
+from build import convert_layout
+
 ROOT = Path(__file__).resolve().parents[1]
-_PRODUCT_PATH = re.compile(r"^sources/(?:scores|products)/([a-z0-9][a-z0-9-]*)\.yaml$")
+_PRODUCT_PATH = re.compile(
+    r"^(?:sources/(?:scores|products)|data/products/[a-z0-9])/([a-z0-9][a-z0-9-]*)\.yaml$")
 
 
 @dataclass
@@ -242,6 +245,8 @@ def _worktree_at(root: Path, ref: str):
     subprocess.run(["git", "worktree", "add", "--detach", str(tmp), ref], cwd=root, check=True,
                    capture_output=True)
     try:
+        # The commit may not carry its generated files yet (build/convert_layout.py).
+        convert_layout.generate(tmp)
         yield tmp
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", str(tmp)], cwd=root, check=True,
@@ -264,9 +269,9 @@ def renamed_categories(root: Path, base_ref: str) -> set[str]:
         if not parts[0].startswith("R") or len(parts) != 3:
             continue
         old_path, new_path = parts[1], parts[2]
-        if old_path.startswith("sources/categories/") and new_path.startswith("sources/categories/"):
-            slugs.add(Path(old_path).stem)
-            slugs.add(Path(new_path).stem)
+        for folder in ("sources/categories/", "data/categories/"):
+            if old_path.startswith(folder) and new_path.startswith(folder):
+                slugs |= {Path(old_path).stem, Path(new_path).stem}
     return slugs
 
 

@@ -64,6 +64,10 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked
+      # Once data/products/ exists, the products, organizations and categories in sources/ are
+      # generated from it, and what is committed can be a merge behind. Does nothing until then.
+      - name: Generate sources/ from data/
+        run: uv run python -m build.convert_layout generate
       - name: Build the three trace CSVs from the working tree
         run: uv run python -m build.axis_scoring_trace --out build/evaluation
       - name: Validate the plan offline
@@ -98,6 +102,10 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked
+      # Once data/products/ exists, the products, organizations and categories in sources/ are
+      # generated from it, and what is committed can be a merge behind. Does nothing until then.
+      - name: Generate sources/ from data/
+        run: uv run python -m build.convert_layout generate
       - name: Rebuild the CSVs in this job
         # Rebuilt rather than carried across jobs: the id is derived from the tree, so a
         # rebuild proves the publish and the reported agreement describe the same evaluation.

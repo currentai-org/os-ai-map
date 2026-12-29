@@ -34,6 +34,9 @@ on:
   pull_request:
     paths:
       - "sources/**"
+      - "data/**"
+      - "build/convert_layout.py"
+      - "build/data_format.py"
       # Every module the three serializers reach, transitively — not just the serializers
       # themselves. A change to build/serialize.py alters the derived scores in
       # product_scores, and a change to build/freshness_payload.py alters its freshness
@@ -69,6 +72,9 @@ on:
     branches: [main]
     paths:
       - "sources/**"
+      - "data/**"
+      - "build/convert_layout.py"
+      - "build/data_format.py"
       # Every module the three serializers reach, transitively — not just the serializers
       # themselves. A change to build/serialize.py alters the derived scores in
       # product_scores, and a change to build/freshness_payload.py alters its freshness
@@ -130,6 +136,10 @@ jobs:
           enable-cache: true
       - name: Install dependencies
         run: uv sync --locked
+      # Once data/products/ exists, the products, organizations and categories in sources/ are
+      # generated from it, and what is committed can be a merge behind. Does nothing until then.
+      - name: Generate sources/ from data/
+        run: uv run python -m build.convert_layout generate
       - name: Check registry consistency
         run: uv run python -m build.serialize_registry --check
       # A formula rule that can never match — one testing an undeclared dimension
@@ -179,6 +189,10 @@ jobs:
           enable-cache: true
       - name: Install dependencies
         run: uv sync --locked
+      # Once data/products/ exists, the products, organizations and categories in sources/ are
+      # generated from it, and what is committed can be a merge behind. Does nothing until then.
+      - name: Generate sources/ from data/
+        run: uv run python -m build.convert_layout generate
       - name: Serialize registry
         run: uv run python -m build.serialize_registry
       - name: Serialize rubric and evidence
