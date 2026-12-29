@@ -34,8 +34,12 @@ chat.deepseek.com and poe.com.
 | 2 | `deepseek-chat` and `poe`: automated reading failed | Accepted |
 | 2 | `predibase` and `sarvam-2t` have no page of their own | Kept as exceptions, with no artifact |
 
-The maintainer accepted the other 142 rows as one batch on the same day, not one by one, and asked for the
-72 that had been read only as older or undated copies to be checked again. An agent did that on 2026-12-29:
+Of the 55 pages accepted in that table, 22 were read only as copies from before 2026-12-29, and those were
+not part of the spot check below. `page_read` gives the date of each copy.
+
+The maintainer accepted the other 142 rows as one batch on the same day, not one by one, and asked for a
+spot check of the remainder. The 72 that had been read only as older or undated copies were chosen for it, and an
+agent tried to read each again on 2026-12-29:
 
 | Rows | Result |
 |---|---|
