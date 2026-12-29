@@ -43,8 +43,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PAYLOAD = "build/notebook_data.json"
 
 # Slugs a maintainer ruled off the map with no successor, and the ruling that says so
-# (docs/reference/identity.md, "A record withdrawn from the map").
-WITHDRAWN = {
+# (docs/reference/identity.md, "A record taken off the map").
+REMOVED_BY_RULING = {
     "anthropic-internal-coding-evals": "R-2026-12-29-a",
     "openai-internal-evals": "R-2026-12-29-a",
 }
@@ -186,18 +186,18 @@ def main() -> int:
     new_slugs = {r["slug"] for r in new_rows}
     previous_slugs = {r["slug"] for r in previous_slugged}
     gone = previous_slugs - new_slugs
-    withdrawn = sorted(s for s in gone if s in WITHDRAWN and s not in product_aliases)
-    unrouted = sorted(s for s in gone if s not in product_aliases and s not in WITHDRAWN)
+    removed = sorted(s for s in gone if s in REMOVED_BY_RULING and s not in product_aliases)
+    unrouted = sorted(s for s in gone if s not in product_aliases and s not in REMOVED_BY_RULING)
     if unrouted:
         print("check_retirement: these slugs left the payload with no alias, so their pages "
               "would 404:\n  " + "\n  ".join(unrouted), file=sys.stderr)
         print("Record each as an alias on the product that replaced it. If a maintainer ruled it "
-              "off the map with no successor, list it in WITHDRAWN with the ruling's id.",
+              "off the map with no successor, list it in REMOVED_BY_RULING with the ruling's id.",
               file=sys.stderr)
         return 1
-    print(f"check_retirement: {len(gone) - len(withdrawn)} retired, all routed")
-    for slug in withdrawn:
-        print(f"check_retirement: {slug} withdrawn with no redirect ({WITHDRAWN[slug]})")
+    print(f"check_retirement: {len(gone) - len(removed)} retired, all routed")
+    for slug in removed:
+        print(f"check_retirement: {slug} removed with no redirect ({REMOVED_BY_RULING[slug]})")
     return 0
 
 

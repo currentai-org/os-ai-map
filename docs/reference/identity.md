@@ -101,15 +101,15 @@ like any other product, and whether it sits in the head or the tail follows
 with no exception for being a host. Most hosts are closed managed services, so the best-in-class
 test there usually decides it.
 
-### A record withdrawn from the map
+### A record taken off the map
 
 A record leaves without an alias only when it should not have been a product and nothing replaced
-it. A maintainer decides that, the decision goes in `docs/rulings/log.yaml`, and the slug is listed
-in `WITHDRAWN` in `build/check_retirement.py` with the ruling's id. Its old page has nowhere to
-redirect. The first two are `openai-internal-evals` and `anthropic-internal-coding-evals`, private
-test sets that are published nowhere and so can have no artifact (R-2026-12-29-a). A product whose
-service has stopped is not this case: it keeps its record, as described under "A product that has
-ended".
+it. A maintainer decides that. The decision goes in `docs/rulings/log.yaml`, the slug goes in
+`REMOVED_BY_RULING` in `build/check_retirement.py` with the ruling's id, and each deleted file gets a
+`removals` entry in `warehouse/audits/externalization.json`. Its page has nowhere to redirect.
+The first two are `openai-internal-evals` and `anthropic-internal-coding-evals`, private test sets
+that are published nowhere and so can have no artifact (R-2026-12-29-a). A product whose service has
+stopped is not this case: it keeps its record, as "A product that has ended" describes.
 
 ## A product that is ending
 

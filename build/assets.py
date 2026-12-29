@@ -361,8 +361,9 @@ RETIREMENT_REQUIRED_FIELDS = ("table", "disposition", "platform_state", "date", 
 # `retirement_note`). All are accepted: an older receipt simply has no such list, and every
 # derived field fails closed when absent, so it still validates. 5 adds `renames`, for a path that
 # moved rather than left - see the completeness check for why a retirement could not say it.
-EXTERNALIZATION_SCHEMA_VERSION = 5
-EXTERNALIZATION_SCHEMA_VERSIONS = {2, 3, 4, 5}
+# 6 adds `removals`, for a product a maintainer ruled off the map with no successor.
+EXTERNALIZATION_SCHEMA_VERSION = 6
+EXTERNALIZATION_SCHEMA_VERSIONS = {2, 3, 4, 5, 6}
 PLATFORM_MODELS = ROOT / "warehouse" / "audits" / "platform_models.json"
 # The externalized artifacts live under these path prefixes; every file that existed under them
 # at the base commit and is now gone must be archived in the receipt (completeness check).
@@ -376,6 +377,23 @@ def renames() -> list[dict]:
     block treats absence as "no renames" rather than as a malformed document.
     """
     return externalization_receipt().get("renames") or []
+
+
+def removals() -> list[dict]:
+    """Product files deleted by a maintainer's ruling with no successor, from the receipt's `removals`."""
+    return externalization_receipt().get("removals") or []
+
+
+def removal_problems(entry: dict) -> list[str]:
+    """Why a `removals` entry does not account for its deleted path; empty when it does."""
+    path = entry.get("path") or "(no path)"
+    problems = [f"{path}: removal entry needs a {field}"
+                for field in ("path", "date", "reason", "ruling") if not entry.get(field)]
+    if not path.startswith(("sources/products/", "sources/scores/")):
+        problems.append(f"{path}: a removal entry covers a product or score file only")
+    if (ROOT / path).exists():
+        problems.append(f"{path}: recorded as removed but still in the tree")
+    return problems
 
 
 def externalization_receipt() -> dict:
@@ -1075,6 +1093,12 @@ def externalization_receipt_violations() -> list[str]:
             problems.append(f"{frm}: rename entry needs a date and a reason")
             continue
         archived_all.add(frm)
+    # A REMOVAL is the fourth: a product a maintainer ruled off the map, with nothing replacing it.
+    for r in removals():
+        bad = removal_problems(r)
+        problems += bad
+        if not bad:
+            archived_all.add(r["path"])
     for p in sorted(deleted - archived_all):
         problems.append(f"{p}: deleted since the base commit but not archived in any receipt entry")
 

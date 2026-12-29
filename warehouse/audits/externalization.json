@@ -1,5 +1,5 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "note": "Append-only externalization receipt for ADR-003 steps 5-6. Each entry is a table removed from this repo's inventory/publisher and LEFT LIVE on the OSO platform under platform ownership (no OSO deletion). disposition 'frozen-without-producer' = the deployed table is retained and frozen at its last publish with no repository producer; this satisfies the no-orphan rule but is NOT an ownership transfer to a named destination repo. The receipt is MECHANICALLY REPRODUCIBLE from externalization_base_commit: build.assets.externalization_receipt_violations() re-derives id, population_was, platform facts, archived_source_sha256 (base git blobs), and the repo/external consumer lists from the base inventory + platform_models.json, and checks membership == the assets removed from the base inventory, per-file archival of every deleted source/data/model file, and append-only immutability. Honest verification: recorded_at is when the entry was written; last_platform_verified_at is the asset's actual prior verification date (no live OSO read occurred when the receipt was recorded); evidence_basis names what is reproduced vs captured. Do not edit or remove entries; append only.",
   "reclaim_note": "A table can legitimately come back. When an in-scope governed asset starts reading an externalized table, the transition is recorded as a 'reclaims' event -- disposition history in-scope -> externalized -> reclaimed-as-dependency -- and the original 'assets' entry stays byte-identical, because it is history. 'reclaimed-as-dependency' means the table is STILL platform-owned and still not deployed from this repo; it is once again inside the repo's governed dependency graph, represented by a warehouse/dependencies.yaml contract with a mirror block (provenance, not ownership). Each record carries table, prior_disposition, prior_date, new_disposition, date, reason and governed_reader (the in-repo file that now reads it). build.assets.reclaim_violations() checks the prior entry exists with the stated disposition and date, that governed_reader exists and genuinely reads the table (same scanner the rest of the graph uses), and that the contract with a mirror block exists; a contract for an externalized table with no reclaim record is a hard error too. Only 'frozen-without-producer' is reclaimable: a 'transferred' table is owned by its named destination repo, so a contract's owner: oso would be false, and that case needs a ruling. A reclaim re-admits ONLY the files its own contract claims (the mirror model and any schema beside it, both content-bound by the mirror hashes); every other archived path stays under the deleted-from-the-worktree rule, and only the contract's own mirror path may derive the reclaimed table. 'count' and 'assets' are the HISTORICAL removed set and never shrink; 'still_external_count' = count - reclaimed_count is the population currently outside the graph, stated here rather than inferred.",
   "externalization_base_commit": "caebc97ef1c6cbb541d4a98a64f2b6ad30af810e",
@@ -942,7 +942,46 @@
       "to": "sources/scores/azure-ai-foundry-models.yaml",
       "date": "2026-10-08",
       "reason": "The score file follows its product's retirement onto azure-ai-foundry-models (R-2026-10-08-zc). The successor keeps its own scores; nothing from the retired file was merged into them."
+    },
+    {
+      "from": "sources/organizations/openai-internal.yaml",
+      "to": "sources/organizations/openai.yaml",
+      "date": "2026-12-29",
+      "reason": "A placeholder organization marked as a merge candidate of openai. Its only product was taken off the map (R-2026-12-29-a), so openai carries `openai-internal` in `aliases` for redirects."
+    },
+    {
+      "from": "sources/organizations/anthropic-internal.yaml",
+      "to": "sources/organizations/anthropic.yaml",
+      "date": "2026-12-29",
+      "reason": "A placeholder organization marked as a merge candidate of anthropic. Its only product was taken off the map (R-2026-12-29-a), so anthropic carries `anthropic-internal` in `aliases` for redirects."
     }
   ],
-  "rename_note": "A rename is not an externalization and not a retirement: the file did not leave the repository and its content was not archived, it moved. Recorded here because the receipt's completeness check watches every path under sources/ and would otherwise read a move as an unaccounted deletion - and because the alternative, filing a renamed file as a retired warehouse table, would have put a false statement in an audit document to make a gate pass."
+  "rename_note": "A rename is not an externalization and not a retirement: the file did not leave the repository and its content was not archived, it moved. Recorded here because the receipt's completeness check watches every path under sources/ and would otherwise read a move as an unaccounted deletion - and because the alternative, filing a renamed file as a retired warehouse table, would have put a false statement in an audit document to make a gate pass.",
+  "removals": [
+    {
+      "path": "sources/products/openai-internal-evals.yaml",
+      "date": "2026-12-29",
+      "reason": "A private test set that is published nowhere, so it can have no artifact. Nothing replaced it. Its last state is in git history.",
+      "ruling": "R-2026-12-29-a"
+    },
+    {
+      "path": "sources/scores/openai-internal-evals.yaml",
+      "date": "2026-12-29",
+      "reason": "A private test set that is published nowhere, so it can have no artifact. Nothing replaced it. Its last state is in git history.",
+      "ruling": "R-2026-12-29-a"
+    },
+    {
+      "path": "sources/products/anthropic-internal-coding-evals.yaml",
+      "date": "2026-12-29",
+      "reason": "A private test set that is published nowhere, so it can have no artifact. Nothing replaced it. Its last state is in git history.",
+      "ruling": "R-2026-12-29-a"
+    },
+    {
+      "path": "sources/scores/anthropic-internal-coding-evals.yaml",
+      "date": "2026-12-29",
+      "reason": "A private test set that is published nowhere, so it can have no artifact. Nothing replaced it. Its last state is in git history.",
+      "ruling": "R-2026-12-29-a"
+    }
+  ],
+  "removal_note": "A removal is a product or score file deleted because a maintainer ruled the product off the map with no successor. It is not a rename, because nothing carries it on, and not a retirement, because retirements name warehouse tables."
 }
