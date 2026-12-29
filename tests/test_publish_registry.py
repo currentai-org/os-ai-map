@@ -188,7 +188,7 @@ def test_publish_refuses_when_an_empty_table_already_holds_rows(
                 "staticModels": {
                     "edges": [
                         {"node": {"id": f"id-{t}", "name": t, "materializations": {"totalCount": 5}}}
-                        for t in pr.TABLES
+                        for t in (*pr.TABLES, pr.LOADS_TABLE)
                     ]
                 }
             }
@@ -273,7 +273,7 @@ def test_a_failed_delete_does_not_fail_the_publish(
                                 "materializations": {"totalCount": None if t == "tail_products" else 5},
                             }
                         }
-                        for t in pr.TABLES
+                        for t in (*pr.TABLES, pr.LOADS_TABLE)
                     ]
                 }
             }
@@ -299,9 +299,9 @@ def test_a_failed_delete_does_not_fail_the_publish(
 
     assert pr.main() == 0
     assert "tail_products.csv" not in uploaded
-    assert len(uploaded) == len(pr.TABLES) - 1
-    # one run request per populated model, tail_products (empty) skipped from both
-    assert len(ran) == len(pr.TABLES) - 1
+    # every table but the empty one, plus the load record
+    assert len(uploaded) == len(pr.TABLES)
+    assert len(ran) == len(pr.TABLES)
     assert "id-tail_products" not in ran
     assert "WARNING could not delete empty tail_products" in capsys.readouterr().err
 
@@ -309,8 +309,8 @@ def test_a_failed_delete_does_not_fail_the_publish(
 # --- run-group identity binding + serial execution -----------------------------------------
 
 def _populated_tables() -> list[str]:
-    """Every table except the empty one the guard skips, in publish order."""
-    return [t for t in pr.TABLES if t != "tail_products"]
+    """Every table except the empty one the guard skips, in publish order, the load record last."""
+    return [t for t in pr.TABLES if t != "tail_products"] + [pr.LOADS_TABLE]
 
 
 def _fake_platform(group_status: dict[str, list[str]], group_errors: dict[str, list[str]] | None = None):
@@ -333,7 +333,7 @@ def _fake_platform(group_status: dict[str, list[str]], group_errors: dict[str, l
             return {"staticModels": {"edges": [
                 {"node": {"id": f"id-{t}", "name": t,
                           "materializations": {"totalCount": None if t == "tail_products" else 5}}}
-                for t in pr.TABLES]}}
+                for t in (*pr.TABLES, pr.LOADS_TABLE)]}}
         if query is pr.M_URL:
             return {"createStaticModelUploadUrl": {"uploadId": f"upload-{variables['staticModelId']}",
                                                    "url": "https://upload.example/put"}}
@@ -542,3 +542,43 @@ def test_load_upload_requests_again_when_no_retry_is_given(monkeypatch):
         errors=lambda gid: [OPA_504], label="products",
     )
     assert (group_id, status) == ("grp-2", pr.GROUP_SUCCESS)
+
+
+# --- the load record ------------------------------------------------------------------------
+
+
+def _loads(tmp_path: Path) -> list[dict]:
+    with (tmp_path / f"{pr.LOADS_TABLE}.csv").open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def test_a_complete_publish_records_the_commit_of_every_table_it_loaded(tmp_path, monkeypatch):
+    sha = "0123456789abcdef0123456789abcdef01234567"
+    monkeypatch.setattr(pr, "source_commit", lambda: (sha, "2026-12-29T15:00:00+00:00"))
+    monkeypatch.setenv("GITHUB_RUN_ID", "42")
+    fake = _fake_platform({})
+    assert _run_publish(tmp_path, monkeypatch, fake) == 0
+    rows = _loads(tmp_path)
+    assert [r["table_name"] for r in rows] == _populated_tables()[:-1]  # not itself, not the empty one
+    assert {r["repo_commit"] for r in rows} == {sha}
+    assert {r["workflow_run_id"] for r in rows} == {"42"}
+    assert {r["row_count"] for r in rows} == {"1"}
+    assert len({r["published_at"] for r in rows}) == 1
+    assert [g for op, g in fake.calls if op == "run"][-1] == f"grp-id-{pr.LOADS_TABLE}"
+
+
+def test_a_publish_that_stops_part_way_records_nothing(tmp_path, monkeypatch):
+    """The table keeps describing the last complete publish rather than naming loads that failed."""
+    last = f"grp-id-{_populated_tables()[-2]}"
+    fake = _fake_platform({last: ["FAILED"]})
+    assert _run_publish(tmp_path, monkeypatch, fake) == 1
+    assert not (tmp_path / f"{pr.LOADS_TABLE}.csv").exists()
+    assert f"grp-id-{pr.LOADS_TABLE}" not in [g for _op, g in fake.calls]
+
+
+def test_an_edited_checkout_names_no_commit(monkeypatch):
+    monkeypatch.setattr(pr, "worktree_is_clean_for_identity", lambda: False)
+    assert pr.source_commit() == ("", "")
+    monkeypatch.setattr(pr, "worktree_is_clean_for_identity", lambda: True)
+    sha, committed_at = pr.source_commit()
+    assert len(sha) == 40 and committed_at.endswith("+00:00")

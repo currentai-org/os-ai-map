@@ -19,6 +19,11 @@ sweep has already made, one row per artifact and relation) and `currentai.regist
 (retired slug → live slug, published products only). Both are identity bookkeeping, not
 measurements — see `build/serialize_registry.py`.
 
+`currentai.registry.publish_loads` says which commit those tables came from: one row per table of
+the last complete publish, with `repo_commit`, `committed_at`, `published_at`, `row_count` and
+`workflow_run_id`. It loads last. While a publish runs, or after one stops part-way, it still
+describes the previous complete one, so a table can be newer than its row until the next success.
+
 ## The one table — `currentai.registry.product_scores`
 
 One row per product per category, all three axes with their own confidence and

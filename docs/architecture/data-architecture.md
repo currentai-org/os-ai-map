@@ -1731,10 +1731,10 @@ Three numbers that must not be conflated:
 
 ```text
 deployed tables in the in-scope datasets    <!-- count:deployed_tables -->27
-staged, not deployed                         <!-- count:staged_assets -->8
+staged, not deployed                         <!-- count:staged_assets -->9
 dormant, no platform table yet              <!-- count:dormant_assets -->1
                                             ------
-logical assets in warehouse/assets.yaml     <!-- count:assets -->36
+logical assets in warehouse/assets.yaml     <!-- count:assets -->37
 ```
 
 The staged eight are `observations.source_runs` and `observations.product_adoption_baseline`

@@ -14,6 +14,9 @@ publish together, and the last is what lets a reader query adoption and capabili
 those axes are recomputed nowhere, so before this the warehouse held their sources and not
 their values.
 
+After every table has loaded, one more goes out: `publish_loads`, which says which commit each
+table came from and when. It is last so that a row in it means the tables it names have loaded.
+
 Idempotent. Static models are created on first run and reused after, so this can
 run on every push to sources/.
 
@@ -33,11 +36,14 @@ import argparse
 import csv
 import json
 import os
+import subprocess
 import sys
 import urllib.error
 import urllib.request
+from datetime import UTC, datetime
 from pathlib import Path
 
+from build.declaration_version import ROOT, resolve_git_sha, worktree_is_clean_for_identity
 from build.serialize_registry import OUT_DIR
 from build.serialize_registry import TABLES as REGISTRY_TABLES
 from build.serialize_routing import TABLES as ROUTING_TABLES
@@ -52,6 +58,13 @@ from build.serialize_scores import TABLES as SCORES_TABLES
 # is reproducible.
 TABLES: tuple[str, ...] = (
     tuple(REGISTRY_TABLES) + tuple(RUBRIC_TABLES) + tuple(ROUTING_TABLES) + tuple(SCORES_TABLES)
+)
+
+# Written by this publisher rather than a serializer, because only the publish knows what loaded.
+# One row per table of the last complete publish, replaced whole each time.
+LOADS_TABLE = "publish_loads"
+LOADS_COLUMNS = (
+    "table_name", "repo_commit", "committed_at", "published_at", "row_count", "workflow_run_id",
 )
 
 API = "https://api.oso.xyz/v1/graphql"
@@ -281,6 +294,33 @@ def resolve_static_models(
     return existing
 
 
+def source_commit() -> tuple[str, str]:
+    """(full SHA, commit time in UTC) of the checkout the tables were serialized from.
+
+    Both blank when the working tree differs from its commit: a publish from a terminal can carry
+    edits no commit holds, and naming one would be wrong.
+    """
+    if not worktree_is_clean_for_identity():
+        return "", ""
+    committed = subprocess.run(
+        ["git", "-C", str(ROOT), "show", "-s", "--format=%cI", "HEAD"],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip()
+    return resolve_git_sha(), datetime.fromisoformat(committed).astimezone(UTC).isoformat()
+
+
+def write_loads(path: Path, counts: dict[str, int]) -> None:
+    """One row per loaded table: the commit it came from, and when the publish finished."""
+    commit, committed_at = source_commit()
+    published_at = datetime.now(UTC).isoformat(timespec="seconds")
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(LOADS_COLUMNS)
+        for table, rows in counts.items():
+            writer.writerow((table, commit, committed_at, published_at, rows, run_id))
+
+
 def upload(path: Path, url: str) -> None:
     """Bare PUT. Extra headers are not in the signature and cause a mismatch."""
     request = urllib.request.Request(
@@ -326,11 +366,14 @@ def main() -> int:
         print(f"would create dataset {dataset_name}")
         for table in populated:
             print(f"  would create {table} and upload {table}.csv ({counts[table]:,} rows)")
+        print(f"  would create {LOADS_TABLE} and upload {LOADS_TABLE}.csv ({len(populated)} rows)")
         return 0
 
     # `create=False` on a dry-run records a missing model as a would-create rather than
     # creating it before the early return below.
-    models = resolve_static_models(dataset_id, org_id, token, populated, create=not args.dry_run)
+    models = resolve_static_models(
+        dataset_id, org_id, token, (*populated, LOADS_TABLE), create=not args.dry_run
+    )
     print(f"dataset {dataset_name} = {dataset_id}")
 
     # An empty table is a real state, not an error: a category whose tail registry has been
@@ -387,16 +430,21 @@ def main() -> int:
                 print(f"  would create {table} and upload {table}.csv ({counts[table]:,} rows)")
             else:
                 print(f"  would upload {table}.csv ({counts[table]:,} rows) -> {model_id}")
+        print(f"  would upload {LOADS_TABLE}.csv ({len(populated)} rows) once they have loaded")
         return 0
 
     upload_ids: dict[str, str] = {}
-    for table in populated:
+
+    def send(table: str, rows: int) -> None:
         path = args.dir / f"{table}.csv"
         model_id = models[table][0]
         slot = graphql(M_URL, {"staticModelId": model_id}, token)["createStaticModelUploadUrl"]
         upload(path, slot["url"])
         upload_ids[table] = slot["uploadId"]
-        print(f"  uploaded {table}.csv ({path.stat().st_size:,} bytes, {counts[table]:,} rows)")
+        print(f"  uploaded {table}.csv ({path.stat().st_size:,} bytes, {rows:,} rows)")
+
+    for table in populated:
+        send(table, counts[table])
 
     # The run request is per static model: CreateStaticModelRunRequestInput takes
     # (datasetId, staticModelId, uploadId), not a selectedModels list. Materialize ONE model at a time,
@@ -408,7 +456,7 @@ def main() -> int:
     # model's "latest run") is what certifies the table actually materialized. Fail fast: the
     # first unsuccessful model stops the publish rather than queuing more runs behind a failure,
     # once `load_upload` has re-requested a load the platform failed for its own transient reasons.
-    for table in populated:
+    def materialize(table: str) -> bool:
         run_input = {"datasetId": dataset_id, "staticModelId": models[table][0], "uploadId": upload_ids[table]}
         group_id, status = load_upload(
             request=lambda: graphql(M_RUN, {"input": run_input}, token)["createStaticModelRunRequest"]["runGroup"],
@@ -419,8 +467,17 @@ def main() -> int:
         print(f"  {table}: run group {group_id} finished {status}")
         if status != GROUP_SUCCESS:
             print(f"materialization did not succeed: {table} run group {group_id} is {status}", file=sys.stderr)
+        return status == GROUP_SUCCESS
+
+    for table in populated:
+        if not materialize(table):
             return 1
-    print(f"materialized {len(populated)} models")
+    # Written only now, so a publish that stopped part-way leaves the last complete one on record.
+    write_loads(args.dir / f"{LOADS_TABLE}.csv", {t: counts[t] for t in populated})
+    send(LOADS_TABLE, len(populated))
+    if not materialize(LOADS_TABLE):
+        return 1
+    print(f"materialized {len(populated)} models and recorded their commit")
     return 0
 
 

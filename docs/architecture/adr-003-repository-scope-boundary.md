@@ -10,7 +10,7 @@ disposition `frozen-without-producer`, recorded per asset in `warehouse/audits/e
 **not** a verified ownership transfer to a named destination repo: **no OSO table is deleted** — each
 deployed table is retained and frozen at its last publish, its repo producer removed, and its
 consumers still resolve against it. `long_tail` is not a governed population, and the gates are what
-keep it from becoming one again. The governed inventory holds <!-- count:governed_assets -->36
+keep it from becoming one again. The governed inventory holds <!-- count:governed_assets -->37
 governed assets against <!-- count:dependencies -->45 dependency contracts.
 
 **Supersedes:** the scope *basis* of ADR-002 and `data-architecture.md` §11.3 (the transitive-closure

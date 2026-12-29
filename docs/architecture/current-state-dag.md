@@ -42,6 +42,7 @@ graph LR
     registry__product_score_sources[product_score_sources]
     registry__product_scores[product_scores]
     registry__products[products]
+    registry__publish_loads[publish_loads]
     registry__resolution_ledger[resolution_ledger]
     registry__tail_products[tail_products]
   end
@@ -81,6 +82,7 @@ graph LR
   class registry__org_handles staged;
   class registry__product_aliases staged;
   class registry__product_score_notes staged;
+  class registry__publish_loads staged;
   class registry__resolution_ledger staged;
   class registry__tail_products dormant;
   classDef src fill:#def;
