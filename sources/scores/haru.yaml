@@ -1,0 +1,210 @@
+product: haru
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: bfloat16 safetensors on HF higurashi-ai/Haru-122B-A10B-Preview and higurashi-ai/Haru-4B, both ungated
+    data:
+      value: described
+      detail: the Haru-4B post describes pretraining on over 40 million hours of speech in more than 160 languages, 13 million
+        hours of it separated two-speaker dialogue, and the 122B card a 300-hour synthetic dialogue set for fine-tuning; higurashi
+        publishes no dataset
+    code:
+      value: partial
+      detail: inference code (PyTorch, MLX, a vLLM-Omni plugin and llama.cpp) and a web demo in the Haru repository; no training
+        code
+    license:
+    - name: Apache-2.0
+      detail: OSI; the code and both checkpoints, with the full Apache 2.0 text as the 122B repository's LICENSE. The audio
+        codec holds Microsoft's MIT-licensed VibeVoice tokenizer
+    context:
+      base:
+        value: Qwen3.5-122B-A10B and Qwen3.5-4B
+        detail: both Apache-2.0 on their Hub cards
+  governing_release: Haru-122B-A10B-Preview
+  confidence: high
+  note: Both Haru checkpoints and the inference code are released under Apache-2.0, an open-source license that allows commercial
+    use, on Apache-2.0 Qwen bases. higurashi describes the speech it trained on without releasing it, and says its training
+    code will follow later.
+  raw: weights:open(bfloat16 safetensors on HF higurashi-ai/Haru-122B-A10B-Preview and higurashi-ai/Haru-4B, both ungated);data:described(the
+    Haru-4B post describes pretraining on over 40 million hours of speech in more than 160 languages, 13 million hours of
+    it separated two-speaker dialogue, and the 122B card a 300-hour synthetic dialogue set for fine-tuning; higurashi publishes
+    no dataset);code:partial(inference code (PyTorch, MLX, a vLLM-Omni plugin and llama.cpp) and a web demo in the Haru repository;
+    no training code);license:Apache-2.0(OSI; the code and both checkpoints, with the full Apache 2.0 text as the 122B repository's
+    LICENSE. The audio codec holds Microsoft's MIT-licensed VibeVoice tokenizer);base:Qwen3.5-122B-A10B and Qwen3.5-4B(both
+    Apache-2.0 on their Hub cards)
+  last_verified: '2026-12-28'
+  sources:
+  - url: https://huggingface.co/api/models/higurashi-ai/Haru-122B-A10B-Preview?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=createdAt&expand[]=lastModified&expand[]=baseModels&expand[]=cardData
+    shows: 'Hub record for higurashi-ai/Haru-122B-A10B-Preview: "gated":false,"private":false,"disabled":false, cardData "license":"apache-2.0",
+      "base_model":"Qwen/Qwen3.5-122B-A10B","base_model_relation":"finetune"; files model-00001-of-00101.safetensors through
+      model-00101-of-00101.safetensors, LICENSE and LICENSE-MIT.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 47a4de583c527ed24e81730178a5f8a7e5108e27fd5aacd5575ce57cd4e00c61
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/api/models/higurashi-ai/Haru-4B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=config&expand[]=baseModels
+    shows: 'Hub record for higurashi-ai/Haru-4B: "gated":false,"private":false,"disabled":false, cardData "license":"apache-2.0";
+      files model.safetensors, config.json and tokenizer.json.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 3bf3335720f61332381ed06cb8c07ff3772f903078579b5fc56fbdd1765ebfd4
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview/raw/main/LICENSE
+    shows: The Apache License, "Version 2.0, January 2004", in full, with the appendix line "Copyright 2026 Alibaba Cloud"
+      carried over from the Qwen base.
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a
+    establishes:
+    - license
+  - url: https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview/raw/main/LICENSE-MIT
+    shows: MIT License, "Copyright (c) 2025 Microsoft".
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 98a96c38494df4963951e32b81ec4effebe4c8a812ab8d9e7d185d59e86fe2fc
+    establishes:
+    - license
+  - url: https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview/raw/main/README.md
+    shows: 'Model card: "It is **continually pretrained from [Qwen/Qwen3.5-122B-A10B]"; "a short fine-tuning that makes conversations
+      more stable, on 300 hours of synthetic full-duplex dialogue, together with real two-channel conversation recordings."
+      and "Details will be published later."; "The weights are released under the Apache License 2.0. The audio codec (`codec.*`)
+      holds the parameters of the [VibeVoice](https://github.com/microsoft/VibeVoice) acoustic tokenizer".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: ba7974008cf02794d7c8303122332dc222eaacd75d79f7e6a2957d2c085a102d
+    establishes:
+    - license
+    - data
+  - url: https://blog.higurashi.ai/melte/haru4b/
+    shows: 'Haru-4B post: "Haru-4B is pretrained using over 40 million hours of speech, covering more than 160 languages";
+      "We use over 13 million hours of separated full-duplex dialogue data"; "We plan to release a more detailed technical
+      report and training code."'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 8e42e8f37e98a3a1c24f9b7fa4ae4c774a85fa99dd6e59829d852f124cd82610
+    establishes:
+    - data
+    - code
+  - url: https://huggingface.co/api/datasets?author=higurashi-ai&limit=100
+    shows: higurashi-ai's dataset listing is empty.
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+    establishes:
+    - data
+  - url: https://raw.githubusercontent.com/higurashi-ai/Haru/HEAD/README.md
+    shows: 'Repository README: "This repository contains the inference code for **Haru-4B**, a pretrained base model, and
+      **Haru-122B-A10B-Preview**"; "The code and the Haru-4B and Haru-122B-A10B-Preview weights are released under the Apache
+      License 2.0."'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: aba2cb177e1b546d3901804a265ce627d454ec4f9e5622f50b3e451749e8d2ec
+    establishes:
+    - code
+    - license
+  - url: https://api.github.com/repos/higurashi-ai/Haru
+    shows: 'Repository record for higurashi-ai/Haru: "fork": false, "archived": false, license "spdx_id": "Apache-2.0", "created_at":
+      "2026-11-12T11:15:42Z", "pushed_at": "2026-12-08T05:49:06Z".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 3b6ccc58f652d49244595d44780028b4c1802a591535f6780b3b0b14ecea0e7c
+    establishes:
+    - code
+    - license
+  - url: https://api.github.com/repos/higurashi-ai/Haru/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree, "truncated": false, 284 entries under haru/, haru_mlx/, haru_vllm/, haru_llama/ and client/, plus
+      LICENSE, README.md and THIRD_PARTY_NOTICES.md; no training script, training config or dataset.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: d07a1b06cb212b4120ba10f08c46e79ee18b779fcaec64df4050a97da4ff1609
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/higurashi-ai/Haru/HEAD/LICENSE
+    shows: The Apache License, Version 2.0, in full, covering the repository code.
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    establishes:
+    - code
+    - license
+  - url: https://huggingface.co/api/models/Qwen/Qwen3.5-122B-A10B?expand[]=cardData
+    shows: 'Hub record for Qwen/Qwen3.5-122B-A10B: cardData "license":"apache-2.0".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: e88ec5a34ac03f04a48cefb28ea9a27c997d8e14dd11509da96b4bc961108d2e
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/Qwen/Qwen3.5-4B?expand[]=cardData
+    shows: 'Hub record for Qwen/Qwen3.5-4B: cardData "license":"apache-2.0".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 0369725be61a44f817b72cabf28b3d116e2f4bb9a68ef8351098ee78bab8b9eb
+    establishes:
+    - license
+adoption:
+  level: 2
+  reach: 10K-100K
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 20,406 Hugging Face downloads in the trailing 30 days, summed across Haru-4B and Haru-122B-A10B-Preview;
+    higurashi's NVFP4 and GGUF builds of the 122B model are excluded
+  note: Adoption is measured as Hugging Face downloads of Haru-4B and Haru-122B-A10B-Preview, added together. higurashi's
+    NVFP4 and GGUF builds of the 122B model are quantizations and are left out; counting them would leave the total in the
+    same range.
+  sources:
+  - url: https://huggingface.co/api/models?author=higurashi-ai&limit=100
+    shows: 'Trailing-30-day downloads in higurashi-ai''s model listing: Haru-4B 18,482, Haru-122B-A10B-Preview 1,924. Not
+      counted: the quantized Haru-122B-A10B-Preview-GGUF at 71,208 and Haru-122B-A10B-Preview-NVFP4 at 1,204, and FastDialogueSidon
+      at 0.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 5de2ff8d58821f624834302eb893453bf522d49c74570b670e48164d08d1f187
+capability:
+  score: 5
+  basis: feature_matrix
+  basis_detail: real-time full-duplex speech-to-speech
+  value: Listens and speaks at the same time in one model, taking one 133 ms frame of user audio and producing one frame of
+    its own audio and text per step; higurashi reports about 65 ms end-to-end latency for Haru-4B on an Apple M1 Max MacBook,
+    before up to 133 ms of audio framing.
+  relative_to: moshi
+  relation: at
+  confidence: medium
+  note: Haru holds a live two-way spoken conversation in nine languages, listening while it speaks, as Moshi does. higurashi
+    releases both checkpoints for research and says they do not follow instructions the way an assistant does.
+  comparison:
+    last_attested: '2026-12-28'
+    sources:
+    - url: https://raw.githubusercontent.com/kyutai-labs/moshi/HEAD/README.md
+      shows: 'Moshi README: "is a speech-text foundation model and **full-duplex** spoken dialogue framework"; "with a practical
+        overall latency as low as 200ms on an L4 GPU." The digest matches the copy Moshi''s capability cites.'
+      accessed: '2026-12-28'
+      http_status: 200
+      content_sha256: e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9
+  last_verified: '2026-12-28'
+  sources:
+  - url: https://huggingface.co/higurashi-ai/Haru-4B/raw/main/README.md
+    shows: 'Haru-4B card: "it listens and speaks at the same time, the way people do on a phone call."; "Every 133 ms the
+      model takes one frame of the user''s audio and produces one frame of its own audio and text."; "does not follow instructions
+      the way an assistant does."'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: c39e053e4b08954c1f809a2e77430c6e3878e35eb46a1e514c845de953bd8f93
+  - url: https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview/raw/main/README.md
+    shows: 'Haru-122B-A10B-Preview card: "a full-duplex spoken dialogue model: it listens and speaks at the same time"; "It
+      can stop answering in some conversations and stay silent".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: ba7974008cf02794d7c8303122332dc222eaacd75d79f7e6a2957d2c085a102d
+  - url: https://blog.higurashi.ai/melte/haru4b/
+    shows: 'Haru-4B post: "On a MacBook with Apple M1 Max, our native Swift app with optimized custom Metal kernels achieves
+      an end-to-end latency of approximately 65 ms"; "audio framing introduces up to 133 ms of additional algorithmic latency."'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 8e42e8f37e98a3a1c24f9b7fa4ae4c774a85fa99dd6e59829d852f124cd82610
