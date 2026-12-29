@@ -38,12 +38,15 @@ budget; and if the observed tier is hidden, the map cannot show coverage at all.
    the failure and merges on the sheet. This is not an exception granted per batch. Two rules
    otherwise contradict each other, and a proposal caught between them stalls with its work
    finished and unmergeable.
-4. **An LLM may read, suggest and investigate. It never picks a score.** This applies to scored
-   and unscored products alike.
+4. **An LLM may read, suggest and investigate. On a switched axis it never picks a score.** An
+   axis is switched once a person approves its move to scoring on the platform (*What publishes
+   without a person*, below). On an axis that is not switched, an agent may still propose a score
+   or band from cited evidence, in a pull request that a person merges, as the capability agent
+   lane does. An unscored product gets no score either way.
 
    | An LLM may | An LLM may not |
    |---|---|
-   | Read a fact from a cited source, such as a license term or a listed feature | Choose or adjust a score, band, openness class or stage. A fixed formula computes those from facts |
+   | Read a fact from a cited source, such as a license term or a listed feature | Choose or adjust a score, band, openness class or stage on a switched axis. A fixed formula computes those from facts |
    | Suggest a candidate, or a category for one, which a person then accepts or rejects | Add a product to the map, or create a category |
    | Investigate a held score change in triage, and clear it on the terms below | Clear a change that is reserved for a person |
    | Draft a change to a rule, prompt, formula or eval | Put that change into effect |
@@ -56,9 +59,16 @@ budget; and if the observed tier is hidden, the map cannot show coverage at all.
 **This section applies to an axis only once a person has approved that axis's switch to scoring
 on the platform.** The axes are openness, adoption and capability, and each has its own switch.
 Without that approval, every score change on the axis is a pull request that a person merges.
-The stricter lines in the reference documents, such as adoption's rule that automation never
-lowers a band, also hold until the switch, and the pull request that records the switch updates
-them.
+Stricter rules also hold until the switch, whether a reference document or a ruling in force states
+them. An example is R-2026-12-07-a, that no automation ever lowers an adoption band. The pull
+request that records the switch updates those documents, and records the ruling that replaces the
+earlier one in [the rulings log](../rulings/log.yaml).
+
+**Only results from approved versions publish.** Every result records the version of the rule,
+prompt, formula, eval and LLM model behind it. A result from any version a person has not approved
+never publishes, whatever the size of the change. An axis that uses an LLM cannot switch until its
+model version is pinned, or a check compares the model that answered with the approved one and
+holds the new answers when they differ.
 
 | Change | What happens |
 |---|---|
@@ -88,10 +98,10 @@ explains the change:
 1. **Did the data break?** Fetch the source again, and check for missing or partial data. If it
    broke, the change is dropped and the scoring reruns on good data.
 2. **Did we change something?** Look for a new rule, prompt, formula, LLM model or artifact link.
-   A change that a person approved can explain the result. One that nobody approved is undone, and
-   never clears it.
+   A change that a person approved can explain the result. One that nobody approved never clears
+   it, and the results stay held until a person approves the version or it is undone.
 3. **Did the world change?** Look for a second source that shows it, such as a release, a license
-   change or a rise in downloads.
+   change or a real change in downloads.
 
 Triage clears a change only when it finds a cause and evidence for it. If all three questions come
 up empty, a person gets the case with what was checked, the likely cause and a suggested decision.
