@@ -4,7 +4,8 @@ A change to how `sources/` is laid out, or to the build itself, is safe when not
 sees moves. This check answers that directly. It builds four surfaces and compares them:
 
 * **website data file** -- the payload `build.serialize` writes to `build/notebook_data.json`.
-* **website database** -- the tables `build.publish_neon` loads, read back from the CSVs it loads.
+* **website database** -- the tables `build.publish_neon` loads, read back from the CSVs it loads,
+  with the enums, the schema version and the columns of `publish_runs`.
 * **Hugging Face** -- the tables `build.export_hf` writes.
 * **Artio** -- the CSVs this repo builds for the `registry` and `evaluation` datasets.
 
@@ -25,8 +26,9 @@ Exit status: 0 when the two are identical, 1 when they differ, 2 when a side cou
 
 ## What is left out, because it names the build and not its content
 
-The payload's `generated` date, the commit-scoped identity columns in `IDENTITY_COLUMNS`, the
-database's `publish_runs` row, and the Hugging Face manifest and card. Product freshness dates are
+The payload's `generated` date, the values in the `IDENTITY_COLUMNS` (the columns themselves are
+compared), the values in the database's `publish_runs` row other than its schema version, and the
+Hugging Face manifest and card. Product freshness dates are
 compared: a layout change that moved one would show visitors a different date.
 
 ## What it cannot see
@@ -54,7 +56,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FORMAT = 1
+FORMAT = 2
 SAVED_SUFFIX = ".json.gz"
 
 WEBSITE_FILE = "website data file"
@@ -105,14 +107,14 @@ class Difference:
 # --- building ----------------------------------------------------------------------------------
 
 def read_csv(path: Path) -> dict:
-    """A CSV as `{columns, rows}`, without the identity columns."""
+    """A CSV as `{columns, rows}`, with the values of the identity columns blanked."""
     csv.field_size_limit(sys.maxsize)
     with path.open(newline="", encoding="utf-8") as handle:
         reader = csv.reader(handle)
         header = next(reader)
-        keep = [i for i, name in enumerate(header) if name not in IDENTITY_COLUMNS]
-        rows = [[row[i] for i in keep] for row in reader]
-    return {"columns": [[header[i], ""] for i in keep], "rows": rows}
+        rows = [["" if name in IDENTITY_COLUMNS else value
+                 for name, value in zip(header, row, strict=True)] for row in reader]
+    return {"columns": [[name, ""] for name in header], "rows": rows}
 
 
 def artio_tables(out: Path) -> dict[str, dict]:
@@ -148,6 +150,14 @@ def website_tables(payload: dict, out: Path) -> dict[str, dict]:
             for name, spec in SITE_TABLES.items()}
 
 
+def website_contract() -> dict:
+    """What the database promises its reader beyond the tables' own columns and rows."""
+    from build.neon_schema import ENUMS, SCHEMA_VERSION
+    from build.publish_neon import RUN_COLUMNS
+
+    return {"schema_version": SCHEMA_VERSION, "enums": ENUMS, "publish_runs columns": RUN_COLUMNS}
+
+
 def hugging_face_tables(sources: dict, payload: dict) -> dict[str, dict]:
     from build.export_hf import current_tables, history_tables
 
@@ -181,6 +191,7 @@ def build_checkout() -> dict:
     return json.loads(json.dumps({
         "format": FORMAT,
         "file": payload,
+        "contract": website_contract(),
         "tables": {WEBSITE_DB: database,
                    HUGGING_FACE: hugging_face_tables(sources, payload),
                    ARTIO: artio},
@@ -255,10 +266,11 @@ def same(before: object, after: object) -> bool:
     return json.dumps(before) == json.dumps(after)
 
 
-def compare_file(before: object, after: object, field: str = "", record: str = "") -> list[Difference]:
-    """Walk the payload. `field` is the path with no slugs in it; `record` is the slugs."""
+def compare_nested(surface: str, before: object, after: object, field: str = "",
+                   record: str = "") -> list[Difference]:
+    """Walk nested data. `field` is the path with no slugs in it; `record` is the slugs."""
     def differ(name: str, old: object, new: object, where: str = record) -> Difference:
-        return Difference(WEBSITE_FILE, name or "(top level)", where, show(old), show(new))
+        return Difference(surface, name or "(top level)", where, show(old), show(new))
 
     if same(before, after):
         return []
@@ -273,7 +285,7 @@ def compare_file(before: object, after: object, field: str = "", record: str = "
             elif key not in before:
                 out.append(differ(path, "(absent)", after[key], where))
             else:
-                out += compare_file(before[key], after[key], path, where)
+                out += compare_nested(surface, before[key], after[key], path, where)
         shared = [k for k in before if k in after]
         if shared != [k for k in after if k in before]:
             out.append(differ(f"{field} (order of keys)", shared, [k for k in after if k in before]))
@@ -289,14 +301,14 @@ def compare_file(before: object, after: object, field: str = "", record: str = "
                 elif slug not in old:
                     out.append(differ(f"{field}[]", "(absent)", "(present)", where))
                 else:
-                    out += compare_file(old[slug], new[slug], f"{field}[]", where)
+                    out += compare_nested(surface, old[slug], new[slug], f"{field}[]", where)
             shared = [s for s in old if s in new]
             if shared != [s for s in new if s in old]:
                 out.append(differ(f"{field} (order)", shared, [s for s in new if s in old]))
             return out
         if len(before) == len(after):
             return [d for i, pair in enumerate(zip(before, after))
-                    for d in compare_file(*pair, f"{field}[]", f"{record} #{i + 1}".strip())]
+                    for d in compare_nested(surface, *pair, f"{field}[]", f"{record} #{i + 1}".strip())]
     return [differ(field, before, after)]
 
 
@@ -417,7 +429,8 @@ def slugs_by_id(built: dict) -> dict[str, str]:
 
 def compare(before: dict, after: dict) -> list[Difference]:
     """Every difference between two builds, in the order the surfaces are listed."""
-    out = compare_file(before["file"], after["file"])
+    out = compare_nested(WEBSITE_FILE, before["file"], after["file"])
+    out += compare_nested(WEBSITE_DB, before["contract"], after["contract"])
     names = slugs_by_id(before) | slugs_by_id(after)
     for surface in [*before["tables"], *(s for s in after["tables"] if s not in before["tables"])]:
         old, new = before["tables"].get(surface, {}), after["tables"].get(surface, {})

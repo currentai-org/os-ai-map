@@ -124,8 +124,9 @@ Gates              check_*, one module per question. Four families:
                                 check_outputs (builds the website file, the website
                                 database tables, the Hugging Face tables and the tables sent
                                 to Artio from two refs, and names every field that differs;
-                                run by hand before merging a change to the source layout or
-                                the build that should move nothing, not in CI)
+                                not in CI, so a PR that changes the source layout, or the
+                                build in a way that should move nothing, must show a clean
+                                run against its base before it merges)
                      coverage   check_routing, check_artifacts
                      prose      check_prose_diff (a prose pass moved only prose; run locally,
                                 not in CI), product_prose (no Verified line in comments)

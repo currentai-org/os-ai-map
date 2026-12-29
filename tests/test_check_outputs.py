@@ -24,6 +24,8 @@ def _built() -> dict:
                 {"slug": "two", "adoption": {"level": 4, "sources": []}},
             ]}},
         },
+        "contract": {"schema_version": 7, "enums": {"alias_kind": ["product", "organization"]},
+                     "publish_runs columns": [["run_id", "TEXT"], ["version", "TEXT"]]},
         "tables": {
             C.WEBSITE_DB: {
                 "products": {"columns": [["id", "BIGINT"], ["slug", "VARCHAR"]], "constraints": [],
@@ -147,6 +149,48 @@ def test_a_changed_constraint_is_a_difference():
     assert [f[1] for f in _found(change)] == ["adoption (constraints)"]
 
 
+def test_a_changed_enum_value_is_a_difference():
+    def change(built):
+        built["contract"]["enums"]["alias_kind"].append("category")
+
+    assert [f[:2] for f in _found(change)] == [(C.WEBSITE_DB, "enums.alias_kind")]
+
+
+def test_reordered_enum_values_are_a_difference():
+    def change(built):
+        built["contract"]["enums"]["alias_kind"].reverse()
+
+    assert {f[:2] for f in _found(change)} == {(C.WEBSITE_DB, "enums.alias_kind[]")}
+
+
+def test_a_changed_schema_version_is_a_difference():
+    def change(built):
+        built["contract"]["schema_version"] = 99
+
+    assert _found(change) == [(C.WEBSITE_DB, "schema_version", "", "7", "99")]
+
+
+def test_a_dropped_column_of_the_publish_record_is_a_difference():
+    def change(built):
+        built["contract"]["publish_runs columns"].pop()
+
+    assert [f[:2] for f in _found(change)] == [(C.WEBSITE_DB, "publish_runs columns")]
+
+
+def test_an_identity_column_is_compared_by_name_and_not_by_value(tmp_path):
+    def table(text):
+        path = tmp_path / "axis_results.csv"
+        path.write_text(text)
+        return C.read_csv(path)
+
+    one = table("source_git_sha,product_slug\naaa,one\n")
+    other_commit = table("source_git_sha,product_slug\nbbb,one\n")
+    dropped = table("product_slug\none\n")
+    assert C.compare_table(C.ARTIO, "axis_results", one, other_commit, {}) == []
+    found = C.compare_table(C.ARTIO, "axis_results", one, dropped, {})
+    assert [(d.field, d.record) for d in found] == [("axis_results.source_git_sha", "column")]
+
+
 def test_reordered_rows_and_products_are_differences():
     def change(built):
         built["file"]["categories"]["deployment"]["products"].reverse()
@@ -209,7 +253,7 @@ def test_exit_status_says_whether_the_builds_differ(tmp_path, capsys):
 def test_the_real_build_covers_every_table_the_repo_publishes():
     """The table lists come from the publishers and the asset inventory, so a table added to
     either is compared or this fails."""
-    from build.neon_schema import SITE_TABLES
+    from build.neon_schema import ENUMS, SCHEMA_VERSION, SITE_TABLES
     from build.publish_registry import TABLES as REGISTRY_TABLES
 
     built = C.build_checkout()
@@ -218,10 +262,8 @@ def test_the_real_build_covers_every_table_the_repo_publishes():
     assert set(built["tables"][C.WEBSITE_DB]) == set(SITE_TABLES)
     assert set(built["tables"][C.ARTIO]) == governed
     assert set(REGISTRY_TABLES) <= governed
-    for surface, tables in built["tables"].items():
-        for name, table in tables.items():
-            columns = {column for column, _kind in table["columns"]}
-            assert not columns & C.IDENTITY_COLUMNS, f"{surface} {name}"
+    assert set(built["contract"]["enums"]) == set(ENUMS)
+    assert built["contract"]["schema_version"] == SCHEMA_VERSION
     status = subprocess.run(["git", "status", "--porcelain", "build/notebook_data.json"],
                             cwd=C.ROOT, capture_output=True, text=True, check=True).stdout
     assert status == "", "building for a comparison must not rewrite the published file"
