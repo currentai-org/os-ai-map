@@ -1,0 +1,52 @@
+name: platform-model-audit
+
+# Refreshes warehouse/audits/platform_models.json, the record of which deployed models read this
+# repo's tables. Run by hand: it needs OSO_API_KEY, which lives here as a repository secret.
+#
+# It reads the platform and changes nothing, there or here. The refreshed receipt comes back as a
+# download, because committing it also means updating `platform_model_consumers` in
+# warehouse/assets.yaml to match, which a person reviews in a pull request.
+#
+# Logs and downloads of a public repository are public, so the audit counts models outside the map
+# without naming them. See build/audit_platform_models.py.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Read every deployed model
+        env:
+          OSO_API_KEY: ${{ secrets.OSO_API_KEY }}
+        run: uv run python -m build.audit_platform_models
+
+      - name: Hand back the refreshed receipt
+        # The audit fails after writing when the receipt breaks its own contract; the file is still
+        # what shows why. A run that never wrote one fails here rather than return the old copy.
+        if: ${{ !cancelled() }}
+        run: |
+          git diff --quiet -- warehouse/audits/platform_models.json \
+            && { echo "::error::The audit wrote no new receipt."; exit 1; }
+          cp warehouse/audits/platform_models.json "$RUNNER_TEMP/platform_models.json"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: platform-models-receipt
+          path: ${{ runner.temp }}/platform_models.json
+          if-no-files-found: ignore
+          retention-days: 30

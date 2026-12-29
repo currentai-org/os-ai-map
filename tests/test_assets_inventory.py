@@ -7,6 +7,7 @@ work still exists.
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -1049,6 +1050,77 @@ def test_an_audit_is_refused_when_a_model_is_deleted_between_pages(edit):
     """The deleted model is still held and a live one is skipped, so the count alone agrees."""
     with pytest.raises(RuntimeError, match="two reads of the deployed models disagree"):
         AU.fetch_models("token", query=_paged_platform(250, after_first_page=edit))
+
+
+def _audited(*rows: tuple[str, list[str]]) -> dict:
+    """A receipt over `(dataset.name, reads)` rows, with the registry tables in scope."""
+    models = [{
+        "id": f"00000000-0000-0000-0000-{i:012d}", "name": table.split(".")[1],
+        "dataset": {"name": table.split(".")[0]},
+        "latestRevision": {"code": "\n".join(f"SELECT 1 FROM {r};" for r in reads),
+                           "language": "sql", "hash": "a" * 64},
+    } for i, (table, reads) in enumerate(rows)]
+    return AU.build_receipt(models, "2026-12-29")
+
+
+def test_the_receipt_counts_models_outside_the_map_without_naming_them():
+    """The repository is public. A name can leak as the model's own or through what a listed model
+    reads, so the whole serialized receipt is searched."""
+    receipt = _audited(
+        ("stg_os_ai_map.products", ["currentai.registry.products", "currentai.unrelated.notes"]),
+        ("unrelated.page", ["currentai.registry.products"]),
+        ("unrelated.other", ["currentai.registry.products", "currentai.registry.categories"]),
+    )
+    public = AU.withhold_unnamed(receipt, AU.named_datasets(None))
+    assert "unrelated" not in json.dumps(public)
+    assert [m["table"] for m in public["models"]] == ["currentai.stg_os_ai_map.products"]
+    assert public["models"][0]["withheld_reads"] == 1
+    assert public["withheld"] == {
+        "models": 2,
+        "readers": {"currentai.registry.categories": 1, "currentai.registry.products": 2},
+    }
+    assert AU.validate_receipt(public) == []
+
+
+@pytest.mark.parametrize("answer", [
+    RuntimeError('GraphQL error: [{"message": "model unrelated.page is broken"}]'),
+    {"id": "1", "name": "page", "dataset": {"name": "unrelated"}, "latestRevision": 7},
+])
+def test_a_failed_audit_names_no_model_in_its_output(monkeypatch, capsys, answer):
+    """CI logs are public, and a platform error or a traceback can quote any model."""
+    def query(_document, _variables, _token):
+        if isinstance(answer, Exception):
+            raise answer
+        return {"dataModels": {"totalCount": 1, "edges": [{"node": answer}],
+                               "pageInfo": {"hasNextPage": False, "endCursor": None}}}
+
+    monkeypatch.setenv("OSO_API_KEY", "secret-key")
+    assert AU.main([], query=query) == 2
+    printed = "".join(capsys.readouterr())
+    assert "audit failed" in printed
+    assert "unrelated" not in printed and "secret-key" not in printed
+
+
+def test_a_receipt_keeps_every_name_the_committed_one_already_has():
+    committed = AU.load_receipt()
+    public = AU.withhold_unnamed(committed, AU.named_datasets(committed))
+    assert public["models"] == committed["models"]
+    assert public["withheld"]["models"] == 0
+
+
+def test_a_table_only_withheld_models_read_is_not_a_retirement_candidate(monkeypatch, tmp_path):
+    table = "currentai.demo.output"
+    asset = {"id": "demo.output", "table": table, "status": "active",
+             "external_consumers": "none_confirmed",
+             "consumer_checks": dict.fromkeys(
+                 ("repository", "platform_notebooks", "platform_models"), "checked")}
+    path = tmp_path / "platform_models.json"
+    monkeypatch.setattr(A, "assets", lambda: [asset])
+    monkeypatch.setattr(A, "PLATFORM_MODELS", path)
+    path.write_text(json.dumps({"withheld": {"models": 1, "readers": {}}}))
+    assert A.retirement_candidates() == [asset]
+    path.write_text(json.dumps({"withheld": {"models": 1, "readers": {table: 1}}}))
+    assert A.retirement_candidates() == []
 
 
 def test_platform_model_consumers_match_the_receipt(inventory):
