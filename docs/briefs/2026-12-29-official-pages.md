@@ -34,23 +34,29 @@ named after its product or sells little else. Each says so in its note.
 
 ## Products that are ending
 
-Some pages carry a notice that the product file does not record as `end_of_life`. This brief changes none
-of them.
+The vendor pages of nine products announce an end or a deprecation. The product files now record what
+those pages say. No score changed.
 
-| Product | What the vendor's page says |
-|---|---|
-| amazon-q-developer | Support for the IDE plugins ends on April 30, 2027 |
-| codestral | Codestral 25.08 has been deprecated since November 30, 2026 |
-| fireworks-fine-tuning | Managed training is paused and accepts no new jobs |
-| gpt-4-1 | Shuts down in the API on January 14, 2027 |
-| gpt-5 | The original GPT-5 shut down in the API on December 11, 2026. The product also covers later GPT-5 releases, which were not checked |
-| mistral-fine-tuning-api | Deprecated and no longer actively supported |
-| openai-evals-api-dashboard | Shut down on November 30, 2026 |
-| openai-fine-tuning-api | Shut down on December 15, 2026. The product file says existing customers can create jobs until January 6, 2027 |
-| snowflake-cortex-fine-tuning | Deprecation is scheduled for the first quarter of 2027 |
+| Product | What the vendor's page says | Source | Copy read | Recorded |
+|---|---|---|---|---|
+| amazon-q-developer | Support for the IDE plugins ends on April 30, 2027 | https://aws.amazon.com/q/developer/ | saved, 2026-12-20 | Description. The date covers the plugins only, so no end date |
+| codestral | Version 25.08 deprecated on November 30, 2026, retires on December 31, 2026 | https://docs.mistral.ai/models | saved, 2026-12-29 | `end_of_life` and description |
+| fireworks-fine-tuning | Managed training is paused and accepts no new jobs. No date | https://docs.fireworks.ai/fine-tuning/fine-tuning-models | live | Already in the description |
+| gpt-4-1 | Shuts down in the API on January 14, 2027 | https://developers.openai.com/api/docs/deprecations | saved, 2026-12-29 | `end_of_life` and description |
+| gpt-5 | The original GPT-5, mini, nano and pro shut down in the API on December 11, 2026. Later models in the line continue | https://developers.openai.com/api/docs/deprecations | saved, 2026-12-29 | Description. The line continues, so no end date |
+| mistral-fine-tuning-api | Deprecated and no longer actively supported. No date | https://docs.mistral.ai/resources/deprecated/finetuning | live | Already in the description |
+| openai-evals-api-dashboard | Shut down on November 30, 2026 | https://developers.openai.com/api/docs/deprecations | saved, 2026-12-29 | `end_of_life` and comments |
+| openai-fine-tuning-api | Shut down on December 15, 2026 | https://developers.openai.com/api/docs/deprecations | saved, 2026-12-29 | `end_of_life` and description, which had said January 6, 2027 |
+| snowflake-cortex-fine-tuning | Deprecation is scheduled for the first quarter of 2027 | https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-finetuning | saved, 2026-12-28 | Description. No exact day, so no end date |
 
-The two OpenAI model dates come from https://developers.openai.com/api/docs/deprecations, and the rest
-from the page in each product's row.
+Left for a maintainer, because each would change more than a recorded fact:
+
+- **Marking openai-evals-api-dashboard and openai-fine-tuning-api as `ended`.** Both services have shut
+  down. The mark would take both out of the active count (1,392 to 1,390), their categories' stage and
+  routine checks. A trial run moved no stage or gap.
+- **The capability evidence for openai-fine-tuning-api**, which still says existing customers can create
+  jobs until January 6, 2027. It sits in the score file, so correcting it belongs with a re-check of that
+  score.
 
 ## How the pages were chosen and read
 
