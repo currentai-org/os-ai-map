@@ -4,6 +4,7 @@ from pathlib import Path
 import yaml
 
 from build import check_corpus_diff as ccd
+from build import convert_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,6 +19,8 @@ def _clone(dest: Path) -> Path:
                    check=True, capture_output=True, text=True)
     _git(dest, "config", "user.email", "ccd-test@example.invalid")
     _git(dest, "config", "user.name", "ccd test")
+    # As CI does before every check: a commit that adds a product carries no generated file for it.
+    convert_layout.generate(dest)
     return dest
 
 
