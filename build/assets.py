@@ -487,6 +487,14 @@ def _platform_models() -> dict[str, dict]:
     return {m["table"]: m for m in doc.get("models") or []}
 
 
+def withheld_platform_readers() -> set[str]:
+    """Tables the audit receipt says are read by deployed models it counts without naming."""
+    if not PLATFORM_MODELS.exists():
+        return set()
+    doc = json.loads(PLATFORM_MODELS.read_text(encoding="utf-8")) or {}
+    return set((doc.get("withheld") or {}).get("readers") or {})
+
+
 def _platform_models_at_commit(sha: str) -> dict[str, dict]:
     """The deployed-model audit as of an explicit commit, keyed by table, or {} if unreadable.
 
@@ -1596,6 +1604,7 @@ def retirement_candidates() -> list[dict]:
     not evidence of anything, which is what `consumer_checks` guards.
     """
     out = []
+    withheld = withheld_platform_readers()
     for asset in assets():
         # A model that has not entered service cannot be retired. `staged` (deployed nowhere,
         # e.g. signal_packages awaiting #314) and `dormant` (no platform table yet) are
@@ -1617,7 +1626,7 @@ def retirement_candidates() -> list[dict]:
         # "no deployed platform model reads it" (11.2). The Phase 0b audit records those in
         # `platform_model_consumers` -- deployed models with no repository source, so they
         # cannot appear in the repo-derived read_by above. A non-empty list is a real reader.
-        if asset.get("platform_model_consumers"):
+        if asset.get("platform_model_consumers") or asset.get("table") in withheld:
             continue
         # An asset nobody checked beyond the repository is not evidence of anything. Notebooks
         # are not models: before Phase 0b every asset carried platform_models: unknown and none
@@ -2217,12 +2226,14 @@ def no_reviewed_consumers() -> list[dict]:
     consumers moved to its named `replacement` by design, so its empty reader list is the
     planned outcome of a rename, not an unnoticed dead table.
     """
+    withheld = withheld_platform_readers()
     return [
         a for a in assets()
         if a.get("status") not in ("staged", "dormant", "compatibility")
         and not (a.get("read_by") or {})
         and not a.get("publication_role")
         and not a.get("platform_model_consumers")
+        and a.get("table") not in withheld
         and a.get("external_consumers") == "none_confirmed"
     ]
 

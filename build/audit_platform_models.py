@@ -9,7 +9,8 @@ and reviewed rather than trusted as 57 authored booleans.
 The receipt (`warehouse/audits/platform_models.json`) records, for every deployed model:
 its fully-qualified table, model id, the platform revision hash, a sha256 of the source
 (never the source body), the language, and the internal `currentai.*` tables it reads --
-including an explicit empty list. From it, `consumers_from_receipt` derives the
+including an explicit empty list. The repository is public and most of the org's models are not
+its own, so tables `naming_rule` refuses are counted, never named. From it, `consumers_from_receipt` derives the
 platform-only consumer edges that `warehouse/assets.yaml` carries, and
 `tests/test_assets_inventory.py` gates the inventory against the receipt rather than the
 other way round.
@@ -19,6 +20,7 @@ so the file-based and platform-based passes cannot drift.
 
 Environment:
     OSO_API_KEY   required to fetch (regenerate); reading the committed receipt needs nothing.
+                  The `platform-model-audit` workflow runs this by hand with the repository secret.
 
 Usage:
     uv run python -m build.audit_platform_models              # regenerate the receipt
@@ -34,6 +36,10 @@ import json
 import os
 import re
 import sys
+import urllib.error
+import warnings
+from collections import Counter
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -58,6 +64,10 @@ Q_MODELS = """query($where: JSON, $first: Int, $after: String){
 Q_MODEL_IDS = """query($where: JSON, $first: Int, $after: String){
   dataModels(where:$where, first:$first, after:$after){
     totalCount pageInfo{ hasNextPage endCursor } edges{ node{ id } } } }"""
+
+
+class AuditRefused(RuntimeError):
+    """The read did not add up. Its message holds counts only, so it is safe to print anywhere."""
 
 
 def read_all_pages(document: str, token: str, query) -> tuple[dict[str, dict], int]:
@@ -85,17 +95,70 @@ def fetch_models(token: str, query=graphql) -> list[dict]:
     """
     models, total = read_all_pages(Q_MODELS, token, query)
     if len(models) != total:
-        raise RuntimeError(
+        raise AuditRefused(
             f"fetched {len(models)} deployed models but the platform counts {total}; "
             "run the audit again"
         )
     recheck, _ = read_all_pages(Q_MODEL_IDS, token, query)
     if models.keys() != recheck.keys():
-        raise RuntimeError(
+        raise AuditRefused(
             f"two reads of the deployed models disagree on {len(models.keys() ^ recheck.keys())} "
             "of them; run the audit again"
         )
     return list(models.values())
+
+
+# Platform datasets built for this map that no contract here names yet.
+NAMED_DATASETS = frozenset({
+    "int_gap_map",
+    "int_gap_map_evidence",
+    "int_gap_map_observations",
+    "stg_os_ai_map",
+})
+
+
+def dataset_of(table: str) -> str:
+    return table.removeprefix("currentai.").split(".")[0]
+
+
+def naming_rule(committed: dict | None) -> Callable[[str], bool]:
+    """Whether the receipt may name a table; one it may not is counted instead.
+
+    Any table in a dataset the inventory, the contracts or NAMED_DATASETS covers. The committed
+    receipt vouches only for the exact tables it lists: their datasets can be unrelated to the map,
+    and a new model there is not public yet.
+    """
+    tracked = set(A.by_table())
+    tracked |= {d["table"] for d in A.dependencies() if d["table"].startswith("currentai.")}
+    datasets = NAMED_DATASETS | {dataset_of(t) for t in tracked}
+    listed = {t for m in (committed or {}).get("models") or []
+              for t in (m["table"], *m["internal_reads"])}
+    return lambda table: table in listed or dataset_of(table) in datasets
+
+
+def withhold_unnamed(receipt: dict, may_name: Callable[[str], bool]) -> dict:
+    """The receipt with every table `may_name` refuses reduced to counts.
+
+    `withheld.readers` keeps, per in-scope table, how many withheld models read it, so a table only
+    they read is not mistaken for an unread one.
+    """
+    models, readers, hidden = [], Counter(), 0
+    for m in receipt["models"]:
+        if not may_name(m["table"]):
+            hidden += 1
+            readers.update(m["in_scope_reads"])
+            continue
+        reads = [r for r in m["internal_reads"] if may_name(r)]
+        row = {**m, "internal_reads": reads}
+        if len(reads) < len(m["internal_reads"]):
+            row["withheld_reads"] = len(m["internal_reads"]) - len(reads)
+        models.append(row)
+    return {
+        **receipt,
+        "model_count": len(models),
+        "withheld": {"models": hidden, "readers": dict(sorted(readers.items()))},
+        "models": models,
+    }
 
 
 def _producer_tables() -> set[str]:
@@ -176,6 +239,13 @@ def validate_receipt(receipt: dict) -> list[str]:
         problems.append(f"org is {receipt.get('org')!r}, expected {ORG!r}")
     if receipt.get("org_id") != ORG_ID:
         problems.append(f"org_id is {receipt.get('org_id')!r}, expected {ORG_ID!r}")
+
+    if "withheld" in receipt:
+        withheld = receipt["withheld"]
+        readers = withheld.get("readers") if isinstance(withheld, dict) else None
+        if not (isinstance(readers, dict) and type(withheld.get("models")) is int
+                and all(type(n) is int and 0 < n <= withheld["models"] for n in readers.values())):
+            problems.append("withheld is not a model count plus a reader count per table")
 
     models = receipt.get("models")
     if not isinstance(models, list) or not models:
@@ -304,13 +374,25 @@ def write_receipt(receipt: dict) -> None:
 def _census(receipt: dict) -> dict:
     """The parts a re-run must reproduce byte-for-byte, audited_at excluded."""
     return {"models": receipt["models"], "model_count": receipt["model_count"],
-            "org_id": receipt["org_id"]}
+            "withheld": receipt.get("withheld"), "org_id": receipt["org_id"]}
 
 
-def main(argv: list[str] | None = None) -> int:
+def describe_failure(error: Exception) -> str:
+    """What went wrong, without the text: a platform error or a parse error can quote any model."""
+    if isinstance(error, AuditRefused):
+        return str(error)
+    cause = error.__cause__
+    if isinstance(cause, urllib.error.HTTPError):
+        return f"the platform answered HTTP {cause.code}"
+    return f"{type(error).__name__} while reading the deployed models"
+
+
+def main(argv: list[str] | None = None, query=graphql) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true",
                     help="fetch and diff against the committed receipt (census only)")
+    ap.add_argument("--show-errors", action="store_true",
+                    help="print a failure in full; never in CI, whose logs are public")
     ap.add_argument("--as-of", default=None, help="audit date stamp (default: today, UTC)")
     args = ap.parse_args(argv)
 
@@ -320,13 +402,23 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     as_of = args.as_of or datetime.now(timezone.utc).date().isoformat()
-    fresh = build_receipt(fetch_models(token), as_of)
+    committed = load_receipt() if RECEIPT.exists() else None
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")  # a parse warning can quote a model's source
+            audited = build_receipt(fetch_models(token, query), as_of)
+        fresh = withhold_unnamed(audited, naming_rule(committed))
+    except Exception as error:
+        if args.show_errors:
+            raise
+        print(f"audit failed: {describe_failure(error)}. Details are withheld because CI logs are "
+              "public; run it locally with --show-errors to see them.", file=sys.stderr)
+        return 2
 
     if args.check:
-        if not RECEIPT.exists():
+        if committed is None:
             print("no committed receipt to check against", file=sys.stderr)
             return 1
-        committed = load_receipt()
         if _census(fresh) != _census(committed):
             print("RECEIPT DRIFT: committed platform_models.json disagrees with the platform.",
                   file=sys.stderr)
@@ -337,8 +429,11 @@ def main(argv: list[str] | None = None) -> int:
     write_receipt(fresh)
     blind = sum(1 for m in fresh["models"] if not m["has_repository_source"])
     print(f"wrote {RECEIPT.relative_to(A.ROOT)}: {fresh['model_count']} models "
-          f"({blind} with no repository source)")
-    return 0
+          f"({blind} with no repository source); {fresh['withheld']['models']} more counted, not named")
+    problems = validate_receipt(fresh)
+    for problem in problems:
+        print(f"  {problem}", file=sys.stderr)
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
