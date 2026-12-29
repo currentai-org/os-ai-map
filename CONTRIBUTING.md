@@ -27,7 +27,7 @@ One YAML file per record, four concerns plus one manifest:
 | `sources/taxonomy.yaml` | Arc grouping and cross-category display order |
 
 Machine-readable JSON Schemas for all five file types live in `docs/schemas/`. Invariants
-(validated in CI): a product appears in exactly one category roster and exactly one org roster;
+(validated in CI): a product appears in at most one category roster (none keeps it off the map) and exactly one org roster;
 every product has a matching score file; product/org slugs are kebab-case, category slugs
 underscore form.
 

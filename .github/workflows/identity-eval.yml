@@ -59,6 +59,8 @@ on:
       - "sources/model_families.yaml"
       - "sources/products/**"
       - "sources/organizations/**"
+      - "data/products/**"
+      - "data/organizations/**"
       - "sources/registry/**"
       - "sources/org_handles.yaml"
       - "tests/fixtures/identity_edges_pass.json"
@@ -69,6 +71,8 @@ on:
       - "sources/model_families.yaml"
       - "sources/products/**"
       - "sources/organizations/**"
+      - "data/products/**"
+      - "data/organizations/**"
       - "sources/registry/**"
       - "sources/org_handles.yaml"
       - "tests/fixtures/identity_edges_pass.json"
@@ -83,6 +87,10 @@ jobs:
           enable-cache: true
       - name: Install dependencies
         run: uv sync --locked
+      # Once data/products/ exists, the products, organizations and categories in sources/ are
+      # generated from it, and what is committed can be a merge behind. Does nothing until then.
+      - name: Generate sources/ from data/
+        run: uv run python -m build.convert_layout generate
 
       - name: Replay against a fixture (push / pull_request)
         if: github.event_name == 'push' || github.event_name == 'pull_request'

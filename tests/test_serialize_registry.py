@@ -104,8 +104,18 @@ def test_orphan_products_are_errors():
         products={"lonely": {"display_name": "Lonely", "type": "software"}},
     )
     _, errors, _ = build_registry(sources)
-    assert any("'lonely' is in no category" in e for e in errors)
-    assert any("'lonely' has no organization" in e for e in errors)
+    assert errors == ["product 'lonely' has no organization"]
+
+
+def test_a_product_with_no_category_has_no_category_row():
+    sources = _sources(
+        products={"loose": {"display_name": "Loose", "type": "software"}},
+        organizations={"ai2": {"products": ["loose"]}},
+    )
+    tables, errors, _ = build_registry(sources)
+    assert errors == []
+    assert [row["slug"] for row in tables["products"]] == ["loose"]
+    assert tables["product_categories"] == []
 
 
 def test_category_outside_every_arc_is_an_error():

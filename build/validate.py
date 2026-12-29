@@ -593,8 +593,10 @@ def validate_sources(data: dict, *, ledger_path: Path = LEDGER,
                 errors.append(f"category {cid}: roster slug {slug!r} has no products/{slug}.yaml")
     for slug in prods:
         n = roster_count.get(slug, 0)
-        if n != 1:
-            errors.append(f"product {slug!r}: must appear in exactly one category roster (found in {n})")
+        # None is allowed: such a product gets no overall score and is not published
+        # (`uncategorized_warnings` names it).
+        if n > 1:
+            errors.append(f"product {slug!r}: must appear in at most one category roster (found in {n})")
 
     # --- org roster <-> product invariants (org now owns the roster) ---
     # Symmetric to the category roster: every product slug appears in exactly one
@@ -1326,6 +1328,14 @@ def language_coverage_errors(slug: str, product: dict, capability: dict) -> list
     return errors
 
 
+def uncategorized_warnings(prods: dict, cats: dict) -> list[str]:
+    """Products on no category's roster. That is allowed, but it keeps a product off the map, so
+    each one is named in case the roster entry was forgotten."""
+    placed = {slug for cat in cats.values() for slug in cat.get("products") or []}
+    return [f"product {slug!r}: in no category, so it gets no overall score and is not published"
+            for slug in sorted(prods.keys() - placed)]
+
+
 if __name__ == "__main__":
     import sys
     src = load_sources(Path(__file__).resolve().parents[1])
@@ -1334,6 +1344,7 @@ if __name__ == "__main__":
         print("ERROR:", e)
     warns = model_family_overlap_warnings(src.get("model_families") or {})
     warns += lineage_warnings(src.get("lineage") or {}, src.get("scores") or {})
+    warns += uncategorized_warnings(src["products"], src["categories"])
     for w in warns:
         print("WARNING:", w)
     print(f"\n{len(errs)} error(s), {len(warns)} warning(s)")

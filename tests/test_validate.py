@@ -4,7 +4,7 @@ import pytest
 import yaml
 
 from build.resolution import DuplicateResolution
-from build.validate import load_sources, validate_sources
+from build.validate import load_sources, uncategorized_warnings, validate_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -142,7 +142,20 @@ def test_orphan_product_not_in_roster_fails():
     d = _fixture()
     d["products"]["ghost"] = {"name": "ghost", "display_name": "Ghost", "type": "model"}
     errs = validate_sources(d)
-    assert any("exactly one category" in e for e in errs)
+    assert any("exactly one org roster" in e for e in errs)
+
+
+def test_a_product_may_have_no_category_but_not_two():
+    d = _fixture()
+    [slug, *_] = d["products"]
+    for category in d["categories"].values():
+        category["products"] = [p for p in category["products"] if p != slug]
+    assert not [e for e in validate_sources(d) if "category roster" in e]
+    assert [w for w in uncategorized_warnings(d["products"], d["categories"]) if repr(slug) in w]
+    for category in d["categories"].values():
+        category["products"] += [slug, slug]
+    assert any("at most one category" in e for e in validate_sources(d))
+
 
 def test_category_missing_from_taxonomy_fails():
     d = _fixture()

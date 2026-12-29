@@ -4,9 +4,10 @@ How a product, an organization, a category and an override are written under `da
 that adding or changing a product touches that product's file and no shared list, so two pull
 requests never collide on a roster.
 
-**`sources/` is still what the build reads.** Of what this page describes, only
+**`sources/` is still where products are edited.** Of what this page describes, only
 `data/artifact_types.yaml` exists today. Keep adding and editing products in `sources/`, through
-the workflows in [`../README.md`](../README.md).
+the workflows in [`../README.md`](../README.md). The build is ready to run from `data/`, and starts
+to once `data/products/` exists ([Building from `data/`](#building-from-data)).
 
 | File | Holds |
 |---|---|
@@ -54,7 +55,8 @@ tags:
   the day the previous one stops. Dates are optional until a product changes hands. Then the earlier
   owner needs an `end_date` and the new one a `start_date`. Neither can be in the future: record a change
   once it has happened.
-- **Category.** One, or none. A product with no category can name a shared openness ladder in
+- **Category.** One, or none. A product with no category gets no overall score and is not
+  published, and `build.validate` names it in a warning. It can name a shared openness ladder in
   `openness_rules`, because it has no category to take one from.
 - **Display order.** The product's place in its category, lowest first. Equal numbers are allowed
   and sort by slug.
@@ -115,3 +117,25 @@ Going back to `sources/`, what the older layout never had is left out and listed
 role dates, release dates, main products, tags, homepages, a closed model's page, and the other fields
 that exist only in `data/`. Two current stewards stop the run, because the older layout holds one.
 A category's list follows `display_order`, and an organization's is sorted by slug.
+
+## Building from `data/`
+
+Once `data/products/` exists, the files in `sources/products/`, `sources/organizations/` and
+`sources/categories/` are generated from `data/`, and everything that reads them works unchanged.
+Scores, rubrics, tail rows and the other files in `sources/` are still edited there.
+
+```bash
+uv run python -m build.convert_layout generate          # rewrite them from data/
+uv run python -m build.convert_layout generate --check  # fail if they are out of date
+```
+
+- **On your machine,** run `generate` after an edit in `data/` and before any other `build` command.
+  Leave the generated files out of the commit. A pull request that contains one fails, because a
+  committed roster would bring back the conflicts this format avoids.
+- **In CI,** the workflows that check a pull request, publish a merge or export a release generate
+  the files before they read them. After a merge, `regenerate.yml` commits them, so the copies on
+  `main` can be a few minutes behind.
+- **Removing a record** from `data/` removes its generated file. Nothing is removed while
+  any product with a score file is missing from `data/products/`.
+- **Undoing the switch** means removing the products, organizations and categories from `data/`. The
+  last generated files are then the ones to edit.
