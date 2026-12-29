@@ -147,6 +147,9 @@ def test_small_tree_round_trips(small):
     ("products", "beta", "- url: https://github.com/x/beta", "- url: https://github.com/x/beta # why",
      "# why"),
     ("products", "beta", "comments: A", "description: A", "given twice"),
+    ("products", "beta", "comments: A", "npm:\ncomments: A", "`npm` isn't a list"),
+    ("products", "beta", "comments: A", "npm: [beta]\ncomments: A", "`npm` isn't a list"),
+    ("organizations", "other", "products: []", "products: [{a: b}]", "isn't a list of slugs"),
     ("products", "beta", "https://github.com/x/beta", "https://pypi.org/project/b", "package"),
     ("products", "beta", "channel: A helper that", "channel: > # why\n    A helper that", "# why"),
     ("organizations", "acme", "comments: Kept", "comments: A\ncomments: Kept", "given twice"),
@@ -194,6 +197,20 @@ def test_what_the_older_layout_never_had_is_left_out_by_name():
                  "alder: `main_model`", "alder: `release_date` of", "acme-cloud: artifact https",
                  "open-corpus: `openness_rules`", "serving: `preferred_signals`"):
         assert item in listed
+
+
+def test_every_yaml_comment_is_kept_or_listed():
+    """One on every line of every example, and one after the last line."""
+    tree, context = example_tree()
+    planted = 0
+    for directory in DIRECTORIES:
+        for slug, text in tree[directory].items():
+            lines = [f"{line} # planted-{(planted := planted + 1)}." for line in text.splitlines()]
+            lines.append(f"# planted-{(planted := planted + 1)}.")
+            tree[directory][slug] = "\n".join(lines) + "\n"
+    back, left_out, _ = convert_layout.to_sources(tree, context)
+    found = "\n".join([*left_out, *(t for files in back.values() for t in files.values())])
+    assert [n for n in range(1, planted + 1) if found.count(f"planted-{n}.") != 1] == []
 
 
 def test_two_stewards_stop_the_run():

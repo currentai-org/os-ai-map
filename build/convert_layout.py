@@ -21,7 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import jsonschema
@@ -104,6 +104,9 @@ def _members(tree: Tree, directory: str, problems: list[str]) -> dict[str, list[
         except (KeyError, TypeError, yaml.YAMLError) as e:
             problems.append(f"{directory}/{slug}: no list of products can be read: {e}")
             continue
+        if not isinstance(listed, list) or not all(isinstance(p, str) for p in listed):
+            problems.append(f"{directory}/{slug}: `products` isn't a list of slugs")
+            continue
         for position, product in enumerate(listed, 1):
             found[product].append((slug, position))
             if product not in tree["products"]:
@@ -123,6 +126,9 @@ def _product_to_data(text: str, placed: dict, types: dict[str, str]) -> str:
     for field in reshaped:
         if beside := yaml_comments(fields[field]):
             raise ValueError(f"the YAML comment {beside[0]!r} at `{field}` has no place")
+        if field in types and not (isinstance(record[field], list)
+                                   and all(isinstance(entry, dict) for entry in record[field])):
+            raise ValueError(f"`{field}` isn't a list of artifacts")
     artifacts = [{"type": types[field], **entry}
                  for field in reshaped if field in types for entry in record[field]]
     out = []
@@ -206,8 +212,6 @@ def _product_to_sources(text: str, sources: tuple[data_format.Source, ...],
     record, fields = data_format.parse_yaml(text), split_fields(text)
     # `unscored` says that there is no score file, which is just as plain in the older layout.
     left_out += [f"`{field}`" for field in fields if field in NEW_PRODUCT_FIELDS - {"unscored"}]
-    left_out += [f"the YAML comment {comment!r}" for field, lines in fields.items()
-                 if field in RESHAPED | NEW_PRODUCT_FIELDS for comment in yaml_comments(lines)]
     steward = []
     for link in record["organizations"]:
         if "end_date" in link:
@@ -296,6 +300,9 @@ def to_sources(data: Tree, context: dict) -> tuple[Tree, list[str], list[str]]:
             except (ValueError, yaml.YAMLError) as e:
                 problems.append(f"{directory}/{slug}: {e}")
                 continue
+            # Compared as whole files, so no way of dropping a comment goes unlisted.
+            dropped = Counter(yaml_comments(text)) - Counter(yaml_comments(converted))
+            missing += [f"the YAML comment {comment!r}" for comment in dropped.elements()]
             result[directory][slug] = converted
             left_out += [f"{directory}/{slug}: {item}" for item in missing]
     if problems:
