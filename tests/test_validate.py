@@ -142,11 +142,11 @@ def test_orphan_product_not_in_roster_fails():
     d = _fixture()
     d["products"]["ghost"] = {"name": "ghost", "display_name": "Ghost", "type": "model"}
     errs = validate_sources(d)
-    assert any("exactly one org roster" in e for e in errs)
+    assert any("exactly one category" in e for e in errs)
 
 
-def test_a_product_may_have_no_category_but_not_two():
-    d = _fixture()
+def test_once_data_holds_the_products_one_may_have_no_category_but_not_two():
+    d = _fixture() | {"category_optional": True}
     [slug, *_] = d["products"]
     for category in d["categories"].values():
         category["products"] = [p for p in category["products"] if p != slug]

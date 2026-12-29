@@ -117,7 +117,7 @@ Between live and retired there is a third state: the product still works, still 
 stops on a date somebody has announced. Retirement does not fit it. Retirement here is
 implemented as aliasing a dead slug onto the product that replaced it, and a withdrawal has no
 successor to point at, so the mechanism has nothing to attach to. Dropping the record instead is
-not available either: the gates require a product in at most one category roster and exactly one
+not available either: the gates require a product in exactly one category roster and exactly one
 org roster, and a single-product organization goes with it.
 
 So the product keeps its record and declares the date:

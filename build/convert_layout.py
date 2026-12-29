@@ -6,6 +6,7 @@ in the product's own file (docs/reference/data-format.md, which also says where 
     uv run python -m build.convert_layout to-data --out /tmp/new        # sources/ -> /tmp/new/data/
     uv run python -m build.convert_layout to-sources --root /tmp/new --out /tmp/old   # and back
     uv run python -m build.convert_layout generate      # rewrite this checkout's sources/ from data/
+    uv run python -m build.convert_layout hand-edits    # fail if generating would undo an edit
 
 Text is moved, not rewritten. Every field that is the same in both layouts is copied as it stands in
 the file, with its line breaks, quoting and YAML comments. Only the fields that change shape are
@@ -21,11 +22,16 @@ output that the run would not write also stops it: those two never delete.
 organizations and categories in `sources/` are generated files: CI rewrites them before it reads
 them, and `regenerate.yml` commits them after a merge. A record removed from `data/` then loses its
 file in `sources/` too. Until `data/products/` exists, `generate` does nothing.
+
+**`hand-edits` runs before it in `regenerate.yml`.** A pull request checked before the switch can
+merge after it and change a generated file. Generating would undo that without a word, so the
+command names the file and fails instead.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -37,6 +43,11 @@ from build import data_format
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = ("products", "organizations", "categories")
+
+#: Who commits the generated files, and the first line of that commit in `regenerate.yml`. Other bots
+#: share the address, so only the two together say that a commit is that workflow's.
+BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
+BOT_SUBJECT = "chore(build): regenerate notebook data, notebooks, README badges [bot]"
 
 #: Product fields that `sources/` never had. Any other field without a place there stops the run.
 NEW_PRODUCT_FIELDS = frozenset({"openness_rules", "unscored", "main_model", "checklist", "tags"})
@@ -372,11 +383,9 @@ def _load_data(root: Path, context_root: Path) -> tuple[Tree, dict]:
     return read_data(root), data_format.load(context_root)[0]
 
 
-def generate(root: Path = ROOT, write: bool = True) -> tuple[list[Path], list[str], list[str]]:
-    """Make `sources/` under `root` say what `data/` says: (files that differed, what the older
-    layout leaves out, warnings). With `write=False` only the differences are reported."""
-    if not generates(root):
-        return [], [], []
+def _generated(root: Path) -> tuple[dict[Path, str], dict[Path, str], list[str], list[str]]:
+    """The files `data/` generates and the ones that are there, as path -> text, with what the older
+    layout leaves out and the warnings."""
     data, context = _load_data(root, root)
     # Every product has a score file or says it has none, so a `data/` holding only some of the
     # products is caught here, before the files of all the others are removed.
@@ -390,6 +399,15 @@ def generate(root: Path = ROOT, write: bool = True) -> tuple[list[Path], list[st
               for directory, files in tree.items() for slug, text in files.items()}
     present = {path: path.read_text(encoding="utf-8")
                for directory in DIRECTORIES for path in (base / directory).glob("*.yaml")}
+    return wanted, present, left_out, warnings
+
+
+def generate(root: Path = ROOT, write: bool = True) -> tuple[list[Path], list[str], list[str]]:
+    """Make `sources/` under `root` say what `data/` says: (files that differed, what the older
+    layout leaves out, warnings). With `write=False` only the differences are reported."""
+    if not generates(root):
+        return [], [], []
+    wanted, present, left_out, warnings = _generated(root)
     differing = sorted(path for path in wanted.keys() | present.keys()
                        if wanted.get(path) != present.get(path))
     for path in differing if write else ():
@@ -399,6 +417,45 @@ def generate(root: Path = ROOT, write: bool = True) -> tuple[list[Path], list[st
         else:
             path.unlink()
     return differing, left_out, warnings
+
+
+def hand_edits(root: Path = ROOT) -> list[Path]:
+    """Generated files that a commit other than the bot's changed, and that generating would undo.
+
+    Read against the bot's last commit of generated files, so the checkout needs its history. Before
+    the first one, every file that says something other than `data/` counts.
+    """
+    if not generates(root):
+        return []
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True,
+                              text=True).stdout
+
+    directories = [f"sources/{directory}" for directory in DIRECTORIES]
+    wanted, present, _, _ = _generated(root)
+    paths = wanted.keys() | present.keys()
+    last = git("log", "-1", "--format=%H", "--fixed-strings", "--all-match", f"--author={BOT_EMAIL}",
+               f"--grep={BOT_SUBJECT}", "--", *directories).strip()
+    if last:
+        changed = git("diff", "--name-only", "--no-renames", "-z", last, "HEAD", "--", *directories)
+        paths &= {root / path for path in changed.split("\0") if path}
+
+    def says(files: dict[Path, str], path: Path) -> tuple | None:
+        return content(path.parent.name, files[path]) if path in files else None
+
+    return sorted(path for path in paths if says(wanted, path) != says(present, path))
+
+
+def _hand_edits_command(root: Path) -> int:
+    edited = hand_edits(root)
+    for path in edited:
+        print("EDITED BY HAND:", path.relative_to(root))
+    if edited:
+        print("\nThese files are generated from data/, and generating them now would undo a change that "
+              "was merged into them. Make the change in data/. If data/ is already right, run the "
+              "regenerate workflow by hand with discard_edits on.")
+    return 1 if edited else 0
 
 
 def _generate_command(root: Path, check: bool) -> int:
@@ -418,22 +475,24 @@ def _generate_command(root: Path, check: bool) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("direction", choices=("to-data", "to-sources", "generate"))
+    parser.add_argument("direction", choices=("to-data", "to-sources", "generate", "hand-edits"))
     parser.add_argument("--root", type=Path, default=ROOT,
                         help="directory to read data/ or sources/ from (default: this repository)")
     parser.add_argument("--out", type=Path,
-                        help="directory to write data/ or sources/ into (not for generate)")
+                        help="directory to write data/ or sources/ into (only for to-data and to-sources)")
     parser.add_argument("--check", action="store_true",
                         help="with generate: write nothing, and fail if sources/ is out of date")
     args = parser.parse_args(argv)
-    if (args.direction == "generate") == bool(args.out):
-        parser.error("to-data and to-sources need --out, and generate writes in place")
+    if args.direction.startswith("to-") != bool(args.out):
+        parser.error("to-data and to-sources need --out, and the others work in place")
     if args.check and args.direction != "generate":
         parser.error("--check goes with generate")
     left_out: list[str] = []
     try:
         if args.direction == "generate":
             return _generate_command(args.root, args.check)
+        if args.direction == "hand-edits":
+            return _hand_edits_command(args.root)
         # The scores, the ladders and the list of artifact types stay where they are.
         if args.direction == "to-data":
             tree, warnings = to_data(read_sources(args.root), data_format.load(ROOT)[0])

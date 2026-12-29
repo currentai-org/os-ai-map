@@ -24,11 +24,6 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   of artifact types in `data/artifact_types.yaml`. The build still reads `sources/`
   ([#1393](https://github.com/currentai-org/os-ai-map/pull/1393)).
 
-### Changed
-
-- A product may be in no category. It then gets no overall score and is not published
-  ([#1401](https://github.com/currentai-org/os-ai-map/pull/1401)).
-
 ### Removed
 
 - OpenAI Internal Evals and Anthropic Internal Coding Evals from Benchmark / eval datasets, because neither

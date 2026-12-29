@@ -136,6 +136,14 @@ def test_generated_files_leave_the_commit_an_honest_name_for_the_build(repo):
     assert not clean(repo), "a generated file says something data/ doesn't"
 
 
+@pytest.mark.parametrize("stray", ["sources/products/notes.md", "sources/products/n/nova.yaml",
+                                   "sources/categories/.gitkeep"])
+def test_only_the_files_that_data_generates_may_be_uncommitted(repo, stray):
+    (repo / stray).parent.mkdir(exist_ok=True)
+    (repo / stray).write_text("name: stray\n")
+    assert not declaration_version.worktree_is_clean_for_identity(repo)
+
+
 def test_the_digest_includes_a_generated_file_that_is_not_committed_yet(repo, monkeypatch):
     monkeypatch.setattr(declaration_version, "DECLARATION_INPUTS", convert_layout.DIRECTORIES)
     add_product(repo, "nova")
@@ -172,6 +180,8 @@ def test_the_review_sheet_reads_a_commit_whose_generated_files_are_behind(repo):
 # --- the workflows ----------------------------------------------------------------------------
 
 GENERATE = "uv run python -m build.convert_layout generate"
+#: Reads the committed files on purpose, before `generate` replaces them.
+EDITS = "Stop if a generated file was edited by hand"
 #: What a pull request, a merge or a release reads or publishes. The scheduled workflows read what
 #: the bot committed.
 WORKFLOWS = ("validate", "registry", "regenerate", "scoring-trace", "huggingface", "identity-eval")
@@ -184,7 +194,8 @@ def workflow(name: str) -> dict:
 @pytest.mark.parametrize("name", WORKFLOWS)
 def test_sources_are_generated_before_anything_reads_them(name):
     for job in workflow(name)["jobs"].values():
-        commands = [step["run"].strip() for step in job["steps"] if "run" in step]
+        commands = [step["run"].strip() for step in job["steps"] if "run" in step
+                    and step.get("name") != EDITS]
         first = next(c for c in commands if "python -m build." in c or "pytest" in c)
         assert first == GENERATE, job
 
@@ -245,3 +256,88 @@ def test_a_pull_request_cannot_edit_a_generated_file(published, tmp_path):
     shutil.rmtree(published / "data" / "products")
     commit(published, "as before the switch, when sources/ is edited by hand")
     assert run_step("validate", guard, published, tmp_path).returncode == 0
+
+
+# --- an edit merged into a generated file -----------------------------------------------------
+
+ORG = "sources/organizations/acme-ai.yaml"
+
+
+def edit(repo: Path, old: str, new: str, path: str = ORG) -> None:
+    text = (repo / path).read_text()
+    assert old in text
+    (repo / path).write_text(text.replace(old, new, 1))
+
+
+def names(paths: list[Path], repo: Path) -> list[str]:
+    return [str(path.relative_to(repo)) for path in paths]
+
+
+@pytest.fixture
+def after_the_bot(published, tmp_path) -> Path:
+    """`published` after the bot has committed the generated files once."""
+    add_product(published, "nova")
+    commit(published, "add nova")
+    convert_layout.generate(published)
+    git(published, "push", "--quiet")
+    done = run_step("regenerate", "Commit regenerated artifacts", published, tmp_path)
+    assert done.returncode == 0, done.stderr
+    # GitHub's runner commits as the bot. The step sets that in the checkout it is about to lose.
+    git(published, "config", "user.email", "test@example.invalid")
+    return published
+
+
+def test_an_edit_merged_into_a_generated_file_is_named_and_not_undone(after_the_bot, capsys):
+    repo = after_the_bot
+    assert convert_layout.hand_edits(repo) == []
+    edit(repo, "display_name: ", "display_name: New ")
+    commit(repo, "an edit checked before the switch")
+    add_product(repo, "nimbus")
+    commit(repo, "a later change in data/")
+    assert convert_layout.main(["hand-edits", "--root", str(repo)]) == 1
+    printed = capsys.readouterr().out
+    assert f"EDITED BY HAND: {ORG}" in printed and "categories/serving" not in printed
+
+
+def test_an_edit_made_in_data_too_is_not_reported(after_the_bot):
+    repo = after_the_bot
+    [record] = (repo / "data" / "organizations").rglob("acme-ai.yaml")
+    edit(repo, "display_name: ", "display_name: New ")
+    edit(repo, "display_name: ", "display_name: New ", str(record.relative_to(repo)))
+    commit(repo, "the same edit in both")
+    assert convert_layout.hand_edits(repo) == []
+
+
+def test_a_product_file_added_or_removed_by_hand_is_reported(after_the_bot):
+    repo = after_the_bot
+    (repo / "sources" / "products" / "by-hand.yaml").write_text("name: by-hand\n")
+    (repo / "sources" / "products" / "nova.yaml").unlink()
+    commit(repo, "add one and remove one")
+    assert names(convert_layout.hand_edits(repo), repo) == [
+        "sources/products/by-hand.yaml", "sources/products/nova.yaml"]
+
+
+def test_another_bots_commit_counts_as_an_edit(after_the_bot):
+    """The proposals workflow's pull requests are squashed under the same address."""
+    repo = after_the_bot
+    edit(repo, "display_name: ", "display_name: New ")
+    git(repo, "config", "user.email", convert_layout.BOT_EMAIL)
+    commit(repo, "chore(proposals): apply new-candidate proposals")
+    assert names(convert_layout.hand_edits(repo), repo) == [ORG]
+
+
+def test_before_the_bots_first_commit_only_a_difference_in_layout_is_accepted(repo):
+    edit(repo, "display_name: ", "display_name:   ")
+    commit(repo, "as the switch leaves files it will reformat")
+    assert convert_layout.hand_edits(repo) == []
+    edit(repo, "display_name: ", "display_name: New ")
+    commit(repo, "an edit")
+    assert names(convert_layout.hand_edits(repo), repo) == [ORG]
+
+
+def test_the_edit_check_runs_first_and_can_be_overridden():
+    steps = workflow("regenerate")["jobs"]["regenerate"]["steps"]
+    commands = [step.get("run", "").strip() for step in steps]
+    check = next(step for step in steps if step.get("name") == EDITS)
+    assert commands.index(check["run"]) < commands.index(GENERATE)
+    assert "discard_edits" in check["if"]

@@ -343,7 +343,8 @@ def build_registry(sources: dict) -> tuple[dict[str, list[dict]], list[str], lis
     """Return (tables, errors, warnings).
 
     Errors are structural — a reference that points at nothing, a product with no
-    organization. A product with no category is allowed, and has no `product_categories` row. Those break any downstream join, so they fail.
+    category or no organization. Those break any downstream join, so they fail. Once `data/`
+    holds the products, one may have no category, and then has no `product_categories` row.
 
     Warnings are data-quality: an artifact URL that names no addressable resource,
     such as a GitHub org rather than a repo. Those cost coverage but break nothing,
@@ -544,7 +545,11 @@ def build_registry(sources: dict) -> tuple[dict[str, list[dict]], list[str], lis
     for alias, product_slug in sorted(product_aliases.items()):
         tables["product_aliases"].append({"alias": alias, "product_slug": product_slug})
 
+    placed = {row["product_slug"] for row in tables["product_categories"]}
     owned = {row["product_slug"] for row in tables["product_organizations"]}
+    if not sources.get("category_optional"):
+        for slug in sorted(set(products) - placed):
+            errors.append(f"product '{slug}' is in no category")
     for slug in sorted(set(products) - owned):
         errors.append(f"product '{slug}' has no organization")
 

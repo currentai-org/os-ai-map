@@ -214,7 +214,7 @@ registry, plus the single `sources/taxonomy.yaml` manifest:
   slug must appear in exactly one org roster (validated).
 - **categories**: one file per stack-map category (`name`=slug, `display_name`). Owns the
   ordered product roster (`products:` array). Order equals display order. One product
-  appears in at most one category, and one in none is not published. Category files no longer carry `arc` or cross-category
+  appears in exactly one category. Category files no longer carry `arc` or cross-category
   `order`. Optional `comments` string for curator notes.
 - **products**: one file per product. `name` is the slug (kebab-case); `display_name` is
   the human label. Products do NOT carry an `org:` field; org membership is declared in

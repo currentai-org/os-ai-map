@@ -55,7 +55,7 @@ tags:
   the day the previous one stops. Dates are optional until a product changes hands. Then the earlier
   owner needs an `end_date` and the new one a `start_date`. Neither can be in the future: record a change
   once it has happened.
-- **Category.** One, or none. A product with no category gets no overall score and is not
+- **Category.** One, or none once `data/products/` exists. A product with no category gets no overall score and is not
   published, and `build.validate` names it in a warning. It can name a shared openness ladder in
   `openness_rules`, because it has no category to take one from.
 - **Display order.** The product's place in its category, lowest first. Equal numbers are allowed
@@ -137,5 +137,8 @@ uv run python -m build.convert_layout generate --check  # fail if they are out o
   `main` can be a few minutes behind.
 - **Removing a record** from `data/` removes its generated file. Nothing is removed while
   any product with a score file is missing from `data/products/`.
+- **A change merged into a generated file**, from a pull request that was checked before the switch,
+  stops `regenerate.yml`, which names the file. Make the change in `data/`. If `data/` is already
+  right, run the workflow by hand with `discard_edits` on.
 - **Undoing the switch** means removing the products, organizations and categories from `data/`. The
   last generated files are then the ones to edit.

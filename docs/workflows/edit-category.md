@@ -33,7 +33,7 @@ comments in a shared rubric, are in [`../reference/product-copy.md`](../referenc
    `comments`, and the `products:` roster. `name` is the slug; do not rename it after creation.
 3. **Roster:** to add a product it must already have `sources/products/<slug>.yaml` and
    `sources/scores/<slug>.yaml` (use [`add-product.md`](add-product.md) first), then append its
-   slug. A slug appears in at most one category roster, and a product in none is not published. Order equals display order; reorder by
+   slug. A slug appears in exactly one category roster. Order equals display order; reorder by
    moving slugs.
 4. **Creating a category:** also add it to an arc in `sources/taxonomy.yaml`, or `validate`
    fails with "must appear in exactly one taxonomy arc". New categories normally start as

@@ -17,6 +17,11 @@ on:
   # neither of which is a trigger path, so nothing re-ran and the staleness persisted with no way
   # to clear it. A gate that can block regeneration needs a way to unblock it.
   workflow_dispatch:
+    inputs:
+      discard_edits:
+        description: "Overwrite edits merged into files that are generated from data/"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -46,6 +51,11 @@ jobs:
           enable-cache: true
       - name: Install dependencies
         run: uv sync --locked
+      # A pull request checked before data/ held the products can merge after, and the next step
+      # would undo its edit to a generated file without a word. Does nothing until then.
+      - name: Stop if a generated file was edited by hand
+        if: ${{ !inputs.discard_edits }}
+        run: uv run python -m build.convert_layout hand-edits
       # Once data/products/ exists, the products, organizations and categories in sources/ are
       # generated from it, and what is committed can be a merge behind. Does nothing until then.
       - name: Generate sources/ from data/

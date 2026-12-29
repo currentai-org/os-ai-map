@@ -334,8 +334,9 @@ def declaration_content(root: Path | None = None) -> dict:
     """The declaration tree the digest is taken over: every ``DECLARATION_INPUTS`` entry.
 
     The file set is derived from ``git ls-files``, not the filesystem, so an untracked file
-    cannot enter the digest. Generated files are listed by the tracked files in ``data/``. Raises if a declared input tracks no files, so the digest can never
-    quietly narrow to a subset of the declarations.
+    cannot enter the digest. Generated files are listed by the tracked files in ``data/``. Raises if
+    a declared input tracks no files, so the digest can never quietly narrow to a subset of the
+    declarations.
     """
     base = root or ROOT
     content: dict[str, object] = {}
@@ -400,8 +401,8 @@ def worktree_is_clean_for_identity(root: Path | None = None) -> bool:
     are exactly what ``data/`` generates, because the commit then still determines them.
     """
     base = root or ROOT
-    generated = tuple(f"sources/{name}/" for name in convert_layout.DIRECTORIES
-                      if convert_layout.generates(base))
+    generated = {f"sources/{name}" for name in convert_layout.DIRECTORIES
+                 if convert_layout.generates(base)}
     differing = False
     result = subprocess.run(
         ["git", "-C", str(base), "status", "--porcelain"],
@@ -413,7 +414,10 @@ def worktree_is_clean_for_identity(root: Path | None = None) -> bool:
         if not line:
             continue
         status, path = line[:2], line[3:]
-        if path.startswith(generated) and " -> " not in path:
+        # Only what `generate` writes, a .yaml file directly in one of the directories: it can't
+        # vouch for anything else there.
+        directory, _, name = path.rpartition("/")
+        if directory in generated and name.endswith(".yaml"):
             differing = True
             continue
         if status == "??":
