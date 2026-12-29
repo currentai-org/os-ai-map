@@ -7,6 +7,18 @@ strapline: The most open layer in the map. Every core library the stack imports 
 weights:
   adopt: 0.6
   cap: 0.4
+scoring_recipe:
+  version: 1
+  extends: software
+  derived_from:
+    method: shared software ladder, verified against the hand-authored scores
+    verified_on: '2026-07-30'
+    checker: build/check_rubric.py
+  # Nothing deferred. The two that were - pysyft and feluda - were missing only
+  # `core-gated`, and a read of each repo on 2026-08-12 recorded `ungated`: OpenMined
+  # and Tattle are non-profits with no paid tier and nothing withheld from either tree.
+  # Both then reproduced their recorded 5/open_source. Keeping the key with an empty map
+  # would read as "we defer nothing yet"; removing it says the question was answered.
 products:
 - pytorch
 - tensorflow
@@ -34,18 +46,6 @@ products:
 - pytorch-lightning
 - tinygrad
 - burn
-scoring_recipe:
-  version: 1
-  extends: software
-  derived_from:
-    method: shared software ladder, verified against the hand-authored scores
-    verified_on: '2026-07-30'
-    checker: build/check_rubric.py
-  # Nothing deferred. The two that were - pysyft and feluda - were missing only
-  # `core-gated`, and a read of each repo on 2026-08-12 recorded `ungated`: OpenMined
-  # and Tattle are non-profits with no paid tier and nothing withheld from either tree.
-  # Both then reproduced their recorded 5/open_source. Keeping the key with an empty map
-  # would read as "we defer nothing yet"; removing it says the question was answered.
 comments: 'Horizontal dependencies the model/inference/fine-tuning/UI rows are built on
   top of: DL frameworks, the HF library stack, file formats, and optimization/runtime
   libraries. Software openness vocabulary. Dedup note: peft/trl/torchtune/axolotl/
