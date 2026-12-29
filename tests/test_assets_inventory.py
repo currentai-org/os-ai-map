@@ -1000,6 +1000,32 @@ def test_receipt_validator_rejects_malformed_receipts():
         assert any(needle in p for p in problems), f"{needle}: not caught, got {problems}"
 
 
+def _paged_platform(count: int, total: int | None = None):
+    """A platform that serves models a page at a time: 50 unless asked, never over 100."""
+    def query(_query, variables, _token):
+        size = min(variables.get("first") or 50, 100)
+        start = int(variables.get("after") or 0)
+        end = min(start + size, count)
+        return {"dataModels": {
+            "totalCount": count if total is None else total,
+            "pageInfo": {"hasNextPage": end < count, "endCursor": str(end)},
+            "edges": [{"node": {"id": str(i)}} for i in range(start, end)],
+        }}
+    return query
+
+
+@pytest.mark.parametrize("count", [0, 50, 100, 101, 569])
+def test_the_audit_reads_every_deployed_model_not_the_first_page(count):
+    """The committed receipt stopped at exactly 50, the platform's default page."""
+    fetched = AU.fetch_models("token", query=_paged_platform(count))
+    assert [m["id"] for m in fetched] == [str(i) for i in range(count)]
+
+
+def test_an_audit_that_misses_a_model_is_refused():
+    with pytest.raises(RuntimeError, match="fetched 120 deployed models but the platform counts 121"):
+        AU.fetch_models("token", query=_paged_platform(120, total=121))
+
+
 def test_platform_model_consumers_match_the_receipt(inventory):
     """The inventory's platform_model_consumers must be exactly what the receipt derives --
     so a hand-edit of that field (or of platform_models) without re-running the audit fails,

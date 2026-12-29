@@ -47,15 +47,40 @@ RECEIPT = A.ROOT / "warehouse" / "audits" / "platform_models.json"
 
 # latestRevision.code is fetched to extract references and to digest, but is NEVER written to
 # the receipt -- provenance is the platform `hash` plus a sha256 of the source.
-Q_MODELS = """query($where: JSON){ dataModels(where:$where){ edges{ node{
+# The platform returns 50 models unless asked for more, and 100 at most.
+PAGE_SIZE = 100
+Q_MODELS = """query($where: JSON, $first: Int, $after: String){
+  dataModels(where:$where, first:$first, after:$after){
+    totalCount pageInfo{ hasNextPage endCursor } edges{ node{
   id name dataset{ id name }
   latestRevision{ code language hash }
 } } } }"""
 
 
-def fetch_models(token: str) -> list[dict]:
-    data = graphql(Q_MODELS, {"where": {"org_id": {"eq": ORG_ID}}}, token)
-    return [e["node"] for e in data["dataModels"]["edges"]]
+def fetch_models(token: str, query=graphql) -> list[dict]:
+    """Every deployed model in the org, across pages.
+
+    A census that stops at the first page reports a table only a later model reads as unread, so a
+    result that does not add up to the platform's own count is refused rather than written.
+    """
+    models: dict[str, dict] = {}
+    after = None
+    while True:
+        page = query(
+            Q_MODELS,
+            {"where": {"org_id": {"eq": ORG_ID}}, "first": PAGE_SIZE, "after": after},
+            token,
+        )["dataModels"]
+        models.update((e["node"]["id"], e["node"]) for e in page["edges"])
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        after = page["pageInfo"]["endCursor"]
+    if len(models) != page["totalCount"]:
+        raise RuntimeError(
+            f"fetched {len(models)} deployed models but the platform counts {page['totalCount']}; "
+            "the list changed while it was being read, so run the audit again"
+        )
+    return list(models.values())
 
 
 def _producer_tables() -> set[str]:
