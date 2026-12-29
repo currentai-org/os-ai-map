@@ -16,6 +16,11 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ## [Unreleased]
 
+### Removed
+
+- OpenAI Internal Evals and Anthropic Internal Coding Evals from Benchmark / eval datasets, because neither
+  test set is published anywhere ([#1398](https://github.com/currentai-org/os-ai-map/pull/1398)).
+
 ## [0.7.0] - 2026-12-26
 
 ### Added
