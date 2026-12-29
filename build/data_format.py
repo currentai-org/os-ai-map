@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import dataclass
 from datetime import date
@@ -65,28 +66,50 @@ def read_yaml(path: Path) -> object:
 # --- the shared list of artifact types ------------------------------------------------------
 
 
+class UrlFormat:
+    """The part of a url_format that says where a URL comes from: its host, and its path up to
+    the first placeholder. `https://huggingface.co/datasets/{owner}/{name}` is told apart from a
+    model URL by `/datasets/`, and `https://{name}.example.org/` matches any such host."""
+
+    def __init__(self, url_format: str) -> None:
+        host, slash, path = _bare(url_format).partition("/")
+        path = slash + path.split("{", 1)[0]
+        pieces = re.split(r"\{[a-z_]+\}", host)
+        self.host_varies = len(pieces) > 1
+        self.weight = len("".join(pieces) + path)
+        self._pattern = re.compile("[^/]+".join(map(re.escape, pieces)) + re.escape(path)
+                                   + ("" if path else r"(?=[/?#]|$)"))
+
+    def rest(self, url: str) -> str | None:
+        """What follows the matched part, or the whole address where the host itself varies.
+        None if the URL doesn't have this format."""
+        match = self._pattern.match(_bare(url))
+        if match is None:
+            return None
+        return _bare(url) if self.host_varies else _bare(url)[match.end():]
+
+
 @dataclass(frozen=True)
 class Source:
-    """One place one artifact type comes from. No `prefixes` means any web page."""
+    """One place one artifact type comes from. No `formats` means any web page."""
 
     artifact_type: str
     artifact_source: str
-    prefixes: tuple[str, ...]
+    formats: tuple[UrlFormat, ...]
     artifact_kind: str | None
 
     def identifier(self, url: str) -> str | None:
         """What `url` names here, folded for comparison, or None if it names nothing."""
-        kind = self.artifact_kind if self.prefixes else "homepage"
+        kind = self.artifact_kind if self.formats else "homepage"
         if kind in KINDS:
             ident = id_from_url(kind, url)
             return None if ident is None else fold_for_proposal(kind, ident)
-        rest = max((_bare(url)[len(p):] for p in self.prefixes if _bare(url).startswith(p)),
-                   key=len, default="")
+        rest = next((r for f in self.formats if (r := f.rest(url)) is not None), "")
         return rest.split("#")[0].split("?")[0].strip("/") or None
 
     def key(self, url: str) -> tuple[str, str]:
         """The artifact's identity. A web page is one artifact whatever type it is given."""
-        if not self.prefixes:
+        if not self.formats:
             return ("web", self.identifier(url) or canonical("homepage", url))
         return (f"{self.artifact_source}/{self.artifact_type}", self.identifier(url) or _bare(url))
 
@@ -104,7 +127,7 @@ def artifact_sources(doc: dict) -> tuple[Source, ...]:
         Source(
             entry["artifact_type"],
             source["artifact_source"],
-            tuple(_bare(f).split("{", 1)[0]
+            tuple(UrlFormat(f)
                   for f in [source.get("url_format"), *source.get("other_url_formats", [])] if f),
             source.get("artifact_kind"),
         )
@@ -115,14 +138,14 @@ def artifact_sources(doc: dict) -> tuple[Source, ...]:
 def source_of(artifact_type: str, url: str, sources: tuple[Source, ...]) -> Source | str:
     """The source an artifact comes from, or a sentence saying why the two don't fit.
 
-    The longest matching prefix decides, across every type, so a Hugging Face dataset URL is
+    The longest matching format decides, across every type, so a Hugging Face dataset URL is
     never taken for a model. A homepage may be any page, including one on a code host.
     """
     own = [s for s in sources if s.artifact_type == artifact_type]
     if not own:
         return f"type {artifact_type!r} is not in data/artifact_types.yaml"
-    any_page = next((s for s in own if not s.prefixes), None)
-    matches = [(len(p), s) for s in sources for p in s.prefixes if _bare(url).startswith(p)]
+    any_page = next((s for s in own if not s.formats), None)
+    matches = [(f.weight, s) for s in sources for f in s.formats if f.rest(url) is not None]
     if not matches:
         return any_page or f"{url} is not a URL that type {artifact_type!r} can have"
     best = max(length for length, _ in matches)
@@ -197,6 +220,9 @@ def organization_errors(links: list[dict]) -> list[str]:
             dates[field] = parse_date(value) if value else unset
             if dates[field] is None:
                 errors.append(f"{link['name']}: {field} {value!r} is not a date")
+            elif value and dates[field] > date.today():
+                errors.append(f"{link['name']}: {field} {value} is in the future. Record a change "
+                              f"once it has happened.")
         if None in dates.values():
             continue
         start, end = dates["start_date"], dates["end_date"]
@@ -220,6 +246,21 @@ def organization_errors(links: list[dict]) -> list[str]:
     if not current:
         errors.append("no current owner: one owner needs to have no end_date. "
                       "Use the `unknown` organization if the owner isn't known.")
+    return errors
+
+
+def alias_errors(directory: str, records: dict) -> list[str]:
+    """An old slug resolves to exactly one record, and never to one that is still live."""
+    errors = []
+    claimed: dict[str, str] = {}
+    for slug, record in sorted(records.items()):
+        for alias in record.get("aliases") or []:
+            if alias in records:
+                errors.append(f"{directory}/{slug}: alias {alias!r} is still in use as a slug")
+            if alias in claimed:
+                errors.append(f"{directory}/{slug}: alias {alias!r} is already claimed by "
+                              f"{claimed[alias]}")
+            claimed[alias] = slug
     return errors
 
 
@@ -249,6 +290,9 @@ def check(data: dict) -> tuple[list[str], list[str]]:
                 errors += [f"{directory}/{stem}: {p}" for p in problems]
             else:
                 valid[directory][stem] = record
+
+    for directory in ("products", "organizations"):
+        errors += alias_errors(directory, valid[directory])
 
     # Artifact key -> the products that list it, with each one's entry.
     listed: dict[tuple[str, str], dict[str, dict]] = {}

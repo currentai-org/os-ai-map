@@ -52,7 +52,8 @@ tags:
 - **Organizations.** A role is `owner` or `steward`. There is one owner on any date, and exactly
   one with no `end_date`. A role holds up to its `end_date` and not on it, so a new owner starts on
   the day the previous one stops. Dates are optional until a product changes hands. Then the earlier
-  owner needs an `end_date` and the new one a `start_date`.
+  owner needs an `end_date` and the new one a `start_date`. Neither can be in the future: record a change
+  once it has happened.
 - **Category.** One, or none. A product with no category can name a shared openness ladder in
   `openness_rules`, because it has no category to take one from.
 - **Display order.** The product's place in its category, lowest first. Equal numbers are allowed
@@ -60,7 +61,8 @@ tags:
 - **Scores.** They stay out of this file. A product with no score file says `unscored: true`, so
   that a lost score file is an error.
 - **Old slugs** stay in `aliases`. Combining products into one means listing all their artifacts
-  in the one that remains and adding the retired slugs there.
+  in the one that remains and adding the retired slugs there. An
+  alias can't also be a live slug, and only one product can claim it.
 
 ## Artifacts
 
@@ -95,6 +97,6 @@ overrides yet, so writing one changes no score.
 | A category's `products` | `category` and `display_order` on each product |
 | Every other field | The same field |
 
-The order of an organization's `products` list has no place. It carries no meaning, and only the
-Hugging Face export shows it. A list generated from these files is sorted by slug.
+The order of an organization's `products` list has no place. It carries no meaning:
+the payload sorts the list, and in the registry tables it only sets the order of the rows.
 `sources/taxonomy.yaml` still decides where a category sits.

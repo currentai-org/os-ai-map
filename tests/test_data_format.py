@@ -77,11 +77,24 @@ def test_two_owners_at_once_fail(tree, links):
     assert "both owner at the same time" in only_error(tree)
 
 
+def test_aliases_resolve_to_one_retired_slug(tree):
+    """Old links resolve through aliases, so each has one live destination."""
+    edit(tree, CLOUD, aliases=["alder"])
+    assert "still in use" in only_error(tree)
+    edit(tree, CLOUD, aliases=["relay"])
+    assert "already claimed" in only_error(tree)
+    edit(tree, CLOUD, aliases=None)
+    edit(tree, "organizations/a/acme-ai.yaml", aliases=["birch-lab"])
+    assert "still in use" in only_error(tree)
+
+
 @pytest.mark.parametrize("links, message", [
     ([owner("acme-ai", end_date="2026-03-01")], "no current owner"),
     ([owner("acme-ai"), {"name": "acme-ai", "role": "steward"}], "listed twice"),
     ([owner("acme-ai", start_date="2026-02-30")], "not a date"),
     ([owner("nobody")], "has no file"),
+    ([owner("acme-ai", end_date="2099-01-01")], "in the future"),
+    ([owner("acme-ai", start_date="2099-01-01")], "in the future"),
 ])
 def test_other_broken_ownership_fails(tree, links, message):
     edit(tree, RELAY, organizations=links)
@@ -122,16 +135,22 @@ def test_artifact_that_does_not_fit_the_shared_list_fails(tree, artifact, messag
     assert message in only_error(tree)
 
 
-def test_a_new_type_needs_only_a_list_entry(tree):
+@pytest.mark.parametrize("url_format, url", [
+    ("https://registry.example.org/servers/{server_id}", "https://registry.example.org/servers/a"),
+    ("https://{name}.apps.example.org/", "https://acme.apps.example.org/"),
+    ("https://{name}.apps.example.org", "https://acme.apps.example.org"),
+])
+def test_a_new_type_needs_only_a_list_entry(tree, url_format, url):
     path = tree / "data" / "artifact_types.yaml"
     doc = yaml.safe_load(path.read_text())
     doc["types"].append({"artifact_type": "mcp_server", "name": "MCP server", "description": "x",
                          "sources": [{"artifact_source": "example_registry",
-                                      "url_format": "https://registry.example.org/servers/{id}"}]})
+                                      "url_format": url_format}]})
     path.write_text(yaml.safe_dump(doc))
-    edit(tree, CLOUD, artifacts=[{"type": "mcp_server",
-                                  "url": "https://registry.example.org/servers/acme"}])
+    edit(tree, CLOUD, artifacts=[{"type": "mcp_server", "url": url}])
     assert data_format.run(tree) == ([], [])
+    edit(tree, CLOUD, artifacts=[{"type": "repo", "url": url}])
+    assert "is a mcp_server, not a repo" in only_error(tree)
 
 
 def test_no_artifact_is_a_warning(tree):
