@@ -495,6 +495,7 @@ def test_arxiv_ids_normalize_from_every_form():
     so the DOI is derivable as 10.48550/arXiv.<id> without further parsing."""
     assert artifact_id("arxiv", "https://arxiv.org/abs/2110.14168") == "2110.14168"
     assert artifact_id("arxiv", "https://arxiv.org/pdf/2009.03300v3") == "2009.03300"
+    assert artifact_id("arxiv", "https://arxiv.org/pdf/2009.03300v3.pdf") == "2009.03300"
     assert artifact_id("arxiv", "arxiv:1803.05457") == "1803.05457"
     assert artifact_id("arxiv", "2311.12022") == "2311.12022"
 
