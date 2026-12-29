@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/currentai-org/os-ai-map/docs/schemas/data/override.schema.json",
+  "title": "Override (one file per human exception to a score)",
+  "type": "object",
+  "description": "data/overrides/<product>-<axis>.yaml. A person's decision that a score should differ from what the rules give, with the reason and the day to look at it again. One product has at most one per axis; Git keeps the earlier ones. Nothing reads these yet. See docs/reference/data-format.md.",
+  "required": [
+    "product",
+    "axis",
+    "score",
+    "reason",
+    "decided_by",
+    "decided_on",
+    "review_date"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "product": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "The product's slug."
+    },
+    "axis": {
+      "type": "string",
+      "description": "The scored axis: openness, adoption or capability."
+    },
+    "score": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 5,
+      "description": "The score to use instead: 0 to 5 on openness, 1 to 5 on the other two. Null means that no score should be shown."
+    },
+    "class": {
+      "type": "string",
+      "description": "The openness class that goes with the score. Openness only, and required there unless `score` is null."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Why the rules get this one wrong."
+    },
+    "decided_by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The GitHub handle of the person who decided."
+    },
+    "decided_on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "The day it was decided. ISO 8601, quoted in YAML."
+    },
+    "review_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "The day to look at it again. Passing it is a warning, not a failure. ISO 8601, quoted in YAML."
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Issues, pull requests or rulings behind the decision."
+    }
+  }
+}
