@@ -18,7 +18,7 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
-- An official page as the artifact of 195 products that had none, and one main product for each of the 44
+- An official page as the artifact of 197 products that had none, and one main product for each of the 44
   artifacts that several products share ([#1407](https://github.com/currentai-org/os-ai-map/pull/1407)).
 - The site's database no longer waits for a merge to be published
   ([#1396](https://github.com/currentai-org/os-ai-map/pull/1396)).
@@ -28,7 +28,7 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
-- A new product now needs at least one artifact, which can be its homepage. Four products are listed as
+- A new product now needs at least one artifact, which can be its homepage. Two products are listed as
   exceptions ([#1407](https://github.com/currentai-org/os-ai-map/pull/1407)).
 - Products, organizations and categories are now edited in `data/`, one file each. Their files in
   `sources/` are generated copies with the same content, and a pull request that edits one fails.

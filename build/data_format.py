@@ -42,7 +42,7 @@ SHARDED = {"products", "organizations"}
 # The products allowed to list no artifact, because no page of their own has been accepted. Any other
 # product without one is an error. The reasons are in docs/briefs/2026-12-29-official-pages.csv.
 # Remove a slug when its product gets an artifact.
-NO_ARTIFACT = frozenset({"cursor", "predibase", "sarvam-2t", "snorkel-flow"})
+NO_ARTIFACT = frozenset({"predibase", "sarvam-2t"})
 
 
 class DuplicateKey(yaml.YAMLError):
