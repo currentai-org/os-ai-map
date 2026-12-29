@@ -1,8 +1,8 @@
 # Official pages for products with no artifact, 2026-12-29
 
 At `3c533e5`, 201 products declare no artifact in `sources/products/`. This brief proposes an official
-page for each one, or says why there isn't one (#1387). The list changes no product, score or schema: product
-files have no field for a page yet, so the list waits here until the new file format (#1382) can hold it.
+page for each one, or says why there isn't one (#1387). The pages a maintainer has accepted are now
+artifacts in `data/products/` (#1388).
 
 The full list is the sibling file `docs/briefs/2026-12-29-official-pages.csv`, one row per product.
 
@@ -10,29 +10,52 @@ The full list is the sibling file `docs/briefs/2026-12-29-official-pages.csv`, o
 
 | Status | Products | Meaning |
 |---|---|---|
-| `proposed` | 195 | The page opened and is about this product. Any limit is in the row's note |
-| `not_opened` | 2 | An address is proposed, but neither check could open it |
+| `proposed` | 195 | The page is about this product. Any limit is in the row's note |
+| `held` | 2 | The page was proposed, but a later check raised a question |
 | `exception` | 2 | No page of the product's own was found |
-| `being_removed` | 2 | A private test set, published nowhere. #1398 removes it from the map |
+| `removed` | 2 | A private test set, published nowhere. #1398 removed it from the map |
 
 An independent agent checked 41 of the first list's rows: the 27 whose copies were old or undated, and 14
-others. It also checked the 16 rows that were open questions. Its corrections are included. No person has
-reviewed a row yet, so the `reviewed` column is empty for a maintainer to fill in.
+others. It also checked the 16 rows that were open questions. Its corrections are included.
 
-## Rows that need a decision
+## Review
 
-| Product | Status | Question |
+On 2026-12-29 a maintainer decided the 57 rows that raised a question, and `reviewed` holds that date for
+them. The maintainer decided each group from a written summary with links, and opened two of the pages,
+chat.deepseek.com and poe.com.
+
+| Rows | Question | Decision |
 |---|---|---|
-| deepseek-chat | `not_opened` | Someone needs to open chat.deepseek.com in a browser. |
-| poe | `not_opened` | Someone needs to open poe.com in a browser. The site does not allow automated reading of it. |
-| predibase | `exception` | The product file records that its address now redirects to Rubrik. |
-| sarvam-2t | `exception` | Described only in the announcement of the Sarvam 1 model. |
+| 15 | The product and the company share one home page, because the company is essentially its product | The page counts |
+| 21 | The page doesn't use our name for the product, often because the vendor renamed it | The page counts. Our own names are unchanged |
+| 9 | The page covers one version, one part or something next to the product | Accepted |
+| 7 | The page is an announcement, article or datasheet | Accepted, as the best page found |
+| 1 | `ragaai-catalyst`: the documentation opens, but the service address did not respond | Accepted. Whether the product has ended is a separate question |
+| 2 | `deepseek-chat` and `poe`: automated reading failed | Accepted |
+| 2 | `predibase` and `sarvam-2t` have no page of their own | Kept as exceptions, with no artifact |
 
-For 15 of the `proposed` rows the product and the company share one home page, because the company is
-named after its product or sells little else. Each says so in its note.
+Of the 55 pages accepted in that table, 22 had been read only as copies from before 2026-12-29. After the
+decision an agent read all 22 again that day. Each opened and still covers the same product. Google had moved
+two, `gemini-flash` and `gemini-pro`, from ai.google.dev to aistudio.google.com, so those rows have the new address.
+
+The maintainer accepted the other 142 rows as one batch on the same day, not one by one, and asked for a
+spot check of the remainder. The 72 that had been read only as older or undated copies were chosen for it, and an
+agent tried to read each again on 2026-12-29:
+
+| Rows | Result |
+|---|---|
+| 66 | The page opened, covers the product and shows no new problem. For `apple-core-ml-runtime` only the title could be read |
+| 4 | `github-copilot`, `intel-gaudi-3`, `pipedream` and `wikidata`: only a stored copy could be read, so the live page is not confirmed. Accepted with that limit |
+| 2 | `cursor` and `snorkel-flow`: held, with no artifact |
+
+- `cursor`: the live page says "Cursor is now Grok Build". The [announcement](https://grok.com/news/cursor-is-now-grok-build),
+  dated 2026-11-30, combines the two products, and Grok Build already has its own entry on the map.
+- `snorkel-flow`: the documentation can't be read live, and the company's home page no longer names the product.
+
+The other 70 were read on 2026-12-29 for the first list, live or as a same-day copy.
 
 `anthropic-internal-coding-evals` and `openai-internal-evals` need no decision: neither is published anywhere,
-so neither can have an artifact, and #1398 removes both.
+so neither can have an artifact, and #1398 removed both.
 
 ## Products that are ending
 
@@ -64,7 +87,7 @@ January 6, 2027.
 - A product page was preferred over documentation, and documentation over an announcement.
 - `artifact_type` is `model` for a product of type `model` and `homepage` for everything else.
 - Each page was read by a fetch tool that summarizes the page, not in a browser. It often returns a
-  stored copy, so `page_read` is the date of the copy that was read. 21 copies are from before December,
-  and 6 have no date.
+  stored copy, so `page_read` is the date of the copy that was read. For the rows read again on 2026-12-29
+  it is that day.
 - The notes report what the page said when read. No quote or content hash was recorded, so a row is not
   evidence for a score.

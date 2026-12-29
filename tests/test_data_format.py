@@ -153,7 +153,14 @@ def test_a_new_type_needs_only_a_list_entry(tree, url_format, url):
     assert "is a mcp_server, not a repo" in only_error(tree)
 
 
-def test_no_artifact_is_a_warning(tree):
+def test_a_product_without_an_artifact_fails(tree):
+    edit(tree, CLOUD, artifacts=None)
+    assert "no artifact" in only_error(tree)
+
+
+def test_a_listed_exception_without_an_artifact_is_a_warning(tree, monkeypatch):
+    monkeypatch.setattr(data_format, "NO_ARTIFACT", frozenset({"acme-cloud"}))
+    assert "NO_ARTIFACT" in only_error(tree)  # it still has one, so the exception is out of date
     edit(tree, CLOUD, artifacts=None)
     errors, warnings = data_format.run(tree)
     assert errors == [] and len(warnings) == 1 and "no artifact" in warnings[0]
