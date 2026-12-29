@@ -34,8 +34,9 @@ chat.deepseek.com and poe.com.
 | 2 | `deepseek-chat` and `poe`: automated reading failed | Accepted |
 | 2 | `predibase` and `sarvam-2t` have no page of their own | Kept as exceptions, with no artifact |
 
-Of the 55 pages accepted in that table, 22 were read only as copies from before 2026-12-29, and those were
-not part of the spot check below. `page_read` gives the date of each copy.
+Of the 55 pages accepted in that table, 22 had been read only as copies from before 2026-12-29. After the
+decision an agent read all 22 again that day. Each opened and still covers the same product. Google had moved
+two, `gemini-flash` and `gemini-pro`, from ai.google.dev to aistudio.google.com, so those rows have the new address.
 
 The maintainer accepted the other 142 rows as one batch on the same day, not one by one, and asked for a
 spot check of the remainder. The 72 that had been read only as older or undated copies were chosen for it, and an
@@ -86,7 +87,7 @@ January 6, 2027.
 - A product page was preferred over documentation, and documentation over an announcement.
 - `artifact_type` is `model` for a product of type `model` and `homepage` for everything else.
 - Each page was read by a fetch tool that summarizes the page, not in a browser. It often returns a
-  stored copy, so `page_read` is the date of the copy that was read. For the 66 rows above it is the day
-  the page was read again.
+  stored copy, so `page_read` is the date of the copy that was read. For the rows read again on 2026-12-29
+  it is that day.
 - The notes report what the page said when read. No quote or content hash was recorded, so a row is not
   evidence for a score.
