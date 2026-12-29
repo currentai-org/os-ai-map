@@ -12,7 +12,8 @@ The full list is the sibling file `docs/briefs/2026-12-29-official-pages.csv`, o
 |---|---|---|
 | `proposed` | 195 | The page opened and is about this product. Any limit is in the row's note |
 | `not_opened` | 2 | An address is proposed, but neither check could open it |
-| `exception` | 4 | No page of the product's own was found |
+| `exception` | 2 | No page of the product's own was found |
+| `being_removed` | 2 | A private test set, published nowhere. #1398 removes it from the map |
 
 An independent agent checked 41 of the first list's rows: the 27 whose copies were old or undated, and 14
 others. It also checked the 16 rows that were open questions. Its corrections are included. No person has
@@ -24,13 +25,14 @@ reviewed a row yet, so the `reviewed` column is empty for a maintainer to fill i
 |---|---|---|
 | deepseek-chat | `not_opened` | Someone needs to open chat.deepseek.com in a browser. |
 | poe | `not_opened` | Someone needs to open poe.com in a browser. The site does not allow automated reading of it. |
-| anthropic-internal-coding-evals | `exception` | A private test set. The row holds the public document its score file cites. |
-| openai-internal-evals | `exception` | A private test set. The row holds the public document its score file cites. |
 | predibase | `exception` | The product file records that its address now redirects to Rubrik. |
 | sarvam-2t | `exception` | Described only in the announcement of the Sarvam 1 model. |
 
 For 15 of the `proposed` rows the product and the company share one home page, because the company is
 named after its product or sells little else. Each says so in its note.
+
+`anthropic-internal-coding-evals` and `openai-internal-evals` need no decision: neither is published anywhere,
+so neither can have an artifact, and #1398 removes both.
 
 ## Products that are ending
 
