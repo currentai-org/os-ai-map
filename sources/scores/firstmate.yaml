@@ -1,0 +1,118 @@
+product: firstmate
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI
+    source:
+      value: public
+      detail: the instructions, skills, shell scripts and tests that make up the product are the repository a user clones
+    core-gated:
+      value: ungated
+      detail: a personal project with no paid tier or hosted edition, and the repository tree has no enterprise path or
+        license key
+    free_text:
+    - no managed tier
+    - model-agnostic
+  confidence: high
+  note: firstmate is MIT-licensed, and the product is the public repository itself, which a user clones and runs inside
+    their own coding agent. Nothing is sold beside it; the coding agents it directs bill through their own vendors.
+  raw: license:MIT(OSI);source:public(the instructions, skills, shell scripts and tests that make up the product are the
+    repository a user clones);no managed tier; model-agnostic;core-gated:ungated(a personal project with no paid tier or
+    hosted edition, and the repository tree has no enterprise path or license key)
+  last_verified: '2026-12-28'
+  sources:
+  - url: https://raw.githubusercontent.com/kunchenguid/firstmate/main/LICENSE
+    shows: 'LICENSE body, read in full: the standard "MIT License" text under "Copyright (c) 2026 Kun Chen", with no added
+      terms.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 945016bd37e1ba7211622ef60ee1d23ab727896ba7710edd21e8fbe983863969
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/kunchenguid/firstmate/main/README.md
+    shows: '"There is no app to install: this repository is the product, a folder of instructions, skills and scripts your
+      agent follows."; "By default everything runs on your computer, with the agents and subscriptions you already have."'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 792b71e12e547114fcdde8b90bff91d466745e961b9c7924dcb42cf984c62b31
+    establishes:
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/kunchenguid/firstmate
+    shows: 'Repo record for kunchenguid/firstmate: "fork": false, "archived": false, "language": "Shell", "spdx_id": "MIT",
+      "created_at": "2026-06-12T03:21:10Z", "pushed_at": "2026-12-28T11:25:35Z".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: c799245b139d838fb7c8e820591043843d2e193be596b4e2ea1137b91442a9e6
+    establishes:
+    - source
+  - url: https://api.github.com/repos/kunchenguid/firstmate/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 1,021 entries: AGENTS.md, bin/ with the supervision and backend
+      scripts, skills/, per-harness folders such as .claude/ and .codex/, docs/ and tests/, and one root LICENSE, with no
+      ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: eaeb8f0c8ab280955dc1ee36ddbd003086ce8b54fd7b519bf3b88b2e05bf3cec
+    establishes:
+    - source
+    - core-gated
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  note: GitHub stars are the signal read for firstmate, which publishes no package or release and is installed by cloning
+    its repository. A star is not a use, so this shows attention rather than usage.
+  sources:
+  - url: https://api.github.com/repos/kunchenguid/firstmate
+    shows: 'Repo record for kunchenguid/firstmate: "stargazers_count": 9827, "forks_count": 2938.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: c799245b139d838fb7c8e820591043843d2e193be596b4e2ea1137b91442a9e6
+  - url: https://api.github.com/repos/kunchenguid/firstmate/releases?per_page=100
+    shows: The releases list is empty, so there are no release downloads to count.
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d
+capability:
+  score: 2
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against yylo
+  value: Coordinates terminal coding agents from one conversation - a lead agent hands each task to a crewmate in its own
+    git worktree and terminal window, across eight supported coding agents and ten session backends; a zero-token watcher
+    wakes the lead only when a crewmate needs it; results come back as pull requests, local merges or written reports; optional
+    second mates extend the crew to other machines. Not an agent itself, and no standardized benchmark result.
+  relative_to: yylo
+  relation: at
+  confidence: medium
+  note: firstmate directs coding agents the user already runs rather than being one, and sits with YYLO, which coordinates
+    agent sessions at the same layer. firstmate carries each task through to a pull request or a report, while YYLO adds
+    validation receipts and a durable engineering record. Neither has third-party benchmark coverage.
+  comparison:
+    last_attested: '2026-12-28'
+    sources:
+    - url: https://yylo.dev
+      shows: 'YYLO "coordinates multi-harness agent sessions, enforces deterministic safeguards, and makes every task and
+        merge inspectable"; "YYLO routes work to an agent and preserves its worktree, model, and session provenance"; PR
+        and deployment are "product direction—not claims about the current release".'
+      accessed: '2026-12-28'
+      http_status: 200
+      content_sha256: a8ee3f19ed393fe324a49934c09be4de592fa1714ff6e228dc553c7f5a273ea5
+  last_verified: '2026-12-28'
+  sources:
+  - url: https://raw.githubusercontent.com/kunchenguid/firstmate/main/README.md
+    shows: '"It runs a crew of agents for you, each in its own clean git worktree, and brings back pull requests ready for
+      your review."; "Works with Claude Code, Grok, Pi, Oh My Pi, Codex, OpenCode, Cursor and Antigravity, on macOS and Linux."'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 792b71e12e547114fcdde8b90bff91d466745e961b9c7924dcb42cf984c62b31
+  - url: https://raw.githubusercontent.com/kunchenguid/firstmate/main/docs/architecture.md
+    shows: '"firstmate is an agent distro for running a crew of agents."; it "supervises the fleet with a zero-token event-driven
+      watcher, and brings you finished PRs, approved local merges, or investigation reports"; "Optional secondmates extend
+      this to persistent local or whole-home remote second mates".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 1f7d0a4dcf8d7b188834a26d04a7cf89e68ab615fd0bac8942bae660ab7494dc
