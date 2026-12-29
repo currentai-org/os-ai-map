@@ -34,6 +34,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from build.rubrics import RUBRICS
+
 ROOT = Path(__file__).resolve().parents[1]
 
 # The license tiers that are open by an external standard, per ladder. Everything else is
@@ -105,7 +107,7 @@ def test_every_class_in_a_bucket_is_a_declared_class():
 
 def _ladders():
     """Every recipe that carries a formula: the shared ladders and the own-ladder categories."""
-    for path in sorted((ROOT / "sources" / "rubrics").glob("*.yaml")):
+    for path in sorted((ROOT / RUBRICS).glob("*.yaml")):
         yield f"rubrics/{path.stem}", yaml.safe_load(path.read_text())
     for path in sorted((ROOT / "sources" / "categories").glob("*.yaml")):
         recipe = (yaml.safe_load(path.read_text()) or {}).get("scoring_recipe") or {}
@@ -163,7 +165,7 @@ def test_permissive_non_osi_rung_is_pinned():
     is pinned rather than left to `check_rubric`, which can only test rungs that fire.
     Change the numbers here deliberately or not at all.
     """
-    recipe = yaml.safe_load((ROOT / "sources" / "rubrics" / "software.yaml").read_text())
+    recipe = yaml.safe_load((ROOT / RUBRICS / "software.yaml").read_text())
     rungs = [
         rule
         for rule in recipe["openness"]["formula"]

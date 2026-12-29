@@ -22,6 +22,7 @@ import yaml
 from referencing import Registry, Resource
 
 from build.identity import KINDS, canonical, fold_for_proposal, id_from_url
+from build.rubrics import rubrics_dir
 from build.validate import OPENNESS_CLASSES
 from build.vocabulary import axes, parse_date
 
@@ -194,7 +195,7 @@ def load(root: Path = ROOT) -> tuple[dict, list[str]]:
         errors.append(f"data/artifact_types.yaml: {e}")
     data["checklists"] = {p.stem for p in (base / "checklists").glob("*.yaml")}
     data["scored"] = {p.stem for p in (root / "sources" / "scores").glob("*.yaml")}
-    data["rubrics"] = {p.stem for p in (root / "sources" / "rubrics").glob("*.yaml")}
+    data["rubrics"] = {p.stem for p in rubrics_dir(root).glob("*.yaml")}
     return data, errors
 
 
@@ -321,7 +322,7 @@ def check(data: dict, *, artifacts_required: bool = False) -> tuple[list[str], l
         if product.get("category") and product["category"] not in data["categories"]:
             fail(f"category {product['category']!r} has no file")
         if product.get("openness_rules") and product["openness_rules"] not in data["rubrics"]:
-            fail(f"openness_rules {product['openness_rules']!r} isn't in sources/rubrics/")
+            fail(f"openness_rules {product['openness_rules']!r} isn't in methods/gap_map_v1/rubrics/")
         if product.get("checklist") and product["checklist"] not in data["checklists"]:
             fail(f"checklist {product['checklist']!r} isn't in data/checklists/")
         if product.get("unscored") and slug in data["scored"]:

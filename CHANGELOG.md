@@ -29,6 +29,9 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- The scoring rubrics that categories share moved from `sources/rubrics/` to
+  `methods/gap_map_v1/rubrics/`, with the same content
+  ([#1406](https://github.com/currentai-org/os-ai-map/pull/1406)).
 - A new product now needs at least one artifact, which can be its homepage. Two products are listed as
   exceptions ([#1407](https://github.com/currentai-org/os-ai-map/pull/1407),
   [#1410](https://github.com/currentai-org/os-ai-map/pull/1410)).

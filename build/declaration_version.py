@@ -72,7 +72,7 @@ Because the digest and this identity code are both read from the working tree wh
 ``source_git_sha`` is ``HEAD``, a worktree that disagrees with ``HEAD`` yields an id no commit can
 reproduce. ``resolve`` therefore FAILS CLOSED on either kind of disagreement: a dirty TRACKED file
 anywhere (dirty declarations, or a dirty ``build/declaration_version.py`` / future evaluator), or
-an UNTRACKED file under ``sources/`` (a declaration the commit does not carry). The digest itself
+an UNTRACKED file under ``sources/``, ``data/`` or ``methods/`` (a declaration the commit does not carry). The digest itself
 reads only tracked files, so an untracked file cannot enter it silently; the guard additionally
 refuses it so the mismatch surfaces rather than passing. A diagnostic value over a dirty tree
 requires an explicit opt-in (``allow_dirty`` / CLI ``--allow-dirty``).
@@ -97,6 +97,7 @@ from pathlib import Path
 import yaml
 
 from build import convert_layout
+from build.rubrics import RUBRICS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -132,6 +133,10 @@ DECLARATION_INPUTS: tuple[str, ...] = (
     "taxonomy.yaml",
     "verification_queue.yaml",
 )
+
+# Declaration inputs kept outside sources/. The digest keys them by name, so moving one there left it
+# unchanged.
+LOCATIONS: dict[str, str] = {"rubrics": RUBRICS}
 
 # Policy inputs — excluded from source_content_digest because they carry their OWN version and
 # are applied in a downstream layer, not in the declaration compile. The binding has TWO parts,
@@ -341,7 +346,9 @@ def declaration_content(root: Path | None = None) -> dict:
     base = root or ROOT
     content: dict[str, object] = {}
     for name in DECLARATION_INPUTS:
-        rel = f"sources/{name}"
+        rel = LOCATIONS.get(name, f"sources/{name}")
+        if not (base / rel).exists():
+            rel = f"sources/{name}"  # a commit from before it moved
         if name in convert_layout.DIRECTORIES and convert_layout.generates(base):
             # Generated from data/ and committed only after a merge, so what git tracks here can be
             # a merge behind. The records it tracks in data/ say which files there are.
@@ -387,8 +394,8 @@ def worktree_is_clean_for_identity(root: Path | None = None) -> bool:
       * any TRACKED file modified/staged/deleted/renamed, ANYWHERE — the digest and this identity
         code are read from the working tree, so dirty declarations OR dirty identity/evaluator
         code change the computed id while ``source_git_sha`` still names ``HEAD``;
-      * any UNTRACKED file under ``sources/``, or under ``data/``, which ``sources/`` is generated
-        from — ``declaration_content`` reads only tracked files,
+      * any UNTRACKED file under ``sources/``, under ``methods/``, or under ``data/``, which
+        ``sources/`` is generated from — ``declaration_content`` reads only tracked files,
         so such a file cannot silently enter the digest, but its presence means the working tree
         carries a declaration the commit does not, so the id is refused rather than emitted
         against a tree that disagrees with ``HEAD``.
@@ -422,7 +429,7 @@ def worktree_is_clean_for_identity(root: Path | None = None) -> bool:
             continue
         if status == "??":
             # Untracked: dirty only when it is a declaration the commit lacks.
-            if path.startswith(("sources/", "data/")):
+            if path.startswith(("sources/", "data/", "methods/")):
                 return False
         else:
             # Any tracked change, anywhere in the worktree.

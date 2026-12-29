@@ -16,7 +16,7 @@ from build.resolution import LEDGER
 from build.vocabulary import (axes, country_codes, is_iso_date, language_codes,
                               SIGNAL_TYPES)
 
-from build.rubrics import dimension_vocabulary
+from build.rubrics import dimension_vocabulary, rubrics_dir
 from build.taxonomy import category_entry, category_statuses
 
 # The holds file, read for the unresolved-capability check; a seam on validate_sources for tests.
@@ -119,12 +119,15 @@ LANGUAGES_REQUIRED_CATEGORIES: frozenset[str] = frozenset({"language_specific_da
 def load_sources(root: Path) -> dict:
     from build.convert_layout import generates  # its reader of data/ imports this module
 
+    def _files(directory):
+        return {p.stem: yaml.safe_load(p.read_text()) for p in sorted(directory.glob("*.yaml"))}
+
     def _dir(name):
-        return {p.stem: yaml.safe_load(p.read_text()) for p in sorted((root / "sources" / name).glob("*.yaml"))}
+        return _files(root / "sources" / name)
     data = {
         "organizations": _dir("organizations"),
         "categories": _dir("categories"),
-        "rubrics": _dir("rubrics"),
+        "rubrics": _files(rubrics_dir(root)),
         "products": _dir("products"),
         "scores": _dir("scores"),
         "taxonomy": yaml.safe_load((root / "sources" / "taxonomy.yaml").read_text()),

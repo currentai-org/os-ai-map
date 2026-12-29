@@ -33,7 +33,7 @@ MOF/OSI, which is why `components` and `note` read as editorial prose.
 `scoring_recipe` that names an ordered rule list over dimension values, and
 `build/check_rubric.py` replays it against each product's recorded `components` to check that
 the recorded score is the one the rules produce. Most recipes `extend` a shared ladder in
-[`sources/rubrics/`](../../sources/rubrics/) rather than restating one: `software.yaml` covers
+[`methods/gap_map_v1/rubrics/`](../../methods/gap_map_v1/rubrics/) rather than restating one: `software.yaml` covers
 the software categories directly plus the software half of `safeguards`, `model.yaml` the fine-tuned and guardrail models. A category holding more
 than one kind of product maps `extends` per product type.
 
@@ -233,7 +233,7 @@ Two things worth knowing about the shape of it:
 
 ### Creative Commons, vendor terms and other tier extensions
 
-The license tiers in `sources/rubrics/pretrained.yaml` and `model.yaml` grow as new corpora and
+The license tiers in `methods/gap_map_v1/rubrics/pretrained.yaml` and `model.yaml` grow as new corpora and
 vendor terms reach the map. Each addition is argued on the tiers' own test — does the license
 cap who may use the artifact, or at what scale — not on the license family's reputation.
 
@@ -642,7 +642,7 @@ the hosted product beside it.
 
 Every one of the ungated cases above is a product a `commercial:` clause would have scored
 4/open_core — on the vendor selling something at all. The rule is stated here and in
-`sources/rubrics/software.yaml` so it is applied from the rule rather than inferred from a
+`methods/gap_map_v1/rubrics/software.yaml` so it is applied from the rule rather than inferred from a
 precedent somebody happened to read.
 
 One caveat for anyone applying it: not every `core-gated: gated` in the corpus was recorded
@@ -762,7 +762,7 @@ The cases it has settled:
 ### What `partial` and `closed` source mean
 
 Ruling R-2026-12-13-c defines two of the software ladder's three `source` values in
-`sources/rubrics/software.yaml`. The third, `public`, means the running product builds from the
+`methods/gap_map_v1/rubrics/software.yaml`. The third, `public`, means the running product builds from the
 published repo.
 
 - **`partial`:** source implementing some substantive functionality of the evaluated product is
@@ -964,7 +964,7 @@ open, Hailo's Dataflow Compiler is registration-gated. Both of its own answers a
 neither describes the system anyone runs. It plugs into a `raspberry-pi-5`, and takes that board's
 score.
 
-This is recorded as an `accessory_host` dimension in `sources/rubrics/hardware.yaml` rather than
+This is recorded as an `accessory_host` dimension in `methods/gap_map_v1/rubrics/hardware.yaml` rather than
 as an extra rung. The rung version — `{schematics: partial, toolchain: partial}` → 4 — would have
 reproduced the number the HAT then held and been non-monotonic: `ti-am67a` and
 `qualcomm-dragonwing-rb3-gen-2` both record `{partial, open}` and score 3, so it would have ranked
@@ -1035,7 +1035,7 @@ one recording `datasheets: nda` or `availability: gated` — matches no rung ins
 category defers it with a reason. That is a weaker claim than 1/restricted, and the only one the
 evidence supports: being unable to read a datasheet is not the same finding as a vendor gating the
 part behind an NDA, and one rung cannot tell the two apart. The tier stays written down in
-`sources/rubrics/hardware.yaml`'s comments so the vocabulary is not lost, and becomes a rung the
+`methods/gap_map_v1/rubrics/hardware.yaml`'s comments so the vocabulary is not lost, and becomes a rung the
 first time a part actually needs it.
 
 ### Reaching buyers through module partners is a retail channel, not a proxy for one
@@ -1171,7 +1171,7 @@ A dataset ladder cannot ask the software question or the model question: there i
 to self-host and no weights to download, so `source` and `core-gated` have nothing to bind to.
 What decides a dataset's openness instead is whether you can get it, whether the license that
 covers it covers all of it, and whether anything documents what is inside — availability,
-license, documentation, in that order of weight. `sources/rubrics/dataset.yaml` declares all
+license, documentation, in that order of weight. `methods/gap_map_v1/rubrics/dataset.yaml` declares all
 three; no dataset or benchmark category asks a fourth.
 
 ### An answer withheld is a different limitation from a locked door
@@ -1215,7 +1215,7 @@ collapse them back into a single rung without moving any score.
 
 ### When the local checker and the warehouse must agree on "no license"
 
-`sources/rubrics/dataset.yaml` declares `none` under its `unstated` tier and `closed` and
+`methods/gap_map_v1/rubrics/dataset.yaml` declares `none` under its `unstated` tier and `closed` and
 `proprietary` under its `proprietary` tier, explicitly, rather than leaving them to
 `check_rubric`'s definitional fallback, which resolves those three values, and only those, to a
 tier *named* `proprietary`; any other unmapped name abstains. Leaving the values implicit put the local checker and the warehouse in
