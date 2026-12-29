@@ -91,11 +91,12 @@ claims.
 | Doc | What it governs |
 |---|---|
 | [`architecture/data-architecture.md`](architecture/data-architecture.md) | The namespaces, the target DAG, the gates and their protected edges |
-| [`architecture/adr-001-repo-owns-scoring-semantics.md`](architecture/adr-001-repo-owns-scoring-semantics.md) | Why the repository is the only implementation of the scoring rules |
+| [`architecture/adr-001-repo-owns-scoring-semantics.md`](architecture/adr-001-repo-owns-scoring-semantics.md) | Replaced by ADR-006; its rules apply to each score until that score switches |
 | [`architecture/adr-002-registry-curated-catalog-discovered.md`](architecture/adr-002-registry-curated-catalog-discovered.md) | `registry` versus `catalog`, and which tables are misfiled today |
 | [`architecture/adr-003-repository-scope-boundary.md`](architecture/adr-003-repository-scope-boundary.md) | What this repository governs, and what belongs to the platform |
 | [`architecture/adr-004-machine-proposals-and-the-public-tail.md`](architecture/adr-004-machine-proposals-and-the-public-tail.md) | Machines propose, humans accept: the tail tier and who may merge what |
 | [`architecture/adr-005-closed-product-inclusion.md`](architecture/adr-005-closed-product-inclusion.md) | Why closed products are on the map, and the guidance for the borderline ones |
+| [`architecture/adr-006-public-rules-scoring-on-the-platform.md`](architecture/adr-006-public-rules-scoring-on-the-platform.md) | Who owns scoring: public rules here, scoring code on the platform, and what a switch requires |
 | [`architecture/current-state-dag.md`](architecture/current-state-dag.md) | Generated dependency graph |
 
 The inventory those documents specify is [`warehouse/assets.yaml`](../warehouse/assets.yaml),

@@ -194,8 +194,8 @@ CHRONOLOGY_BACKLOG: dict[str, dict[str, str]] = {
             "ADR mechanics — the Consequences section saying which parts of ADR-002 this "
             "decision replaces, which is what a Consequences section is for",
         "#384":
-            "open work — the openness chain the repo will retire. A pointer to work that has "
-            "not happened",
+            "open work — the openness chain ADR-006 keeps until openness switches. A pointer to "
+            "work that has not happened",
     },
     "docs/architecture/adr-004-machine-proposals-and-the-public-tail.md": {
         "supersedes":
@@ -210,7 +210,7 @@ CHRONOLOGY_BACKLOG: dict[str, dict[str, str]] = {
             "open work — the repo-side Phase 4 gate, which the source-run and reconciliation "
             "sections point to as the reader of per-dataset run evidence",
         "#384":
-            "open work — the Phase-7 retirement the repo drives but does not own",
+            "open work — the platform openness chain, which ADR-006 keeps until openness switches",
         "#412":
             "open work — Phase 8, which lands release manifests and ends the split this "
             "section describes",

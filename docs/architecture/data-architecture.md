@@ -9,8 +9,10 @@ Those are session-scoped and live outside the repository. Phase status and the r
 ledger are derived by `build/assets.py`, not authored.
 
 Two architecture decision records carry the ownership and namespace decisions in full:
-`adr-001-repo-owns-scoring-semantics.md` and
-`adr-002-registry-curated-catalog-discovered.md`.
+`adr-006-public-rules-scoring-on-the-platform.md` and
+`adr-002-registry-curated-catalog-discovered.md`. ADR-006 replaces
+`adr-001-repo-owns-scoring-semantics.md`, whose rules still apply to each score until that score
+switches (AD-1).
 
 The asset inventory this document specifies is `warehouse/assets.yaml`, gated by
 `tests/test_assets_inventory.py`.
@@ -19,11 +21,11 @@ The asset inventory this document specifies is `warehouse/assets.yaml`, gated by
 
 Rework the Gap Map data architecture so that every dataset, model, gate, and publication step has a clear semantic role, owner, grain, and dependency.
 
-The target system must preserve the repository as the source of truth while allowing OSO to collect external observations, calculate candidate assessments, retain history, surface disagreements, and serve current releases at scale.
+The target system must preserve the repository as the source of truth for identity and scoring rules while allowing OSO to collect external observations, run the scoring, retain history, surface disagreements, and serve current releases at scale.
 
 The architecture must make these distinctions explicit:
 
-- **Declared:** accepted identity, policy, rubric, evidence, and assessment data in the repository.
+- **Declared:** accepted identity, policy and rubric data in the repository, with the evidence and assessments of each score that has not switched (AD-1).
 - **Discovered:** external products and artifacts that may or may not belong in the curated map.
 - **Observed:** measurements or source responses collected at a point in time.
 - **Evaluated:** deterministic facts, candidate assessments, and reconciliation results produced from declarations and observations.
@@ -33,7 +35,7 @@ The primary design rule is:
 
 > Automate observations and deterministic derivations aggressively; automate acceptance cautiously.
 
-No warehouse model or agent may silently replace an accepted assessment in `sources/`. Machine-produced changes return to the repository as reviewable proposals.
+No warehouse model or agent may silently replace an accepted assessment. Until a score switches (AD-1), machine-produced changes to it return to the repository as reviewable proposals. ADR-004 governs which changes a person must approve.
 
 ## 2. Current state
 
@@ -57,9 +59,22 @@ The redesign must evolve this system without interrupting the existing map, regi
 
 These decisions are part of the specification. Changing one requires an explicit architecture decision record rather than an incidental implementation choice.
 
-### AD-1: The repository owns scoring semantics
+### AD-1: The repository owns the scoring rules; the platform runs them
 
-The repository owns:
+ADR-006 is the decision. The repository owns the public rules: prompts, formulas, evals, screening
+limits and human decisions. OSO holds and runs the scoring code, which applies those rules and adds
+none of its own. Agents produce facts and never pick a score directly. A person approves every
+change to the rules.
+
+Each score moves to this arrangement at its own switch, which a person approves:
+
+| Score | Accepted record and canonical evaluator |
+|---|---|
+| Openness | repository |
+| Adoption | repository |
+| Capability | repository |
+
+For a score whose row says `repository`, the repository owns:
 
 - product, organization, category, artifact, alias, and lineage identity;
 - category membership and taxonomy;
@@ -68,11 +83,19 @@ The repository owns:
 - accepted axis assessments;
 - release construction.
 
-OSO may execute repository-owned logic or materialize its output, but it must not contain an independently maintained interpretation of the same rubric indefinitely.
+OSO may execute that logic or materialize its output, and acceptance occurs through a repository change.
 
-Scaling research to thousands of products does not change this ownership. Agents and warehouse models may generate observations and candidate assessments at scale; acceptance still occurs through a repository change.
+For a score that has switched, the first three items stay with the repository, the platform's
+evaluator is the canonical one, current results come from the API, and each release keeps a fixed copy
+of the scores in the repository.
+
+Before and after a switch, OSO must not contain an independently maintained interpretation of a rule.
+A rule the code needs is declared here.
 
 ### AD-2: OSO owns observation history and candidate computation
+
+For a score that has switched (AD-1), OSO also owns the scoring code and the current scores. A full
+export of that data and code is required, and is tested before the first switch (ADR-006).
 
 OSO owns:
 
@@ -144,9 +167,11 @@ Published outputs must identify the source commit and the complete set of inputs
 
 Consumers must be able to determine whether joined tables belong to the same release.
 
+Each release keeps a fixed copy of its scores in the repository (ADR-006).
+
 ### AD-8: Openness parity is transitional
 
-`openness_facts`, `openness_computed`, and `check_parity` remain during migration. They may be retired only after the repository-owned evaluator emits equivalent queryable trace tables and dual-running demonstrates complete agreement over multiple releases.
+`openness_facts`, `openness_computed`, the repository's evaluator and `check_parity` all remain until openness switches (AD-1). Agreement between the two computations over multiple releases is evidence for that switch. It does not retire the platform's computation. After the switch the repository's evaluator is the duplicate, and `check_parity` goes when there is no second implementation left to compare.
 
 ## 4. Target namespaces
 
@@ -919,7 +944,7 @@ is `openness` on every row; the column is retained so the grain is forward-compa
 trace already exists as `evaluation.product_adoption_measurements`, and capability is recorded
 verbatim.
 
-**No second scoring implementation** — this is ADR-001's whole point. Every value is transcribed
+**The trace is not another scoring implementation.** Every value is transcribed
 from `build/check_rubric.py`, the single owner of the ladder walk: the rung walk is
 `walk_formula_trace` (which `walk_formula`, and so `score_openness` / `check_parity` /
 `check_recipe`, now projects), the facts are `trace_openness().facts`, and the per-part license
@@ -1353,7 +1378,8 @@ Do not equate “repo bands higher than stars” with error. Stars are a fallbac
 
 ## 9. Openness single-homing migration
 
-Do not delete the warehouse implementation first.
+Do not delete either implementation before openness switches (AD-1). ADR-006 decides that scoring runs
+on the platform, so the duplicate at the end of this migration is the repository's evaluator.
 
 ### 9.1 Build the canonical trace
 
@@ -1380,12 +1406,12 @@ For at least two complete releases:
 
 ### 9.3 Retire the duplicate
 
-Only after dual-run acceptance:
+Only after dual-run acceptance and the openness switch:
 
-- identify every consumer of `evidence.product_evidence`, `scores.openness_facts`, and `scores.openness_computed`;
-- migrate consumers to the repository-derived trace or release tables;
+- identify every consumer of the repository's evaluator and of the trace it publishes;
+- migrate consumers to the platform's score tables, the API or the release copy;
 - remove scheduled dependencies;
-- archive mirror files and manifest entries with a retirement note;
+- archive retired files and manifest entries with a retirement note;
 - remove `check_parity` only when there is no independent implementation left to compare;
 - preserve historical tables or compatibility views for a defined deprecation window.
 
@@ -1443,8 +1469,8 @@ The repository layout mirrors the warehouse: `models/<dataset>/<table>.<ext>` ma
 `currentai.<dataset>.<table>`. The path is the fully-qualified table name, so the mapping
 is derivable rather than conventional, and no separate filename rule needs policing.
 
-Fully migrated — after Phase 7 has retired the duplicate openness chain and Phase 8 has
-published releases:
+Fully migrated, after Phase 8 has published releases. The mirrors of the platform's openness chain
+under `evidence/` and `scores/` also remain until openness switches (AD-1):
 
 ```text
 warehouse/
@@ -1522,9 +1548,8 @@ there is no authored model to hold. Their `assets.yaml` entries name the build s
 `source`. The absent directory asserts that nothing under `models/` produces a registry
 table.
 
-The `evidence/` and `scores/` directories disappear entirely at Phase 7, replaced by the
-four files in `evaluation/`. The retirement is visible in the tree rather than buried in a
-ledger.
+The `evidence/` and `scores/` mirror directories stay while the repository reads the platform's
+openness chain (§9.3). Any later removal is visible in the tree rather than buried in a ledger.
 
 `product_adoption` appears in `observations/` and in all three signal directories. The
 architecture resolves that rather than leaving it open: source models emit raw normalized
@@ -1934,7 +1959,7 @@ here as **contracts**, never as governed assets (ADR-003). Two kinds:
   ownership, so these are dependencies, not governed assets. Anchored by `verified_revision` + the
   `mirror` block; the repo keeps the read-only mirror **file**, claimed by the contract, and the gate
   recomputes its `local_sha256` from the bytes on disk. The three openness models carry a
-  `retirement_context`: the repo drives their Phase-7 retirement (#384), it does not own them.
+  `retirement_context`: ADR-006 keeps them until openness switches (#384), and the repo does not own them.
 
 Every entry also states `purpose`, `required_by` (the repo files that read it, mechanically
 re-derived), and `owner: oso`, which names Carl Cervone (`@ccerv1`) as the maintainer to reach by issue,
@@ -2116,6 +2141,7 @@ The agent must stop and request maintainer direction before:
 - deleting or irreversibly replacing a platform dataset or model;
 - changing scoring semantics, thresholds, weights, or category membership;
 - automatically accepting a candidate score into `sources/`;
+- switching a score to the platform (AD-1);
 - changing the public payload contract or retiring a consumer-facing table;
 - expanding credential permissions;
 - resolving a substantive evidence disagreement by judgment;
@@ -2144,8 +2170,9 @@ The architecture migration is complete when:
 - adoption observations retain history and reconcile through route-aware rules;
 - fresh authoritative adoption disagreement cannot enter a release silently;
 - fallback and cross-instrument differences are represented honestly rather than forced into equality;
-- the repository is the only semantic implementation of scoring rules;
-- openness remains fully traceable after duplicate warehouse derivation is retired;
+- the repository is the only place a scoring rule is defined, and each score has one canonical evaluator;
+- a full export of the platform's data and scoring code has been tested;
+- openness remains fully traceable after the duplicate derivation is retired;
 - every public output belongs to one valid release and source Git SHA, subject to the
   compatibility limitation recorded in 12.2 — the replace-in-place outputs pinned by 12.3
   satisfy this only for the most recent successful publication, not atomically;

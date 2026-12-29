@@ -57,6 +57,8 @@ asset only if it is one of:
 
 1. **A curated declaration or published table directly powering the Gap Map** (a governed output).
 2. **Repo-owned computation implementing or auditing Gap Map scoring / adoption / openness semantics.**
+   Under [ADR-006](adr-006-public-rules-scoring-on-the-platform.md) this covers a score until it
+   switches to the platform, and the repository's own checks after that.
 4. **A temporary compatibility object for (1) or (2)** with a defined exit (a named `replacement` and a
    retirement trigger).
 
@@ -66,6 +68,12 @@ not own*:
 3. **A direct OSO input required by a (1)/(2) asset** — recorded as a contract (purpose, grain,
    freshness, verified revision or content hash, `owner: oso`). **A dependency contract is never a
    governed asset and never appears in `assets.yaml`.**
+
+**Scoring code on the platform is not a governed asset.** ADR-006 puts the scoring rules in this
+repository and the scoring code on the platform. The rules are governed here as declarations under
+(1). The code, and the tables it writes, are platform-owned. When a governed asset reads one of those
+tables, as a release's fixed copy of the scores does, the table is a category-3 contract like any
+other platform input.
 
 Everything else — a table that merely exists on OSO, or is read only by standalone notebooks or other
 platform products — is **out of scope** in both files. It keeps living on OSO and is discoverable
@@ -120,8 +128,9 @@ settings row) has no code and so no revision to mirror: its contract says `platf
 takes the same column anchor as an `oso.*` upstream, and claims no files and no mirror block. The gate
 refuses a static model with a revision anchor, and a column anchor on any other `currentai.*` table. A
 dependency entry confers **no** migration status, retirement policy,
-or namespace-cleanup obligation; a `currentai.*` mirror the repo will retire (the openness chain, #384)
-carries a `retirement_context` recording that the repo drives the retirement without owning the model.
+or namespace-cleanup obligation; a `currentai.*` mirror whose retirement is an open question here (the openness
+chain, #384) carries a `retirement_context`, which confers no ownership of the model. ADR-006 keeps that
+chain until openness switches.
 
 A standalone platform dataset enters this file the day a contracted model starts reading it, and the
 contract follows the reads to their sources. The `currentai.discovery` dataset was built on

@@ -272,8 +272,8 @@ side effect of shipping the trace.
 
 ## Note on the current state
 
-Nothing consumes these tables yet — they are the queryable trace the Phase-7 retirement of the
-duplicate warehouse openness chain (`scores.openness_facts`, `scores.openness_computed`) will lean
-on, once dual-running shows complete agreement over multiple releases (ADR-001). Publishing them
-wires the shape into the platform ahead of that retirement; it changes no existing consumer, so
+Nothing consumes these tables yet. They are the queryable evidence that the repository's openness
+evaluator and the platform's chain (`scores.openness_facts`, `scores.openness_computed`) agree over
+multiple releases. Under ADR-006 that agreement supports switching openness to the platform, and
+neither computation is retired before the switch. Publishing them changes no existing consumer, so
 there is no gate to enable and no rollback consumer to break.

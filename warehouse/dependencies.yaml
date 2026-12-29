@@ -42,7 +42,7 @@
 #
 # `platform_schedule` is INFORMATIONAL (the platform's cron + last observed trigger, retained from
 # the prior inventory) -- it records the freshness expectation's basis, not an ownership obligation.
-# The three openness models carry retirement_context: the repo drives their Phase-7 retirement (#384).
+# The three openness models carry retirement_context: ADR-006 keeps them until openness switches (#384).
 ---
 version: 1
 dependencies:
@@ -69,9 +69,9 @@ dependencies:
     cron: 0 3 * * 1
     timezone: UTC
     last_observed_trigger: MANUAL
-  retirement_context: 'Phase 7 / §9.3: the platform openness chain is RETIRED (deleted, not migrated)
-    once the repo-owned evaluation.axis_* scoring trace dual-runs green across releases (#384). Tracked
-    as a dependency because the repo drives that retirement, not because it owns the model.'
+  retirement_context: 'ADR-006 / §9.3: the platform openness chain stays until openness switches to the
+    platform. Agreement with the evaluation.axis_* scoring trace is evidence for that switch, not
+    permission to delete the chain (#384). This records an open question, not ownership of the model.'
 - table: currentai.scores.openness_facts
   purpose: openness_normalized_facts
   expected_grain: one row per (product_slug, category_slug, fact_key)
@@ -95,9 +95,9 @@ dependencies:
     cron: 0 4 * * 1
     timezone: UTC
     last_observed_trigger: SCHEDULED
-  retirement_context: 'Phase 7 / §9.3: the platform openness chain is RETIRED (deleted, not migrated)
-    once the repo-owned evaluation.axis_* scoring trace dual-runs green across releases (#384). Tracked
-    as a dependency because the repo drives that retirement, not because it owns the model.'
+  retirement_context: 'ADR-006 / §9.3: the platform openness chain stays until openness switches to the
+    platform. Agreement with the evaluation.axis_* scoring trace is evidence for that switch, not
+    permission to delete the chain (#384). This records an open question, not ownership of the model.'
 - table: currentai.scores.openness_computed
   purpose: openness_computed_scores
   expected_grain: one row per (product_slug, category_slug)
@@ -122,9 +122,9 @@ dependencies:
     cron: 0 4 * * 1
     timezone: UTC
     last_observed_trigger: SCHEDULED
-  retirement_context: 'Phase 7 / §9.3: the platform openness chain is RETIRED (deleted, not migrated)
-    once the repo-owned evaluation.axis_* scoring trace dual-runs green across releases (#384). Tracked
-    as a dependency because the repo drives that retirement, not because it owns the model.'
+  retirement_context: 'ADR-006 / §9.3: the platform openness chain stays until openness switches to the
+    platform. Agreement with the evaluation.axis_* scoring trace is evidence for that switch, not
+    permission to delete the chain (#384). This records an open question, not ownership of the model.'
 - table: currentai.signal_github.artifact_state
   purpose: github_adoption_signal
   expected_grain: one row per (product_slug, repo) at one fetched_at
