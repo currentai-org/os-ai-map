@@ -40,6 +40,11 @@ RECORDS = {
 #: Split by first character, so no directory holds every file.
 SHARDED = {"products", "organizations"}
 
+# The products allowed to list no artifact, because no page of their own has been accepted. Any other
+# product without one is an error. The reasons are in docs/briefs/2026-12-29-official-pages.csv.
+# Remove a slug when its product gets an artifact.
+NO_ARTIFACT = frozenset({"cursor", "predibase", "sarvam-2t", "snorkel-flow"})
+
 
 class DuplicateKey(yaml.YAMLError):
     """A YAML mapping that gives one key twice."""
@@ -269,8 +274,12 @@ def alias_errors(directory: str, records: dict) -> list[str]:
     return errors
 
 
-def check(data: dict) -> tuple[list[str], list[str]]:
-    """Every error and warning in a loaded data/ tree."""
+def check(data: dict, *, artifacts_required: bool = False) -> tuple[list[str], list[str]]:
+    """Every error and warning in a loaded data/ tree.
+
+    A product with no artifact is a warning unless `artifacts_required`: records converted from
+    `sources/` can't show the pages that only `data/` holds.
+    """
     errors: list[str] = []
     warnings: list[str] = []
     if "artifact_types" not in data:  # load() reported why
@@ -339,7 +348,13 @@ def check(data: dict) -> tuple[list[str], list[str]]:
             if artifact["type"] == "model":
                 models.add(key)
         if not product.get("artifacts"):
-            warnings.append(f"products/{slug}: no artifact. Add its homepage if it has no other")
+            message = "no artifact. Add its homepage if it has no other"
+            if slug in NO_ARTIFACT or not artifacts_required:
+                warnings.append(f"products/{slug}: {message}")
+            else:
+                fail(message)
+        elif artifacts_required and slug in NO_ARTIFACT:
+            fail("has an artifact, so take it out of NO_ARTIFACT in build/data_format.py")
 
         if main := product.get("main_model"):
             source = source_of("model", main, sources)
@@ -414,7 +429,7 @@ def override_problems(stem: str, record: dict, products: dict) -> list[str]:
 def run(root: Path = ROOT) -> tuple[list[str], list[str]]:
     """Load and check data/ under `root`: (errors, warnings)."""
     data, errors = load(root)
-    more, warnings = check(data)
+    more, warnings = check(data, artifacts_required=True)
     return errors + more, warnings
 
 

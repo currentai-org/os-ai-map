@@ -190,7 +190,8 @@ Regenerate every derived field rather than hand-editing it (`build/assets.py` ow
   the delta is on record rather than buried in the mirror bytes. The old files and their `mirror:`
   blocks are deleted only at step 6, when the old tables actually retire.
 - **`warehouse/audits/platform_models.json`** — regenerate with
-  `uv run python -m build.audit_platform_models` (needs `OSO_API_KEY`) against the real platform
+  `uv run python -m build.audit_platform_models` (needs `OSO_API_KEY`; the `platform-model-audit`
+  workflow runs it by hand and hands back the file) against the real platform
   state, so the census lists the new table names alongside the retained old ones. Do not
   hand-edit it; the receipt validator and `test_platform_model_consumers_match_the_receipt` bind
   it to what the audit derives.
