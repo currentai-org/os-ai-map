@@ -52,14 +52,10 @@ those pages say. No score changed.
 | snowflake-cortex-fine-tuning | Deprecation is scheduled for the first quarter of 2027 | https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-finetuning | saved, 2026-12-28 | Description. No exact day, so no end date |
 
 `openai-evals-api-dashboard` and `openai-fine-tuning-api` are also marked as `ended`, because OpenAI says
-both have shut down. They stay on the map and keep their scores. They leave the active count, their
-categories' stage and routine checks. No stage or gap moves.
-
-The capability evidence for `openai-fine-tuning-api` no longer says that jobs run until January 6, 2027.
-Its score of 4 was looked at again and stays: a maintainer ruled on November 16, 2026 (#1073) that a service
-winding down is not a reason to lower it, and no page read shows that the documented methods were recorded
-wrongly. `amazon-bedrock-custom-models-fine-tuning` is still scored one step below it, so that comparison
-now rests on an ended product. Its verification hold already covers the question.
+both have shut down (R-2026-12-14-a). They stay on the map, and leave the active count (1,392 to 1,390),
+their categories' stage and routine checks. No stage or gap moves. The ruling keeps an ended product's scores
+and evidence as they were, so the fine-tuning API's capability evidence still gives the earlier date of
+January 6, 2027.
 
 ## How the pages were chosen and read
 
