@@ -10,8 +10,7 @@ The full list is the sibling file `docs/briefs/2026-12-29-official-pages.csv`, o
 
 | Status | Products | Meaning |
 |---|---|---|
-| `proposed` | 195 | The page is about this product. Any limit is in the row's note |
-| `held` | 2 | The page was proposed, but a later check raised a question |
+| `proposed` | 197 | The page is about this product. Any limit is in the row's note |
 | `exception` | 2 | No page of the product's own was found |
 | `removed` | 2 | A private test set, published nowhere. #1398 removed it from the map |
 
@@ -46,11 +45,13 @@ agent tried to read each again on 2026-12-29:
 |---|---|
 | 66 | The page opened, covers the product and shows no new problem. For `apple-core-ml-runtime` only the title could be read |
 | 4 | `github-copilot`, `intel-gaudi-3`, `pipedream` and `wikidata`: only a stored copy could be read, so the live page is not confirmed. Accepted with that limit |
-| 2 | `cursor` and `snorkel-flow`: held, with no artifact |
+| 2 | `cursor` and `snorkel-flow`: raised a question, then accepted by a maintainer the same day |
 
 - `cursor`: the live page says "Cursor is now Grok Build". The [announcement](https://grok.com/news/cursor-is-now-grok-build),
   dated 2026-11-30, combines the two products, and Grok Build already has its own entry on the map.
-- `snorkel-flow`: the documentation can't be read live, and the company's home page no longer names the product.
+  The maintainer kept both entries and accepted cursor.com as Cursor's page.
+- `snorkel-flow`: the documentation can't be read automatically, and the company's home page no longer names the
+  product. The maintainer opened the documentation in a browser, and it still names the platform.
 
 The other 70 were read on 2026-12-29 for the first list, live or as a same-day copy.
 
