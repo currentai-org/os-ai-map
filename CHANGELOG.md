@@ -20,6 +20,9 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 - The site's database is now published every day, whether or not anything merged, and an issue opens when a
   day has no publish ([#1396](https://github.com/currentai-org/os-ai-map/pull/1396)).
+- A format for one file per product, organization, category and score override, with a shared list
+  of artifact types in `data/artifact_types.yaml`. The build still reads `sources/`
+  ([#1393](https://github.com/currentai-org/os-ai-map/pull/1393)).
 
 ## [0.7.0] - 2026-12-26
 
