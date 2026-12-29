@@ -2907,28 +2907,31 @@ held:
       since: '2026-11-16'
   openai-fine-tuning-api:
     openness:
-      because: 'The license component (Proprietary, paid API service) is established only by the OpenAI Services
-        Agreement, which returned HTTP 403 after 6 attempts on openai.com/policies/services-agreement/ (and on the
-        row-terms-of-use and business-terms pages). Retry from a host the openai.com policy pages answer to; the source
-        component alone is re-readable from the model-optimization guide but a partial refresh would not date the axis.
-        Last confirmed on 2026-09-09 at openness score 1, from https://openai.com/policies/services-agreement/ (content
-        sha256 d1bca781cd49), https://developers.openai.com/api/docs/guides/model-optimization (read 2026-10-21,
-        content sha256 2f724fa26df1) and https://developers.openai.com/api/docs/deprecations (read 2026-10-21,
-        content sha256 cbcd36390305); the full
-        evidence is in sources/scores/openai-fine-tuning-api.yaml at commit 52827be1a.'
+      because: >-
+        The service has ended (end_of_life.ended, confirmed 2026-12-23): OpenAI shut down the self-serve
+        API and dashboard on 2026-12-15. The axis keeps its closed reading. The OpenAI Services
+        Agreement that establishes the license component returned HTTP 403 when it was last tried, so
+        the axis is not dated. Last confirmed on 2026-09-09 at openness score 1, from
+        https://openai.com/policies/services-agreement/ (content sha256 d1bca781cd49),
+        https://developers.openai.com/api/docs/guides/model-optimization (read 2026-10-21, content
+        sha256 2f724fa26df1) and https://developers.openai.com/api/docs/deprecations (read 2026-10-21,
+        content sha256 cbcd36390305); the full evidence is in sources/scores/openai-fine-tuning-api.yaml
+        at commit 52827be1a.
       since: '2026-11-16'
+      settled_by: product_ended
     capability:
-      because: 'Maintainer ruling 2026-11-16 on #1073: the score of 4 is retained; a service winding down is not by
-        itself a reason to downgrade capability. The current documentation lists supervised fine-tuning on the gpt-4.1
-        family, vision fine-tuning on gpt-4o and DPO on the gpt-4.1 family; reinforcement fine-tuning on o4-mini is
-        historical (its fine-tuned models shut down on 2026-10-23), and existing customers can create jobs until
-        2027-01-06 (#959). The value now separates the two. Held until the supported method set and the Amazon Bedrock
-        comparison (amazon-bedrock-custom-models-fine-tuning records one_below this product) are reconciled. Last
-        confirmed on 2026-09-28 at capability score 4, from
-        https://developers.openai.com/api/docs/guides/model-optimization (content sha256 4881e932fa97) and
-        https://developers.openai.com/api/docs/deprecations (content sha256 977978ad22d3); the full evidence is in
-        sources/scores/openai-fine-tuning-api.yaml at commit 52827be1a.'
+      because: >-
+        The service has ended (end_of_life.ended, confirmed 2026-12-23): OpenAI shut down the self-serve
+        API and dashboard on 2026-12-15. The score of 4 stands as it was: the maintainer ruling of
+        2026-11-16 on #1073 kept it, because a service winding down is not by itself a reason to
+        downgrade capability. amazon-bedrock-custom-models-fine-tuning still records one_below this
+        product, and its own hold covers that comparison. Last confirmed on 2026-09-28 at capability
+        score 4, from https://developers.openai.com/api/docs/guides/model-optimization (content sha256
+        4881e932fa97) and https://developers.openai.com/api/docs/deprecations (content sha256
+        977978ad22d3); the full evidence is in sources/scores/openai-fine-tuning-api.yaml at commit
+        52827be1a.
       since: '2026-11-16'
+      settled_by: product_ended
   openpipe:
     capability:
       because: 'The recorded note says ART''s documentation describes no tensor, pipeline or expert parallelism, but
@@ -3023,18 +3026,17 @@ held:
       since: '2026-11-16'
   openai-evals-api-dashboard:
     capability:
-      because: 'Evidence contradicts the recorded value text ''no multi-backend support'' (third-party models via
-        OpenRouter and custom endpoints are supported); a maintainer must rule whether the score of 2 holds. A corrected
-        value would drop that clause and add third-party and custom-endpoint model support. Proposed for maintainer
-        review, not applied: Recorded score 2 (feature_matrix) with a value stating ''Tied to OpenAI models; no
-        multi-backend support''. The external-models guide shows evals can run on non-OpenAI models, so that clause is
-        false and the value and note need correcting; the score itself is left at 2 for a maintainer ruling, since the
-        page still shows no benchmark library and the product is deprecated, but whether multi-backend support lifts it
-        is a rubric call. Last confirmed on 2026-09-29 at capability score 2, from
-        https://developers.openai.com/api/docs/guides/evals (content sha256 5d53ddd828d5) and
-        https://developers.openai.com/api/docs/guides/graders (content sha256 b8fb3c775f08); the full evidence is in
-        sources/scores/openai-evals-api-dashboard.yaml at commit 04f974261.'
+      because: >-
+        The service has ended (end_of_life.ended, confirmed 2026-12-26): OpenAI shut down the Evals API
+        and dashboard on 2026-11-30. The score of 2 stands as it was. One question was open when it
+        ended: the value says 'Tied to OpenAI models; no multi-backend support', but the external-models
+        guide showed that evals could run on third-party models and custom endpoints. Whether that would
+        have raised the score was never ruled on. Last confirmed on 2026-09-29 at capability score 2,
+        from https://developers.openai.com/api/docs/guides/evals (content sha256 5d53ddd828d5) and
+        https://developers.openai.com/api/docs/guides/graders (content sha256 b8fb3c775f08); the full
+        evidence is in sources/scores/openai-evals-api-dashboard.yaml at commit 04f974261.
       since: '2026-11-16'
+      settled_by: product_ended
   yylo-benchmark:
     capability:
       because: 'The recorded value text is factually out of date, and whether score 2 still holds for the narrower v3

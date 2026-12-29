@@ -45,18 +45,19 @@ those pages say. No score changed.
 | gpt-4-1 | Shuts down in the API on January 14, 2027 | https://developers.openai.com/api/docs/deprecations | saved, 2026-12-29 | `end_of_life` and description |
 | gpt-5 | The original GPT-5, mini, nano and pro shut down in the API on December 11, 2026. Later models in the line continue | https://developers.openai.com/api/docs/deprecations | saved, 2026-12-29 | Description. The line continues, so no end date |
 | mistral-fine-tuning-api | Deprecated and no longer actively supported. No date | https://docs.mistral.ai/resources/deprecated/finetuning | live | Already in the description |
-| openai-evals-api-dashboard | Shut down on November 30, 2026 | https://developers.openai.com/api/docs/deprecations | saved, 2026-12-29 | `end_of_life` and comments |
-| openai-fine-tuning-api | Shut down on December 15, 2026 | https://developers.openai.com/api/docs/deprecations | saved, 2026-12-29 | `end_of_life` and description, which had said January 6, 2027 |
+| openai-evals-api-dashboard | Shut down on November 30, 2026 | https://developers.openai.com/api/docs/deprecations | saved, 2026-12-29 | `end_of_life`, marked ended, and description |
+| openai-fine-tuning-api | Shut down on December 15, 2026 | https://developers.openai.com/api/docs/deprecations | saved, 2026-12-29 | `end_of_life`, marked ended, and description, which had said January 6, 2027 |
 | snowflake-cortex-fine-tuning | Deprecation is scheduled for the first quarter of 2027 | https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-finetuning | saved, 2026-12-28 | Description. No exact day, so no end date |
 
-Left for a maintainer, because each would change more than a recorded fact:
+`openai-evals-api-dashboard` and `openai-fine-tuning-api` are also marked as `ended`, because OpenAI says
+both have shut down. They stay on the map and keep their scores. They leave the active count, their
+categories' stage and routine checks. No stage or gap moves.
 
-- **Marking openai-evals-api-dashboard and openai-fine-tuning-api as `ended`.** Both services have shut
-  down. The mark would take both out of the active count (1,392 to 1,390), their categories' stage and
-  routine checks. A trial run moved no stage or gap.
-- **The capability evidence for openai-fine-tuning-api**, which still says existing customers can create
-  jobs until January 6, 2027. It sits in the score file, so correcting it belongs with a re-check of that
-  score.
+The capability evidence for `openai-fine-tuning-api` no longer says that jobs run until January 6, 2027.
+Its score of 4 was looked at again and stays: a maintainer ruled on November 16, 2026 (#1073) that a service
+winding down is not a reason to lower it, and no page read shows that the documented methods were recorded
+wrongly. `amazon-bedrock-custom-models-fine-tuning` is still scored one step below it, so that comparison
+now rests on an ended product. Its verification hold already covers the question.
 
 ## How the pages were chosen and read
 
