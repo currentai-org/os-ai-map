@@ -1,0 +1,75 @@
+# The site's daily publish: reload Neon from the committed payload once a day, merge or no merge.
+#
+# regenerate.yml dispatches registry.yml after a merge, and that was the only thing that loaded
+# Neon, so a day with no merge had no publish. This is the same load on a schedule. It republishes
+# what the repo already holds and recomputes nothing, so `published daily` is a promise about the
+# publish, never that every source behind the map is under a day old.
+#
+# A workflow of its own rather than a `schedule:` on registry.yml, because report-failure.yml keeps
+# one issue per workflow and lets a green scheduled run close it. A nightly Neon load inside
+# `registry` would close the issue a failed OSO publish had opened, without having looked at OSO.
+#
+# neon-freshness.yml is the other half: a run GitHub drops fails nothing here, so that one looks at
+# the database and fails when the day has no publish.
+name: neon-daily
+on:
+  schedule:
+    # Early in the UTC day: scheduled runs have started hours late, and a late one should still
+    # land on its own date.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read # to see a regeneration in flight
+
+# registry.yml's own Neon queue, by name: groups are repository-wide, and two loads share one
+# staging schema. If a post-merge dispatch displaces this run while it waits, that dispatch
+# publishes instead.
+concurrency:
+  group: registry-neon-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # The secret is the owner credential and the site reads this schema live, so never a branch.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      # Between a merge and the bot's commit, main holds new code beside the old payload, and
+      # loading that pair puts a wrong map live (#811). Wait for the regeneration to finish.
+      - name: Wait out a regeneration in flight
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 1 40); do
+            ACTIVE=$(gh run list -R "$GITHUB_REPOSITORY" --workflow regenerate.yml --branch main --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
+            if [ "$ACTIVE" = 0 ]; then
+              exit 0
+            fi
+            echo "$ACTIVE regeneration run(s) in flight; waiting."
+            sleep 30
+          done
+          echo "A regeneration was still in flight after 20 minutes; not loading a payload it may replace." >&2
+          exit 1
+      - uses: actions/checkout@v7
+        with:
+          # The branch, not the commit this run was queued for: by the time it starts, a newer
+          # payload may already be live, and the queued commit would put the older one back.
+          ref: main
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Publish to Neon
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+        run: uv run python -m build.publish_neon
+      - name: Report what Neon is serving
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+        run: |
+          set -o pipefail
+          uv run python -m build.neon_status | tee -a "$GITHUB_STEP_SUMMARY"

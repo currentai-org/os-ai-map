@@ -1,0 +1,30 @@
+# Did the site's database get a publish today? Reads the newest `publish_runs` row and fails when it
+# predates the day, whatever the reason: neon-daily never started, failed, or was cancelled, or the
+# reload after a merge failed. report-failure.yml turns the failure into an issue, and the next
+# green run closes it. It writes nothing; the site keeps serving the last good load meanwhile.
+#
+# In a file of its own so that a disabled or broken neon-daily.yml cannot take its own alarm with it.
+name: neon-freshness
+on:
+  schedule:
+    - cron: "17 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Check that Neon was published today
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+        run: uv run python -m build.neon_status --require-daily

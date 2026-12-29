@@ -16,6 +16,11 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ## [Unreleased]
 
+### Added
+
+- The site's database is now published every day, whether or not anything merged, and an issue opens when a
+  day has no publish ([#PRNUM](https://github.com/currentai-org/os-ai-map/pull/PRNUM)).
+
 ## [0.7.0] - 2026-12-26
 
 ### Added

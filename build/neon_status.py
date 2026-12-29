@@ -30,6 +30,7 @@ Environment:
 Usage:
     uv run python -m build.neon_status                 # markdown to stdout
     uv run python -m build.neon_status >> "$GITHUB_STEP_SUMMARY"
+    uv run python -m build.neon_status --require-daily # exit 1 if the day has no publish
 """
 
 from __future__ import annotations
@@ -37,6 +38,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+from datetime import UTC, date, datetime, timedelta
 
 from build.publish_neon import (
     DEFAULT_SCHEMA,
@@ -155,10 +157,42 @@ def report(dsn: str, schema: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def day_owed(now: datetime) -> date:
+    """The latest UTC date that should have a publish by `now`.
+
+    The check runs in the evening, and scheduled runs start hours late, so one that slips past
+    midnight still answers for the day it was meant to. Before noon the day owed is yesterday.
+    """
+    return (now.astimezone(UTC) - timedelta(hours=12)).date()
+
+
+def missed_day(newest: datetime | None, now: datetime) -> str | None:
+    """Why the daily publish counts as missed, or None when it does not."""
+    owed = day_owed(now)
+    if newest is None:
+        return f"no publish is recorded; one was owed on {owed}"
+    if newest.astimezone(UTC).date() < owed:
+        return f"the last publish was {newest.astimezone(UTC):%Y-%m-%d %H:%M}Z; one was owed on {owed}"
+    return None
+
+
+def newest_publish(dsn: str, schema: str) -> datetime | None:
+    import psycopg
+
+    with psycopg.connect(require_ssl(dsn)) as connection, connection.cursor() as cursor:
+        cursor.execute(f'SELECT max(published_at) FROM {quote_schema(schema)}."{RUN_TABLE}"')
+        return cursor.fetchone()[0]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dsn-env", default=DSN_ENV)
     parser.add_argument("--schema", default=DEFAULT_SCHEMA)
+    parser.add_argument(
+        "--require-daily",
+        action="store_true",
+        help="print no report; exit 1 when the newest publish predates the day it was owed",
+    )
     args = parser.parse_args()
 
     dsn = os.environ.get(args.dsn_env)
@@ -166,6 +200,14 @@ def main() -> int:
         print(f"{args.dsn_env} is not set; nothing to read", file=sys.stderr)
         return 2
     try:
+        if args.require_daily:
+            newest = newest_publish(dsn, args.schema)
+            missed = missed_day(newest, datetime.now(UTC))
+            if missed:
+                print(f"daily publish missed: {missed}", file=sys.stderr)
+                return 1
+            print(f"published {newest.astimezone(UTC):%Y-%m-%d %H:%M}Z")
+            return 0
         sys.stdout.write(report(dsn, args.schema))
     except Exception as error:  # noqa: BLE001 - scrubbed; the driver quotes the host
         print(f"could not read the schema back: {scrub(str(error), dsn)}", file=sys.stderr)

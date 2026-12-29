@@ -155,6 +155,8 @@ holds it against the `cron:` lines it quotes.
 |---|---|---|
 | `registry` static models | every push to `main` touching `sources/**` | `.github/workflows/registry.yml`, no cron |
 | `os-ai-map` schema in Neon (the site's serving layer) | a `workflow_dispatch` from `main`, which `regenerate.yml` sends after each completed regeneration | `.github/workflows/registry.yml`, no cron |
+| the same Neon load, merge or no merge | daily 03:17 | `.github/workflows/neon-daily.yml` |
+| `neon-freshness` (fails when Neon has no publish for the day) | daily 20:17 | `.github/workflows/neon-freshness.yml` |
 | `observations` dataset (the adoption rollup the reconciliation reads) | Sunday 03:30 | dataset cron, timezone UTC |
 | `identity` dataset | Sunday 05:30 | dataset cron, timezone UTC |
 | `osaimap_history` dataset (the six history models; each adds its upstream's latest sweep under that sweep's date) | Sunday 08:00 | dataset cron, timezone UTC |
@@ -338,7 +340,7 @@ transaction, so it is safe to re-run and a reader never sees a half-loaded schem
 is shared with the rest of the site, and the publisher refuses to run against `drizzle`,
 `payload` or `public`.
 
-**Neon publishing happens only on a dispatch from `main`.** aipotluck.org reads the `os-ai-map`
+**Neon is published only from `main`: by a dispatch after each regeneration, and once a day.** aipotluck.org reads the `os-ai-map`
 schema live (aipotluck.org#1350), so whatever lands there reaches visitors within a minute. The
 Neon tables are rendered from the committed `build/notebook_data.json`, and the payload a merge
 commits is the one from before the bot regenerates it, so a push never loads Neon. The reload is
@@ -354,6 +356,13 @@ a reload with the payload unchanged. It sends none when it stands down for a que
 inputs, which sends its own. The bot's push cannot start `registry.yml` (a push made with
 `GITHUB_TOKEN` starts no run), but a dispatch made with it does. Run the command above by hand
 after a change that `regenerate.yml` does not watch.
+
+`neon-daily.yml` runs the same load every day at 03:17 UTC, in the same queue. It waits for a
+regeneration in flight, then loads whatever payload `main` holds. A failed run opens a
+`sentinel: neon-daily failed` issue after one retry. A run that never starts fails nothing, so
+`neon-freshness.yml` reads `publish_runs` at 20:17 UTC and opens its own issue when the day has no
+publish. Until the next good load the site keeps serving the last one. To publish by hand:
+`gh workflow run neon-daily.yml --ref main`.
 
 A dispatch from any other ref serializes and checks but publishes nothing, to OSO or to Neon. To
 try a change to the load from a branch, run it from a terminal into a schema of its own, which

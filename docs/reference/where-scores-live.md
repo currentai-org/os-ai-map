@@ -47,7 +47,8 @@ band are different scales, so a query that ranks across `signal_type` is wrong.
 The front end reads products, scores and freshness dates from Postgres rather than from the
 warehouse, because a page render cannot wait on a Trino query. `build/publish_neon.py` loads
 the `os-ai-map` schema on a `workflow_dispatch` of `registry.yml` from `main`, which
-`regenerate.yml` sends once the regenerated payload is committed. A push publishes OSO only. This is what deprecates `build/notebook_data.json` as the site's transport; the
+`regenerate.yml` sends once the regenerated payload is committed, and once a day from
+`neon-daily.yml`, so a day with no merge is published too. A push publishes OSO only. This is what deprecates `build/notebook_data.json` as the site's transport; the
 file itself stays the repo's build artifact and its gate contract, and is the *input* to the
 load.
 
@@ -65,10 +66,13 @@ read `os-ai-map` can also read the previous corpus under `os-ai-map_previous`. N
 meant to, and the publisher does not stop anything from trying — do not build against that
 name.
 
-**Nothing reads Neon yet.** The front end still consumes `build/notebook_data.json`, so the
-four ordering columns above are preservation for the consumer that comes next rather than
-something in use today. A publish that dropped the information would destroy it, and carrying
-it costs four integers per row.
+**The site reads this schema live**, so a load reaches visitors within minutes. It falls back to a
+copy of `build/notebook_data.json` committed in its own repository only when the database cannot be read.
+
+**`publish_runs.published_at` is when the load ran; `built_at` is when the payload was built.** The
+daily load republishes the committed payload, so on a day with no merge the first moves and the second
+does not. "Published daily" describes the first. Neither says how recently a product was checked;
+that is `products.freshness_date`.
 
 **Neon serves the site's tables, and nothing else.** The target model from CLEVER FRANKE,
 with Carl's amendments: `products`, `organizations`, `categories`, `groups`, `layers`, `stages`, `gaps`,
