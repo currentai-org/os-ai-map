@@ -4,8 +4,9 @@ name: platform-model-audit
 # repo's tables. Run by hand: it needs OSO_API_KEY, which lives here as a repository secret.
 #
 # It reads the platform and changes nothing, there or here. The refreshed receipt comes back as a
-# download, because committing it also means updating `platform_model_consumers` in
-# warehouse/assets.yaml to match, which a person reviews in a pull request.
+# download and in the log, not as a commit, because committing it also means updating
+# `platform_model_consumers` in warehouse/assets.yaml to match, which a person reviews in a pull
+# request.
 #
 # Logs and downloads of a public repository are public, so the audit counts models outside the map
 # without naming them. See build/audit_platform_models.py.
@@ -43,6 +44,12 @@ jobs:
           git diff --quiet -- warehouse/audits/platform_models.json \
             && { echo "::error::The audit wrote no new receipt."; exit 1; }
           cp warehouse/audits/platform_models.json "$RUNNER_TEMP/platform_models.json"
+          # Also in the log, for a reader who can open logs but not downloads. It is the same
+          # filtered file, and the checksum proves a copy taken from the log is complete.
+          sha256sum "$RUNNER_TEMP/platform_models.json"
+          echo "RECEIPT BEGIN"
+          cat "$RUNNER_TEMP/platform_models.json"
+          echo "RECEIPT END"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
