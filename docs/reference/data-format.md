@@ -100,3 +100,18 @@ overrides yet, so writing one changes no score.
 The order of an organization's `products` list has no place. It carries no meaning:
 the payload sorts the list, and in the registry tables it only sets the order of the rows.
 `sources/taxonomy.yaml` still decides where a category sits.
+
+## Converting between the two
+
+```bash
+uv run python -m build.convert_layout to-data --out /tmp/new
+uv run python -m build.convert_layout to-sources --root /tmp/new --out /tmp/old
+```
+
+A field that is the same in both layouts is copied as it stands, with its line breaks and YAML
+comments. A field or a comment with no place in `data/` stops the run, and nothing is written.
+
+Going back to `sources/`, what the older layout never had is left out and listed: past owners and
+role dates, release dates, main products, tags, homepages, a closed model's page, and the other fields
+that exist only in `data/`. Two current stewards stop the run, because the older layout holds one.
+A category's list follows `display_order`, and an organization's is sorted by slug.

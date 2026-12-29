@@ -59,8 +59,12 @@ def _unique_mapping(loader: _Loader, node: yaml.MappingNode) -> dict:
 _Loader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _unique_mapping)
 
 
+def parse_yaml(text: str) -> object:
+    return yaml.load(text, Loader=_Loader)
+
+
 def read_yaml(path: Path) -> object:
-    return yaml.load(path.read_text(encoding="utf-8"), Loader=_Loader)
+    return parse_yaml(path.read_text(encoding="utf-8"))
 
 
 # --- the shared list of artifact types ------------------------------------------------------
