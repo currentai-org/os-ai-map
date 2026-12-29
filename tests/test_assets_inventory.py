@@ -1000,17 +1000,26 @@ def test_receipt_validator_rejects_malformed_receipts():
         assert any(needle in p for p in problems), f"{needle}: not caught, got {problems}"
 
 
-def _paged_platform(count: int, total: int | None = None):
-    """A platform that serves models a page at a time: 50 unless asked, never over 100."""
+def _paged_platform(count: int, total: int | None = None, after_first_page=None):
+    """A platform that serves models a page at a time: 50 unless asked, never over 100.
+
+    `after_first_page` edits the live list of ids once, between the first page and the second.
+    """
+    live = [str(i) for i in range(count)]
+    edits = [after_first_page] if after_first_page else []
+
     def query(_query, variables, _token):
         size = min(variables.get("first") or 50, 100)
         start = int(variables.get("after") or 0)
-        end = min(start + size, count)
-        return {"dataModels": {
-            "totalCount": count if total is None else total,
-            "pageInfo": {"hasNextPage": end < count, "endCursor": str(end)},
-            "edges": [{"node": {"id": str(i)}} for i in range(start, end)],
+        end = min(start + size, len(live))
+        page = {"dataModels": {
+            "totalCount": len(live) if total is None else total,
+            "pageInfo": {"hasNextPage": end < len(live), "endCursor": str(end)},
+            "edges": [{"node": {"id": i}} for i in live[start:end]],
         }}
+        if edits:
+            edits.pop()(live)
+        return page
     return query
 
 
@@ -1024,6 +1033,22 @@ def test_the_audit_reads_every_deployed_model_not_the_first_page(count):
 def test_an_audit_that_misses_a_model_is_refused():
     with pytest.raises(RuntimeError, match="fetched 120 deployed models but the platform counts 121"):
         AU.fetch_models("token", query=_paged_platform(120, total=121))
+
+
+def _delete_one(live):
+    live.pop(0)
+
+
+def _swap_one(live):
+    live.pop(0)
+    live.append("new")
+
+
+@pytest.mark.parametrize("edit", [_delete_one, _swap_one])
+def test_an_audit_is_refused_when_a_model_is_deleted_between_pages(edit):
+    """The deleted model is still held and a live one is skipped, so the count alone agrees."""
+    with pytest.raises(RuntimeError, match="two reads of the deployed models disagree"):
+        AU.fetch_models("token", query=_paged_platform(250, after_first_page=edit))
 
 
 def test_platform_model_consumers_match_the_receipt(inventory):

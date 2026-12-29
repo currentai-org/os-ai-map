@@ -55,30 +55,45 @@ Q_MODELS = """query($where: JSON, $first: Int, $after: String){
   id name dataset{ id name }
   latestRevision{ code language hash }
 } } } }"""
+Q_MODEL_IDS = """query($where: JSON, $first: Int, $after: String){
+  dataModels(where:$where, first:$first, after:$after){
+    totalCount pageInfo{ hasNextPage endCursor } edges{ node{ id } } } }"""
 
 
-def fetch_models(token: str, query=graphql) -> list[dict]:
-    """Every deployed model in the org, across pages.
-
-    A census that stops at the first page reports a table only a later model reads as unread, so a
-    result that does not add up to the platform's own count is refused rather than written.
-    """
-    models: dict[str, dict] = {}
+def read_all_pages(document: str, token: str, query) -> tuple[dict[str, dict], int]:
+    """Every node by id, and the platform's own count as of the last page."""
+    nodes: dict[str, dict] = {}
     after = None
     while True:
         page = query(
-            Q_MODELS,
+            document,
             {"where": {"org_id": {"eq": ORG_ID}}, "first": PAGE_SIZE, "after": after},
             token,
         )["dataModels"]
-        models.update((e["node"]["id"], e["node"]) for e in page["edges"])
+        nodes.update((e["node"]["id"], e["node"]) for e in page["edges"])
         if not page["pageInfo"]["hasNextPage"]:
-            break
+            return nodes, page["totalCount"]
         after = page["pageInfo"]["endCursor"]
-    if len(models) != page["totalCount"]:
+
+
+def fetch_models(token: str, query=graphql) -> list[dict]:
+    """Every deployed model in the org, or a refusal; never a partial list.
+
+    A census that misses a model reports a table only that model reads as unread. Pages go by
+    position, so a deletion mid-read skips a live model while the deleted one is still held, and
+    the count agrees. A second read, of ids alone, is what exposes that.
+    """
+    models, total = read_all_pages(Q_MODELS, token, query)
+    if len(models) != total:
         raise RuntimeError(
-            f"fetched {len(models)} deployed models but the platform counts {page['totalCount']}; "
-            "the list changed while it was being read, so run the audit again"
+            f"fetched {len(models)} deployed models but the platform counts {total}; "
+            "run the audit again"
+        )
+    recheck, _ = read_all_pages(Q_MODEL_IDS, token, query)
+    if models.keys() != recheck.keys():
+        raise RuntimeError(
+            f"two reads of the deployed models disagree on {len(models.keys() ^ recheck.keys())} "
+            "of them; run the audit again"
         )
     return list(models.values())
 
