@@ -115,6 +115,11 @@ uv run python -m build.convert_layout to-sources --root /tmp/new --out /tmp/old
 A field that is the same in both layouts is copied as it stands, with its line breaks and YAML
 comments. A field or a comment with no place in `data/` stops the run, and nothing is written.
 
+A record already in the output that would change also stops the run. It may hold an edit that the
+other layout doesn't have yet, or can't hold. `--overwrite` replaces it, so give that only when
+nothing in the output is worth keeping. To bring over a product written the old way, convert to an
+empty directory and copy its file from there, then set its `display_order`.
+
 Going back to `sources/`, what the older layout never had is left out and listed: past owners and
 role dates, release dates, main products, tags, homepages, a closed model's page, and the other fields
 that exist only in `data/`. Two current stewards stop the run, because the older layout holds one.

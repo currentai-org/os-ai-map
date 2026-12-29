@@ -27,7 +27,8 @@ depend on the order ledgers are applied in:
 
 A field that already holds the same value is left alone, which makes a second run a no-op. A
 field that holds a different value is reported as a conflict and left alone unless
-`--overwrite` is given.
+`--overwrite` is given. A steward with a start date is never replaced, because the new one would
+inherit the date: record that handover by hand.
 
 Usage:
     uv run python -m build.apply_attributes --kind country --ledger PATH [--ledger PATH ...]
@@ -270,6 +271,10 @@ def plan(kind: str, ledgers: list[Path], root: Path = ROOT, overwrite: bool = Fa
         elif current is None:
             texts[path] = with_value(text, doc, spec, entry.value)
             entry.outcome = SET
+        elif overwrite and spec.field == "steward" and "start_date" in (_link(doc, "steward") or {}):
+            entry.outcome, entry.reason = REJECTED, (
+                f"{current!r} has a start date, which the new steward would inherit; record the "
+                f"handover by hand in {path.relative_to(root)}")
         elif overwrite:
             texts[path] = with_value(text, doc, spec, entry.value)
             entry.outcome, entry.reason = CHANGED, f"was {current!r}"

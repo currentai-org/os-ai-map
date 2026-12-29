@@ -20,7 +20,7 @@ Two, or three with a new org, and all in the same PR:
 1. `data/products/<first character>/<slug>.yaml` — the product record, which names its category, its
    place in it (`display_order`) and its owner. See [`../reference/data-format.md`](../reference/data-format.md).
 2. `sources/scores/<slug>.yaml` — its three-axis score.
-3. `data/organizations/<first character>/<org>.yaml` — only for a new org (one that that is an institution sets `country` to its ISO 3166-1 alpha-2 code, and an individual leaves it unset; where no primary page states an institution's seat, add a `country: null` row with the reason to a `docs/sweeps/<sweep>/countries/` ledger, which `tests/test_org_country.py` checks — see [`../reference/identity.md`](../reference/identity.md#country-steward-and-languages)).
+3. `data/organizations/<first character>/<org>.yaml` — only for a new org (one that is an institution sets `country` to its ISO 3166-1 alpha-2 code, and an individual leaves it unset; where no primary page states an institution's seat, add a `country: null` row with the reason to a `docs/sweeps/<sweep>/countries/` ledger, which `tests/test_org_country.py` checks — see [`../reference/identity.md`](../reference/identity.md#country-steward-and-languages)).
 
 **And `sources/org_handles.yaml`, whenever the org is new.** The handle-coverage ratchet in
 `build/identity_eval.py` counts orgs-with-a-handle over orgs-with-artifacts per platform, so a

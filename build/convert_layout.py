@@ -16,7 +16,9 @@ written afresh.
 format, converts it back and compares, so a field or a YAML comment with no place stops the run and
 is named. `to-sources` checks the result against the older schemas. It leaves out what the older
 layout never had, such as release dates and past owners, and lists each one. A file already in the
-output that the run would not write also stops it: those two never delete.
+output that the run would not write also stops it: those two never delete. Nor do they change a
+record already there, unless `--overwrite` is given: it may hold an edit that the other layout
+hasn't got yet, or can't hold.
 
 **`generate` is how the build reads `data/`.** Once `data/products/` exists, the products,
 organizations and categories in `sources/` are generated files: CI rewrites them before it reads
@@ -349,8 +351,9 @@ def read_data(root: Path) -> Tree:
             for directory in DIRECTORIES}
 
 
-def write(tree: Tree, base: Path) -> int:
-    """Write a tree under `base`, which is named data or sources. Returns how many files changed."""
+def write(tree: Tree, base: Path, overwrite: bool = False) -> int:
+    """Write a tree under `base`, which is named data or sources. Returns how many files changed.
+    A file already there with other text stops the run, unless `overwrite` is set."""
     targets = {}
     for directory, files in tree.items():
         sharded = base.name == "data" and directory in data_format.SHARDED
@@ -362,6 +365,9 @@ def write(tree: Tree, base: Path) -> int:
         raise CannotConvert([f"{p}: already there, and this run would not write it" for p in extra])
     changed = {p: text for p, text in targets.items()
                if not p.exists() or p.read_text(encoding="utf-8") != text}
+    if not overwrite and (existing := sorted(p for p in changed if p.exists())):
+        raise CannotConvert([f"{p}: already there and says something else. --overwrite replaces it, "
+                             f"with any edit made there" for p in existing])
     for path, text in changed.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
@@ -495,11 +501,15 @@ def main(argv: list[str] | None = None) -> int:
                         help="directory to write data/ or sources/ into (only for to-data and to-sources)")
     parser.add_argument("--check", action="store_true",
                         help="with generate: write nothing, and fail if sources/ is out of date")
+    parser.add_argument("--overwrite", action="store_true",
+                        help="with to-data and to-sources: replace records already in the output")
     args = parser.parse_args(argv)
     if args.direction.startswith("to-") != bool(args.out):
         parser.error("to-data and to-sources need --out, and the others work in place")
     if args.check and args.direction != "generate":
         parser.error("--check goes with generate")
+    if args.overwrite and not args.out:
+        parser.error("--overwrite goes with to-data and to-sources")
     left_out: list[str] = []
     try:
         if args.direction == "generate":
@@ -511,7 +521,7 @@ def main(argv: list[str] | None = None) -> int:
             tree, warnings = to_data(read_sources(args.root), data_format.load(ROOT)[0])
         else:
             tree, left_out, warnings = to_sources(*_load_data(args.root, ROOT))
-        changed = write(tree, args.out / args.direction.removeprefix("to-"))
+        changed = write(tree, args.out / args.direction.removeprefix("to-"), args.overwrite)
     except CannotConvert as e:
         for problem in e.problems:
             print("ERROR:", problem)

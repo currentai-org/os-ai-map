@@ -341,6 +341,21 @@ def test_a_steward_is_added_and_replaced_among_the_organizations(repo, tmp_path)
     assert yaml.safe_load(generated.read_text())["steward"] == "commons-foundation"
 
 
+def test_a_steward_with_a_start_date_is_not_replaced(repo, tmp_path):
+    organizations = [{"name": "acme-ai", "role": "owner"},
+                     {"name": "birch-lab", "role": "steward", "start_date": "2024-01-01"}]
+    add_product(repo, "nova", organizations=organizations)
+    path = convert_layout.record_path(repo, "products", "nova")
+    before = path.read_text()
+    ledger = tmp_path / "steward.jsonl"
+    ledger.write_text('{"slug": "nova", "steward": "commons-foundation", "confidence": "high", '
+                      '"evidence": "https://example.org/governance"}\n')
+    report = apply_attributes.apply("steward", [ledger], root=repo, write=True, overwrite=True)
+    assert report.count(apply_attributes.REJECTED) == 1
+    assert "start date" in report.rows[0].reason
+    assert path.read_text() == before
+
+
 # --- an edit merged into a generated file -----------------------------------------------------
 
 ORG = "sources/organizations/acme-ai.yaml"
