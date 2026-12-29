@@ -2,8 +2,9 @@
 #
 # regenerate.yml dispatches registry.yml after a merge, and that was the only thing that loaded
 # Neon, so a day with no merge had no publish. This is the same load on a schedule. It republishes
-# what the repo already holds and recomputes nothing, so `published daily` is a promise about the
-# publish, never that every source behind the map is under a day old.
+# what the repo already holds and recomputes nothing, so a new publish date never means that every
+# source behind the map is under a day old. The schedule is ours to keep: the site shows the date of
+# the last publish and promises no interval.
 #
 # A workflow of its own rather than a `schedule:` on registry.yml, because report-failure.yml keeps
 # one issue per workflow and lets a green scheduled run close it. A nightly Neon load inside

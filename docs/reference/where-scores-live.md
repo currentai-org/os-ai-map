@@ -76,8 +76,8 @@ copy of `build/notebook_data.json` committed in its own repository only when the
 
 **`publish_runs.published_at` is when the load ran; `built_at` is when the payload was built.** The
 daily load republishes the committed payload, so on a day with no merge the first moves and the second
-does not. "Published daily" describes the first. Neither says how recently a product was checked;
-that is `products.freshness_date`.
+does not. The site shows the first as "last published" and promises no schedule. Neither says how
+recently a product was checked; that is `products.freshness_date`.
 
 **Neon serves the site's tables, and nothing else.** The target model from CLEVER FRANKE,
 with Carl's amendments: `products`, `organizations`, `categories`, `groups`, `layers`, `stages`, `gaps`,
