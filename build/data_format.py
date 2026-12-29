@@ -144,8 +144,11 @@ def load(root: Path = ROOT) -> tuple[dict, list[str]]:
     data: dict = {name: {} for name in RECORDS}
     errors: list[str] = []
     for name in RECORDS:
-        for path in sorted((base / name).rglob("*.yaml")):
+        for path in sorted(p for p in (base / name).rglob("*") if p.is_file()):
             where = path.relative_to(root)
+            if path.suffix != ".yaml":
+                errors.append(f"{where}: only .yaml files are read here")
+                continue
             expected = base / name / (path.stem[0] if name in SHARDED else "") / path.name
             if path != expected:
                 errors.append(f"{where}: belongs at {expected.relative_to(root)}")
@@ -224,9 +227,9 @@ def check(data: dict) -> tuple[list[str], list[str]]:
     """Every error and warning in a loaded data/ tree."""
     errors: list[str] = []
     warnings: list[str] = []
-    types_doc = data.get("artifact_types")
-    if types_doc is None:
+    if "artifact_types" not in data:  # load() reported why
         return errors, warnings
+    types_doc = data["artifact_types"]
     problems = schema_errors("artifact_types", types_doc)
     if problems:
         return [f"data/artifact_types.yaml: {p}" for p in problems], warnings

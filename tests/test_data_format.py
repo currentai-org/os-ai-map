@@ -216,6 +216,17 @@ def test_file_in_the_wrong_folder_fails(tree):
     assert "belongs at data/products/a/acme-cloud.yaml" in only_error(tree)
 
 
+def test_file_that_would_be_skipped_fails(tree):
+    (tree / "data/products/z").mkdir()
+    (tree / "data/products/z/zinc.yml").write_text("name: zinc\n")
+    assert "only .yaml files are read" in only_error(tree)
+
+
+def test_empty_type_list_fails(tree):
+    (tree / "data/artifact_types.yaml").write_text("")
+    assert "data/artifact_types.yaml" in only_error(tree)
+
+
 def test_unknown_field_fails(tree):
     edit(tree, CLOUD, organisation="acme-ai")
     errors, _ = data_format.run(tree)
