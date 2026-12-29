@@ -146,7 +146,7 @@ def test_status_is_always_in_the_allowed_set(rows):
 def test_deliberate_dated_null_stays_confirmed(rows, inputs):
     """A null is a finding, so it is confirmed and dated like any value. The one exception is a
     null whose only source could not be re-read: it is held in the verification queue, and then
-    it must read as held, not confirmed (openai-internal-evals rests on a compressed PDF)."""
+    it must read as held, not confirmed."""
     held = inputs[2]
     nulls = [r for r in rows if r["recorded_value"] is None]
     assert nulls  # capability n/a and abstained adoption exist in the corpus
