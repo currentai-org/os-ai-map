@@ -40,7 +40,8 @@ No warehouse model or agent may silently replace an accepted assessment. Until a
 ## 2. Current state
 
 - `data/` is the authoritative corpus of categories, organizations and products, and `sources/` holds
-  their generated copies beside the scores, rubrics and tail rows that are authoritative there.
+  their generated copies beside the scores and tail rows that are authoritative there. The shared
+  rubrics are in `methods/`.
 - CI validates and compiles the YAML into registry static models, a JSON payload, and published notebooks.
 - `currentai.registry.product_scores` mirrors every published product and all three recorded axes.
 - Openness is also recomputed in OSO through `evidence.product_evidence`, `scores.openness_facts`, and `scores.openness_computed`; `build/check_parity.py` compares the independent result with the repository.
@@ -1009,8 +1010,8 @@ release_id
 `declaration_version_id` is derived by `build/declaration_version.py`, not stored: it embeds
 `source_git_sha`, and no commit can record its own SHA, so the release builder (and any
 consumer keying a candidate table) computes it from the resolved SHA at run time. Its
-`source_content_digest` covers every authoritative declaration input under `sources/` — every
-top-level entry is classified into exactly one of three buckets, gated so a new input cannot
+`source_content_digest` covers every authoritative declaration input under `sources/`, and the
+shared `rubrics` in `methods/gap_map_v1/rubrics/`. Every top-level entry of `sources/` is classified into exactly one of three buckets, gated so a new input cannot
 escape the digest unnoticed:
 
 - **declaration** (folded into the digest): `products`, `organizations`, `categories`,
@@ -1037,7 +1038,7 @@ identical declaration content share a digest even though their SHAs differ, so a
 can distinguish a real declaration change from an unrelated one. Because the id is commit-scoped
 and computed by tracked code over the working tree, it is derived only over a worktree that
 agrees with `HEAD`: a dirty tracked file anywhere (dirty declarations, or dirty identity/evaluator
-code), or an untracked file under `sources/` (a declaration the commit does not carry), is
+code), or an untracked file under `sources/`, `data/` or `methods/` (a declaration the commit does not carry), is
 refused unless an explicit diagnostic opt-in is given. The digest reads only git-tracked files, so
 an untracked file cannot enter it silently; the guard additionally refuses it so the mismatch
 surfaces.

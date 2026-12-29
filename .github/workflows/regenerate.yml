@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "sources/**"
+      - "methods/**"
       - "data/**"
       - "docs/methodology.md"
       - "build/**"
@@ -125,7 +126,7 @@ jobs:
           # it). A merge that touched a generated file itself is the one case left to fail
           # loudly.
           BASE=$(git rev-parse HEAD~1)
-          INPUTS="sources data docs/methodology.md build :!build/notebook_data.json tests/test_serialize_rubric.py"
+          INPUTS="sources methods data docs/methodology.md build :!build/notebook_data.json tests/test_serialize_rubric.py"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
               echo "publish=ready" >> "$GITHUB_OUTPUT"

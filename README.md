@@ -82,6 +82,7 @@ what you edit.
 | `data/organizations/` | Org metadata | Lists no products; each product names its owner |
 | `data/categories/` | Category definition (`weights`, `strapline`, …) | Lists no products; `display_order` on each product sets the order |
 | `sources/scores/` | Per-product `openness`, `adoption`, `capability` | Every non-null score value needs a `sources:` citation |
+| `methods/gap_map_v1/rubrics/` | The openness ladders and adoption bands that categories share | A category names its ladder in `scoring_recipe.extends` |
 | `sources/taxonomy.yaml` | Arc grouping + display order; the three arcs are the Columbia ontology layers | Every category appears in exactly one arc |
 | `sources/allowlists/` | `undigested_sources.txt`, the sources grandfathered before the digest discipline | Anything not listed must carry a `content_sha256`; the list only shrinks |
 | `sources/snapshots/` | `long_tail.json`, the frozen dedup counts | Frozen universe counts; roster counts are derived at build time |

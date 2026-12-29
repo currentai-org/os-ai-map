@@ -24,6 +24,7 @@ import build.declaration_version as dv
 from build.declaration_version import (
     CANONICALIZATION_VERSION,
     DECLARATION_INPUTS,
+    LOCATIONS,
     EVALUATOR_VERSION,
     NON_DECLARATION_INPUTS,
     POLICY_INPUTS,
@@ -35,6 +36,7 @@ from build.declaration_version import (
     source_content_digest,
     worktree_is_clean_for_identity,
 )
+from build.rubrics import RUBRICS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -66,7 +68,7 @@ def test_source_inventory_is_fully_classified():
     policy = set(POLICY_INPUTS)
     non_declaration = set(NON_DECLARATION_INPUTS)
 
-    classified = declaration | policy | non_declaration
+    classified = (declaration - LOCATIONS.keys()) | policy | non_declaration
     assert entries == classified, (
         f"sources/ holds {sorted(entries)}, but the identity classifies {sorted(classified)}; "
         "every entry must be a declaration, a downstream-bound policy, or a declared exclusion."
@@ -233,6 +235,29 @@ def test_untracked_file_under_sources_makes_the_worktree_dirty(tmp_path):
     assert worktree_is_clean_for_identity(repo) is True
     (repo / "sources" / "review_probe.yaml").write_text("display_name: probe\n", encoding="utf-8")
     assert worktree_is_clean_for_identity(repo) is False
+
+
+def test_the_shared_rubrics_are_in_the_digest_from_where_they_live(tmp_path):
+    """They are kept outside sources/, so nothing else says that a stray one there is refused."""
+    assert "software.yaml" in declaration_content(ROOT)["rubrics"]
+    repo = _tiny_repo(tmp_path)
+    (repo / RUBRICS).mkdir(parents=True)
+    (repo / RUBRICS / "stray.yaml").write_text("name: stray\n", encoding="utf-8")
+    assert worktree_is_clean_for_identity(repo) is False
+
+
+def test_moving_the_rubrics_leaves_the_digest_alone(tmp_path, monkeypatch):
+    """The review sheet derives a pull request's base from a commit that may predate the move."""
+    monkeypatch.setattr("build.declaration_version.DECLARATION_INPUTS", ("rubrics",))
+    repo = _tiny_repo(tmp_path)
+    for name in ("model.yaml", "software.yaml"):
+        (repo / "sources" / "rubrics").mkdir(exist_ok=True)
+        (repo / "sources" / "rubrics" / name).write_text(f"name: {name}\n", encoding="utf-8")
+    _git(repo, "add", "-A")
+    before = source_content_digest(repo)
+    (repo / RUBRICS).parent.mkdir(parents=True)
+    _git(repo, "mv", "sources/rubrics", RUBRICS)
+    assert source_content_digest(repo) == before
 
 
 def test_untracked_files_outside_sources_are_ignored(tmp_path):

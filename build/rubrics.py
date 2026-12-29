@@ -1,7 +1,7 @@
 """Shared scoring ladders, and how a category inherits one.
 
 A category's `scoring_recipe` may either spell out its own `openness` block or point at a
-shared ladder in `sources/rubrics/<name>.yaml` with `extends: <name>`. `extends` can also be
+shared ladder in `methods/gap_map_v1/rubrics/<name>.yaml` with `extends: <name>`. `extends` can also be
 a mapping of product type to ladder name, for a category whose products do not all climb the
 same ladder — `safeguards` holds guardrail models and guardrail software, so it declares
 `extends: {model: model, software: software}` rather than a single name. The key `"*"` means
@@ -43,9 +43,19 @@ from pathlib import Path
 import yaml
 
 
+RUBRICS = "methods/gap_map_v1/rubrics"
+
+
+def rubrics_dir(root: Path) -> Path:
+    """Where `root` keeps the shared ladders. A commit from before they moved has them in
+    `sources/rubrics/`, and the review sheet builds the base of a pull request with today's code."""
+    current = root / RUBRICS
+    return current if current.is_dir() else root / "sources" / "rubrics"
+
+
 def load_shared(root: Path) -> dict[str, dict]:
     """Every shared ladder, keyed by filename stem."""
-    directory = root / "sources" / "rubrics"
+    directory = rubrics_dir(root)
     if not directory.is_dir():
         return {}
     return {p.stem: yaml.safe_load(p.read_text()) or {} for p in sorted(directory.glob("*.yaml"))}
@@ -69,7 +79,7 @@ def resolve_recipe(category: dict, shared: dict[str, dict]) -> tuple[dict | None
     base = shared.get(base_name)
     if base is None:
         return None, [
-            f"scoring_recipe extends {base_name!r}, which is not a file in sources/rubrics/ "
+            f"scoring_recipe extends {base_name!r}, which is not a file in methods/gap_map_v1/rubrics/ "
             f"(have: {', '.join(sorted(shared)) or 'none'})"
         ]
 
@@ -104,7 +114,7 @@ def resolve_recipe_variants(
         if base is None:
             errors.append(
                 f"scoring_recipe extends {ladder_name!r} for type {product_type!r}, "
-                f"which is not a file in sources/rubrics/ "
+                f"which is not a file in methods/gap_map_v1/rubrics/ "
                 f"(have: {', '.join(sorted(shared)) or 'none'})"
             )
             continue

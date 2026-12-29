@@ -862,12 +862,15 @@ def test_load_sources_tolerates_a_tree_with_no_model_families_or_org_handles_fil
     still serialize -- `load_sources` returns the empty-but-valid document for each, not an
     exception."""
     sources = tmp_path / "sources"
-    for name in ("organizations", "categories", "rubrics", "products", "scores", "registry"):
+    (sources / "rubrics").mkdir(parents=True)
+    (sources / "rubrics" / "model.yaml").write_text("name: model\n")  # where they were then
+    for name in ("organizations", "categories", "products", "scores", "registry"):
         (sources / name).mkdir(parents=True)
     (sources / "taxonomy.yaml").write_text("arcs: []\n")
     # Deliberately no model_families.yaml or org_handles.yaml.
 
     data = load_sources(tmp_path)
+    assert data["rubrics"] == {"model": {"name": "model"}}
     assert data["model_families"] == {"version": 1, "families": []}
     assert data["org_handles"] == {"version": 1, "handles": []}
     # And the real files load as themselves when present, exercised together so the two

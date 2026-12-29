@@ -1,6 +1,6 @@
 """The hardware ladder's form-factor routing, replayed against the real rubric.
 
-`sources/rubrics/hardware.yaml` asks two different sets of questions of two different
+`methods/gap_map_v1/rubrics/hardware.yaml` asks two different sets of questions of two different
 kinds of thing: a board or a module is scored on whether its design files were published,
 a chipset on whether its documentation is public and whether anybody can buy one. The
 routing between them is the whole of #219, and it is the part that cannot be read off a

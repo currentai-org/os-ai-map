@@ -19,7 +19,7 @@ activity there is not a signal of real work.
 data/                  Products, organizations and categories, one file each, checked by build/data_format.py,
                        and the shared list of artifact types (data/artifact_types.yaml). EDIT THESE, not
                        their copies in sources/. See docs/reference/data-format.md.
-sources/               Curated YAML: scores, tail registry, rubrics and the files below.
+sources/               Curated YAML: scores, tail registry and the files below.
                        sources/products, sources/organizations and sources/categories are GENERATED from
                        data/ by `build.convert_layout generate` and committed by a bot after a merge.
                        A PR that contains one fails.
@@ -38,7 +38,9 @@ sources/evidence_policy.yaml  When an observation is admissible as evidence
 sources/lineage.yaml  Component lineage registry: where each evaluation component's items come
                        from, so the depth ladder can tell independent corroboration from dependent
                        evidence (build/lineage.py derives pair statuses; R-2026-11-02-j)
-sources/rubrics/       Shared scoring ladders. A category inherits one with
+methods/               How we score, one folder per method. See methods/README.md.
+methods/gap_map_v1/rubrics/
+                       Shared scoring ladders. A category inherits one with
                        `scoring_recipe: {extends: <name>}` rather than copying it;
                        or, for a category whose products don't all climb the same
                        ladder, `{extends: {<product type>: <name>, ...}}` (safeguards
