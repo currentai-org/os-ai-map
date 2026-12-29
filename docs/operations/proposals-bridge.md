@@ -16,7 +16,7 @@ proposal costs a fetch and nothing else, and a producer needs no write authority
 | Kind | Handler | What it writes | Label |
 |---|---|---|---|
 | `redate` | `build.reverify.reverify_product` on the named product and axis | `last_verified`, and each confirmed source's `accessed`, `http_status` and `content_sha256` | `freshness` |
-| `new-candidate` | `build.candidates.apply_new_candidate`, which resolves each named artifact against GitHub or Hugging Face itself | one row in `sources/registry/<category>.yaml`, and an organization file and handle when the publishing account is new | `tail-batch` |
+| `new-candidate` | `build.candidates.apply_new_candidate`, which resolves each named artifact against GitHub or Hugging Face itself | one row in `sources/registry/<category>.yaml`, and an organization file in `data/organizations/` and handle when the publishing account is new | `tail-batch` |
 
 A `redate` proposal is limited by the same refusal the weekly re-verification applies: openness,
 and capability only inside its machine lane, where a proposal dates a dependent only against a peer

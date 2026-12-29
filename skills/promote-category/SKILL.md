@@ -30,7 +30,8 @@ Budget the GitHub API: 60 requests an hour unauthenticated, three to four per ca
 repository being dead.
 
 Write new files with `yaml.safe_dump(..., sort_keys=False, allow_unicode=True)`. Edit existing
-corpus files only through `build/components.py` - never load-modify-dump a file in `sources/`.
+corpus files only through `build/components.py` - never load-modify-dump a file in `data/` or `sources/`. Run
+`build.convert_layout generate` after editing `data/`.
 
 ## Scripts to run
 ```bash

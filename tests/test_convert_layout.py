@@ -240,6 +240,26 @@ def test_nothing_is_written_or_deleted_when_the_output_holds_another_file(tmp_pa
     assert [p for p in tmp_path.rglob("*") if p.is_file()] == [other]
 
 
+def test_a_record_already_in_the_output_is_changed_only_on_request(small, tmp_path, capsys):
+    convert_layout.write(small[0], tmp_path / "sources")
+    command = ["to-data", "--root", str(tmp_path), "--out", str(tmp_path)]
+    assert convert_layout.main(command) == 0
+    assert convert_layout.main(command) == 0, "nothing would change"
+
+    edited = tmp_path / "data" / "products" / "b" / "beta.yaml"
+    converted = edited.read_text()
+    edited.write_text(converted + "tags:\n- example:kept\n")
+    (tmp_path / "data" / "products" / "a" / "alpha.yaml").unlink()
+    capsys.readouterr()
+    assert convert_layout.main(command) == 1
+    assert "beta.yaml" in capsys.readouterr().out
+    assert "example:kept" in edited.read_text()
+    assert not (tmp_path / "data" / "products" / "a" / "alpha.yaml").exists(), "nothing was written"
+
+    assert convert_layout.main([*command, "--overwrite"]) == 0
+    assert edited.read_text() == converted
+
+
 def test_commands_write_both_layouts(small, tmp_path, capsys):
     shutil.copytree(EXAMPLES / "data", tmp_path / "bad" / "data")
     (tmp_path / "bad/data/products/a/alder.yaml").rename(tmp_path / "bad/data/products/alder.yaml")

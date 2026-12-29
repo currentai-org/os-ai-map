@@ -69,7 +69,7 @@ has to come from a delegated reviewer. That is the intended effect, since no sco
 `main` on its author's say-so.
 
 Leave "Require review from Code Owners" off. `.github/CODEOWNERS` names only the maintainer for
-`sources/scores/`, `sources/products/` and the governance paths, and the maintainer is the author
+`sources/scores/`, `data/products/` and the governance paths, and the maintainer is the author
 of most pull requests that touch them, so with it on those pull requests could not be approved by
 anyone. Turning it on needs the delegated reviewers added to CODEOWNERS for those paths first.
 

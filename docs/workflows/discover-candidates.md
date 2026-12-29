@@ -65,15 +65,14 @@ before you sweep, so the two do not add the same row.
 | File | Change |
 |---|---|
 | `sources/registry/<category>.yaml` | One accepted candidate per row under `products:` — appended to an existing file, or a new file created for a category that has none yet (see step 5) |
-| `sources/organizations/<org>.yaml` | Only for a row whose `org` does not exist yet: a new file with an empty `products:` roster (see step 5) |
+| `data/organizations/<first character>/<org>.yaml` | Only for a row whose `org` does not exist yet (see step 5) |
 | `sources/org_handles.yaml` | The new org's handles, so identity resolution and the handle-coverage ratchet see it |
 
 Nothing else. A candidate that needs a category which does not exist is a governance event,
 not a data event: open a `category-proposal` issue and park the candidate against it (see
 **Stop and escalate**). This workflow never edits `sources/taxonomy.yaml`.
 
-This workflow does not write `sources/products/`, `sources/scores/`, or any
-category roster. A candidate becomes a product later, and **which workflow picks it up depends
+This workflow does not write `data/products/`, `data/categories/` or `sources/scores/`. A candidate becomes a product later, and **which workflow picks it up depends
 on the category's status** — a distinction worth getting right, because the two are not
 interchangeable:
 
@@ -201,13 +200,13 @@ identifier, so a stored URL would serialize to `https://github.com/https://githu
 | `arxiv` | `2401.12345` | `https://arxiv.org/abs/2401.12345` |
 | `homepage` | a full URL | — the one field that *is* a URL |
 
-Head product records are the opposite convention — `sources/products/<slug>.yaml` stores typed
-arrays of `{url: ...}` — so do not carry a habit from `add-product` into a registry row, or
+Head product records are the opposite convention — a file in `data/products/` stores `artifacts` as
+`{type, url}` — so do not carry a habit from `add-product` into a registry row, or
 back the other way.
 
 **A row's `org` must exist, so a new org gets its file in the same PR.** Create
-`sources/organizations/<org>.yaml` with `name`, `display_name`, `type`, `homepage` where there is
-one, and `products: []`. The registry row does not join the org's roster until it is promoted. Add the org's handles to
+`data/organizations/<first character>/<org>.yaml` with `name`, `display_name`, `type`, and `homepage`
+where there is one, then run `uv run python -m build.convert_layout generate`. Add the org's handles to
 `sources/org_handles.yaml`. An institution (`company`, `lab`, `foundation`, `government`) also sets
 `country` from a page that states its seat, under the rules in
 [`../reference/identity.md`](../reference/identity.md#country). Where no primary page states one, leave
@@ -354,7 +353,7 @@ pass; catching that is on the self-dedup in step 3.
   (`raw_signals`, `duplicate_signals`, `unique_candidates`, `accepted`, `parked`), the source
   URL and fetch date behind each accepted candidate, and the parked candidates each with their
   reason and their own source URL and fetch date.
-- No product, score, or category-roster files.
+- No product, score or category files.
 
 ## Stop and escalate when
 

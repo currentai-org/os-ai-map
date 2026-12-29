@@ -39,7 +39,8 @@ No warehouse model or agent may silently replace an accepted assessment. Until a
 
 ## 2. Current state
 
-- `sources/` is the authoritative corpus of categories and products.
+- `data/` is the authoritative corpus of categories, organizations and products, and `sources/` holds
+  their generated copies beside the scores, rubrics and tail rows that are authoritative there.
 - CI validates and compiles the YAML into registry static models, a JSON payload, and published notebooks.
 - `currentai.registry.product_scores` mirrors every published product and all three recorded axes.
 - Openness is also recomputed in OSO through `evidence.product_evidence`, `scores.openness_facts`, and `scores.openness_computed`; `build/check_parity.py` compares the independent result with the repository.

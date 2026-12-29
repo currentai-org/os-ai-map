@@ -79,6 +79,7 @@ uv run python -m build.prose_edit shows <slug> <axis> <index> --text-file new.tx
 uv run python -m build.prose_edit comments <slug> --text-file new.txt
 uv run python -m build.prose_edit comments <slug> --drop
 uv run python -m build.prose_edit description <slug> --text-file new.txt
+uv run python -m build.convert_layout generate   # after comments or description edits, before the gates
 ```
 
 It wraps `build/components.py`, so nothing else in the file can move, and it refuses the edits

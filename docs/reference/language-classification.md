@@ -9,8 +9,8 @@ document describes **method version 1**.
 The classification is built and owned on Artio (the OSO warehouse), and this repository reads it as
 a dependency contract (R-2026-10-30-d). Nothing in this repository computes a class. The membership
 and yardstick rules that consume it live in the category records they govern:
-`sources/categories/language_specific_datasets.yaml` and
-`sources/categories/language_specific_eval_sets.yaml`.
+`data/categories/language_specific_datasets.yaml` and
+`data/categories/language_specific_eval_sets.yaml`.
 
 ## Two views from one evidence base
 

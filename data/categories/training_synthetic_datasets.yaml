@@ -1,0 +1,57 @@
+name: training_synthetic_datasets
+display_name: Training & synthetic datasets
+description: "Corpora for pre-training and post-training models. This category is the datasets themselves; the software that builds them lives in Dataset Processing Tools."
+strapline: Open training data is a monoculture. The only mature fully-open corpora —
+  FineWeb-Edu, DCLM, and Dolma 3 — are filtered Common-Crawl English web text; open
+  multilingual, preference, and reasoning data lag well behind. Meanwhile the frontier's
+  own recipe — its proprietary and licensed data and exact mix — stays invisible.
+weights:
+  adopt: 0.5
+  cap: 0.5
+disclosure_gap: true
+scoring_recipe:
+  version: 1
+  derived_from:
+    method: reverse-engineered from hand-authored scores, then verified
+    verified_on: '2026-08-11'
+    checker: build/check_rubric.py
+  note: >-
+    First DATASET category, and the source the shared ladder was derived from. Chosen over
+    benchmark_eval_data because its recorded evidence is the cleanest in the map: 38 of 38
+    name a license and almost every value is a controlled token rather than a sentence. Not one
+    of its deferrals was ever a case of the ladder finding the product hard. Eight were declared
+    at the outset: five recorded their evidence in clauses the components parser discards, one
+    was the only non-commercial license on the ladder, one records no license at all, and one
+    hid the fact that decides it inside a parenthetical.
+
+    Seven have since resolved and none of the seven needed research. `personahub` resolved on
+    2026-08-01, when the universal license scale gave the non-commercial tier a rung at 2 - it
+    had been the one place this ladder declined to decide. The five parser cases resolved on
+    2026-08-11 by promoting the discarded clauses to keys: `dataset card present` became
+    `dataset_card:present` and `ungated` became `access:ungated`, which is the same evidence
+    under a name the ladder reads. No score moved.
+
+    `openhermes-2-5` needed an answer rather than a key, and the answer is that there is no
+    license: not in the card front matter, not in the card body, not as a file in the
+    repository, not on the Hub API. Files that download freely without a grant are not open,
+    and not closed either, so it reproduces on the `unstated` rung at 2/restricted.
+
+  deferred:
+    redpajama-data-v2:
+      because: >-
+        Its card offers the data only under the Common Crawl Foundation Terms of Use, with
+        Apache-2.0 covering the loading and processing code alone. R-2026-11-13-d holds that crawl
+        terms of use are not by themselves an open license over the crawled documents, so
+        `CommonCrawl-ToU` no longer maps to open_data and no rung decides this product. The
+        web-crawl documentation test, applied on 2026-11-14, finds provenance, page rights and
+        opt-out handling documented and no data license on the card. The paper describing both
+        RedPajama releases (arXiv 2411.12372) licenses "this aggregated dataset" under ODC-By-1.0 in
+        its Author Responsibility Statement, but its License section, immediately after, refers "the
+        datasets derived from the Common Crawl Archive", which is all of V2, to Common Crawl's
+        terms, so the grant's scope over V2 is unresolved. Under R-2026-11-14-d the recorded 5/open
+        stands provisionally, and the openness axis stays undated and held in
+        sources/verification_queue.yaml, pending clarification of that scope from Together.
+  extends: dataset
+comments: 'Pre-training corpora + post-training/synthetic/preference data: everything
+  consumed to BUILD a model, as opposed to benchmark_eval_data which scores one. Dataset
+  openness vocabulary (open / gated / restricted / closed). Proposed in issue #10.'

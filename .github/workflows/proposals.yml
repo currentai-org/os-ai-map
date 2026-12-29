@@ -57,6 +57,10 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked
+      # The handlers judge a proposal against the products and organizations in sources/, which are
+      # generated from data/. What is committed can be a merge behind.
+      - name: Generate sources/ from data/
+        run: uv run python -m build.convert_layout generate
       - name: Inspect the rolling branch and the carried proposals
         env:
           GH_TOKEN: ${{ secrets.GH_FETCH_TOKEN }}
@@ -182,7 +186,13 @@ jobs:
             uv run python -m build.proposals push --url "$URL" \
               --token-env GH_TOKEN --token-env WORKFLOW_TOKEN "$@"
           }
-          if [ -z "$(git status --porcelain sources/)" ]; then
+          # Once data/ holds the products, a new organization is a file in data/, and the generated
+          # copies in sources/ stay out: regenerate.yml commits those, and CI refuses them here.
+          CHANGES=(sources)
+          if [ -d data/products ]; then
+            CHANGES+=(data ":!sources/products" ":!sources/organizations" ":!sources/categories")
+          fi
+          if [ -z "$(git status --porcelain -- "${CHANGES[@]}")" ]; then
             if [ -n "$OPEN" ]; then
               {
                 echo "Closed by the $(date -u +%F) bridge run, which applied nothing: none of this"
@@ -212,7 +222,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add sources/
+          git add -- "${CHANGES[@]}"
           git commit -m "chore(proposals): apply $KIND proposals $(date -u +%F)"
           uv run python -m build.check_corpus_diff --base origin/main --sheet review-sheet.md
           {

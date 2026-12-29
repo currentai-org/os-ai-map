@@ -2,7 +2,7 @@
 
 ## Use this when
 You are creating a category, or changing an existing one's definition, strapline, axis
-weights, or product roster. For giving a category its openness ladder (`scoring_recipe`),
+weights, or products. For giving a category its openness ladder (`scoring_recipe`),
 escalate to the `build-rubric` skill — that is its own craft. For turning a preliminary category's
 seed roster into published head products, use [`promote-category.md`](promote-category.md). For
 re-verifying every product in a category, use [`refresh-category.md`](refresh-category.md).
@@ -10,15 +10,16 @@ re-verifying every product in a category, use [`refresh-category.md`](refresh-ca
 ## Inputs you need
 - The category **slug** (`underscore_form`), and for a new one, its `display_name` and where it
   sits in the taxonomy.
-- What you are changing: `description`, `strapline`, `weights.{adopt,cap}`, or the roster.
+- What you are changing: `description`, `strapline`, `weights.{adopt,cap}`, or which products are in it and in what order.
 
 ## Files this changes
-- `sources/categories/<slug>.yaml` — the category record.
+- `data/categories/<slug>.yaml` — the category record.
+- `data/products/<first character>/<slug>.yaml` — for each product that joins, leaves or moves.
 - `sources/taxonomy.yaml` — only when **creating** a category (assign it to a group, which
   determines its arc) or regrouping.
 - `sources/registry/<slug>.yaml` — optional signal-only seed roster for a preliminary category.
 
-There is **no `litmus` field**. `category.schema.json` sets `additionalProperties: false`, so
+There is **no `litmus` field**. `docs/schemas/data/category.schema.json` sets `additionalProperties: false`, so
 inventing one fails `validate`. The membership boundary test — why a borderline product sits
 here and not next door — is prose: put it in the category's `comments`, and in the product's own
 `comments` for the specific call. Category `comments` and `scoring_recipe.note` are unpublished
@@ -27,22 +28,21 @@ comments in a shared rubric, are in [`../reference/product-copy.md`](../referenc
 "Unpublished prose".
 
 ## Procedure
-1. **Open** `sources/categories/<slug>.yaml` (or create it). Edit surgically — never
-   load-modify-dump the file.
+1. **Open** `data/categories/<slug>.yaml` (or create it). Edit surgically — never
+   load-modify-dump the file. Run `uv run python -m build.convert_layout generate` afterwards.
 2. **Editable fields:** `display_name`, `description`, `strapline`, `weights.{adopt,cap}`,
-   `comments`, and the `products:` roster. `name` is the slug; do not rename it after creation.
-3. **Roster:** to add a product it must already have `sources/products/<slug>.yaml` and
-   `sources/scores/<slug>.yaml` (use [`add-product.md`](add-product.md) first), then append its
-   slug. A slug appears in exactly one category roster. Order equals display order; reorder by
-   moving slugs.
+   and `comments`. `name` is the slug; do not rename it after creation.
+3. **Products:** the category file lists none. Each product names its `category` and its place in
+   it, `display_order`, lowest first. To move one, change its own file. A new product comes in
+   through [`add-product.md`](add-product.md).
 4. **Creating a category:** also add it to an arc in `sources/taxonomy.yaml`, or `validate`
    fails with "must appear in exactly one taxonomy arc". New categories normally start as
    `{name: <slug>, status: preliminary}`. They need a definition, weights, and scoring recipe,
    but no strapline or head products yet, and are excluded from the public scored payload.
    Historical scalar entries are published categories. The arc is the Columbia openness layer;
    see [`../reference/identity.md`](../reference/identity.md) and the taxonomy schema.
-5. **Seed roster:** discovery candidates belong in `sources/registry/<slug>.yaml`, not in the
-   full `products:` roster. Registry rows carry stable identity and artifact IDs but no editorial
+5. **Seed roster:** discovery candidates belong in `sources/registry/<slug>.yaml`, not in
+   `data/products/`. Registry rows carry stable identity and artifact IDs but no editorial
    scores. A slug or artifact may not duplicate a head product or another tail row.
 6. **Publication:** change the taxonomy entry to `status: published` only after the category has
    a strapline and at least ten promoted, fully scored head products. Validation enforces both, and
@@ -72,6 +72,7 @@ own docstring for the promotion that discovered this the expensive way.
 The individual gates below are what preflight runs, listed so a failure can be re-run alone:
 
 ```bash
+uv run python -m build.convert_layout generate   # first, after any edit in data/
 uv run python -m build.validate            # must print 0 error(s)
 uv run pytest -q -n auto -m "not serial" && uv run pytest -q -m serial                           # the identity ratchets live here, not in the gate
 ```
@@ -89,8 +90,7 @@ its pinned baseline and fails
 
 ## Expected PR contents
 The category file, plus `taxonomy.yaml` if you created or regrouped a category, and an optional
-per-category registry seed. If you touched the head roster, the added products' files belong in
-the same PR.
+per-category registry seed. A product that joins, leaves or moves brings its own file.
 
 ## Stop and escalate when
 - The category needs a **`scoring_recipe`** or its `components` values are prose rather than
@@ -101,4 +101,4 @@ the same PR.
 ## Relevant reference material
 [`../reference/identity.md`](../reference/identity.md) ·
 [`../reference/openness.md`](../reference/openness.md) ·
-`docs/schemas/category.schema.json` · `docs/schemas/taxonomy.schema.json`
+`docs/schemas/data/category.schema.json` · `docs/schemas/taxonomy.schema.json`

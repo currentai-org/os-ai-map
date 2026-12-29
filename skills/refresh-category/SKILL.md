@@ -59,7 +59,7 @@ Each is a defect the sweep actually hit:
   passes had a fetch log overwritten mid-run by a sibling using the same filename. A directory
   named for the *category* is not enough — every product agent in the category still shares it, so
   the scratch path has to descend to the product.
-- **Touch only your own category's files** — `sources/{scores,products}/<member>.yaml`. Never
+- **Touch only your own category's files** — `sources/scores/<member>.yaml` and the member's file in `data/products/`. Never
   `docs/`, `tests/`, `.github/`, `build/notebook_data.json`, `notebooks/`, or another category.
 - **Escalate anything that moves a level.** The agent that finds a moved `score`/`level`/`class`/
   `reach`, a new or refused artifact, or vanished evidence is not the one who applies it. Escalate
@@ -80,7 +80,7 @@ that shipped on seven products once). One PR per category, prose and scores toge
 score itemized against its evidence. Then stop — a human merges.
 
 ## Boundaries
-Read-only on the warehouse. Edits `sources/` only, only for the named category. Does not clear
+Read-only on the warehouse. Edits `sources/scores/`, the verification queue and `data/products/` only, only for the named category. Does not clear
 deferrals, split a type, restructure `components`, or change a ladder — each is its own project.
 
 ## Related

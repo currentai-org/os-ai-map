@@ -1,0 +1,24 @@
+name: yomo
+display_name: YoMo
+type: software
+category: agent_tools_connectors
+display_order: 210
+organizations:
+- name: vivgrid
+  role: owner
+description: LLM function-calling framework for building serverless AI agents on geo-distributed edge infrastructure.
+  Developers write strongly-typed tools in TypeScript or Go, which YoMo deploys and runs across edge nodes
+  behind an OpenAI-compatible chat-completions API. It has a Rust core with QUIC transport and TLS 1.3, and
+  integrates MCP and A2A for agent tooling.
+artifacts:
+- type: repo
+  url: https://github.com/yomorun/yomo
+- type: package
+  url: https://crates.io/crates/yomo
+  not_primary_channel: The Rust SDK crate for a runtime distributed as a Go binary. Crate downloads count Rust
+    builds that link the SDK, which is a different population from installs of the runtime itself, so the crate
+    measures its own users rather than YoMo's.
+comments: A framework and runtime for the agent-tooling layer rather than a model. The terms are declared in
+  Cargo.toml and the README rather than in a license file on the default branch, which is why the GitHub API
+  reports none; one does resolve on the master branch, so the two branches disagree and the openness record
+  should say which governs. Backed by Vivgrid, which operates a separate managed platform.

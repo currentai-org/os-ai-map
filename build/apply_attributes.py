@@ -4,7 +4,9 @@ The three attributes (docs/reference/identity.md) are researched in batches and 
 JSON Lines ledgers, one row per organization or product, each carrying the value, the page
 that evidences it, and a confidence. A ledger is the record of what research found, including
 the rows that found nothing, so it is kept as it was written and this module decides, row by
-row, what may reach a file in `sources/`. The ledger format and the batch plan are in
+row, what may reach a product's or organization's file in `data/`. Run
+`build.convert_layout generate` after a `--write`, because the build reads the copies in
+`sources/`. The ledger format and the batch plan are in
 `docs/sweeps/2026-09-30-identity-attributes/README.md`.
 
 A row is applied only when it has a value, an `http(s)` evidence URL and a confidence of
@@ -20,12 +22,13 @@ never loaded and dumped. Where a field is inserted is fixed per kind, so the res
 depend on the order ledgers are applied in:
 
   country    after `homepage`, else `aliases`, else `type`, else `display_name`  (organizations)
-  steward    after `type`                                                           (products)
-  languages  after `steward`, else `type`, as a wrapped `[a, b, ...]` list          (products)
+  steward    in `organizations`, with the role `steward`, as the last entry          (products)
+  languages  after `organizations`, else `type`, as a wrapped `[a, b, ...]` list    (products)
 
 A field that already holds the same value is left alone, which makes a second run a no-op. A
 field that holds a different value is reported as a conflict and left alone unless
-`--overwrite` is given.
+`--overwrite` is given. A steward with a start date is never replaced, because the new one would
+inherit the date: record that handover by hand.
 
 Usage:
     uv run python -m build.apply_attributes --kind country --ledger PATH [--ledger PATH ...]
@@ -50,6 +53,7 @@ from pathlib import Path
 
 import yaml
 
+from build import convert_layout
 from build.components import add_document_field, set_document_field
 from build.vocabulary import country_codes, language_codes
 
@@ -72,7 +76,7 @@ KINDS: dict[str, Kind] = {
     "country": Kind("country", "organizations", ("homepage", "aliases", "type", "display_name")),
     "steward": Kind("steward", "products", ("type",)),
     # A flow sequence: a multilingual dataset can list well over a thousand codes.
-    "languages": Kind("languages", "products", ("steward", "type"), flow=True),
+    "languages": Kind("languages", "products", ("steward", "organizations", "type"), flow=True),
 }
 
 # Outcomes. `set`, `changed` and `unchanged` describe a row that was valid; `skipped` is a row
@@ -139,11 +143,41 @@ def read_ledger(path: Path, key: str) -> list[tuple[str, dict | None, str]]:
     return out
 
 
+def _link(doc: dict, role: str) -> dict | None:
+    """The product's current `owner` or `steward` in `data/`: the one with no end date."""
+    return next((link for link in doc.get("organizations") or []
+                 if link["role"] == role and "end_date" not in link), None)
+
+
+def recorded(doc: dict, attribute: str) -> object:
+    """What the file holds for an attribute. In `data/` the steward is one of `organizations`."""
+    if attribute == "steward" and (link := _link(doc, "steward")):
+        return link["name"]
+    return doc.get(attribute)
+
+
+def with_value(text: str, doc: dict, spec: Kind, value: object) -> str:
+    """The file's text with the attribute set, and nothing else in it moved."""
+    if spec.field == "steward" and "organizations" in doc:
+        links = [dict(link) for link in doc["organizations"]]
+        if current := _link({"organizations": links}, "steward"):
+            current["name"] = value
+        else:
+            links.append({"name": value, "role": "steward"})
+        return set_document_field(text, "organizations", links)
+    # A key that is present but null is filled in place rather than added a second time.
+    if spec.field in doc:
+        return set_document_field(text, spec.field, value, flow=spec.flow)
+    return add_document_field(text, spec.field, value, after=spec.after, flow=spec.flow)
+
+
 def _is_url(value: object) -> bool:
     return isinstance(value, str) and value.startswith(("http://", "https://")) and len(value) > 8
 
 
-def _owning_org(root: Path, product: str) -> str | None:
+def _owning_org(root: Path, product: str, doc: dict) -> str | None:
+    if owner := _link(doc, "owner"):
+        return owner["name"]
     for path in sorted((root / "sources" / "organizations").glob("*.yaml")):
         roster = (yaml.safe_load(path.read_text()) or {}).get("products") or []
         if product in roster:
@@ -169,9 +203,9 @@ def normalize(kind: str, value: object, slug: str, root: Path, doc: dict) -> tup
         if bad:
             return None, f"not ISO 639-3 codes of scope I or M: {bad}"
         return sorted(set(value)), ""
-    if not isinstance(value, str) or not (root / "sources" / "organizations" / f"{value}.yaml").exists():
-        return None, f"steward {value!r} has no sources/organizations/{value}.yaml"
-    if value == _owning_org(root, slug):
+    if not isinstance(value, str) or not convert_layout.record_path(root, "organizations", value).exists():
+        return None, f"steward {value!r} has no organization file"
+    if value == _owning_org(root, slug, doc):
         return None, f"steward {value!r} is the owning organization"
     return value, ""
 
@@ -199,9 +233,9 @@ def plan(kind: str, ledgers: list[Path], root: Path = ROOT, overwrite: bool = Fa
             elif not _is_url(row.get("evidence")):
                 entry.outcome, entry.reason = SKIPPED, "no http(s) evidence URL"
             else:
-                path = root / "sources" / spec.directory / f"{entry.slug}.yaml"
+                path = convert_layout.record_path(root, spec.directory, entry.slug)
                 if not path.exists():
-                    entry.outcome, entry.reason = REJECTED, f"no sources/{spec.directory}/{entry.slug}.yaml"
+                    entry.outcome, entry.reason = REJECTED, f"no {path.relative_to(root)}"
                     continue
                 value, why = normalize(kind, entry.value, entry.slug, root, yaml.safe_load(path.read_text()) or {})
                 if why:
@@ -228,22 +262,21 @@ def plan(kind: str, ledgers: list[Path], root: Path = ROOT, overwrite: bool = Fa
 
     texts: dict[Path, str] = {}
     for entry in decided:
-        path = root / "sources" / spec.directory / f"{entry.slug}.yaml"
+        path = convert_layout.record_path(root, spec.directory, entry.slug)
         text = path.read_text()
         doc = yaml.safe_load(text) or {}
-        current = doc.get(spec.field)
+        current = recorded(doc, spec.field)
         if current == entry.value:
             entry.outcome = UNCHANGED
         elif current is None:
-            # A key that is present but null is filled in place rather than added a second time.
-            texts[path] = (
-                set_document_field(text, spec.field, entry.value, flow=spec.flow)
-                if spec.field in doc
-                else add_document_field(text, spec.field, entry.value, after=spec.after, flow=spec.flow)
-            )
+            texts[path] = with_value(text, doc, spec, entry.value)
             entry.outcome = SET
+        elif overwrite and spec.field == "steward" and "start_date" in (_link(doc, "steward") or {}):
+            entry.outcome, entry.reason = REJECTED, (
+                f"{current!r} has a start date, which the new steward would inherit; record the "
+                f"handover by hand in {path.relative_to(root)}")
         elif overwrite:
-            texts[path] = set_document_field(text, spec.field, entry.value, flow=spec.flow)
+            texts[path] = with_value(text, doc, spec, entry.value)
             entry.outcome, entry.reason = CHANGED, f"was {current!r}"
         else:
             entry.outcome, entry.reason = CONFLICT, f"file has {current!r}; pass --overwrite to replace it"

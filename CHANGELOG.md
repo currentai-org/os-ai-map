@@ -21,8 +21,15 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 - The site's database no longer waits for a merge to be published
   ([#1396](https://github.com/currentai-org/os-ai-map/pull/1396)).
 - A format for one file per product, organization, category and score override, with a shared list
-  of artifact types in `data/artifact_types.yaml`. The build still reads `sources/`
+  of artifact types in `data/artifact_types.yaml`
   ([#1393](https://github.com/currentai-org/os-ai-map/pull/1393)).
+
+### Changed
+
+- Products, organizations and categories are now edited in `data/`, one file each. Their files in
+  `sources/` are generated copies with the same content, and a pull request that edits one fails.
+  A product may now be in no category, which leaves it off the public map
+  ([#1404](https://github.com/currentai-org/os-ai-map/pull/1404)).
 
 ### Removed
 

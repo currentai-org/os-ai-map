@@ -18,7 +18,7 @@ single product, use [`update-product.md`](update-product.md). For an axis-wide s
   The caller chooses and says why.
 
 ## Files this changes
-`sources/products/*.yaml` and `sources/scores/*.yaml` for products in the named category, and
+`data/products/*/*.yaml` and `sources/scores/*.yaml` for products in the named category, and
 `sources/verification_queue.yaml` for any axis held back. Nothing outside the category.
 
 ## Definition of done, per product
@@ -47,7 +47,7 @@ the exact failure this apparatus exists to prevent.
    ([`../reference/capability.md`](../reference/capability.md)) is an alternative for
    [`add-product.md`](add-product.md), so a batch is not blocked between refresh cycles. It is not
    a way to skip the anchor here, and an attested edge does not exempt its peer from this run.
-3. **Preflight, gathered once.** The roster from the category file (never retyped); the recorded
+3. **Preflight, gathered once.** The products from the category's generated list in `sources/categories/` (never retyped); the recorded
    openness dimensions per product from the repo's own helpers; the warehouse signal rows for the
    whole category in one query. Respect `signal_routing.yaml`'s `never` routes.
 4. **Research, then audit, then apply.** Research each product against primary sources (fetch
@@ -211,7 +211,7 @@ Every one of these has happened; they are not hypotheticals.
 | A marketing reorg read as a withdrawal | the vendor site stops listing it; the docs still ship it | check the docs site (snorkel-flow was nearly retired while docs had it live) |
 | Stale warehouse read | identical query text returning a pre-materialization answer | the nonce helper in `build/warehouse.py` |
 | Partial coverage overstating openness | most-restrictive over a subset of SKUs | already in the SQL: `skus_mapped = skus_reachable AND tiers_seen <= 1` |
-| Bot-owned files in a PR | `generated-files-guard` fails | edit `sources/` only; the bot regenerates on merge |
+| Bot-owned files in a PR | `generated-files-guard` fails | edit `data/` and `sources/scores/`, and leave the copies in `sources/products/` out; the bot regenerates on merge |
 | British spelling | `licence`, `penalised`, `labelled` | American English everywhere, including identifiers |
 
 ## Relevant reference material
