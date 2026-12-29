@@ -30,8 +30,8 @@
 4. **A person approves every change to the rules.** That includes a change to a prompt, a formula,
    an eval, a screening limit or the LLM model that reads the prompts. Prompt and model versions
    are pinned, and a changed prompt, formula or model passes the evals before it is used. Where the
-   platform cannot pin a model version, a check holds the answers of any version nobody approved. A
-   score that uses an LLM cannot switch until one of the two is in place.
+   platform cannot pin a model version, a check compares the model that answered with the approved
+   one and holds the new answers when they differ. Results from an unapproved version never publish.
 5. **Every score records what produced it:** the version of the rules, as a commit of this
    repository, the run, the evidence, and the LLM model and prompt version where one was used.
 6. **Current facts and scores come from the API.** The repository does not carry a running copy.
@@ -51,8 +51,14 @@ Openness, adoption and capability switch separately. **Until a score switches, A
 apply to it:** `sources/scores/` is the accepted record, the repository's evaluator is the canonical
 one, and a change is accepted through a pull request that a person merges.
 
-A score switches when a person approves the switch, after the platform's results have run beside
-the accepted ones. The last accepted results are kept, so that a switched score can go back to them.
+A score switches when a person approves the switch. Before that:
+
+- the platform's results have run beside the accepted ones for at least two weekly cycles, and for
+  openness also for the two releases that `data-architecture.md` §9.2 asks for;
+- the export in item 8 has been tested;
+- if the score uses an LLM, its model version is pinned or the check in item 4 is in place.
+
+The last accepted results are kept, so that a switched score can go back to them.
 `data-architecture.md` AD-1 records which scores have switched.
 
 Rulings in force also hold for a score until it switches. The pull request that makes a switch records

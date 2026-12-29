@@ -89,8 +89,8 @@ For a score that has switched, the first three items stay with the repository, t
 evaluator is the canonical one, current results come from the API, and each release keeps a fixed copy
 of the scores in the repository.
 
-Before and after a switch, OSO must not contain an independently maintained interpretation of a rule.
-A rule the code needs is declared here.
+OSO must not contain an independently maintained interpretation of a rule. A rule the code needs is
+declared here. The one exception is today's openness chain, which AD-8 keeps until openness switches.
 
 ### AD-2: OSO owns observation history and candidate computation
 
