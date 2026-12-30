@@ -27898,25 +27898,25 @@
           },
           "adoption": {
             "level": 2,
-            "reach": "1K-10K stars",
-            "signal_type": "stars_fallback",
+            "reach": "10K-100K",
+            "signal_type": "usage_volume",
             "confidence": "medium",
-            "note": "The Hugging Face Hub reports zero downloads, so GitHub stars are used as the last-resort reach signal instead.",
-            "last_verified": "2026-12-21",
+            "note": "Adoption is measured by monthly PyPI downloads of microsoft-aurora, the package that installs the model and loads its checkpoints. The Hugging Face repository that holds the weights reports no downloads. Installs from a source checkout are not counted.",
+            "banded_quantity": "11,708 PyPI downloads of microsoft-aurora from 2026-11-30 to 2026-12-29",
             "sources": [
               {
-                "url": "https://api.github.com/repos/microsoft/aurora",
-                "shows": "stargazers_count: 1061; archived: false; fork: false.",
-                "accessed": "2026-12-21",
+                "url": "https://raw.githubusercontent.com/microsoft/aurora/HEAD/README.md",
+                "shows": "The README installs with \"pip install microsoft-aurora\".",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "2287060ae5ccf798443e6c43769d1609bc7c6114d00fb021180a6974f67c2312"
+                "content_sha256": "73535361d411738555fba1054f88e97aed8a746b6174391e0feb11db08c04c92"
               },
               {
-                "url": "https://huggingface.co/api/models/microsoft/aurora?expand[]=downloads&expand[]=gated",
-                "shows": "downloads: 0; gated: false.",
-                "accessed": "2026-12-21",
+                "url": "https://pypi.org/pypi/microsoft-aurora/json",
+                "shows": "PyPI record for microsoft-aurora, \"Implementation of the Aurora model\", linked to github.com/microsoft/aurora.",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "baad8765acafa697a4eda74e0d568af34c15dd6ec249f242e038857ee55524ce"
+                "content_sha256": "e1bb1ace14124ec5ff9546bc7559ab7358de4cd4c03d51ad39feaccb6ff49fa6"
               }
             ]
           },
@@ -27954,8 +27954,18 @@
           "mature": false,
           "freshness": {
             "date": "2026-12-15",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-21"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-21",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-30",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-30 from a hand-read count of PyPI downloads of microsoft-aurora, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           }
         },
         {
@@ -28623,7 +28633,7 @@
             "reach": "1K-10K stars",
             "signal_type": "stars_fallback",
             "confidence": "medium",
-            "note": "The gated Hugging Face endpoint reports zero downloads, so GitHub stars are used as the adoption signal instead.",
+            "note": "GitHub stars are the fallback signal, and a star is not a use. The gated Hugging Face repository reports no downloads. The alphagenome package on PyPI is a client for the hosted model, so its downloads count callers of the service rather than use of the published weights.",
             "last_verified": "2026-12-21",
             "sources": [
               {
@@ -28639,6 +28649,13 @@
                 "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "0903ce0bf1af22092d51a3803bb50dd911c1875618f6cdf2f51372d816916479"
+              },
+              {
+                "url": "https://pypi.org/pypi/alphagenome/json",
+                "shows": "PyPI record for alphagenome, \"A Python SDK for interacting and visualizing genomic models.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "931251a6796d644aa8026470a4756a46850990af3a1593cb94e4c3fdd6975eb4"
               }
             ]
           },
@@ -28772,7 +28789,7 @@
             "reach": "1K-10K stars",
             "signal_type": "stars_fallback",
             "confidence": "medium",
-            "note": "The Hub reports zero downloads, so GitHub stars are used as the fallback reach signal instead.",
+            "note": "GitHub stars are the fallback signal, and a star is not a use. The Hugging Face repository reports no downloads. The mattergen package on PyPI covers only the alternative to the source install the README gives first, and the checkpoints and datasets ship inside the repository.",
             "last_verified": "2026-12-21",
             "sources": [
               {
@@ -28788,6 +28805,13 @@
                 "accessed": "2026-12-21",
                 "http_status": 200,
                 "content_sha256": "a1ee707921a48739781b27e92cbc025a7eb5f48337471b6d7807900948a7891d"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/microsoft/mattergen/HEAD/README.md",
+                "shows": "Installation is \"uv pip install -e .\" from a clone; \"Alternatively, install the released package from PyPI: uv pip install mattergen\". \"Our datasets and model checkpoints are provided inside this repo via Git Large File Storage\".",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "bdfedcab37503d5772888a42399a21442e78d89ec4a14f9b42aeb229f0010d2b"
               }
             ]
           },
@@ -139252,7 +139276,7 @@
             "reach": ">10K stars",
             "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "An ncnn package exists on PyPI and resolves to this repository, but pypistats publishes no download figure for it, so no package artifact can be declared. GitHub stars are the only signal left, and they cap the reading because a star is not a use.",
+            "note": "GitHub stars are the signal, and a star is not a use. ncnn is a C++ library built into mobile and desktop apps, mostly from release archives or source, and those uses publish no count. The ncnn package on PyPI covers only the Python bindings, so its downloads are not counted.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -139267,6 +139291,13 @@
                 "accessed": "2026-08-31",
                 "http_status": 200,
                 "content_sha256": "8468582f103eece2ef017a5c865f84e1fe4d049cfb0bad60faee2ec7d33b62a9"
+              },
+              {
+                "url": "https://pypi.org/pypi/ncnn/json",
+                "shows": "PyPI record for ncnn, linked to github.com/Tencent/ncnn, whose wheels carry the Python bindings.",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "f5190002412af1a4145dd32d3c4edee564d902344a2f8473934ee2bd187138ab"
               }
             ]
           },
@@ -144350,42 +144381,26 @@
             ]
           },
           "adoption": {
-            "level": 2,
-            "reach": "1K-10K stars",
-            "signal_type": "stars_fallback",
+            "level": 1,
+            "reach": "<10K",
+            "signal_type": "usage_volume",
             "confidence": "medium",
-            "note": "BigCodeBench's only adoption signal is GitHub stars across its two repositories, the benchmark harness and its sibling evaluation harness, since neither publishes a PyPI or install figure. Stars alone cannot place a benchmark past a modest reading, because a star is not a use, and the harness repository is now archived and read-only, so its star count is fixed going forward.",
-            "last_verified": "2026-12-27",
+            "note": "Adoption is measured by monthly PyPI downloads of bigcodebench, the evaluation package the README installs. The repository is archived, and the older sibling harness, bigcode-evaluation-harness, is installed from source and not counted.",
+            "banded_quantity": "4,599 PyPI downloads of bigcodebench from 2026-11-30 to 2026-12-29",
             "sources": [
               {
-                "url": "https://github.com/bigcode-project/bigcodebench",
-                "shows": "1,583 stars, from the map's weekly GitHub count, summed across 2 GitHub listings",
-                "accessed": "2026-12-27",
-                "measured": true
-              },
-              {
-                "url": "https://github.com/bigcode-project/bigcodebench",
-                "shows": "503 stars; leaderboard with 163 models",
-                "accessed": "2026-06-04"
-              },
-              {
-                "url": "https://huggingface.co/spaces/bigcode/bigcodebench-leaderboard",
-                "shows": "active leaderboard ranking evaluated models",
-                "accessed": "2026-06-04"
-              },
-              {
-                "url": "https://api.github.com/repos/bigcode-project/bigcodebench",
-                "shows": "stargazers_count = 519, forks 75, archived = true, pushed_at 2026-01-03 for bigcode-project/bigcodebench",
-                "accessed": "2026-08-13",
+                "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/HEAD/README.md",
+                "shows": "The README installs the benchmark with \"pip install bigcodebench --upgrade\".",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "bebda17678b2d1c7f8b2deb692937ead3b4e73a135683940be4db6f947762561"
+                "content_sha256": "4aa8cbfa3111e92db886583d554a3c9e8f14561d47261d6441c069835e3bdc28"
               },
               {
-                "url": "https://api.github.com/repos/bigcode-project/bigcode-evaluation-harness",
-                "shows": "stargazers_count = 1,054, forks 261 for bigcode-project/bigcode-evaluation-harness, the second declared repo",
-                "accessed": "2026-08-13",
+                "url": "https://pypi.org/pypi/bigcodebench/json",
+                "shows": "PyPI record for bigcodebench, \"Evaluation package for BigCodeBench\", linked to github.com/bigcode-project/bigcodebench.",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "f36d7d39467a86266ac743ad9e39ac8eea1e94c8b7ec9ec7d1cd89aaf24fa1ed"
+                "content_sha256": "2d204cbd35b7a67b66ebfce9113d47433341eb4dcbc106502c18da05f14256ec"
               }
             ]
           },
@@ -144414,19 +144429,24 @@
               }
             ]
           },
-          "overall_score": 2.5,
+          "overall_score": 2.0,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 2.5,
+          "maturity": 2.0,
           "mature": false,
           "freshness": {
             "date": "2026-12-12",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-12-27",
             "unconfirmed_axes": [
+              "adoption",
               "capability"
             ],
             "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-30",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-30 from a hand-read count of PyPI downloads of bigcodebench, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              },
               {
                 "axis": "capability",
                 "since": "2026-11-16",
@@ -148669,24 +148689,25 @@
           },
           "adoption": {
             "level": 1,
-            "reach": "<1K stars",
-            "signal_type": "stars_fallback",
+            "reach": "<10K",
+            "signal_type": "usage_volume",
             "confidence": "medium",
-            "note": "GitHub stars are the only signal published for SimpleAudit, since no download, install or customer figure exists. A star is not a use, so this reading stays directional rather than precise.",
-            "last_verified": "2026-09-27",
+            "note": "Adoption is measured by monthly PyPI downloads of simpleaudit, the package the README installs. Installs from a source checkout are not counted.",
+            "banded_quantity": "2,992 PyPI downloads of simpleaudit from 2026-11-30 to 2026-12-29",
             "sources": [
               {
-                "url": "https://github.com/kelkalot/simpleaudit",
-                "shows": "<1K stars, from the map's weekly GitHub count",
-                "accessed": "2026-09-27",
-                "measured": true
+                "url": "https://raw.githubusercontent.com/kelkalot/simpleaudit/HEAD/README.md",
+                "shows": "The README installs with \"pip install -U simpleaudit\".",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "558290be417e21735bb974aef67b16a4a3a7bd131e8fe31ed563df6ee0e0fade"
               },
               {
-                "url": "https://api.github.com/repos/kelkalot/simpleaudit",
-                "shows": "stargazers_count = 20 for kelkalot/simpleaudit",
-                "accessed": "2026-08-12",
+                "url": "https://pypi.org/pypi/simpleaudit/json",
+                "shows": "PyPI record for simpleaudit, \"Lightweight AI Safety Auditing Framework\", linked to github.com/simulamet/simpleaudit.",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "320a6e22ca4266bf39e82295d235ec0e0730a87217ac1bc1bf8f6602599cb08b"
+                "content_sha256": "c3bd6575a62a213b6c6b5d15ed03029ba38f0f1f4b6b25ff188940b540f633b0"
               }
             ]
           },
@@ -148713,9 +148734,19 @@
           "maturity": 2.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-27",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-11"
+            "date": "2026-11-16",
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-11",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-30",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-30 from a hand-read count of PyPI downloads of simpleaudit, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
           "version_note": "A fixed default scenario pack, rubric, auditor, judge and sampling configuration make reruns comparable."
         },
@@ -150370,24 +150401,25 @@
           },
           "adoption": {
             "level": 2,
-            "reach": "1K-10K stars",
-            "signal_type": "stars_fallback",
-            "confidence": "low",
-            "note": "GitHub stars are the only usage signal for OGX; the project publishes no download or usage figure. Stars alone cannot place this higher, because a star reflects attention rather than use, and OGX's recent rename from Llama Stack further muddles any historical comparison.",
-            "last_verified": "2026-12-27",
+            "reach": "10K-100K",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "Adoption is measured by monthly PyPI downloads of ogx, the server package the README installs. Downloads under its earlier name, Llama Stack, are not added.",
+            "banded_quantity": "35,404 PyPI downloads of ogx from 2026-11-30 to 2026-12-29",
             "sources": [
               {
-                "url": "https://github.com/ogx-ai/ogx",
-                "shows": "8,482 stars, from the map's weekly GitHub count",
-                "accessed": "2026-12-27",
-                "measured": true
+                "url": "https://raw.githubusercontent.com/ogx-ai/ogx/HEAD/README.md",
+                "shows": "The README installs the server with \"uv pip install ogx\".",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "cc600a90aae45cbcc643e57f3c83128d63d472798145e92b068b81951ca3101f"
               },
               {
-                "url": "https://github.com/ogx-ai/ogx",
-                "shows": "~8.4k stars; no download/usage figure published",
-                "accessed": "2026-08-13",
+                "url": "https://pypi.org/pypi/ogx/json",
+                "shows": "PyPI record for ogx, \"Open-source, OpenAI-compatible API server with pluggable providers\", linked to github.com/ogx-ai/ogx.",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "de5ccf9111c512af57e35cf2ea36eba5654a9bfd774638f9a409611448d6535b"
+                "content_sha256": "82fcebe401a67caa60d083e4f1a7440105610ef1380f787d021e3c259f521da5"
               }
             ]
           },
@@ -150429,8 +150461,18 @@
           "mature": false,
           "freshness": {
             "date": "2026-12-12",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-19",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-30",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-30 from a hand-read count of PyPI downloads of ogx, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
           "version_note": "The rebrand carried continuous commit history across the rename, so this is the same project rather than a fork."
         },
@@ -160155,7 +160197,7 @@
             "reach": ">10K stars",
             "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "SWE-agent publishes no download or user figure, so GitHub stars on its single repository are the only adoption signal available; because a star reflects interest rather than use, that signal alone cannot place it above early adoption. Its adoption is concentrated in the research community rather than production use.",
+            "note": "GitHub stars are the signal, and a star reflects interest rather than use, so it cannot place SWE-agent above early adoption. The documentation installs it from source; the sweagent package on PyPI covers only a single release from 2024. Its adoption is concentrated in the research community rather than production use.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -160170,6 +160212,13 @@
                 "accessed": "2026-08-13",
                 "http_status": 200,
                 "content_sha256": "9cb8619c08417ffd033b7f2812c9500248650bd10ce1d072a645ddaed123c3cf"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/SWE-agent/SWE-agent/HEAD/docs/installation/source.md",
+                "shows": "\"Installation from source is the preferred way to set up SWE-agent on your machine\", from a clone.",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "767c35277faa115d5e39c04d3af5e5a1c1cb1ec95bc5685593cc27979ee62319"
               }
             ]
           },
@@ -162447,7 +162496,7 @@
             "reach": "1K-10K stars",
             "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "Vellum discloses no download, user or usage metric, and the assistant is a self-hosted app rather than a registry package, so GitHub stars are the only available proxy, used here strictly as a last resort. That places it as a small, newly launched entrant.",
+            "note": "GitHub stars are the signal, and a star is not a use. Vellum discloses no download, user or usage metric. The assistant ships mainly as a desktop app; the vellum package on npm covers only its command-line tool, which the README offers to advanced users.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -162469,6 +162518,13 @@
                 "accessed": "2026-08-13",
                 "http_status": 200,
                 "content_sha256": "2859c16c4eea4795863e5300522717b2cddcc8c5a22ef41ac8a77682027e0d3a"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/vellum-ai/vellum-assistant/HEAD/README.md",
+                "shows": "\"The CLI works but the desktop app is our primary focus. Available for advanced users, contributors, and terminal-based workflows\", installed with \"bun install -g vellum\".",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "33c912fcffcb8239d62a0ca3ed8f0e113a66320dc38e7fe47649586a73c32d53"
               }
             ]
           },
@@ -194304,7 +194360,7 @@
             "reach": "1K-10K stars",
             "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "LightMem installs from source and the README marks its PyPI release as coming soon, so GitHub stars are the only signal. A star is not a use, and on a repository that also carries a paper's benchmark scripts many record interest in the research.",
+            "note": "GitHub stars are the only signal, and a star is not a use. LightMem installs from source; the README marks its PyPI release as coming soon, and the lightmem package there is a placeholder at version 0.0.0. On a repository that also carries a paper's benchmark scripts, many stars record interest in the research.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -194319,6 +194375,20 @@
                 "accessed": "2026-11-20",
                 "http_status": 200,
                 "content_sha256": "af78d8da50b887d5182518e8fcdbcbedf4e06b69b2955a14a060bfb3635b2b73"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/zjunlp/LightMem/HEAD/README.md",
+                "shows": "Option 1 installs from a clone with \"pip install -e .\"; option 2 reads \"pip install lightmem  # Coming soon\".",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "15baa878856a0a612663005171c89a21a787ccccf2c513127f094895500224b3"
+              },
+              {
+                "url": "https://pypi.org/pypi/lightmem/json",
+                "shows": "PyPI record for lightmem: one release, 0.0.0, uploaded 2025-07-14.",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "4868a51954155b130a8c1fed84a290f79185fc6fe23a0029009e7dfa44f4069d"
               }
             ]
           },
@@ -196669,24 +196739,25 @@
           },
           "adoption": {
             "level": 2,
-            "reach": "1K-10K stars",
-            "signal_type": "stars_fallback",
-            "confidence": "low",
-            "note": "Giskard's adoption reading comes from its GitHub star count, and a star is not a use, so the reading cannot climb from that signal alone. No other usage figure -- downloads, installs, or customer count -- appears in the sources checked here.",
-            "last_verified": "2026-12-27",
+            "reach": "10K-100K",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "Adoption is measured by monthly PyPI downloads of giskard, the package the README installs. Its component packages are pulled in by the main one, so they are not added. Installs from a source checkout are not counted.",
+            "banded_quantity": "21,503 PyPI downloads of giskard from 2026-11-30 to 2026-12-29",
             "sources": [
               {
-                "url": "https://github.com/Giskard-AI/giskard-oss",
-                "shows": "6,029 stars, from the map's weekly GitHub count",
-                "accessed": "2026-12-27",
-                "measured": true
+                "url": "https://raw.githubusercontent.com/Giskard-AI/giskard-oss/HEAD/README.md",
+                "shows": "The README installs with \"pip install giskard\", which brings the checks and core packages; giskard-checks and giskard-scan can be installed alone.",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "4205adcf5633733936571493c67551633699b0acd4e012a4caf476c92d7c9be9"
               },
               {
-                "url": "https://github.com/Giskard-AI/giskard",
-                "shows": "stargazerCount 5748 for Giskard-AI/giskard-oss; no download, install or customer figure appears on the page.",
-                "accessed": "2026-08-13",
+                "url": "https://pypi.org/pypi/giskard/json",
+                "shows": "PyPI record for giskard, linked to github.com/Giskard-AI/giskard.",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "dfb7a90ded7d700544e2d5a6c686c6cdce6c16ebac69ef59eb4b260ea2a98505"
+                "content_sha256": "31c25cd53d7f4d39796b6a4c6e57b40c56f91b0b8b7b37a583cedf6d8cacf63a"
               }
             ]
           },
@@ -196729,8 +196800,17 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-30",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-30 from a hand-read count of PyPI downloads of giskard, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
           "version_note": "The repository is now Giskard-AI/giskard-oss, and links to the old Giskard-AI/giskard path redirect there."
         },
@@ -196846,25 +196926,26 @@
             ]
           },
           "adoption": {
-            "level": 2,
-            "reach": "1K-10K stars",
-            "signal_type": "stars_fallback",
-            "confidence": "low",
-            "note": "Deepteam's adoption reading comes from its GitHub star count, and a star is not a use, so the reading cannot climb from that signal alone. No other usage figure -- downloads, installs, or customer count -- appears in the sources checked here.",
-            "last_verified": "2026-12-27",
+            "level": 3,
+            "reach": "100K-1M",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "Adoption is measured by monthly PyPI downloads of deepteam, the package the README installs. Installs from a source checkout are not counted.",
+            "banded_quantity": "165,883 PyPI downloads of deepteam from 2026-11-30 to 2026-12-29",
             "sources": [
               {
-                "url": "https://github.com/confident-ai/deepteam",
-                "shows": "3,178 stars, from the map's weekly GitHub count",
-                "accessed": "2026-12-27",
-                "measured": true
+                "url": "https://raw.githubusercontent.com/confident-ai/deepteam/HEAD/README.md",
+                "shows": "The quickstart installs with \"pip install -U deepteam\".",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "dd0341d3dcb79ad8e1bbc0c144c45d9042c7a05392d9c290a7e266d3aa88b2b0"
               },
               {
-                "url": "https://github.com/confident-ai/deepteam",
-                "shows": "stargazerCount 2442 for confident-ai/deepteam; no download, install or customer figure appears on the page.",
-                "accessed": "2026-08-13",
+                "url": "https://pypi.org/pypi/deepteam/json",
+                "shows": "PyPI record for deepteam, \"The LLM Red Teaming Framework\", linked to github.com/confident-ai/deepteam.",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "8bdb58e7a0fbaf43eed2aaffcf179d6fc49ff534e58424b0365bbddb914c7e36"
+                "content_sha256": "4adf0706e2ab74b5b860c9afa6847176c81081633f5d3b5f3634486afbc9c8d9"
               }
             ]
           },
@@ -196900,15 +196981,24 @@
               }
             ]
           },
-          "overall_score": 3.0,
+          "overall_score": 3.5,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 3.0,
+          "maturity": 3.5,
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-30",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-30 from a hand-read count of PyPI downloads of deepteam, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           }
         },
         {
@@ -197983,25 +198073,26 @@
             ]
           },
           "adoption": {
-            "level": 2,
-            "reach": "1K-10K stars",
-            "signal_type": "stars_fallback",
-            "confidence": "low",
-            "note": "GitHub stars are the only adoption signal published for Guardrails AI: no download, install or customer figure exists for the framework. A star is not a use, so this measures interest rather than how much the framework is actually run.",
-            "last_verified": "2026-12-27",
+            "level": 3,
+            "reach": "100K-1M",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "Adoption is measured by monthly PyPI downloads of guardrails-ai, the package the README installs. The volume sits right at the lower edge of this level and has moved on both sides of it since September 2026. Installs from a source checkout are not counted.",
+            "banded_quantity": "101,172 PyPI downloads of guardrails-ai from 2026-11-30 to 2026-12-29",
             "sources": [
               {
-                "url": "https://github.com/guardrails-ai/guardrails",
-                "shows": "7,724 stars, from the map's weekly GitHub count",
-                "accessed": "2026-12-27",
-                "measured": true
+                "url": "https://raw.githubusercontent.com/guardrails-ai/guardrails/HEAD/README.md",
+                "shows": "The getting-started section installs with \"pip install guardrails-ai\".",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "6031353db4bfd3cd632034193b2958ccdf940943b8dbc33ee04aeee7c3a99c0e"
               },
               {
-                "url": "https://api.github.com/repos/guardrails-ai/guardrails",
-                "shows": "stargazers_count = 7,279 for guardrails-ai/guardrails",
-                "accessed": "2026-08-12",
+                "url": "https://pypi.org/pypi/guardrails-ai/json",
+                "shows": "PyPI record for guardrails-ai, \"Adding guardrails to large language models.\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "87488cef810e4b9ce1251a1b4960bf3ae2c68fc44f650fe6608eb2ee1ed39ed1"
+                "content_sha256": "9e3b35e6eb3c5d3ae517075bcd35e6c8af796c8d0e82c0fa6d9dbb16ca0ca314"
               }
             ]
           },
@@ -198044,15 +198135,25 @@
               }
             ]
           },
-          "overall_score": 3.0,
+          "overall_score": 3.5,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 3.0,
+          "maturity": 3.5,
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-11-08",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-30",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-30 from a hand-read count of PyPI downloads of guardrails-ai, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           }
         },
         {
@@ -198511,25 +198612,26 @@
             ]
           },
           "adoption": {
-            "level": 2,
-            "reach": "1K-10K stars",
-            "signal_type": "stars_fallback",
-            "confidence": "low",
-            "note": "GitHub stars are the only adoption signal published for garak: no download, install or customer figure exists for the scanner. A star is not a use, so this measures interest rather than how much the tool is actually run.",
-            "last_verified": "2026-11-08",
+            "level": 3,
+            "reach": "100K-1M",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "Adoption is measured by monthly PyPI downloads of garak, the package the README installs. The volume more than doubled in December 2026, so the level reflects a recent rise. Installs from a source checkout are not counted.",
+            "banded_quantity": "163,303 PyPI downloads of garak from 2026-11-30 to 2026-12-29",
             "sources": [
               {
-                "url": "https://github.com/NVIDIA/garak",
-                "shows": "1K-10K stars, from the map's weekly GitHub count",
-                "accessed": "2026-11-08",
-                "measured": true
+                "url": "https://raw.githubusercontent.com/NVIDIA/garak/HEAD/README.md",
+                "shows": "The standard install is \"python -m pip install -U garak\".",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "8ff2914dd19b91292cb6bcdd7b3f0939a015047f89086db7eefe051c36927a45"
               },
               {
-                "url": "https://api.github.com/repos/NVIDIA/garak",
-                "shows": "stargazers_count = 8,783 for NVIDIA/garak",
-                "accessed": "2026-08-12",
+                "url": "https://pypi.org/pypi/garak/json",
+                "shows": "PyPI record for garak, \"LLM vulnerability scanner\", linked to github.com/NVIDIA/garak.",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "ba67da74f40f077bb6a5b61ec63d8dcd55deaf676b78009b8c570391cbbad34f"
+                "content_sha256": "d17ad9e1f5a617aca4a1ee627147977e1f17c4feae047b1b3e148449474fab0b"
               }
             ]
           },
@@ -198558,15 +198660,25 @@
               }
             ]
           },
-          "overall_score": 3.0,
+          "overall_score": 3.5,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 3.0,
+          "maturity": 3.5,
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-22"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-22",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-30",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-30 from a hand-read count of PyPI downloads of garak, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           }
         },
         {
@@ -214598,24 +214710,25 @@
           },
           "adoption": {
             "level": 1,
-            "reach": "<1K stars",
-            "signal_type": "stars_fallback",
-            "confidence": "high",
-            "note": "Feluda distributes no package and publishes no download, install or customer figure, leaving GitHub stars as the only available adoption signal. A star is not a use, so the reading stays directional.",
-            "last_verified": "2026-12-27",
+            "reach": "<10K",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "Adoption is measured by monthly PyPI downloads of feluda, the core package the README installs. Its operators are separate packages and are not added. Installs from a source checkout are not counted.",
+            "banded_quantity": "458 PyPI downloads of feluda from 2026-11-30 to 2026-12-29",
             "sources": [
               {
-                "url": "https://github.com/tattle-made/feluda",
-                "shows": "98 stars, from the map's weekly GitHub count",
-                "accessed": "2026-12-27",
-                "measured": true
+                "url": "https://raw.githubusercontent.com/tattle-made/feluda/HEAD/README.md",
+                "shows": "The README installs with \"pip install feluda\", then an operator such as feluda-vid-vec-rep-clip.",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "f1dbb608a4ff244703ed7414fef1a4f271f90a1ec625e086fd907ee63eb1815d"
               },
               {
-                "url": "https://api.github.com/repos/tattle-made/feluda",
-                "shows": "stargazers_count = 95 for tattle-made/feluda",
-                "accessed": "2026-08-12",
+                "url": "https://pypi.org/pypi/feluda/json",
+                "shows": "PyPI record for feluda, \"A configurable engine for analysing multi-lingual and multi-modal content.\", linked to github.com/tattle-made/feluda.",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "b8e56ed0ac226849c8daf1fd4a26404b423cb090049b48b708dbc1ad550c2a13"
+                "content_sha256": "e1c2caaec47b0f0449ab2e0ab8c8775693ea1b13a1833f1fad93cc1f32656f2e"
               }
             ]
           },
@@ -214665,11 +214778,16 @@
           "freshness": {
             "date": "2026-09-29",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-12-27",
             "unconfirmed_axes": [
+              "adoption",
               "openness"
             ],
             "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-30",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-30 from a hand-read count of PyPI downloads of feluda, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              },
               {
                 "axis": "openness",
                 "since": "2026-09-29",
@@ -232834,7 +232952,7 @@
             "reach": "<1K stars",
             "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "Humming has no registry package and is built from source, so GitHub stars are the only adoption signal available. A star is not a use.",
+            "note": "GitHub stars are the signal, and a star is not a use. The humming-kernels package on PyPI is the project's own, but vLLM requires it, so its downloads measure installs of vLLM, a different population, and are not counted.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -232849,6 +232967,20 @@
                 "accessed": "2026-09-02",
                 "http_status": 200,
                 "content_sha256": "b94569b92273de1648b2fe143ce375da43e72c0f7a8062989bc0ace71f2ca876"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/vllm-project/humming/HEAD/README.md",
+                "shows": "The README installs with \"pip install humming-kernels\".",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "e58f86fd9633e169f0bc210bddad6bddff8b57827c7ab799b070bee63f2d31b2"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/vllm-project/vllm/main/requirements/cuda.txt",
+                "shows": "vLLM's CUDA requirements pin \"humming-kernels[cu13]==0.1.22\".",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "796b498c3774bab6b49f57f2fd84c295cff947bb87dd8b6b29b290ab45769e6b"
               }
             ]
           },
@@ -233724,7 +233856,7 @@
             "reach": "<1K stars",
             "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "cuLA has no registry package and is built from source, so GitHub stars are the only adoption signal available. A star is not a use.",
+            "note": "GitHub stars are the signal, and a star is not a use. cuLA is installed from wheels attached to its GitHub releases or built from source. The cuda-linear-attention package on PyPI covers only an older version than the one the README points to, so its downloads are not counted.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -233739,6 +233871,20 @@
                 "accessed": "2026-09-02",
                 "http_status": 200,
                 "content_sha256": "751ac3757520504229b87f9f68a5641436a8f96cd1217d22c01a87423f494ef7"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/inclusionAI/cuLA/HEAD/README.md",
+                "shows": "The README installs with pip from the wheel index of a GitHub release, or from a clone with \"pip install -e .\", and gives v0.2.0 as its example tag.",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "c9b0da74674b78f77908e5ef986dcffc4a449510bfd87809e4a2dbc38df0ed51"
+              },
+              {
+                "url": "https://pypi.org/pypi/cuda-linear-attention/json",
+                "shows": "PyPI record for cuda-linear-attention: one release, 0.1.2, uploaded 2026-04-03.",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "83d356a7be52462cec2dee665a838337eba7bce71a950cb293c82b2348e41a4c"
               }
             ]
           },
@@ -240239,29 +240385,25 @@
           },
           "adoption": {
             "level": 3,
-            "reach": ">10K stars",
-            "signal_type": "stars_fallback",
-            "confidence": "low",
-            "note": "GitHub stars are the only adoption signal for OpenSandbox: the project is only months old, and no download or named-deployment figure has surfaced yet. Stars accumulated quickly after launch, but a star is not a use, so this reads as early visibility rather than measured adoption.",
-            "last_verified": "2026-12-27",
+            "reach": "100K-1M",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "Adoption is measured by monthly PyPI downloads of opensandbox-server, the control plane the README starts first. The client SDKs are downloaded far more often, but they count the programs that call a sandbox rather than deployments of OpenSandbox, so they are not added.",
+            "banded_quantity": "270,664 PyPI downloads of opensandbox-server from 2026-11-30 to 2026-12-29",
             "sources": [
               {
-                "url": "https://github.com/opensandbox-group/OpenSandbox",
-                "shows": "18,638 stars, from the map's weekly GitHub count",
-                "accessed": "2026-12-27",
-                "measured": true
-              },
-              {
-                "url": "https://github.com/alibaba/OpenSandbox",
-                "shows": "11.3k GitHub stars; released Mar 2026; no usage/download figures",
-                "accessed": "2026-06-04"
-              },
-              {
-                "url": "https://api.github.com/repos/opensandbox-group/OpenSandbox",
-                "shows": "Repo metadata: 12,522 stars, 1,056 forks, 51 watchers, pushed 2026-08-13.",
-                "accessed": "2026-08-13",
+                "url": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/HEAD/README.md",
+                "shows": "The quick start configures and runs the server with \"uvx opensandbox-server\", then installs a client SDK with \"pip install opensandbox\".",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "013a649819f1ef44a2bf21c8d0db9288478dcf4e98595bc9fcc60fcee159f9f5"
+                "content_sha256": "12b3db14f5364e4024d07c8eef5d860ea8afacc6385a5665fb7c7303a598fadd"
+              },
+              {
+                "url": "https://pypi.org/pypi/opensandbox-server/json",
+                "shows": "PyPI record for opensandbox-server, \"FastAPI control plane for OpenSandbox\", linked to github.com/opensandbox-group/OpenSandbox.",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "2c1c033813315a92351efece6a48373574601e2842fd34a4b6153315671558da"
               }
             ]
           },
@@ -240331,8 +240473,17 @@
           "mature": false,
           "freshness": {
             "date": "2026-12-17",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-30",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-30 from a hand-read count of PyPI downloads of opensandbox-server, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
           "version_note": "The repository moved out of the alibaba org into the neutral opensandbox-group org, which the old path now redirects to; the Alibaba origin survives in the package coordinates."
         },
@@ -243699,7 +243850,7 @@
             "reach": "1K-10K stars",
             "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "GitHub stars are the only usage signal published for Tensorlake's sandbox repository, since no download, install or customer figure exists. A star is not a use, so this reads as attention rather than adoption volume.",
+            "note": "GitHub stars are the signal, and a star is not a use. The tensorlake package on PyPI is a client for Tensorlake's hosted sandboxes, so its downloads count programs that call the service rather than use of the sandbox itself.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -243714,6 +243865,13 @@
                 "accessed": "2026-10-17",
                 "http_status": 200,
                 "content_sha256": "a28d4ca552afa2c67e7f9cce56be29977650737cb727c14ffc8aaf834b07ca22"
+              },
+              {
+                "url": "https://pypi.org/pypi/tensorlake/json",
+                "shows": "PyPI record for tensorlake, \"Tensorlake SDK for agent sandboxes\", linked to github.com/tensorlakeai/tensorlake.",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "a47d94d7889082be6bd78cf315a3ae11f5e62a053b6783eb20fa38edb6a7876f"
               }
             ]
           },
@@ -250444,7 +250602,7 @@
             "reach": "1K-10K stars",
             "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "LakeSoul is consumed as a table format through Spark, Flink, Presto, Ray, Daft and PyArrow rather than installed as a single package, and no deployment count is published for any of them. That leaves GitHub stars as the only available adoption signal for this project.",
+            "note": "GitHub stars are the signal, and a star is not a use. LakeSoul is used as a table format through Spark, Flink, Presto, Ray, Daft and PyArrow, and no deployment count is published for any of them. The lakesoul package on PyPI covers only the Python APIs, so its downloads are not counted.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -250459,6 +250617,13 @@
                 "accessed": "2026-09-02",
                 "http_status": 200,
                 "content_sha256": "1e5a1939f327d184bbe18fcf7a12741f6863fa9b3015123b2ecb6d1efef4fce8"
+              },
+              {
+                "url": "https://pypi.org/pypi/lakesoul/json",
+                "shows": "PyPI record for lakesoul, \"Python APIs for using LakeSoul\".",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "daf0c8addc105446728772a0e47159e00bc7e9d909a936cd463ceff3ad73e5cc"
               }
             ]
           },
