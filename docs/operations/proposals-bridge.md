@@ -230,10 +230,11 @@ The discovery feed and its eight inputs are contracts with read-only mirrors und
 **From the tail to the map.** A merged `tail-batch` row is a registry row: it goes to OSO and
 stays off the public scored map until it is promoted to a full record (AGENTS.md, ADR-004). A
 scheduled agent task, "Gap map: add products from the tail", runs on weekdays at 18:31 UTC. It
-takes up to five tail rows in published categories, the bridge's own first, researches each into a
-head product through `docs/workflows/add-product.md`, and opens one `add-products/<date>` pull
-request labeled `promotion`. It opens nothing while its previous batch is still open, so batches
-never pile up; a person reviews and merges each one.
+takes up to ten tail rows in published categories, the bridge's own first, and researches each into
+a head product through `docs/workflows/add-product.md`. It opens one `add-products/<date>` pull
+request labeled `promotion`. While that pull request is open, each later run adds its products to
+the same branch instead of opening another, and a run adds nothing once the pull request holds 100.
+A person reviews and merges it.
 
 ### Deploying a producer change
 
