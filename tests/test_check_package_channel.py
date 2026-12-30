@@ -602,3 +602,48 @@ def test_an_unrelated_dependency_is_ignored_with_the_figure_attributed_elsewhere
     grade, _ = grade_ownership(meta, product)
     assert grade == "none" and figure.startswith("2,191,710,133 monthly")
     assert cpc.recommend(C("pypi", "packaging", ""), grade, "PRODUCT (presumptive)", figure, transient).startswith("IGNORE")
+
+
+DENIAL = {
+    "openai-evals": "X is run from source rather than pip-installed, so no download count exists for it, "
+                    "leaving GitHub stars as the only signal, and a star is not a use.",
+    "alpacaeval": "Its only adoption signal is its star count, since no download or install figure is published.",
+    "bigcodebench": "The only signal is stars across two repositories, since neither publishes a PyPI or install figure.",
+    "feluda": "Feluda distributes no package and publishes no download, install or customer figure.",
+    "chai": "Weights ship through the package rather than the Hub, so there is no download count.",
+}
+JUDGMENTS = [
+    "The typesense package on PyPI is a Python client for a running server, so its downloads measure client installs.",
+    "Its PyPI package is the project's own, but its downloads are a minority channel, so no package is declared.",
+    "The SDKs carry no link back to this repository in their registry metadata, so their downloads are not counted.",
+    "pgvector has 22,664 stars. A star is not a use.",
+]
+
+
+@pytest.mark.parametrize("note", DENIAL.values(), ids=DENIAL)
+def test_a_note_that_says_there_is_no_package_is_a_denial(note):
+    assert cpc.denies_a_package({"note": note})
+
+
+@pytest.mark.parametrize("note", JUDGMENTS)
+def test_a_reason_for_not_counting_a_package_is_not_a_denial(note):
+    assert cpc.denies_a_package({"note": note}) is None
+
+
+def _uzu(note: str) -> list:
+    product = {"name": "uzu", "description": "An inference engine.",
+               "artifacts": None, "github": [{"url": "https://github.com/trymirai/uzu"}]}
+    return assess("uzu", product, {"adoption": {"note": note}}, "```\npip install uzu\n```")
+
+
+def test_a_denial_that_names_the_package_does_not_hide_it(registry):
+    """openai-evals: the sentence "rather than pip-installed" named the package it was wrong about."""
+    registry.update(_pypi("uzu", last_month=788))
+    [finding] = _uzu("uzu is run from source rather than pip-installed, so no download count exists.")
+    assert finding.prior_judgment is None
+    assert finding.contradicts.startswith("uzu is run from source")
+    [finding] = _uzu("The uzu package on PyPI is a minority channel, so its downloads are not counted.")
+    assert finding.prior_judgment and finding.contradicts is None
+    [finding] = _uzu("uzu ships as a binary, not through a package registry. The uzu crate on PyPI counts "
+                     "a different population.")
+    assert finding.prior_judgment.startswith("The uzu crate"), "a judgment after the denial still counts"

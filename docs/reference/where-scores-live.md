@@ -24,6 +24,11 @@ the last complete publish, with `repo_commit`, `committed_at`, `published_at`, `
 `workflow_run_id`. It loads last. While a publish runs, or after one stops part-way, it still
 describes the previous complete one, so a table can be newer than its row until the next success.
 
+`currentai.registry.category_stages` and `currentai.registry.category_gaps` carry each published
+category's stage and gaps, copied from the same payload as `product_scores` by
+`build/serialize_scores.py`. They are the values the site shows; nothing in the warehouse computes
+them.
+
 ## The one table — `currentai.registry.product_scores`
 
 One row per product per category, all three axes with their own confidence and

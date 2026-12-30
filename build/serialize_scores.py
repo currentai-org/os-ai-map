@@ -1,7 +1,9 @@
 """Flatten the payload into one row per product per category, for the warehouse.
 
 The fat table: every published product, every axis, one row.
-`currentai.registry.product_scores`.
+`currentai.registry.product_scores`. Beside it, each published category's stage and gaps, as
+`category_stages` (one row per category) and `category_gaps` (one row per gap, `position` being
+its place in the payload's list; a category with no gaps has no rows).
 
 ## Why this reads the payload rather than `sources/`
 
@@ -98,7 +100,11 @@ TABLES: dict[str, tuple[str, ...]] = {
         # axes' dates: see docs/reference/evidence-and-freshness.md.
         "freshness_date",
         "freshness_basis",
-    )
+    ),
+    # Transcribed from the payload like everything above, so the website and the warehouse
+    # cannot disagree about a category. The rule is `serialize._stage_and_gaps`.
+    "category_stages": ("category_slug", "stage", "stage_name"),
+    "category_gaps": ("category_slug", "position", "gap"),
 }
 
 
@@ -161,7 +167,18 @@ def _flat(payload: dict) -> list[dict]:
 
 
 def build_scores(payload: dict) -> dict[str, list[dict]]:
-    return {"product_scores": _flat(payload)}
+    categories = payload.get("categories") or {}
+    return {
+        "product_scores": _flat(payload),
+        "category_stages": [
+            {"category_slug": slug, "stage": category["stage"]["num"],
+             "stage_name": category["stage"]["name"]}
+            for slug, category in categories.items()],
+        "category_gaps": [
+            {"category_slug": slug, "position": position, "gap": gap}
+            for slug, category in categories.items()
+            for position, gap in enumerate(category["gaps"], 1)],
+    }
 
 
 def main() -> int:
@@ -186,7 +203,9 @@ def main() -> int:
     products = len({r["product_slug"] for r in rows})
     print(f"{'checked' if args.check else 'wrote'} product_scores.csv "
           f"({len(rows)} rows, {products} products, "
-          f"{len({r['category_slug'] for r in rows})} categories)")
+          f"{len({r['category_slug'] for r in rows})} categories), "
+          f"category_stages.csv ({len(tables['category_stages'])} rows) and "
+          f"category_gaps.csv ({len(tables['category_gaps'])} rows)")
     return 0
 
 

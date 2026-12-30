@@ -126,27 +126,25 @@ openness:
     http_status: 200
     content_sha256: 552b98bc84235d75a10f486ce1b071777dd6d0e2ce12457bc7ae2f82f0a7f23b
 adoption:
-  level: 2
-  reach: 1K-10K stars
-  signal_type: stars_fallback
-  confidence: low
-  note: 'GitHub stars are the only adoption signal published for Guardrails AI: no download, install or
-    customer figure exists for the framework. A star is not a use, so this measures interest rather than
-    how much the framework is actually run.'
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: github.stargazers_count
-    measured_level: 2
-    measurement_as_of: '2026-12-27'
-    raw_value: 7724
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is measured by monthly PyPI downloads of guardrails-ai, the package the README installs.
+    The volume sits right at the lower edge of this level and has moved on both sides of it since September
+    2026. Installs from a source checkout are not counted.
+  banded_quantity: 101,172 PyPI downloads of guardrails-ai from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://api.github.com/repos/guardrails-ai/guardrails
-    shows: stargazers_count = 7,279 for guardrails-ai/guardrails
-    accessed: '2026-08-12'
+  - url: https://raw.githubusercontent.com/guardrails-ai/guardrails/HEAD/README.md
+    shows: The getting-started section installs with "pip install guardrails-ai".
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 87488cef810e4b9ce1251a1b4960bf3ae2c68fc44f650fe6608eb2ee1ed39ed1
+    content_sha256: 6031353db4bfd3cd632034193b2958ccdf940943b8dbc33ee04aeee7c3a99c0e
+  - url: https://pypi.org/pypi/guardrails-ai/json
+    shows: PyPI record for guardrails-ai, "Adding guardrails to large language models."
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 9e3b35e6eb3c5d3ae517075bcd35e6c8af796c8d0e82c0fa6d9dbb16ca0ca314
 capability:
   score: 4
   basis: feature_matrix

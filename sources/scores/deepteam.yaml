@@ -65,28 +65,24 @@ openness:
     - core-gated
     - self-host
 adoption:
-  level: 2
-  reach: 1K-10K stars
-  signal_type: stars_fallback
-  confidence: low
-  note: Deepteam's adoption reading comes from its GitHub star count, and a star is not a use, so the reading
-    cannot climb from that signal alone. No other usage figure -- downloads, installs, or customer count
-    -- appears in the sources checked here.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: github.stargazers_count
-    measured_level: 2
-    measurement_as_of: '2026-12-27'
-    raw_value: 3178
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is measured by monthly PyPI downloads of deepteam, the package the README installs. Installs
+    from a source checkout are not counted.
+  banded_quantity: 165,883 PyPI downloads of deepteam from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://github.com/confident-ai/deepteam
-    shows: stargazerCount 2442 for confident-ai/deepteam; no download, install or customer figure appears
-      on the page.
-    accessed: '2026-08-13'
+  - url: https://raw.githubusercontent.com/confident-ai/deepteam/HEAD/README.md
+    shows: The quickstart installs with "pip install -U deepteam".
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 8bdb58e7a0fbaf43eed2aaffcf179d6fc49ff534e58424b0365bbddb914c7e36
+    content_sha256: dd0341d3dcb79ad8e1bbc0c144c45d9042c7a05392d9c290a7e266d3aa88b2b0
+  - url: https://pypi.org/pypi/deepteam/json
+    shows: PyPI record for deepteam, "The LLM Red Teaming Framework", linked to github.com/confident-ai/deepteam.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 4adf0706e2ab74b5b860c9afa6847176c81081633f5d3b5f3634486afbc9c8d9
 capability:
   score: 4
   basis: feature_matrix

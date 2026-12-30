@@ -52,6 +52,17 @@ The general rule, which is why it is stated here rather than in a comment: **any
 re-scoring must read the prose it is about to overwrite.** A prior decision living in the field
 you are about to replace is the cheapest kind to honour and the easiest to destroy.
 
+## A note that denies a package is a claim, not a judgment
+
+`openai-evals` said "run from source rather than pip-installed, so no download count exists" while its
+README gave `pip install evals`. Read as a prior judgment, that sentence hid the package it was wrong
+about. So a sentence that DENIES a package or a count (`denies_a_package`) never settles a candidate.
+When a package that reads as the product itself exists all the same, the finding says
+`CONTRADICTS THE NOTE`. `--contradictions FILE` writes those slugs as JSON, and the weekly
+reconciliation passes the file to `build.adoption_freshness`, which gives such a record no new date. A
+sentence that says why an existing package is not counted ("a client", "a minority channel") is still
+a judgment.
+
 ## What it deliberately does not do, and why
 
 - **It never edits a level, reach or note.** The three questions above are the report; the
@@ -106,6 +117,7 @@ Usage:
     uv run python -m build.check_package_channel --limit 30      # the first 30 by slug
     uv run python -m build.check_package_channel --slug typesense --slug lakefs
     uv run python -m build.check_package_channel --sleep 3       # pace registries harder (default 2s)
+    uv run python -m build.check_package_channel --contradictions out.json --no-figures
 
 Exit 0 always. Report-only, the way `build/check_declarations.py` is.
 """
@@ -138,6 +150,10 @@ REGISTRY_RETRIES = 3
 # pypistats answered 429 to 7 of 22 candidates at a 1s pace with two retries on 2026-09-11, so
 # the pause is not optional for a real walk and the default is 2s.
 _PACE = 0.0
+
+# False under --no-figures: the PyPI and npm readers then answer from the package metadata alone.
+_FIGURES = True
+_NOT_ASKED = "no figure - not asked for (--no-figures)"
 
 # Names that appear in install lines beside the product and are never the product. Each entry
 # either caused a misattribution (#426: `packaging` at 2.19 BILLION monthly downloads from
@@ -195,6 +211,16 @@ CHANNEL_WORDS = {
 }
 GENERIC_CHANNEL_WORDS = re.compile(r"\b(package|downloads?|sdk|client|wrapper|library|distribution)\b", re.I)
 
+# A sentence that says there is no package or no count, and the words that make it a judgment about a
+# package that does exist.
+_DENIAL = re.compile(
+    r"\b(?:no|not|neither|nor|without|never|zero)\b[^.;]{0,90}?\b(?:downloads?|installs?|installed|packages?|PyPI|npm|registry)\b"
+    r"|\brather than\b[^.;]{0,50}?\b(?:packages?|registry|pip-installed)\b"
+    r"|\bcoming soon\b", re.I)
+_EXPLAINS = re.compile(
+    r"\b(?:client|sdk|minority|part of|covers only|placeholder|belongs to a line|link back|measures?|"
+    r"different population|undeclared)\b", re.I)
+
 _PIP = re.compile(r"\b(?:pip3?|uv pip|uv|pipx|poetry)\s+(?:install|add)\b(.*)")
 _NPM = re.compile(r"\b(?:npm|pnpm|yarn|bun)\s+(?:install|i|add)\b(.*)")
 _CARGO = re.compile(r"\bcargo\s+(?:add|install)\b(.*)")
@@ -244,6 +270,7 @@ class Finding:
     role_quote: str = ""
     figure: str = ""
     recommendation: str = ""
+    contradicts: str | None = None
     notes: list[str] = field(default_factory=list)
 
     def lines(self) -> list[str]:
@@ -256,6 +283,8 @@ class Finding:
         out.append(f"  ownership:   {self.ownership} ({self.ownership_evidence})")
         out.append(f"  role:        {self.role} - {self.role_quote}")
         out.append(f"  figure:      {self.figure}")
+        if self.contradicts is not None:
+            out.append(f"  CONTRADICTS THE NOTE: \"{self.contradicts}\"")
         for note in self.notes:
             out.append(f"  note:        {note}")
         out.append(f"  recommendation: {self.recommendation}")
@@ -488,8 +517,9 @@ def declared_candidates(product: dict) -> list[Candidate]:
     for kind in ("pypi", "npm", "crates"):
         for artifact in product.get(kind) or []:
             url = (artifact.get("url") or "").rstrip("/")
-            name = url.rsplit("/", 1)[-1]
-            if name:
+            # An npm scope is part of the name: /package/@hexabot-ai/widget is not the package `widget`.
+            name = "/".join(url.split("/")[-2:]) if "/@" in url else url.rsplit("/", 1)[-1]
+            if name and not artifact.get("not_primary_channel"):
                 out.append(Candidate(kind, _candidate_name(kind, name), "declared artifact"))
     return out
 
@@ -601,6 +631,8 @@ def read_pypi(name: str) -> tuple[dict | None, str, bool]:
     if info.get("home_page"):
         urls.setdefault("home_page", info["home_page"])
     meta = {"summary": info.get("summary"), "author": info.get("author") or info.get("author_email"), "urls": urls}
+    if not _FIGURES:
+        return meta, _NOT_ASKED, False
     status, stats, transient = _fetch_json(f"https://pypistats.org/api/packages/{name}/recent")
     if stats is None:
         return meta, _no_figure(status, transient), transient
@@ -620,6 +652,8 @@ def read_npm(name: str) -> tuple[dict | None, str, bool]:
     author = data.get("author")
     author = author.get("name") if isinstance(author, dict) else author
     meta = {"summary": data.get("description"), "author": author, "urls": urls}
+    if not _FIGURES:
+        return meta, _NOT_ASKED, False
     status, stats, transient = _fetch_json(f"https://api.npmjs.org/downloads/point/last-month/{name}")
     if stats is None or "downloads" not in stats:
         return meta, _no_figure(status, transient), transient
@@ -685,10 +719,11 @@ READERS = {"pypi": read_pypi, "npm": read_npm, "crates": read_crates, "docker": 
 # Prior judgment.
 
 
-def prior_judgment(adoption: dict, candidate: Candidate) -> str | None:
+def prior_judgment(adoption: dict, candidate: Candidate, denial: str | None = None) -> str | None:
     """The sentence of the record's note (or its reach) that names the candidate AND its
     channel, or None. Naming alone is not enough: a product's own name is in nearly every
-    note, and "pgvector has 22,664 stars" is not a judgment about the pgvector image."""
+    note, and "pgvector has 22,664 stars" is not a judgment about the pgvector image. Nor is `denial`, the
+    sentence that says there is no package; a later sentence can still be one."""
     name = candidate.name
     bare = name.rsplit("/", 1)[-1]  # `pgvector/pgvector` -> match on either form
     forms = {re.escape(name), re.escape(bare), re.escape(bare).replace("\\-", "[-_]")}
@@ -698,7 +733,7 @@ def prior_judgment(adoption: dict, candidate: Candidate) -> str | None:
         return f"reach: {reach}"
     note = str(adoption.get("note") or "")
     for sentence in re.split(r"(?<=[.!?])\s+", note):
-        if pattern.search(sentence) and _names_channel(sentence, candidate.kind):
+        if sentence.strip() != denial and pattern.search(sentence) and _names_channel(sentence, candidate.kind):
             return sentence.strip()
     return None
 
@@ -709,6 +744,18 @@ def _names_channel(sentence: str, kind: str) -> bool:
     if any(words.search(sentence) for other, words in CHANNEL_WORDS.items() if other != kind):
         return False
     return bool(GENERIC_CHANNEL_WORDS.search(sentence))
+
+
+def _sentences(adoption: dict) -> list[str]:
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", str(adoption.get("note") or ""))]
+
+
+def denies_a_package(adoption: dict) -> str | None:
+    """The sentence of the note that says the product has no package or no count, or None."""
+    for sentence in _sentences(adoption):
+        if _DENIAL.search(sentence) and not _EXPLAINS.search(sentence):
+            return sentence
+    return None
 
 
 # ----------------------------------------------------------------------------------------------
@@ -823,10 +870,11 @@ def assess(slug: str, product: dict, score: dict,
                 seen.add((candidate.kind, candidate.name))
                 candidates.append(candidate)
 
+    denial = denies_a_package(adoption)
     findings: list[Finding] = []
     for candidate in candidates:
         finding = Finding(slug=slug, candidate=candidate)
-        prior = prior_judgment(adoption, candidate)
+        prior = prior_judgment(adoption, candidate, denial)
         if prior is not None:
             finding.prior_judgment = prior
             findings.append(finding)
@@ -855,6 +903,12 @@ def assess(slug: str, product: dict, score: dict,
             finding.notes.append("this package is a DECLARED artifact and the record still bands on stars")
         same_name = _squash(candidate.name.rsplit("/", 1)[-1]) in _project_names(product)
         finding.recommendation = recommend(candidate, finding.ownership, finding.role, figure, transient, same_name)
+        explained = any(_EXPLAINS.search(sentence) and _names_channel(sentence, candidate.kind)
+                        for sentence in _sentences(adoption))
+        reads_as_product = not finding.role.startswith("CLIENT") or (same_name and finding.role != "CLIENT/SDK")
+        if (denial and meta is not None and candidate.kind != "docker" and reads_as_product and not explained
+                and (finding.ownership != "none" or same_name)):
+            finding.contradicts = denial
         findings.append(finding)
     return findings
 
@@ -878,8 +932,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, help="stop after this many stars_fallback records (by slug)")
     parser.add_argument("--slug", action="append", help="only these product slugs (repeatable)")
     parser.add_argument("--sleep", type=float, default=2.0, help="seconds between requests, to pace registries")
+    parser.add_argument("--contradictions", type=Path,
+                        help="write {slug: [package, ...]} for every note a package contradicts, as JSON")
+    parser.add_argument("--no-figures", action="store_true",
+                        help="skip the PyPI and npm download figures, which rate-limit and a contradiction doesn't need")
     args = parser.parse_args(argv)
-    global _PACE
+    global _PACE, _FIGURES
+    _FIGURES = not args.no_figures
     _PACE = max(args.sleep, 0.0)
 
     records = stars_fallback_records()
@@ -907,6 +966,13 @@ def main(argv: list[str] | None = None) -> int:
               "(the rest of the record was still checked):")
         for line in unread:
             print(f"  ~ {line}")
+    contradicted: dict[str, list[str]] = {}
+    for finding in findings:
+        if finding.contradicts is not None:
+            contradicted.setdefault(finding.slug, []).append(f"{finding.candidate.kind}:{finding.candidate.name}")
+    print(f"\n{len(contradicted)} note(s) contradicted by a package: {', '.join(contradicted) or 'none'}")
+    if args.contradictions:
+        args.contradictions.write_text(json.dumps(contradicted, indent=2) + "\n")
     print("\nReport-only. Nothing above is a band. Identity, role and instrument are three separate")
     print("questions and a REVIEW line means a person answers them and records the answer in the")
     print("adoption note; a PRIOR JUDGMENT line means someone already did. See the module docstring.")

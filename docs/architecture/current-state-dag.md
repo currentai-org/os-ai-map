@@ -21,23 +21,31 @@ graph LR
     registry__adoption_route_band_sets[adoption_route_band_sets]
     registry__adoption_route_scopes[adoption_route_scopes]
     registry__adoption_routes[adoption_routes]
+    registry__artifact_main_products[artifact_main_products]
     registry__axis_assessments[axis_assessments]
     registry__categories[categories]
     registry__category_deferrals[category_deferrals]
     registry__category_dimensions[category_dimensions]
+    registry__category_gaps[category_gaps]
     registry__category_license_tiers[category_license_tiers]
+    registry__category_order[category_order]
+    registry__category_preferred_signals[category_preferred_signals]
     registry__category_scoring_rules[category_scoring_rules]
+    registry__category_stages[category_stages]
     registry__evidence_abstentions[evidence_abstentions]
     registry__license_aliases[license_aliases]
     registry__model_families[model_families]
     registry__org_handles[org_handles]
+    registry__organization_aliases[organization_aliases]
     registry__organizations[organizations]
     registry__product_aliases[product_aliases]
     registry__product_artifacts[product_artifacts]
     registry__product_categories[product_categories]
+    registry__product_end_of_life[product_end_of_life]
     registry__product_lineage[product_lineage]
     registry__product_openness_evidence[product_openness_evidence]
     registry__product_organizations[product_organizations]
+    registry__product_pages[product_pages]
     registry__product_score_notes[product_score_notes]
     registry__product_score_sources[product_score_sources]
     registry__product_scores[product_scores]
@@ -51,22 +59,30 @@ graph LR
   SRC --> registry__adoption_route_band_sets
   SRC --> registry__adoption_route_scopes
   SRC --> registry__adoption_routes
+  SRC --> registry__artifact_main_products
   SRC --> registry__categories
   SRC --> registry__category_deferrals
   SRC --> registry__category_dimensions
+  SRC --> registry__category_gaps
   SRC --> registry__category_license_tiers
+  SRC --> registry__category_order
+  SRC --> registry__category_preferred_signals
   SRC --> registry__category_scoring_rules
+  SRC --> registry__category_stages
   SRC --> registry__evidence_abstentions
   SRC --> registry__license_aliases
   SRC --> registry__model_families
   SRC --> registry__org_handles
+  SRC --> registry__organization_aliases
   SRC --> registry__organizations
   SRC --> registry__product_aliases
   SRC --> registry__product_artifacts
   SRC --> registry__product_categories
+  SRC --> registry__product_end_of_life
   SRC --> registry__product_lineage
   SRC --> registry__product_openness_evidence
   SRC --> registry__product_organizations
+  SRC --> registry__product_pages
   SRC --> registry__product_score_notes
   SRC --> registry__product_score_sources
   SRC --> registry__product_scores
@@ -77,10 +93,18 @@ graph LR
   registry__product_artifacts --> observations__product_adoption_current
   class observations__product_adoption_baseline staged;
   class observations__source_runs staged;
+  class registry__artifact_main_products staged;
   class registry__axis_assessments staged;
+  class registry__category_gaps staged;
+  class registry__category_order staged;
+  class registry__category_preferred_signals staged;
+  class registry__category_stages staged;
   class registry__model_families staged;
   class registry__org_handles staged;
+  class registry__organization_aliases staged;
   class registry__product_aliases staged;
+  class registry__product_end_of_life staged;
+  class registry__product_pages staged;
   class registry__product_score_notes staged;
   class registry__publish_loads staged;
   class registry__resolution_ledger staged;

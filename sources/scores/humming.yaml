@@ -49,8 +49,9 @@ adoption:
   reach: <1K stars
   signal_type: stars_fallback
   confidence: low
-  note: Humming has no registry package and is built from source, so GitHub stars are the only adoption
-    signal available. A star is not a use.
+  note: GitHub stars are the signal, and a star is not a use. The humming-kernels package on PyPI is the
+    project's own, but vLLM requires it, so its downloads measure installs of vLLM, a different population,
+    and are not counted.
   last_verified: '2026-12-27'
   derived_from:
     observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
@@ -65,6 +66,16 @@ adoption:
     accessed: '2026-09-02'
     http_status: 200
     content_sha256: b94569b92273de1648b2fe143ce375da43e72c0f7a8062989bc0ace71f2ca876
+  - url: https://raw.githubusercontent.com/vllm-project/humming/HEAD/README.md
+    shows: The README installs with "pip install humming-kernels".
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: e58f86fd9633e169f0bc210bddad6bddff8b57827c7ab799b070bee63f2d31b2
+  - url: https://raw.githubusercontent.com/vllm-project/vllm/main/requirements/cuda.txt
+    shows: vLLM's CUDA requirements pin "humming-kernels[cu13]==0.1.22".
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 796b498c3774bab6b49f57f2fd84c295cff947bb87dd8b6b29b290ab45769e6b
 capability:
   score: 3
   basis: feature_matrix

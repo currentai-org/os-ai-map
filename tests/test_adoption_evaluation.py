@@ -184,7 +184,13 @@ BASELINE_SNAPSHOT_ID = "9bd4d93a6fc67a2b9d89d91adeb4bb3f4fd9b612cc26e6647c67210c
 # Llama-Guard-3-8B (R-2026-10-17-b). Measured rather than asserted - the row sets were dumped against main and
 # diffed: 338 rows on both sides, and the only difference is llama-guard's row, which goes from level 3 to an
 # abstention because the frozen snapshot observed only Llama-Guard-3-8B.
-MEASUREMENTS_DIGEST = "68f0727a4b34ec37b2cfb0f47bfa2e7218c6142b191e5695ba54bf00a219ab07"
+# Moved 2026-12-30, 338 -> 337, when alpacaeval declared its PyPI package. The row sets were dumped against
+# main and diffed: only its star row is gone, because the frozen snapshot has no PyPI observation for it.
+# Moved 2026-12-30, 337 -> 329, when eight products scored on stars declared their own PyPI package:
+# bigcodebench, deepteam, feluda, garak, giskard, guardrails-ai, opensandbox and simpleaudit. The row sets were
+# dumped against main and diffed: those eight star rows are gone, because the frozen snapshot has no PyPI
+# observation for the packages, and no other row changed.
+MEASUREMENTS_DIGEST = "3cf19aecf3643c6b2e060812c015162b16063d9c9f5e1d6d435736eecf20be2d"
 # Moved 2026-09-01 by the areal and xtuner relabels (#435): a recorded instrument change
 # is a declaration change, which is one of the four things this digest tracks. Both
 # levels stay where they were.
@@ -215,7 +221,9 @@ MEASUREMENTS_DIGEST = "68f0727a4b34ec37b2cfb0f47bfa2e7218c6142b191e5695ba54bf00a
 # Moved 2026-10-08, 377 -> 340, by the adoption rulings; MEASUREMENTS_DIGEST above has the
 # row-by-row account. Moved 2026-10-09, 340 -> 339, by the llama-cpp relabel (same place).
 # Moved 2026-10-27, 339 -> 338, when syfthub's declaration left OpenMined/syft-hub-sdk (same place).
-MEASUREMENT_COUNT = 338
+# Moved 2026-12-30, 338 -> 337, by the alpacaeval declaration (same place).
+# Moved 2026-12-30, 337 -> 329, by the eight package declarations (same place).
+MEASUREMENT_COUNT = 329
 ROUTING_POLICY_VERSION = "2"
 
 
@@ -706,15 +714,18 @@ def test_usage_volume_sums_across_contributing_artifacts(measurement_rows):
         assert row["raw_value"] is None or row["raw_value"] >= 0
 
 
-def test_stars_sum_rule_aggregates_multiple_repositories(measurement_rows):
-    multi_star = [
-        r for r in measurement_rows
-        if r["route_id"] == "github.stargazers_count" and len(r["contributing_observation_ids"]) > 1
-    ]
-    assert multi_star
-    for row in multi_star:
-        assert row["aggregation_method"] == "sum"
-        assert row["measured_level"] is not None
+def test_stars_sum_rule_aggregates_multiple_repositories(inputs):
+    tables, band_rows, category_of, _declared, _recorded, _non_primary, _primary = inputs
+    obs = [_obs("synthetic-two-repos", "github", "stars", stars, artifact_id=repo)
+           for repo, stars in (("org/a", 800), ("org/b", 700))]
+    [row] = measurements(
+        obs, tables, band_rows, category_of, {"synthetic-two-repos": {"github"}}, {}, {},
+        primary_artifacts={"synthetic-two-repos": {("github", "org/a"), ("github", "org/b")}},
+        declaration_version_id=TEST_DVID, observation_snapshot_id="x" * 64,
+    )
+    assert row["aggregation_method"] == "sum"
+    assert len(row["contributing_observation_ids"]) == 2
+    assert row["measured_level"] == 2, "neither repository reaches 1K alone"
 
 
 def test_the_live_partial_coverage_rows_get_the_coverage_explanation(

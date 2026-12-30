@@ -1,0 +1,153 @@
+product: trawl
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: AGPL-3.0
+      detail: OSI; the root LICENSE and the separate LICENSE files of the npm client and CLI packages are the stock AGPL-3.0
+        text
+    source:
+      value: public
+      detail: Bun API with the MCP server, dashboard and forward proxy, the Camoufox browser pool, the challenge solvers,
+        the Tauri desktop and Android apps, the CLI and the TypeScript client all build from the one repository
+    core-gated:
+      value: ungated
+      detail: the author sells nothing beside the engine, the homepage lists it at a price of 0 under AGPL-3.0, and the tree
+        has no ee/, enterprise/, commercial/ or proprietary/ path; the optional 2Captcha fallback is a third-party service
+        the operator brings a key for
+  confidence: high
+  note: TRAWL is published under the AGPL-3.0, and the engine, the agent server and the desktop and mobile apps all build
+    from its public repository. Its author sells no hosted service or paid edition beside it. The only paid service it can
+    call is an optional third-party CAPTCHA solver the operator chooses and pays for, which holds nothing back from the published
+    code.
+  raw: license:AGPL-3.0(OSI; the root LICENSE and the separate LICENSE files of the npm client and CLI packages are the stock
+    AGPL-3.0 text);source:public(Bun API with the MCP server, dashboard and forward proxy, the Camoufox browser pool, the
+    challenge solvers, the Tauri desktop and Android apps, the CLI and the TypeScript client all build from the one repository);core-gated:ungated(the
+    author sells nothing beside the engine, the homepage lists it at a price of 0 under AGPL-3.0, and the tree has no ee/,
+    enterprise/, commercial/ or proprietary/ path; the optional 2Captcha fallback is a third-party service the operator brings
+    a key for)
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/germondai/trawl/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: stock "GNU AFFERO GENERAL PUBLIC LICENSE" "Version 3, 19 November 2007" text, 661
+      lines, differing from the FSF copy only in the line wrapping of the how-to-apply appendix, with no added terms.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
+    establishes:
+    - license
+  - url: https://api.github.com/repos/germondai/trawl
+    shows: 'Repo record for germondai/trawl: "fork": false, "archived": false, "language": "TypeScript", "spdx_id": "AGPL-3.0",
+      "default_branch": "dev", "created_at": "2026-06-26T12:01:51Z", "pushed_at": "2026-12-30T18:05:23Z", owner type "User".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 5f7a383a7912738a986336d0a882fc9b783273b5d1277fe1e0ed2626b6a3bc75
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/germondai/trawl/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 1,065 entries: apps/api, apps/desktop, apps/docs, apps/telemetry,
+      apps/web, packages/browser, packages/tiers, packages/cli, packages/client, packages/runtime and native/; LICENSE files
+      at the root, packages/cli, packages/client and native/powsolve (ANUBIS-LICENSE), and no ee/, enterprise/, commercial/
+      or proprietary/ path.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 1f4193d8a8985c6c7d124977078988597269c5ca530823c96a588f2f3a8013ae
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/germondai/trawl/HEAD/README.md
+    shows: '"Self-hosted web scraping for applications and AI agents. Get page content through an API or MCP, with built-in
+      handling for supported browser challenges and CAPTCHAs."; the optional 2Captcha fallback "is disabled without a provider
+      key"; the monorepo table lists apps/api as "Bun + Elysia API, MCP, dashboard and forward proxy".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 95754484e99768a50f0bc45ebd01aa54d8c6a0408b86795ff7125ea449ed6aef
+    establishes:
+    - source
+    - core-gated
+  - url: https://trawltools.com/
+    shows: Project homepage, "open source · self-hosted scraping"; its SoftwareApplication data names the author as Person
+      "germondai", "license":"https://www.gnu.org/licenses/agpl-3.0.html" and an offer at "price":0. No pricing page, hosted
+      plan or paid edition is listed.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 7ac5e8dcb03812866e6202e2bdaef3de521313b2bc397147bcc3e0f07b53d9f1
+    establishes:
+    - core-gated
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 1,456 GitHub stars on germondai/trawl, read 2026-12-30; a star count, not a usage figure
+  note: TRAWL is run mostly as a self-hosted Docker image from the GitHub Container Registry, which publishes no pull count,
+    so GitHub stars are the only signal and a star is not a use. Its npm packages are a client and a command-line tool that
+    talk to a running instance rather than the engine itself, and the desktop and runtime downloads from GitHub releases are
+    few, so neither is counted.
+  sources:
+  - url: https://api.github.com/repos/germondai/trawl
+    shows: '"stargazers_count": 1456, "forks_count": 95.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 5f7a383a7912738a986336d0a882fc9b783273b5d1277fe1e0ed2626b6a3bc75
+  - url: https://raw.githubusercontent.com/germondai/trawl/HEAD/README.md
+    shows: Quick start runs "ghcr.io/germondai/trawl:2.1.0" with docker run; "All tags use `ghcr.io/germondai/trawl`"; the
+      client installs with "npm install @trawltools/client@1.1.0".
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 95754484e99768a50f0bc45ebd01aa54d8c6a0408b86795ff7125ea449ed6aef
+  - url: https://raw.githubusercontent.com/germondai/trawl/HEAD/packages/client/package.json
+    shows: '"name": "@trawltools/client", "description": "Typed HTTP client for the TRAWL scraping API".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 0c43f9f59a4d3f816311183ad416a8083afca32090d23909471e09fa6ae6d12f
+  - url: https://api.npmjs.org/downloads/point/last-month/@trawltools/client
+    shows: '"downloads":506,"start":"2026-11-30","end":"2026-12-29","package":"@trawltools/client".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 570b1cc08650c99c927d1511ff2c0b9910be46e807486c7a517af884d461fe1f
+  - url: https://api.github.com/repos/germondai/trawl/releases?per_page=100
+    shows: 38 releases from v0.1.0 (2026-07-10) to v2.0.1 (2026-12-16); release assets carry 2,235 downloads in total, all
+      on v2.0.1, v2.0.0 and a GeoIP resources pre-release, every earlier release reading 0.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 49cf10163bb33b1e1465ecd47212a7c77af867edccfd300eac8fa6ec955b686e
+capability:
+  score: 1
+  basis: feature_matrix
+  basis_detail: 'category feature matrix read from the README and MCP guide: fetches and cleans a URL the caller names, with
+    no search or index; at crawl4ai'
+  value: '`POST /scrape` with a `url` returns HTML, cookies, the winning tier and timings; MCP tools `read`, `scrape`, `extract`,
+    `screenshot` and `inspect` each require a public URL; tiered HTTP, cached-clearance and Camoufox browser retrieval with
+    challenge and CAPTCHA handling; no search endpoint'
+  relative_to: crawl4ai
+  relation: at
+  confidence: high
+  note: TRAWL fetches a page the caller already has the address of and returns it as HTML, Markdown, extracted records or
+    a screenshot, getting past bot walls that defeat a plain HTTP client. It has no search of its own, and its documentation
+    points to a separate engine such as SearXNG for finding pages, which places it beside Crawl4AI.
+  comparison:
+    last_attested: '2026-12-30'
+    sources:
+    - url: https://raw.githubusercontent.com/unclecode/crawl4ai/main/README.md
+      shows: The "Which one?" table offers "Web search" as "`/search`, `/serp` and `/answer`" in Crawl4AI Cloud only, with
+        "–" for the Library and Your own server columns; the library quickstart is "result = await crawler.arun(url="https://news.ycombinator.com")".
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: b60c5a3c3381984aadaa81b8739d7ea4da650d873d83acbafaee16f17364ca02
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/germondai/trawl/HEAD/README.md
+    shows: '"TRAWL loads known public URLs; it does not provide web search."; MCP tools "`read`, `scrape`, `extract`, `screenshot`
+      and `inspect`"; `/scrape` "Returns HTML, cookies, the winning tier and timings."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 95754484e99768a50f0bc45ebd01aa54d8c6a0408b86795ff7125ea449ed6aef
+  - url: https://raw.githubusercontent.com/germondai/trawl/HEAD/apps/docs/integrations/mcp.md
+    shows: '"This is a scraper, not a web search engine. The caller must already know the URL. Search discovery and reranking
+      require a separate provider such as SearXNG; TRAWL can then load the selected result URLs."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c312c5c2ccf34acbdd2d44c93c0986c7812a1483b8f0e3fbf9d9f434879bbe8e

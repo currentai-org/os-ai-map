@@ -1,0 +1,166 @@
+product: dt-ocr
+openness:
+  score: 3
+  class: open_weights
+  components:
+    license:
+    - name: Apache-2.0
+      detail: weights; the Hugging Face card declares apache-2.0 and the repository's LICENSE is the stock text
+    - name: Apache-2.0
+      detail: dtocr pipeline, serving and benchmark scripts in the GitHub repository
+    - name: Apache-2.0
+      detail: PP-DocLayoutV4 layout model, which the pipeline's download script fetches for full-page parsing
+    weights:
+      value: open
+      detail: model.safetensors on Hugging Face, ungated
+    data:
+      value: closed
+      detail: the card states the training data composition is not specified, and no dataset is named or published
+    code:
+      value: partial
+      detail: the dtocr inference pipeline, vLLM serving scripts and OmniDocBench evaluation; no training or fine-tuning code
+  confidence: high
+  note: DT-OCR's weights download from Hugging Face without a gate under Apache-2.0, and the dtocr pipeline and the layout
+    model it uses carry the same license. Ant Digital Technologies publishes inference and serving code but neither the training
+    data nor the code that trained the model, which makes it an open-weights release rather than a fully open one.
+  raw: license:Apache-2.0(weights; the Hugging Face card declares apache-2.0 and the repository's LICENSE is the stock text)+Apache-2.0(dtocr
+    pipeline, serving and benchmark scripts in the GitHub repository)+Apache-2.0(PP-DocLayoutV4 layout model, which the pipeline's
+    download script fetches for full-page parsing);weights:open(model.safetensors on Hugging Face, ungated);data:closed(the
+    card states the training data composition is not specified, and no dataset is named or published);code:partial(the dtocr
+    inference pipeline, vLLM serving scripts and OmniDocBench evaluation; no training or fine-tuning code)
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://huggingface.co/api/models/inclusionAI/DT-OCR-1.0?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: 'Hub API record: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0", {"rfilename":"model.safetensors"}
+      and {"rfilename":"LICENSE"} in siblings, "createdAt":"2026-12-28T06:04:19.000Z"; no base_model or datasets field.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 19105e9f7919d78cfd16d24ff00283c2ee6c2dc9df417363a68e7464087638ea
+    establishes:
+    - weights
+    - license
+    - data
+  - url: https://huggingface.co/inclusionAI/DT-OCR-1.0/raw/main/LICENSE
+    shows: 'LICENSE body on the model repository, read in full: stock "Apache License", "Version 2.0, January 2004" text ending
+      with the unfilled appendix line "Copyright [yyyy] [name of copyright owner]" and no added terms.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    establishes:
+    - license
+  - url: https://huggingface.co/inclusionAI/DT-OCR-1.0/raw/main/README.md
+    shows: 'Model card: "DT-OCR-1.0 is developed by **Ant Digital Technologies** and fine-tuned from **Qwen3.5**"; the Model
+      Details table lists "**License** | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) (third-party dependencies
+      and materials remain subject to their respective licenses)"; "Training data composition and full training parameters
+      are not specified in the available project documentation."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 721bbc68f6593143f38c087f6edd852874d1b37d0fab175678a97a59a2870bf0
+    establishes:
+    - license
+    - data
+  - url: https://api.github.com/repos/ant-research/DT-OCR
+    shows: 'Repository record for ant-research/DT-OCR: "fork": false, "archived": false, license "spdx_id": "Apache-2.0",
+      "created_at": "2026-12-28T06:03:22Z".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 8b8ccc2940059b76779e3702f9ddb64d15bd871b9eb382bc1243d19d92581526
+    establishes:
+    - license
+    - code
+  - url: https://raw.githubusercontent.com/ant-research/DT-OCR/main/LICENSE
+    shows: 'Repository LICENSE body, read in full: byte-identical to the model repository''s copy, the stock "Apache License",
+      "Version 2.0, January 2004" text with no added terms.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    establishes:
+    - license
+  - url: https://api.github.com/repos/ant-research/DT-OCR/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree, "truncated": false: src/dtocr/ holds api/, backend/, layout/, postprocess/ and recognition/; benchmarks/omnidocbench/
+      holds evaluate.sh and predict.py; scripts/ holds launch_vllm.sh, download_weights.sh and download_layout.sh. No training,
+      fine-tuning or dataset directory.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 111cdb1dd53bb366c61384d06248ff743e947f991ab59042641c7bc821f85ca0
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/ant-research/DT-OCR/main/scripts/download_layout.sh
+    shows: The layout download script defaults source_url to "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-DocLayoutV4_infer.tar"
+      and extracts "inference.yml inference.json inference.pdiparams".
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: ce3b679e9988e2ad0cb521a40f667324b804788359c3088e66c4826b6d71fa1f
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/PaddlePaddle/PP-DocLayoutV4?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=cardData
+    shows: 'Hub API record for the layout model: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0",
+      with "inference.json", "inference.pdiparams" and "inference.yml" in siblings.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: ce0a2852f857f93324fdcb282566d6e8736c4795bd3da7c05be91aaebb456939
+    establishes:
+    - license
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: low
+  banded_quantity: 1,980 Hugging Face downloads of inclusionAI/DT-OCR-1.0 in the trailing 30 days, equal to its all-time count;
+    the repository was created 2026-12-28, so the window covers two days
+  note: DT-OCR's adoption is counted in Hugging Face downloads of its weights, the channel they ship through. The model was
+    published two days before the reading, so the trailing-month figure covers only its first days, and a full
+    month will read higher.
+  sources:
+  - url: https://huggingface.co/api/models/inclusionAI/DT-OCR-1.0?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: '"downloads":1980, "downloadsAllTime":1980 and "createdAt":"2026-12-28T06:04:19.000Z" for inclusionAI/DT-OCR-1.0.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 19105e9f7919d78cfd16d24ff00283c2ee6c2dc9df417363a68e7464087638ea
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: 'category feature matrix: how much of a document survives conversion'
+  value: element-level recognition of cropped text, table and formula regions, with tables as OTSL markup convertible to HTML
+    and formulas as LaTeX; through the dtocr pipeline, PP-DocLayoutV4 layout detection and reading order over multi-page PDFs
+    and images, exported as Markdown and structured JSON with block coordinates; no caller-defined field extraction
+  relative_to: docling
+  relation: one_below
+  confidence: medium
+  note: DT-OCR keeps a page's structure, turning PDFs and images into Markdown with HTML tables and LaTeX formulas, or JSON
+    with each block's position and reading order. It stops short of Docling, which can also return the fields a user defines
+    in a template or schema. DT-OCR places first on OmniDocBench v1.6, a benchmark maintained by MinerU's own team.
+  comparison:
+    last_attested: '2026-12-30'
+    sources:
+    - url: https://docling-project.github.io/docling/_generated/examples/extraction/
+      shows: 'The Information extraction example: "Docling extracts selected structured fields from a source using an explicit"
+        ExtractionSpec, and "The following specs demonstrate a native template, an explicit JSON Schema, and Pydantic-derived
+        schemas."'
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: a2314190e197cc3b643a1361193b9be9c0d654745c99e9e622434459b3ed589a
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://huggingface.co/inclusionAI/DT-OCR-1.0/raw/main/README.md
+    shows: 'Model card task table: "`text` | `Extract the text in the image.`", "`table` | `Parse the table in the image into
+      OTSL.` | OTSL table markup (convertible to HTML via the `dtocr` toolkit)"; Model
+      Details: "**Supported outputs** | Markdown (HTML tables, LaTeX formulas) and structured JSON with coordinates and reading
+      order".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 721bbc68f6593143f38c087f6edd852874d1b37d0fab175678a97a59a2870bf0
+  - url: https://raw.githubusercontent.com/ant-research/DT-OCR/main/README.md
+    shows: '"For PDFs and images, **PP-DocLayoutV4** analyzes the page layout to locate and classify each region. DT-OCR-1.0
+      then reads the contents of each region. The parser assembles the recognized content in reading order into a **Markdown**
+      document, using LaTeX for formulas and HTML for tables."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: f1113a88bb2ff20c7d6d2b6957a3b7b4acbc5725297ea70ef797ada0a4aa4602
+  - url: https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/README.md
+    shows: The OmniDocBench README, published by OpenDataLab, notes "[2026/12/30] Added DT-OCR-1.0 leaderboard results." and
+      its "Comprehensive evaluation of document parsing on OmniDocBench (v1.6_full)" table lists "DT-OCR-1.0" first of 46
+      at "97.74", ahead of "Lingee-OCR" at "97.61" and "Uzhi-OCR Luma 3.1" at "97.52".
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c9581426102a31aa9c237e786ef01358844a28fea6014b2d5762de94bd56ffe0

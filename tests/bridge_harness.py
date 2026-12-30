@@ -253,7 +253,8 @@ def _uv(argv: list[str]) -> int:
         print("a gate failed", file=sys.stderr)
         return 1
     if module in ("build.preflight", "build.check_redate", "build.validate", "build.snapshot_source_runs",
-                  "build.check_reconciliation", "build.check_verification", "build.check_adoption"):
+                  "build.check_reconciliation", "build.check_verification", "build.check_adoption",
+                  "build.check_package_channel"):
         return 0
     if module == "build.check_corpus_diff":
         Path(args[args.index("--sheet") + 1]).write_text("review sheet\n")

@@ -35,6 +35,31 @@ Emitted tables (one CSV each, written to build/registry/):
   product_aliases       alias, product_slug
   org_handles           platform, handle, org_slug
   model_families        pattern, product_slug, note, decided_in
+  organization_aliases  alias, org_slug
+  product_end_of_life   product_slug, end_date, after, on_or_before, source_url, accessed,
+                        ended_confirmed, ended_source_url
+                        (`end_date` is empty where no source gives the exact day; an ended
+                         product then has the window `after`..`on_or_before` instead, and
+                         `ended_confirmed` is empty until its ending is confirmed)
+  category_order        category_slug, display_order
+                        (every category, counting from 1 in taxonomy.yaml's sequence)
+  product_pages         product_slug, artifact_type, url
+                        (web pages that identify a product and are not measured: `homepage`,
+                         or `model` for a closed model's official page. Kept out of
+                         `product_artifacts`, whose readers count its rows)
+  artifact_main_products
+                        artifact_kind, artifact_id, artifact_url, product_slug
+                        (grain: one row per artifact that several products list and that
+                         names its main one; the first two columns join `product_artifacts`, or
+                         `product_pages` on its type and URL when the artifact is a web page)
+  category_preferred_signals
+                        category_slug, axis, position, signal
+                        (best first, from 1; no rows for a category that sets none)
+
+The last three exist only in `data/`, so they are read from there and not from `sources/`.
+`publish_registry` refuses the whole publish when a table that has loaded before has no rows, so
+removing the last alias, ending or preferred signal from the repo needs its table dropped first.
+A category's stage and gaps are computed from scores, so `serialize_scores` publishes them.
 
 `arxiv` exists so citation lookups join on an exact identifier. Matching papers
 by product name was measured at 2 correct out of 10 — APPS resolved to a medical
@@ -63,12 +88,13 @@ from pathlib import Path
 
 import yaml
 
+from build import data_format
 from build.identity import ARXIV_ID, canonical, homepage_canonical_url, id_from_url
 from build.resolution import artifact_of as _ledger_artifact_of
 from build.resolution import load as load_resolution_ledger
 from build.resolution import relation_of as _ledger_relation_of
 from build.serialize import _aliases
-from build.taxonomy import arc_grouped_categories, category_statuses
+from build.taxonomy import arc_categories, arc_grouped_categories, category_statuses
 from build.validate import load_sources, published_products
 from build.vocabulary import lineage_relations
 
@@ -145,6 +171,21 @@ TABLES: dict[str, tuple[str, ...]] = {
     "product_aliases": ("alias", "product_slug"),
     "org_handles": ("platform", "handle", "org_slug"),
     "model_families": ("pattern", "product_slug", "note", "decided_in"),
+    "organization_aliases": ("alias", "org_slug"),
+    "product_end_of_life": (
+        "product_slug",
+        "end_date",
+        "after",
+        "on_or_before",
+        "source_url",
+        "accessed",
+        "ended_confirmed",
+        "ended_source_url",
+    ),
+    "category_order": ("category_slug", "display_order"),
+    "product_pages": ("product_slug", "artifact_type", "url"),
+    "artifact_main_products": ("artifact_kind", "artifact_id", "artifact_url", "product_slug"),
+    "category_preferred_signals": ("category_slug", "axis", "position", "signal"),
 }
 
 def _artifact_entries(value: object) -> list[tuple[str, str]]:
@@ -339,8 +380,67 @@ def tail_product_rows(registry: dict) -> list[dict]:
     return rows
 
 
-def build_registry(sources: dict) -> tuple[dict[str, list[dict]], list[str], list[str]]:
+def end_of_life_row(slug: str, eol: dict) -> dict:
+    """One product's `product_end_of_life` row. Bounds are never passed off as the date."""
+    ended = eol.get("ended") or {}
+    return {
+        "product_slug": slug,
+        "end_date": eol.get("date", ""),
+        "after": eol.get("after", ""),
+        "on_or_before": eol.get("on_or_before", ""),
+        "source_url": eol.get("source", ""),
+        "accessed": eol.get("accessed", ""),
+        "ended_confirmed": ended.get("confirmed", ""),
+        "ended_source_url": ended.get("source", ""),
+    }
+
+
+def data_only_rows(data: dict) -> tuple[dict[str, list[dict]], list[str]]:
+    """The tables whose facts `sources/` cannot hold, and an error per artifact that can't be keyed.
+
+    `data` is what `build.data_format.load` returns.
+    """
+    tables: dict[str, list[dict]] = {
+        "product_pages": [], "artifact_main_products": [], "category_preferred_signals": []}
+    errors: list[str] = []
+    types = data_format.artifact_sources(data["artifact_types"])
+    for slug, product in sorted(data["products"].items()):
+        for artifact in product.get("artifacts") or []:
+            url = artifact["url"]
+            source = data_format.source_of(artifact["type"], url, types)
+            if isinstance(source, str):
+                errors.append(f"product '{slug}': {source}")
+                continue
+            if not source.formats:
+                tables["product_pages"].append(
+                    {"product_slug": slug, "artifact_type": artifact["type"], "url": url})
+            # Written from the main product's own entry, so an artifact gets one row however many
+            # products list it. data_format.check holds them to one main product that lists it.
+            if artifact.get("main_product") != slug:
+                continue
+            kind = source.artifact_kind if source.formats else artifact["type"]
+            identifier = artifact_id(kind, url) if source.formats else url
+            if identifier is None:
+                errors.append(f"product '{slug}': shared artifact {url} has no {kind} id")
+                continue
+            tables["artifact_main_products"].append(
+                {"artifact_kind": kind, "artifact_id": identifier, "artifact_url": url,
+                 "product_slug": slug})
+    for slug, category in sorted(data["categories"].items()):
+        for axis, signals in sorted((category.get("preferred_signals") or {}).items()):
+            tables["category_preferred_signals"] += [
+                {"category_slug": slug, "axis": axis, "position": position, "signal": signal}
+                for position, signal in enumerate(signals, 1)]
+    tables["artifact_main_products"].sort(key=lambda r: (r["artifact_kind"], r["artifact_id"]))
+    return tables, errors
+
+
+def build_registry(
+    sources: dict, data: dict | None = None
+) -> tuple[dict[str, list[dict]], list[str], list[str]]:
     """Return (tables, errors, warnings).
+
+    Without `data` (see `data_only_rows`), the tables that only `data/` can fill stay empty.
 
     Errors are structural — a reference that points at nothing, a product with no
     category or no organization. Those break any downstream join, so they fail. Once `data/`
@@ -403,6 +503,8 @@ def build_registry(sources: dict) -> tuple[dict[str, list[dict]], list[str], lis
         rows, unaddressable = product_artifact_rows(slug, product)
         tables["product_artifacts"].extend(rows)
         warnings.extend(unaddressable)
+        if product.get("end_of_life"):
+            tables["product_end_of_life"].append(end_of_life_row(slug, product["end_of_life"]))
         lineage = product.get("lineage")
         if isinstance(lineage, dict):
             for relation in LINEAGE_RELATIONS:
@@ -428,6 +530,8 @@ def build_registry(sources: dict) -> tuple[dict[str, list[dict]], list[str], lis
                 "country": org.get("country", ""),
             }
         )
+        for alias in org.get("aliases") or []:
+            tables["organization_aliases"].append({"alias": alias, "org_slug": slug})
         for product_slug in org.get("products") or []:
             if product_slug not in products:
                 errors.append(f"organization '{slug}' lists unknown product '{product_slug}'")
@@ -483,6 +587,17 @@ def build_registry(sources: dict) -> tuple[dict[str, list[dict]], list[str], lis
                 {"product_slug": product_slug, "category_slug": slug}
             )
 
+    ordered = [slug for arc in (sources.get("taxonomy") or {}).get("arcs") or []
+               for slug, _status in arc_categories(arc)]
+    tables["category_order"] = [
+        {"category_slug": slug, "display_order": position}
+        for position, slug in enumerate(ordered, 1)]
+
+    if data is not None:
+        rows, data_errors = data_only_rows(data)
+        tables.update(rows)
+        errors.extend(data_errors)
+
     tables["tail_products"].extend(tail_product_rows(registry))
 
     # The decision memory: one row per (artifact, relation, resolves_to) ruling, exactly the
@@ -535,6 +650,7 @@ def build_registry(sources: dict) -> tuple[dict[str, list[dict]], list[str], lis
             }
         )
 
+    tables["organization_aliases"].sort(key=lambda row: row["alias"])
     tables["org_handles"].sort(key=lambda row: (row["platform"], row["handle"], row["org_slug"]))
 
     # Aliases, published products only -- must match build.serialize._aliases exactly
@@ -583,10 +699,15 @@ def main() -> int:
     args = parser.parse_args()
 
     sources = load_sources(ROOT)
-    tables, errors, warnings = build_registry(sources)
+    data, unreadable = data_format.load(ROOT)
+    if unreadable:
+        for error in unreadable:
+            print(f"  - {error}", file=sys.stderr)
+        return 1
+    tables, errors, warnings = build_registry(sources, data)
 
     for name in TABLES:
-        print(f"  {name:<22} {len(tables[name]):>5} rows")
+        print(f"  {name:<26} {len(tables[name]):>5} rows")
 
     if warnings:
         print(f"\n{len(warnings)} warning(s) - coverage lost, nothing broken:")

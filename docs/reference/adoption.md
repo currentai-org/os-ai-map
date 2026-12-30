@@ -849,8 +849,10 @@ for each package or image the product's own README, or an install page it links 
 naming the declared `owner/repo` in full, never an owner-name match), role (quoted from the
 package's own summary), and instrument quality (monthly or cumulative, from which window). It reads
 the existing `adoption.note` first and surfaces a sentence that already names the package as a prior
-judgment rather than a fresh finding. It fetches, so it is not in `validate.yml`; run it by hand
-before an adoption sweep.
+judgment rather than a fresh finding. A sentence that denies a package or a download count is not a
+judgment: when a package that reads as the product exists anyway, the finding says so, and the weekly
+reconciliation gives that record no new date until a person settles which instrument is right. It
+fetches, so it is not in `validate.yml`; run it by hand before an adoption sweep.
 
 Where the package turns out to be a client, the server usually has no countable channel at all, so
 the honest outcome is `stars_fallback` and its cap of 3 - understating a widely deployed system,
