@@ -202968,54 +202968,60 @@
             ]
           },
           "capability": {
-            "score": 3,
+            "score": 1,
             "basis": "feature_matrix",
-            "value": "agent execution tracing + session waterfall drilldown, LLM cost tracking, multi-framework integrations, monitoring/debug dashboards; no prompt versioning, dataset or annotation pages in the docs",
-            "confidence": "medium",
-            "relative_to": "langfuse",
-            "relation": "one_below",
-            "note": "AgentOps offers agent execution tracing, cost tracking, session dashboards and integrations with many agent frameworks, but its documentation describes no prompt versioning, datasets or annotation tools, keeping it a step below Langfuse.",
-            "last_verified": "2026-09-29",
+            "basis_detail": "observability feature checklist: 1 of 14 features documented (1 of 7 monitoring, 0 of 7 evaluation); 0 or 1 is a 1",
+            "value": "Monitoring: traces of agent runs with tokens and cost per model call, in fixed session and overview dashboards. The README lists custom eval metrics as shipped, and marks the evaluation builder, regression testing and CI/CD checks as roadmap items. The app README names alerting and distributed tracing in its feature list, without describing an alert sent outside the product or a trace that crosses services, so neither is counted. Not found in the docs read: custom dashboards, automatic topic grouping, a query language, case-by-case comparison on a saved test set, automatic scoring of production traces, assigned human review, a simulated user, prompt release and rollback, or judge alignment with human labels.",
+            "confidence": "low",
+            "note": "AgentOps traces agent runs step by step, with the tokens and cost of each model call, and integrates with many agent frameworks. Its app README mentions alerting and distributed tracing only by name. The documentation describes no custom dashboards, prompt management or automatic scoring of production runs, and the main README still lists much of its evaluation tooling as planned.",
+            "last_verified": "2026-12-30",
             "sources": [
               {
-                "url": "https://github.com/AgentOps-AI/agentops",
-                "shows": "Repository README - \"AgentOps helps developers build, evaluate, and monitor AI agents\", with a feature table covering step-by-step agent execution graphs, LLM cost management, framework integrations and Self-Host, and an \"Evaluations Roadmap\" table in which several eval rows are still marked as in-progress rather than shipped.",
-                "accessed": "2026-08-13",
+                "url": "https://raw.githubusercontent.com/AgentOps-AI/agentops/main/docs/v2/concepts/spans.mdx",
+                "shows": "Spans docs, on LLM spans: \"**Completion Tokens**: Number of tokens in the output\" and \"**Cost**: The estimated cost of the interaction\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "4c31c24d2c744e9d73ed70103f34689c83cc67b42824c39894cdcfa3e13b7912"
+                "content_sha256": "c95f2ca1a35899cc4e5671787ad4523fb453e26200cfc8f1c8d610a67b7bbed9"
               },
               {
-                "url": "https://docs.agentops.ai/v2/introduction",
-                "shows": "Docs home: \"AgentOps is the developer favorite platform for testing, debugging, and deploying AI agents and LLM apps.\" with integrations for CrewAI, LangChain and OpenAI Agents and a \"Session Waterfall\" of LLM calls and tool calls.",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/AgentOps-AI/agentops/main/README.md",
+                "shows": "README \"Evaluations Roadmap\" lists \"Custom eval metrics\" as done and \"Evaluation builder API\" in progress; the debugging roadmap lists \"Regression testing\" and \"CI/CD integration checks\" as planned",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "a46ed824afffc30d35f15d9a2a353ccadf32b7e08eb2fc0cd418e581bb44270a"
+                "content_sha256": "6cf775117207bfda15954e839da8a8cd64fa7f95325db682c2512ffad1d90c41"
               },
               {
-                "url": "https://docs.agentops.ai/v2/concepts/core-concepts",
-                "shows": "Core concepts page: LLM call records include \"The estimated cost of the interaction\" alongside prompt and completion tokens.",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/AgentOps-AI/agentops/main/app/README.md",
+                "shows": "App README feature list: \"**Error Tracking**: Comprehensive error monitoring and alerting\" and \"**Distributed Tracing**: Full visibility into multi-step AI workflows\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "82b78a5b9fe4c43891de108c73196d4b27f71808c8529e50c9192fb6176d8ab0"
+                "content_sha256": "32e53478075001d8f3f4aa7dd43716b1e8acef9b1a0b6b31656e2df96c533f35"
               },
               {
-                "url": "https://docs.agentops.ai/llms.txt",
-                "shows": "Docs index of every page, e.g. \"Track and analyze your OpenAI API calls with AgentOps\" and \"Organize and filter your sessions with customizable tags\". Searched the body for evaluation, dataset, prompt versioning and annotation: none.",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/AgentOps-AI/agentops/main/docs/v2/usage/dashboard-info.mdx",
+                "shows": "Dashboard docs: a \"Session Waterfall\", and a session overview that lets users \"View a meta-analysis of all of your sessions in a single view.\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "94147f7a50fc0aac4dc488f9cd1dd538105669805e39308361eb6ae7e29caeb4"
+                "content_sha256": "a9983a31e0aecf77b87dc966dced2c8fb9b2291345d52b698d52861f58ae1fb9"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/AgentOps-AI/agentops/main/docs/v2/usage/public-api.mdx",
+                "shows": "Public API docs: \"Read-only HTTP API for accessing AgentOps trace and span data\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "3b69bfd8c699194db016961828f039a847add70a4eff0ffc600bbc9ac9a2b363"
               }
             ]
           },
-          "overall_score": 3.0,
+          "overall_score": 2.0,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 3.0,
+          "maturity": 2.0,
           "mature": false,
           "freshness": {
-            "date": "2026-09-29",
+            "date": "2026-12-14",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-15"
+            "latest_axis_confirmation": "2026-12-30"
           }
         },
         {
@@ -203371,54 +203377,81 @@
             ]
           },
           "capability": {
-            "score": 4,
+            "score": 3,
             "basis": "feature_matrix",
-            "value": "Has: OTel-native tracing+metrics (LLMs, agents, vector DBs, GPUs); built-in and custom LLM-as-a-judge evaluators with programmatic CI evals; Prompt Hub (versioning); OpenGround model comparison; cost tracking; SDK guardrails; secrets Vault; rule engine; 90+ LLM and agent framework integrations.",
-            "confidence": "high",
-            "relative_to": "langfuse",
-            "relation": "at",
-            "note": "OpenLIT covers OpenTelemetry-native tracing and metrics for LLMs, agents, vector databases and GPUs, LLM-as-a-judge and programmatic evaluations, a versioned Prompt Hub, cost tracking, guardrails and a secrets vault, with integrations across more than ninety providers and frameworks. That breadth keeps it level with Langfuse.",
-            "last_verified": "2026-09-29",
+            "basis_detail": "observability feature checklist: 6 of 14 features documented (5 of 7 monitoring, 1 of 7 evaluation); 5 to 8 is a 3",
+            "value": "Monitoring: cost and tokens per call, custom dashboards, threshold alerts (Slack and email in the Enterprise edition), traces that cross services, SQL queries over trace data. Evaluation: scheduled automatic scoring of new traces. The Prompt Hub keeps versions, but its docs say there is no rollback button. Not found in the docs read: anomaly alerts, automatic topic grouping, case-by-case comparison on a saved test set, assigned human review, a runner that fails a build on a low score, a simulated user, or judge alignment with human labels.",
+            "confidence": "medium",
+            "note": "OpenLIT is strongest at OpenTelemetry-native monitoring, with cost tracking, custom dashboards, alerts and SQL access to trace data. It also scores new traces on a schedule and keeps prompt versions, though its documentation says there is no rollback button and describes no assigned human review, simulated users or comparison of versions on a saved test set.",
+            "last_verified": "2026-12-30",
             "sources": [
               {
-                "url": "https://github.com/openlit/openlit",
-                "shows": "README strapline - \"OpenTelemetry-native LLM Observability, GPU Monitoring, Guardrails, Evaluations, Prompt Management, Vault, Playground\" - and a section headed \"Observability, Evaluations, Rule Engine, Guardrails, Prompts, Vault, Playground\", with integrations across 50+ LLM providers and vector databases.",
-                "accessed": "2026-08-13",
+                "url": "https://raw.githubusercontent.com/openlit/openlit/main/docs/latest/openlit/observability/telemetry/traces.mdx",
+                "shows": "Traces docs: \"Header stats above both panels show Status, Duration, total Tokens, Cost (with a recalculate button), and Model\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "97eb864c78858527d9aa2996af235c33c964c5fb443591012c16eb2ef8d6b31a"
+                "content_sha256": "ebf84f30cfad341e69b244dde8c97923fde7de2e8a957035731ed2e49e9da044"
               },
               {
-                "url": "https://docs.openlit.io/",
-                "shows": "Docs overview: \"OpenLIT is an open-source AI Engineering platform for LLM observability, evaluations, prompt management, and cost tracking - built on OpenTelemetry, fully self-hostable.\" plus Prompt Hub, OpenGround, Rule Engine, Vault and Evaluations in navigation.",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/openlit/openlit/main/docs/latest/openlit/dashboards/overview.mdx",
+                "shows": "Dashboards docs: \"Widgets execute optimized SQL queries against your telemetry data\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "25e19f13ad97df12361ec036bae5baa6d5800a0f366054ae612f164d5ce21917"
+                "content_sha256": "fc9d260166731c47d8d65f9828bc952dcc0ec42e33713b3bf8835a12d36e8f7c"
               },
               {
-                "url": "https://docs.openlit.io/latest/openlit/evaluations/overview",
-                "shows": "Evaluations page: \"Score production traces with an LLM-as-a-judge, enable built-in or custom evaluators, schedule Auto Evaluation, and review pass-rate analytics\".",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/openlit/openlit/main/docs/latest/openlit/dashboards/create-dashboard.mdx",
+                "shows": "Dashboard creation docs: \"**Write your SQL query** against the ClickHouse database.\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "82cabe558c42601e66d346d4ab3f3c1e9a4cc55b9e480aeb23b6b2137fd2ea46"
+                "content_sha256": "8d3655deb3c18365587b53ca9b775c9093eb142d609409143f984d0a8ec2de87"
               },
               {
-                "url": "https://openlit.io/pricing",
-                "shows": "Pricing OSS feature list: \"Prompt versioning\", \"Encrypted storage (AES-256-GCM)\", \"Built-in guards in SDK (LLM and regex)\" and \"GPU utilization, memory, temperature, and power visibility.\" all listed as included in free OSS.",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/openlit/openlit/main/docs/latest/openlit/alerts.mdx",
+                "shows": "Alerts docs: \"Fire within seconds when cost, latency, tokens, or errors cross a threshold\", and \"Enterprise adds Slack, email, webhooks, and other destinations\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "2f8301a211dea711d6aa8ccf1a6234140022ce946e368ae62c44cb123bc688b5"
+                "content_sha256": "4144baf05b3a1414f9ce22685a7a26d5b897681e91e4a23a5b3e5547f9cdb4f6"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/openlit/openlit/main/docs/latest/openlit/observability/telemetry/ai-analysis.mdx",
+                "shows": "Trace analysis docs: \"the request's execution path across services, tools, databases, and HTTP calls\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "964a37d88d121bdf8df4be705d00bb2603d5e199601b960b18fe1805be4ee7da"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/openlit/openlit/main/docs/latest/openlit/evaluations/configuration.mdx",
+                "shows": "Evaluation configuration docs: \"against newly ingested LLM traces on a schedule\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "fadf830d1387edc44c38b7df209d6b0eb08ab0ffa2f3a79f63be28683abda9c1"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/openlit/openlit/main/docs/latest/openlit/evaluations/manual-feedback.mdx",
+                "shows": "Manual feedback docs describe a rating on a trace: \"rate the response **Good**, **Bad**, or **Neutral**\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "9a6dab7af2ab31b0a2caf45bf8d3ed70990acb0bbe396bb7ae126065322a4415"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/openlit/openlit/main/docs/latest/openlit/prompts-experiments/prompt-hub/versioning.mdx",
+                "shows": "Prompt Hub docs: \"There's no rollback button\", with older versions \"read-only\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "50c23914c81f3b51679e0e2aa19f5bef5302c36a7792a9289f3ad9fbac94502a"
               }
             ]
           },
-          "overall_score": 3.5,
+          "overall_score": 3.0,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 3.5,
+          "maturity": 3.0,
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2026-12-30"
           }
         },
         {
@@ -203569,40 +203602,74 @@
             ]
           },
           "capability": {
-            "score": 3,
+            "score": 2,
             "basis": "feature_matrix",
-            "value": "Has: OTel-native real-time tracing (LLMs, frameworks, vector DBs); evaluations and compare-evaluations; latency/cost/usage analytics; prompt management with a prompt registry API; annotations; model playground; broad integrations (OpenAI/Anthropic/Cohere, LangChain/LlamaIndex, Pinecone/Chroma/Weaviate). Lighter/unclear on: dataset workflows.",
+            "basis_detail": "observability feature checklist: 2 of 14 features documented (0 of 7 monitoring, 2 of 7 evaluation); 2 to 4 is a 2",
+            "value": "Evaluation: side-by-side comparison of runs on the same dataset, and prompt versions released with a Go Live button. Monitoring is a fixed set of charts plus traces that show tokens and cost as totals for the trace. Not found in the docs or app code read: cost for each model call, custom dashboards, alerts, tracing across services, automatic topic grouping, a query language, automatic scoring of production traces, assigned human review, a check that fails a build on a low score, a simulated user, or judge alignment with human labels.",
             "confidence": "medium",
-            "relative_to": "langfuse",
-            "relation": "one_below",
-            "note": "Langtrace provides real-time OpenTelemetry-native tracing across LLMs, frameworks and vector databases, with evaluations, prompt management through a registry API, annotations, a model playground, and cost and usage analytics. Its evaluations run on manually annotated datasets and compare results across models, with no automated judge-based scoring in the documentation, which keeps it a step behind Langfuse.",
-            "last_verified": "2026-09-29",
+            "note": "Langtrace records OpenTelemetry traces with token and cost totals, and lets teams annotate traces, compare evaluation runs on the same dataset and publish prompt versions. Its charts are fixed, evaluations are started by hand, and its documentation describes no alerts, custom dashboards or automatic scoring of production traces.",
+            "last_verified": "2026-12-30",
             "sources": [
               {
-                "url": "https://github.com/Scale3-Labs/langtrace",
-                "shows": "Repository description - \"observability tool for LLM applications, providing real-time tracing, evaluations and metrics for popular LLMs, LLM frameworks, vectorDBs and more\" - with repository topics including datasets, evaluations, llmops and observability. The README Features list itself names Open Telemetry Support, Real-time Monitoring, Performance Insights and Debug Tools.",
-                "accessed": "2026-08-13",
+                "url": "https://raw.githubusercontent.com/Scale3-Labs/langtrace/main/components/project/traces/conversation-row.tsx",
+                "shows": "Trace list code sums cost over a whole trace: \"add the cost of the current span to the total cost\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "566f5f6da833515e176c3f3d080e772a4c9f5cbeb9816dd4048fc7977969c981"
+                "content_sha256": "8ed8835f2cd656c35a300793a157fa9e21aa1d59633229b17c8a13afb7680b5b"
               },
               {
-                "url": "https://docs.langtrace.ai/introduction",
-                "shows": "Docs introduction: \"is an open-source observability tool that collects and analyze traces in order to help you improve your LLM apps\", traces are \"based on the OpenTelemetry standard\", and the navigation lists \"Manage Prompts\", \"Prompt Registry APIs\", \"Evaluations\", \"Compare Evaluations\", \"Annotations\" and \"Model Playground\".",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/Scale3-Labs/langtrace/main/components/project/metrics.tsx",
+                "shows": "Metrics page code: a fixed set of charts, including \"TraceLatencyChart\", \"CostChart\" and \"TokenChart\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "f8b7e4bfde64e723cd659cc99ad003657fd06c21a539504f93720197fd44e336"
+                "content_sha256": "d1fe94164fa333e713a0bc0a88b5627d86c15d82dc4aca68d0c9d02fedf0c067"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Scale3-Labs/langtrace/main/app/%28protected%29/project/%5Bproject_id%5D/datasets/dataset/%5Bdataset_id%5D/evaluations/compare/page.tsx",
+                "shows": "Compare page code lines up runs by sample: \"check if the input of sample at index i matches with the input of sample at index i for all experiments\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "547db8e8e84b4d69d97564d4d54271eafd00804c51c7a207429ae5d9264f3266"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Scale3-Labs/langtrace-docs/main/features/evaluations.mdx",
+                "shows": "Evaluation docs: \"Langtrace allows you run evaluations on annotated datasets\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "8864a9e5d18c32a73097988a3f00fb845dbeb3a78296b235168ed91c9542b610"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Scale3-Labs/langtrace-docs/main/features/annotations.mdx",
+                "shows": "Annotation docs: \"manually annotate your traces to evaluate the performance and create datasets for running evaluations\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "63a122f5e8ec5369477c86a72fa09499fdad000a6ab7dc86be181beae33c7d07"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Scale3-Labs/langtrace-docs/main/features/manage_prompts.mdx",
+                "shows": "Prompt docs: \"you can make it available by clicking the \"Go Live\" button. This will make the prompt available for use in your applications by default when you fetch it using the SDK.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "a4c49d215c82e5ee7bc0d213885f298736e7224c6e1a89a72b6a1ff753af06a3"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Scale3-Labs/langtrace-docs/main/api-reference/traces/POST-traces.mdx",
+                "shows": "Trace API docs: \"This endpoint lets you download traces for a project.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "40d3779f81983fdb8781678689f8f5f6e768bfbceba6964dfb5cf3bd475c7540"
               }
             ]
           },
-          "overall_score": 2.0,
+          "overall_score": 1.5,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 2.0,
+          "maturity": 1.5,
           "mature": false,
           "freshness": {
             "date": "2026-09-24",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-09-29",
+            "latest_axis_confirmation": "2026-12-30",
             "unconfirmed_axes": [
               "openness"
             ],
@@ -203896,47 +203963,123 @@
             ]
           },
           "capability": {
-            "score": 4,
+            "score": 5,
             "basis": "feature_matrix",
-            "value": "Has: framework-native tracing (Python/TS/Go/Java SDKs); monitoring with cost tracking, LLM-as-judge evals, alerts; evaluation/scoring; prompt + dataset workflows; deployment/fleet/sandbox tooling for agents.",
+            "basis_detail": "observability feature checklist: 14 of 14 features documented (7 of 7 monitoring, 7 of 7 evaluation); 13 or 14 is a 5",
+            "value": "Monitoring: tokens and cost per model call, custom dashboards, alerts to Slack and PagerDuty, automatic detection of unusual traces (LangSmith Engine), distributed tracing across services, automatic topic grouping (Insights), scheduled exports. Evaluation: case-by-case experiment comparison, automatic scoring of production traces, annotation queues with a set number of reviewers, pytest checks that can fail a build, a simulated user, prompt release and rollback by environment, and judges aligned with human feedback.",
             "confidence": "medium",
-            "relative_to": "langfuse",
-            "relation": "at",
-            "note": "LangSmith offers framework-native tracing across Python, TypeScript, Go and Java, monitoring with cost tracking and LLM-as-judge evaluations and alerts, prompt and dataset workflows, and deployment, fleet and sandbox tooling for agents, keeping it level with Langfuse.",
-            "last_verified": "2026-09-29",
+            "note": "LangSmith documents a full set of monitoring and evaluation features for LLM applications. Teams can follow a request across services, chart cost and errors, and get alerts, then compare experiments case by case, score production traces automatically, assign human reviewers, and release or roll back prompts.",
+            "last_verified": "2026-12-30",
             "sources": [
               {
-                "url": "https://www.langchain.com/langsmith/observability",
-                "shows": "Product page: \"LangSmith offers managed cloud, bring-your-own-cloud (BYOC), and self-hosted options for teams with data residency requirements\" and \"Native tracing for popular agent frameworks and OpenTelemetry\" plus \"Online LLM-as-judge and code evals\" and cost breakdowns with webhook or PagerDuty alerts.",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/cost-tracking.mdx",
+                "shows": "Cost tracking docs: \"token and cost breakdowns for each child run\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "7b9562e154b99997a05ae08644812b3dfd2bbe978eea77159a3f7daa4f6c1584"
+                "content_sha256": "39ed9e1893ced2a15e51bd10efae270056ae9488a35a96b1c6a21b1b04ddc8c8"
               },
               {
-                "url": "https://docs.langchain.com/langsmith/evaluation",
-                "shows": "Evaluation docs: online evaluators run \"automatically on production traces: safety checks, format validation, quality heuristics, and reference-free LLM-as-judge\".",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/dashboards.mdx",
+                "shows": "Dashboards docs: \"Create tailored collections of charts for tracking the metrics that matter most for your agents.\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "26c388a0604392d3bc72619cf35e30a7dd73edc27c594c64316757d0251b5822"
+                "content_sha256": "c381325b64785d5df8113c546aaf64c525e0c440b95fb6e8c51f901322485c02"
               },
               {
-                "url": "https://docs.langchain.com/langsmith/observability",
-                "shows": "Observability docs: \"All options include observability, evaluation, prompt engineering, and deployment.\" across cloud, hybrid or self-hosted.",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/alerts.mdx",
+                "shows": "Alerts docs: \"choose where to send it: Slack, PagerDuty, Dynatrace, or any HTTP endpoint through a webhook\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "6197a725385638fc76ce3ba8d191aa510ae70cb0f9727eb18907c364afe844d3"
+                "content_sha256": "189dc7d72bf34577575a3a40f85b58ba56aef0858d25b0e2519a9d9f57ec0026"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/engine.mdx",
+                "shows": "LangSmith Engine docs: \"It looks for traces that raise errors, traces that behave unusually, and problems in traces that look normal\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "941aef4ebc077ffec8986fdfc6fd91897c805bbc4dfcf0ad1c39a00aadea9306"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/distributed-tracing.mdx",
+                "shows": "Distributed tracing docs: \"linking runs within a trace across services using context propagation headers\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "bc3b43175cc70da3502e737f65b3c5ef259f8ce17f25efca0c65fcec0cde05bf"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/insights.mdx",
+                "shows": "Insights docs: \"Insights continuously sorts your agent's traces into categories and subcategories\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "8c48704e99cd9d3903fe5ab7e585fba79973454eeaf5c3d2dbe3a1dff99786cc"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/data-export.mdx",
+                "shows": "Data export docs: \"Scheduled exports collect runs periodically and export to the configured destination.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "9890c0c4c77d86bfab7a2d8e270b7359f701543f9398b0e432827d5d594b32b4"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/compare-experiment-results.mdx",
+                "shows": "Experiment comparison docs: \"Click on any row to open a details panel for that example for the compared experiments.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "39fbb0ab0d84a817ad585580c97cf62aa35f74353d1bfcc5a4ca3c8d7759e485"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/online-evaluations-llm-as-judge.mdx",
+                "shows": "Online evaluation docs: \"provide real-time feedback on your production traces\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "f5473455a8721fd018cd29e6e3aa2cc6c949551dbabf4f7053e9be3a0778e6fb"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/annotation-queues.mdx",
+                "shows": "Annotation queue docs: \"This determines the number of reviewers that must mark an item as completed for it to be removed from the queue.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "6c3d05eac7aeb6e50ac0cf6d69dd868ac81133a578a59c065c154c548b9eaf74"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/pytest.mdx",
+                "shows": "Pytest integration docs: \"This will log the binary \"expectation\" score to the experiment results, additionally `assert`ing that the expectation is met possibly triggering a test failure.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "026343b5a9e6b3737579a6589441cf76ced8f91aa3af948f752509d43338c37f"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/multi-turn-simulation.mdx",
+                "shows": "Multi-turn simulation docs: \"we will use an imported prebuilt function named `create_llm_simulated_user` which uses an LLM to generate user responses\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "8eba5daf2b6f73d29eb9de033284bc12aca4110e215d88cb0f870e029f16ce54"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/manage-prompts.mdx",
+                "shows": "Prompt management docs: \"From the displayed Rollback history, select the commit you want to roll back to. The environment pointer will update to that commit.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "d4b296725084557fd46bcca1eee843336ed40079ef7ee36d27aa7d95dba7918b"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/improve-judge-evaluator-feedback.mdx",
+                "shows": "Align Evaluator docs: \"align your LLM-as-a-judge evaluator with human expert feedback\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "9a15eb9d3e69fee0dacb7c24c9dd441c6f1f1b93f0299f941e0816c931885b89"
               }
             ]
           },
-          "overall_score": 4.0,
+          "overall_score": 4.5,
           "overall_basis": "adoption_and_capability",
-          "tier": "strong",
-          "maturity": 4.0,
+          "tier": "leading",
+          "maturity": 4.5,
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-10-08"
+            "latest_axis_confirmation": "2026-12-30"
           }
         },
         {
@@ -204058,45 +204201,88 @@
             ]
           },
           "capability": {
-            "score": 4,
+            "score": 3,
             "basis": "feature_matrix",
-            "relative_to": "langfuse",
-            "relation": "at",
-            "value": "Has: observability + agent tracing; prompt management (version using production data); cost/latency/quality analytics; LLM routing via AI Gateway (100+ models) with automatic fallbacks; datasets & fine-tuning; caching.",
-            "confidence": "high",
-            "note": "Helicone combines observability and agent tracing, prompt management versioned against production data, cost and latency analytics, datasets, caching, and LLM routing through an AI gateway spanning more than a hundred models with automatic fallbacks. That breadth keeps it level with Langfuse rather than ahead of it.",
-            "last_verified": "2026-09-29",
+            "basis_detail": "observability feature checklist: 5 of 14 features documented (3 of 7 monitoring, 2 of 7 evaluation); 5 to 8 is a 3",
+            "value": "Monitoring: spend and tokens per request with session tracing, threshold alerts to Slack and email, SQL queries through HQL (its docs say it is available to selected workspaces). Evaluation: online evaluators that score sampled production requests appear in a March 2025 changelog entry and in the product code, although the scores page says Helicone does not run evaluations; prompt versions deploy and roll back without code changes. Experiments are deprecated. Not found in the docs read: custom dashboards, anomaly alerts, tracing across services, automatic topic grouping, assigned human review, a check that fails a build on a low score, a simulated user, or judge alignment with human labels.",
+            "confidence": "low",
+            "note": "Helicone tracks the cost and performance of LLM requests, groups them into sessions, sends threshold alerts, and lets teams deploy and roll back prompts without code changes. Evaluation is thinner, as its experiments feature is deprecated and its documentation centers on reporting scores computed elsewhere.",
+            "last_verified": "2026-12-30",
             "sources": [
               {
-                "url": "https://github.com/Helicone/helicone",
-                "shows": "feature list: observability/agent tracing, prompt mgmt, cost analytics, AI Gateway/routing, datasets/fine-tuning, fallbacks",
-                "accessed": "2026-06-04"
+                "url": "https://raw.githubusercontent.com/Helicone/helicone/main/docs/getting-started/core-concepts.mdx",
+                "shows": "Core concepts docs: \"Latency, token usage, and processing time\" and \"Exact spend per request, calculated in real-time\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "7e4e03d62e767c8a4ee6a33cd1ed7bbb1f074e7d31fb5fc776f3a8015e818931"
               },
               {
-                "url": "https://docs.helicone.ai/gateway/overview.md",
-                "shows": "AI Gateway overview: \"Helicone AI Gateway provides a unified API for 100+ LLM providers through the OpenAI SDK format\" with \"automatic fallbacks\" and a comparison table listing Session Tracking, Prompt Management, Caching and Open Source as supported.",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/sessions.mdx",
+                "shows": "Sessions docs: \"letting you trace the entire agent flow from initial user input to final response in one unified view\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "fd459bee0cf903149422729059c4ae7bc31afe1807bd923515ce2cca25fb9b6e"
+                "content_sha256": "9f9db669ad6b65f16c2d7e4757d57090f84a14130adfa1233d78171bec83d8a9"
               },
               {
-                "url": "https://docs.helicone.ai/llms.txt",
-                "shows": "Docs index listing pages for \"Compose and iterate prompts, then easily deploy them in any LLM call with the AI Gateway.\" and \"Curate and export LLM request/response data for fine-tuning, evaluation, and analysis\" plus Sessions and LLM Caching pages.",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/alerts.mdx",
+                "shows": "Alerts docs: \"automatically notify through channels like Slack or email\", with \"set your threshold\" as a setup step",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "f407f73620ac9b266d19fbccccb42f797ce2f776731b35c4e0d0e0c7a4a77b4f"
+                "content_sha256": "f428623897307d50bbdb6286859bfb603c0ed1112fc3109296bfdb40988f328f"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/hql.mdx",
+                "shows": "HQL docs: \"lets you query your Helicone analytics data directly using SQL\", and \"HQL is currently available to selected workspaces\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "67899efc16bc449765aafed1bcff03eecef0b6c923c6846ed62d77068a2c952e"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/experiments.mdx",
+                "shows": "Experiments docs: \"We are deprecating the Experiments feature and it will be removed from the platform on September 1st, 2025.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "b4bc6e73fbab00fac5fe6a76c86b6b69ddbfbc6be557fec07be16d9f922a2a0b"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/advanced-usage/scores.mdx",
+                "shows": "Eval scores docs: \"Helicone doesn't run evaluations for you - we're not an evaluation framework\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "636fd0389fa3fcd346286e327380c146ab0fd61c50a8ca75bbb6292dc60c6b15"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Helicone/helicone/main/bifrost/app/changelog/changes/20250328-online-evaluators-ui/metadata.json",
+                "shows": "Changelog entry \"Online Evaluators New UI\": \"Create custom evaluation criteria, automatically score responses against your defined rubrics\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "380c6bb0e7b9d25852509916d2468b76b08dbe3616640ff49542d62ef62f54ce"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Helicone/helicone/main/web/components/templates/evals/details/OnlineEvaluatorsSection.tsx",
+                "shows": "Product interface code: \"Create your first online evaluator to automatically evaluate your API requests in production.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "d0af8297f9872b7f46d757c86a4b1755715f1eb732f130cccb945b5167762bc4"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/advanced-usage/prompts/overview.mdx",
+                "shows": "Prompt management docs: \"deploy changes without code deployments\" and \"Track every change, compare versions, and rollback instantly if something goes wrong\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "7cc9d9a01aee006d9484e36e92dff3f58306708da31128fd34db4528015fd760"
               }
             ]
           },
-          "overall_score": 3.0,
+          "overall_score": 2.5,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 3.0,
+          "maturity": 2.5,
           "mature": false,
           "freshness": {
-            "date": "2026-09-29",
+            "date": "2026-12-11",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "latest_axis_confirmation": "2026-12-30"
           }
         },
         {
@@ -204612,7 +204798,7 @@
           "org_slug": "promptlayer",
           "org": "PromptLayer",
           "type": "software",
-          "description": "PromptLayer is a prompt management and monitoring platform that logs LLM API requests with their prompts, responses, cost and latency. It provides a prompt registry with versioning and a no-code editor, traces including OpenTelemetry ingestion, and evaluations over datasets. It is reached over an API key, with an open-source client library and a self-hosted option on the Enterprise plan.",
+          "description": "PromptLayer was a prompt management and monitoring platform that logged LLM API requests with their prompts, responses, cost and latency. It provided a prompt registry with versioning and a no-code editor, traces including OpenTelemetry ingestion, and evaluations over datasets. It was reached over an API key, with an open-source client library and a self-hosted option on the Enterprise plan. In December 2026 the company announced that it was closing and that the dashboard and API would stay offline permanently.",
           "openness": {
             "score": 1,
             "class": "closed",
@@ -204769,6 +204955,17 @@
           "tier": null,
           "maturity": 2.5,
           "mature": false,
+          "ended": {
+            "termination": {
+              "after": "2026-12-11",
+              "on_or_before": "2026-12-22",
+              "source": "https://www.promptlayer.com/"
+            },
+            "confirmed": {
+              "date": "2026-12-30",
+              "source": "https://www.promptlayer.com/"
+            }
+          },
           "freshness": {
             "date": "2026-09-29",
             "basis": "partial",
@@ -204780,7 +204977,7 @@
               {
                 "axis": "adoption",
                 "since": "2026-10-07",
-                "reason": "Re-banded on 2026-10-07 from level 3 to 2: the 28 Sep and 5 Oct reconciliations both measured level 2 on PyPI downloads, and the cited counts were re-read the same day. The 5 Oct reading came from a hand-refreshed table, which earns no date, so the axis waits for the first scheduled reconciliation that measures level 2. That run's re-dating PR dates the axis and releases this hold."
+                "reason": "The service has ended (end_of_life.ended, confirmed 2026-12-30): PromptLayer's homepage says the dashboard and API will remain offline permanently. The axis stands as it was, at level 2. It was re-banded from level 3 to 2 on 2026-10-07, when the 28 Sep and 5 Oct reconciliations both measured level 2 on PyPI downloads, and it was waiting for a scheduled reconciliation to date it. Reconciliation does not date an ended product."
               }
             ]
           }
@@ -204888,40 +205085,74 @@
             ]
           },
           "capability": {
-            "score": 4,
+            "score": 3,
             "basis": "feature_matrix",
-            "value": "tracing(full AI-stack distributed tracing, MCP request lifecycle, agent/tool call latency); cost(token usage tracking + alerts, model cost/perf/quality comparison); quality(bias/hallucination/toxicity detection, response analysis, user feedback); built-in OpenAI/Pinecone/LangChain integrations. Lacks dedicated prompt-versioning/dataset-eval depth of eval-first tools.",
+            "basis_detail": "observability feature checklist: 7 of 14 features documented (5 of 7 monitoring, 2 of 7 evaluation); 5 to 8 is a 3",
+            "value": "Monitoring: dashboards and alerts on AI data, notifications to Slack and email, anomaly detection, distributed tracing across services, NRQL queries over AI spans. Evaluation, both in preview: a playground that runs prompt variants on a saved dataset, and automatic scoring of sampled production messages. Not found in the docs read: cost for each model call on a trace, automatic topic grouping, assigned human review, a command that fails a build on a low score, a simulated user, prompt release and rollback, or judge alignment with human labels.",
             "confidence": "medium",
-            "relative_to": "langfuse",
-            "relation": "at",
-            "note": "New Relic AI Monitoring covers full-stack AI tracing, including the MCP request lifecycle and tool-call latency, token cost tracking, and quality detection for bias, hallucination and toxicity, with built-in integrations for OpenAI, Pinecone and LangChain. It lacks the prompt-versioning and dataset-evaluation depth of evaluation-first tools, but tracing, cost and quality checks in one view put it level with Langfuse.",
-            "last_verified": "2026-09-29",
+            "note": "New Relic AI Monitoring brings established application monitoring to AI workloads, with dashboards, anomaly alerts, tracing across services and a query language. Its evaluation features are newer and in preview, covering automatic scoring of production messages and side-by-side tests of prompt variants. Its documentation describes no assigned human review, simulated users or prompt release management.",
+            "last_verified": "2026-12-30",
             "sources": [
               {
-                "url": "https://newrelic.com/platform/ai-monitoring",
-                "shows": "The AI Monitoring product page (redirected to the AI Observability page) lists \"Use built-in integrations for models like OpenAI, vector data like Pinecone, and frameworks like LangChain\", \"Take advantage of New Relic AI observability capabilities. No new instrumentation needed.\", \"the entire Model Context Protocol (MCP) request lifecycle automatically.\", \"Spot and solve issues like bias, hallucination, and toxicity\", and \"by tracking request tokens used and setting custom alerts\". OpenTelemetry appears only in site navigation there, not as an AI integration.",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/newrelic/docs-website/develop/src/content/docs/ai-monitoring/intro-to-ai-monitoring.mdx",
+                "shows": "AI monitoring introduction: \"create alerts and dashboards to help you effectively manage your AI data and improve performance\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "a476dcf271c29fa3bc762278874a1aadc7b883acfdf5e3ad8ffab8d25b0e7d22"
+                "content_sha256": "b8bbee8319a59f2788a87d2c6a694cc3bb524ed6c89e3fd803d7a149b578307f"
               },
               {
-                "url": "https://docs.newrelic.com/docs/ai-monitoring/intro-to-ai-monitoring/",
-                "shows": "The AI monitoring introduction says the agent can \"Parse information about completion, prompt, and response tokens\" and \"Correlate negative or positive feedback about a response from your end users\", with supported models \"from vendors like OpenAI, Bedrock and DeepSeek\".",
-                "accessed": "2026-09-29",
+                "url": "https://raw.githubusercontent.com/newrelic/docs-website/develop/src/content/docs/alerts/get-notified/intro-notifications.mdx",
+                "shows": "Notification docs: \"Notifications send notification events to third-party services, such as Slack, Jira, ServiceNow, and email.\"",
+                "accessed": "2026-12-30",
                 "http_status": 200,
-                "content_sha256": "94967cfd2fda09600c608a60d95fee56d9d837047356899169354499af53fcf2"
+                "content_sha256": "2309de614b8de960e111fbf6365ec7d5d475b31b59476f6ee89021236435223f"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/newrelic/docs-website/develop/src/content/docs/alerts/create-alert/set-thresholds/anomaly-detection.mdx",
+                "shows": "Anomaly detection docs: \"Instead of relying on fixed thresholds, it learns your data's normal patterns and adjusts automatically\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "77c1c775395a92530040bac0fc08cb60a78ef8d1a3bba9833b92b36053a8fcaf"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/newrelic/docs-website/develop/src/content/docs/distributed-tracing/concepts/introduction-distributed-tracing.mdx",
+                "shows": "Distributed tracing introduction: \"When you can see the path of an entire request across different services, you can quickly pinpoint failures or performance issues.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "38da9057472485f554835a575ac000b8c4445c0e016de632349dfd79c8400fb7"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/newrelic/docs-website/develop/src/content/docs/ai-monitoring/opentelemetry-ai-monitoring.mdx",
+                "shows": "OpenTelemetry AI monitoring docs give an NRQL query over AI spans: \"SELECT count(*) FROM Span WHERE gen_ai.system IS NOT NULL OR gen_ai.provider.name IS NOT NULL\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "9296edbcfb55bdb7e6ca108b5870c85cf87a7e89d7b5149ff993a5c558f1b3ec"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/newrelic/docs-website/develop/src/content/docs/ai-monitoring/advanced-ai-observability/playground.mdx",
+                "shows": "Playground docs, marked \"Preview\": \"it creates one completion per variant per record, and runs the selected evaluators on each completion\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "33f170d8986425dce0bce830e2000e8fb01fbad331b5e96c10c4256ea241c893"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/newrelic/docs-website/develop/src/content/docs/ai-monitoring/advanced-ai-observability/get-started.mdx",
+                "shows": "Advanced AI Observability docs, marked \"Preview\": \"A judge model scores each sampled message against your enabled metrics.\"",
+                "accessed": "2026-12-30",
+                "http_status": 200,
+                "content_sha256": "6bb0fdb48fe04c4ffa70982c568d9159c0be2f02f50a1e01710652bb33fdd794"
               }
             ]
           },
-          "overall_score": 4.0,
+          "overall_score": 3.5,
           "overall_basis": "adoption_and_capability",
-          "tier": "strong",
-          "maturity": 4.0,
+          "tier": null,
+          "maturity": 3.5,
           "mature": false,
           "freshness": {
-            "date": "2026-09-29",
+            "date": "2026-12-11",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-12-11",
+            "latest_axis_confirmation": "2026-12-30",
             "unconfirmed_axes": [
               "adoption"
             ],
@@ -269909,7 +270140,7 @@
     }
   },
   "n_total": 1405,
-  "n_active": 1401,
+  "n_active": 1400,
   "generated": "2026-12-30",
   "version": "0.7.0",
   "released": "2026-12-26",
