@@ -107,7 +107,7 @@ A new prompt, formula or LLM model version has to pass the test again before its
 3. One switch stops all automatic publishing, and it has been tried.
 4. Undoing a single item and a whole batch has been rehearsed.
 
-**Volume rises in steps.** New products start at no more than 50 a week. The limit may double after
+**Volume rises in steps.** New products start at no more than 100 a week. The limit may double after
 two weeks in a row without a stop, up to 800 a week. Going above that needs a person's approval.
 
 ## The weekly page
