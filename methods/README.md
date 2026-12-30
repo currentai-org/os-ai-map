@@ -10,7 +10,8 @@ facts that a method scores are in `data/` and the scores in `sources/scores/`.
   rules in its file under `data/categories/`. [`build/rubrics.py`](../build/rubrics.py) reads them.
 
 `discovery/` is not a scoring method. Its `usage_limits.yaml` says which discovered artifacts are
-public before anyone has reviewed them.
+public before anyone has reviewed them. `topic_check.yaml` says which of the repos among them count
+as being about AI.
 
 The rubrics were in `sources/rubrics/` until December 29, 2026. Notes in the rubrics and category files,
 and dated documents, still name that folder.
