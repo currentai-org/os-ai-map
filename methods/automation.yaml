@@ -1,0 +1,27 @@
+# Which kinds of decision may publish without a person (ADR-007).
+#
+# A kind is switched on by a pull request that sets `automatic: true` and names the ruling that
+# approved it. build/auto_publish.py reads this file before anything publishes, and refuses every
+# kind that is off or missing here. tests/test_auto_publish.py checks the ruling.
+version: 1
+# An open issue with this label stops every kind at once.
+stop_label: stop-automatic-publishing
+kinds:
+  recheck:
+    decision: Re-check that changes no value
+    automatic: false
+  discovered-artifact:
+    decision: Discovered artifact
+    automatic: false
+  product:
+    decision: New product, or corrected product details
+    automatic: false
+  score-change:
+    decision: Score change
+    automatic: false
+  first-score:
+    decision: First score of a new product
+    automatic: false
+  routine-code:
+    decision: Routine code change
+    automatic: false

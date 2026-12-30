@@ -34,11 +34,13 @@ sources/verification_queue.yaml  Axes deliberately held: a value whose evidence 
                        it carries no date and sits here with a reason instead.
 sources/signal_routing.yaml  Which machine signal is authoritative per dimension, and
                        which values mean "this source has no answer" (abstain_values)
+sources/automatic_undos.yaml  Products an automatic batch added that were taken off the map again
 sources/evidence_policy.yaml  When an observation is admissible as evidence
 sources/lineage.yaml  Component lineage registry: where each evaluation component's items come
                        from, so the depth ladder can tell independent corroboration from dependent
                        evidence (build/lineage.py derives pair statuses; R-2026-11-02-j)
 methods/               How we score, one folder per method. See methods/README.md.
+methods/automation.yaml  Which kinds of decision may publish without a person (ADR-007).
 methods/gap_map_v1/rubrics/
                        Shared scoring ladders. A category inherits one with
                        `scoring_recipe: {extends: <name>}` rather than copying it;

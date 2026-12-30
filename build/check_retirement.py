@@ -39,8 +39,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 PAYLOAD = "build/notebook_data.json"
+UNDOS = "sources/automatic_undos.yaml"
 
 # Slugs a maintainer ruled off the map with no successor, and the ruling that says so
 # (docs/reference/identity.md, "A record taken off the map").
@@ -52,6 +55,24 @@ REMOVED_BY_RULING = {
 
 class RetirementCheckError(RuntimeError):
     """Raised when git history cannot be read well enough to judge retirements safely."""
+
+
+def undone_additions(root: Path) -> dict[str, str]:
+    """Products `build.undo_batch` took off the map, with the batch each came from.
+
+    One counts only while its record is still in data/products/ with no category: a deleted record,
+    or one whose category went missing without an entry, is still an unrouted retirement.
+    """
+    path = root / UNDOS
+    if not path.exists():
+        return {}
+    kept = {}
+    for entry in yaml.safe_load(path.read_text(encoding="utf-8"))["undone"]:
+        slug = entry["product"]
+        record = root / "data/products" / slug[0] / f"{slug}.yaml"
+        if record.exists() and not yaml.safe_load(record.read_text(encoding="utf-8")).get("category"):
+            kept[slug] = entry["batch"]
+    return kept
 
 
 def _run(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
@@ -186,6 +207,9 @@ def main() -> int:
     new_slugs = {r["slug"] for r in new_rows}
     previous_slugs = {r["slug"] for r in previous_slugged}
     gone = previous_slugs - new_slugs
+    undone = undone_additions(ROOT)
+    off_map = sorted(s for s in gone if s in undone and s not in product_aliases)
+    gone -= set(off_map)
     removed = sorted(s for s in gone if s in REMOVED_BY_RULING and s not in product_aliases)
     unrouted = sorted(s for s in gone if s not in product_aliases and s not in REMOVED_BY_RULING)
     if unrouted:
@@ -198,6 +222,8 @@ def main() -> int:
     print(f"check_retirement: {len(gone) - len(removed)} retired, all routed")
     for slug in removed:
         print(f"check_retirement: {slug} removed with no redirect ({REMOVED_BY_RULING[slug]})")
+    for slug in off_map:
+        print(f"check_retirement: {slug} taken off the map, record kept (undo of {undone[slug]})")
     return 0
 
 
