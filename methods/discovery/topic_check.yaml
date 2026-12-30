@@ -1,7 +1,8 @@
 # Which discovered repos are about AI. A repo that passes the limits in usage_limits.yaml is listed
 # only if it also passes this check.
 #
-# A repo is about AI if it would fit one of the map's categories. That is the test a reader applies.
+# A repo is about AI if it would fit one of the map's categories. If it would still be the same product
+# without its AI features, it isn't about AI. That is the test a reader applies.
 # This file is the cheap version of it: a repo passes if any one of the lists below matches.
 # One that matches none is held as "not reviewed". It isn't rejected: it can still be looked up by
 # its link, and it is listed if a person approves it. A repo that a person approved needs no check.
@@ -29,9 +30,9 @@ passes_if_any:
   - AI Engineering / Build agent workflow (SDK)
   - Applications / Object detection
   # The catalog's own keywords, matched whole. A repo can have several, separated by commas, and any one
-  # can match. Left out because the catalog also gives them to
-  # general software: Agent-ready APIs, Agent sandbox, Evals, Inference optimization, MCP,
-  # Memory management, Retrieval, Tool use.
+  # can match. Left out because the catalog also gives them to other software: Agent-ready APIs, Agent
+  # sandbox, Computer vision, Distributed training, Embeddings, Evals, Inference optimization, MCP,
+  # Memory management, OCR, Retrieval, Tool use.
   catalog_keywords:
   - Agent
   - Agent society
@@ -41,20 +42,16 @@ passes_if_any:
   - Chatbot
   - Claude Code
   - ComfyUI
-  - Computer vision
   - Context engineering
   - Deep Research
   - Diffusion
   - Distillation
-  - Distributed training
-  - Embeddings
   - Image captioning
   - Interpretability
   - LocalAI
   - LoRA
   - Model architecture
   - Object detection
-  - OCR
   - PEFT
   - Prompt engineering
   - Quantization
@@ -74,12 +71,19 @@ passes_if_any:
   words: [vlm, vlms, mllm, gemma, llama, ollama, exllama, qwen, mistral, chatglm, langchain, nlp, nlu, tts,
     asr, cnn, gnn, gan, gans, vae, bert, yolo, clip, transformer, transformers, embeddings, tensor, tensors,
     onnx, cuda, llmops, mlops, sora, whisper, multimodal, rl, dreambooth, lora, mamba]
-  # Matched the same way, but only in the name or where the word ends within the first characters of the
-  # description. General software often mentions these further on, as in "works with AI agents".
+  # Matched the same way, but general software often mentions these in passing, as in "works with AI
+  # agents". So each counts only in the name, or where it ends within the first characters of the
+  # description after the passing mentions are taken out (as whole words, the longest first, each replaced
+  # by a space).
   lead_words:
-    within_characters: 60
-    words: [ai, agent, agents, agentic, subagents, mcp, ml, llm, llms, rag, chatbot, chatbots, gpt, chatgpt,
-      openai, anthropic, claude, codex, gemini, deepseek, opencode]
+  - within_characters: 60
+    words: [llm, llms, rag, chatbot, chatbots, gpt, chatgpt, openai, anthropic, claude, codex, gemini,
+      deepseek, opencode]
+  - within_characters: 35
+    words: [ai, agent, agents, agentic, subagents, mcp, ml]
+  passing_mentions: [ai-powered, ai powered, ai-native, ai native, ai-ready, ai ready, ai-assisted, ai assisted,
+    ai-driven, ai-first, ai-friendly, ai era, agentic era, agentic coders, ai gateway, for ai and, agent-native,
+    humans and agents, people and agents, and ai agents, and agents, and ai]
   # Matched anywhere in the name or description, in any case.
   phrases: [pytorch, tensorflow, keras, neural, neurips, diffusion, machine learning, machine-learning,
     deep learning, deep-learning, reinforcement learning, self-supervised, few-shot, zero-shot,
@@ -87,4 +91,8 @@ passes_if_any:
     foundation model, reasoning model, vision-language, artificial intelligence, computer vision,
     object detection, pose estimation, face recognition, speech recognition, speech synthesis,
     text-to-speech, speech-to-text, voice cloning, voice assistant, nearest neighbor, vector database, vector search,
-    generative, 人工智能, 大模型, 语言模型, 智能体, 机器学习, 深度学习, 语音合成, 语音识别]
+    generative, segment anything, image segmentation, semantic segmentation, image classification,
+    emotion recognition, text recognition, object tracking, semantic search, coding agent, coding assistant,
+    llm-powered, ai model, ml model, ai inference, embodied ai, multi-agent, model context protocol,
+    retrieval-augmented, face swap,
+    人工智能, 大模型, 语言模型, 智能体, 机器学习, 深度学习, 语音合成, 语音识别]
