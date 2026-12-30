@@ -68,27 +68,25 @@ openness:
     - core-gated
 adoption:
   level: 2
-  reach: 1K-10K stars
-  signal_type: stars_fallback
-  confidence: low
-  note: Giskard's adoption reading comes from its GitHub star count, and a star is not a use, so the reading
-    cannot climb from that signal alone. No other usage figure -- downloads, installs, or customer count
-    -- appears in the sources checked here.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: github.stargazers_count
-    measured_level: 2
-    measurement_as_of: '2026-12-27'
-    raw_value: 6029
+  reach: 10K-100K
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is measured by monthly PyPI downloads of giskard, the package the README installs. Its
+    component packages are pulled in by the main one, so they are not added. Installs from a source checkout
+    are not counted.
+  banded_quantity: 21,503 PyPI downloads of giskard from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://github.com/Giskard-AI/giskard
-    shows: stargazerCount 5748 for Giskard-AI/giskard-oss; no download, install or customer figure appears
-      on the page.
-    accessed: '2026-08-13'
+  - url: https://raw.githubusercontent.com/Giskard-AI/giskard-oss/HEAD/README.md
+    shows: The README installs with "pip install giskard", which brings the checks and core packages; giskard-checks
+      and giskard-scan can be installed alone.
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: dfb7a90ded7d700544e2d5a6c686c6cdce6c16ebac69ef59eb4b260ea2a98505
+    content_sha256: 4205adcf5633733936571493c67551633699b0acd4e012a4caf476c92d7c9be9
+  - url: https://pypi.org/pypi/giskard/json
+    shows: PyPI record for giskard, linked to github.com/Giskard-AI/giskard.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 31c25cd53d7f4d39796b6a4c6e57b40c56f91b0b8b7b37a583cedf6d8cacf63a
 capability:
   score: 4
   basis: feature_matrix

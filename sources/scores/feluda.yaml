@@ -45,25 +45,24 @@ openness:
     - core-gated
 adoption:
   level: 1
-  reach: <1K stars
-  signal_type: stars_fallback
-  confidence: high
-  note: Feluda distributes no package and publishes no download, install or customer figure, leaving GitHub
-    stars as the only available adoption signal. A star is not a use, so the reading stays directional.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: github.stargazers_count
-    measured_level: 1
-    measurement_as_of: '2026-12-27'
-    raw_value: 98
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is measured by monthly PyPI downloads of feluda, the core package the README installs.
+    Its operators are separate packages and are not added. Installs from a source checkout are not counted.
+  banded_quantity: 458 PyPI downloads of feluda from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://api.github.com/repos/tattle-made/feluda
-    shows: stargazers_count = 95 for tattle-made/feluda
-    accessed: '2026-08-12'
+  - url: https://raw.githubusercontent.com/tattle-made/feluda/HEAD/README.md
+    shows: The README installs with "pip install feluda", then an operator such as feluda-vid-vec-rep-clip.
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: b8e56ed0ac226849c8daf1fd4a26404b423cb090049b48b708dbc1ad550c2a13
+    content_sha256: f1dbb608a4ff244703ed7414fef1a4f271f90a1ec625e086fd907ee63eb1815d
+  - url: https://pypi.org/pypi/feluda/json
+    shows: PyPI record for feluda, "A configurable engine for analysing multi-lingual and multi-modal content.",
+      linked to github.com/tattle-made/feluda.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: e1c2caaec47b0f0449ab2e0ab8c8775693ea1b13a1833f1fad93cc1f32656f2e
 capability:
   score: 3
   basis: feature_matrix

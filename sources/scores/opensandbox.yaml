@@ -96,29 +96,25 @@ openness:
     - source
 adoption:
   level: 3
-  reach: '>10K stars'
-  signal_type: stars_fallback
-  confidence: low
-  note: 'GitHub stars are the only adoption signal for OpenSandbox: the project is only months old, and
-    no download or named-deployment figure has surfaced yet. Stars accumulated quickly after launch, but
-    a star is not a use, so this reads as early visibility rather than measured adoption.'
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: github.stargazers_count
-    measured_level: 3
-    measurement_as_of: '2026-12-27'
-    raw_value: 18638
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is measured by monthly PyPI downloads of opensandbox-server, the control plane the README
+    starts first. The client SDKs are downloaded far more often, but they count the programs that call a
+    sandbox rather than deployments of OpenSandbox, so they are not added.
+  banded_quantity: 270,664 PyPI downloads of opensandbox-server from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://github.com/alibaba/OpenSandbox
-    shows: 11.3k GitHub stars; released Mar 2026; no usage/download figures
-    accessed: '2026-06-04'
-  - url: https://api.github.com/repos/opensandbox-group/OpenSandbox
-    shows: 'Repo metadata: 12,522 stars, 1,056 forks, 51 watchers, pushed 2026-08-13.'
-    accessed: '2026-08-13'
+  - url: https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/HEAD/README.md
+    shows: The quick start configures and runs the server with "uvx opensandbox-server", then installs a
+      client SDK with "pip install opensandbox".
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 013a649819f1ef44a2bf21c8d0db9288478dcf4e98595bc9fcc60fcee159f9f5
+    content_sha256: 12b3db14f5364e4024d07c8eef5d860ea8afacc6385a5665fb7c7303a598fadd
+  - url: https://pypi.org/pypi/opensandbox-server/json
+    shows: PyPI record for opensandbox-server, "FastAPI control plane for OpenSandbox", linked to github.com/opensandbox-group/OpenSandbox.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 2c1c033813315a92351efece6a48373574601e2842fd34a4b6153315671558da
 capability:
   score: 4
   basis: feature_matrix
