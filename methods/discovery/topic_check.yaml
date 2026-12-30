@@ -1,0 +1,89 @@
+# Which discovered repos are about AI. A repo that passes the limits in usage_limits.yaml is listed
+# only if it also passes this check.
+#
+# A repo is about AI if AI is its main purpose, or if it is built mainly for AI agents to use or work
+# with. AI as one feature among many isn't enough. That is the test a reader applies.
+# This file is the cheap version of it: a repo passes if any one of the lists below matches.
+# One that matches none is held as "not reviewed". It isn't rejected: it can still be looked up by
+# its link, and it is listed if a person approves it. A repo that a person approved needs no check.
+#
+# The check reads only what the GoodAI List stores about a repo. It calls no language model.
+version: 1
+artifact_type: repo
+catalog: goodailist
+passes_if_any:
+  # A whole category, or "category / subcategory", as the catalog spells them. The catalog gives a repo
+  # one category and can give it several subcategories, separated by commas. Any one can match.
+  catalog_categories:
+  - Models
+  - Model Development / Architecture
+  - Model Development / Deep Learning Frameworks
+  - Model Development / Domain-specific training
+  - Model Development / Fine-tuning
+  - Model Development / Interpretability
+  - Model Development / LLM training
+  - Model Development / Reinforcement Learning
+  - Model Development / Training toolkits
+  - Infrastructure / Inference service optimization
+  - Infrastructure / Model Hub
+  - Infrastructure / Model optimization
+  - AI Engineering / Build agent workflow (SDK)
+  - Applications / Object detection
+  # The catalog's own keywords, matched whole. A repo can have several, separated by commas, and any one
+  # can match. Left out because the catalog also gives them to
+  # general software: Agent-ready APIs, Agent sandbox, Computer vision, Evals, Inference
+  # optimization, MCP, Memory management, OCR, Retrieval, Tool use.
+  catalog_keywords:
+  - Agent
+  - Agent society
+  - AI character
+  - AI safety
+  - AutoML
+  - Chatbot
+  - Claude Code
+  - ComfyUI
+  - Context engineering
+  - Deep Research
+  - Diffusion
+  - Distillation
+  - Distributed training
+  - Embeddings
+  - Image captioning
+  - Interpretability
+  - LocalAI
+  - LoRA
+  - Model architecture
+  - Object detection
+  - PEFT
+  - Prompt engineering
+  - Quantization
+  - RAG
+  - RL
+  - RLHF
+  - Speech-to-text
+  - System prompts
+  - Text-to-image
+  - Text-to-speech
+  - Text-to-SQL
+  - Text-to-video
+  - Voice bots
+  - Voice cloning
+  # Matched in the repo's name (without its owner) and description as whole words, in any case. A word
+  # starts and ends at the edge of the text or at anything that isn't a letter from a to z.
+  words: [vlm, vlms, mllm, gemma, llama, ollama, exllama, qwen, mistral, chatglm, langchain, nlp, nlu, tts,
+    asr, cnn, gnn, gan, gans, vae, bert, yolo, clip, transformer, transformers, embeddings, tensor, tensors,
+    onnx, cuda, llmops, mlops, sora, whisper, multimodal, rl, dreambooth, lora, mamba]
+  # Matched the same way, but only in the name or where the word ends within the first characters of the
+  # description. General software often mentions these further on, as in "works with AI agents".
+  lead_words:
+    within_characters: 60
+    words: [ai, agent, agents, agentic, subagents, mcp, ml, llm, llms, rag, chatbot, chatbots, gpt, chatgpt,
+      openai, anthropic, claude, codex, gemini, deepseek, opencode]
+  # Matched anywhere in the name or description, in any case.
+  phrases: [pytorch, tensorflow, keras, neural, neurips, diffusion, machine learning, machine-learning,
+    deep learning, deep-learning, reinforcement learning, self-supervised, few-shot, zero-shot,
+    pretrained, pre-trained, fine-tun, finetun, comfyui, huggingface, hugging face, language model,
+    foundation model, reasoning model, vision-language, artificial intelligence, computer vision,
+    object detection, pose estimation, face recognition, speech recognition, speech synthesis,
+    text-to-speech, speech-to-text, voice cloning, voice assistant, vector database, vector search,
+    generative, 人工智能, 大模型, 语言模型, 智能体, 机器学习, 深度学习, 语音合成, 语音识别]
