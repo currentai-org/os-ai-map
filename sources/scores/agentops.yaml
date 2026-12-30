@@ -112,17 +112,20 @@ adoption:
 capability:
   score: 1
   basis: feature_matrix
-  basis_detail: 'observability feature checklist: 1 of 14 features documented (1 of 7 monitoring, 0 of 7 evaluation)'
+  basis_detail: 'observability feature checklist: 1 of 14 features documented (1 of 7 monitoring, 0 of 7 evaluation);
+    0 or 1 is a 1'
   value: 'Monitoring: traces of agent runs with tokens and cost per model call, in fixed session and overview
     dashboards. The README lists custom eval metrics as shipped, and marks the evaluation builder, regression
-    testing and CI/CD checks as roadmap items. Not found in the docs read: custom dashboards, alerts, tracing
-    across services, automatic topic grouping, a query language, case-by-case comparison on a saved test set,
-    automatic scoring of production traces, assigned human review, a simulated user, prompt release and rollback,
-    or judge alignment with human labels.'
-  confidence: medium
+    testing and CI/CD checks as roadmap items. The app README names alerting and distributed tracing in its
+    feature list, without describing an alert sent outside the product or a trace that crosses services, so
+    neither is counted. Not found in the docs read: custom dashboards, automatic topic grouping, a query language,
+    case-by-case comparison on a saved test set, automatic scoring of production traces, assigned human review,
+    a simulated user, prompt release and rollback, or judge alignment with human labels.'
+  confidence: low
   note: AgentOps traces agent runs step by step, with the tokens and cost of each model call, and integrates
-    with many agent frameworks. Its documentation describes no alerts, custom dashboards, prompt management
-    or automatic scoring of production runs, and its README still lists much of its evaluation tooling as planned.
+    with many agent frameworks. Its app README mentions alerting and distributed tracing only by name. The
+    documentation describes no custom dashboards, prompt management or automatic scoring of production runs,
+    and the main README still lists much of its evaluation tooling as planned.
   last_verified: '2026-12-30'
   sources:
   - url: https://raw.githubusercontent.com/AgentOps-AI/agentops/main/docs/v2/concepts/spans.mdx
@@ -137,6 +140,12 @@ capability:
     accessed: '2026-12-30'
     http_status: 200
     content_sha256: 6cf775117207bfda15954e839da8a8cd64fa7f95325db682c2512ffad1d90c41
+  - url: https://raw.githubusercontent.com/AgentOps-AI/agentops/main/app/README.md
+    shows: 'App README feature list: "**Error Tracking**: Comprehensive error monitoring and alerting" and
+      "**Distributed Tracing**: Full visibility into multi-step AI workflows"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 32e53478075001d8f3f4aa7dd43716b1e8acef9b1a0b6b31656e2df96c533f35
   - url: https://raw.githubusercontent.com/AgentOps-AI/agentops/main/docs/v2/usage/dashboard-info.mdx
     shows: 'Dashboard docs: a "Session Waterfall", and a session overview that lets users "View a meta-analysis
       of all of your sessions in a single view."'
