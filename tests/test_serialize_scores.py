@@ -19,6 +19,8 @@ def _payload(**products) -> dict:
     return {
         "categories": {
             "cat_a": {
+                "stage": {"num": 3, "name": "Viable Alternatives"},
+                "gaps": ["adoption", "openness"],
                 "products": [
                     {
                         "slug": "prod-one",
@@ -87,7 +89,7 @@ def test_a_missing_axis_is_empty_rather_than_absent():
 def test_the_grain_is_product_times_category():
     payload = _payload()
     second = dict(payload["categories"]["cat_a"]["products"][0])
-    payload["categories"]["cat_b"] = {"products": [second]}
+    payload["categories"]["cat_b"] = {**payload["categories"]["cat_a"], "products": [second]}
     rows = build_scores(payload)["product_scores"]
     assert len(rows) == 2
     assert {r["category_slug"] for r in rows} == {"cat_a", "cat_b"}
@@ -123,3 +125,20 @@ def test_no_category_key_is_invented_for_a_category_the_payload_omits():
         f"build_scores takes {params}; taking anything but the payload would let a preliminary "
         f"category back in through a second source of truth"
     )
+
+
+def test_stage_and_gaps_are_the_payloads_own_in_its_order():
+    payload = _payload()
+    payload["categories"]["cat_b"] = {
+        "stage": {"num": 5, "name": "Mature Open Ecosystem"}, "gaps": [], "products": []}
+    tables = build_scores(payload)
+    assert tables["category_stages"] == [
+        {"category_slug": "cat_a", "stage": 3, "stage_name": "Viable Alternatives"},
+        {"category_slug": "cat_b", "stage": 5, "stage_name": "Mature Open Ecosystem"},
+    ]
+    assert tables["category_gaps"] == [
+        {"category_slug": "cat_a", "position": 1, "gap": "adoption"},
+        {"category_slug": "cat_a", "position": 2, "gap": "openness"},
+    ]
+    for table in ("category_stages", "category_gaps"):
+        assert set(tables[table][0]) == set(TABLES[table])

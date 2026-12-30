@@ -1758,17 +1758,20 @@ Three numbers that must not be conflated:
 
 ```text
 deployed tables in the in-scope datasets    <!-- count:deployed_tables -->27
-staged, not deployed                         <!-- count:staged_assets -->9
+staged, not deployed                         <!-- count:staged_assets -->17
 dormant, no platform table yet              <!-- count:dormant_assets -->1
                                             ------
-logical assets in warehouse/assets.yaml     <!-- count:assets -->37
+logical assets in warehouse/assets.yaml     <!-- count:assets -->45
 ```
 
-The staged nine are `observations.source_runs` and `observations.product_adoption_baseline`
+The staged seventeen are `observations.source_runs` and `observations.product_adoption_baseline`
 (both Phase 2), the Phase-3 `registry.axis_assessments` candidate, the Phase-1 identity
 outputs `registry.resolution_ledger`, `registry.product_aliases`, `registry.org_handles` and
-`registry.model_families`, `registry.product_score_notes`, and `registry.publish_loads`, the
-record of which commit each registry table was loaded from: tracked assets whose tables do
+`registry.model_families`, `registry.product_score_notes`, `registry.publish_loads`, the
+record of which commit each registry table was loaded from, and eight that carry facts the public
+API needs (`registry.product_pages`, `registry.artifact_main_products`,
+`registry.product_end_of_life`, `registry.organization_aliases`, `registry.category_order`,
+`registry.category_stages`, `registry.category_gaps` and `registry.category_preferred_signals`): tracked assets whose tables do
 not exist on the platform yet. The notes table is the one axis of the notebook payload the
 warehouse cannot serve, staged so `notebooks/ai-stack-map.py` can stop inlining 3.8 MB of
 JSON and read its prose from `currentai.registry` like everything else.
