@@ -111,9 +111,12 @@ def fetch_models(token: str, query=graphql) -> list[dict]:
 # Platform datasets built for this map that no contract here names yet.
 NAMED_DATASETS = frozenset({
     "int_gap_map",
+    "int_gap_map_discovery",
     "int_gap_map_evidence",
     "int_gap_map_observations",
+    "int_gap_map_score_history",
     "int_gap_map_signals",
+    "int_gap_map_status",
     "stg_os_ai_map",
 })
 
