@@ -29,7 +29,7 @@ items instead of on the rules that produce them.
 |---|---|---|---|
 | **Re-check that changes no value** (a new check date) | The re-check, with no person | The source was read again and still supports the recorded value, as [the evidence rules](../reference/evidence-and-freshness.md) require | The earlier date is restored |
 | **Discovered artifact** | The limits in `methods/discovery/`. Agents settle the ones the limits hold as unclear | The measurements each limit names. For a held one, a quote from its own page showing that it is about AI | It is delisted and recorded as rejected |
-| **New product, or a correction to a product's details** | Two agents, working separately | A working artifact, the organization behind it, a published category or none, and a check that the map doesn't already have it. Every fact has a quote and a link | It is taken off the public map and its record is kept |
+| **New product, or corrected product details** | Two agents, working separately | A working artifact, the organization behind it, a published category or none, and a check that the map doesn't already have it. Every fact has a quote and a link | It is taken off the public map and its record is kept |
 | **Score change** | ADR-004's table, unchanged | As ADR-004 says | The score returns to its last accepted value |
 | **First score of a new product** | Two agents agree on the facts, and the fixed formula gives the score. Only on an axis that has switched | A quote and a link for every fact | The product shows as unscored on that axis |
 | **Routine code change** | A reviewer who didn't write it, and every check | *What counts as routine code*, below | The change is reverted |
@@ -83,8 +83,8 @@ writes to the repository.
 | Kind | Test it must pass |
 |---|---|
 | Re-check that changes no value | In 100 re-checks that a second agent repeats, at most 2 should not have received a new date |
-| Discovered artifact | In a new random 100 that weren't used to write the rule, at most 5 are off-topic. Borderline ones count. Artifacts that agents settled are tested as a separate 100 |
-| New product or correction | The blind test below, with at most 5% wrong among the products the agents would have published |
+| Discovered artifact | In a new random 100 that played no part in writing the rule, at most 5 are off-topic. Borderline ones count. Artifacts that agents settled are tested as a separate 100 |
+| New product or corrected details | The blind test below, with at most 5% wrong among the products the agents would have published |
 | Score change, and first score | The scoring pilot's results are accepted, and the axis has switched under ADR-006. First scores also pass the blind test, with at most 5% wrong on each axis |
 | Routine code change | In 20 routine changes in a row, the separate review's verdict was recorded before a person's, and the person found no defect it had missed |
 
@@ -140,7 +140,7 @@ again, and a person approves. After a missed page, reviewing the page is enough.
 
 ## Consequences
 
-- Review time no longer grows with the number of products. It goes to rules, hard cases and one page
+- Review time stops growing with the number of products. It goes to rules, hard cases and one page
   a week.
 - Some wrong entries will be public before anyone sees them. The sample limits how long a widespread
   problem lasts, but it is small. If 1 in 5 results were wrong, one week's page would stop
