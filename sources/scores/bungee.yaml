@@ -1,0 +1,177 @@
+product: bungee
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI; root LICENSE, stock text with the appendix filled for Sherwin Vishesh Jathanna
+    source:
+      value: public
+      detail: GitHub monorepo holding the Electron app, engine, desktop helpers, CLI, MCP server and the npm installer
+    core-gated:
+      value: ungated
+      detail: one Apache-2.0 license over the whole tree, no enterprise or commercial directory, and the author calls it free
+        with no accounts or servers of their own
+    context:
+      models:
+        value: none-bundled
+        detail: Ollama, LM Studio, OpenAI, Anthropic, Gemini or any compatible server the user configures
+      speech-model:
+        value: CC-BY-4.0
+        detail: NVIDIA Parakeet TDT 0.6B v2 for push-to-talk, downloaded only on request; typing works without it
+  confidence: high
+  note: Bungee's desktop app, engine, command line and MCP server are published under Apache 2.0 in one public repository,
+    and its author describes it as free, with no accounts or servers of their own behind it. No model ships with it, so users
+    point it at a local or cloud model, and the optional on-device speech model downloads only when asked for.
+  raw: license:Apache-2.0(OSI; root LICENSE, stock text with the appendix filled for Sherwin Vishesh Jathanna);source:public(GitHub
+    monorepo holding the Electron app, engine, desktop helpers, CLI, MCP server and the npm installer);core-gated:ungated(one
+    Apache-2.0 license over the whole tree, no enterprise or commercial directory, and the author calls it free with no accounts
+    or servers of their own);models:none-bundled(Ollama, LM Studio, OpenAI, Anthropic, Gemini or any compatible server the
+    user configures);speech-model:CC-BY-4.0(NVIDIA Parakeet TDT 0.6B v2 for push-to-talk, downloaded only on request; typing
+    works without it)
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/LICENSE
+    shows: 'LICENSE body, read in full: stock "Apache License", "Version 2.0, January 2004" text with the appendix filled
+      as "Copyright 2026 Sherwin Vishesh Jathanna"; no added terms.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 99b311bba2a4f6c3dab8bbfcbff601e5e08d98000c2e4e5381cae8976c5cea0f
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/NOTICE
+    shows: '"Bungee", "Copyright 2026 Sherwin Vishesh Jathanna", "Licensed under the Apache License, Version 2.0. See the
+      LICENSE file."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c005dab7c22ef409555389bb9d5511b6f727b65b44b3c63831af62d00524afec
+    establishes:
+    - license
+  - url: https://api.github.com/repos/sherwinvishesh/bungee
+    shows: 'Repo record for sherwinvishesh/bungee: "fork": false, "archived": false, "spdx_id": "Apache-2.0", "created_at":
+      "2026-12-23T04:07:08Z", "pushed_at": "2026-12-28T00:52:59Z", owner type "User".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 1c983854db0e87d597944504863941b9365d104b639e4a48e3bd95ef42efec14
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/sherwinvishesh/bungee/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of the default branch, "truncated": false, 690 entries: apps/desktop, packages/core, packages/driver,
+      packages/mcp, packages/cli, packages/providers and npm/bungee-irci; no ee/, enterprise/, commercial/ or proprietary/
+      path.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 6415ac3affdfa8b873688f8a0d77019fd0c7a4162950b9d326f25080df396041
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/README.md
+    shows: 'The Develop section builds from a clone: "npm ci                  # install, with every package''s scripts switched
+      off" and "npm run setup           # fetch Electron, build the desktop helper, stage Bungee Dev"; the README closes "Licensed
+      under [Apache-2.0](LICENSE); see also [NOTICE](NOTICE)."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 9d0bbdee759388d7fab1229af7a9fb3b46e09eb880af2da961dac981980b1cc1
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/README.md
+    shows: 'FAQ: "Bungee is free and open source. A cloud model is billed by its provider, on your key"; the at-a-glance table
+      lists "0" "accounts, telemetry or servers of ours"; "Push-to-talk uses NVIDIA''s Parakeet TDT 0.6B v2 model under CC
+      BY 4.0, downloaded only when you ask."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 9d0bbdee759388d7fab1229af7a9fb3b46e09eb880af2da961dac981980b1cc1
+    establishes:
+    - core-gated
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: low
+  banded_quantity: '1,795 npm downloads of bungee-irci from 2026-11-30 to 2026-12-29; the package was first published on 2026-12-26'
+  note: npm downloads of bungee-irci, the package the release names as the way to install Bungee, measure its use over the
+    trailing month. The package was first published only days before the reading, so the month covers less than a week of
+    availability, and raw download volume includes CI and mirror traffic. The Mac app attached to the GitHub release is a
+    second channel with only a lifetime download count.
+  sources:
+  - url: https://api.npmjs.org/downloads/point/last-month/bungee-irci
+    shows: '"downloads":1795 for bungee-irci from 2026-11-30 to 2026-12-29.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 9aa03b83d9051d45453a9be9526f84a1fab9f036401dfc938c1fc9f42ab36a62
+  - url: https://registry.npmjs.org/bungee-irci
+    shows: 'The bungee-irci package, "Install, open and talk to Bungee, the open-source desktop agent you can rewind", license
+      Apache-2.0, repository github.com/sherwinvishesh/bungee, "created": "2026-12-26T10:10:40.047Z", latest 1.0.0.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 82a395d99514418a61959abde0cddd5fdd21d52f823f5e7c75984d3a2c542759
+  - url: https://api.github.com/repos/sherwinvishesh/bungee/releases
+    shows: 'One release, "tag_name": "v1.0.0", "published_at": "2026-12-28T00:48:53Z", body "Bungee 1.0.0. Install it with:
+      npx bungee-irci."; assets Bungee-1.0.0-mac-arm64.zip (download_count 8), the package tarball, a release manifest and
+      SHA256SUMS.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 10ea5d5d943778a53a2f224282187e50457788b353442ff3b70bbbe0ff9ee483
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against noca; the author's own real-screen and simulated-app task results
+    cited as context
+  value: 'Desktop computer-use agent with its own loop: reads the accessibility tree of one window, adding a screenshot only
+    when needed, asks one model for streamed actions, passes each through a safety gate in code with approvals, journals it,
+    acts through accessibility or the real pointer, and checks the result; snap back reverses steps from the journal; instant
+    commands that need no model; push-to-talk on device; local (Ollama, LM Studio) or cloud models; an MCP server through
+    which Claude Code, Codex or Antigravity drive it or lead a job. Author-reported 107 of 118 self-written real-screen tasks
+    on one Mac with a cloud model; no standard benchmark; the Windows build has never been run.'
+  relative_to: noca
+  relation: one_below
+  confidence: low
+  note: Bungee runs its own loop of looking, acting and checking across the apps on one desktop, keeps a journal that lets
+    each job be undone, and its author reports most of a self-written set of real-screen tasks finished with a cloud model.
+    It sits a step below NOCA, which plans, executes and assesses work across desktop, browser and terminal targets and reports
+    results on the public OSWorld benchmarks, while Bungee has been checked on one Mac and has no standard benchmark result.
+  comparison:
+    last_attested: '2026-12-30'
+    sources:
+    - url: https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/README.md
+      shows: 'The peer''s README: "a planner proposes steps, executors act through computer, browser or terminal tools, and
+        an assessor evaluates results against task requirements"; "planning and execution roles can use different OpenAI-compatible
+        endpoints".'
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: 54de50b2ac6f99d74ea81736ddf4ea29ec033ec0270bfee628dd0b7198f1400d
+    - url: https://arxiv.org/abs/2612.29645
+      shows: 'Abstract: "NOCA reaches 90.8% mean partial credit on the updated 360-task OSWorld 1.0 suite. On OSWorld 2.1
+        it ranks first by mean partial score (83.0%) among the leaderboard entries we reviewed".'
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: 57c7c4165f837f10f0ca5deb81bcd5d4110f344485a6e6271abedbe14912012a
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/ARCHITECTURE.md
+    shows: '"Engine: look → resolve target → gate → ask → journal → act → check"; "There is one model per task and no judge
+      model."; for coding agents, "An agent can take the model''s place for one task".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 28a0aa662b2cbeec716560d03ef914994a603d9b931acbd1602914f5267190a1
+  - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/README.md
+    shows: 'How it works: "Every action passes a safety table in code that the model cannot argue with."; "Before acting,
+      Bungee writes down the state and how to reverse the step."; "It looks again and confirms the step changed what it should."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 9d0bbdee759388d7fab1229af7a9fb3b46e09eb880af2da961dac981980b1cc1
+  - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/README.md
+    shows: 'Status table: the cloud model in Drive mode finished "107 of 118 (91%)" real-screen tasks run once each; the Windows
+      app "has not been run on a Windows computer."; the macOS packaged app is "Verified here: installed from the npm package
+      and used for whole tasks on a real screen".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 9d0bbdee759388d7fab1229af7a9fb3b46e09eb880af2da961dac981980b1cc1
+  - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/docs/bench/METHOD.md
+    shows: The bench runs 44 tasks on FakeDesktop, an in-memory practice desktop, and "A good score here is a floor check,
+      not a promise."
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c45184f13d387ab377c5e17d15c2225a640f31b1ad34bf0ab96a61117e777974

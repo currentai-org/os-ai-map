@@ -1,0 +1,258 @@
+product: microsandbox
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI; microsandbox's own runtime, CLI and SDKs, and the msb_krun crate that packages the libkrun VMM fork
+    - name: LGPL-2.1
+      detail: OSI, LGPL-2.1-only; the libkrunfw library from the superradcompany fork, bundled in every wheel and platform
+        package
+    - name: GPL-2.0
+      detail: OSI, GPL-2.0-only; the Linux guest kernel inside libkrunfw, with its source in the pinned submodule
+    source:
+      value: public
+      detail: Rust runtime, msb CLI, guest agent, network and image crates, and the Python, TypeScript, Rust, Go and Ruby
+        SDKs, with the libkrunfw fork pinned as a submodule
+    core-gated:
+      value: ungated
+      detail: Super Rad Company sells Microsandbox Cloud as a separate hosted service and states that running microsandbox
+        locally carries no charge, and the repository tree has no ee/, enterprise/, commercial/ or proprietary/ code path
+        or license key, its docs/enterprise folder holding deployment guides only
+    context:
+      service:
+        value: Microsandbox Cloud, a usage-billed hosted sandbox service, also offered as a private cloud deployment through
+          sales
+  confidence: high
+  note: microsandbox is Apache-2.0, and the guest kernel and the libkrunfw library that carries it, which ship inside every
+    package, are published under GPL and LGPL terms in a fork pinned to the repository. Super Rad Company sells a hosted cloud
+    for running the same sandboxes, but the runtime, command-line tool and SDKs run on your own machines with nothing held
+    back and nothing to pay.
+  raw: license:Apache-2.0(OSI; microsandbox's own runtime, CLI and SDKs, and the msb_krun crate that packages the libkrun
+    VMM fork)+LGPL-2.1(OSI, LGPL-2.1-only; the libkrunfw library from the superradcompany fork, bundled in every wheel and
+    platform package)+GPL-2.0(OSI, GPL-2.0-only; the Linux guest kernel inside libkrunfw, with its source in the pinned submodule);source:public(Rust
+    runtime, msb CLI, guest agent, network and image crates, and the Python, TypeScript, Rust, Go and Ruby SDKs, with the
+    libkrunfw fork pinned as a submodule);service:Microsandbox Cloud, a usage-billed hosted sandbox service, also offered
+    as a private cloud deployment through sales;core-gated:ungated(Super Rad Company sells Microsandbox Cloud as a separate
+    hosted service and states that running microsandbox locally carries no charge, and the repository tree has no ee/, enterprise/,
+    commercial/ or proprietary/ code path or license key, its docs/enterprise folder holding deployment guides only)
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: stock "Apache License" "Version 2.0, January 2004" text, 201 lines, with the appendix
+      boilerplate left unfilled ("Copyright" with no holder) and no added terms.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: a276ca3381fefb9cde42fccae847856085c76027557d62eee83f057eb6c53433
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/Cargo.toml
+    shows: 'Workspace manifest: license = "Apache-2.0", and the VMM comes in as the pinned crates msb_krun = "=0.1.48" and
+      msb_krun_utils = "=0.1.48".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: df260831ac96f918ae1560b7201fddd2a3d9788abc86500ab7d4429b13a8583f
+    establishes:
+    - license
+    - source
+  - url: https://crates.io/api/v1/crates/msb_krun
+    shows: crates.io record for msb_krun, "Native Rust API for libkrun microVMs", repository https://github.com/superradcompany/libkrun;
+      versions 0.1.48 and 0.1.47 carry license "Apache-2.0".
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 85589771f0186237fa1a75dfe9d4c77d7099552849791f1492b40df88c1ca718
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/superradcompany/libkrun/HEAD/LICENSE
+    shows: 'LICENSE body of the superradcompany/libkrun fork: stock "Apache License" "Version 2.0, January 2004" text.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/.gitmodules
+    shows: Submodule "vendor/libkrunfw" with url = https://github.com/superradcompany/libkrunfw.git and branch = krunfw, beside
+      example root filesystems, the MCP server and the skills repositories.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 5ed3561b5b3672441649b58f8355dd4e85be41bdfcd30503452a4f7b61321113
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/superradcompany/libkrunfw/krunfw/README.md
+    shows: 'License section of the libkrunfw fork: "**Linux kernel**: GPL-2.0-only" and "**Library code, including automatically-generated
+      code**: LGPL-2.1-only", with the kernel patches also under GPL-2.0-only.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 3127464447ff34d44c4ee43c9dba4faa8c0c248642bd06761f90d474e0b40999
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/sdk/python/README.md
+    shows: '"Python wheels bundle the matching `msb` runtime and `libkrunfw` library."; the platform table lists "Wheel bundles
+      `msb` and `libkrunfw`" for macOS ARM64 and Linux x86_64 and ARM64.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 1bfdc39465866621dc44a8a9cbc5ff38b0fff401ef1aed1c76e1db5120393c7e
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/superradcompany/microsandbox
+    shows: 'Repo record for superradcompany/microsandbox: "fork": false, "archived": false, "language": "Rust", "spdx_id":
+      "Apache-2.0", "created_at": "2024-10-03T15:57:38Z", "pushed_at": "2026-12-30T18:32:06Z".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 2716a655796706cda4f496c632147ee48a6f0765f558c911afa5a58f22834453
+    establishes:
+    - source
+  - url: https://api.github.com/repos/superradcompany/microsandbox/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 3,196 entries: crates/ (agentd, cli, runtime, network, image, filesystem,
+      vsock and others), sdk/ (go, node-ts, python, ruby, rust), the vendor/libkrunfw submodule and one root LICENSE; the
+      only enterprise or cloud paths are docs/enterprise, docs/cloud and API type fixtures, with no ee/, commercial/ or proprietary/
+      code directory.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: d5b2aaf5d845e1c00e26b188d1d12050d43ceabef857147d524ad4aa32902313
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/docs/cloud/pricing.mdx
+    shows: '"Running microsandbox locally has no managed cloud usage charges. On our managed cloud, you pay for sandbox CPU,
+      memory, and storage."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 99d72fafc6785aa17b9d770ebc1b04c7eb962b9ccd9d8e9ebda3e811f28ae52f
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/docs/enterprise.mdx
+    shows: 'Deployment table: "Runtime on your infrastructure | Run sandboxes on your servers or clusters" and "Private cloud
+      deployment | Run the cloud platform in your infrastructure", both routed to a contact form, and "For our hosted service,
+      see [our managed cloud](/cloud/overview)."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: b85b6e019d48156cebf48b4c68989e5553b4cd1ddaf60aced681aa898814a88b
+    establishes:
+    - core-gated
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 124,909 PyPI downloads of microsandbox in the trailing 30 days, read 2026-12-30 from pypistats; the npm
+    package of the same name, 995,863 downloads over 2026-11-30 to 2026-12-29, and the crates.io crate are not summed in
+  note: Adoption counts monthly PyPI downloads of the microsandbox package, whose wheels carry the runtime and guest kernel
+    library, so each install is a working copy of the product. The npm package of the same name draws several times more,
+    but most of its downloads go to a release line months old and to the Linux x64 build, which points to automated installs,
+    and the crates.io package is left out too, so this figure counts one channel of several.
+  sources:
+  - url: https://pypistats.org/api/packages/microsandbox/recent
+    shows: last_month 124,909 downloads for microsandbox (last_week 22,136, last_day 2,672).
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 8012fa50a65726f838172ab570aea6557b336134d6348bf17fc3566bed9a8d06
+  - url: https://pypi.org/pypi/microsandbox/json
+    shows: PyPI record for microsandbox 0.8.7, "Python SDK for microsandbox — secure, fast microVM-based sandboxing.", Repository
+      https://github.com/superradcompany/microsandbox; five platform wheels of 52 to 57 MB each, for macOS arm64, manylinux
+      x86_64 and aarch64, and Windows amd64 and arm64.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 7e22e686a0ab7637414612e3102dad0f21949a7012559a25ed33eb110a1905ba
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/sdk/python/README.md
+    shows: '"Python wheels bundle the matching `msb` runtime and `libkrunfw` library."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 1bfdc39465866621dc44a8a9cbc5ff38b0fff401ef1aed1c76e1db5120393c7e
+  - url: https://api.npmjs.org/downloads/point/last-month/microsandbox
+    shows: 'npm downloads point API: 995,863 downloads for microsandbox over 2026-11-30 to 2026-12-29.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 760ad50d56e3dbb151b67357ea3df51c5650449a2fbf93b93f097aa75fa994fe
+  - url: https://api.npmjs.org/versions/microsandbox/last-week
+    shows: 'Per-version npm downloads for the last week, 185,637 in all: 0.5.10 with 69,874 and 0.5.5 with 39,603, against
+      14,528 for the current 0.8.7; the 0.5 line, released in June 2026, takes 110,940.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 88f7e981209dcb7e63b652b36f3ea6c42013c686a18f1ebae7990a8407d00e1e
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/sdk/node-ts/README.md
+    shows: '"The platform package carries the native addon, `msb`, and `libkrunfw`."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 54746c3b93aad5e0dbae0138cbda689b114fc8c8ffcd0ee1354442c78f59b01f
+  - url: https://crates.io/api/v1/crates/microsandbox
+    shows: 'crates.io record: "`microsandbox` is the core library for the microsandbox project.", repository https://github.com/superradcompany/microsandbox,
+      103,898 downloads in all and 71,557 recent, max_stable_version 0.8.7.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 5019386d4a0af2c436cb9e950d3878817a6cc132c5b6dba438b422d3e5d5bff5
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: 'isolation strength read from the README and docs: a hardware-virtualized microVM with its own guest kernel
+    per sandbox on KVM, Hypervisor.framework or WHP through libkrun, project-published boot under 100 ms on an M1, live fork
+    and full memory snapshots, an optional Linux jailer around the VM process in the 0.9 release candidate, and Kubernetes
+    only as a privileged pod; single-host engine with no fleet of its own; at smolvm'
+  value: isolation:hardware-virtualized microVM with its own Linux guest kernel per sandbox (libkrun VMM on KVM, Hypervisor.framework
+    or Windows Hypervisor Platform), virtio devices as the only host surface, network allow-lists and secrets substituted
+    outside the VM, optional linux-jail-v1 namespaces, syscall filters and cgroups around the VM process from v0.9.0-rc.2;
+    cold-start:project-published figure only, average guest boot under 100 ms on an M1, no independent measurement; persistence:named
+    detached sandboxes, disk and full snapshots with memory and execution state, live forks, nested VM snapshots; runtime
+    breadth:any OCI image, macOS Apple Silicon, Linux and Windows hosts, in-process SDKs for five languages; scale:single-host
+    engine and embeddable library, Kubernetes through a privileged pod with /dev/kvm rather than a RuntimeClass, no published
+    fleet figure; maturity:self-described beta
+  relative_to: smolvm
+  relation: at
+  confidence: medium
+  note: microsandbox gives every sandbox its own virtual machine and guest kernel through libkrun, and can fork a running
+    sandbox or save its memory and resume it later, the same design and feature set as smolvm. Like smolvm it runs on one
+    host, with Kubernetes reached only through a privileged pod and no record of the fleet scale Firecracker runs at, and
+    its own README calls it beta software.
+  comparison:
+    last_attested: '2026-12-30'
+    sources:
+    - url: https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/README.md
+      shows: '"Each workload runs in a hardware-virtualized VM with its own guest kernel" on Hypervisor.framework, KVM or
+        the Windows Hypervisor Platform, with libkrun as "the VMM"; the comparison table gives smolvm "<200ms to agent ready"
+        and "Library (libkrun)" architecture.'
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: f1bd9437ee973ae8a9d94e68d88f873b82ba5ea5c1ce885b2b3417f625a8509e
+    - url: https://raw.githubusercontent.com/smol-machines/smolvm/HEAD/docs/security-model.md
+      shows: '"smolvm strengthens the guest/host boundary by giving each workload a separate VM and guest kernel. It is not,
+        by itself, a hardened multi-user control plane".'
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: d943671e7cb2b4e831ca28db5e7d9ddf455a1af65a0dbc3066319a785e52cfe5
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/README.md
+    shows: '"Hardware-level isolation with tiny virtual machines."; "Fork live sandboxes[^demo]. Save running sandbox state
+      and restore later."; "Average boot times[^boot-time] under 100 milliseconds.", footnoted "Boot time refers to guest
+      boot on an M1 machine."; "Microsandbox is still **beta software**."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: f8c200bdcffc621abc06e96d3311f3cf11792a6bad90fe35841ac68d217d5e22
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/docs/security/isolation.mdx
+    shows: Each sandbox has "Its own **Linux kernel**, supplied by microsandbox (built from libkrunfw), not your host kernel"
+      and memory and vCPUs "scheduled by a hardware hypervisor (KVM on Linux, Apple's Hypervisor.framework on macOS) through
+      the libkrun VMM"; the guest reaches the host only through virtio devices.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 65b1c0bb1d8e27264f9c085f26d911379c4cc98e32e098e4355821986e1c7e49
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/docs/sandboxes/snapshots.mdx
+    shows: '"Disk is the default. Full adds memory and execution state"; "Full snapshots save a running inner VM alongside
+      its sandbox. Restore resumes both; a fork creates an independent copy."; full snapshots, forking and local archives
+      are marked local-only.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: daa877eca6f6cbe3a991e1b41bd983a84107f7de932d28a739edc14784918d6f
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/docs/operations/jailer.mdx
+    shows: '"Use `linux-jail-v1` to add a Linux isolation boundary around the process that runs each microVM."; the guide
+      uses "Microsandbox `v0.9.0-rc.2` on Linux x86-64 or ARM64" and requires the supervisor.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 0b76e6f452bc0d8db1bfa37bdef14a280371aca28f7de335eb861fbe20bfa0ca
+  - url: https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/docs/how-to/sandboxing/kubernetes.mdx
+    shows: '"This example uses a privileged container with broad node access. Use a dedicated test node, and run untrusted
+      code only inside the microVM."; prerequisites include "Permission to run privileged pods and mount host devices."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 2df2af0a854283372411783fef25f9aad040971b6b5646767f8beffdfafc87f5

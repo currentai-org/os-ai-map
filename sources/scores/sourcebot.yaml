@@ -1,0 +1,197 @@
+product: sourcebot
+openness:
+  score: 1
+  class: closed
+  components:
+    license:
+    - name: Proprietary
+      detail: the Sourcebot Software License Agreement, which covers the free Basic plan and forbids deriving the source code
+    source:
+      value: closed
+      detail: development moved to a private repository at v6, and releases ship only as the ghcr.io/sourcebot-dev/sourcebot
+        image. The public repository keeps the changelog, configuration schemas and a Compose file
+    context:
+      public-repo:
+        value: MIT
+        detail: the LICENSE.md now in sourcebot-dev/sourcebot, which covers the schemas, Compose file and scripts left there
+          and not the application
+      earlier-source:
+        value: FSL-1.1-ALv2
+        detail: the code through v5.1.16, kept readable at commit f9e1a28, with every ee directory under the separate Sourcebot
+          Enterprise license
+      activation:
+        value: required
+        detail: every v6 deployment, the free Basic plan included, must be activated against the vendor's license server
+  confidence: high
+  note: Sourcebot's application code is developed in a private repository and distributed only as a Docker image under a license
+    agreement that forbids deriving the source. The MIT license on its public GitHub repository covers only the configuration
+    schemas and deployment files kept there, and the code published before it went private carried a license barring competing
+    use.
+  raw: license:Proprietary(the Sourcebot Software License Agreement, which covers the free Basic plan and forbids deriving
+    the source code);source:closed(development moved to a private repository at v6, and releases ship only as the ghcr.io/sourcebot-dev/sourcebot
+    image. The public repository keeps the changelog, configuration schemas and a Compose file);public-repo:MIT(the LICENSE.md
+    now in sourcebot-dev/sourcebot, which covers the schemas, Compose file and scripts left there and not the application);earlier-source:FSL-1.1-ALv2(the
+    code through v5.1.16, kept readable at commit f9e1a28, with every ee directory under the separate Sourcebot Enterprise
+    license);activation:required(every v6 deployment, the free Basic plan included, must be activated against the vendor's
+    license server)
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://www.sourcebot.dev/blog/sourcebot-is-now-closed-source
+    shows: 'The post "Sourcebot is now closed source" (Oct 8, 2026): "Starting with v6, future Sourcebot development will
+      take place in a private repository." It adds that "previous releases will remain publicly available" and that new releases
+      go to the GitHub container registry.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: fa95e47c3db7e19e3f3194fee7e1fc64c171b5d8ab7c3e6d6a841295aff49c5b
+    establishes:
+    - source
+    - license
+  - url: https://api.github.com/repos/sourcebot-dev/sourcebot/commits?per_page=50
+    shows: 'Commit 93b7863 of 2026-10-10, "chore: close source (#1721)", one commit before Release v6.0.0. Its message says
+      "Source code prior to this PR will be preserved and browsed here" and links tree f9e1a28.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 2684f8b33a8729e79e465960ec08ac5fc59b1bd250f439aef0758d7336210d55
+    establishes:
+    - source
+  - url: https://api.github.com/repos/sourcebot-dev/sourcebot/git/trees/HEAD?recursive=1
+    shows: 'The full tree at HEAD, not truncated: .github, .vscode, CHANGELOG.md, LICENSE.md, README.md, docker-compose.yml,
+      schemas/v1 to v3 JSON files and tools/deprovisionUsers.py. No packages/, ee/ or Dockerfile.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: b6b72bb3628b34776050fdab5604d01cf449ee33418a8281e558dc8cb9c5fa2c
+    establishes:
+    - source
+  - url: https://api.github.com/repos/sourcebot-dev/sourcebot/git/trees/v5.1.10?recursive=1
+    shows: The tree at tag v5.1.10 holds 2,089 entries, among them Dockerfile, packages/, ee/LICENSE and packages/backend/src/ee/
+      files, against 68 entries at tag v6.0.0.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: e7377b09d07ca6c8d74c4459db0c23accb2fe8b8edb51d1c50f129a1bf5278a8
+  - url: https://www.sourcebot.dev/terms
+    shows: The Sourcebot Software License Agreement between Taqla Inc. and the customer defines Free Software as "the free,
+      feature-limited version of Software" and bars the customer from attempting to "reverse engineer, decompile, disassemble,
+      or otherwise attempt to derive the source code of the Software".
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 23da59f9dfeaae50dd6e8cf274abd3980b7ad6f2eda07809723319f6b4c9628d
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/sourcebot-dev/sourcebot/main/LICENSE.md
+    shows: The MIT License text, headed "Copyright (c) 2026 Taqla, Inc.", in a repository that now holds no application code.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 024ac3598a78bf2fc9fe7e8e14d3fd479f0e68443538319f3cb6a65ce80c7277
+  - url: https://raw.githubusercontent.com/sourcebot-dev/sourcebot/f9e1a2834192dbfb2a1b482aadc5c86342a99e1f/LICENSE.md
+    shows: 'The root license at the last open commit: "All content located within any folder or subfolder named “ee”" falls
+      under ee/LICENSE, and "Content outside of the above mentioned directories or restrictions above is available under the
+      "Functional Source License"", FSL-1.1-ALv2.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 7d8fc60cd04a551f84dd5ab6e18b04d0d0447e05661f98fec7bc7535d0979cf9
+  - url: https://raw.githubusercontent.com/sourcebot-dev/sourcebot/f9e1a2834192dbfb2a1b482aadc5c86342a99e1f/ee/LICENSE
+    shows: The Sourcebot Enterprise license at the same commit limits the software to internal business use by those who "have
+      a valid Sourcebot Enterprise license for the correct number of user seats".
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 81467c1ee66cb93f5bf66aa548707f2e66dce8f8fdcd953428c1af489e92871e
+  - url: https://docs.sourcebot.dev/docs/upgrade/v5-to-v6-guide
+    shows: 'The v5 to v6 guide: "In v5, a deployment without a license ran on the free plan." In v6 the Basic plan "is free
+      but requires an activation code", and "Activation codes are validated by the Sourcebot license server".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 51d071985a6eb1e2b9fa92d631e11e69be97f8b362513e90542031dac20005af
+  - url: https://api.github.com/repos/sourcebot-dev/sourcebot
+    shows: 'Repository metadata: public, "fork": false, "archived": false, owned by the sourcebot-dev organization, license
+      reported as MIT, described as "Sourcebot is a self-hosted tool that helps humans and agents understand your codebase."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 6d7a0c839ce88434b865fcc8e89f409eddc72cb2a937817c17e25c83efbd4375
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 4,076 GitHub stargazers on sourcebot-dev/sourcebot
+  note: GitHub stars are the only signal, because the container image publishes only a lifetime download total and the deprecated
+    @sourcebot/mcp npm package was a client for a running server, not the server. Stars also count attention earned while
+    the source was open.
+  sources:
+  - url: https://api.github.com/repos/sourcebot-dev/sourcebot
+    shows: 'Repository metadata for sourcebot-dev/sourcebot: 4,076 stargazers.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 6d7a0c839ce88434b865fcc8e89f409eddc72cb2a937817c17e25c83efbd4375
+  - url: https://registry.npmjs.org/@sourcebot/mcp
+    shows: 'The npm record for @sourcebot/mcp, last published as 1.0.18 on 2026-02-28: "The @sourcebot/mcp npm package is
+      no longer maintained. Sourcebot now ships a built-in MCP server over Streamable HTTP at /api/mcp."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: f44e4f4e30a14ace4fc46d0cdf3463a99d87696d2ac7dd2c264431dbfd2fe019
+  - url: https://raw.githubusercontent.com/sourcebot-dev/sourcebot/main/docker-compose.yml
+    shows: 'The Compose file runs "image: ghcr.io/sourcebot-dev/sourcebot:latest" beside Postgres and Redis.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 8e5a928b3d53ef7550825c7646719d6074802859c271be6942a9f30d21c77820
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: documented MCP server and MCP Gateway features, read against the category's three questions
+  value: an MCP server over the code a deployment indexes from GitHub, GitLab, Bitbucket, Azure DevOps, Gerrit, Gitea or local
+    Git, plus an MCP Gateway that relays agent calls to some 35 built-in connectors or any OAuth-capable remote MCP server,
+    running each member's OAuth sign-in and storing the credentials encrypted, on a deployment the customer operates
+  relative_to: klavis
+  relation: one_below
+  confidence: medium
+  note: Sourcebot signs each member in to connectors such as Linear, Jira or Slack and keeps those credentials out of the
+    agent's hands, across dozens of services as well as the indexed code. Klavis does the same and also runs the servers for
+    its customers, while Sourcebot runs only where the customer deploys it and indexes code with tokens or GitHub App keys
+    the customer supplies.
+  comparison:
+    last_attested: '2026-12-30'
+    sources:
+    - url: https://www.klavis.ai/docs/quickstart.md
+      shows: 'The Klavis hosted quickstart: the create-server response carries oauthUrls, "Authorization links for services
+        that require OAuth authentication", and the worked code calls webbrowser.open(oauth_url).'
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: 41afeff291ae0087ff9c4a1524a1347fb8a593d1b8404f5fac19544b7a0b280c
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://docs.sourcebot.dev/docs/mcp/gateway
+    shows: 'The MCP Gateway page: "Owners add each connector once for the workspace, and each member connects their own account."
+      When an agent calls a connector tool, "Your credentials stay in Sourcebot, and MCP clients never see them."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 9dcf7f372c4d01c00d7507b02eccf143344d30be90d29ce649008dca30b4fc37
+  - url: https://docs.sourcebot.dev/docs/features/connectors/add-a-connector
+    shows: '"Sourcebot stores these credentials encrypted." A custom connector must "Support OAuth, since each member signs
+      in with their own account", and "Most connectors support dynamic client registration, so Sourcebot registers with them
+      automatically."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: d354d7ed52fec60be44fcd1431168ca59a7699181bcfb8dce536c6e091de3a98
+  - url: https://docs.sourcebot.dev/docs/features/connectors/overview
+    shows: A table of built-in connectors from Asana, Atlassian and Datadog through Linear, Notion, Sentry, Slack and Vercel,
+      and the line "You can also add any other MCP server as a custom connector".
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 48c39c5222e7f3b05895315ca83a8d3098d0e6162ecd185dfcc72f7580e231b8
+  - url: https://docs.sourcebot.dev/docs/features/mcp-server
+    shows: 'The MCP overview: agents "can search, read, and navigate code across every repository Sourcebot indexes", find
+      symbol definitions and references, list branches and commits, and use connectors "through the same Sourcebot connection".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 36c41634b90a0b045c03f7719458008716b559f4c7960c46078672b767099ceb
+  - url: https://docs.sourcebot.dev/docs/connections/github
+    shows: '"In order to index private repositories, you’ll need to authenticate with GitHub", through a GitHub App whose
+      private key the config reads from an environment variable, or a personal access token.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: f4843ba12631cadbd942c13e618ae146349b4110377a9ef48d84c9a16bcbb537
+  - url: https://www.sourcebot.dev/pricing
+    shows: 'Pricing FAQ: "Sourcebot is designed to be self-hosted. It ships as a single Docker container that you deploy on
+      your own infrastructure". The free Basic plan lists up to 5 users with "REST API / MCP".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 096bee0c8c8c440cacf159f097feea04205fd27fa0c73850ac27d8bd5ac4b49f
