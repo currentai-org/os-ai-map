@@ -62,26 +62,26 @@ openness:
     establishes:
     - license
 adoption:
-  level: 2
-  reach: 1K-10K stars
-  signal_type: stars_fallback
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
   confidence: medium
-  note: GitHub stars are the only adoption signal available for Hexabot, since the self-hosted platform
-    publishes no package download or install figures.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: github.stargazers_count
-    measured_level: 2
-    measurement_as_of: '2026-12-27'
-    raw_value: 1169
+  note: Adoption is measured by monthly npm downloads of @hexabot-ai/cli, the command-line tool that creates
+    and runs a Hexabot project and the first step of the README's quick start. Projects that are already
+    running are not counted, so this reads new installs rather than deployments.
+  banded_quantity: 1,285 npm downloads of @hexabot-ai/cli from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://github.com/Hexastack/Hexabot
-    shows: 1.2k stars, 230 forks; self-hosted distribution with no install or user count published
-    accessed: '2026-08-13'
+  - url: https://raw.githubusercontent.com/hexabot-ai/Hexabot/HEAD/README.md
+    shows: Quick Start step 1 is "npm install -g @hexabot-ai/cli", or npx for the same package; step 2 creates
+      and runs a project with it. Docker is listed as optional.
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: dc8466285cc23489ec8b2cfd6759f21928c7f466480cb63045169d7dc68747d4
+    content_sha256: 6851c1ad47d517fa517c5c2320d922d889f8da30336e9669242d3728c9bc1daa
+  - url: https://registry.npmjs.org/@hexabot-ai/cli
+    shows: npm registry record for @hexabot-ai/cli, the package the README installs.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 669323f0d22533874bcc8f144a93d48dbcd59a462a88ad485509cb6e6852a309
 capability:
   score: 4
   basis: feature_matrix

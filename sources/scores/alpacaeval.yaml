@@ -39,26 +39,25 @@ openness:
     - core-gated
 adoption:
   level: 2
-  signal_type: stars_fallback
+  signal_type: usage_volume
   confidence: medium
-  note: AlpacaEval's only public adoption signal is its GitHub star count, since no download or install
-    figure is published for the tool. Star counts alone cap how high a reading can go, because a star is
-    not a use.
-  reach: 1K-10K stars
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: github.stargazers_count
-    measured_level: 2
-    measurement_as_of: '2026-12-27'
-    raw_value: 2033
+  note: Adoption is measured by monthly PyPI downloads of alpaca-eval, the stable install the README names,
+    counted with mirror traffic. The volume sits close to the lower edge of its band. Installs from a source
+    checkout are not counted.
+  reach: 10K-100K
+  banded_quantity: 12,874 PyPI downloads of alpaca-eval from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://api.github.com/repos/tatsu-lab/alpaca_eval
-    shows: stargazers_count = 2,012 for tatsu-lab/alpaca_eval
-    accessed: '2026-08-12'
+  - url: https://raw.githubusercontent.com/tatsu-lab/alpaca_eval/HEAD/README.md
+    shows: '"To install the stable release, run" pip install alpaca-eval, with the GitHub repository offered
+      for the nightly version.'
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 52014fd14ea987fe85dc670da4df14fd8073a419fa2c282873933abd62b71bc3
+    content_sha256: 27576663fb6f13adf5b3adea8d7840f47ffe366fca74177fe6aac92e8b6ff11c
+  - url: https://pypi.org/pypi/alpaca-eval/json
+    shows: PyPI record for alpaca_eval, author "The Alpaca Team".
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 157745d1943f360176d93df791b0587a7fea01048318625dd38091f8f6589d4b
 capability:
   score: 4
   basis: feature_matrix

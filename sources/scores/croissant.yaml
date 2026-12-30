@@ -1,22 +1,38 @@
 product: croissant
 openness:
-  score: 5
-  class: open_source
+  score: 2
+  class: source_available
   components:
     license:
+    - name: CC-BY-ND-4.0
+      detail: 'the specification text: share it unmodified, with attribution; not on the software tier list'
     - name: Apache-2.0
-      detail: OSI; the croissant-rdf subdirectory is MIT
+      detail: the implementation and examples, OSI; the croissant-rdf subdirectory is MIT
     source:
       value: public
     core-gated:
       value: ungated
-  confidence: high
-  note: The specification and library are published under Apache-2.0 by MLCommons and developed in the open,
-    with no enterprise, commercial or proprietary directory in the repository. One contributed subdirectory
-    is MIT, which changes nothing.
-  raw: license:Apache-2.0(OSI; the croissant-rdf subdirectory is MIT);source:public;core-gated:ungated
-  last_verified: '2026-12-29'
+  confidence: medium
+  note: The specification is published in full under CC BY-ND 4.0, so anyone may share it unmodified but
+    nobody may distribute a changed version; MLCommons adds that it may be adapted for internal use and
+    extended by reference. The mlcroissant library and the examples are Apache-2.0, and one contributed
+    subdirectory is MIT. A format is the text that defines it, so the stricter license governs.
+  raw: 'license:CC-BY-ND-4.0(the specification text: share it unmodified, with attribution; not on the software
+    tier list)+Apache-2.0(the implementation and examples, OSI; the croissant-rdf subdirectory is MIT);source:public;core-gated:ungated'
+  last_verified: '2026-12-30'
   sources:
+  - url: https://raw.githubusercontent.com/mlcommons/croissant/HEAD/README.md
+    shows: 'Licensing section: "Croissant implementation and examples are licensed under Apache 2", and
+      the specification "is licensed under CC BY-ND 4.0". It adds that users "are free to remix and adapt
+      the Croissant specification for their internal use" and may distribute additions if the specification
+      "is referenced through a link" and "itself isn''t changed".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 932edb71fa76c3829868eff523ea651444159c6fe95c486c4931ed7d1db60e10
+    establishes:
+    - license
+    - source
+    - core-gated
   - url: https://cdn.jsdelivr.net/gh/mlcommons/croissant@main/LICENSE.md
     shows: Apache License, Version 2.0, full text
     accessed: '2026-12-29'
@@ -32,20 +48,11 @@ openness:
     establishes:
     - license
   - url: https://ungh.cc/repos/mlcommons/croissant/files/main
-    shows: Full file listing of mlcommons/croissant main, 782 paths; no ee/, enterprise/, commercial/ or proprietary/
-      directory
+    shows: Full file listing of mlcommons/croissant main, 782 paths; no ee/, enterprise/, commercial/ or
+      proprietary/ directory
     accessed: '2026-12-29'
     http_status: 200
     content_sha256: 1c397c309828ce4d4cab9a4262d5449a5af2dd1d3f2ecc47a29c196d55c69764
-    establishes:
-    - source
-    - core-gated
-  - url: https://cdn.jsdelivr.net/gh/mlcommons/croissant@main/README.md
-    shows: '"Croissant is currently under development by the community. You can try the Croissant implementation,
-      mlcroissant"'
-    accessed: '2026-12-29'
-    http_status: 200
-    content_sha256: 932edb71fa76c3829868eff523ea651444159c6fe95c486c4931ed7d1db60e10
     establishes:
     - source
     - core-gated

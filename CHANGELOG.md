@@ -33,6 +33,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Score corrections after a sample of re-checks: Croissant's openness from 5 to 2 and Jojajovai's from 2 to 5,
+  OpenPAI's capability from 4 to 5, and the adoption of Chai, scGPT and Hexabot from 2 to 1, which now count
+  package downloads instead of GitHub stars. The weekly re-dating skips a star-based score whose note denies
+  a package that exists (PRNUM).
 - The scoring rubrics that categories share moved from `sources/rubrics/` to
   `methods/gap_map_v1/rubrics/`, with the same content
   ([#1406](https://github.com/currentai-org/os-ai-map/pull/1406)).
