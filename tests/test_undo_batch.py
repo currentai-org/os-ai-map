@@ -31,12 +31,13 @@ def repo(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     commit(tmp_path, "start", {str(UNDOS): (ROOT / UNDOS).read_text(),
                                "sources/scores/old.yaml": SCORE.format("2026-12-01"),
+                               "sources/allowlists/hand.txt": "old\n",
                                "sources/registry/serving.yaml": "- alpha\n"})
     commit(tmp_path, "add\n\nAutomatic-batch: product/2027-01-20\n", {
         "data/products/a/alpha.yaml": RECORD.format("alpha"), "data/products/b/beta.yaml": RECORD.format("beta"),
         "sources/scores/alpha.yaml": "product: alpha\n", "sources/registry/serving.yaml": "[]\n"})
     commit(tmp_path, "date\n\nAutomatic-batch: recheck/2027-01-20\n",
-           {"sources/scores/old.yaml": SCORE.format("2027-01-20")})
+           {"sources/scores/old.yaml": SCORE.format("2027-01-20"), "sources/allowlists/hand.txt": ""})
     return tmp_path
 
 
@@ -61,8 +62,9 @@ def test_undoing_a_whole_batch_reaches_every_product_and_names_what_it_leaves(re
     assert read(repo, "sources/registry/serving.yaml") == "[]\n"
 
 
-def test_undoing_a_recheck_restores_the_earlier_date(repo):
+def test_undoing_a_recheck_restores_the_earlier_date_and_the_allowlist_it_left(repo):
     undo(repo, "recheck/2027-01-20", [], "a cached page", TODAY)
+    assert read(repo, "sources/allowlists/hand.txt") == "old\n"
     assert read(repo, "sources/scores/old.yaml") == SCORE.format("2026-12-01")
 
 

@@ -14,8 +14,9 @@ It changes files in the checkout and commits nothing. What it does to each file 
   score file and organization stay, and `sources/automatic_undos.yaml` gains an entry.
 * **A file the batch changed** goes back to what it was. An edit made since then is kept. If the two
   overlap, nothing at all is written and the file is named, because a person has to choose.
-* **Any other file** is left alone and named: other added files, and the candidate rows in
-  `sources/registry/`, since a product taken off the map is not a candidate again.
+* **Any other file** is left alone and named: other added files, the measurement history in
+  `sources/snapshots/`, and the candidate rows in `sources/registry/`, since a product taken off the
+  map is not a candidate again.
 
 `--item` limits this to files named after that product. Exit status: 0 done, 1 refused.
 """
@@ -36,8 +37,8 @@ UNDOS = Path("sources/automatic_undos.yaml")
 TRAILER = re.compile(r"^Automatic-batch: (\S+)\s*$", re.MULTILINE)
 PRODUCTS = "data/products/"
 #: Where a batch's change to an existing file is undone. A change anywhere else is only named.
-RESTORED = (PRODUCTS, "data/organizations/", "sources/scores/", "sources/verification_queue.yaml",
-            "sources/org_handles.yaml")
+RESTORED = (PRODUCTS, "data/organizations/", "sources/scores/", "sources/allowlists/",
+            "sources/verification_queue.yaml", "sources/org_handles.yaml")
 
 
 class Refused(RuntimeError):
