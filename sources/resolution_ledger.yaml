@@ -4010,9 +4010,10 @@ resolutions:
   boundary: generic-browser-automation
   decided_in: '#1369'
   decided_on: '2026-12-30'
-  note: 'Proposed for agent_tools_connectors. A general web browser written in x86-64 assembly, with a desktop
-    interface, DevTools and scraping options, and an MCP server as one of several interfaces (README). #413 excludes
-    generic browsers unless packaged specifically as an agent tool, as #1364 ruled for context-dot-dev/blood-browser.'
+  note: 'Proposed for agent_tools_connectors. The README calls it a "web & AI-agent browser" and ships a 10-tool MCP
+    server, but the product is a general web browser written in x86-64 assembly, with a desktop interface, DevTools
+    and scraping options, and the MCP server is one of several ways to drive it. #413 excludes generic browsers unless
+    packaged specifically as an agent tool, as #1364 ruled for context-dot-dev/blood-browser.'
 - repo: tilework-tech/nori-cli
   verdict: excluded_boundary
   boundary: coding-agent-developer-tooling
@@ -4075,3 +4076,29 @@ resolutions:
   note: 'Proposed for embeddings_retrieval. Qwen/Qwen3-Embedding-8B with new relational heads, which returns a matrix
     of relationships across a set of texts (model card). That is neither a vector nor a relevance score for
     retrieval, and whether the added heads make it more than a derivative checkpoint is unsettled. A person decides.'
+- artifact:
+    kind: huggingface_model
+    id: fdtn-ai/antares-350m
+  verdict: unresolved
+  decided_in: '#1369'
+  decided_on: '2026-12-30'
+  note: 'Proposed for finetuned_chat. A model built on IBM Granite 4.0 and "specifically trained for terminal-based
+    vulnerability localization", whose card says it is weak at general chat and names Cisco as developer (model card).
+    Whether a single-task fine-tune of another vendor''s base belongs in finetuned_chat is the question #1177 left
+    open for bilgem-ai/bilge-gemma3-27b-translate. A person decides.'
+- repo: facebookresearch/stem-fission
+  verdict: unresolved
+  decided_in: '#1369'
+  decided_on: '2026-12-30'
+  note: 'Proposed for speech_audio. Code for a model that splits an existing song into its stems (README).
+    speech_audio covers speech and sends only music generation to media_generation, which asks for synthesized output
+    and rules restoration out, so neither boundary clearly holds source separation. A person decides. Its weights are
+    facebook/stem-fission.'
+- artifact:
+    kind: huggingface_model
+    id: facebook/stem-fission
+  verdict: unresolved
+  decided_in: '#1369'
+  decided_on: '2026-12-30'
+  note: 'The weights of facebookresearch/stem-fission, proposed separately for speech_audio. Held with the code: no
+    category clearly holds music source separation. If a person admits it, the two are one product.'
