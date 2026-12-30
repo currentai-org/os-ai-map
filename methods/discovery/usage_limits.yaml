@@ -1,7 +1,8 @@
 # Which discovered artifacts are public before anyone has reviewed them.
 #
 # An artifact that belongs to no product is listed if a person approved it as a candidate for the
-# map, or if it passes every limit for its type here. One that a person rejected is never listed.
+# map, or if it passes every limit for its type here. A repo must also pass topic_check.yaml. One that
+# a person rejected is never listed.
 # A listed artifact has no scores and is not counted as a product.
 #
 # The daily screening on Artio is being built to take its limits from this file, so that changing one
@@ -36,8 +37,8 @@ limits:
   artifact_sources: [pypi]
   minimums:
     pypi_downloads_30d: 10000
-  # The package links to a repo that is on the map, was approved by a person, or passes the repo
-  # limits above.
+  # The package links to a repo that is on the map, was approved by a person, or passes both
+  # the repo limits above and topic_check.yaml.
   # This is only for packages that nobody has reviewed. A closed product's package
   # needs no repo when a person adds or approves it.
   requires_listed_repo: true

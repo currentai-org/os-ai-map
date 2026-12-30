@@ -4,14 +4,15 @@
 # A repo is about AI if it would fit one of the map's categories. That is the test a reader applies.
 # This file is the cheap version of it: a repo passes if any one of the lists below matches.
 # One that matches none is held as "not reviewed". It isn't rejected: it can still be looked up by
-# its link, and a recorded decision can list it. A repo that a person approved needs no check.
+# its link, and it is listed if a person approves it. A repo that a person approved needs no check.
 #
 # The check reads only what the GoodAI List stores about a repo. It calls no language model.
 version: 1
 artifact_type: repo
 catalog: goodailist
 passes_if_any:
-  # A whole category, or "category / subcategory", as the catalog spells them.
+  # A whole category, or "category / subcategory", as the catalog spells them. The catalog gives a repo
+  # one category and can give it several subcategories, separated by commas. Any one can match.
   catalog_categories:
   - Models
   - Model Development / Architecture
@@ -27,7 +28,8 @@ passes_if_any:
   - Infrastructure / Model optimization
   - AI Engineering / Build agent workflow (SDK)
   - Applications / Object detection
-  # The catalog's own keywords, matched whole. Left out because the catalog also gives them to
+  # The catalog's own keywords, matched whole. A repo can have several, separated by commas, and any one
+  # can match. Left out because the catalog also gives them to
   # general software: Agent-ready APIs, Agent sandbox, Evals, Inference optimization, MCP,
   # Memory management, Retrieval, Tool use.
   catalog_keywords:
@@ -68,7 +70,7 @@ passes_if_any:
   - Voice bots
   - Voice cloning
   # Matched in the repo's name (without its owner) and description as whole words, in any case. A word
-  # ends at anything that isn't a letter from a to z.
+  # starts and ends at the edge of the text or at anything that isn't a letter from a to z.
   words: [vlm, vlms, mllm, gemma, llama, ollama, exllama, qwen, mistral, chatglm, langchain, nlp, nlu, tts,
     asr, cnn, gnn, gan, gans, vae, bert, yolo, clip, transformer, transformers, embeddings, tensor, tensors,
     onnx, cuda, llmops, mlops, sora, whisper, multimodal, rl, dreambooth, lora, mamba]
