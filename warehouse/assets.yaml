@@ -356,6 +356,7 @@ assets:
     - build/adoption_measurements.py
   platform_model_consumers:
   - currentai.int_gap_map_observations.observation_readings
+  - currentai.int_gap_map_observations.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -448,6 +449,10 @@ assets:
   population: gap_map
   release_path: true
   role: governed-output
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -514,6 +519,10 @@ assets:
   read_by:
     models:
     - warehouse/models/identity/membership_edges.sql
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -571,6 +580,8 @@ assets:
   - currentai.gap_map_analysis.product_scores_enriched
   - currentai.stg_os_ai_map.categories
   - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -619,6 +630,10 @@ assets:
   read_by:
     models:
     - warehouse/models/scores/openness_facts.sql
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -643,6 +658,10 @@ assets:
   read_by:
     models:
     - warehouse/models/scores/openness_facts.sql
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -669,6 +688,10 @@ assets:
     - warehouse/models/evidence/product_evidence.sql
     - warehouse/models/scores/openness_computed.sql
     - warehouse/models/scores/openness_facts.sql
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -768,6 +791,8 @@ assets:
     - warehouse/models/identity/org_edges.sql
   platform_model_consumers:
   - currentai.int_gap_map.link_candidates
+  - currentai.int_gap_map.run_record
+  - currentai.int_gap_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -796,6 +821,8 @@ assets:
   - currentai.gap_map_analysis.product_scores_enriched
   - currentai.stg_os_ai_map.loads
   - currentai.stg_os_ai_map.organizations
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -863,8 +890,11 @@ assets:
     - notebooks/long-tail-explorer.py
   platform_model_consumers:
   - currentai.gap_map_analysis.product_scores_enriched
+  - currentai.int_gap_map_discovery.candidates
   - currentai.stg_os_ai_map.loads
   - currentai.stg_os_ai_map.product_artifacts
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -896,6 +926,8 @@ assets:
   platform_model_consumers:
   - currentai.stg_os_ai_map.loads
   - currentai.stg_os_ai_map.product_categories
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -921,6 +953,8 @@ assets:
   platform_model_consumers:
   - currentai.stg_os_ai_map.loads
   - currentai.stg_os_ai_map.product_lineage
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -945,6 +979,11 @@ assets:
   read_by:
     models:
     - warehouse/models/evidence/product_evidence.sql
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.checks
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -969,6 +1008,8 @@ assets:
   platform_model_consumers:
   - currentai.stg_os_ai_map.loads
   - currentai.stg_os_ai_map.product_organizations
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -996,6 +1037,10 @@ assets:
     models:
     - warehouse/models/evidence/product_evidence.sql
     - warehouse/models/int_source_checks/openness_source_checks.py
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1042,6 +1087,10 @@ assets:
     - warehouse/models/int_source_checks/openness_source_checks.py
   platform_model_consumers:
   - currentai.gap_map_analysis.product_scores_enriched
+  - currentai.int_gap_map_signals.repo_comparison
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1073,6 +1122,8 @@ assets:
   - currentai.gap_map_analysis.product_scores_enriched
   - currentai.stg_os_ai_map.loads
   - currentai.stg_os_ai_map.products
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1095,7 +1146,22 @@ assets:
   release_path: false
   role: governed-data
   platform_model_consumers:
+  - currentai.int_gap_map.gate_check
+  - currentai.int_gap_map.run_record
+  - currentai.int_gap_map.source_counts
+  - currentai.int_gap_map_discovery.source_freshness
+  - currentai.int_gap_map_observations.gate_check
+  - currentai.int_gap_map_observations.source_counts
+  - currentai.int_gap_map_signals.checks
+  - currentai.int_gap_map_signals.gate_check_core
+  - currentai.int_gap_map_signals.repo_score_files
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
+  - currentai.stg_os_ai_map.gate_check
   - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1122,6 +1188,9 @@ assets:
     - warehouse/models/identity/digest.sql
     - warehouse/models/identity/equivalence_edges.sql
     - warehouse/models/int_candidates/new_candidates.py
+  platform_model_consumers:
+  - currentai.int_gap_map_discovery.candidates
+  - currentai.int_gap_map_discovery.source_freshness
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1152,6 +1221,8 @@ assets:
     - warehouse/models/int_candidates/new_candidates.py
   platform_model_consumers:
   - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   - currentai.stg_os_ai_map.tail_products
   consumer_checks:
     repository: checked

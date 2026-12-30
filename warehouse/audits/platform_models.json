@@ -1,8 +1,8 @@
 {
- "audited_at": "2026-12-29",
+ "audited_at": "2026-12-30",
  "org": "currentai",
  "org_id": "ad7f4c1c-dd2f-430e-a831-e7f1f16e6d9e",
- "model_count": 120,
+ "model_count": 177,
  "models": [
   {
    "table": "currentai.ai_demand_curve.cost_of_intelligence_timeseries",
@@ -821,6 +821,25 @@
    "has_repository_source": false
   },
   {
+   "table": "currentai.int_gap_map.gate_check",
+   "dataset": "int_gap_map",
+   "name": "gate_check",
+   "model_id": "ed734e12-1fbe-4659-93e7-0d2237afc1d0",
+   "revision_hash": "88659b09b894584a4702c40bb767ee2bf9cb1ecea28873ffda9b5e7b5f2c6549",
+   "source_sha256": "da9133d58b763368ac075b319f974ef4d4cabfce9dded20eb034fb193090da75",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map.source_counts",
+    "currentai.registry.publish_loads",
+    "currentai.stg_os_ai_map.gate_check",
+    "currentai.stg_os_ai_map.run_record"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.publish_loads"
+   ],
+   "has_repository_source": false
+  },
+  {
    "table": "currentai.int_gap_map.link_candidates",
    "dataset": "int_gap_map",
    "name": "link_candidates",
@@ -898,10 +917,12 @@
    "dataset": "int_gap_map",
    "name": "link_rules",
    "model_id": "a4607f20-6e63-4355-9aaa-1f5789503aac",
-   "revision_hash": "0489c94330f9b009decd095f415637f64c1c762ed5ac02576de3a60961d78a97",
-   "source_sha256": "514e081b042691070468701178b96d59f27549bb19549fa9226f60e93e8c9f14",
+   "revision_hash": "a51d02ab698c822e2ccf96929133c6c9ca849777436dc400b8f32387e35d7cd6",
+   "source_sha256": "283f5ebc9d888bc95ad69d7f2d2e63f1dc1703433a7da946c06634ee424e70dd",
    "language": "sql",
-   "internal_reads": [],
+   "internal_reads": [
+    "currentai.int_gap_map.run_gate"
+   ],
    "in_scope_reads": [],
    "has_repository_source": false
   },
@@ -923,6 +944,293 @@
    "has_repository_source": false
   },
   {
+   "table": "currentai.int_gap_map.log_ledger",
+   "dataset": "int_gap_map",
+   "name": "log_ledger",
+   "model_id": "f9790b49-c231-498d-b0d5-ede58d22080b",
+   "revision_hash": "f3904a8e6e8a3c2e5d9580bc3567c0cc2fd14705f3bd9c7f17b569f9e0629752",
+   "source_sha256": "d610def7ffafbe8e6fddf524704a43bbef837435c2ad34cc34eb3c7e5f087734",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map.artifact_link_log",
+    "currentai.int_gap_map.artifact_source_ids",
+    "currentai.int_gap_map.link_log"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map.run_gate",
+   "dataset": "int_gap_map",
+   "name": "run_gate",
+   "model_id": "e2b6d4e6-7b02-4b59-9992-9eea979e9003",
+   "revision_hash": "4fecd0f147f7e5b2e4e75757fcc4501204678d3275b627d4d0c316019b01a994",
+   "source_sha256": "2402edc26f707802c1d034b75eb6013a27c1ae7a32b1637c59f80a554bbe8e2b",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map.gate_check"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map.run_record",
+   "dataset": "int_gap_map",
+   "name": "run_record",
+   "model_id": "f95a590e-f96e-4904-86eb-8ed3cccb0ddb",
+   "revision_hash": "c5c8a650158dd7e70dd4424876fb3a991fb17f854033f4694dc5847e875ec9ee",
+   "source_sha256": "2734664952c17d30ac0129f9bcae2febeae3db8a17cfb904e9bb8635adb79e9a",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map.artifact_candidates",
+    "currentai.int_gap_map.artifact_exceptions",
+    "currentai.int_gap_map.artifact_link_log",
+    "currentai.int_gap_map.artifact_register",
+    "currentai.int_gap_map.artifact_source_ids",
+    "currentai.int_gap_map.entities",
+    "currentai.int_gap_map.gate_check",
+    "currentai.int_gap_map.link_candidates",
+    "currentai.int_gap_map.link_log",
+    "currentai.int_gap_map.link_lookup",
+    "currentai.int_gap_map.link_patterns",
+    "currentai.int_gap_map.link_rules",
+    "currentai.int_gap_map.links",
+    "currentai.int_gap_map.log_ledger",
+    "currentai.int_gap_map.run_gate",
+    "currentai.registry.org_handles",
+    "currentai.registry.publish_loads"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.org_handles",
+    "currentai.registry.publish_loads"
+   ],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map.source_counts",
+   "dataset": "int_gap_map",
+   "name": "source_counts",
+   "model_id": "9a144b89-244b-40a4-a363-57129186bfda",
+   "revision_hash": "7178090198c065f1c876cd11723a3c567677fdfee5ea0ae85f8db38f454bf94d",
+   "source_sha256": "75d3f7c93184a48c209e0b7377d79406d00f506cf73f0158c352d40681f49c6e",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.osaimap_history.github_artifact_state",
+    "currentai.osaimap_history.huggingface_artifact_state",
+    "currentai.registry.org_handles",
+    "currentai.registry.publish_loads"
+   ],
+   "in_scope_reads": [
+    "currentai.osaimap_history.github_artifact_state",
+    "currentai.osaimap_history.huggingface_artifact_state",
+    "currentai.registry.org_handles",
+    "currentai.registry.publish_loads"
+   ],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_discovery.blank_category_listed",
+   "dataset": "int_gap_map_discovery",
+   "name": "blank_category_listed",
+   "model_id": "6d963350-ed43-4dea-b1f8-97f39d000573",
+   "revision_hash": "80d2723aa36ff8cf97d22ddca40cd008a43ffc90bb0ec2dc8bb73c8edb61df87",
+   "source_sha256": "ae1101e7ff0c402b61bea4e768f2fa44a48848d7b8f900a75f232cf8c0977e46",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_discovery.candidates",
+    "currentai.int_gap_map_discovery.readings",
+    "currentai.int_gap_map_discovery.screened_artifacts"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_discovery.candidates",
+   "dataset": "int_gap_map_discovery",
+   "name": "candidates",
+   "model_id": "dc8dfc5e-598d-438e-a747-a975494fc621",
+   "revision_hash": "9809ffa75309e416e8839ca47e99319fb7e9be1d0cd826a8716f3bb9846bfce9",
+   "source_sha256": "213bb4e60308062e6ccd93d7bee8580b53c89d126bb484b16fc6678d2003deaf",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.entities.packages",
+    "currentai.int_gap_map.artifact_candidates",
+    "currentai.int_gap_map.links",
+    "currentai.registry.product_artifacts",
+    "currentai.registry.resolution_ledger",
+    "currentai.signal_goodailist.repo_catalog",
+    "currentai.signal_hfhub.model_universe",
+    "currentai.signal_huggingface.artifact_state"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.product_artifacts",
+    "currentai.registry.resolution_ledger",
+    "currentai.signal_goodailist.repo_catalog",
+    "currentai.signal_hfhub.model_universe",
+    "currentai.signal_huggingface.artifact_state"
+   ],
+   "has_repository_source": false,
+   "withheld_reads": 2
+  },
+  {
+   "table": "currentai.int_gap_map_discovery.converted_copy_checks",
+   "dataset": "int_gap_map_discovery",
+   "name": "converted_copy_checks",
+   "model_id": "cbfb9559-19a1-444d-a7f3-bb10abe45e68",
+   "revision_hash": "6f0cf0edf885ac9b8f91ef51b5f1636859cf42c42145b98d220f88d6cd5242d9",
+   "source_sha256": "1643455b5de7e44d7853d27e1ce96599e06f0e9d760d4a14f9045d99445ce7da",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_discovery.candidates",
+    "currentai.int_gap_map_discovery.usage_limits"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_discovery.limits_file",
+   "dataset": "int_gap_map_discovery",
+   "name": "limits_file",
+   "model_id": "e54325aa-45b6-4a4f-8eb4-49f51366144d",
+   "revision_hash": "f2cfabb004793aaf2238c57a7a05ceaf7078079e41f010944714ba0204a64e41",
+   "source_sha256": "0e5a82a00358e57051b214b0d01ab109df92c57b434ce5ce287a5a19cbacb19d",
+   "language": "python",
+   "internal_reads": [],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_discovery.listing_history",
+   "dataset": "int_gap_map_discovery",
+   "name": "listing_history",
+   "model_id": "7fe82f23-599c-4f5f-ad0f-ade49cd0eee9",
+   "revision_hash": "329a1c11351fca2fce2bb0610400c25bce8bb536b27d8e5df5a5c21aa18d0765",
+   "source_sha256": "617cb1e3f06c13088b61b7ca0129a4f0b3dc04b92187a19489936c914096aa6f",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_discovery.listing_log",
+    "currentai.int_gap_map_discovery.screened_artifacts"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_discovery.listing_log",
+   "dataset": "int_gap_map_discovery",
+   "name": "listing_log",
+   "model_id": "5a6d5692-9e37-41a5-882e-af78fbd0afd0",
+   "revision_hash": "bea4a287afbedc97b0a8e39d5f8a70697e9d9cfc3d8955ede61c19f6ed82d139",
+   "source_sha256": "7bf1e8c8598f4c8291632f36c1e591af600c4f05303fcf53274656d8f862d2a5",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_discovery.screened_artifacts"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_discovery.new_listing_sample",
+   "dataset": "int_gap_map_discovery",
+   "name": "new_listing_sample",
+   "model_id": "f6826bf3-6725-499e-8f2b-74d5b5320121",
+   "revision_hash": "9f6c6cc0c2708ab446aa652c1e1ecae78407cd63859bd74deb2702ccb3c7b051",
+   "source_sha256": "bc41c5286a002420acf4e7d7a3064a8d31b0bd86802f2f3c2ee6043de2caf326",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_discovery.screened_artifacts"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_discovery.readings",
+   "dataset": "int_gap_map_discovery",
+   "name": "readings",
+   "model_id": "58a1f8c9-226c-4c40-9835-020cb9ee49ea",
+   "revision_hash": "baa08ea575e5d430204a3021bf13e80d4e9dfdb357360be075637570bb70f88a",
+   "source_sha256": "0b375d1a3eac3f7042edc3236239b2772acd5a0bf70517d5ad061b430d8cc882",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.entities.packages",
+    "currentai.int_gap_map.artifact_candidates",
+    "currentai.int_gap_map_discovery.candidates",
+    "currentai.int_gap_map_observations.observations_accepted",
+    "currentai.signal_goodailist.repo_catalog",
+    "currentai.signal_hfhub.model_universe",
+    "currentai.signal_huggingface.artifact_state"
+   ],
+   "in_scope_reads": [
+    "currentai.signal_goodailist.repo_catalog",
+    "currentai.signal_hfhub.model_universe",
+    "currentai.signal_huggingface.artifact_state"
+   ],
+   "has_repository_source": false,
+   "withheld_reads": 1
+  },
+  {
+   "table": "currentai.int_gap_map_discovery.screened_artifacts",
+   "dataset": "int_gap_map_discovery",
+   "name": "screened_artifacts",
+   "model_id": "34fadf25-21e3-47ed-9384-6b5cbc25190f",
+   "revision_hash": "2a5ca9c6ef58620bd5294ed44cde87319abb291e7c5f8f96073b74f9d8e5cc1b",
+   "source_sha256": "fb2be26e36da67e3dddde0cc352699aef951e1f27151820b6b86e661e0f8744a",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map.link_lookup",
+    "currentai.int_gap_map_discovery.candidates",
+    "currentai.int_gap_map_discovery.converted_copy_checks",
+    "currentai.int_gap_map_discovery.readings",
+    "currentai.int_gap_map_discovery.usage_limits"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_discovery.source_freshness",
+   "dataset": "int_gap_map_discovery",
+   "name": "source_freshness",
+   "model_id": "5e16bae9-ef06-4326-9a87-8bed67627e48",
+   "revision_hash": "01ea836a27d699fb2afbf65faa791c6b7dbfb240eb04a7f6786026ff2d616c16",
+   "source_sha256": "b2df410c6bccd4e2b16b85c63f6a482ef2191d482cccc8b047a33e8bafe3779c",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.entities.packages",
+    "currentai.int_gap_map.artifact_candidates",
+    "currentai.int_gap_map_discovery.limits_file",
+    "currentai.int_gap_map_discovery.usage_limits",
+    "currentai.int_gap_map_observations.observations_accepted",
+    "currentai.registry.publish_loads",
+    "currentai.registry.resolution_ledger",
+    "currentai.signal_goodailist.repo_catalog",
+    "currentai.signal_hfhub.model_universe",
+    "currentai.signal_huggingface.artifact_state"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.publish_loads",
+    "currentai.registry.resolution_ledger",
+    "currentai.signal_goodailist.repo_catalog",
+    "currentai.signal_hfhub.model_universe",
+    "currentai.signal_huggingface.artifact_state"
+   ],
+   "has_repository_source": false,
+   "withheld_reads": 2
+  },
+  {
+   "table": "currentai.int_gap_map_discovery.usage_limits",
+   "dataset": "int_gap_map_discovery",
+   "name": "usage_limits",
+   "model_id": "de8fa1b7-524e-483e-9946-33ea62331c91",
+   "revision_hash": "f058bd63b27a1a4ef7911f2ba96db2b15905539ac47d43e8d053e1715f8301d9",
+   "source_sha256": "2ae3f7fcb0a9c0d20aba92094397ef64faa4d8be2ac297e59a3709da15663259",
+   "language": "python",
+   "internal_reads": [
+    "currentai.int_gap_map_discovery.limits_file",
+    "currentai.stg_os_ai_map.artifact_type_sources"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
    "table": "currentai.int_gap_map_evidence.score_evidence",
    "dataset": "int_gap_map_evidence",
    "name": "score_evidence",
@@ -934,6 +1242,41 @@
    "in_scope_reads": [],
    "has_repository_source": false,
    "withheld_reads": 5
+  },
+  {
+   "table": "currentai.int_gap_map_observations.gate_check",
+   "dataset": "int_gap_map_observations",
+   "name": "gate_check",
+   "model_id": "38c59154-a4e5-461f-9ef8-612fa775b52b",
+   "revision_hash": "271dcb8c23ca56bc8c2e02797aaf05fb668ac8329d2716d5d7d86f1b608a3b6d",
+   "source_sha256": "41971942f3839002070f885d4a31345d4f8a6adc08ea729dabe5aa5bae48ec87",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map.gate_check",
+    "currentai.int_gap_map.run_record",
+    "currentai.int_gap_map_observations.source_counts",
+    "currentai.registry.publish_loads",
+    "currentai.stg_os_ai_map.gate_check",
+    "currentai.stg_os_ai_map.run_record"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.publish_loads"
+   ],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_observations.log_ledger",
+   "dataset": "int_gap_map_observations",
+   "name": "log_ledger",
+   "model_id": "bb9e9830-d013-4bef-afa7-b7f318ed8f5f",
+   "revision_hash": "676bbf09a5f02716386bbad99c77cd230b5b4aa231187b83fc1410f7e28b5135",
+   "source_sha256": "554c7fc71779556b11e32b30fccbdf41454444a47969fd88c4b625e46507bef8",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_observations.observation_log"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
   },
   {
    "table": "currentai.int_gap_map_observations.observation_candidates",
@@ -972,11 +1315,12 @@
    "dataset": "int_gap_map_observations",
    "name": "observation_readings",
    "model_id": "9d63d2dc-56cb-4947-bb6d-13c7edb8455a",
-   "revision_hash": "ae89bfc5240c4903e0825552bd5c70544c1d2782823e5de69b05f11fa9d03328",
-   "source_sha256": "76dbf8d6b691f8d160f021130542f2660258ee8c525c0cf03bb692968fbfb6b6",
+   "revision_hash": "19de4ee03338a1dc5d9a69423ef65956bf442a883f444f21e50da0d66eabfcd7",
+   "source_sha256": "da0c52f46d2ee549eaa437486f8f389ace2125021e6536553fd69ebf43c4b3a4",
    "language": "sql",
    "internal_reads": [
     "currentai.int_gap_map_evidence.score_evidence",
+    "currentai.int_gap_map_observations.run_gate",
     "currentai.int_gap_map_observations.submission_intake",
     "currentai.observations.product_adoption_current",
     "currentai.osaimap_history.github_artifact_state",
@@ -1048,6 +1392,82 @@
    "has_repository_source": false
   },
   {
+   "table": "currentai.int_gap_map_observations.run_gate",
+   "dataset": "int_gap_map_observations",
+   "name": "run_gate",
+   "model_id": "1d5522af-f822-4b73-af7b-67e5b28c9340",
+   "revision_hash": "60190dc86e13ec3333a34089f55085e6f9a10acf9e674eff3aeb836506eccb1b",
+   "source_sha256": "247d1c60cc338c873c0c569fd6d22549611e29ac30cbca2a21435d078f65d950",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_observations.gate_check"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_observations.run_record",
+   "dataset": "int_gap_map_observations",
+   "name": "run_record",
+   "model_id": "4185d06b-be9f-4fdc-b225-8b09f2733dbc",
+   "revision_hash": "a06f43cc80ec86e08f488d0a8cde961774290d8d1d26ef05b9f55e1727f40a2a",
+   "source_sha256": "5f06ea0ed612a5025ed978809402ed2b0223f5a58190d3b2970b960cfc6963c1",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_observations.gate_check",
+    "currentai.int_gap_map_observations.log_ledger",
+    "currentai.int_gap_map_observations.observation_candidates",
+    "currentai.int_gap_map_observations.observation_log",
+    "currentai.int_gap_map_observations.observation_readings",
+    "currentai.int_gap_map_observations.observations",
+    "currentai.int_gap_map_observations.observations_accepted",
+    "currentai.int_gap_map_observations.observations_excluded",
+    "currentai.int_gap_map_observations.run_gate",
+    "currentai.int_gap_map_observations.submission_intake",
+    "currentai.int_gap_map_observations.submitters_private"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_observations.source_counts",
+   "dataset": "int_gap_map_observations",
+   "name": "source_counts",
+   "model_id": "32dd1fce-8d10-4686-9e5f-f7a6d3a5b482",
+   "revision_hash": "5c7481a94a46379f48b7126e5bdff483899fa21c4aebca8ceaca60b1cd7ed180",
+   "source_sha256": "ed5b702583c08244505eb20af52bc100452f76734760881486f6cbd7ca15d4a6",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_evidence.score_evidence",
+    "currentai.observations.product_adoption_current",
+    "currentai.osaimap_history.github_artifact_state",
+    "currentai.osaimap_history.huggingface_artifact_state",
+    "currentai.registry.publish_loads",
+    "currentai.signal_github.artifact_state",
+    "currentai.signal_goodailist.repo_catalog",
+    "currentai.signal_hfhub.model_universe",
+    "currentai.signal_huggingface.artifact_state",
+    "currentai.signal_packages.downloads",
+    "currentai.signal_packages.package_metadata",
+    "currentai.signal_semanticscholar.paper_citations"
+   ],
+   "in_scope_reads": [
+    "currentai.observations.product_adoption_current",
+    "currentai.osaimap_history.github_artifact_state",
+    "currentai.osaimap_history.huggingface_artifact_state",
+    "currentai.registry.publish_loads",
+    "currentai.signal_github.artifact_state",
+    "currentai.signal_goodailist.repo_catalog",
+    "currentai.signal_hfhub.model_universe",
+    "currentai.signal_huggingface.artifact_state",
+    "currentai.signal_packages.downloads",
+    "currentai.signal_packages.package_metadata",
+    "currentai.signal_semanticscholar.paper_citations"
+   ],
+   "has_repository_source": false,
+   "withheld_reads": 4
+  },
+  {
    "table": "currentai.int_gap_map_observations.submission_intake",
    "dataset": "int_gap_map_observations",
    "name": "submission_intake",
@@ -1070,6 +1490,562 @@
    "internal_reads": [
     "currentai.int_gap_map_observations.submission_intake"
    ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_score_history.checks",
+   "dataset": "int_gap_map_score_history",
+   "name": "checks",
+   "model_id": "e43213c2-2cbd-44cc-b461-ca85b8318743",
+   "revision_hash": "e9f4bb9e640238c9d97c7508dccdb129f671fb68c658fd23260efbbe3e13c137",
+   "source_sha256": "c92ddddef013e21bee0522d3cce4028039d75cd7be03f8133d4a564bc4eff68f",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_score_history.release_axes",
+    "currentai.int_gap_map_score_history.release_scores",
+    "currentai.int_gap_map_signals.signals"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_score_history.comparison_summary",
+   "dataset": "int_gap_map_score_history",
+   "name": "comparison_summary",
+   "model_id": "f29dedaf-c35f-4333-a20f-00d94263bd14",
+   "revision_hash": "7894c96edfd38a06fefd049b899f1eef2f1570960918b5d8bbb6a538b653c340",
+   "source_sha256": "9f849fa23e25d01d5ee192f694708716fbd1564f2de46cf034d19928718f68d3",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_score_history.score_comparison"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_score_history.hf_product_history",
+   "dataset": "int_gap_map_score_history",
+   "name": "hf_product_history",
+   "model_id": "4078871a-d8e8-443f-acb5-65ce361f57d5",
+   "revision_hash": "7054b2d313c01e892e4606b9aa8963f5a3697634d06d09f8d20b13f29affdf9d",
+   "source_sha256": "e5343a78a6cd6f600ed8d37f365057187ed6fe5d39e8bafb93166812bb5c9c7f",
+   "language": "python",
+   "internal_reads": [],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_score_history.release_axes",
+   "dataset": "int_gap_map_score_history",
+   "name": "release_axes",
+   "model_id": "ba18ac52-94e5-420e-97d5-c46e2b516dee",
+   "revision_hash": "4a808e669e8c4fd1550388571ba7abe4cb049120f9ca11beb0f0bff2ae711ce5",
+   "source_sha256": "310c1f031d94d012cd51207d3eea82a22425d461caea051ecef847a3d28fe047",
+   "language": "python",
+   "internal_reads": [],
+   "in_scope_reads": [],
+   "has_repository_source": false,
+   "withheld_reads": 2
+  },
+  {
+   "table": "currentai.int_gap_map_score_history.release_scores",
+   "dataset": "int_gap_map_score_history",
+   "name": "release_scores",
+   "model_id": "8dc39edd-5918-404b-b251-aadb3f027bee",
+   "revision_hash": "0d94eb504c5af1ec8410190f4fc4f24b189428ae6a143e7794ffd8a5c8fbe0f1",
+   "source_sha256": "e20d695b02e36b60b47e44a1a37e17fd6c76f718a7e9aa0b8f7f31fca41e6a09",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map.entities",
+    "currentai.int_gap_map_score_history.release_axes"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_score_history.score_comparison",
+   "dataset": "int_gap_map_score_history",
+   "name": "score_comparison",
+   "model_id": "93ceb3c1-d7e1-483f-8ef2-119fbdd78d14",
+   "revision_hash": "1d86a60d46b3b9afc40ea8417985d47cf0d24f7d8a4ff2a1ea2fcfa1f3bed6e7",
+   "source_sha256": "c7d5340bda97b021adf0549343010fe2e4a0720d845c3b1ab771305a82762dcc",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_score_history.hf_product_history",
+    "currentai.int_gap_map_score_history.release_axes"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.checks",
+   "dataset": "int_gap_map_signals",
+   "name": "checks",
+   "model_id": "c2045192-1a1c-4bcf-b861-8ae53ca686b0",
+   "revision_hash": "30a1814657995b623f573981d67a4c41492a95b48937652aa01d2b3bc56d6a21",
+   "source_sha256": "1ecc61d9ef14247625f5bbbbe8d4a3e0bed2d0005699c7713d97ccc275df979a",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map.entities",
+    "currentai.int_gap_map_observations.observations_accepted",
+    "currentai.int_gap_map_signals.overall_score_check",
+    "currentai.int_gap_map_signals.repo_comparison",
+    "currentai.int_gap_map_signals.scores_without_basis",
+    "currentai.int_gap_map_signals.signals",
+    "currentai.registry.product_openness_evidence",
+    "currentai.registry.publish_loads"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.product_openness_evidence",
+    "currentai.registry.publish_loads"
+   ],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.gate_check",
+   "dataset": "int_gap_map_signals",
+   "name": "gate_check",
+   "model_id": "a3b3b83c-e3e9-4bd6-83e9-9af4d3e84b40",
+   "revision_hash": "0e50b787cab8c3bbca5c4824b13a72947a471d5db6b3198c8e8d97cd9d309066",
+   "source_sha256": "e9a60330ff6368390f6eaa8b8f40cd25fd1a4c18d5f01f23d5070be309b7d335",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_observations.gate_check",
+    "currentai.int_gap_map_observations.run_record",
+    "currentai.int_gap_map_score_history.release_scores",
+    "currentai.int_gap_map_signals.gate_check_core"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.gate_check_core",
+   "dataset": "int_gap_map_signals",
+   "name": "gate_check_core",
+   "model_id": "3212e5dc-8d5c-4d1e-ac7f-8472477f5e15",
+   "revision_hash": "da4e6cc73b08cbd363c0b156fc84d2940e488bd818b4a6dd697c0073cde62ce6",
+   "source_sha256": "735221086ed0c4adb04e4ee9165a7b10d164c840ff7f24d2688ad7c132bafc77",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map.gate_check",
+    "currentai.int_gap_map.run_record",
+    "currentai.int_gap_map_signals.source_counts",
+    "currentai.registry.publish_loads",
+    "currentai.stg_os_ai_map.gate_check",
+    "currentai.stg_os_ai_map.run_record"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.publish_loads"
+   ],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.log_ledger",
+   "dataset": "int_gap_map_signals",
+   "name": "log_ledger",
+   "model_id": "c0e6d9b7-210b-464f-aeb3-250805c7debc",
+   "revision_hash": "01b32ed0a957ffe7b0251cafd42030edd8b00c2c65a4e75e1189ddf481f34c19",
+   "source_sha256": "1be87b97a35b4fb024139796fa939a73f3ac9172c67f8abf7ccb61fafa02ebf4",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_signals.score_log"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.metrics",
+   "dataset": "int_gap_map_signals",
+   "name": "metrics",
+   "model_id": "6666d78b-135b-4fe0-a09b-51ee034d439a",
+   "revision_hash": "82a2bd8608a1ce1b2b57b30a915792c50fbc474d675a3ea7a5870b39415bfb50",
+   "source_sha256": "fe1194d0444ca492b4d72be4a04d16b23fdf353c7f4e86c48c752f33881efdfc",
+   "language": "sql",
+   "internal_reads": [],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.overall_score_check",
+   "dataset": "int_gap_map_signals",
+   "name": "overall_score_check",
+   "model_id": "a1d85e36-1d69-448c-8000-774178a27a6f",
+   "revision_hash": "8d5871ea4bae662886ea34053a42a1ea1e5a002e2a35a5c1ea82a5293bc9b69a",
+   "source_sha256": "5f4bcaca6235069bb893e01bfab892e3c25d2adc71dcbb05c4b5d854efb4db55",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_signals.signals"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.repo_comparison",
+   "dataset": "int_gap_map_signals",
+   "name": "repo_comparison",
+   "model_id": "1d1aaa33-642c-4047-b6d4-aa96680fc61c",
+   "revision_hash": "88e47926908759d7aa4fe6710aee70c1ddf631e1bd8f0001c506b5c61f533841",
+   "source_sha256": "901ba4daccc8fc3702650d4e240f2b9894222e922e8d8795be10dc8c3e9ae1d8",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_signals.repo_score_files",
+    "currentai.registry.product_scores"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.product_scores"
+   ],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.repo_score_files",
+   "dataset": "int_gap_map_signals",
+   "name": "repo_score_files",
+   "model_id": "17cf61dd-3405-4e8b-a0d2-8a07f8e6a58f",
+   "revision_hash": "99d062e75bd736c51b2087eae884e87b856779946107e6f9b5c416c4e28a78ce",
+   "source_sha256": "18180fbc66c5b343c19f5329ca75994c2c0d2f6a9cc10cf7c9ca1107a2a5231e",
+   "language": "python",
+   "internal_reads": [
+    "currentai.int_gap_map_signals.run_gate_core",
+    "currentai.registry.publish_loads"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.publish_loads"
+   ],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.run_gate",
+   "dataset": "int_gap_map_signals",
+   "name": "run_gate",
+   "model_id": "83f2833e-4939-42d2-a020-28b82b44ac65",
+   "revision_hash": "72ef882ed15f115998093d810e05e7aaac58c47d93584d0e5aa2b9ae06076ec3",
+   "source_sha256": "599cc2457fd46d42c5d3a5fb79f00b803a68aa72e75757f3da312cd543387cde",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_signals.gate_check"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.run_gate_core",
+   "dataset": "int_gap_map_signals",
+   "name": "run_gate_core",
+   "model_id": "555de5b4-5fd3-41ed-b1fe-c54ccd54ef64",
+   "revision_hash": "6e5c246bc38950038c75f1a00a678f35b2be8865feb4d39748584bf432d8333e",
+   "source_sha256": "3aa6dbdc84f3e15c8790200bb78d6e04b4de769e5486c5acc7b219227de931f0",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_signals.gate_check_core"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.run_record",
+   "dataset": "int_gap_map_signals",
+   "name": "run_record",
+   "model_id": "7cc3e175-dd79-4a34-a2e7-8ac969a7a87e",
+   "revision_hash": "db5e3bb9f3bf6068a4f248994d136dea6c90926e1738034345db2ba8e545bf4c",
+   "source_sha256": "bbf27d30e091af15bb55ca2ad5ca62a1720099eb9e8dddf8ddc67f5a35d6e565",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_signals.checks",
+    "currentai.int_gap_map_signals.gate_check",
+    "currentai.int_gap_map_signals.log_ledger",
+    "currentai.int_gap_map_signals.metrics",
+    "currentai.int_gap_map_signals.overall_score_check",
+    "currentai.int_gap_map_signals.repo_comparison",
+    "currentai.int_gap_map_signals.repo_score_files",
+    "currentai.int_gap_map_signals.run_gate",
+    "currentai.int_gap_map_signals.score_log",
+    "currentai.int_gap_map_signals.score_revisions",
+    "currentai.int_gap_map_signals.scores_without_basis",
+    "currentai.int_gap_map_signals.signals",
+    "currentai.registry.adoption_bands",
+    "currentai.registry.adoption_routes",
+    "currentai.registry.category_dimensions",
+    "currentai.registry.category_license_tiers",
+    "currentai.registry.category_scoring_rules",
+    "currentai.registry.product_openness_evidence",
+    "currentai.registry.product_score_sources",
+    "currentai.registry.product_scores",
+    "currentai.registry.publish_loads"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.adoption_bands",
+    "currentai.registry.adoption_routes",
+    "currentai.registry.category_dimensions",
+    "currentai.registry.category_license_tiers",
+    "currentai.registry.category_scoring_rules",
+    "currentai.registry.product_openness_evidence",
+    "currentai.registry.product_score_sources",
+    "currentai.registry.product_scores",
+    "currentai.registry.publish_loads"
+   ],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.score_log",
+   "dataset": "int_gap_map_signals",
+   "name": "score_log",
+   "model_id": "ed2cf66b-04b6-4034-8d25-36306bebab24",
+   "revision_hash": "815df80e7282f5c1bc1d814ccc8efcacf16c1f02e0f91aface3108a36589f465",
+   "source_sha256": "3ee5db0d38dfb873fde63b6cb48e49da8c6029baa2aa1eed8bb83a1e6e86755c",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_signals.repo_score_files",
+    "currentai.registry.adoption_bands",
+    "currentai.registry.adoption_routes",
+    "currentai.registry.category_dimensions",
+    "currentai.registry.category_license_tiers",
+    "currentai.registry.category_scoring_rules",
+    "currentai.registry.product_openness_evidence",
+    "currentai.registry.product_score_sources",
+    "currentai.registry.product_scores",
+    "currentai.registry.publish_loads",
+    "currentai.stg_os_ai_map.categories",
+    "currentai.stg_os_ai_map.loads"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.adoption_bands",
+    "currentai.registry.adoption_routes",
+    "currentai.registry.category_dimensions",
+    "currentai.registry.category_license_tiers",
+    "currentai.registry.category_scoring_rules",
+    "currentai.registry.product_openness_evidence",
+    "currentai.registry.product_score_sources",
+    "currentai.registry.product_scores",
+    "currentai.registry.publish_loads"
+   ],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.score_revisions",
+   "dataset": "int_gap_map_signals",
+   "name": "score_revisions",
+   "model_id": "89256724-42e5-437e-ae89-6dc6ff52e426",
+   "revision_hash": "1aea8e4a66db4fa1c7c086a2cf724b9cfdf09c9432371f2a73f15858d2bd31de",
+   "source_sha256": "3a11c088e2f7bb05b4feee8966775e54ec3d3fbe2d0323c9e908bef8de3f0ecd",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_signals.run_gate",
+    "currentai.int_gap_map_signals.score_log"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.scores_without_basis",
+   "dataset": "int_gap_map_signals",
+   "name": "scores_without_basis",
+   "model_id": "c1b6010e-120c-464d-8b5d-daf3909c6b00",
+   "revision_hash": "15d3d55b8c80d1104e03d76f32a1a6f47e44271f3de1f85602abbc93cc2e20db",
+   "source_sha256": "3f046dc1b45b2a5ae1ef8d9bb5315e09429992e66473f53ca0a915c26f214b18",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_signals.signals"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.signals",
+   "dataset": "int_gap_map_signals",
+   "name": "signals",
+   "model_id": "83b6fe60-1012-45da-a7d4-5299b541f6a9",
+   "revision_hash": "359cfad10db8f750e801f3bab7a814bcb12c3520f7f464c1b3934ab87b457459",
+   "source_sha256": "d7a774ed14b007c1ed8a32128a96f7eaeb0d832679691a92e64cc1da49156646",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map.entities",
+    "currentai.int_gap_map_observations.observations_accepted",
+    "currentai.int_gap_map_score_history.release_scores",
+    "currentai.int_gap_map_signals.metrics",
+    "currentai.int_gap_map_signals.score_revisions"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_signals.source_counts",
+   "dataset": "int_gap_map_signals",
+   "name": "source_counts",
+   "model_id": "6371d8a8-0d52-427b-a7ec-c04f3241c2f4",
+   "revision_hash": "a9a23c24c31e2845e9324672dac5e9adeedffd043cdd991348e9f0be87152d50",
+   "source_sha256": "76de030dd5ae4647c44aba04183cbad036f6acb0e985999a68afbcf5227b76bf",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.registry.adoption_bands",
+    "currentai.registry.adoption_routes",
+    "currentai.registry.category_dimensions",
+    "currentai.registry.category_license_tiers",
+    "currentai.registry.category_scoring_rules",
+    "currentai.registry.product_openness_evidence",
+    "currentai.registry.product_score_sources",
+    "currentai.registry.product_scores",
+    "currentai.registry.publish_loads"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.adoption_bands",
+    "currentai.registry.adoption_routes",
+    "currentai.registry.category_dimensions",
+    "currentai.registry.category_license_tiers",
+    "currentai.registry.category_scoring_rules",
+    "currentai.registry.product_openness_evidence",
+    "currentai.registry.product_score_sources",
+    "currentai.registry.product_scores",
+    "currentai.registry.publish_loads"
+   ],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_status.dataset_status",
+   "dataset": "int_gap_map_status",
+   "name": "dataset_status",
+   "model_id": "74eea3a2-f7c6-48a0-be02-0ecc4b3870a0",
+   "revision_hash": "dc8448cc377cad58307a4dd5613d076806648d92397f379bc5b17ddb5d6a1f6f",
+   "source_sha256": "c1e80eec9781a1dabfe04a021dfc05370eb3f670f8cf49c23a15c6adaa01c266",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map.gate_check",
+    "currentai.int_gap_map.run_record",
+    "currentai.int_gap_map_observations.gate_check",
+    "currentai.int_gap_map_observations.run_record",
+    "currentai.int_gap_map_signals.gate_check",
+    "currentai.int_gap_map_signals.run_record",
+    "currentai.stg_os_ai_map.gate_check",
+    "currentai.stg_os_ai_map.run_record"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_status.demo_downstream_gate_check",
+   "dataset": "int_gap_map_status",
+   "name": "demo_downstream_gate_check",
+   "model_id": "339313f1-def6-4c15-ae2b-fb390a2255aa",
+   "revision_hash": "69f016bd09373ef38e39881de8a7159b61d59eabc20a13a195512111c315218d",
+   "source_sha256": "60128afddc555ba744034199cefdfaeefdabfdd4c2a5d1d900f3ee5ebf06e02e",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_status.demo_gate_check",
+    "currentai.int_gap_map_status.demo_run_record"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_status.demo_downstream_output",
+   "dataset": "int_gap_map_status",
+   "name": "demo_downstream_output",
+   "model_id": "3f8e0e23-805e-4d8d-9fea-4645bf05a895",
+   "revision_hash": "d93fbe18ca9b36dfa6f6f94b4c8c849c68e8cdcb8847f5f5785b51f10c1f46d4",
+   "source_sha256": "7904a4bc5424ec3a00b60e668c4ac833a987a9217e3571caf7b7d7df29659172",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_status.demo_downstream_run_gate",
+    "currentai.int_gap_map_status.demo_output"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_status.demo_downstream_run_gate",
+   "dataset": "int_gap_map_status",
+   "name": "demo_downstream_run_gate",
+   "model_id": "d69d5b5b-5579-43d8-935a-d99e5b5a30c7",
+   "revision_hash": "623179ae03cd3a40e759a32af343d0828a0a294bc1fad3a350270c594197eb34",
+   "source_sha256": "35b010b96e9dba865d90564cd7e8d2cb440422b88c424de3f34b1f5ce68de3eb",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_status.demo_downstream_gate_check"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_status.demo_gate_check",
+   "dataset": "int_gap_map_status",
+   "name": "demo_gate_check",
+   "model_id": "fe1dea2b-48e1-4eff-895a-017d3ff74398",
+   "revision_hash": "316728da4cdd88e47d91463e789995ab271f3554c5ef91ace053232d0f708085",
+   "source_sha256": "c840d8b06a4eb4f0df84043f03f0bc7af11ebf111272bc7ccbc3712c6fa7c77f",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_status.demo_source"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_status.demo_output",
+   "dataset": "int_gap_map_status",
+   "name": "demo_output",
+   "model_id": "24346ff9-e1c1-4d3c-be60-7a12546206e6",
+   "revision_hash": "9cfcc17f76814d4f232bb6b9885656fb3acb8f46452c52751cfa8df62cc4c148",
+   "source_sha256": "8e811bc0cf6a7dc4e4bd5755e1dbe18bc771708374bbf461ec12c26a512cf446",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_status.demo_run_gate",
+    "currentai.int_gap_map_status.demo_source"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_status.demo_run_gate",
+   "dataset": "int_gap_map_status",
+   "name": "demo_run_gate",
+   "model_id": "49f60532-c189-4f7d-be2d-373164d88bb0",
+   "revision_hash": "21786f43749a1d8b0ff960a9ce9effe195c8b1d8884d1286f9bc5e4788070bb8",
+   "source_sha256": "761e35aec88522f422ecde1eb4bae06f2532cff9be5f86478634ec92ba81b5c1",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_status.demo_gate_check"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_status.demo_run_record",
+   "dataset": "int_gap_map_status",
+   "name": "demo_run_record",
+   "model_id": "b6932203-2c2a-43c4-89d7-9409aac676d5",
+   "revision_hash": "791ee4f53414ca99c83c1a3659374894ce267c3e394f028c520b358feab9f3ef",
+   "source_sha256": "aa330b74c0dbd1a8349476c3b068447c7e6ca59aa7aa6c532fb6801d45d7085b",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_status.demo_output",
+    "currentai.int_gap_map_status.demo_run_gate"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_status.demo_source",
+   "dataset": "int_gap_map_status",
+   "name": "demo_source",
+   "model_id": "ec7a4789-fe88-4cd4-9298-4d1704407b99",
+   "revision_hash": "c3170be6f1cabb61da3c5da25d737d9aeb590ab6cd57f2f783a25e787be4d305",
+   "source_sha256": "641fe3caa9479ed3c991a8801220cbf89dec3cd1459d77d5c258e969b8cb29f2",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.int_gap_map_status.demo_switch"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.int_gap_map_status.demo_switch",
+   "dataset": "int_gap_map_status",
+   "name": "demo_switch",
+   "model_id": "690bd8c2-7e44-4909-992a-c5920af9da47",
+   "revision_hash": "cf53a7fd066ed6a5d4e2e56f3c446b8d65d330cbb0a04f4307137764426e06d5",
+   "source_sha256": "910853deb4f1741593efa4fb7121efb196a98b3b1dd1813e6b8e21548fb2c1fe",
+   "language": "sql",
+   "internal_reads": [],
    "in_scope_reads": [],
    "has_repository_source": false
   },
@@ -1884,12 +2860,29 @@
    "has_repository_source": false
   },
   {
+   "table": "currentai.stg_os_ai_map.gate_check",
+   "dataset": "stg_os_ai_map",
+   "name": "gate_check",
+   "model_id": "cee4c4f6-c5f4-4b83-8c34-312f4ec9995b",
+   "revision_hash": "fd31b6da9e992ded7eeaf667416a00007d580fd1536facc61e542effeaa40ec2",
+   "source_sha256": "6d9752a492597f97104f78f335bc8b0c8467a70358dbc91961a743b86fa1001c",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.registry.publish_loads",
+    "currentai.stg_os_ai_map.source_counts"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.publish_loads"
+   ],
+   "has_repository_source": false
+  },
+  {
    "table": "currentai.stg_os_ai_map.loads",
    "dataset": "stg_os_ai_map",
    "name": "loads",
    "model_id": "d192c3cb-d96d-457c-a0b4-b583e82bc40c",
-   "revision_hash": "b4be93fecf6904151ff7219f2a3e2a5ba91864ec8156cbacf57eb912a87eed16",
-   "source_sha256": "d1d73d996938ef48ebd4ed5bf67eec7861c1c1b8b9efdc35531a667cf81f4660",
+   "revision_hash": "aa124d13b29d44d09515eb37013fba88d957e570cbde021cc146fa51f41e6bf7",
+   "source_sha256": "13c24ca3583dfb3ce6ec4a57cbf8f34947e34c07d2afce88eb1531d79d7eab88",
    "language": "sql",
    "internal_reads": [
     "currentai.registry.categories",
@@ -1900,7 +2893,8 @@
     "currentai.registry.product_organizations",
     "currentai.registry.products",
     "currentai.registry.publish_loads",
-    "currentai.registry.tail_products"
+    "currentai.registry.tail_products",
+    "currentai.stg_os_ai_map.run_gate"
    ],
    "in_scope_reads": [
     "currentai.registry.categories",
@@ -2018,6 +3012,97 @@
    "has_repository_source": false
   },
   {
+   "table": "currentai.stg_os_ai_map.run_gate",
+   "dataset": "stg_os_ai_map",
+   "name": "run_gate",
+   "model_id": "4db50d3a-b61c-4204-ad85-b191e59db565",
+   "revision_hash": "cec44f8c65b3a933b32b5d92798516037c7f470882991c58d28ac40188efdcb4",
+   "source_sha256": "aa1d26c5c3d2a9222784ec86d511973feab82d5575e2197faec470fc0cb3152b",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.stg_os_ai_map.gate_check"
+   ],
+   "in_scope_reads": [],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.stg_os_ai_map.run_record",
+   "dataset": "stg_os_ai_map",
+   "name": "run_record",
+   "model_id": "a8393f5c-4f5d-4d02-91bf-b36275293ba3",
+   "revision_hash": "3de7df74a0f9eee32bc94be536cc1c93f11ce3b0e0a21f3135ecc3cdc26c7c8f",
+   "source_sha256": "bc88a9c69ce94f6c0897f346aefb6eaca4278417db88ce1cdce85153b7d19666",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.registry.categories",
+    "currentai.registry.organizations",
+    "currentai.registry.product_artifacts",
+    "currentai.registry.product_categories",
+    "currentai.registry.product_lineage",
+    "currentai.registry.product_organizations",
+    "currentai.registry.products",
+    "currentai.registry.publish_loads",
+    "currentai.registry.tail_products",
+    "currentai.stg_os_ai_map.artifact_type_sources",
+    "currentai.stg_os_ai_map.artifact_types",
+    "currentai.stg_os_ai_map.categories",
+    "currentai.stg_os_ai_map.gate_check",
+    "currentai.stg_os_ai_map.loads",
+    "currentai.stg_os_ai_map.organizations",
+    "currentai.stg_os_ai_map.product_artifacts",
+    "currentai.stg_os_ai_map.product_categories",
+    "currentai.stg_os_ai_map.product_lineage",
+    "currentai.stg_os_ai_map.product_organizations",
+    "currentai.stg_os_ai_map.products",
+    "currentai.stg_os_ai_map.run_gate",
+    "currentai.stg_os_ai_map.tail_products"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.categories",
+    "currentai.registry.organizations",
+    "currentai.registry.product_artifacts",
+    "currentai.registry.product_categories",
+    "currentai.registry.product_lineage",
+    "currentai.registry.product_organizations",
+    "currentai.registry.products",
+    "currentai.registry.publish_loads",
+    "currentai.registry.tail_products"
+   ],
+   "has_repository_source": false
+  },
+  {
+   "table": "currentai.stg_os_ai_map.source_counts",
+   "dataset": "stg_os_ai_map",
+   "name": "source_counts",
+   "model_id": "bcbf3c84-5733-4922-9550-8476b3e3febb",
+   "revision_hash": "df2dfad891e226bb40a0bbae7412a5bb2589ee27f3dd49f9c89a0274621c33e6",
+   "source_sha256": "d16cba6dd6fb80ab3fa62bf840b406af6028c4a1e5975ff67bf819c7a61ce5e9",
+   "language": "sql",
+   "internal_reads": [
+    "currentai.registry.categories",
+    "currentai.registry.organizations",
+    "currentai.registry.product_artifacts",
+    "currentai.registry.product_categories",
+    "currentai.registry.product_lineage",
+    "currentai.registry.product_organizations",
+    "currentai.registry.products",
+    "currentai.registry.publish_loads",
+    "currentai.registry.tail_products"
+   ],
+   "in_scope_reads": [
+    "currentai.registry.categories",
+    "currentai.registry.organizations",
+    "currentai.registry.product_artifacts",
+    "currentai.registry.product_categories",
+    "currentai.registry.product_lineage",
+    "currentai.registry.product_organizations",
+    "currentai.registry.products",
+    "currentai.registry.publish_loads",
+    "currentai.registry.tail_products"
+   ],
+   "has_repository_source": false
+  },
+  {
    "table": "currentai.stg_os_ai_map.tail_products",
    "dataset": "stg_os_ai_map",
    "name": "tail_products",
@@ -2036,7 +3121,7 @@
   }
  ],
  "withheld": {
-  "models": 469,
+  "models": 460,
   "readers": {
    "currentai.discovery.discovery_feed": 1,
    "currentai.evidence.product_evidence": 1,
@@ -2049,25 +3134,21 @@
    "currentai.observations.product_adoption_current": 2,
    "currentai.proposals.proposals": 1,
    "currentai.registry.adoption_aggregation_rules": 1,
-   "currentai.registry.adoption_bands": 2,
+   "currentai.registry.adoption_bands": 1,
    "currentai.registry.adoption_route_band_sets": 1,
    "currentai.registry.adoption_route_scopes": 1,
-   "currentai.registry.adoption_routes": 2,
+   "currentai.registry.adoption_routes": 1,
    "currentai.registry.categories": 7,
-   "currentai.registry.category_dimensions": 1,
-   "currentai.registry.category_license_tiers": 1,
-   "currentai.registry.category_scoring_rules": 1,
    "currentai.registry.org_handles": 2,
    "currentai.registry.organizations": 2,
    "currentai.registry.product_artifacts": 14,
    "currentai.registry.product_categories": 2,
-   "currentai.registry.product_openness_evidence": 3,
+   "currentai.registry.product_openness_evidence": 1,
    "currentai.registry.product_organizations": 1,
    "currentai.registry.product_score_notes": 1,
-   "currentai.registry.product_score_sources": 5,
-   "currentai.registry.product_scores": 6,
+   "currentai.registry.product_score_sources": 4,
+   "currentai.registry.product_scores": 4,
    "currentai.registry.products": 2,
-   "currentai.registry.publish_loads": 3,
    "currentai.registry.resolution_ledger": 1,
    "currentai.registry.tail_products": 4,
    "currentai.scores.openness_computed": 2,
