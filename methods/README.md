@@ -13,5 +13,7 @@ facts that a method scores are in `data/` and the scores in `sources/scores/`.
 public before anyone has reviewed them. `topic_check.yaml` says which of the repos among them count
 as being about AI.
 
+`automation.yaml` says which kinds of decision may publish without a person, and how to stop them all.
+
 The rubrics were in `sources/rubrics/` until December 29, 2026. Notes in the rubrics and category files,
 and dated documents, still name that folder.

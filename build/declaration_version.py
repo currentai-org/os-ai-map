@@ -215,6 +215,10 @@ NON_DECLARATION_INPUTS: dict[str, str] = {
         "declaration_version_id for every future handle correction, matching the "
         "resolution_ledger.yaml precedent above."
     ),
+    "automatic_undos.yaml": (
+        "a log of products an automatic batch added that were taken off the map again. The product's "
+        "own record carries the change (it loses its category); this only says why."
+    ),
 }
 
 

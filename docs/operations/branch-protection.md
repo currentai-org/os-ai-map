@@ -37,6 +37,9 @@ are applied, replace this section with what was set, read back with the commands
 
 ## `main`
 
+For the order to apply these in, and why the required approval starts at 0, follow
+[`automatic-publishing.md`](automatic-publishing.md), "Set it up".
+
 Keep `protect-main` exactly as it is, with no bypass actors, and add a second ruleset for `main`
 that carries the review and the checks. Rules from several rulesets on one branch combine, and a
 bypass is granted per ruleset, so keeping them apart lets the two bot pushes described below
