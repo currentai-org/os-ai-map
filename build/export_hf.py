@@ -321,7 +321,10 @@ def rebuild_payload(commit: str, workdir: Path) -> dict:
     env = {k: v for k, v in os.environ.items()
            if k not in ("VIRTUAL_ENV", "UV_PROJECT_ENVIRONMENT")}
     try:
+        # A tag may not carry its generated files yet (build/convert_layout.py).
+        generate = [["uv", "run", "--locked", "python", "-m", "build.convert_layout", "generate"]]
         for cmd in (["uv", "sync", "--locked", "--quiet"],
+                    *(generate if (wt / "data" / "products").is_dir() else []),
                     ["uv", "run", "--locked", "python", "-m", "build.serialize",
                      "--date", _REBUILD_DATE]):
             subprocess.run(cmd, cwd=wt, env=env, check=True, capture_output=True, text=True)

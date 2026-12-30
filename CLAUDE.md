@@ -3,7 +3,7 @@
 Entry point for agent sessions in `os-ai-map`. Four things, then get to work:
 
 1. **`AGENTS.md` is the repo map** — directory layout, the `build/` stages, the data model,
-   how to write to `sources/`, and the traps that have caught people before. Read it.
+   how to write to `data/` and `sources/`, and the traps that have caught people before. Read it.
 2. **`docs/README.md` routes your task to its workflow.** Find yours there and follow the
    workflow document; do not improvise a procedure one already carries.
 3. **Use the registered skill for that workflow.** They live under `.claude/skills/` (symlinks
@@ -11,7 +11,7 @@ Entry point for agent sessions in `os-ai-map`. Four things, then get to work:
    `skills/<name>/SKILL.md` directly. `update-product` is the router if you are unsure which
    door.
 4. **Warehouse writes are maintainer-only.** UDM revisions, static-model reloads and notebook
-   publishes are steps under `docs/operations/`. An editor session works in `sources/`, `docs/`
+   publishes are steps under `docs/operations/`. An editor session works in `data/`, `sources/`, `docs/`
    and `notebooks/`, and opens a PR.
 
 ## Scope boundary
@@ -31,7 +31,7 @@ that merely exists on OSO, or is read only by a standalone notebook or another p
 externalization (the 28 backlog assets removed from this repo's inventory + publisher and frozen under
 platform ownership — disposition `frozen-without-producer`, no OSO deletion; see
 `warehouse/audits/externalization.json`) have both landed. The governed inventory is the Gap Map's own
-data system — 36 governed assets + 45 dependency contracts; `population: long_tail` is retired and the
+data system — 37 governed assets + 45 dependency contracts; `population: long_tail` is retired and the
 gates keep peripheral OSO tables out. The old Phase-5 namespace-move runbooks stay **superseded**.
 
 ## Conventions

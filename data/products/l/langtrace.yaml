@@ -1,0 +1,25 @@
+name: langtrace
+display_name: Langtrace
+type: software
+category: telemetry_observability
+display_order: 80
+organizations:
+- name: scale3-labs
+  role: owner
+description: OpenTelemetry-based end-to-end observability tool for LLM applications, providing real-time tracing,
+  evaluations and metrics across model providers, frameworks and vector databases, with TypeScript and Python
+  SDKs. It is distinguished by strict OTel compliance and vector-database tracing, and deploys from the repository's
+  docker-compose file.
+artifacts:
+- type: repo
+  url: https://github.com/Scale3-Labs/langtrace
+- type: package
+  url: https://pypi.org/project/langtrace-python-sdk
+  not_primary_channel: The Python SDK an application installs to send traces to a Langtrace server, whether
+    self-hosted or the hosted cloud. Its installs can vary independently of Langtrace deployments, so its downloads
+    measure instrumented applications rather than the platform.
+artifact_exceptions:
+  pypi_repo_mismatch: langtrace-python-sdk is published from scale3-labs/langtrace-python-sdk, the SDK's own
+    repo, while the product is the platform at scale3-labs/langtrace. Two repos in one org, both correct for
+    what they name. The SDK's downloads are not a measure of platform deployments, which is why the artifact
+    is declared not_primary_channel.

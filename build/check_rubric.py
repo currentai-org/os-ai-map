@@ -907,7 +907,7 @@ def score_openness(recipe: dict, openness: dict) -> Outcome:
     `walk_formula`, and only for a rung that tests it.
 
     A ladder need not turn on a source license at all. Hardware openness is scored on
-    design, toolchain and availability: `sources/rubrics/hardware.yaml` declares no
+    design, toolchain and availability: `methods/gap_map_v1/rubrics/hardware.yaml` declares no
     `license_tier` and none of the 20 edge products records a license, so `has_tiers` is
     False and no tier is looked for. `check_recipe`'s unreachable-rule assertion rejects a
     `license_tier` condition with no declared tiers, so such a ladder cannot have a rung
@@ -1098,7 +1098,7 @@ def check_category(slug: str, verbose: bool) -> CategoryReport:
         # and it stays a hard failure: the ladder reached a rung it could not evaluate.
         #
         # A ladder need not turn on a source license at all. Hardware openness is scored on
-        # design, toolchain and availability - `sources/rubrics/hardware.yaml` declares no
+        # design, toolchain and availability - `methods/gap_map_v1/rubrics/hardware.yaml` declares no
         # `license_tier`, and none of the 20 edge products records a license, so `has_tiers`
         # is False and no tier is looked for at all.
         #

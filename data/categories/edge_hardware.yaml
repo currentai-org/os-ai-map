@@ -1,0 +1,75 @@
+name: edge_hardware
+display_name: Edge AI hardware
+description: "Boards and chips that run model inference at the edge."
+strapline: Open at the board, closed at the silicon. The SBC ecosystem ships schematics
+  and open toolchains, but the chips and accelerators underneath are documented and buyable
+  rather than truly open.
+weights:
+  adopt: 0.5
+  cap: 0.5
+scoring_recipe:
+  version: 1
+  derived_from:
+    method: reverse-engineered from hand-authored scores, then verified
+    verified_on: '2026-08-12'
+    checker: build/check_rubric.py
+  note: >-
+    First HARDWARE category, and the only ladder in the map with no `license_tier` - none of
+    the 20 products records a license, because a board's openness is a question about its
+    design files rather than a source license. See sources/rubrics/hardware.yaml.
+
+    This category could not be scored at all until its `components` values were normalized:
+    71% of them were prose sentences, where every other category was curated against
+    controlled tokens, and check_rubric reads a token. The normalization preserved each
+    original phrase in a parenthetical and moved no score. Where a product recorded nothing
+    for a dimension, nothing was written: `rockchip-rk3588` was deferred rather than given an
+    inferred `schematics` value, which was the honest way to surface that the ladder asks a
+    board question of a bare chipset.
+
+    That deferral closed on 2026-09-12 (#219). Every product now records a `form_factor` -
+    board, module or chipset - and every rung that reads `schematics` tests it first, so a
+    chipset is scored on what a chipset can be open about and is never offered a question
+    about design files it was never going to have. Eleven boards, six modules and three
+    chipsets. The chipset rung asks two things, because `documented` means two things in this
+    category: datasheets public AND buyable. All three chipsets answer both and all three land
+    on the same 3/documented they already recorded, two of them by a different route than
+    before, and no other score moved. `rockchip-rk3588` gained a `retail` component in the
+    same change - it had never recorded one, and the rung that scores it asks - established by
+    a module partner selling a system-on-module built on the part.
+
+    A module keeps climbing the design rungs on purpose: `schematics: none` on an M.2 card
+    means withheld, which is an answer, where on a chipset it means there was never a board.
+    And a chipset that fails its own rung falls off the ladder rather than down to the board
+    rungs. That is deliberate and it is tested - tests/test_hardware_form_factor.py replays
+    fact sets no product records, because every product on today's roster answers its own
+    questions and the category would reproduce 20/20 either way.
+
+    The other two deferrals were real disagreements between the ladder and a recorded score,
+    and the owner ruled on both on 2026-08-12. `arduino-uno-q` moved 3 to 5, matching
+    `beagley-ai` on openly licensed design files: this ladder scores design-file openness
+    rather than silicon, and the proprietary QRB2210 the old note cited is a reason no rung
+    applies. A cap on proprietary silicon was considered and rejected - every board here runs
+    on it, so the cap would flatten all 20 products to 3 and make the 4 and 5 rungs
+    unreachable, which check_recipe's no_unreachable_rule gate treats as a defect.
+    `raspberry-pi-ai-hat-plus` kept its 4 and the ladder was extended to say why: an accessory
+    tracks the platform it completes, which is now the `accessory_host` dimension in
+    sources/rubrics/hardware.yaml rather than a rung on a pair of partials that would have
+    ranked weaker evidence higher.
+
+  extends: hardware
+comments: 'Physical AI hardware (issue #24): SBCs, system-on-modules, accelerator modules,
+  and chipsets used to run inference at the edge. Hardware openness vocabulary, scored on
+  design + toolchain + availability rather than source license: open_hardware (board design
+  files published under a license permitting reuse + open toolchain) = 5; open_toolchain
+  (schematics readable but not reusable, open SDK/datasheets, globally purchasable) = 4;
+  documented (datasheets public + buyable, but no design files of its own, or a closed or
+  registration-gated SDK) = 3; restricted (NDA/design-win/private-sale only) = 1. Adoption =
+  retail availability + community; capability = TOPS / RAM / runnable model size.
+
+  Level 5 previously read "open schematics + open toolchain, no blobs". The no-blobs
+  condition is dropped because it is unreachable: every part in this category runs on a
+  proprietary SoC needing firmware blobs, beagley-ai included, and beagley-ai is the only
+  product scored 5. What separates it from the 4s is that its design files carry a license
+  permitting reuse (CC-BY/CC-BY-SA, OSHWA-certified US002616) where radxa-rock-5b, for one,
+  publishes PDFs and explicitly withholds editable PCB source. Blobs remain a documented
+  caveat on every product rather than a discriminator between any two.'

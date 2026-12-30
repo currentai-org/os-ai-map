@@ -1,0 +1,77 @@
+name: finetuned_chat
+display_name: Fine-tuned / chat models
+description: "Instruction-tuned chat and reasoning assistants."
+strapline: Where the closed labs lead. Most chat assistants are API-only; the open challengers ship weights
+  without the recipe.
+weights:
+  adopt: 0.3
+  cap: 0.7
+
+# Second category to carry a machine-readable rubric, and the one that tests
+# whether the first was a general mechanism or a bespoke one. The answer is mostly
+# yes: the tier ladder and the formula, now in sources/rubrics/model.yaml, are
+# base_pretrained's, unchanged. What needed adding was vocabulary, not structure -
+# which keys carry the data answer for a fine-tune, and eight more licenses.
+#
+# Ported on 2026-07-29. Three things the port found are recorded here rather than
+# quietly fixed, because they are judgments about published scores:
+#   * `deferred` below - three products whose license restricts CONDUCT rather than
+#     commerce, which this ladder has no tier for.
+#   * codegemma scored 3 while gemma-3 scored 2 on identical facts and the same
+#     license. Corrected to 2 in sources/scores/codegemma.yaml.
+#   * tulu-3 and starcoder2 recorded score/class pairs this ladder cannot emit
+#     (3/restricted, 4/open_source).
+#
+# The formula restated base_pretrained's, less one rule no product here can trigger.
+# Restating was tolerable at two categories and a liability at three, so as of this
+# extraction the ladder itself lives in sources/rubrics/model.yaml and this category
+# extends it rather than copying it.
+scoring_recipe:
+  version: 1
+  extends: model
+  derived_from:
+    method: ported from base_pretrained, then verified against this category's scores
+    ported_from: base_pretrained
+    scores_corrected: 3
+    verified_on: '2026-07-29'
+    checker: build/check_rubric.py
+    note: >
+      43 of 43 reproduce, but only after three recorded scores were corrected -
+      codegemma 3 -> 2, tulu-3 3 -> 2, tinyllama-1-1b-chat-v1-0 4 -> 5. Counting
+      those as reproductions would be circular. 32 of 46 reproduced against the
+      unmodified rubric and unmodified scores, before any alias, any `reads`
+      declaration or any correction; that is the honest measure of how far the pilot
+      rubric traveled on its own.
+
+  # Nothing deferred. The three products that were - starcoder2, deepseek-coder and
+  # command-r - are decided by the conduct-versus-commerce distinction settled in issue
+  # #117 and written into permissive_non_osi in sources/rubrics/model.yaml. Keeping the
+  # key with an empty map would read as "we defer nothing yet"; removing it says the
+  # question was answered.
+
+  capability:
+    # The anchor sources/signal_routing.yaml already routes for this category, stated
+    # here so the recipe is its normative home. It changes no band: no gate reads this
+    # block, and capability stays hand-authored.
+    basis: benchmark
+    anchor:
+      primary: Artificial Analysis Intelligence Index
+      machine_signal: signal_artificialanalysis.model_evaluations
+      fallback: >
+        LMArena text leaderboard rating (signal_lmarena.text_leaderboard) where the
+        model is absent from Artificial Analysis. That is the order of this
+        category's two capability routes in sources/signal_routing.yaml. Both wait
+        on a product bridge, so neither is read automatically.
+      secondary: >
+        AA-LCR (Artificial Analysis Long Context Reasoning) is secondary evidence
+        within the Artificial Analysis anchor, not a separate anchor and not a
+        tie-break. When long-context capability is material to a comparison, cite
+        AA-LCR alongside the overall Artificial Analysis index. It never overrides
+        or moves the composite band on its own, because it is already a component
+        of the index and counting it again would double-count one submetric.
+    bands: null
+    bands_status: >
+      NOT YET CALIBRATED. No 1-5 thresholds have been fitted against either
+      index. Until they are, capability stays hand-authored and the layer-2
+      scorer must not write it.
+comments: ''

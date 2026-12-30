@@ -36,6 +36,19 @@ def test_oldest_products_ranks_by_min_axis_then_slug(tmp_path):
     assert ranked == [(date(2026, 8, 13), "alpha"), (date(2026, 8, 13), "zeta")]
 
 
+def test_oldest_products_ranks_only_on_the_axes_the_run_re_reads(tmp_path):
+    """An openness-only run takes the products stalest on openness, not the ones whose
+    capability date happens to be old."""
+    root = _corpus(tmp_path, {
+        "old-capability": ("2026-12-20", "2026-12-20", "2026-01-01"),
+        "old-openness": ("2026-09-01", "2026-12-20", "2026-12-20"),
+        "fresh": ("2026-12-21", "2026-12-21", "2026-12-21"),
+    })
+    assert [s for _, s in reverify.oldest_products(root, limit=1)] == ["old-capability"]
+    assert [s for _, s in reverify.oldest_products(root, limit=1, axes=("openness",))] == [
+        "old-openness"]
+
+
 def _end(root: Path, slug: str, *, ended: bool = True) -> None:
     (root / "sources" / "products").mkdir(exist_ok=True)
     eol = {"date": "2020-01-01", "source": "https://example.com/s", "shows": "stops"}

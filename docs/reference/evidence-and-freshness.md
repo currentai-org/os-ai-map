@@ -1163,7 +1163,7 @@ hand-entered value slips across.
   page supports, and either value may be the one that moves.
 
 A mixed category has one ladder per product type, and each product is checked against its own
-rather than against the union of the category's variants. `sources/rubrics/*.yaml` carries each
+rather than against the union of the category's variants. `methods/gap_map_v1/rubrics/*.yaml` carries each
 formula, and the model, dataset and hardware ladders emit their own pairs.
 
 ### Two shared utilities, so the mechanism cannot be bypassed

@@ -13,6 +13,10 @@ this puts them in one place and refuses rather than guessing.
     uv run python -m build.prose_edit comments <slug> --text-file new.txt
     uv run python -m build.prose_edit comments <slug> --drop
 
+`comments` and `description` are written to the product's file in `data/`. Run
+`build.convert_layout generate` after a batch, because the gates and the worklist read the copy
+in `sources/`.
+
 The text is read from a file rather than an argument so a worker's shell quoting cannot mangle
 an apostrophe. Whitespace is normalized to single spaces, so a hard-wrapped draft does not
 embed its line breaks in the prose; the YAML dumper re-wraps the field.
@@ -46,6 +50,7 @@ from pathlib import Path
 
 import yaml
 
+from build import convert_layout
 from build.components import drop_document_field, set_comparison_source, set_document_field, set_field, set_source
 from build.product_prose import dated_verification
 from build.prose_allowlists import DATES_THAT_ARE_PRODUCT_FACTS, FIGURES_THAT_ARE_PRODUCT_FACTS
@@ -163,7 +168,7 @@ def edit_shows(slug: str, axis: str, index: int, text: str, comparison: bool = F
 
 
 def edit_comments(slug: str, text: str | None) -> str | None:
-    path = ROOT / "sources" / "products" / f"{slug}.yaml"
+    path = convert_layout.record_path(ROOT, "products", slug)
     raw = path.read_text()
     doc = yaml.safe_load(raw) or {}
     if text is None or not text:
@@ -185,7 +190,7 @@ def edit_description(slug: str, text: str) -> str | None:
     """A description says what the product is, for the reader, once. The guards are the
     worklist's own tells: nothing about this record or the map, no "we" or "you", no date the
     old text did not carry, no rubric word, and the same 600-character guard as a note."""
-    path = ROOT / "sources" / "products" / f"{slug}.yaml"
+    path = convert_layout.record_path(ROOT, "products", slug)
     raw = path.read_text()
     doc = yaml.safe_load(raw) or {}
     old = doc.get("description") or ""

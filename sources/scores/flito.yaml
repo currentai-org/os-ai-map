@@ -1,0 +1,201 @@
+product: flito
+openness:
+  score: 2
+  class: restricted
+  governing_release: FLiTo
+  components:
+    weights:
+      value: open
+      detail: the 1-step and two 4-step generators, the flow-matching and MeanFlow teachers and the LiTo tokenizer
+        checkpoints on the Hub, ungated
+    data:
+      value: partial
+      detail: the train, validation and test object lists over the public Objaverse and Objaverse-XL collections ship in
+        the repository; the rendered training shards are not released, and the render notebook does not reproduce
+        the pipeline that made them
+    code:
+      value: open
+      detail: the distillation recipes, the MeanFlow teacher recipe and scripts/train.py, beside the demo and inference
+        code
+    license:
+    - name: Apple-AMLR
+      detail: Apple Machine Learning Research Model license on the checkpoints; non-commercial research only. The
+        repository code is under Apple's separate sample-code license
+    context:
+      optional-preprocessing:
+        value: bria-rmbg-2.0
+        detail: the demo removes the background with BRIA RMBG-2.0 by default, licensed for non-commercial use, but
+          skips it for an image that already has transparency, and its --rembg_model flag accepts a permissively
+          licensed remover such as u2net, so it does not govern
+  confidence: high
+  note: The FLiTo checkpoints carry Apple's research-model license, which limits use to non-commercial scientific
+    research and excludes any commercial product or service. Apple publishes the training recipes and the object
+    lists it trained on, but not the rendered training data.
+  raw: weights:open(the 1-step and two 4-step generators, the flow-matching and MeanFlow teachers and the LiTo tokenizer
+    checkpoints on the Hub, ungated);data:partial(the train, validation and test object lists over the public Objaverse
+    and Objaverse-XL collections ship in the repository; the rendered training shards are not released, and the render
+    notebook does not reproduce the pipeline that made them);code:open(the distillation recipes, the MeanFlow teacher
+    recipe and scripts/train.py, beside the demo and inference code);license:Apple-AMLR(Apple Machine Learning Research
+    Model license on the checkpoints; non-commercial research only. The repository code is under Apple's separate
+    sample-code license);optional-preprocessing:bria-rmbg-2.0(the demo removes the background with BRIA RMBG-2.0 by
+    default, licensed for non-commercial use, but skips it for an image that already has transparency, and its --rembg_model
+    flag accepts a permissively licensed remover such as u2net, so it does not govern)
+  last_verified: '2026-12-28'
+  sources:
+  - url: https://huggingface.co/api/models/apple/FLiTo?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag
+    shows: 'Hub record for apple/FLiTo: "gated":false, "private":false, "disabled":false, cardData "license":"apple-amlr",
+      "pipeline_tag":"image-to-3d"; files flito_1step.ckpt, flito_4step_dmdinit.ckpt, flito_4step_mfinit.ckpt,
+      flito_teacher_fm.ckpt, flito_teacher_meanflow.ckpt, lito_new.ckpt and LICENSE; created 2026-12-14.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: b550c8225e77108398e8baaabca5ade8d9018120bebfe95d59a9251c75cc551f
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/apple/FLiTo/raw/main/LICENSE
+    shows: 'Apple Machine Learning Research Model license: use is granted "exclusively for Research Purposes", which
+      "does not include any commercial exploitation, product development or use in any commercial product or service".
+      Byte-identical to LICENSE_MODEL in the GitHub repository.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 343c50837f76e2536440b8fd0faf5038cf75e883b49334b79a2f826f55510c5b
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/apple-aiml-research/ml-flito/main/LICENSE_MODEL
+    shows: 'LICENSE_MODEL: the Apple Machine Learning Research Model license text, "Copyright (C) 2026 Apple Inc.",
+      the same bytes as the Hub copy.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 343c50837f76e2536440b8fd0faf5038cf75e883b49334b79a2f826f55510c5b
+    establishes:
+    - license
+  - url: https://huggingface.co/apple/FLiTo/raw/main/README.md
+    shows: 'Model card: "These checkpoints are released under the Apple Machine Learning Research Model license"; "The
+      demo''s default background remover, BRIA RMBG-2.0, is licensed for non-commercial use only."'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 08f2f9c823e6aecc2ffcad931064068e54901ff5de0791904518fdc65c88bed4
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/apple-aiml-research/ml-flito/main/LICENSE
+    shows: 'Repository LICENSE: Apple''s sample-code license, granting use, reproduction, modification and redistribution
+      of the Apple Software "with or without modifications".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 1100f00f045b24ddfa329dcaf24326db8e66080848b61cfaf96668062e862f75
+    establishes:
+    - license
+  - url: https://api.github.com/repos/apple-aiml-research/ml-flito
+    shows: 'Repository record for apple-aiml-research/ml-flito: "fork": false, "archived": false, license "spdx_id":
+      "NOASSERTION", "created_at": "2026-12-15T17:19:01Z", "pushed_at": "2026-12-21T18:18:21Z".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: cb17b04e43b2ef31a9c4eeb5e237a5f8efc95404df403c5cb85e796db6ec24b2
+    establishes:
+    - license
+    - code
+  - url: https://api.github.com/repos/apple-aiml-research/ml-flito/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree, "truncated": false: scripts/train.py, configs/flito/ (flito_1step, flito_4step_dmdinit,
+      flito_4step_dmdinit_stage1 and flito_4step_mfinit), configs/teachers/lito_meanflow.yaml, assets/data_splits/obj_split_dict.json
+      and objxl_split_dict.json, and notebooks/render_data.ipynb.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: e2ba7602a03001ed0af7c5fd11074b6283f9fbd13a5ea3e1373b15ed75c094d2
+    establishes:
+    - code
+    - data
+  - url: https://raw.githubusercontent.com/apple-aiml-research/ml-flito/main/README.md
+    shows: 'README: the repository contains "the training recipes: the FLiTo distillation recipes, and the MeanFlow LiTo
+      teacher two of them start from"; the data splits are "84,825 Objaverse and 155,275 ObjaverseXL training objects";
+      the render notebook "is a starting point for building a dataset, not the pipeline that rendered ours".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 215a57badeeb8005e0f89caf5b76057054d9bf4b4602d5c6b213e58faa161cb3
+    establishes:
+    - code
+    - data
+  - url: https://raw.githubusercontent.com/apple-aiml-research/ml-flito/main/demos/flito/fastapi_flito_demo.py
+    shows: 'Demo source: rembg_model_name = "bria-rmbg" by default; an RGBA input with transparency skips removal;
+      --rembg_model help: "The default, bria-rmbg (BRIA RMBG-2.0), is licensed for non-commercial use only (CC BY-NC
+      4.0); use e.g. u2net for a permissively licensed model."'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 2868e0e0e7a33d744984d9830937c7726962b01a681a35b421f3aadefc8b2c86
+    establishes:
+    - license
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 105,671 Hugging Face downloads of apple/FLiTo in the trailing 30 days, all of them since the repository
+    was created on 2026-12-14
+  note: Adoption is measured as Hugging Face downloads of the FLiTo repository. The Hub counts a request for any of its
+    six generator and teacher checkpoints as a download, so one user who compares several generators side by side, or
+    runs a training recipe, counts more than once, and ten public Spaces that host the demo fetch the checkpoints too.
+  sources:
+  - url: https://huggingface.co/api/models/apple/FLiTo?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag
+    shows: 'Hub record for apple/FLiTo: "downloads":105671, "downloadsAllTime":105671, "library_name":"ml-flito", "createdAt":"2026-12-14T20:22:01.000Z".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: b550c8225e77108398e8baaabca5ade8d9018120bebfe95d59a9251c75cc551f
+  - url: https://raw.githubusercontent.com/huggingface/huggingface.js/main/packages/tasks/src/model-libraries.ts
+    shows: 'Hub library registry entry "ml-flito": countDownloads: `path:flito_*.ckpt`, so every request for a flito_*.ckpt
+      file counts as a download.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: a60e1cc5f4866118e5a83afb4344a9e7fa34a09906e717d519cc405cd916611e
+  - url: https://huggingface.co/api/models/apple/FLiTo?expand[]=spaces&expand[]=downloads&expand[]=likes&expand[]=trendingScore
+    shows: 'Hub record for apple/FLiTo: ten Spaces use the model, among them "townbox/FLiTo", "mikeaskew4/FLiTo-direct"
+      and "javipercor/FLiTo-Studio".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: dc25e968d4849546ee2585b378c4f3b013a1f85aa09cba3b925c01ce66929a27
+capability:
+  score: 3
+  basis: benchmark
+  basis_detail: 'FLiTo paper (arXiv 2612.29504, ICLR 2027), Table 1: input-view and novel-view image metrics and Uni3D
+    geometry alignment on 1,000 held-out Objaverse-XL objects, against TRELLIS and SAM 3D Objects, which the 3D Arena
+    image-to-3D render board ranks; no FLiTo entry on either 3D Arena board'
+  value: 'FLiTo 4-step (DMD init) against 25-step SAM 3D Objects in the paper''s Table 1: novel-view FID 10.21 against
+    18.36 and KID 0.886 against 3.46 (lower is better), PickScore 19.66 against 19.59, HPS 4.065 against 4.047, Uni3D
+    0.383 against 0.392. Against 25-step TRELLIS: FID 10.21 against 12.48, KID 0.886 against 1.31, HPS 4.065 against
+    4.348, Uni3D 0.383 against 0.390. On the 3D Arena render board, 25 entries as served 2026-12-28, TRELLIS-3DGS is
+    2nd and SAM-3D-Objects-3DGS 12th; FLiTo is not listed.'
+  relative_to: sam-3d
+  relation: at
+  confidence: low
+  note: FLiTo is not ranked on the public image-to-3D arena, so it is placed on its authors' comparison. There its 4-step
+    model beats SAM 3D Objects, just above the arena's midpoint, and TRELLIS, near its top, on novel-view image quality,
+    while trailing both slightly on geometry alignment. The results come from Apple's own run on its own held-out
+    objects rather than from arena votes.
+  comparison:
+    last_attested: '2026-12-28'
+    sources:
+    - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
+      shows: 'Re-read of the peer: "SAM-3D-Objects-3DGS" 12th of 25 on the render board (score 1269, 1456 votes), in
+        its upper half.'
+      accessed: '2026-12-28'
+      http_status: 200
+      content_sha256: 9da92a62343e08e08f2df3e0cc67d417033f885f6b545dca99aaccb3138b8e6d
+  last_verified: '2026-12-28'
+  sources:
+  - url: https://arxiv.org/html/2612.29504v1
+    shows: 'Table 1, "Quantitative comparison of few-step 3D generation methods": ours (DMD init) novel-view FID 10.21,
+      KID 0.886, pick 19.66, hps 4.065, uni3d 0.383; SAM3D 18.36, 3.46, 19.59, 4.047, 0.392; TRELLIS 12.48, 1.31,
+      19.59, 4.348, 0.390. "We use the same evaluation set as LiTo (chang2026lito), which contains 1000 unseen objects
+      from ObjaverseXL."'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 8dd84bec890b0d0f444ae886d49487136c10b240dd21a8818b60778e66fb1f53
+  - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
+    shows: 'Render board, 25 entries: "TRELLIS-3DGS" 2nd (score 1401), "TRELLIS" 6th, "SAM-3D-Objects-3DGS" 12th (score
+      1269); no FLiTo entry.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 9da92a62343e08e08f2df3e0cc67d417033f885f6b545dca99aaccb3138b8e6d
+  - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=topology
+    shows: Topology board, 23 entries; no FLiTo entry.
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 1849a711566ffcbc6c748809b9802afbb9560067f91fb41382030f37d919778e

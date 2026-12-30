@@ -31,7 +31,7 @@ directly beneath it. `build/prose_worklist.py` counts both on any tree, and
 `tests/test_score_notes.py` holds both at zero.
 
 So the test for every sentence in a published field is: **would a careful reader who has never
-opened `sources/rubrics/` understand it, and does it tell them something the page does not
+opened `methods/gap_map_v1/rubrics/` understand it, and does it tell them something the page does not
 already show?** A sentence that fails the first half is rewritten in plain terms. A sentence
 that fails the second half is deleted.
 
@@ -551,7 +551,7 @@ states (link instead) or narrates a sweep (that is `docs/sweeps/`). A `strapline
 and is one or two sentences about the category's shape today, without counts that a build
 could interpolate instead.
 
-**YAML `#` comments** in `sources/rubrics/`, `sources/registry/`, `signal_routing.yaml`,
+**YAML `#` comments** in `methods/gap_map_v1/rubrics/`, `sources/registry/`, `signal_routing.yaml`,
 `evidence_policy.yaml` and the other config files are ignored by every consumer. Two kinds are
 worth keeping: a one-line clarifier beside a key whose reading is not obvious (why `'yes'` is
 quoted under YAML 1.1; what `reads:` selects), and a one-line pointer to the reference document

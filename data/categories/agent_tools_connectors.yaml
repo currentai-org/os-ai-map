@@ -1,0 +1,88 @@
+name: agent_tools_connectors
+display_name: Agent tools & connectors
+description: 'Adapters that put a system an agent does not own within its reach: servers exposing one product''s
+  operations, catalogs spanning many, and the browser-control layer.'
+strapline: 'Connectors are mostly open, and the credential vault is where the money is: ACI.dev publishes the
+  OAuth machinery that Zapier and Pipedream sell, Klavis publishes its servers but keeps its OAuth brokering
+  on its hosted platform, and OpenConnector publishes its source under a license that restricts offering it
+  as a hosted service. A connector does more the more it handles for you, whether running the sign-in and holding
+  the tokens, hosting the calls or reaching many services rather than one; most single-service tools here leave
+  the credentials to you.'
+weights:
+  adopt: 0.6
+  cap: 0.4
+scoring_recipe:
+  version: 1
+  extends: software
+  derived_from:
+    method: shared software ladder, verified against the hand-authored scores
+    verified_on: '2026-08-30'
+    checker: build/check_rubric.py
+  note: "Capability here measures WHAT THE ADAPTER ITSELF ADDS between an agent and the system behind it.\n\
+    Not how much of that system it covers - two ladder designs tried that and both failed review, for\nthe\
+    \ same reason: a connector's coverage can only be stated as a proportion of its target, the\ntargets here\
+    \ are incomparable (GitHub's API, a Postgres instance, a browser, a sandboxed directory),\nand any rule\
+    \ loose enough to span them can be gamed by narrowing the target.\n\nThree questions, the same three for\
+    \ every product, each answerable from the product's own\ndocumentation:\n\n  ONE SYSTEM OR MANY?      does\
+    \ it adapt a single product, or a catalogue of them?\n  DOES IT HOLD CREDENTIALS? does the product manage\
+    \ authentication on the caller's behalf - OAuth it\n                            performs, tokens it stores\
+    \ and refreshes - or does the caller supply a\n                            secret the product merely passes\
+    \ through?\n  DOES IT HOST EXECUTION?   does the adapter run somewhere the caller does not operate?\n\n\
+    \  1  raw passthrough: the target's interface re-exposed with no curation.\n  3  a curated tool surface\
+    \ over ONE system, with credentials supplied by the caller.\n  4  band 3 plus credentials the product manages,\
+    \ or execution it hosts.\n  5  a catalogue spanning MANY systems, with both.\n\nA supplied secret is not\
+    \ managed credentials, and the test is whether the PRODUCT RUNS AN\nAUTHENTICATION FLOW - not whether the\
+    \ word OAuth appears in its README. `github-mcp` and\n`notion-mcp` operate remote servers that perform\
+    \ the OAuth install against the host, so the caller\nnever handles a token: band 4. `postgres-mcp` takes\
+    \ a `DATABASE_URI` the caller sets,\n`playwright-mcp` a `--storage-state` file the caller points at, `filesystem-mcp`\
+    \ nothing at all, and\n`slack-mcp` - which an earlier draft put at 4 on the strength of the word OAuth\
+    \ - asks the caller to\ncreate a Slack app and copy its token, or to paste a snippet into the browser console\
+    \ and read one\nout of local storage. All four are band 3.\n\nWHAT THIS LADDER DOES NOT MEASURE, stated\
+    \ because the first two designs did: how much of the target\nis reachable. A server exposing nine PostgreSQL\
+    \ operations and one exposing ninety band the same\nhere, and that is a deliberate loss. The alternative\
+    \ was a number nobody could reproduce.\n\nTHE DISTRIBUTION, reported under `capability.md`: 15 at band 3,\
+    \ 4 at band 4, 7 at band 5 and 2\nabstaining, over 28 products - widest rung 58% of the twenty-six banded.\
+    \ Band 3 is the bulge and it is\na real cluster: fifteen products are a curated tool surface over one system\
+    \ with the caller supplying\nwhatever secret is needed, which is what most MCP servers and every browser-driving\
+    \ library are. The\nladder's two questions then split the rest cleanly - four products hold credentials\
+    \ or host\nexecution for one system, and seven do both across many.\n\nTWO PRODUCTS ABSTAIN because they\
+    \ are not adapters, and both are placement questions rather than\nscoring ones. `lightpanda` IS a browser\
+    \ - it implements the DOM and the Chrome DevTools Protocol -\nso it is the system other products here adapt\
+    \ rather than an adapter. `yomo` is a serverless runtime\nfor LLM function calling: nothing sits behind\
+    \ it, it is where a function runs. `yomo`'s destination\nis `deployment`, whose recipe carries no capability\
+    \ ladder at all, so moving it there today would\nrelocate the defect this split exists to remove."
+comments: "THE SLUG CHANGED ON 2026-09-17, from `agent_tools_protocols` to `agent_tools_connectors`. The old\n\
+  one had stopped describing the category: the protocols and the SDKs left for `agent_protocols` the\nsame\
+  \ day, and a slug saying `protocols` on a roster with none in it is the drift this map's own\nrules exist\
+  \ to catch. There is no alias mechanism for a category slug the way there is for a\nproduct, so this note\
+  \ is the mapping - anything in the corpus that says `agent_tools_protocols`\nmeans this category as it was\
+  \ before the split.\n\nREFERENCES TO THE OLD SLUG ARE LEFT ALONE WHERE THEY RECORD HISTORY. `sources/resolution_ledger.yaml`\n\
+  carries 31 of them in verdicts decided under #413, and four score notes say a product \"moved out of\nagent_tools_protocols\"\
+  \ - each describes a decision taken while that was the name, and rewriting them\nwould make the record say\
+  \ something that was not true on its own date. References that name this\ncategory as a thing that exists\
+  \ NOW were updated, because a reader following one has to be able to\nfind it.\n\nThis category was `Agent\
+  \ tools & protocols` and is now the connector half of it. It\nkept the slug because a category slug is consumed\
+  \ by the front end and by every serialized payload,\nand renaming one is a retirement with aliases rather\
+  \ than an edit; the display name and the\ndefinition carry the change.\n\nWHAT LEFT, across three pull requests\
+  \ closing #430:\n  2026-09-16  `docling`, `marker`, `mineru`, `markitdown` to `document_conversion`\n  2026-09-17\
+  \  `firecrawl`, `crawl4ai`, `serper`, `exa-search-api`, `tavily-search-api`,\n              `perplexity-sonar-api`,\
+  \ `google-grounding-api`, `searxng`, `apify`, `jina-reader`,\n              `context7` to `search_retrieval`\n\
+  \  2026-09-17  `model-context-protocol`, `agent2agent-protocol`, `mcp-python-sdk`,\n              `mcp-typescript-sdk`,\
+  \ `mcp-go`, `fastmcp`, `mcp-inspector` to `agent_protocols`\n  2026-09-17  `algolia-ai-search` to `storage`\n\
+  \nTHE CAPABILITY LADDER IS NEW, and the honest reason is that there was not one before: this\ncategory's\
+  \ `scoring_recipe` carried an openness note and no capability section at all, while its\nbands pointed at\
+  \ `docling` as an anchor - a document converter that left the category on 2026-09-16.\nEvery band on this\
+  \ roster has been re-read against the ladder above rather than converted.\n\n`algolia-ai-search` moves to\
+  \ `storage` in this change rather than waiting: it searches the catalogue\na customer loads into it, which\
+  \ is `storage`'s question and not this one, and its peers -\nElasticsearch, Meilisearch, Typesense, Orama\
+  \ - are all already there. Its capability was re-read\nagainst `storage`'s own ladder rather than carried\
+  \ over.\n\nCOMPUTER CONTROL FOR AGENTS, by R-2026-12-21-a (#1316). A server or CLI that hands\
+  \ another agent the controls of a desktop, a phone or a device (Windows-MCP, Mobile MCP,\
+  \ agent-desktop, Cua Driver) is an adapter in the sense above, with the operating system as the\
+  \ system behind it, and the same three questions place it. A product that runs its own computer-use\
+  \ loop belongs in orchestration_agents instead. Where a product does both, what it does decides, not\
+  \ how it is marketed: whether its working surface is the tool calls an outside agent makes, or a loop\
+  \ of its own that plans and acts, read from its documented interfaces and code. A change in marketing\
+  \ does not move a product whose function has not changed. A vendor with several products under one\
+  \ name is placed product by product: Cua Driver is here, while the Cua sandbox SDK, Lume and Cua\
+  \ Bench are separate candidates."

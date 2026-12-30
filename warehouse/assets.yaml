@@ -129,11 +129,11 @@ assets:
     is a maintainer step, runbook at docs/operations/deploy-scoring-trace.md. First published
     2026-08-27 (2,284 rows, declaration eb828b57b14d).'
   retirement_reason: 'no reviewed consumer as of 2026-08-27, because it was deployed that day and its
-    consumer does not exist yet: the Phase-7 retirement of the duplicate warehouse openness
-    computation (ADR-001) is what will read the trace, once evaluation.axis_results dual-runs green
-    across releases. A "nothing uses it yet" finding, not a "nobody wants it" one -- and the derived
-    predicate cannot tell those apart, which is why the label is required here. NOT a deletion
-    candidate; this table is the replacement, not the thing retired.'
+    consumer does not exist yet: the decision to switch openness to the platform (ADR-006) is what
+    will read the trace, as evidence that the two openness computations agree across releases. A
+    "nothing uses it yet" finding, not a "nobody wants it" one -- and the derived predicate cannot
+    tell those apart, which is why the label is required here. NOT a deletion candidate before
+    openness switches.'
   retirement_issue: '#384'
   dataset_id: 55a4311d-7659-4811-a4c5-7ff167ef5eef
   status: active
@@ -170,11 +170,11 @@ assets:
     runbook at docs/operations/deploy-scoring-trace.md. First published 2026-08-27 (522 rows,
     declaration eb828b57b14d).'
   retirement_reason: 'no reviewed consumer as of 2026-08-27, because it was deployed that day and its
-    consumer does not exist yet: the Phase-7 retirement of the duplicate warehouse openness
-    computation (ADR-001) is what will read the trace, once evaluation.axis_results dual-runs green
-    across releases. A "nothing uses it yet" finding, not a "nobody wants it" one -- and the derived
-    predicate cannot tell those apart, which is why the label is required here. NOT a deletion
-    candidate; this table is the replacement, not the thing retired.'
+    consumer does not exist yet: the decision to switch openness to the platform (ADR-006) is what
+    will read the trace, as evidence that the two openness computations agree across releases. A
+    "nothing uses it yet" finding, not a "nobody wants it" one -- and the derived predicate cannot
+    tell those apart, which is why the label is required here. NOT a deletion candidate before
+    openness switches.'
   retirement_issue: '#384'
   dataset_id: 55a4311d-7659-4811-a4c5-7ff167ef5eef
   status: active
@@ -209,11 +209,11 @@ assets:
     step, runbook at docs/operations/deploy-scoring-trace.md. First published 2026-08-27 (2,734
     rows, declaration eb828b57b14d).'
   retirement_reason: 'no reviewed consumer as of 2026-08-27, because it was deployed that day and its
-    consumer does not exist yet: the Phase-7 retirement of the duplicate warehouse openness
-    computation (ADR-001) is what will read the trace, once evaluation.axis_results dual-runs green
-    across releases. A "nothing uses it yet" finding, not a "nobody wants it" one -- and the derived
-    predicate cannot tell those apart, which is why the label is required here. NOT a deletion
-    candidate; this table is the replacement, not the thing retired.'
+    consumer does not exist yet: the decision to switch openness to the platform (ADR-006) is what
+    will read the trace, as evidence that the two openness computations agree across releases. A
+    "nothing uses it yet" finding, not a "nobody wants it" one -- and the derived predicate cannot
+    tell those apart, which is why the label is required here. NOT a deletion candidate before
+    openness switches.'
   retirement_issue: '#384'
   dataset_id: 55a4311d-7659-4811-a4c5-7ff167ef5eef
   status: active
@@ -354,6 +354,9 @@ assets:
   read_by:
     build:
     - build/adoption_measurements.py
+  platform_model_consumers:
+  - currentai.int_gap_map_observations.observation_readings
+  - currentai.int_gap_map_observations.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -446,6 +449,10 @@ assets:
   population: gap_map
   release_path: true
   role: governed-output
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -512,6 +519,10 @@ assets:
   read_by:
     models:
     - warehouse/models/identity/membership_edges.sql
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -567,6 +578,10 @@ assets:
     - warehouse/models/int_candidates/new_candidates.py
   platform_model_consumers:
   - currentai.gap_map_analysis.product_scores_enriched
+  - currentai.stg_os_ai_map.categories
+  - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -615,6 +630,10 @@ assets:
   read_by:
     models:
     - warehouse/models/scores/openness_facts.sql
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -639,6 +658,10 @@ assets:
   read_by:
     models:
     - warehouse/models/scores/openness_facts.sql
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -665,6 +688,10 @@ assets:
     - warehouse/models/evidence/product_evidence.sql
     - warehouse/models/scores/openness_computed.sql
     - warehouse/models/scores/openness_facts.sql
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -762,6 +789,10 @@ assets:
   read_by:
     models:
     - warehouse/models/identity/org_edges.sql
+  platform_model_consumers:
+  - currentai.int_gap_map.link_candidates
+  - currentai.int_gap_map.run_record
+  - currentai.int_gap_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -788,6 +819,10 @@ assets:
     - warehouse/models/identity/org_edges.sql
   platform_model_consumers:
   - currentai.gap_map_analysis.product_scores_enriched
+  - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.organizations
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -855,6 +890,11 @@ assets:
     - notebooks/long-tail-explorer.py
   platform_model_consumers:
   - currentai.gap_map_analysis.product_scores_enriched
+  - currentai.int_gap_map_discovery.candidates
+  - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.product_artifacts
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -883,6 +923,11 @@ assets:
     models:
     - warehouse/models/evidence/product_evidence.sql
     - warehouse/models/scores/openness_facts.sql
+  platform_model_consumers:
+  - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.product_categories
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -905,6 +950,11 @@ assets:
   population: gap_map
   release_path: true
   role: governed-output
+  platform_model_consumers:
+  - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.product_lineage
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -929,6 +979,11 @@ assets:
   read_by:
     models:
     - warehouse/models/evidence/product_evidence.sql
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.checks
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -950,6 +1005,11 @@ assets:
   population: gap_map
   release_path: true
   role: governed-output
+  platform_model_consumers:
+  - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.product_organizations
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -977,6 +1037,10 @@ assets:
     models:
     - warehouse/models/evidence/product_evidence.sql
     - warehouse/models/int_source_checks/openness_source_checks.py
+  platform_model_consumers:
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1023,6 +1087,10 @@ assets:
     - warehouse/models/int_source_checks/openness_source_checks.py
   platform_model_consumers:
   - currentai.gap_map_analysis.product_scores_enriched
+  - currentai.int_gap_map_signals.repo_comparison
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1052,6 +1120,10 @@ assets:
     - warehouse/models/scores/openness_facts.sql
   platform_model_consumers:
   - currentai.gap_map_analysis.product_scores_enriched
+  - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.products
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1066,6 +1138,43 @@ assets:
   status: active
   materialized: true
   verified_at: '2026-08-20'
+- id: registry.publish_loads
+  table: currentai.registry.publish_loads
+  kind: registry
+  authority: repo
+  population: gap_map
+  release_path: false
+  role: governed-data
+  platform_model_consumers:
+  - currentai.int_gap_map.gate_check
+  - currentai.int_gap_map.run_record
+  - currentai.int_gap_map.source_counts
+  - currentai.int_gap_map_discovery.source_freshness
+  - currentai.int_gap_map_observations.gate_check
+  - currentai.int_gap_map_observations.source_counts
+  - currentai.int_gap_map_signals.checks
+  - currentai.int_gap_map_signals.gate_check_core
+  - currentai.int_gap_map_signals.repo_score_files
+  - currentai.int_gap_map_signals.run_record
+  - currentai.int_gap_map_signals.score_log
+  - currentai.int_gap_map_signals.source_counts
+  - currentai.stg_os_ai_map.gate_check
+  - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
+  consumer_checks:
+    repository: checked
+    platform_notebooks: checked
+    platform_models: checked
+    external: unknown
+  external_consumers: none_confirmed
+  grain: one row per registry table loaded by the last complete publish, naming the commit it was built from
+  producer: build/publish_registry.py
+  refresh: CI push on merge to main, after every other registry table has loaded
+  dataset_id: 6b735d7b-e38e-41e8-a951-d4d7f3fbf331
+  status: staged
+  materialized: false
+  verified_at: '2026-12-29'
 - id: registry.resolution_ledger
   table: currentai.registry.resolution_ledger
   kind: registry
@@ -1079,6 +1188,9 @@ assets:
     - warehouse/models/identity/digest.sql
     - warehouse/models/identity/equivalence_edges.sql
     - warehouse/models/int_candidates/new_candidates.py
+  platform_model_consumers:
+  - currentai.int_gap_map_discovery.candidates
+  - currentai.int_gap_map_discovery.source_freshness
   consumer_checks:
     repository: checked
     platform_notebooks: checked
@@ -1107,6 +1219,11 @@ assets:
     - warehouse/models/identity/equivalence_edges.sql
     - warehouse/models/identity/membership_edges.sql
     - warehouse/models/int_candidates/new_candidates.py
+  platform_model_consumers:
+  - currentai.stg_os_ai_map.loads
+  - currentai.stg_os_ai_map.run_record
+  - currentai.stg_os_ai_map.source_counts
+  - currentai.stg_os_ai_map.tail_products
   consumer_checks:
     repository: checked
     platform_notebooks: checked

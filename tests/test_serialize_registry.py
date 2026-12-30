@@ -108,6 +108,17 @@ def test_orphan_products_are_errors():
     assert any("'lonely' has no organization" in e for e in errors)
 
 
+def test_a_product_with_no_category_has_no_category_row_where_that_is_allowed():
+    sources = _sources(
+        products={"loose": {"display_name": "Loose", "type": "software"}},
+        organizations={"ai2": {"products": ["loose"]}},
+    )
+    tables, errors, _ = build_registry(sources | {"category_optional": True})
+    assert errors == []
+    assert [row["slug"] for row in tables["products"]] == ["loose"]
+    assert tables["product_categories"] == []
+
+
 def test_category_outside_every_arc_is_an_error():
     sources = _sources(categories={"floating": {"weights": {}, "products": []}})
     _, errors, _ = build_registry(sources)
@@ -484,6 +495,7 @@ def test_arxiv_ids_normalize_from_every_form():
     so the DOI is derivable as 10.48550/arXiv.<id> without further parsing."""
     assert artifact_id("arxiv", "https://arxiv.org/abs/2110.14168") == "2110.14168"
     assert artifact_id("arxiv", "https://arxiv.org/pdf/2009.03300v3") == "2009.03300"
+    assert artifact_id("arxiv", "https://arxiv.org/pdf/2009.03300v3.pdf") == "2009.03300"
     assert artifact_id("arxiv", "arxiv:1803.05457") == "1803.05457"
     assert artifact_id("arxiv", "2311.12022") == "2311.12022"
 

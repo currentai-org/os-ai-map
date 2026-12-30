@@ -112,7 +112,7 @@ scale two orders below the other.
 
 ## The bands
 
-Declared per **product type** in `sources/rubrics/<type>.yaml`, serialized by
+Declared per **product type** in `methods/gap_map_v1/rubrics/<type>.yaml`, serialized by
 `build/serialize_rubric.py` into `currentai.registry.adoption_bands`, and read from there by
 the scoring models. Four declarations rather than one per category, because the scale is a property of
 what the thing IS, which is what the rubrics are already keyed on.
@@ -950,6 +950,6 @@ written from the series above, or it is not written.
 - `docs/reference/evidence-and-freshness.md` — how any axis earns `last_verified`, and the gates
 - `docs/reference/evidence-and-freshness.md` — what `last_verified` means, and the refresh window
 - `docs/reference/openness.md` — the openness ladders, the other scored axis
-- `sources/rubrics/<type>.yaml` — where the bands are declared
+- `methods/gap_map_v1/rubrics/<type>.yaml` — where the bands are declared
 - `sources/signal_routing.yaml` — which signal is authoritative for which dimension
 - `docs/schemas/score.schema.json` — the field definitions and the `signal_type` enum

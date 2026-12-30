@@ -5,6 +5,18 @@ strapline: 'The open side leads: open sandboxes and runtimes outweigh the propri
 weights:
   adopt: 0.6
   cap: 0.4
+scoring_recipe:
+  version: 1
+  derived_from:
+    method: reverse-engineered from hand-authored scores, then verified
+    verified_on: '2026-07-30'
+    checker: build/check_rubric.py
+  note: >-
+    First SOFTWARE category. The ladder below is written to be shared by the other nine,
+    which is why its vocabulary is deliberately thin: two dimensions and four license
+    tiers, and no `otherwise` rule. See docs/reference/openness.md.
+
+  extends: software
 products:
 - e2b-sandbox
 - daytona-sandbox
@@ -35,18 +47,6 @@ products:
 - bubblewrap
 - agent-substrate
 - smolvm
-scoring_recipe:
-  version: 1
-  derived_from:
-    method: reverse-engineered from hand-authored scores, then verified
-    verified_on: '2026-07-30'
-    checker: build/check_rubric.py
-  note: >-
-    First SOFTWARE category. The ladder below is written to be shared by the other nine,
-    which is why its vocabulary is deliberately thin: two dimensions and four license
-    tiers, and no `otherwise` rule. See docs/reference/openness.md.
-
-  extends: software
 comments: 'ray left this category on 2026-09-15 for ml_orchestration, taking the roster from 27 to 26. It had
   been the anomaly here rather than a member: this category''s capability ladder is a single ordering on isolation
   strength - every other product is a sandbox, a microVM or a sandbox service, banded on isolation tier, cold

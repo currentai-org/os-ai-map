@@ -1,0 +1,160 @@
+product: claude-code-router
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI; root LICENSE, copyright 2025 musistudio
+    source:
+      value: public
+      detail: GitHub, the desktop app, CLI, web UI and core gateway packages; the protocol engine it bundles builds from the
+        MIT-licensed The-NeXT-AI/ai-gateway repository at a pinned public commit
+    core-gated:
+      value: ungated
+      detail: one root MIT LICENSE, no ee, enterprise, commercial or proprietary path, and the README asks for donations and
+        sponsorship but describes no paid tier
+  confidence: medium
+  note: Claude Code Router's desktop app, command-line tool and web interface build from one public repository under MIT,
+    and the protocol engine it bundles comes from a separate MIT repository by the same developer, which release builds check
+    out at a pinned public commit. Nothing is sold beside it; the project asks only for donations and sponsorship.
+  raw: license:MIT(OSI; root LICENSE, copyright 2025 musistudio);source:public(GitHub, the desktop app, CLI, web UI and core
+    gateway packages; the protocol engine it bundles builds from the MIT-licensed The-NeXT-AI/ai-gateway repository at a pinned
+    public commit);core-gated:ungated(one root MIT LICENSE, no ee, enterprise, commercial or proprietary path, and the README
+    asks for donations and sponsorship but describes no paid tier)
+  last_verified: '2026-12-28'
+  sources:
+  - url: https://api.github.com/repos/musistudio/claude-code-router
+    shows: 'Repo record for musistudio/claude-code-router: "fork": false, "archived": false, "spdx_id": "MIT", "description":
+      "One local control plane for every AI agent: route across models, fuse new capabilities, orchestrate tools, and stay
+      fully in control.", owner "type": "User".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: ac2d12fad2f216c2b609e0eefe79b0bd7cee2d606ff9971b814f8ac19a1f8687
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/musistudio/claude-code-router/main/LICENSE
+    shows: 'LICENSE body: the stock "MIT License" text, "Copyright (c) 2025 musistudio".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 20e078455c0d684ded1ed410cbc48c59b9b1da14a3a72ba9ec6301db1fdc9bb4
+    establishes:
+    - license
+  - url: https://api.github.com/repos/musistudio/claude-code-router/git/trees/HEAD?recursive=1
+    shows: The recursive tree, not truncated, lists 1,105 entries, including packages/cli, packages/core (with src/gateway,
+      src/routing and src/providers), packages/electron and packages/ui, and no ee, enterprise, commercial or proprietary
+      path.
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 7ee8a8a194eb9e07b6594f7ef6911b08401f4e528434cc5894f546d8526a51ae
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/musistudio/claude-code-router/main/.github/actions/prepare-release-gateway/action.yml
+    shows: 'Release action "Build and verify upstream gateway source for release artifacts": checks out "repository: The-NeXT-AI/ai-gateway"
+      at "ref: 0a2c0abd48d2144ed0ac2ce4d954a661c51ffcb1", applies the two CCR patches, then runs "npm run build" and "npm
+      pack".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 7f0bee237e16ece787e37c83a86cb15845a2a85d0562f40f0cc4167cdeadc1f1
+    establishes:
+    - source
+  - url: https://api.github.com/repos/the-next-ai/ai-gateway
+    shows: 'Repo record for The-NeXT-AI/ai-gateway: "private": false, "fork": false, "archived": false, "spdx_id": "MIT".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 4d74fdf77f769312f3939fda5ef4e8dc79e14f27880e98fcc3e5481dc591cb6f
+    establishes:
+    - source
+  - url: https://api.github.com/repos/The-NeXT-AI/ai-gateway/commits/0a2c0abd48d2144ed0ac2ce4d954a661c51ffcb1
+    shows: Commit 0a2c0abd, 2026-10-09, "Fix Anthropic tool IDs, virtual model streaming and raw traces", public in The-NeXT-AI/ai-gateway
+      on branch feat/v1.0.22.
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 0b0ea5b5fc3e2cbee901e5627d7182910d4ae5f6498f88137fcb5691900a64d5
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/musistudio/claude-code-router/main/packages/cli/package.json
+    shows: 'npm CLI manifest: "name": "@musistudio/claude-code-router", "license": "MIT", "bin": {"ccr": "dist/main/cli.js"},
+      with "@the-next-ai/ai-gateway": "^1.0.21" among its dependencies.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 36a4fff4e056178b53dc1f2b24adb3500c79afe7998ed16e8f61169c979fd12f
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/musistudio/claude-code-router/main/README.md
+    shows: 'README, "Support & Sponsoring": "If you find this project helpful, please consider sponsoring its development",
+      with Ko-fi, PayPal, Alipay and WeChat Pay links, and "This project is licensed under the [MIT License](LICENSE)."'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 1e202b89934571f0102d68e7fbff5d7502bdd4405e6381abb7bcea51f044aebf
+    establishes:
+    - core-gated
+adoption:
+  level: 2
+  reach: 10K-100K
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 72,962 npm downloads of @musistudio/claude-code-router from 2026-11-28 to 2026-12-27
+  note: Adoption is measured by monthly npm downloads of @musistudio/claude-code-router, the command-line build of the gateway,
+    as a proxy for use rather than a count of users. Downloads of the desktop app, which the README recommends and which installs
+    from GitHub releases, and locally built Docker images are not included.
+  sources:
+  - url: https://api.npmjs.org/downloads/point/last-month/@musistudio/claude-code-router
+    shows: 'npm downloads point API: 72,962 downloads for @musistudio/claude-code-router over 2026-11-28 to 2026-12-27.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: b37df3818f7dcf9660c2c1beaff310b56d685ca1428c264d7883c72e6d827a4f
+  - url: https://registry.npmjs.org/@musistudio/claude-code-router
+    shows: 'Registry record: "latest": "3.1.6", license MIT, repository "git+ssh://git@github.com/musistudio/claude-code-router.git",
+      96 versions since 2025-06-10.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: b0b55db6b535bd6293c2fa7933c6b2fa704bd8cd68de0e9d1d86d937ccd78c62
+  - url: https://raw.githubusercontent.com/musistudio/claude-code-router/main/README.md
+    shows: Quick Start lists "Desktop app (recommended)" from GitHub releases, then "npm install -g @musistudio/claude-code-router@latest",
+      which "starts the same gateway and a browser-based management UI without Electron", then Docker.
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 1e202b89934571f0102d68e7fbff5d7502bdd4405e6381abb7bcea51f044aebf
+capability:
+  score: 3
+  basis: feature_matrix
+  value: 'Providers: OpenAI Chat and Responses, Anthropic Messages, Gemini, OpenRouter, DeepSeek, SiliconFlow, Moonshot, Mistral,
+    Z.AI, Bailian and custom compatible endpoints, with protocol probing, model discovery and credential pools; routing: conditions
+    on headers and bodies, rewrites, retries and ordered fallbacks; access: client keys with expiry and request, token and
+    image limits; observability: request logs with resolved route, latency, tokens, estimated cost and agent traces; extensions:
+    Fusion vision and web search, ToolHub over MCP servers, gateway plugins; profiles for ten coding agents. A local gateway
+    for one user; no published benchmark.'
+  confidence: medium
+  relative_to: otari
+  relation: at
+  comparison:
+    last_attested: '2026-12-28'
+    sources:
+    - url: https://cdn.jsdelivr.net/gh/mozilla-ai/otari@main/README.md
+      shows: 'Otari README: "Route one endpoint to 40+ providers, issue virtual keys, enforce budgets, and track usage", and
+        "Claude Code, Codex, OpenCode and pi are connected" through "otari setup".'
+      accessed: '2026-12-28'
+      http_status: 200
+      content_sha256: 1359124ba47567388ac862c93a73690300cf1b49f878643a6e1d9a3b45061ad1
+    - url: https://blog.mozilla.ai/otari-own-your-ai-stack/
+      shows: 'Otari launch post: "Virtual API keys: Hashed, named, optionally-expiring keys bound to a user", "Per-user spending
+        caps with configurable reset windows" and "Sandboxed code execution. A Docker-isolated Python REPL".'
+      accessed: '2026-12-28'
+      http_status: 200
+      content_sha256: 35ae28f98b151377d17c87b60fc89c21636dcde709ca06d9f37c9daec8f8612c
+  note: Claude Code Router puts many provider protocols and custom endpoints behind one local endpoint, with rule-based routing,
+    retries and fallbacks, client keys with usage limits, and request logs with cost, which matches what Otari offers with
+    its virtual keys, budgets and usage tracking. It is built for one developer's machine rather than as an organization-wide
+    gateway with team budgets and guardrails, which is what sets the leading gateways a step higher.
+  last_verified: '2026-12-28'
+  sources:
+  - url: https://raw.githubusercontent.com/musistudio/claude-code-router/main/README.md
+    shows: 'README, "Core capabilities": "Presets and custom endpoints; protocol probing; model discovery; connectivity checks",
+      "conditions on headers and bodies; prefixes; rewrites; retries; ordered fallbacks", "Separate CCR client keys with expiration
+      and local request, token, and image limits", and "Fusion models; ToolHub".'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 1e202b89934571f0102d68e7fbff5d7502bdd4405e6381abb7bcea51f044aebf

@@ -72,7 +72,7 @@ Because the digest and this identity code are both read from the working tree wh
 ``source_git_sha`` is ``HEAD``, a worktree that disagrees with ``HEAD`` yields an id no commit can
 reproduce. ``resolve`` therefore FAILS CLOSED on either kind of disagreement: a dirty TRACKED file
 anywhere (dirty declarations, or a dirty ``build/declaration_version.py`` / future evaluator), or
-an UNTRACKED file under ``sources/`` (a declaration the commit does not carry). The digest itself
+an UNTRACKED file under ``sources/``, ``data/`` or ``methods/`` (a declaration the commit does not carry). The digest itself
 reads only tracked files, so an untracked file cannot enter it silently; the guard additionally
 refuses it so the mismatch surfaces rather than passing. A diagnostic value over a dirty tree
 requires an explicit opt-in (``allow_dirty`` / CLI ``--allow-dirty``).
@@ -95,6 +95,9 @@ import sys
 from pathlib import Path
 
 import yaml
+
+from build import convert_layout
+from build.rubrics import RUBRICS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -130,6 +133,10 @@ DECLARATION_INPUTS: tuple[str, ...] = (
     "taxonomy.yaml",
     "verification_queue.yaml",
 )
+
+# Declaration inputs kept outside sources/. The digest keys them by name, so moving one there left it
+# unchanged.
+LOCATIONS: dict[str, str] = {"rubrics": RUBRICS}
 
 # Policy inputs — excluded from source_content_digest because they carry their OWN version and
 # are applied in a downstream layer, not in the declaration compile. The binding has TWO parts,
@@ -332,14 +339,22 @@ def declaration_content(root: Path | None = None) -> dict:
     """The declaration tree the digest is taken over: every ``DECLARATION_INPUTS`` entry.
 
     The file set is derived from ``git ls-files``, not the filesystem, so an untracked file
-    cannot enter the digest. Raises if a declared input tracks no files, so the digest can never
-    quietly narrow to a subset of the declarations.
+    cannot enter the digest. Generated files are listed by the tracked files in ``data/``. Raises if
+    a declared input tracks no files, so the digest can never quietly narrow to a subset of the
+    declarations.
     """
     base = root or ROOT
     content: dict[str, object] = {}
     for name in DECLARATION_INPUTS:
-        rel = f"sources/{name}"
-        tracked = _tracked_paths(base, rel)
+        rel = LOCATIONS.get(name, f"sources/{name}")
+        if not (base / rel).exists():
+            rel = f"sources/{name}"  # a commit from before it moved
+        if name in convert_layout.DIRECTORIES and convert_layout.generates(base):
+            # Generated from data/ and committed only after a merge, so what git tracks here can be
+            # a merge behind. The records it tracks in data/ say which files there are.
+            tracked = sorted(f"{rel}/{Path(p).name}" for p in _tracked_paths(base, f"data/{name}"))
+        else:
+            tracked = _tracked_paths(base, rel)
         if not tracked:
             raise FileNotFoundError(f"declaration input tracks no files: {rel}")
         if tracked == [rel]:
@@ -379,16 +394,25 @@ def worktree_is_clean_for_identity(root: Path | None = None) -> bool:
       * any TRACKED file modified/staged/deleted/renamed, ANYWHERE — the digest and this identity
         code are read from the working tree, so dirty declarations OR dirty identity/evaluator
         code change the computed id while ``source_git_sha`` still names ``HEAD``;
-      * any UNTRACKED file under ``sources/`` — ``declaration_content`` reads only tracked files,
+      * any UNTRACKED file under ``sources/``, under ``methods/``, or under ``data/``, which
+        ``sources/`` is generated from — ``declaration_content`` reads only tracked files,
         so such a file cannot silently enter the digest, but its presence means the working tree
         carries a declaration the commit does not, so the id is refused rather than emitted
         against a tree that disagrees with ``HEAD``.
 
-    Untracked files OUTSIDE ``sources/`` (scratch, build artifacts, new modules not yet added)
+    Untracked files anywhere else (scratch, build artifacts, new modules not yet added)
     are not read by this computation and are ignored.
+
+    The files in ``sources/`` that ``build.convert_layout generate`` writes from ``data/`` are
+    committed only after a merge, so they may differ from ``HEAD``. That is clean as long as they
+    are exactly what ``data/`` generates, because the commit then still determines them.
     """
+    base = root or ROOT
+    generated = {f"sources/{name}" for name in convert_layout.DIRECTORIES
+                 if convert_layout.generates(base)}
+    differing = False
     result = subprocess.run(
-        ["git", "-C", str(root or ROOT), "status", "--porcelain"],
+        ["git", "-C", str(base), "status", "--porcelain"],
         capture_output=True,
         text=True,
         check=True,
@@ -397,12 +421,23 @@ def worktree_is_clean_for_identity(root: Path | None = None) -> bool:
         if not line:
             continue
         status, path = line[:2], line[3:]
+        # Only what `generate` writes, a .yaml file directly in one of the directories: it can't
+        # vouch for anything else there.
+        directory, _, name = path.rpartition("/")
+        if directory in generated and name.endswith(".yaml"):
+            differing = True
+            continue
         if status == "??":
-            # Untracked: dirty only when it sits under sources/ (a declaration the commit lacks).
-            if path.startswith("sources/"):
+            # Untracked: dirty only when it is a declaration the commit lacks.
+            if path.startswith(("sources/", "data/", "methods/")):
                 return False
         else:
             # Any tracked change, anywhere in the worktree.
+            return False
+    if differing:
+        try:
+            return not convert_layout.generate(base, write=False)[0]
+        except convert_layout.CannotConvert:
             return False
     return True
 

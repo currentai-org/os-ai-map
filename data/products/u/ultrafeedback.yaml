@@ -1,0 +1,25 @@
+name: ultrafeedback
+display_name: UltraFeedback
+type: dataset
+category: training_synthetic_datasets
+display_order: 210
+organizations:
+- name: openbmb
+  role: owner
+languages: [eng]
+description: GPT-4-annotated preference dataset of roughly 64,000 prompts, 256,000 responses and 380,000 fine-grained
+  feedback annotations across instruction-following, truthfulness, honesty and helpfulness. Prompts are drawn
+  from six public datasets with responses from 17 different models. Built by OpenBMB, it is used to train reward
+  and critic models in open RLHF and DPO pipelines.
+artifacts:
+- type: repo
+  url: https://github.com/OpenBMB/UltraFeedback
+- type: dataset
+  url: https://huggingface.co/datasets/openbmb/UltraFeedback
+lineage:
+  derived_from:
+  - GPT-4 preference annotations over multi-model completions
+  trains:
+  - zephyr
+  - tinyllama-chat
+  - olmoe-instruct

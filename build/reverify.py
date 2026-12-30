@@ -180,11 +180,20 @@ def _score(root: Path, slug: str) -> dict:
     return yaml.safe_load((root / "sources" / "scores" / f"{slug}.yaml").read_text())
 
 
-def oldest_products(root: Path, limit: int) -> list[tuple[date, str]]:
+def oldest_products(root: Path, limit: int,
+                    axes: tuple[str, ...] | None = None) -> list[tuple[date, str]]:
+    """The `limit` published products whose oldest date on `axes` is earliest.
+
+    `axes` defaults to every axis. A run that re-reads only some axes passes them, so the batch
+    is the products stalest on what the run can re-date. Ranked on every axis, a batch for an
+    openness-only run filled up with products whose capability date was old and whose openness
+    date was recent: on 2026-12-28, 19 of the 150 products it chose had openness older than 30
+    days, while 496 published products did.
+    """
     ranked = []
     for slug in _published_slugs(root):
         score = _score(root, slug)
-        dates = [parse_date(score[a]["last_verified"]) for a in _axes()
+        dates = [parse_date(score[a]["last_verified"]) for a in (axes or _axes())
                  if isinstance(score.get(a), dict) and score[a].get("last_verified")]
         if dates:
             ranked.append((min(dates), slug))
@@ -1552,7 +1561,7 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
         return 2
     body_dir = args.body_dir or Path(tempfile.mkdtemp(prefix="os-ai-map-reverify-"))
 
-    slugs = [slug for _oldest, slug in oldest_products(root, args.limit)]
+    slugs = [slug for _oldest, slug in oldest_products(root, args.limit, axes)]
     report = reverify_batch(root, slugs, today, axes, pace=args.pace, body_dir=body_dir,
                             dry_run=args.dry_run)
     if args.report:

@@ -34,7 +34,9 @@ def _first_party_imports(module: str) -> set[str]:
         return set()
     found: set[str] = set()
     for node in ast.walk(ast.parse(path.read_text())):
-        if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("build"):
+        if isinstance(node, ast.ImportFrom) and node.module == "build":
+            found.update(f"build.{a.name}" for a in node.names)  # from build import data_format
+        elif isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("build"):
             found.add(node.module)
         elif isinstance(node, ast.Import):
             found.update(a.name for a in node.names if a.name.startswith("build"))

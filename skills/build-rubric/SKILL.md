@@ -11,7 +11,7 @@ into a `(score, class)` pair. It lets `check_rubric` re-derive every score in th
 the evidence, which is the difference between a score that is documented and a score that is
 checkable.
 
-Ladders live in `sources/rubrics/<name>.yaml` when shared, and inline under
+Ladders live in `methods/gap_map_v1/rubrics/<name>.yaml` when shared, and inline under
 `scoring_recipe.openness` in a category file when they are not. A category opts in with
 `scoring_recipe: {extends: <name>}`, or `{extends: {model: model, software: software}}` where
 its roster mixes product types.
