@@ -20,7 +20,8 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 - Eight tables in the export to the warehouse, for facts it left out: official pages, the main product of
   each shared artifact, end-of-life dates, old organization slugs, category order, and each category's
-  stage, gaps and preferred signals.
+  stage, gaps and preferred signals
+  ([#1423](https://github.com/currentai-org/os-ai-map/pull/1423)).
 - An official page as the artifact of 197 products that had none, and one main product for each of the 44
   artifacts that several products share ([#1407](https://github.com/currentai-org/os-ai-map/pull/1407),
   [#1410](https://github.com/currentai-org/os-ai-map/pull/1410)).
