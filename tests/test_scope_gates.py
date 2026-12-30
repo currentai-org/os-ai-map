@@ -1138,6 +1138,31 @@ def test_the_live_receipt_records_the_category_rename():
         assert frm != to
 
 
+# --- removals: a product a maintainer ruled off the map, with nothing replacing it -----------
+
+
+def test_a_removal_needs_a_ruling_a_product_path_and_a_file_that_is_gone(monkeypatch, tmp_path):
+    from build import assets
+
+    monkeypatch.setattr(assets, "ROOT", tmp_path)
+    entry = {"path": "sources/products/gone.yaml", "date": "2026-12-29", "reason": "never published",
+             "ruling": "R-2026-12-29-a"}
+    assert assets.removal_problems(entry) == []
+    assert assets.removal_problems({**entry, "ruling": ""})
+    assert assets.removal_problems({**entry, "path": "warehouse/models/gone.sql"})
+    (tmp_path / "sources" / "products").mkdir(parents=True)
+    (tmp_path / "sources" / "products" / "gone.yaml").write_text("name: gone\n")
+    assert assets.removal_problems(entry)
+
+
+def test_every_recorded_removal_cites_a_ruling_in_the_log():
+    from build.assets import ROOT, removals
+    from build.review_queue import load_rulings
+
+    rulings = {r["id"] for r in load_rulings(ROOT)}
+    assert not [r["path"] for r in removals() if r["ruling"] not in rulings]
+
+
 # --- the banner and the manifests agree about ownership (#517) -------------------
 #
 # `mirror_ownership_violations` is the only gate that reads the FILE's ownership claim rather

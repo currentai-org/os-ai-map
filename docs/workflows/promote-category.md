@@ -19,20 +19,21 @@ a day per twenty-five candidates.
   requests an hour and this workflow needs three to four per candidate.
 
 ## Files this changes
-Per promoted product, five concerns:
-1. `sources/products/<slug>.yaml` and 2. `sources/scores/<slug>.yaml` - the records.
-3. `sources/categories/<cat>.yaml` - the head roster, in display order.
-4. `sources/organizations/<org>.yaml` - the org roster, created if the org is new. A new institution
+Per promoted product:
+1. `data/products/<first character>/<slug>.yaml` - the record, with its `category`, its
+   `display_order` in it and its owner.
+2. `sources/scores/<slug>.yaml` - its scores.
+3. `data/organizations/<first character>/<org>.yaml` - only if the org is new. A new institution
    sets `country`, or records why it cannot in a `countries/` ledger
    ([`../reference/identity.md`](../reference/identity.md#country); `tests/test_org_country.py`
    checks it). A new org also needs its handles in `sources/org_handles.yaml`.
-5. `sources/registry/<cat>.yaml` - the row comes **out**.
+4. `sources/registry/<cat>.yaml` - the row comes **out**.
 
 Plus, once per category: the category's `strapline` and `sources/taxonomy.yaml` when the status
 flips. Do NOT write reproduction counts into `scoring_recipe.derived_from` — `build/check_rubric.py`
 computes them on every run and `build/check_recipe.py` fails a category that stores them. Set
 `verified_on` only when a person has actually re-checked the ladder against the hand-authored scores. A product moved in from another category also
-touches that category's roster and its own capability band.
+changes `category` and `display_order` in its own file, and its capability band.
 
 ## Procedure
 
@@ -122,6 +123,7 @@ own docstring for the promotion that discovered this the expensive way.
 The individual gates below are what preflight runs, listed so a failure can be re-run alone:
 
 ```bash
+uv run python -m build.convert_layout generate   # first, after any edit in data/
 uv run python -m build.validate            # must print 0 error(s)
 uv run python -m build.check_recipe        # the ladder accepts every recorded score
 uv run python -m build.check_rubric        # per-category reproduction, deferrals itemized
@@ -165,10 +167,11 @@ twenty-five-product category exceeds the ceiling twice over. A stale token is wo
 fails as a silent 401, which reads as *every repository is dead*, and that is what a first pass over
 fifty live repos reported before the token was checked.
 
-Preview only, never commit: `build/notebook_data.json`, `notebooks/ai-stack-map.py` (bot-owned).
+Preview only, never commit: `build/notebook_data.json`, `notebooks/ai-stack-map.py`, and the products,
+organizations and categories in `sources/` (bot-owned).
 
 ## Expected PR contents
-The five files per product, the category record, and `sources/taxonomy.yaml`. In the description:
+The files per product listed above, the category record, and `sources/taxonomy.yaml`. In the description:
 the final count, every rejection and replacement with its reason, the capability rung definitions
 and anchors, and anything still deferred or resting on weak evidence. No census is pinned in a test
 any more. The PR's review sheet from `build.check_corpus_diff` states the stage, gap, and tier delta

@@ -243,6 +243,9 @@ def _uv(argv: list[str]) -> int:
                 score.write(f"# re-dated {os.environ.get('FAKE_DATE', '')}\n")
         print("reconciliation read from", os.environ["READ"])
         return 0
+    if module == "build.convert_layout":
+        from build import convert_layout
+        return convert_layout.main([*args, "--root", str(root)])
     if module == "build.disagreement_queue":
         from build import disagreement_queue
         return disagreement_queue.main(args, root=root)

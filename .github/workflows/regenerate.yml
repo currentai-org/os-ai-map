@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "sources/**"
+      - "methods/**"
+      - "data/**"
       - "docs/methodology.md"
       - "build/**"
       - "!build/notebook_data.json"
@@ -16,6 +18,11 @@ on:
   # neither of which is a trigger path, so nothing re-ran and the staleness persisted with no way
   # to clear it. A gate that can block regeneration needs a way to unblock it.
   workflow_dispatch:
+    inputs:
+      discard_edits:
+        description: "Overwrite edits merged into files that are generated from data/"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,6 +52,15 @@ jobs:
           enable-cache: true
       - name: Install dependencies
         run: uv sync --locked
+      # A pull request checked before data/ held the products can merge after, and the next step
+      # would undo its edit to a generated file without a word. Does nothing until then.
+      - name: Stop if a generated file was edited by hand
+        if: ${{ !inputs.discard_edits }}
+        run: uv run python -m build.convert_layout hand-edits
+      # Once data/products/ exists, the products, organizations and categories in sources/ are
+      # generated from it, and what is committed can be a merge behind. Does nothing until then.
+      - name: Generate sources/ from data/
+        run: uv run python -m build.convert_layout generate
       - name: Validate
         run: uv run python -m build.validate
       - name: Serialize (generated = run date)
@@ -85,14 +101,19 @@ jobs:
         id: commit
         run: |
           ARTIFACTS="build/notebook_data.json notebooks/ai-stack-map.py README.md tests/goldens/corpus.json"
-          if git diff --quiet $ARTIFACTS; then
+          # Generated from data/ once that holds the products, and edited by hand until then.
+          if [ -d data/products ]; then
+            ARTIFACTS="$ARTIFACTS sources/products sources/organizations sources/categories"
+          fi
+          # Staged first, because a new product's generated file is untracked.
+          git add --all -- $ARTIFACTS
+          if git diff --cached --quiet; then
             echo "No changes to generated artifacts."
             echo "publish=ready" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add $ARTIFACTS
           git commit -m "chore(build): regenerate notebook data, notebooks, README badges [bot]"
           # The concurrency group serializes this workflow's own runs, but not merges: a PR
           # that lands on main while this run is building makes the push non-fast-forward.
@@ -105,7 +126,7 @@ jobs:
           # it). A merge that touched a generated file itself is the one case left to fail
           # loudly.
           BASE=$(git rev-parse HEAD~1)
-          INPUTS="sources docs/methodology.md build :!build/notebook_data.json tests/test_serialize_rubric.py"
+          INPUTS="sources methods data docs/methodology.md build :!build/notebook_data.json tests/test_serialize_rubric.py"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
               echo "publish=ready" >> "$GITHUB_OUTPUT"

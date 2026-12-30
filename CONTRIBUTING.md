@@ -1,7 +1,7 @@
 # Contributing to os-ai-map
 
 Thanks for helping map the open source AI stack. All curation happens through pull requests
-editing the YAML files in `sources/`. CI validates every PR, so you can't break anything a
+editing the YAML files in `data/` and `sources/`. CI validates every PR, so you can't break anything a
 maintainer won't catch. This project is [MIT licensed](LICENSE); contributions are accepted
 under the same terms.
 
@@ -12,6 +12,9 @@ uv sync
 uv run python -m build.validate   # must print "0 error(s)"
 ```
 
+Run `uv run python -m build.convert_layout generate` first if you edited anything in `data/`: the
+checks read copies that it writes to `sources/`. Leave those copies out of your commit.
+
 No API keys are needed to edit sources or run validation.
 
 ## The data model in one minute
@@ -20,15 +23,15 @@ One YAML file per record, four concerns plus one manifest:
 
 | Path | What it holds |
 |------|---------------|
-| `sources/products/<slug>.yaml` | The product: `name` (slug), `display_name`, `type`, `description`, typed artifact URL arrays, optional `comments` |
+| `data/products/<first character>/<slug>.yaml` | The product: `name` (slug), `display_name`, `type`, `category`, `display_order`, `organizations` (its owner), `artifacts`, `description`, optional `comments` |
 | `sources/scores/<slug>.yaml` | Openness / adoption / capability scores. Every non-null value needs a `sources:` citation |
-| `sources/organizations/<slug>.yaml` | The org, plus the `products:` roster it owns |
-| `sources/categories/<slug>.yaml` | The category, plus its **ordered** `products:` roster (order = display order) |
+| `data/organizations/<first character>/<slug>.yaml` | The org. Its products name it, so it lists none |
+| `data/categories/<slug>.yaml` | The category's definition and scoring rules. Its products name it, so it lists none |
 | `sources/taxonomy.yaml` | Arc grouping and cross-category display order |
 
-Machine-readable JSON Schemas for all five file types live in `docs/schemas/`. Invariants
-(validated in CI): a product appears in exactly one category roster and exactly one org roster;
-every product has a matching score file; product/org slugs are kebab-case, category slugs
+Machine-readable JSON Schemas live in `docs/schemas/data/` for the first, third and fourth, and in
+`docs/schemas/` for the other two. Invariants (validated in CI): a product has one owner and at most
+one category; it has a matching score file or says `unscored: true`; product/org slugs are kebab-case, category slugs
 underscore form.
 
 ## Find your task

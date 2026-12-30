@@ -826,7 +826,7 @@ def test_real_sources_serialize_without_errors(real_rubric):
             counts[row["category_slug"]] = counts.get(row["category_slug"], 0) + 1
         return counts
 
-    # Twelve software categories inherit ONE ladder from sources/rubrics/software.yaml, so
+    # Twelve software categories inherit ONE ladder from methods/gap_map_v1/rubrics/software.yaml, so
     # they all serialize the same 10 rules. Identical counts are the point: a category
     # showing a different number means it stopped inheriting.
     #
@@ -838,7 +838,7 @@ def test_real_sources_serialize_without_errors(real_rubric):
     from build.goldens import SOFTWARE_CATEGORIES
 
     SOFTWARE = sorted(SOFTWARE_CATEGORIES)
-    # Two DATASET categories inherit sources/rubrics/dataset.yaml, so both serialize the
+    # Two DATASET categories inherit methods/gap_map_v1/rubrics/dataset.yaml, so both serialize the
     # same 28 rules. 24 -> 28 when the license rulings of 2026-09-25 added four single-condition
     # license rungs: `no_derivatives` and `unstated` at 2, `proprietary` at 1 and
     # `use_bounded` at 3. Was 22 until compound licenses resolved on all their parts, which put

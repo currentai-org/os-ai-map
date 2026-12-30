@@ -49,6 +49,10 @@ jobs:
           enable-cache: true
       - name: Install dependencies
         run: uv sync --locked
+      # Once data/products/ exists, the products, organizations and categories in sources/ are
+      # generated from it, and what is committed can be a merge behind. Does nothing until then.
+      - name: Generate sources/ from data/
+        run: uv run python -m build.convert_layout generate
       - name: Validate sources
         run: uv run python -m build.validate
       - name: Export and publish to Hugging Face

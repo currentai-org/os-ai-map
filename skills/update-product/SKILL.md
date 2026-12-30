@@ -15,7 +15,7 @@ Anything about an existing product needs to change. If it does not exist yet, us
 ## Required reading
 **Read `docs/workflows/update-product.md` and follow its classifier.** It routes by what
 changed: identity/artifacts (including a version bump like "add v1.5" — the slug never changes),
-prose only, a score's evidence or value, roster membership, an announced end date, a service
+prose only, a score's evidence or value, its category or owner, an announced end date, a service
 that ended with no successor (the record stays and declares `end_of_life.ended`), or retirement
 onto a genuine successor (a slug retires as an alias, never a deletion).
 
@@ -27,10 +27,12 @@ onto a genuine successor (a slug retires as an alias, never a deletion).
 - **A score moved**: this is evidence work and earns a date — re-read the cited sources, record
   the evidence, and stamp `last_verified` per `docs/reference/evidence-and-freshness.md`. Do not
   just edit the number. If the whole category is stale, use `refresh-category` instead.
-- Edit `sources/` files surgically via `build/components.py`; never load-modify-dump.
+- Edit the product in `data/` and its scores in `sources/scores/`, surgically via
+  `build/components.py`; never load-modify-dump.
 
 ## Scripts to run
 ```bash
+uv run python -m build.convert_layout generate   # data/ -> its copies in sources/, before any check
 uv run python -m build.preflight --skip-tests   # every CI validate gate, ~70s
 uv run python -m build.preflight                # the same plus pytest, before you push
 ```
@@ -50,4 +52,5 @@ uv run python -m build.check_verification  # if you dated an axis
 ## Stop and escalate
 - The change is really axis-wide schema/vocabulary → `migrate-axis`.
 - The category can't ladder the new evidence → `build-rubric`.
-- Never commit `build/notebook_data.json` or `notebooks/`.
+- Never commit `build/notebook_data.json`, `notebooks/`, or the products, organizations and categories
+  in `sources/`.

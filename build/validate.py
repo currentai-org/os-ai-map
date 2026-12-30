@@ -16,7 +16,7 @@ from build.resolution import LEDGER
 from build.vocabulary import (axes, country_codes, is_iso_date, language_codes,
                               SIGNAL_TYPES)
 
-from build.rubrics import dimension_vocabulary
+from build.rubrics import dimension_vocabulary, rubrics_dir
 from build.taxonomy import category_entry, category_statuses
 
 # The holds file, read for the unresolved-capability check; a seam on validate_sources for tests.
@@ -117,12 +117,17 @@ LANGUAGES_REQUIRED_CATEGORIES: frozenset[str] = frozenset({"language_specific_da
 
 
 def load_sources(root: Path) -> dict:
+    from build.convert_layout import generates  # its reader of data/ imports this module
+
+    def _files(directory):
+        return {p.stem: yaml.safe_load(p.read_text()) for p in sorted(directory.glob("*.yaml"))}
+
     def _dir(name):
-        return {p.stem: yaml.safe_load(p.read_text()) for p in sorted((root / "sources" / name).glob("*.yaml"))}
+        return _files(root / "sources" / name)
     data = {
         "organizations": _dir("organizations"),
         "categories": _dir("categories"),
-        "rubrics": _dir("rubrics"),
+        "rubrics": _files(rubrics_dir(root)),
         "products": _dir("products"),
         "scores": _dir("scores"),
         "taxonomy": yaml.safe_load((root / "sources" / "taxonomy.yaml").read_text()),
@@ -134,6 +139,8 @@ def load_sources(root: Path) -> dict:
             root / "sources" / "org_handles.yaml", {"version": 1, "handles": []}
         ),
         "lineage": load_lineage(root / "sources" / "lineage.yaml"),
+        # The one-file-per-product format lets a product be in no category. The older one doesn't.
+        "category_optional": generates(root),
     }
     lt = root / "sources" / "snapshots" / "long_tail.json"
     if lt.exists():
@@ -593,8 +600,11 @@ def validate_sources(data: dict, *, ledger_path: Path = LEDGER,
                 errors.append(f"category {cid}: roster slug {slug!r} has no products/{slug}.yaml")
     for slug in prods:
         n = roster_count.get(slug, 0)
-        if n != 1:
-            errors.append(f"product {slug!r}: must appear in exactly one category roster (found in {n})")
+        # Where none is allowed, the product gets no overall score and is not published
+        # (`uncategorized_warnings` names it).
+        if n > 1 or (n == 0 and not data.get("category_optional")):
+            allowed = "at most" if data.get("category_optional") else "exactly"
+            errors.append(f"product {slug!r}: must appear in {allowed} one category roster (found in {n})")
 
     # --- org roster <-> product invariants (org now owns the roster) ---
     # Symmetric to the category roster: every product slug appears in exactly one
@@ -1326,6 +1336,14 @@ def language_coverage_errors(slug: str, product: dict, capability: dict) -> list
     return errors
 
 
+def uncategorized_warnings(prods: dict, cats: dict) -> list[str]:
+    """Products on no category's roster. Once `data/` holds the products that is allowed, but it
+    keeps a product off the map, so each one is named in case its category was forgotten."""
+    placed = {slug for cat in cats.values() for slug in cat.get("products") or []}
+    return [f"product {slug!r}: in no category, so it gets no overall score and is not published"
+            for slug in sorted(prods.keys() - placed)]
+
+
 if __name__ == "__main__":
     import sys
     src = load_sources(Path(__file__).resolve().parents[1])
@@ -1334,6 +1352,8 @@ if __name__ == "__main__":
         print("ERROR:", e)
     warns = model_family_overlap_warnings(src.get("model_families") or {})
     warns += lineage_warnings(src.get("lineage") or {}, src.get("scores") or {})
+    if src["category_optional"]:
+        warns += uncategorized_warnings(src["products"], src["categories"])
     for w in warns:
         print("WARNING:", w)
     print(f"\n{len(errs)} error(s), {len(warns)} warning(s)")

@@ -361,8 +361,9 @@ RETIREMENT_REQUIRED_FIELDS = ("table", "disposition", "platform_state", "date", 
 # `retirement_note`). All are accepted: an older receipt simply has no such list, and every
 # derived field fails closed when absent, so it still validates. 5 adds `renames`, for a path that
 # moved rather than left - see the completeness check for why a retirement could not say it.
-EXTERNALIZATION_SCHEMA_VERSION = 5
-EXTERNALIZATION_SCHEMA_VERSIONS = {2, 3, 4, 5}
+# 6 adds `removals`, for a product a maintainer ruled off the map with no successor.
+EXTERNALIZATION_SCHEMA_VERSION = 6
+EXTERNALIZATION_SCHEMA_VERSIONS = {2, 3, 4, 5, 6}
 PLATFORM_MODELS = ROOT / "warehouse" / "audits" / "platform_models.json"
 # The externalized artifacts live under these path prefixes; every file that existed under them
 # at the base commit and is now gone must be archived in the receipt (completeness check).
@@ -376,6 +377,23 @@ def renames() -> list[dict]:
     block treats absence as "no renames" rather than as a malformed document.
     """
     return externalization_receipt().get("renames") or []
+
+
+def removals() -> list[dict]:
+    """Product files deleted by a maintainer's ruling with no successor, from the receipt's `removals`."""
+    return externalization_receipt().get("removals") or []
+
+
+def removal_problems(entry: dict) -> list[str]:
+    """Why a `removals` entry does not account for its deleted path; empty when it does."""
+    path = entry.get("path") or "(no path)"
+    problems = [f"{path}: removal entry needs a {field}"
+                for field in ("path", "date", "reason", "ruling") if not entry.get(field)]
+    if not path.startswith(("sources/products/", "sources/scores/")):
+        problems.append(f"{path}: a removal entry covers a product or score file only")
+    if (ROOT / path).exists():
+        problems.append(f"{path}: recorded as removed but still in the tree")
+    return problems
 
 
 def externalization_receipt() -> dict:
@@ -467,6 +485,14 @@ def _platform_models() -> dict[str, dict]:
         return {}
     doc = json.loads(PLATFORM_MODELS.read_text(encoding="utf-8")) or {}
     return {m["table"]: m for m in doc.get("models") or []}
+
+
+def withheld_platform_readers() -> set[str]:
+    """Tables the audit receipt says are read by deployed models it counts without naming."""
+    if not PLATFORM_MODELS.exists():
+        return set()
+    doc = json.loads(PLATFORM_MODELS.read_text(encoding="utf-8")) or {}
+    return set((doc.get("withheld") or {}).get("readers") or {})
 
 
 def _platform_models_at_commit(sha: str) -> dict[str, dict]:
@@ -1075,6 +1101,12 @@ def externalization_receipt_violations() -> list[str]:
             problems.append(f"{frm}: rename entry needs a date and a reason")
             continue
         archived_all.add(frm)
+    # A REMOVAL is the fourth: a product a maintainer ruled off the map, with nothing replacing it.
+    for r in removals():
+        bad = removal_problems(r)
+        problems += bad
+        if not bad:
+            archived_all.add(r["path"])
     for p in sorted(deleted - archived_all):
         problems.append(f"{p}: deleted since the base commit but not archived in any receipt entry")
 
@@ -1572,6 +1604,7 @@ def retirement_candidates() -> list[dict]:
     not evidence of anything, which is what `consumer_checks` guards.
     """
     out = []
+    withheld = withheld_platform_readers()
     for asset in assets():
         # A model that has not entered service cannot be retired. `staged` (deployed nowhere,
         # e.g. signal_packages awaiting #314) and `dormant` (no platform table yet) are
@@ -1593,7 +1626,7 @@ def retirement_candidates() -> list[dict]:
         # "no deployed platform model reads it" (11.2). The Phase 0b audit records those in
         # `platform_model_consumers` -- deployed models with no repository source, so they
         # cannot appear in the repo-derived read_by above. A non-empty list is a real reader.
-        if asset.get("platform_model_consumers"):
+        if asset.get("platform_model_consumers") or asset.get("table") in withheld:
             continue
         # An asset nobody checked beyond the repository is not evidence of anything. Notebooks
         # are not models: before Phase 0b every asset carried platform_models: unknown and none
@@ -2193,12 +2226,14 @@ def no_reviewed_consumers() -> list[dict]:
     consumers moved to its named `replacement` by design, so its empty reader list is the
     planned outcome of a rename, not an unnoticed dead table.
     """
+    withheld = withheld_platform_readers()
     return [
         a for a in assets()
         if a.get("status") not in ("staged", "dormant", "compatibility")
         and not (a.get("read_by") or {})
         and not a.get("publication_role")
         and not a.get("platform_model_consumers")
+        and a.get("table") not in withheld
         and a.get("external_consumers") == "none_confirmed"
     ]
 

@@ -27,6 +27,7 @@ from build.check_rubric import (
     recorded_license_aliases,
     split_components,
 )
+from build.rubrics import RUBRICS
 
 
 def write_yaml(path, payload):
@@ -354,7 +355,7 @@ def test_mixed_type_category_scores_each_product_on_its_own_ladder(tmp_path, mon
     # Arrange a category holding one model and one software product, a shared
     # ladder for each, and score files that reproduce only if the right ladder
     # is applied to the right product.
-    write_yaml(tmp_path / "sources/rubrics/model.yaml", {
+    write_yaml(tmp_path / "methods/gap_map_v1/rubrics/model.yaml", {
         "openness": {
             "license_tier": {"reads": ["license"], "values": {"osi": {"examples": ["Apache-2.0"]}}},
             "dimensions": {"weights": {"values": ["open", "closed"]}},
@@ -364,7 +365,7 @@ def test_mixed_type_category_scores_each_product_on_its_own_ladder(tmp_path, mon
             ],
         }
     })
-    write_yaml(tmp_path / "sources/rubrics/software.yaml", {
+    write_yaml(tmp_path / "methods/gap_map_v1/rubrics/software.yaml", {
         "openness": {
             "license_tier": {"reads": ["license"], "values": {"osi": {"examples": ["Apache-2.0"]}}},
             "dimensions": {"source": {"values": ["public", "closed"]}},
@@ -405,7 +406,7 @@ def test_a_ladder_with_no_license_tier_scores_rather_than_failing(tmp_path, monk
 
     `license_tier()` returns None for a recipe declaring no tiers, and that used to append a
     problem per product — so a tier-free ladder reported every one of its products as a hard
-    failure and could not be written at all. `sources/rubrics/hardware.yaml` is the real case:
+    failure and could not be written at all. `methods/gap_map_v1/rubrics/hardware.yaml` is the real case:
     none of `edge_hardware`'s 20 products records a license, because a board is not licensed
     the way software is.
 
@@ -414,7 +415,7 @@ def test_a_ladder_with_no_license_tier_scores_rather_than_failing(tmp_path, monk
     declared — check_recipe's unreachable-rule assertion rejects a `license_tier` condition
     against no declared tiers.
     """
-    write_yaml(tmp_path / "sources/rubrics/hardware.yaml", {
+    write_yaml(tmp_path / "methods/gap_map_v1/rubrics/hardware.yaml", {
         "openness": {
             "dimensions": {"schematics": {"values": ["open", "none"]}},
             "formula": [
@@ -447,7 +448,7 @@ def test_a_ladder_with_no_license_tier_scores_rather_than_failing(tmp_path, monk
 
 def _tier_gate_fixture(tmp_path, monkeypatch, formula, components):
     """A one-product software category, so the tier gate can be exercised per formula."""
-    write_yaml(tmp_path / "sources/rubrics/software.yaml", {
+    write_yaml(tmp_path / "methods/gap_map_v1/rubrics/software.yaml", {
         "openness": {
             "license_tier": {"reads": ["license"], "values": {"osi": {"examples": ["MIT"]}}},
             "dimensions": {"source": {"values": ["public", "partial"]}},
@@ -569,7 +570,7 @@ def test_every_recorded_self_host_value_is_mapped():
     from build.check_rubric import components_of, head
 
     aliases = _yaml.safe_load(
-        (ROOT / "sources/rubrics/software.yaml").read_text()
+        (ROOT / "methods/gap_map_v1/rubrics/software.yaml").read_text()
     )["openness"]["dimensions"]["core_gated"]["value_aliases"]
 
     unmapped = {}
@@ -689,7 +690,7 @@ class TestResolveLicenseParts:
 
 
 def _shared_ladder(name: str) -> dict:
-    return yaml.safe_load((ROOT / "sources" / "rubrics" / f"{name}.yaml").read_text())
+    return yaml.safe_load((ROOT / RUBRICS / f"{name}.yaml").read_text())
 
 
 class TestLicenseRulings739:

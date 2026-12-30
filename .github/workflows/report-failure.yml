@@ -32,6 +32,8 @@ on:
       - identity-eval
       - long-tail-sync
       - mirror-drift
+      - neon-daily
+      - neon-freshness
       - parity
       - proposals
       - refetch
@@ -47,13 +49,13 @@ permissions:
   actions: write
 env:
   # Workflows safe to re-run blind: they read, or they publish idempotently (registry's static
-  # models and Neon swap are both re-loadable). Left off on purpose, because a re-run of a job
+  # models and the Neon swap, also in neon-daily, are re-loadable). Left off on purpose, because a re-run of a job
   # that failed after its write could write twice: adoption-reconciliation, asset-counters,
   # identity-digest, long-tail-sync, proposals and reverify open PRs or issues, and regenerate pushes (it has
   # its own push retry). asset-counters also retries itself by running daily. tests/test_sentinel_coverage.py fails if a workflow that writes is added here.
   RETRYABLE: >-
-    artifacts channel-authority contradiction-sweep freshness history-capture identity-eval mirror-drift parity
-    refetch registry scoring-trace validate
+    artifacts channel-authority contradiction-sweep freshness history-capture identity-eval mirror-drift neon-daily
+    neon-freshness parity refetch registry scoring-trace validate
 jobs:
   report:
     # Long enough to wait out a retry of the slowest watched workflow (validate, ~20 minutes).

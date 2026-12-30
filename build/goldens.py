@@ -30,7 +30,7 @@ def _software_only_categories(root: Path) -> frozenset[str]:
     `build/serialize_rubric.py` reads: `build.rubrics.resolve_recipe_variants` resolves a
     category's `scoring_recipe` and reports which shared ladder(s) it extends. A category
     qualifies when that resolves to exactly the `"*"` variant naming the `software` ladder
-    in `sources/rubrics/`. A mixed category like `safeguards`
+    in `methods/gap_map_v1/rubrics/`. A mixed category like `safeguards`
     (`extends: {model: model, software: software}`) does not qualify, and neither does a
     category that declares its own inline `openness` block instead of extending anything.
     """
@@ -65,12 +65,12 @@ TEST_SHA = "test-git-sha"
 
 
 def fingerprint(root: Path) -> str:
-    """sha256 over every file under sources/, by sorted relative path and content hash."""
+    """sha256 over every file under sources/ and methods/, by sorted relative path and content hash."""
     h = hashlib.sha256()
-    base = root / "sources"
-    for path in sorted(p for p in base.rglob("*") if p.is_file()):
-        h.update(str(path.relative_to(base)).encode())
-        h.update(hashlib.sha256(path.read_bytes()).hexdigest().encode())
+    for base in (root / "sources", root / "methods"):
+        for path in sorted(p for p in base.rglob("*") if p.is_file()):
+            h.update(str(path.relative_to(base)).encode())
+            h.update(hashlib.sha256(path.read_bytes()).hexdigest().encode())
     return h.hexdigest()
 
 

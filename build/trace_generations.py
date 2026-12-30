@@ -403,12 +403,16 @@ def rebuild_at(sha: str, out_dir: Path, root: Path = ROOT) -> None:
         if added.returncode != 0:
             raise RuntimeError(f"cannot check out {sha[:12]}: {added.stderr.strip()[:300]}")
         try:
-            built = subprocess.run(
-                ["uv", "run", "python", "-m", "build.axis_scoring_trace", "--out", str(out_dir)],
-                cwd=tree, capture_output=True, text=True, check=False,
-            )
-            if built.returncode != 0:
-                raise RuntimeError(f"the builder at {sha[:12]} failed: {built.stderr.strip()[-400:]}")
+            commands = [["build.axis_scoring_trace", "--out", str(out_dir)]]
+            if (tree / "data" / "products").is_dir():
+                # The commit may not carry its generated files yet (build/convert_layout.py).
+                commands.insert(0, ["build.convert_layout", "generate"])
+            for command in commands:
+                built = subprocess.run(["uv", "run", "python", "-m", *command],
+                                       cwd=tree, capture_output=True, text=True, check=False)
+                if built.returncode != 0:
+                    raise RuntimeError(f"{command[0]} at {sha[:12]} failed: "
+                                       f"{(built.stderr or built.stdout).strip()[-400:]}")
         finally:
             _git(root, "worktree", "remove", "--force", str(tree))
 

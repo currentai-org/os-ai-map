@@ -6,6 +6,15 @@ strapline: Open libraries, closed platforms. The training code is open; the mana
 weights:
   adopt: 0.5
   cap: 0.5
+scoring_recipe:
+  version: 1
+  extends: software
+  derived_from:
+    method: shared software ladder, verified against the hand-authored scores
+    verified_on: '2026-07-30'
+    checker: build/check_rubric.py
+  # No deferrals. unsloth was the last one, closed on 2026-08-12 by taking the recorded
+  # `core-gated: gated` at its word and moving the score to 4/open_core.
 products:
 - trl
 - peft
@@ -44,15 +53,6 @@ products:
 - prime-rl
 - colossal-ai
 - torchtitan
-scoring_recipe:
-  version: 1
-  extends: software
-  derived_from:
-    method: shared software ladder, verified against the hand-authored scores
-    verified_on: '2026-07-30'
-    checker: build/check_rubric.py
-  # No deferrals. unsloth was the last one, closed on 2026-08-12 by taking the recorded
-  # `core-gated: gated` at its word and moving the score to 4/open_core.
 comments: 'mosaic-ai-model-training stays on the roster although Databricks has ended the service: its Foundation
   Model Fine-tuning page says the feature "has reached end of life (EoL) and is no longer supported" (first
   read 2026-09-28). It is kept as a record of what the category offered, a managed full fine-tuning service

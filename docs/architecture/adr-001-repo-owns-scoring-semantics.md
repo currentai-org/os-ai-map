@@ -1,6 +1,12 @@
 # ADR-001: The repository owns scoring semantics
 
-**Status:** Accepted 2026-08-20
+**Status:** Accepted 2026-08-20. **Replaced by
+[ADR-006](adr-006-public-rules-scoring-on-the-platform.md) (2026-12-29).**
+
+> The rules below still apply to each score until that score switches to the platform.
+> `data-architecture.md` AD-1 records which scores have switched. One rule is replaced for every
+> score now: the last paragraph's retirement of the warehouse openness chain. ADR-006 keeps it.
+
 **Context:** `data-architecture.md` AD-1, AD-8
 
 ## Decision

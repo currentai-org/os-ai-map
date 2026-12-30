@@ -2,7 +2,7 @@
 
 ## Why this gate did not exist, and why that is the interesting part
 
-`adoption_bands` are declared per product type in `sources/rubrics/*.yaml`, serialized into
+`adoption_bands` are declared per product type in `methods/gap_map_v1/rubrics/*.yaml`, serialized into
 `currentai.registry.adoption_bands` by `build/serialize_rubric.py`, and read by the scoring
 SQL. Tests cover the declaration's shape and the serializer's output. Nothing has ever
 compared a PRODUCT's recorded `(level, reach)` against them.

@@ -52,7 +52,9 @@ RUN, SKIP, CI_ONLY = "LOCAL_RUN", "LOCAL_SKIP", "CI_ONLY"
 #: tests/test_preflight.py.
 PLAN: dict[str, tuple[str, str]] = {
     "Install dependencies": (SKIP, "the local environment is already synced; `uv run` resolves it per call"),
+    "Generate sources/ from data/": (RUN, ""),
     "Validate sources (schema + cross-file invariants)": (RUN, ""),
+    "Validate data/ (one file per product)": (RUN, ""),
     "Run tests": (RUN, ""),
     "Verification gates (invariant, digests, producible-pairs)": (RUN, ""),
     "Persistent disagreement queue": (RUN, ""),
@@ -75,6 +77,11 @@ PLAN: dict[str, tuple[str, str]] = {
         CI_ONLY,
         "compares the PR against its merge base, which needs the PR context. Locally the same "
         "class of problem is caught by this module's own generated-file check below.",
+    ),
+    "Fail if PR edits files that are generated from data/": (
+        CI_ONLY,
+        "compares the PR against its base, which needs the PR context. Locally the generate step "
+        "above overwrites such an edit.",
     ),
     "Corpus goldens check (stale fingerprint is a notice; producer drift fails)": (RUN, ""),
     "Prove the committed golden is what the producer generates": (

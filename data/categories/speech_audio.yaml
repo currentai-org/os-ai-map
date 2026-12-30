@@ -1,0 +1,234 @@
+name: speech_audio
+display_name: Speech & audio
+description: Models and speech-first engines whose headline capability is speech itself - recognition
+  (ASR), synthesis (TTS), speech-to-speech conversation, and the diarization and voice-activity
+  components around them.
+strapline: >-
+  The most accurate English speech recognizers are all proprietary: the nine services at the top of
+  the Open ASR Leaderboard, with the best open model, Qwen3-ASR, tenth. In synthesis the only
+  open-weights voice in the Artificial Analysis arena's top ten, Fish Audio Drama 3, allows commercial
+  use only below a revenue limit, and the most downloaded open voice, Kokoro, sits in the lower half of
+  the board. The engines that run speech on your own hardware, from whisper.cpp to sherpa-onnx and
+  Piper, are open source.
+weights:
+  adopt: 0.4
+  cap: 0.6
+scoring_recipe:
+  version: 1
+  extends:
+    model: model
+    software: software
+  derived_from:
+    method: per-type extends over the shared model and software ladders; evidence recorded under the
+      keys each ladder reads at promotion, and every recorded score reproduces
+    checker: build/check_rubric.py
+  note: |-
+    Per-type extends, as ruled on #602 on 2026-09-25: models (open weights and the closed API
+    comparators) climb the shared model ladder, and the speech-first engines and pipeline
+    components climb the shared software ladder. No pretrained, dataset or hardware ladder is needed.
+    The first tranche (22 products, promoted 2026-09-27) needed no deferral: every license it carries
+    is already named by a shared tier, CC-BY-4.0 and the NVIDIA Open Model License as
+    permissive_non_osi and CC-BY-NC-4.0 as commercial_forbidden on the model ladder, GPL-3.0 as osi on
+    the software ladder. The custom texts the sweep met are deferred at each product's own promotion
+    rather than scored by extending a shared tier here. The second tranche (18 products, 2026-09-27)
+    deferred three, and the #753 rulings closed all of them. The Coqui Public Model License 1.0.0
+    (xtts) and the Boson Higgs TTS 3 Research and Non-Commercial License (higgs-audio) are placed in
+    commercial_forbidden, and both compute 2/restricted. voxtral and higgs-audio were also held on
+    whether a TTS member belongs to the governing release; the ruling reads each on the evidence (see
+    the comments), and voxtral computes 3/open_weights. Nothing is deferred here now. Two licenses
+    the sweep expected to defer did not need it once read: moonshine's current
+    streaming release is MIT and only its superseded legacy models carry the Moonshine AI Community
+    License, and omnivoice's card body names CC-BY-NC, which commercial_forbidden lists. The Fish Audio
+    Research, bilibili Model Use and BreezeBlue licenses belong to rows still in the registry.
+
+    Openness is read on the product's current release, the one its score names in governing_release.
+    The most restrictive license applies only across the distributed SKUs within that release, meaning
+    the sizes and quantizations of one model. A superseded release that is still downloadable, or a
+    research checkpoint published apart from the release, does not lower the score; it is recorded under
+    components.context as history. Two products are read this way. canary is scored on Canary 1B v2
+    (CC-BY-4.0), and the 2024 canary-1b, still published under CC-BY-NC-4.0, is recorded as superseded.
+    moshi is scored on its v0.1 release (CC-BY-4.0), and the gated CC-BY-NC-4.0 checkpoint
+    kyutai/moshika-rl-seamless, which Kyutai published with a separate interactivity-alignment paper, is
+    recorded as a research artifact. Both sit at 3. The second tranche reads six more products this way.
+    moonshine is scored on Moonshine Streaming (MIT); the 2025 non-English non-streaming models
+    under the
+    Moonshine AI Community License are a superseded release (Korean and Ukrainian have no streaming
+    replacement yet; that license caps free use at USD 1M revenue, use_bounded in reading, which would
+    give the same 3). zonos is scored on ZONOS2 (2026-06,
+    downloadable, Apache-2.0) with Zonos v0.1 as history. wav2vec is scored on the wav2vec 2.0 and
+    HuBERT
+    releases, and the 2021 CC-BY-NC VoxPopuli checkpoints, published with a separate dataset
+    paper, are a
+    research release. higgs-audio is scored on Higgs TTS 3, with the v2 community-licensed model as
+    superseded and the Apache-2.0 v3 speech-to-text checkpoints as a separate line. voxtral is scored on
+    its speech-recognition line, with Voxtral 4B TTS, a separately announced CC-BY-NC-4.0 model, as a
+    separate line. granite-speech is scored on Granite Speech 5.0: its CC-BY-NC-SA-4.0 turboctc-nc model is
+    the same 470M architecture trained on more data, and its card sends commercial users to the
+    Apache-2.0
+    turboctc model, so it is a substitutable alternative (the Hermes precedent in identity.md),
+    not a SKU
+    a user cannot avoid; the Apache-2.0 model governs. seamless-m4t records SeamlessExpressive, released
+    beside v2 under the more restrictive Seamless Licensing Agreement, as a separate model; v2's own
+    CC-BY-NC-4.0 already sets 2. API-only tiers are excluded within a release:
+    MOSS-Transcribe-Diarize Pro,
+    served only in MOSI's playground, does not lower moss-transcribe-diarize. None of the promoted
+    products
+    is a closed frontier on an open line.
+
+    CAPABILITY. No single quantity orders recognition, synthesis, conversation and engines, so the
+    rungs are read per type against one five-step scale, and every band except the anchor names a
+    same-category peer with relative_to/relation.
+
+    Models are read on the current public board for their task, by position: the Hugging Face Open ASR
+    Leaderboard (English short-form, average WER, the 25-09-2026 version of 71 rows) for recognizers;
+    the Artificial Analysis speech-to-text table (WER, 58 rows) for a recognizer absent from that board;
+    the Artificial Analysis TTS leaderboard (Elo, 91 rows) for synthesizers. A family is read by its
+    best-placed declared checkpoint. 5: in the top ten of its board, or holds a real-time full-duplex
+    spoken conversation. 4: ranks 11-30. 3: ranks 31-60. 2: ranks 61 or lower; or a recognizer or speech
+    translator absent from both ASR boards (added 2026-09-27 for the second tranche). The Open ASR
+    Leaderboard runs submitted open checkpoints on public test sets, so a recognizer's absence from it
+    says more than a synthesizer's absence from a listening arena whose entries the arena picks, and
+    card-reported results on other sets earn no more than this rung; moonshine's own average on the
+    board's sets would place it 62nd, which agrees. 1: no board presence and a single narrow task, for a
+    model no clause above places. Positions on boards of different lengths are not the same fraction,
+    which is why the band edges are ranks rather than percentiles and why each product's basis_detail
+    names its board.
+
+    A synthesizer absent from the arena is placed on comparable evidence (rule changed 2026-12-16,
+    refined 2026-12-17). Its absence says nothing about its quality in either direction, so it is
+    never placed above the rated open voices for want of a rating. Comparable evidence is a shared
+    public test set or a listener study on which its source reports it beside a model the arena
+    rates, read on the set's intelligibility (WER or CER) and speaker-similarity summaries (the
+    source's average, or the mean of its per-language rows where it gives none). Where it is ahead of
+    that model on both, it takes the rung that model's arena rank gives, placed against the category
+    product that model belongs to. The evidence is weighed as docs/reference/capability.md ("Weighing
+    the evidence behind a band") says: it need not lead on every set its source reports, but a source's
+    other comparable results against the same model that put it behind on either summary conflict
+    materially with a favorable one, and until that is reconciled it is placed as if it had no
+    favorable result. Without one it goes no higher than Kokoro, the rated open voice the
+    unrated ones are held against: level with Kokoro when it reports results on a shared public test
+    set, a rung below when it reports none. On a multilingual set, an average lead counts only if it
+    still holds once the languages where the rated model fails outright are set aside.
+
+    Engines are read on what they run and train. 5: trains as well as serves speech models across
+    recognition and synthesis, including checkpoints at rung 4 or above. 4: serves more than one speech
+    task (among ASR, TTS, diarization, VAD) with streaming, on servers, phones, embedded boards and the
+    web; or trains as well as serves across recognition and synthesis with none of its own checkpoints
+    at rung 4 or above (added 2026-09-27 for speechbrain, which rung 5 would otherwise take). 3:
+    runs one speech task end to end (a recognizer, a synthesizer or diarization). 2: a single
+    pipeline component that produces no transcript or speech of its own (voice activity detection).
+    1: unused.
+
+    Top anchor: moshi (5), the only model here that listens and speaks at once. Board roots under it:
+    qwen-asr (5, the best open-weights row on the Open ASR Leaderboard) for recognition,
+    elevenlabs-tts (5) for synthesis, nemo (5) for engines. Kokoro (2) is placed two below
+    openai-speech, whose TTS-1 and TTS-1 HD voices rank above it in the arena.
+
+    Distribution at promotion (22 banded): 3 at 5, 6 at 4, 10 at 3, 3 at 2, none at 1. The widest rung,
+    3, holds 10 of 22, over the one-third review trigger. Its wording as it stands is the rank band
+    31-60 for models, one-task engines for software, and the unrated-synthesizer clause. Read against
+    the products, this is clustering rather than loose wording: the rung holds two recognizers placed
+    mid-table on their boards (whisper 53rd of 71, deepgram-nova tied 48th of 58), Kokoro at 48th in the
+    arena, the three synthesizers the arena does not rate (cosyvoice, f5-tts, voxcpm), and four one-task
+    engines (faster-whisper, whisper-cpp, pyannote-audio, piper). The unrated clause is the part a
+    reviewer should watch: it puts three synthesizers level with Kokoro on their own reported results,
+    while chatterbox (71st) and qwen-tts (the arena's "Qwen3 TTS" row, 81st) sit a rung lower on
+    listening tests. The asymmetry is recorded rather than hidden, and a board placement for any of the
+    three replaces the clause for that product. The clause itself was replaced on 2026-12-16 by the
+    comparable-evidence rule above.
+
+    Distribution after the second tranche (40 banded): 4 at 5, 10 at 4, 16 at 3, 8 at 2, 2 at 1. The
+    18 new bands: personaplex 5 (full duplex, at moshi); granite-speech (20th), moss-transcribe-diarize
+    (21st) and higgs-audio (its v3 STT model 14th) at 4 under qwen-asr, and speechbrain at 4 under nemo;
+    once #753 made Higgs TTS 3 the governing release, higgs-audio was re-read on the TTS arena instead
+    (62nd of 91) and moved to 2 under kokoro, beside xtts;
+    vibevoice at 3 (its ASR model 49th, at whisper), voxtral at 3 (Mini 3B 46th, at whisper; its TTS
+    42nd in the arena), omnivoice and zonos at 3 (unrated clause for the
+    current release, at kokoro; ZONOS2 reports seed-tts eval in charts, and v0.1 is 74th), vosk and
+    whisperx at 3 (one-task engines, two under nemo); wav2vec, mms, seamless-m4t and moonshine at 2 (the
+    new absent-recognizer clause, one under whisper), xtts (82nd) at 2 under kokoro; melotts and
+    sesame-csm at 1 (unrated synthesizers with no shared-test-set results,
+    two under kokoro). Rung 3 again holds more than a third, 16 of 40, and the reading above holds: of
+    its six additions, four are the one-task-engine and unrated-synthesizer shapes already there and
+    the other two, vibevoice and voxtral, are mid-table recognizers like whisper. The rung
+    that moved most is 2, from 3 to 8, and all four absent recognizers land there on the clause added
+    this tranche; a board entry for any of them replaces it.
+comments: >-
+  Proposed and ruled in issue #602 (2026-09-25); seeded 2026-09-26 from the live sweep in
+  docs/sweeps/2026-09-26-speech-audio.md. Litmus: is the primary input or output a speech waveform,
+  and is speech the headline rather than one modality among several? Models and engines are
+  separate rows, and a speech-first engine lives here while a general runtime does not.
+
+  Exclusions, by neighbor. Chat-first audio LLMs and omni models (Voxtral Small 24B, Qwen2.5-Omni)
+  go to base_pretrained / finetuned_chat or multimodal_models: the voxtral row is the Mini and
+  Realtime ASR line and its TTS member, never the 24B chat model. Music and sound-effect
+  generation (Stable Audio, MusicGen, ACE-Step) goes to media_generation. Speech datasets (Common
+  Voice, IndicVoices, FLEURS, mms-lab-data) stay in language_specific_datasets or
+  training_synthetic_datasets; a model and its dataset share no artifact, so MMS and mms-lab-data
+  both stand. General inference runtimes that also serve audio (llama.cpp, ggml, ONNX Runtime,
+  Triton) stay in inference_code / ml_frameworks; whisper.cpp is here because it is speech-first.
+  Voice-agent orchestration frameworks go to orchestration_agents. Single-model API wrappers
+  (Kokoro-FastAPI) are not products of this category; multi-engine OpenAI-compatible speech
+  servers (Speaches) pass the litmus but are held until the inference_code boundary is revisited.
+
+  Contested rulings (decision record of 2026-09-26). NVIDIA NeMo moved here from the
+  finetuning_code registry: the repo is now NVIDIA-NeMo/Speech and speech-only, while LLM training
+  lives in nemo-rl and megatron-lm. Families fold into one row: Distil-Whisper into whisper, the
+  DSM Kyutai TTS into kyutai-stt, Canary-Qwen into canary, Voxtral TTS into voxtral, ZONOS2 into
+  zonos, Higgs Audio v3 STT into higgs-audio, Dia2 into dia. Kyutai Pocket TTS is its own row
+  (pocket-tts): separate repo, package and model. VibeVoice is one family row declared on the
+  VibeVoice-ASR checkpoint, because Microsoft removed the TTS code in 2025-09. Qwen slugs drop the
+  version token (qwen-asr, qwen-tts) so they survive the next generation. SeamlessM4T (speech
+  translation), pyannote.audio and Silero VAD are in. Step-Audio-EditX is parked (thin adoption,
+  no weights license on the card).
+
+  Openness is read from the current release. Higgs Audio's current TTS release (v3) is
+  non-commercial even though the declared artifact is the more-downloaded v2 checkpoint;
+  Fish-Speech's code as well as its
+  weights moved to the Fish Audio Research License; Piper's maintained engine is GPL-3.0 under the
+  Open Home Foundation; Orpheus's card says Apache-2.0 on a Llama 3.2 base, which the scorer must
+  read. Closed comparators (ADR-005) are surfaces, not vendors: ElevenLabs TTS, Deepgram Nova,
+  AssemblyAI Universal, OpenAI's speech API models and Cartesia Sonic. ElevenLabs Scribe, Deepgram
+  Flux and Microsoft MAI voice are the closed long tail and are not seeded.
+
+  Per-type capability: ASR models are read against WER on a public board, TTS models against an
+  arena Elo, speech-to-speech models by whether they hold a real-time full-duplex conversation,
+  and engines by which of those models they can serve and whether they stream. See the
+  scoring_recipe note.
+
+  First tranche promoted 2026-09-27: 22 products covering recognition (whisper, qwen-asr, parakeet,
+  canary, cohere-transcribe), synthesis (kokoro, chatterbox, cosyvoice, qwen-tts, f5-tts, voxcpm),
+  full-duplex conversation (moshi), engines and components (nemo, faster-whisper, whisper-cpp,
+  sherpa-onnx, pyannote-audio, silero-vad, piper) and three closed comparators (elevenlabs-tts,
+  deepgram-nova, openai-speech). No row was rejected on the boundary.
+
+  Second tranche promoted 2026-09-27: 18 products. Recognition and translation (granite-speech,
+  moss-transcribe-diarize, vibevoice, moonshine, wav2vec, mms, seamless-m4t), synthesis (xtts,
+  omnivoice, zonos, higgs-audio, melotts, sesame-csm), full-duplex conversation (personaplex) and
+  engines (speechbrain, whisperx, vosk), and voxtral, added on review. No row failed triage or the
+  boundary. Meta's Omnilingual ASR
+  (2025) is a separately named system and is not folded into mms. The other 12 rows stay in the
+  registry for add-product.
+
+  Voxtral and higgs-audio were promoted deferred on one question, whether a family's TTS member
+  belongs to the governing release, and #753 ruled each on its own evidence. Voxtral 4B TTS was
+  announced separately, with its own name, card, version and CC-BY-NC-4.0 license, and Mistral's
+  recognition announcement names its family without it, so it is a separate line and not a SKU of
+  the recognition release: voxtral is scored on the Apache-2.0 ASR line and keeps the TTS model under
+  components.context. Boson's own higgs-audio repository says "Higgs Audio v3 is here" and links the
+  TTS weights, and the v3 speech-to-text checkpoints shipped weeks earlier in a collection of their
+  own, so Higgs TTS 3 is the row's current release and governs, and the STT line sits in context. Its
+  capability is read on the TTS arena to match. Either separate line is a candidate row of its own.
+
+  Strapline check, 2026-09-27: on the Artificial Analysis TTS leaderboard fetched that day (content
+  sha256 c47830eae772fcda4c6de3faa98098076879d26d710125ad4d0223c748619205, 91 rows), Breeze TTS 2 at
+  ninth is the only entry in the top ten flagged openWeights, and the board flags it
+  openWeightsCommercial false; its Hub card says the weights are "for research and non-commercial use
+  only". Kokoro is 48th. On the Open ASR Leaderboard results CSV (revision d2c5b384), the top nine rows
+  are proprietary and Qwen3-ASR-1.7B is tenth.
+
+  Strapline check, 2026-12-16 (synthesis half only): on the Artificial Analysis TTS leaderboard fetched
+  that day (content sha256 47cd828cbc89e98e3b078bf54170a597d9f03f8f4cce4847b22912ddcebaa006, 110 rows),
+  Fish Audio Drama 3 at tenth is the only top-ten entry flagged openWeights, with openWeightsCommercial
+  false; its Fish Audio Community License allows commercial use below USD 500,000 in annual revenue (see
+  fish-speech's openness). Kokoro is 70th.
