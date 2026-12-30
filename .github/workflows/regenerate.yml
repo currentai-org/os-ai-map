@@ -25,7 +25,8 @@ on:
         default: false
 
 permissions:
-  contents: write
+  # The commit to main is pushed with the bot's token, not this one.
+  contents: read
   # To dispatch registry.yml, which reloads Neon, after each completed run. See the last step.
   actions: write
 
@@ -41,12 +42,14 @@ concurrency:
 jobs:
   regenerate:
     runs-on: ubuntu-latest
+    environment: map-bot
     steps:
       - uses: actions/checkout@v7
         with:
           # Full history: build.freshness_payload dates each score file from its last
           # commit, and a shallow clone collapses all 470 onto the tip commit.
           fetch-depth: 0
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
@@ -97,8 +100,25 @@ jobs:
       - name: Gate the regenerated payload against its own tests
         run: uv run pytest -q -m payload
 
+      # The bot's token, made only now, so nothing above runs with write access to main. The key is
+      # in the `map-bot` environment, which only a workflow running on main can read.
+      - name: Get the bot's token
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.MAP_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.MAP_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Let git push with it
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+        run: gh auth setup-git
+
       - name: Commit regenerated artifacts
         id: commit
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
         run: |
           ARTIFACTS="build/notebook_data.json notebooks/ai-stack-map.py README.md tests/goldens/corpus.json"
           # Generated from data/ once that holds the products, and edited by hand until then.
@@ -114,7 +134,11 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(build): regenerate notebook data, notebooks, README badges [bot]"
+          git commit -m "chore(build): regenerate notebook data, notebooks, README badges [bot]" \
+            -m "[skip ci]"
+          # [skip ci]: a push with the bot's token starts workflows, and this one would start
+          # itself again and republish OSO. The dispatch below is the one run it needs.
+          #
           # The concurrency group serializes this workflow's own runs, but not merges: a PR
           # that lands on main while this run is building makes the push non-fast-forward.
           # These artifacts were built from BASE, so a rebase is only safe when main has not
@@ -154,8 +178,8 @@ jobs:
       # merge's push run publishes OSO and nothing else, because the payload it would read is the
       # one committed with the merge, from before this regeneration. Before #814 that stale
       # payload was what the site served; on 2026-10-03 #811's merge put schema 6 live with
-      # countries on 10 orgs instead of 489. The bot's own push cannot start registry.yml (a push
-      # made with GITHUB_TOKEN starts no run), but a dispatch made with it does.
+      # countries on 10 orgs instead of 489. The bot's own push starts nothing, because its
+      # commit says [skip ci], but this dispatch does.
       #
       # Sent after every run that finished its job: when the push landed, and when there was
       # nothing to commit, since a change to the Neon schema or loader can need a reload with the

@@ -141,7 +141,7 @@ def test_no_input_decides_whether_oso_is_published():
 
 def test_a_regenerated_payload_reloads_neon():
     """Neon is rendered from the committed payload, and the bot's regeneration push cannot
-    start this workflow, because a push made with GITHUB_TOKEN starts no run. So regenerate.yml
+    start this workflow, because its commit says [skip ci]. So regenerate.yml
     dispatches it from main after pushing a changed payload. Without that, the site serves the
     payload from before the regeneration until the next merge, which is how #811's merge put
     schema 6 live with countries on 10 orgs instead of 489."""

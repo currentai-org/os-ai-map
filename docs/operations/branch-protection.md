@@ -80,25 +80,19 @@ Put no person, team or role on this ruleset's bypass list. A bypass of the revie
 an unreviewed path to `main` for a score change.
 
 **The two workflows that commit to `main`.** Two scheduled or merge-triggered workflows commit to
-`main` directly rather than through a pull request, both as `github-actions[bot]` with the
-workflow token:
+`main` directly rather than through a pull request, both with the bot's token:
 
 - `.github/workflows/regenerate.yml`, after every merge that touches its inputs, commits
   `build/notebook_data.json`, `notebooks/ai-stack-map.py`, `README.md` and
   `tests/goldens/corpus.json`.
 - `.github/workflows/long-tail-sync.yml` commits `sources/snapshots/long_tail.json`.
 
-The pull-request and status-check rules refuse both pushes unless the actor they push as bypasses
-the review ruleset. Two ways to allow them, a maintainer's choice:
+Both push with the token of a dedicated GitHub App, `os-ai-map-bot`, which is the only bypass actor on
+the required-checks ruleset. The set-up is in
+[automatic-publishing.md](automatic-publishing.md#set-it-up). The GitHub Actions app is not on the
+list, because every workflow with `contents: write` would then bypass the checks.
 
-1. Add the GitHub Actions app to the review ruleset's bypass list, if the bypass list offers it.
-   No workflow change is needed, but every workflow in the repository with `contents: write`
-   then bypasses the review, so before applying it confirm that these two are the only workflows
-   that push to `main` (`grep -n "git push" .github/workflows/*.yml`).
-2. Push those two commits with a dedicated GitHub App's installation token, and make that app the
-   only bypass actor. This narrows the bypass to the two workflows and needs a change to each.
-
-Either way `protect-main` still applies to the bot, so it cannot force-push or delete `main`.
+`protect-main` still applies to the bot, so it cannot force-push or delete `main`.
 After applying, dispatch `regenerate.yml` once and confirm its push lands.
 
 ## `proposals/*`, `proposals-carry/*` and `asset-counters/*`
