@@ -76,6 +76,13 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked
+      # A star count that agrees says nothing about a package the note missed. In a sample of 15
+      # star-based scores re-dated on 2026-12-27, 4 notes denied a package the product's own README installs.
+      - name: Find star-based notes that a package contradicts
+        run: |
+          uv run python -m build.check_package_channel --no-figures --sleep 0.2 \
+            --contradictions package-contradictions.json > package-channels.txt
+          tail -5 package-channels.txt
       - name: Reconcile the deployed observations against the recorded bands
         env:
           OSO_API_KEY: ${{ secrets.OSO_API_KEY }}
@@ -85,6 +92,7 @@ jobs:
         run: |
           set -o pipefail
           uv run python -m build.adoption_freshness --live --apply \
+            --contradictions package-contradictions.json \
             --queue tier-change-queue.md --declined matches-not-dated.md \
             --json-out reconciliation.json | tee reconciliation.txt
       # Every disagreement the read saw, folded into the persistent queue. The run starts from the

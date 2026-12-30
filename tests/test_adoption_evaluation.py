@@ -184,7 +184,9 @@ BASELINE_SNAPSHOT_ID = "9bd4d93a6fc67a2b9d89d91adeb4bb3f4fd9b612cc26e6647c67210c
 # Llama-Guard-3-8B (R-2026-10-17-b). Measured rather than asserted - the row sets were dumped against main and
 # diffed: 338 rows on both sides, and the only difference is llama-guard's row, which goes from level 3 to an
 # abstention because the frozen snapshot observed only Llama-Guard-3-8B.
-MEASUREMENTS_DIGEST = "68f0727a4b34ec37b2cfb0f47bfa2e7218c6142b191e5695ba54bf00a219ab07"
+# Moved 2026-12-30, 338 -> 337, when alpacaeval declared its PyPI package. The row sets were dumped against
+# main and diffed: only its star row is gone, because the frozen snapshot has no PyPI observation for it.
+MEASUREMENTS_DIGEST = "3e97f3cb9db68240fb1b27f7403638709b892125990a5d9ee1ebf56bc06b217e"
 # Moved 2026-09-01 by the areal and xtuner relabels (#435): a recorded instrument change
 # is a declaration change, which is one of the four things this digest tracks. Both
 # levels stay where they were.
@@ -215,7 +217,8 @@ MEASUREMENTS_DIGEST = "68f0727a4b34ec37b2cfb0f47bfa2e7218c6142b191e5695ba54bf00a
 # Moved 2026-10-08, 377 -> 340, by the adoption rulings; MEASUREMENTS_DIGEST above has the
 # row-by-row account. Moved 2026-10-09, 340 -> 339, by the llama-cpp relabel (same place).
 # Moved 2026-10-27, 339 -> 338, when syfthub's declaration left OpenMined/syft-hub-sdk (same place).
-MEASUREMENT_COUNT = 338
+# Moved 2026-12-30, 338 -> 337, by the alpacaeval declaration (same place).
+MEASUREMENT_COUNT = 337
 ROUTING_POLICY_VERSION = "2"
 
 
