@@ -1,0 +1,163 @@
+product: zerostack
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: GPL-3.0
+      detail: OSI; root LICENSE is the GNU GPL version 3 text, and Cargo.toml declares GPL-3.0-only
+    source:
+      value: public
+      detail: GitHub, the full Rust crate for the agent, its terminal UI and every optional build feature
+    core-gated:
+      value: ungated
+      detail: one GPL LICENSE, no enterprise directory, nothing sold; the README's gated features are Cargo build options
+        in the same source
+  confidence: high
+  note: The whole agent builds from one public repository under the GPL, and nothing is sold beside it; the project page lists
+    it at no cost, and the author asks only for donations and sponsorship. Features the README calls gated, such as memory,
+    hooks and the editor server, are build options compiled from the same source, not paid tiers.
+  raw: license:GPL-3.0(OSI; root LICENSE is the GNU GPL version 3 text, and Cargo.toml declares GPL-3.0-only);source:public(GitHub,
+    the full Rust crate for the agent, its terminal UI and every optional build feature);core-gated:ungated(one GPL LICENSE,
+    no enterprise directory, nothing sold; the README's gated features are Cargo build options in the same source)
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://api.github.com/repos/gi-dellav/zerostack
+    shows: 'Repo record for gi-dellav/zerostack: "fork": false, "archived": false, "spdx_id": "GPL-3.0", "description": "Lightweight
+      coding agent written in Rust, optimized for memory footprint and performance".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: b0b86e57a9b9e72baf9a0c5f80a466818a64b68fee26e007e1155b93c42ac3d9
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/gi-dellav/zerostack/HEAD/LICENSE
+    shows: 'LICENSE body: the stock "GNU GENERAL PUBLIC LICENSE", "Version 3, 29 June 2007" text.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/gi-dellav/zerostack/HEAD/Cargo.toml
+    shows: 'Package manifest: authors = ["Giuseppe Della Vedova"], license = "GPL-3.0-only", and a [features] table whose
+      default = [''git-worktree'', ''mcp'', ''subagents'', ''archmd'', ''status-signals'', ''logging''] with acp, memory,
+      hooks, advisor, multimodal and pdf as further features of the same crate.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 473fd229efcc2e5d912ac77f5f2ead25d6297a94c61069d17c3ba13c196f987a
+    establishes:
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/gi-dellav/zerostack/git/trees/HEAD?recursive=1
+    shows: The recursive tree, not truncated, lists 405 entries, 277 of them under "src/", and no ee, enterprise, commercial,
+      proprietary or pro path.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 89a70a2a743ced07e50c0bebe21f15bb9926c3ce20bec23a5059ea4788476059
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/gi-dellav/zerostack/HEAD/README.md
+    shows: 'README: "Want to support? Consider [donating here](https://ko-fi.com/gidellav)"; "Memory is gated behind the `memory`
+      feature" and "Install with `cargo install zerostack --features memory`."; "## License" "GPL-3.0-only".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: b263a7db3325f8e93c19963f6c5281082a2e0390f4c38fea27b797c77c19eabc
+    establishes:
+    - core-gated
+  - url: https://gi-dellav.github.io/zerostack/
+    shows: 'Project page metadata: "license": "https://www.gnu.org/licenses/gpl-3.0.html", "offers": { "@type": "Offer", "price":
+      "0", "priceCurrency": "USD" }, "author": { "@type": "Person", "name": "Giuseppe Della Vedova" }.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 3b7b0808bf9fc667a4415bc22027b79f76eab97643d31d7bc4d94e646f08573b
+    establishes:
+    - core-gated
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 'about 1,300 downloads a month: 8,560 lifetime downloads of the zerostack and zerostack-lite release tarballs
+    across 47 GitHub releases since 2026-05-16, averaged over the 7.5 months to 2026-12-30 (about 1,150 a month), plus 153
+    crates.io downloads from 2026-11-30 to 2026-12-30'
+  note: Adoption is read from downloads of the release tarballs, which the recommended install script fetches, together with
+    crates.io downloads for installs through Cargo. The release figure is a lifetime average rather than a trailing monthly
+    count, and installs through the project's own Homebrew tap and Nix are not counted.
+  sources:
+  - url: https://api.github.com/repos/gi-dellav/zerostack/releases?per_page=100
+    shows: All 47 releases, v1.0.1 (2026-05-16) to v1.8.8 (2026-12-26), whose zerostack-<target> tarballs sum to 7,916 downloads
+      and zerostack-lite-<target> tarballs to 644; SHA256SUMS files are excluded.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 8a36c34651a18fa78677c7f93202bfc20a674bba894224a832430d464b94fcdb
+  - url: https://raw.githubusercontent.com/gi-dellav/zerostack/HEAD/install.sh
+    shows: 'Install script: "# Install zerostack from GitHub Releases." and URL="https://github.com/${REPO}/releases/latest/download/${TARGET}.tar.gz".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 17f54c41769ef9419e6e1a21ee591221a6527cf276a1acce423fd3f2eb165c79
+  - url: https://crates.io/api/v1/crates/zerostack/downloads
+    shows: Daily crates.io downloads from 2026-10-02 to 2026-12-30, summing to 153 from 2026-11-30 to 2026-12-30 and 482 over
+      the whole window.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 8a84b0e35a64f3fb523ca9b7f894f5b14169077db38b2f97a9b44a25f252acf2
+  - url: https://crates.io/api/v1/crates/zerostack
+    shows: 'Crate record: "downloads":4028,"recent_downloads":480, created 2026-05-16, "max_version":"1.8.8".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: afe7949e5bf625ae3a6b38899b340a9f746e983fd02258ba7f98a5375e768b7c
+  - url: https://raw.githubusercontent.com/gi-dellav/zerostack/HEAD/README.md
+    shows: 'README installation section: "### Script (recommended)", then "### Cargo", "### Homebrew" through "brew tap gi-dellav/tap",
+      and "### Nix".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: b263a7db3325f8e93c19963f6c5281082a2e0390f4c38fea27b797c77c19eabc
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: feature coverage of a terminal coding agent, read from the README and docs; no published benchmark result
+  value: 'Autonomy: terminal coding agent that reads, edits and runs commands under five permission modes (restrictive, readonly,
+    guarded, standard, yolo) with doom-loop detection and optional bubblewrap or zerobox sandboxing; workflow: switchable
+    prompt modes (code, plan, review, debug, orchestrator and others), prompt chaining, headless loops with a validation command,
+    git worktree and --parallel runs; multi-agent: parallel read-only sub-agents through a task tool; tool use: standard file
+    and shell tools, Exa web search and fetch, MCP; model-agnostic: OpenRouter, OpenAI or ChatGPT login, Anthropic, Gemini,
+    Ollama, OpenAI-compatible and custom providers; optional builds: ACP server, Claude Code-compatible hooks, persistent
+    memory, advisor model, image and PDF input. No published benchmark result.'
+  confidence: medium
+  relative_to: codewhale
+  relation: at
+  comparison:
+    last_attested: '2026-12-30'
+    sources:
+    - url: https://raw.githubusercontent.com/codewhale-hq/Codewhale/HEAD/README.md
+      shows: 'Codewhale README: "**Sub-agents, Fleets, and workflows:**", "**MCP, skills, hooks, and plugins:**", "`codewhale
+        serve --acp` | Agent Client Protocol over stdio for editors such as Zed", "All entry points share one Rust engine";
+        commands run inside "Seatbelt on macOS and bubblewrap on Linux".'
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: bbc1cf12d5f2d083cae5978b4bb5045dc2149115bf8973e15aa68a68c9cb75e5
+  note: zerostack does what a full terminal coding agent is expected to do, planning, editing and running commands under graded
+    permission modes and an optional sandbox, with parallel sub-agents, MCP, hooks and an editor server. It stands level with
+    Codewhale, another Rust agent of the same shape, whose fleets and wider provider list are breadth rather than a different
+    kind of agent. Neither publishes a benchmark result, which keeps both a step below the measured leaders.
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/gi-dellav/zerostack/HEAD/README.md
+    shows: 'README features: "**Permission system**: five configurable modes with per-tool patterns, session allowlists",
+      "**Subagents**: Parallel and fast, used for exploring the codebase", "**ACP support** (gated): Agent Communication Protocol
+      server", "**Lifecycle hooks** (gated)", "**Integrated Ralph Wiggum loops**: looping capabilities for long-horizon tasks";
+      providers "OpenRouter (default)", "OpenAI-compatible (vLLM, LiteLLM, etc.)", "Anthropic", "Gemini", "Ollama".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: b263a7db3325f8e93c19963f6c5281082a2e0390f4c38fea27b797c77c19eabc
+  - url: https://raw.githubusercontent.com/gi-dellav/zerostack/HEAD/docs/SUBAGENTS.md
+    shows: '"Parallel read-only subagents in zerostack: the task tool, model and provider overrides, and per-agent tool limits."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: d91031898ec1e8ee91871614b03a54a8975e193dbb90f7cd0fdbfec689d902e5
+  - url: https://raw.githubusercontent.com/gi-dellav/zerostack/HEAD/SECURITY.md
+    shows: '"Treat the sandbox as a seatbelt against mistakes, not as a container for" untrusted code.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 2fbb6a26c5aaf510e3a76ed9df7267821e07bec010c66116cec33b8d903c5b24

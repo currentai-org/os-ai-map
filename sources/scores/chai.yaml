@@ -44,26 +44,25 @@ openness:
     establishes:
     - code
 adoption:
-  level: 2
-  reach: 1K-10K stars
-  signal_type: stars_fallback
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
   confidence: medium
-  note: Weights ship through the package rather than the Hub, so there is no download count; GitHub stars
-    are the fallback signal.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: github.stargazers_count
-    measured_level: 2
-    measurement_as_of: '2026-12-27'
-    raw_value: 2033
+  note: Adoption is measured by monthly PyPI downloads of chai_lab, the package that installs the model
+    and fetches its weights. Installs from a source checkout and use of the hosted server are not counted.
+  banded_quantity: 7,622 PyPI downloads of chai-lab from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://api.github.com/repos/chaidiscovery/chai-lab
-    shows: 'stargazers_count: 1993; archived: false; fork: false.'
-    accessed: '2026-09-10'
+  - url: https://raw.githubusercontent.com/chaidiscovery/chai-lab/HEAD/README.md
+    shows: The install section starts with "pip install chai_lab==0.6.1", then gives a pip install from
+      the GitHub repository for the latest changes.
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 93d6b0291a77e40b714869a4ab842b209248749ee3b5d75faaf56e0cffd9b59d
+    content_sha256: ea6f6e64f6fc73d0e3dcbe6755c2aab226fa13bad279d1213acc0217f3f5013f
+  - url: https://pypi.org/pypi/chai-lab/json
+    shows: PyPI record for chai_lab, the package the README installs.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: b264682e3c7f1873908e9ebd66193363b08a81206f4326f3b650c7d930680696
 capability:
   score: 2
   basis: feature_matrix

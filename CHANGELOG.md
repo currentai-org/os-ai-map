@@ -37,6 +37,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
   monitoring and seven evaluation features: LangSmith from 4 to 5, New Relic AI Monitoring, OpenLIT and
   Helicone from 4 to 3, Langtrace from 3 to 2, and AgentOps from 3 to 1
   ([#1426](https://github.com/currentai-org/os-ai-map/pull/1426)).
+- Score corrections after a sample of re-checks: Croissant's openness from 5 to 2 and Jojajovai's from 2 to 5,
+  OpenPAI's capability from 4 to 5, and the adoption of Chai and scGPT from 2 to 1, which now count
+  package downloads instead of GitHub stars. The weekly re-dating skips a star-based score whose note denies
+  a package that exists ([#1429](https://github.com/currentai-org/os-ai-map/pull/1429)).
 - The scoring rubrics that categories share moved from `sources/rubrics/` to
   `methods/gap_map_v1/rubrics/`, with the same content
   ([#1406](https://github.com/currentai-org/os-ai-map/pull/1406)).

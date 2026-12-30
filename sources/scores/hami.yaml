@@ -76,20 +76,19 @@ capability:
     GPU virtualization across NVIDIA, Cambricon and other vendors
   confidence: medium
   relative_to: openpai
-  relation: at
+  relation: one_below
   comparison:
-    last_attested: '2026-09-16'
+    last_attested: '2026-12-30'
     sources:
-    - url: https://raw.githubusercontent.com/microsoft/hivedscheduler/master/doc/user-manual.md
-      shows: Re-read of the peer this comparison is placed against. HiveD still presents as choosing which
-        GPUs on which machines a job receives and guaranteeing that set's topology, without an evidenced multi-machine
-        reservation - the property both products share.
-      accessed: '2026-09-16'
+    - url: https://raw.githubusercontent.com/microsoft/hivedscheduler/master/example/feature/README.md
+      shows: Re-read of the peer this comparison is placed against. HiveD schedules all of a job's pods
+        as one affinity group, all or nothing, a reservation this product is not shown to make.
+      accessed: '2026-12-30'
       http_status: 200
-      content_sha256: b4140035b19168633fbdf15d4d2585bdd8d966c173daa4009a0c765d833c73d4
+      content_sha256: 02a3a14fcd56e7b22380ad9d18136055e70f43bbd4b691082b43e4e72f5279d7
   note: HAMi registers each accelerator in its own annotation schema, and its own scheduler consumes that
     to choose both the node and the specific devices a pod receives, which is more than simple dispatching.
-    Nothing cited shows it reserving a multi-machine set as a single allocation, which keeps it level with
+    Nothing cited shows it reserving a multi-machine set as a single allocation, which keeps it a step below
     OpenPAI.
   last_verified: '2026-09-16'
   sources:
