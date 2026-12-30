@@ -110,43 +110,41 @@ adoption:
     http_status: 200
     content_sha256: 4c31c24d2c744e9d73ed70103f34689c83cc67b42824c39894cdcfa3e13b7912
 capability:
-  score: 3
+  score: 1
   basis: feature_matrix
-  value: agent execution tracing + session waterfall drilldown, LLM cost tracking, multi-framework integrations,
-    monitoring/debug dashboards; no prompt versioning, dataset or annotation pages in the docs
+  basis_detail: 'observability feature checklist: 1 of 14 features documented (1 of 7 monitoring, 0 of 7 evaluation)'
+  value: 'Monitoring: traces of agent runs with tokens and cost per model call, in fixed session and overview
+    dashboards. The README lists custom eval metrics as shipped, and marks the evaluation builder, regression
+    testing and CI/CD checks as roadmap items. Not found in the docs read: custom dashboards, alerts, tracing
+    across services, automatic topic grouping, a query language, case-by-case comparison on a saved test set,
+    automatic scoring of production traces, assigned human review, a simulated user, prompt release and rollback,
+    or judge alignment with human labels.'
   confidence: medium
-  relative_to: langfuse
-  relation: one_below
-  note: AgentOps offers agent execution tracing, cost tracking, session dashboards and integrations with
-    many agent frameworks, but its documentation describes no prompt versioning, datasets or annotation
-    tools, keeping it a step below Langfuse.
-  last_verified: '2026-09-29'
+  note: AgentOps traces agent runs step by step, with the tokens and cost of each model call, and integrates
+    with many agent frameworks. Its documentation describes no alerts, custom dashboards, prompt management
+    or automatic scoring of production runs, and its README still lists much of its evaluation tooling as planned.
+  last_verified: '2026-12-30'
   sources:
-  - url: https://github.com/AgentOps-AI/agentops
-    shows: Repository README - "AgentOps helps developers build, evaluate, and monitor AI agents", with
-      a feature table covering step-by-step agent execution graphs, LLM cost management, framework integrations
-      and Self-Host, and an "Evaluations Roadmap" table in which several eval rows are still marked as in-progress
-      rather than shipped.
-    accessed: '2026-08-13'
+  - url: https://raw.githubusercontent.com/AgentOps-AI/agentops/main/docs/v2/concepts/spans.mdx
+    shows: 'Spans docs, on LLM spans: "**Completion Tokens**: Number of tokens in the output" and "**Cost**:
+      The estimated cost of the interaction"'
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 4c31c24d2c744e9d73ed70103f34689c83cc67b42824c39894cdcfa3e13b7912
-  - url: https://docs.agentops.ai/v2/introduction
-    shows: 'Docs home: "AgentOps is the developer favorite platform for testing, debugging, and deploying
-      AI agents and LLM apps." with integrations for CrewAI, LangChain and OpenAI Agents and a "Session
-      Waterfall" of LLM calls and tool calls.'
-    accessed: '2026-09-29'
+    content_sha256: c95f2ca1a35899cc4e5671787ad4523fb453e26200cfc8f1c8d610a67b7bbed9
+  - url: https://raw.githubusercontent.com/AgentOps-AI/agentops/main/README.md
+    shows: README "Evaluations Roadmap" lists "Custom eval metrics" as done and "Evaluation builder API" in
+      progress; the debugging roadmap lists "Regression testing" and "CI/CD integration checks" as planned
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: a46ed824afffc30d35f15d9a2a353ccadf32b7e08eb2fc0cd418e581bb44270a
-  - url: https://docs.agentops.ai/v2/concepts/core-concepts
-    shows: 'Core concepts page: LLM call records include "The estimated cost of the interaction" alongside
-      prompt and completion tokens.'
-    accessed: '2026-09-29'
+    content_sha256: 6cf775117207bfda15954e839da8a8cd64fa7f95325db682c2512ffad1d90c41
+  - url: https://raw.githubusercontent.com/AgentOps-AI/agentops/main/docs/v2/usage/dashboard-info.mdx
+    shows: 'Dashboard docs: a "Session Waterfall", and a session overview that lets users "View a meta-analysis
+      of all of your sessions in a single view."'
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 82b78a5b9fe4c43891de108c73196d4b27f71808c8529e50c9192fb6176d8ab0
-  - url: https://docs.agentops.ai/llms.txt
-    shows: 'Docs index of every page, e.g. "Track and analyze your OpenAI API calls with AgentOps" and "Organize
-      and filter your sessions with customizable tags". Searched the body for evaluation, dataset, prompt
-      versioning and annotation: none.'
-    accessed: '2026-09-29'
+    content_sha256: a9983a31e0aecf77b87dc966dced2c8fb9b2291345d52b698d52861f58ae1fb9
+  - url: https://raw.githubusercontent.com/AgentOps-AI/agentops/main/docs/v2/usage/public-api.mdx
+    shows: 'Public API docs: "Read-only HTTP API for accessing AgentOps trace and span data"'
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 94147f7a50fc0aac4dc488f9cd1dd538105669805e39308361eb6ae7e29caeb4
+    content_sha256: 3b69bfd8c699194db016961828f039a847add70a4eff0ffc600bbc9ac9a2b363

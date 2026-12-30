@@ -29,6 +29,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Capability scores of six tools in Telemetry & observability, re-read against a checklist of seven
+  monitoring and seven evaluation features: LangSmith from 4 to 5, New Relic AI Monitoring, OpenLIT and
+  Helicone from 4 to 3, Langtrace from 3 to 2, and AgentOps from 3 to 1
+  ([#1426](https://github.com/currentai-org/os-ai-map/pull/1426)).
 - The scoring rubrics that categories share moved from `sources/rubrics/` to
   `methods/gap_map_v1/rubrics/`, with the same content
   ([#1406](https://github.com/currentai-org/os-ai-map/pull/1406)).

@@ -100,34 +100,57 @@ adoption:
     http_status: 200
     content_sha256: b40c621b07f98f6e12e7cf2f536454de08c253fe52565c15aee46b66c520ca57
 capability:
-  score: 3
+  score: 2
   basis: feature_matrix
-  value: 'Has: OTel-native real-time tracing (LLMs, frameworks, vector DBs); evaluations and compare-evaluations;
-    latency/cost/usage analytics; prompt management with a prompt registry API; annotations; model playground;
-    broad integrations (OpenAI/Anthropic/Cohere, LangChain/LlamaIndex, Pinecone/Chroma/Weaviate). Lighter/unclear
-    on: dataset workflows.'
+  basis_detail: 'observability feature checklist: 2 of 14 features documented (0 of 7 monitoring, 2 of 7 evaluation)'
+  value: 'Evaluation: side-by-side comparison of runs on the same dataset, and prompt versions released with
+    a Go Live button. Monitoring is a fixed set of charts plus traces that show tokens and cost as totals for
+    the trace. Not found in the docs or app code read: cost for each model call, custom dashboards, alerts,
+    tracing across services, automatic topic grouping, a query language, automatic scoring of production traces,
+    assigned human review, a check that fails a build on a low score, a simulated user, or judge alignment
+    with human labels.'
   confidence: medium
-  relative_to: langfuse
-  relation: one_below
-  note: Langtrace provides real-time OpenTelemetry-native tracing across LLMs, frameworks and vector databases,
-    with evaluations, prompt management through a registry API, annotations, a model playground, and cost
-    and usage analytics. Its evaluations run on manually annotated datasets and compare results across models,
-    with no automated judge-based scoring in the documentation, which keeps it a step behind Langfuse.
-  last_verified: '2026-09-29'
+  note: Langtrace records OpenTelemetry traces with token and cost totals, and lets teams annotate traces,
+    compare evaluation runs on the same dataset and publish prompt versions. Its charts are fixed, evaluations
+    are started by hand, and its documentation describes no alerts, custom dashboards or automatic scoring
+    of production traces.
+  last_verified: '2026-12-30'
   sources:
-  - url: https://github.com/Scale3-Labs/langtrace
-    shows: Repository description - "observability tool for LLM applications, providing real-time tracing,
-      evaluations and metrics for popular LLMs, LLM frameworks, vectorDBs and more" - with repository topics
-      including datasets, evaluations, llmops and observability. The README Features list itself names Open
-      Telemetry Support, Real-time Monitoring, Performance Insights and Debug Tools.
-    accessed: '2026-08-13'
+  - url: https://raw.githubusercontent.com/Scale3-Labs/langtrace/main/components/project/traces/conversation-row.tsx
+    shows: 'Trace list code sums cost over a whole trace: "add the cost of the current span to the total cost"'
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 566f5f6da833515e176c3f3d080e772a4c9f5cbeb9816dd4048fc7977969c981
-  - url: https://docs.langtrace.ai/introduction
-    shows: 'Docs introduction: "is an open-source observability tool that collects and analyze traces in
-      order to help you improve your LLM apps", traces are "based on the OpenTelemetry standard", and the
-      navigation lists "Manage Prompts", "Prompt Registry APIs", "Evaluations", "Compare Evaluations", "Annotations"
-      and "Model Playground".'
-    accessed: '2026-09-29'
+    content_sha256: 8ed8835f2cd656c35a300793a157fa9e21aa1d59633229b17c8a13afb7680b5b
+  - url: https://raw.githubusercontent.com/Scale3-Labs/langtrace/main/components/project/metrics.tsx
+    shows: 'Metrics page code: a fixed set of charts, including "TraceLatencyChart", "CostChart" and "TokenChart"'
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: f8b7e4bfde64e723cd659cc99ad003657fd06c21a539504f93720197fd44e336
+    content_sha256: d1fe94164fa333e713a0bc0a88b5627d86c15d82dc4aca68d0c9d02fedf0c067
+  - url: https://raw.githubusercontent.com/Scale3-Labs/langtrace/main/app/%28protected%29/project/%5Bproject_id%5D/datasets/dataset/%5Bdataset_id%5D/evaluations/compare/page.tsx
+    shows: 'Compare page code lines up runs by sample: "check if the input of sample at index i matches with
+      the input of sample at index i for all experiments"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 547db8e8e84b4d69d97564d4d54271eafd00804c51c7a207429ae5d9264f3266
+  - url: https://raw.githubusercontent.com/Scale3-Labs/langtrace-docs/main/features/evaluations.mdx
+    shows: 'Evaluation docs: "Langtrace allows you run evaluations on annotated datasets"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 8864a9e5d18c32a73097988a3f00fb845dbeb3a78296b235168ed91c9542b610
+  - url: https://raw.githubusercontent.com/Scale3-Labs/langtrace-docs/main/features/annotations.mdx
+    shows: 'Annotation docs: "manually annotate your traces to evaluate the performance and create datasets
+      for running evaluations"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 63a122f5e8ec5369477c86a72fa09499fdad000a6ab7dc86be181beae33c7d07
+  - url: https://raw.githubusercontent.com/Scale3-Labs/langtrace-docs/main/features/manage_prompts.mdx
+    shows: 'Prompt docs: "you can make it available by clicking the "Go Live" button. This will make the prompt
+      available for use in your applications by default when you fetch it using the SDK."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: a4c49d215c82e5ee7bc0d213885f298736e7224c6e1a89a72b6a1ff753af06a3
+  - url: https://raw.githubusercontent.com/Scale3-Labs/langtrace-docs/main/api-reference/traces/POST-traces.mdx
+    shows: 'Trace API docs: "This endpoint lets you download traces for a project."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 40d3779f81983fdb8781678689f8f5f6e768bfbceba6964dfb5cf3bd475c7540

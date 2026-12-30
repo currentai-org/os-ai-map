@@ -52,36 +52,97 @@ adoption:
     http_status: 200
     content_sha256: 20116c92c76e6d8c244b887c1b0cc792e19718660b39f54afd868eb5a7814fd5
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
-  value: 'Has: framework-native tracing (Python/TS/Go/Java SDKs); monitoring with cost tracking, LLM-as-judge
-    evals, alerts; evaluation/scoring; prompt + dataset workflows; deployment/fleet/sandbox tooling for
-    agents.'
+  basis_detail: 'observability feature checklist: 14 of 14 features documented (7 of 7 monitoring, 7 of 7 evaluation)'
+  value: 'Monitoring: tokens and cost per model call, custom dashboards, alerts to Slack and PagerDuty, automatic
+    detection of unusual traces (LangSmith Engine), distributed tracing across services, automatic topic grouping
+    (Insights), scheduled exports. Evaluation: case-by-case experiment comparison, automatic scoring of production
+    traces, annotation queues with a set number of reviewers, pytest checks that can fail a build, a simulated
+    user, prompt release and rollback by environment, and judges aligned with human feedback.'
   confidence: medium
-  relative_to: langfuse
-  relation: at
-  note: LangSmith offers framework-native tracing across Python, TypeScript, Go and Java, monitoring with
-    cost tracking and LLM-as-judge evaluations and alerts, prompt and dataset workflows, and deployment,
-    fleet and sandbox tooling for agents, keeping it level with Langfuse.
-  last_verified: '2026-09-29'
+  note: LangSmith documents a full set of monitoring and evaluation features for LLM applications. Teams can
+    follow a request across services, chart cost and errors, and get alerts, then compare experiments case
+    by case, score production traces automatically, assign human reviewers, and release or roll back prompts.
+    Few tools in this category document both sides so completely.
+  last_verified: '2026-12-30'
   sources:
-  - url: https://www.langchain.com/langsmith/observability
-    shows: 'Product page: "LangSmith offers managed cloud, bring-your-own-cloud (BYOC), and self-hosted
-      options for teams with data residency requirements" and "Native tracing for popular agent frameworks
-      and OpenTelemetry" plus "Online LLM-as-judge and code evals" and cost breakdowns with webhook or PagerDuty
-      alerts.'
-    accessed: '2026-09-29'
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/cost-tracking.mdx
+    shows: 'Cost tracking docs: "token and cost breakdowns for each child run"'
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 7b9562e154b99997a05ae08644812b3dfd2bbe978eea77159a3f7daa4f6c1584
-  - url: https://docs.langchain.com/langsmith/evaluation
-    shows: 'Evaluation docs: online evaluators run "automatically on production traces: safety checks, format
-      validation, quality heuristics, and reference-free LLM-as-judge".'
-    accessed: '2026-09-29'
+    content_sha256: 39ed9e1893ced2a15e51bd10efae270056ae9488a35a96b1c6a21b1b04ddc8c8
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/dashboards.mdx
+    shows: 'Dashboards docs: "Create tailored collections of charts for tracking the metrics that matter most
+      for your agents."'
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 26c388a0604392d3bc72619cf35e30a7dd73edc27c594c64316757d0251b5822
-  - url: https://docs.langchain.com/langsmith/observability
-    shows: 'Observability docs: "All options include observability, evaluation, prompt engineering, and
-      deployment." across cloud, hybrid or self-hosted.'
-    accessed: '2026-09-29'
+    content_sha256: c381325b64785d5df8113c546aaf64c525e0c440b95fb6e8c51f901322485c02
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/alerts.mdx
+    shows: 'Alerts docs: "choose where to send it: Slack, PagerDuty, Dynatrace, or any HTTP endpoint through
+      a webhook"'
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 6197a725385638fc76ce3ba8d191aa510ae70cb0f9727eb18907c364afe844d3
+    content_sha256: 189dc7d72bf34577575a3a40f85b58ba56aef0858d25b0e2519a9d9f57ec0026
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/engine.mdx
+    shows: 'LangSmith Engine docs: "It looks for traces that raise errors, traces that behave unusually, and
+      problems in traces that look normal"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 941aef4ebc077ffec8986fdfc6fd91897c805bbc4dfcf0ad1c39a00aadea9306
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/distributed-tracing.mdx
+    shows: 'Distributed tracing docs: "linking runs within a trace across services using context propagation
+      headers"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: bc3b43175cc70da3502e737f65b3c5ef259f8ce17f25efca0c65fcec0cde05bf
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/insights.mdx
+    shows: 'Insights docs: "Insights continuously sorts your agent''s traces into categories and subcategories"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 8c48704e99cd9d3903fe5ab7e585fba79973454eeaf5c3d2dbe3a1dff99786cc
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/data-export.mdx
+    shows: 'Data export docs: "Scheduled exports collect runs periodically and export to the configured destination."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 9890c0c4c77d86bfab7a2d8e270b7359f701543f9398b0e432827d5d594b32b4
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/compare-experiment-results.mdx
+    shows: 'Experiment comparison docs: "Click on any row to open a details panel for that example for the
+      compared experiments."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 39fbb0ab0d84a817ad585580c97cf62aa35f74353d1bfcc5a4ca3c8d7759e485
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/online-evaluations-llm-as-judge.mdx
+    shows: 'Online evaluation docs: "provide real-time feedback on your production traces"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: f5473455a8721fd018cd29e6e3aa2cc6c949551dbabf4f7053e9be3a0778e6fb
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/annotation-queues.mdx
+    shows: 'Annotation queue docs: "This determines the number of reviewers that must mark an item as completed
+      for it to be removed from the queue."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 6c3d05eac7aeb6e50ac0cf6d69dd868ac81133a578a59c065c154c548b9eaf74
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/pytest.mdx
+    shows: 'Pytest integration docs: "This will log the binary "expectation" score to the experiment results,
+      additionally `assert`ing that the expectation is met possibly triggering a test failure."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 026343b5a9e6b3737579a6589441cf76ced8f91aa3af948f752509d43338c37f
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/multi-turn-simulation.mdx
+    shows: 'Multi-turn simulation docs: "we will use an imported prebuilt function named `create_llm_simulated_user`
+      which uses an LLM to generate user responses"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 8eba5daf2b6f73d29eb9de033284bc12aca4110e215d88cb0f870e029f16ce54
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/manage-prompts.mdx
+    shows: 'Prompt management docs: "From the displayed Rollback history, select the commit you want to roll
+      back to. The environment pointer will update to that commit."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: d4b296725084557fd46bcca1eee843336ed40079ef7ee36d27aa7d95dba7918b
+  - url: https://raw.githubusercontent.com/langchain-ai/docs/main/src/langsmith/improve-judge-evaluator-feedback.mdx
+    shows: 'Align Evaluator docs: "align your LLM-as-a-judge evaluator with human expert feedback"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 9a15eb9d3e69fee0dacb7c24c9dd441c6f1f1b93f0299f941e0816c931885b89
