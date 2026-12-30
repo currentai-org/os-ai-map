@@ -72,35 +72,73 @@ adoption:
     http_status: 200
     content_sha256: d58caa8608b95e9f437bb888f8d8ec83fdf3fac0f7eebac5d011c8d7f4085d39
 capability:
-  score: 4
+  score: 3
   basis: feature_matrix
-  relative_to: langfuse
-  relation: at
-  value: 'Has: observability + agent tracing; prompt management (version using production data); cost/latency/quality
-    analytics; LLM routing via AI Gateway (100+ models) with automatic fallbacks; datasets & fine-tuning;
-    caching.'
-  confidence: high
-  note: Helicone combines observability and agent tracing, prompt management versioned against production
-    data, cost and latency analytics, datasets, caching, and LLM routing through an AI gateway spanning
-    more than a hundred models with automatic fallbacks. That breadth keeps it level with Langfuse rather
-    than ahead of it.
-  last_verified: '2026-09-29'
+  basis_detail: 'observability feature checklist: 5 of 14 features documented (3 of 7 monitoring, 2 of 7 evaluation);
+    5 to 8 is a 3'
+  value: 'Monitoring: spend and tokens per request with session tracing, threshold alerts to Slack and email,
+    SQL queries through HQL (its docs say it is available to selected workspaces). Evaluation: online evaluators
+    that score sampled production requests appear in a March 2025 changelog entry and in the product code,
+    although the scores page says Helicone does not run evaluations; prompt versions deploy and roll back without
+    code changes. Experiments are deprecated. Not found in the docs read: custom dashboards, anomaly alerts,
+    tracing across services, automatic topic grouping, assigned human review, a check that fails a build on
+    a low score, a simulated user, or judge alignment with human labels.'
+  confidence: low
+  note: Helicone tracks the cost and performance of LLM requests, groups them into sessions, sends threshold
+    alerts, and lets teams deploy and roll back prompts without code changes. Evaluation is thinner, as its
+    experiments feature is deprecated and its documentation centers on reporting scores computed elsewhere.
+  last_verified: '2026-12-30'
   sources:
-  - url: https://github.com/Helicone/helicone
-    shows: 'feature list: observability/agent tracing, prompt mgmt, cost analytics, AI Gateway/routing,
-      datasets/fine-tuning, fallbacks'
-    accessed: '2026-06-04'
-  - url: https://docs.helicone.ai/gateway/overview.md
-    shows: 'AI Gateway overview: "Helicone AI Gateway provides a unified API for 100+ LLM providers through
-      the OpenAI SDK format" with "automatic fallbacks" and a comparison table listing Session Tracking,
-      Prompt Management, Caching and Open Source as supported.'
-    accessed: '2026-09-29'
+  - url: https://raw.githubusercontent.com/Helicone/helicone/main/docs/getting-started/core-concepts.mdx
+    shows: 'Core concepts docs: "Latency, token usage, and processing time" and "Exact spend per request, calculated
+      in real-time"'
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: fd459bee0cf903149422729059c4ae7bc31afe1807bd923515ce2cca25fb9b6e
-  - url: https://docs.helicone.ai/llms.txt
-    shows: Docs index listing pages for "Compose and iterate prompts, then easily deploy them in any LLM
-      call with the AI Gateway." and "Curate and export LLM request/response data for fine-tuning, evaluation,
-      and analysis" plus Sessions and LLM Caching pages.
-    accessed: '2026-09-29'
+    content_sha256: 7e4e03d62e767c8a4ee6a33cd1ed7bbb1f074e7d31fb5fc776f3a8015e818931
+  - url: https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/sessions.mdx
+    shows: 'Sessions docs: "letting you trace the entire agent flow from initial user input to final response
+      in one unified view"'
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: f407f73620ac9b266d19fbccccb42f797ce2f776731b35c4e0d0e0c7a4a77b4f
+    content_sha256: 9f9db669ad6b65f16c2d7e4757d57090f84a14130adfa1233d78171bec83d8a9
+  - url: https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/alerts.mdx
+    shows: 'Alerts docs: "automatically notify through channels like Slack or email", with "set your threshold"
+      as a setup step'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: f428623897307d50bbdb6286859bfb603c0ed1112fc3109296bfdb40988f328f
+  - url: https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/hql.mdx
+    shows: 'HQL docs: "lets you query your Helicone analytics data directly using SQL", and "HQL is currently
+      available to selected workspaces"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 67899efc16bc449765aafed1bcff03eecef0b6c923c6846ed62d77068a2c952e
+  - url: https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/experiments.mdx
+    shows: 'Experiments docs: "We are deprecating the Experiments feature and it will be removed from the platform
+      on September 1st, 2025."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: b4bc6e73fbab00fac5fe6a76c86b6b69ddbfbc6be557fec07be16d9f922a2a0b
+  - url: https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/advanced-usage/scores.mdx
+    shows: 'Eval scores docs: "Helicone doesn''t run evaluations for you - we''re not an evaluation framework"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 636fd0389fa3fcd346286e327380c146ab0fd61c50a8ca75bbb6292dc60c6b15
+  - url: https://raw.githubusercontent.com/Helicone/helicone/main/bifrost/app/changelog/changes/20250328-online-evaluators-ui/metadata.json
+    shows: 'Changelog entry "Online Evaluators New UI": "Create custom evaluation criteria, automatically score
+      responses against your defined rubrics"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 380c6bb0e7b9d25852509916d2468b76b08dbe3616640ff49542d62ef62f54ce
+  - url: https://raw.githubusercontent.com/Helicone/helicone/main/web/components/templates/evals/details/OnlineEvaluatorsSection.tsx
+    shows: 'Product interface code: "Create your first online evaluator to automatically evaluate your API
+      requests in production."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: d0af8297f9872b7f46d757c86a4b1755715f1eb732f130cccb945b5167762bc4
+  - url: https://raw.githubusercontent.com/Helicone/helicone/main/docs/features/advanced-usage/prompts/overview.mdx
+    shows: 'Prompt management docs: "deploy changes without code deployments" and "Track every change, compare
+      versions, and rollback instantly if something goes wrong"'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 7cc9d9a01aee006d9484e36e92dff3f58306708da31128fd34db4528015fd760
