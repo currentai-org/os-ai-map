@@ -34,7 +34,7 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 ### Changed
 
 - Ten products scored on GitHub stars now count downloads of their own package. DeepTeam, garak and Guardrails AI
-  move from 2 to 3 on adoption and BigCodeBench from 2 to 1; the other six keep their level (PRNUM).
+  move from 2 to 3 on adoption and BigCodeBench from 2 to 1; the other six keep their level ([#1430](https://github.com/currentai-org/os-ai-map/pull/1430)).
 - The scoring rubrics that categories share moved from `sources/rubrics/` to
   `methods/gap_map_v1/rubrics/`, with the same content
   ([#1406](https://github.com/currentai-org/os-ai-map/pull/1406)).
