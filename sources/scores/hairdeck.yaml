@@ -1,0 +1,230 @@
+product: hairdeck
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: the image, color, chain and point-cloud diffusion transformers and the card VAE download from Hugging Face without
+        a gate
+    data:
+      value: partial
+      detail: trained on CHARM's VRoid hairstyles, whose raw character models the authors cannot redistribute; the repository
+        lists the training hairstyles and ships the scripts that rebuild the set from the public VRoid download, but the restyled
+        renders mixed into the released image model's training are not released
+    code:
+      value: open
+      detail: training scripts and launchers for the card VAE and all four diffusion transformers, with data preparation and
+        evaluation
+    license:
+    - name: Apache-2.0
+      detail: the HairDeck code and checkpoints
+    - name: DINOv3-License
+      detail: Meta's DINOv3 ViT-L/16 image encoder, whose frozen features condition the image model; the default download
+        fetches it from a gated Hugging Face repository
+    - name: SAM-License
+      detail: Meta's SAM 3, which the default download fetches from a gated repository and which supplies the hair and face
+        masks for an input image
+    - name: MIT
+      detail: BiRefNet-matting, the matting model the default download fetches to cut the character out
+    context:
+      point-cloud-encoder:
+        value: Apache-2.0
+        detail: Dora-VAE 1.1, used only by the point-cloud model and the test-set evaluation and left out of the default download
+  confidence: high
+  note: HairDeck's code and checkpoints are Apache-2.0, download without a gate, and come with the training scripts for every
+    model. Generating from an image also needs Meta's DINOv3 encoder and SAM 3 segmenter, which download from gated repositories
+    under Meta's own licenses; those bar some uses, such as military ones, but not commercial use. The training hairstyles
+    come from VRoid characters the authors cannot redistribute, so the repository ships the list and the scripts to rebuild
+    them, and the restyled renders also used to train the released image model are not yet published.
+  raw: weights:open(the image, color, chain and point-cloud diffusion transformers and the card VAE download from Hugging
+    Face without a gate);data:partial(trained on CHARM's VRoid hairstyles, whose raw character models the authors cannot redistribute;
+    the repository lists the training hairstyles and ships the scripts that rebuild the set from the public VRoid download,
+    but the restyled renders mixed into the released image model's training are not released);code:open(training scripts and
+    launchers for the card VAE and all four diffusion transformers, with data preparation and evaluation);license:Apache-2.0(the
+    HairDeck code and checkpoints)+DINOv3-License(Meta's DINOv3 ViT-L/16 image encoder, whose frozen features condition the
+    image model; the default download fetches it from a gated Hugging Face repository)+SAM-License(Meta's SAM 3, which the
+    default download fetches from a gated repository and which supplies the hair and face masks for an input image)+MIT(BiRefNet-matting,
+    the matting model the default download fetches to cut the character out);point-cloud-encoder:Apache-2.0(Dora-VAE 1.1,
+    used only by the point-cloud model and the test-set evaluation and left out of the default download)
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://huggingface.co/api/models/hyz317/HairDeck?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hugging Face API record for hyz317/HairDeck: "gated":false,"private":false,"disabled":false; files include ckpt/image_model/model.safetensors,
+      ckpt/color_model/model.safetensors, ckpt/chain_model/model.safetensors, ckpt/pointcloud_model/model.safetensors and
+      ckpt/card_vae/model.safetensors; cardData license apache-2.0.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 585e8c162b08ae4bcd2906769b0866f3304d2d3de274b4adb4d350e37ffe58dd
+    establishes:
+    - weights
+  - url: https://huggingface.co/hyz317/HairDeck/raw/main/README.md
+    shows: 'Model card: "The HairDeck checkpoints are released under Apache-2.0."; "DINOv3, SAM 3, BiRefNet-matting and Dora-VAE
+      are fetched from their own repositories when needed. Their weights are not bundled here."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 04fd47ad04e51691d5573396903c833949673fad06e573b362452f00402ff06b
+    establishes:
+    - license
+    - weights
+  - url: https://raw.githubusercontent.com/hyz317/HairDeck/HEAD/LICENSE
+    shows: 'LICENSE body: "Apache License", "Version 2.0, January 2004", the unmodified Apache 2.0 text with its appendix.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/hyz317/HairDeck/HEAD/README.md
+    shows: 'README: "HairDeck code and checkpoints are licensed under [Apache-2.0](LICENSE)."; "SAM 3 and DINOv3 are gated:
+      first accept their licences"; the Training section runs scripts/data.py and the launch_vae, launch_pc_dit, launch_img_dit,
+      launch_chain_dit and launch_color_dit scripts.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: e4a2d2579c3fa50231b0dd5aa384bb39139f5728e96d32b49abee163d5d21454
+    establishes:
+    - license
+    - code
+  - url: https://raw.githubusercontent.com/hyz317/HairDeck/HEAD/scripts/setup/download_weights.py
+    shows: 'Downloader docstring: "sam3        SAM 3 (SAM License), Hugging Face facebook/sam3 sam3.pt -> weights/sam3/; a
+      gated repository"; "dinov3      DINOv3 ViT-L/16 LVD-1689M (DINOv3 License)"; "birefnet    BiRefNet-matting (MIT)"; "Not
+      in the default, for the test-set evaluation"; "dora           Dora-VAE 1.1 (Apache-2.0)"; DEFAULT = (''hairdeck'', ''birefnet'',
+      ''sam3'', ''sam3_src'', ''dinov3_src'', ''dinov3'', ''blender'').'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 2438065dfb1fed57c156c4a77d77a18e64a41e7b190b8ca6facaf27bdc1d8af2
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/hyz317/HairDeck/HEAD/hairdeck/models/imgmodel.py
+    shows: 'Module docstring: "Image-conditioned set DiT: frozen DINOv3 image tokens as the cross-attention context."; "DINOv3
+      is released under the DINOv3 License (not included here); the released image DiT checkpoints contain no DINOv3 weights."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 6de1ab98e7bff6482b935a66abac5570caadafb904e7803802152ed78e686bdc
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/facebook/dinov3-vitl16-pretrain-lvd1689m?expand[]=gated&expand[]=cardData
+    shows: 'Hugging Face API record: "gated":"manual"; cardData "license_name":"dinov3-license".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: f8e42135b4f87faf0a30c8a3a413fe3b20309451d925b494bd668a4c7354df2b
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/facebook/sam3?expand[]=gated&expand[]=cardData
+    shows: 'Hugging Face API record: "gated":"manual"; cardData "license":"other".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: f2e4c2adf09e3d08b6ba3a0c11891075af43b1a263c2a25860f2caf285e92818
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/ZhengPeng7/BiRefNet-matting?expand[]=gated&expand[]=cardData
+    shows: 'Hugging Face API record: "gated":false; cardData "license":"mit".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 9a12d83e1a68fac15d14a209050a1df11e318e0fa2df5107cf7ca93d10449748
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/Seed3D/Dora-VAE-1.1?expand[]=gated&expand[]=cardData
+    shows: 'Hugging Face API record: "gated":false; cardData "license":"apache-2.0".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: cbeb0058f28d77fe2141fe2a111d52e70a71a3e80d15adb35bc9514fd98af643
+    establishes:
+    - license
+  - url: https://api.github.com/repos/hyz317/HairDeck/git/trees/HEAD?recursive=1
+    shows: 'Repository tree: scripts/train/train_vae.py, train_pc_dit.py, train_img_dit.py, train_chain_dit.py and train_color_dit.py
+      with their launch_*.sh scripts, scripts/data.py, scripts/test.py, and data/lists/train_keys_cards.txt.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 4c70575a7aeb7de001e311cf91ebf7e81c72ed0b7dc5b3b20085e81bda07a328
+    establishes:
+    - code
+    - data
+  - url: https://raw.githubusercontent.com/hyz317/HairDeck/HEAD/scripts/train/launch_img_dit.sh
+    shows: 'Image-model launcher: "the released run also mixed in restyled renders (p 0.33), which this release" / "does not
+      include yet."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c82292be0994fa1991c909955fba0dadf20b209d8b5a369fdc64d80b1d172d57
+    establishes:
+    - data
+  - url: https://raw.githubusercontent.com/hyz317/HairDeck/HEAD/scripts/data.py
+    shows: 'Data script docstring: "The training data of all models from the CHARM dataset and the characters'' VRM files,
+      in seven steps run in order".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: b4e768c2ec1843b9b62ba364943475a7c63bce93a15a20bdbe0e7c97a1363638
+    establishes:
+    - data
+  - url: https://huggingface.co/datasets/hyz317/CHARM/raw/main/README.md
+    shows: 'CHARM dataset card: "Due to policy restrictions, we are unable to redistribute the raw 3D models of the training
+      dataset."; "In place of the raw data, we are providing the preprocessing scripts and training data list."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: a39e8c64a8f5e8ca999a02d347287a172189f0cc9e1b26e75bc2279a114b5eaf
+    establishes:
+    - data
+  - url: https://arxiv.org/html/2610.40599
+    shows: 'Paper, Appendix A: "We restyle training renders with Qwen-Image-Edit-2511 [ 68 ] (20 steps) into gacha (mobile-game)
+      art, thick paint and semi-realistic painting"; "The pool holds 21,336 images, and a training sample is drawn from it
+      with probability 0.33."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 5cad5505f7dab6a72bc2460147af2b03b6261c4f898d1e42442d4a3d2c8ac18f
+    establishes:
+    - data
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: high
+  banded_quantity: 4,616 Hugging Face downloads of hyz317/HairDeck in the trailing 30 days, read 2026-12-30
+  note: Adoption is measured as Hugging Face downloads of the HairDeck model repository, the one place its checkpoints are
+    published.
+  sources:
+  - url: https://huggingface.co/api/models/hyz317/HairDeck?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hugging Face API record for hyz317/HairDeck: "downloads":4616 in the trailing 30 days; created 2026-10-27.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 585e8c162b08ae4bcd2906769b0866f3304d2d3de274b4adb4d350e37ffe58dd
+capability:
+  score: 2
+  basis: benchmark
+  basis_detail: 'HairDeck paper, Table 2: hair-card generation from single images against TRELLIS.2 and Hunyuan3D-2.1, which
+    the 3D Arena image-to-3D render board ranks'
+  value: 'HairDeck paper, Table 2, 76 rendered test characters and 40 in-the-wild illustrations: aligned Chamfer distance
+    0.0089 against 0.0139 for TRELLIS.2 and 0.0148 for Hunyuan3D-2.1, IoU 0.725 against 0.638 for both, failure rate 3.5%
+    and 10% against 13.2% and 77.5% (TRELLIS.2) and 30.3% and 75.0% (Hunyuan3D-2.1), with the two generators given the hair
+    region alone. On the 3D Arena render board, 25 entries as served 2026-12-30, TRELLIS.2-4B is 19th (lower half) and Hunyuan3D-2.1
+    10th (upper half); HairDeck has no entry.'
+  confidence: low
+  relative_to: hunyuan-3d
+  relation: one_below
+  comparison:
+    last_attested: '2026-12-30'
+    sources:
+    - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
+      shows: 'Re-read of the peer: render-board entries "Hunyuan3D-2" (rank 8, score 1288) and "Hunyuan3D-2.1" (rank 10, score
+        1275) of 25, both in the upper half.'
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: 443711a4eb4e542867c89b7373942a6e54b43806e3d836dcb02b475d91d27629
+  note: No public arena ranks hair-card generation, so HairDeck is placed on its authors' comparison. Given only the hair
+    region of an image, general image-to-3D generators that the arena ranks, one in its lower half and one in its upper half,
+    reconstruct the hair less accurately and fail far more often. That is a test of HairDeck's own task, where those generators
+    produce one fused surface rather than cards, so it is not read as an upper-half place among general 3D generators.
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://arxiv.org/html/2610.40599
+    shows: 'Table 2: "Table 2 compares HairDeck with CHARM’s image model, the image-to-3D generators TRELLIS.2 [ 71 ] and
+      Hunyuan3D-2.1 [ 77 ]"; "On the rendered test characters, HairDeck has the lowest aligned CD (0.0089, against 0.0139
+      to 0.0186)"; Appendix D: "TRELLIS.2 and Hunyuan3D-2.1 generate geometry only, from the image with all but the hair masked
+      out."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 5cad5505f7dab6a72bc2460147af2b03b6261c4f898d1e42442d4a3d2c8ac18f
+  - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
+    shows: 'Render board, 25 entries from "PicGen3D" (rank 1) to "3DTopia-XL" (rank 25): "TRELLIS.2-4B" rank 19 (score 1131),
+      "Hunyuan3D-2.1" rank 10 (score 1275); no HairDeck entry.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 443711a4eb4e542867c89b7373942a6e54b43806e3d836dcb02b475d91d27629

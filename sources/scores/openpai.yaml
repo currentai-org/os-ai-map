@@ -72,23 +72,31 @@ adoption:
     http_status: 200
     content_sha256: 91b92dd3f53f455893bf1cb07995efb50f8cef1ebdb1506907a26d8d718e8531
 capability:
-  score: 4
+  score: 5
   basis: feature_matrix
-  value: 'HiveD scheduler extender: models each tenant as a virtual cluster and guarantees GPU quantity AND
-    topology, so a job needing eight GPUs inside one node is placed only where that holds; tenants may borrow
-    other virtual clusters'' free capacity at lower priority'
+  value: 'HiveD scheduler extender: models each tenant as a virtual cluster and guarantees GPU quantity
+    AND topology, so a job needing eight GPUs inside one node is placed only where that holds; tenants may
+    borrow other virtual clusters'' free capacity at lower priority; a job''s pods form one affinity group
+    that is granted or denied as a whole'
   confidence: medium
-  note: HiveD decides which GPUs on which machines a job receives and guarantees the topology of that set,
-    not just its size, so an eight-GPU job that must run inside one node is placed only where that holds.
-    Its manual describes cell types representing topology above the node level, but that is a description
-    rather than evidence that one job is ever granted a reserved multi-machine set.
-  last_verified: '2026-12-28'
+  note: HiveD decides which GPUs on which machines a job receives, guarantees the topology of that set,
+    and grants or denies all of a job's containers as a whole, so a distributed training job never holds
+    part of its machines while waiting for the rest. No page read says "multi-machine" in those words; the
+    feature guide names distributed training as the typical case.
+  last_verified: '2026-12-30'
   sources:
+  - url: https://raw.githubusercontent.com/microsoft/hivedscheduler/master/example/feature/README.md
+    shows: '"A set of pods is scheduled as a gang, i.e. in an all-or-nothing fashion." The gang is an AffinityGroup,
+      "the scheduling unit of HiveD"; "A typical example in deep learning workloads is distributed training."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 02a3a14fcd56e7b22380ad9d18136055e70f43bbd4b691082b43e4e72f5279d7
   - url: https://raw.githubusercontent.com/microsoft/hivedscheduler/master/README.md
     shows: 'HiveD''s own README: ''HiveD is a scheduler for deep learning workloads'', a Kubernetes scheduler
       extender for multi-tenant GPU clusters, whose ''killer feature'' is topology-aware resource guarantee
-      - the example given is an eight-GPU job that must run within a single node and cannot be allocated by
-      a scheduler that guarantees only a count.'
+      - the example given is an eight-GPU job that must run within a single node and cannot be allocated
+      by a scheduler that guarantees only a count. On gang scheduling: "all these containers'' requirements
+      will be granted or denied as a whole".'
     accessed: '2026-12-28'
     http_status: 200
     content_sha256: d08ece93c6dde960540ecd69ad53ec6814cc52d1a1e1062d09b0be1b4ebbcea5
@@ -99,10 +107,10 @@ capability:
     http_status: 200
     content_sha256: 59730f5dba4d7cfb8cde6f78923b7871628563a3551875687bba9ef95c284210
   - url: https://raw.githubusercontent.com/microsoft/hivedscheduler/master/doc/user-manual.md
-    shows: 'HiveD''s user manual: a cellType ''defines a resource topology of a skuType'', with skuTypes as
-      leaf cellTypes that ''do not have internal topology anymore'' and larger cellTypes composed above them.
-      Establishes that the guaranteed unit is a topology cell rather than a GPU count, and that cells exist
-      above the single-node level.'
+    shows: 'HiveD''s user manual: a cellType ''defines a resource topology of a skuType'', with skuTypes
+      as leaf cellTypes that ''do not have internal topology anymore'' and larger cellTypes composed above
+      them. Establishes that the guaranteed unit is a topology cell rather than a GPU count, and that cells
+      exist above the single-node level.'
     accessed: '2026-12-28'
     http_status: 200
     content_sha256: b4140035b19168633fbdf15d4d2585bdd8d966c173daa4009a0c765d833c73d4

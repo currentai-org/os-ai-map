@@ -781,6 +781,7 @@ def plan(
     *,
     observations: Iterable[Mapping] | None = None,
     routes: Mapping[str, Mapping] | None = None,
+    contradicted: Mapping[str, Sequence[str]] | None = None,
 ) -> tuple[list[Change], list[str]]:
     """The dates this run earns, and a line for every match it declined to date.
 
@@ -795,6 +796,10 @@ def plan(
     too (`coverage_problem`). `observations` are the rows the reconciliation was built from, so a
     channel the snapshot never observed is named as such; `routes` maps each route id to its
     compiled route, and is compiled from `root` when a record first needs it.
+
+    `contradicted` maps a slug to the packages that its star-based note says don't exist, from
+    `build.check_package_channel --contradictions`. A star count that agrees doesn't settle whether
+    stars are the right thing to count, so such a record is declined.
     """
     base = root or ROOT
     changes: list[Change] = []
@@ -843,6 +848,13 @@ def plan(
                 f"{slug}: the route measured the recorded band, but the axis is held in the "
                 f"verification queue (since {hold.get('since')}) for a question a measurement "
                 f"does not settle, so nothing is dated"
+            )
+            continue
+        packages = (contradicted or {}).get(slug)
+        if packages and block.get("signal_type") == "stars_fallback":
+            declined.append(
+                f"{slug}: the stars agree, but the note says there is no package to count and "
+                f"{', '.join(packages)} exists, so nothing is dated until a person settles it"
             )
             continue
         channels = summed_channels(slug, block, _product_record(base, slug))
@@ -1188,13 +1200,17 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
                              "build.check_reconciliation reads it")
     parser.add_argument("--allow-dirty", action="store_true",
                         help="stamp a diagnostic declaration_version_id over a dirty worktree")
+    parser.add_argument("--contradictions", type=Path, default=None,
+                        help="the file build.check_package_channel --contradictions wrote")
     args = parser.parse_args(argv)
     base = root or ROOT
+    contradicted = json.loads(args.contradictions.read_text()) if args.contradictions else None
 
     rows, observations, binding = _reconciliation_rows(args.live, args.allow_dirty)
     snapshot = snapshot_record(observations)
     entries = queue(rows, ended_products(base))
-    changes, declined = plan(rows, binding, root=base, observations=observations)
+    changes, declined = plan(rows, binding, root=base, observations=observations,
+                             contradicted=contradicted)
     unbound = binding_problems(binding)
 
     document = json.dumps({"snapshot": snapshot, "binding": binding, "queue": entries,

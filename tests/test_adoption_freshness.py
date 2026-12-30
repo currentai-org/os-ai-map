@@ -155,6 +155,17 @@ def _adoption(root: Path, slug: str) -> dict:
 # ── what a run earns ────────────────────────────────────────────────────────────────────────
 
 
+def test_a_star_match_is_not_dated_while_a_package_contradicts_the_note(tmp_path):
+    root = _corpus(tmp_path, {"widget": {"last_verified": "2026-08-01", "sources": [],
+                                         "signal_type": "stars_fallback"}})
+    found = {"widget": ["pypi:widget"]}
+    changes, declined = af.plan([_row()], BOUND, root=root, contradicted=found)
+    assert changes == []
+    assert "pypi:widget exists" in declined[0]
+    changes, _ = af.plan([_row()], BOUND, root=root, contradicted={"other": ["pypi:other"]})
+    assert [c.product_slug for c in changes] == ["widget"]
+
+
 def test_a_bound_match_takes_the_observation_date(tmp_path):
     root = _corpus(tmp_path, {"widget": {"last_verified": "2026-08-01", "sources": []}})
     changes, _ = af.plan([_row()], BOUND, root=root)

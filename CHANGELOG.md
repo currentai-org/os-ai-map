@@ -35,6 +35,10 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 - Ten products scored on GitHub stars now count downloads of their own package. DeepTeam, garak and Guardrails AI
   move from 2 to 3 on adoption and BigCodeBench from 2 to 1; the other six keep their level ([#1430](https://github.com/currentai-org/os-ai-map/pull/1430)).
+- Score corrections after a sample of re-checks: Croissant's openness from 5 to 2 and Jojajovai's from 2 to 5,
+  OpenPAI's capability from 4 to 5, and the adoption of Chai and scGPT from 2 to 1, which now count
+  package downloads instead of GitHub stars. The weekly re-dating skips a star-based score whose note denies
+  a package that exists ([#1429](https://github.com/currentai-org/os-ai-map/pull/1429)).
 - The scoring rubrics that categories share moved from `sources/rubrics/` to
   `methods/gap_map_v1/rubrics/`, with the same content
   ([#1406](https://github.com/currentai-org/os-ai-map/pull/1406)).

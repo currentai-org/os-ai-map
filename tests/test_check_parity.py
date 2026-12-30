@@ -434,7 +434,9 @@ def test_local_scores_matches_check_rubrics_split():
     # Ultra card in a partner server in Qualcomm's device catalog), so it computes on the chipset
     # rung. Four hardware rows
     # stay, each on a vendor fact rather than a ruling.
-    assert len(deferred) == 11
+    # 11 -> 12 on 2026-12-30: croissant's specification is under CC BY-ND 4.0, which no software tier names,
+    # so assurance_evidence defers it until a maintainer rules on no-derivatives text.
+    assert len(deferred) == 12
     # 517/5 -> 522/5 on 2026-08-30, when the first five products were promoted out of the
     # agent_tools_protocols tail registry: 5 products in, and no net change to the deferral
     # count. Two licenses the tiers plainly covered and could not name were ruled on that day -

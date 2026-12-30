@@ -1,0 +1,154 @@
+product: werk
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI
+    source:
+      value: public
+      detail: the desktop app, CLI, agent harness and the sync server n8n deploys all build from the published monorepo
+    core-gated:
+      value: ungated
+      detail: no paid tier, hosted edition or license key; the README says there is no hosted or team version, and the tree
+        has no enterprise path
+  confidence: high
+  note: n8n Werk is Apache-2.0 throughout, unlike n8n's workflow platform, which carries the Sustainable Use License and an
+    enterprise directory. The desktop app, its command-line tool, the agent harness and the server n8n runs for cloud sync
+    all live in the one public repository, and n8n sells no edition of it.
+  raw: license:Apache-2.0(OSI);source:public(the desktop app, CLI, agent harness and the sync server n8n deploys all build
+    from the published monorepo);core-gated:ungated(no paid tier, hosted edition or license key; the README says there is
+    no hosted or team version, and the tree has no enterprise path)
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/n8n-io/werk/main/LICENSE
+    shows: 'LICENSE body, read in full: the standard "Apache License" text headed "Version 2.0, January 2004", running through
+      "END OF TERMS AND CONDITIONS" and the unfilled appendix boilerplate, with no added terms.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/n8n-io/werk/main/README.md
+    shows: '"Apache 2.0 · Research preview from n8n Labs"; "**No hosted or team version** yet."; under License, "Apache 2.0."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: e4ca374552f7ab3348bd66ba843c114682a862d8c3d405b281ff557b29f52691
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/n8n-io/werk/main/package.json
+    shows: 'Root manifest: "name": "n8n-werk", "license": "Apache-2.0", with workspace scripts for the desktop app, the CLI
+      package and "release:cloud".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 837231ed815a2f3730125302d01096bb16f4b304b40c6f81b2a46a11975b2c6f
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/n8n-io/werk
+    shows: 'Repo record for n8n-io/werk: "fork": false, "archived": false, "language": "TypeScript", "spdx_id": "Apache-2.0",
+      "created_at": "2026-12-10T08:19:43Z", "pushed_at": "2026-12-30T18:34:09Z".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 923ac8a2a690af3a44d7a0423f8966d9c127cb5908349e8cfaa7a3441389a78a
+    establishes:
+    - source
+  - url: https://api.github.com/repos/n8n-io/werk/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 2,860 entries: apps/cli, apps/desktop and apps/server (with a Dockerfile),
+      packages/core with the agent loop under src/control/loop and src/harness, packages/host, mcp, protocol, sandbox and
+      telemetry, infra/gcp, and one root LICENSE, with no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 4b47a8a58771a87aafda0b8524d4532fd98ad16e778966db1b3de4ecf415b4af
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/n8n-io/werk/main/infra/gcp/README.md
+    shows: '"Terraform configuration for deploying `apps/server` on **Cloud Run** + **Cloud SQL (Postgres 17)**"; the sign-in
+      client is set up as "Consent screen app name: `n8n Werk` (Internal to `n8n.io`)".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: eb063e2818c88978fde6344d69cadccc219ce7c76b11254300c3a71abd6baa32
+    establishes:
+    - source
+    - core-gated
+adoption:
+  level: 1
+  reach: <1K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 939 GitHub stargazers on n8n-io/werk
+  note: GitHub stars are the signal read for n8n Werk, which ships as desktop installers and a command-line tarball attached
+    to GitHub releases rather than through a package registry, and release downloads count each automatic update again. The
+    repository is only weeks old, and a star shows attention rather than use.
+  sources:
+  - url: https://api.github.com/repos/n8n-io/werk
+    shows: 'Repo record for n8n-io/werk: "stargazers_count": 939, "forks_count": 80.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 923ac8a2a690af3a44d7a0423f8966d9c127cb5908349e8cfaa7a3441389a78a
+  - url: https://api.github.com/repos/n8n-io/werk/releases
+    shows: Twenty-one releases from v0.1.95 to v0.1.115, each attaching the Mac DMG and ZIP, a Linux AppImage, updater manifests
+      ("latest-mac.yml", "latest.yml") and CLI tarballs as GitHub release assets; no registry package is named.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 99bef4991581c45e859e4de800023a25c7636061c2e5665ade29439ec032aab9
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against openhands
+  value: 'Autonomy: desktop agent workspace running its own agent loop and harness, with threads and subthreads under first-class
+    git worktrees, a structured code-review walkthrough and agent branch checks; tool use: MCP servers, reusable skills, terminal,
+    community mods, Linear, Notion and Todoist tasks; multi-agent: bots that run on triggers or routines, hand requests to
+    other bots and post back to threads, with per-bot approval policies; memory: compression of long threads and long-term
+    preferences and searchable past threads; model-agnostic: Anthropic and OpenAI plans or keys, Gemini, local models and
+    a provider catalog; extras: agents render diagrams and clickable prototypes in the thread, CLI and cloud sandbox. Research
+    preview; its benchmark claims publish no figures.'
+  relative_to: openhands
+  relation: one_below
+  confidence: medium
+  note: n8n Werk carries a full coding-agent loop of its own, then wraps it in a desktop workspace with worktree-organized
+    threads, scheduled bots that delegate to one another, and long-term memory. It sits a step below OpenHands because no
+    published measurement places it among the leaders. Its README claims wins over Claude Code, Codex and Antigravity on Terminal
+    Bench and a top place on a Hugging Face harness board, without figures or links, and the board entry could not be found.
+  comparison:
+    last_attested: '2026-12-30'
+    sources:
+    - url: https://index.openhands.dev/issue-resolution
+      shows: 'OpenHands Index Issue Resolution leaderboard, the root''s discriminating claim unchanged: "claude-fable-5 (SDK
+        v1.18.1)", "Average Score: 95.800"; "MiniMax-M3 (SDK v1.18.1)", "Average Score: 76.400".'
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: 3550670d64c73e1130c24114f0a31178e3542f38c7bf9876aa6842f9c3370b93
+    - url: https://raw.githubusercontent.com/OpenHands/OpenHands/main/README.md
+      shows: 'OpenHands README: "Run OpenHands, Claude Code, Codex, Gemini, Pi, OpenCode, or any ACP-compatible agent across
+        local, remote, and cloud backends."'
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: 8c04b4df8eefb8ea2a182568b1d659ee40759fea55ed744677b82abc5e0e2b73
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/n8n-io/werk/main/README.md
+    shows: '"n8n Werk is an agent workspace with its own harness where you run agents, hand recurring work to bots and work
+      in a visual way."; "**Worktree management.** Worktrees are first-class citizens in n8n Werk."; "**Autonomous bots.**
+      Bots can run on triggers or routines, communicate with other bots or communicate with your threads."; "**Connected to
+      your stack.** Plug in MCP servers".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: e4ca374552f7ab3348bd66ba843c114682a862d8c3d405b281ff557b29f52691
+  - url: https://api.github.com/repos/n8n-io/werk/git/trees/HEAD?recursive=1
+    shows: 'The agent loop is in the published source: packages/core/src/control/loop/ holds model-step.ts, tool-runner.ts,
+      repair-tool-call.ts, context-budget.ts and memory-scheduler.ts, beside packages/core/src/harness/ and a Terminal-Bench
+      adapter at packages/core/scripts/tb41/adapter.py.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 4b47a8a58771a87aafda0b8524d4532fd98ad16e778966db1b3de4ecf415b4af
+  - url: https://raw.githubusercontent.com/n8n-io/werk/main/.agents/skills/verify-werk/features/bots.md
+    shows: '"Bots replaced Automations"; bot settings list "How it acts" (policy, "Also works in" folders), "On its own" (routines)
+      and the apps each bot may use; "Handoffs: `scripts/bot-handoff.json` (Mira asks Scout, Scout answers, the answer comes
+      back as a new message)."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 2500b7759c86ed63df90c6c58efda3f8080a42e8357b691fe530b4422ee58b14

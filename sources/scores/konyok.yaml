@@ -1,0 +1,181 @@
+product: konyok
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI
+    source:
+      value: public
+      detail: the Rust engine, server and plugins build from the published repository; vendored CubeCL, burn and MiniJinja
+        patches and code ported from llama.cpp keep their own MIT or Apache-2.0 terms
+    core-gated:
+      value: ungated
+      detail: a non-profit side project with no paid tier, and the repository tree has no enterprise path or license key
+  confidence: high
+  note: konyok is Apache-2.0, and the engine, server and model plugins all build from the public repository with the documented
+    cargo command. The project describes itself as non-profit and sells nothing beside the code; its trademark policy covers
+    only the name and logo. Development happens in an internal repository and some GPU test recordings are not published,
+    but neither holds back anything the released program runs.
+  raw: license:Apache-2.0(OSI);source:public(the Rust engine, server and plugins build from the published repository; vendored
+    CubeCL, burn and MiniJinja patches and code ported from llama.cpp keep their own MIT or Apache-2.0 terms);core-gated:ungated(a
+    non-profit side project with no paid tier, and the repository tree has no enterprise path or license key)
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/oy-ai/konyok/main/LICENSE
+    shows: 'LICENSE body, read in full: the stock "Apache License" "Version 2.0, January 2004" text with the appendix line
+      "Copyright 2026 Andrei Iashchak and oy-ai contributors" and no added terms.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c67ac520e8808de73131e4e2d4abf6c4e646b32505239df3187820d318db7fb1
+    establishes:
+    - license
+  - url: https://api.github.com/repos/oy-ai/konyok
+    shows: 'Repository record for oy-ai/konyok: "archived": false, "fork": false, license spdx_id "Apache-2.0", created 2026-12-22,
+      homepage https://oy-ai.dev/.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: a48c96223337c0985258f9992fcb4e7e6b0d75b283582a4ae1bb64efbffdfbb4
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/oy-ai/konyok/main/README.md
+    shows: '"To build it yourself, get the Xcode command-line tools and Rust, clone this repository and run this in its folder:"
+      followed by "cargo build --release -p konyok --features metal-native"; "We started konyok in October 2026 as a side
+      project. Non-profit, just for fun."; "konyok is under the [Apache License 2.0](LICENSE)."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: dede50aa5a2cb249815159296455b529bc3e8de9f1a0063ceb5318e639e88321
+    establishes:
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/oy-ai/konyok/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree, 4,516 entries, not truncated: no ee/, enterprise/, commercial/ or proprietary/ path; the LICENSE
+      files under plugins/ are links to the root LICENSE.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 04e8919db38499ad80d503db005a0b18e012dd4e7d323c2bc9ccafeb88f9964b
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/oy-ai/konyok/main/TRADEMARKS.md
+    shows: '"The code of konyok is open source under the Apache License 2.0 (see [LICENSE](LICENSE)). The license covers the
+      code. It does not grant rights to the **konyok** name or logo (Apache-2.0 section 6)."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 49670469ed1b501ae0515ec127bfca32e3d99837c00e2c8532c00557b27e2ded
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/oy-ai/konyok/main/NOTICE
+    shows: '"Vendored and ported third-party code keeps its own license."; ggml / llama.cpp under the "MIT License", CubeCL
+      under "MIT OR Apache-2.0" and MiniJinja under "Apache-2.0".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 2d0f55b5e0ea48fea8a6e231bf8e3a971702b89908928c343fcb82d6c9fb6b72
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/oy-ai/konyok/main/docs/limits.md
+    shows: '"The tests that compare every GPU launch with a recording are not in this repository, because the recordings are
+      too large." and "Comments in the code and some documents mention files under `docs/` and `tools/` that are not part
+      of this repository."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 4e65a9c96934b39cf5045f04720d77d868c95d8a377ca17f2a0c1cdd722ea83e
+    establishes:
+    - source
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: low
+  banded_quantity: 160 downloads of the release archives of v0.1.0, the only release, published 2026-12-27, read 2026-12-30;
+    checksum, signature and install-script assets excluded
+  note: konyok is not on crates.io or Homebrew, and both its install script and its download links fetch the archives attached
+    to its GitHub release, so adoption counts downloads of those archives. The count covers only the days since the first
+    release and includes reinstalls, so it is a rough floor rather than a settled monthly figure.
+  sources:
+  - url: https://api.github.com/repos/oy-ai/konyok/releases
+    shows: 'One release, v0.1.0 "konyok 0.1.0", published 2026-12-27T18:35:10Z, not a prerelease. Archive downloads: konyok-macos-arm64.tar.gz
+      98, konyok-0.1.0-macos-arm64-metal.tar.gz 41, konyok-linux-x64.tar.gz 8, konyok-windows-x64.zip 8, konyok-linux-x64-cuda.tar.gz
+      5, summing to 160; install.sh (16), SHA256SUMS files and signatures are excluded.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 7afd75deb527ac56ab528ed7ce43b56a2ffe36150c1e0a6c2a952760a37f3e5d
+  - url: https://oy-ai.dev/install.sh
+    shows: The install script "downloads the release archive from GitHub, checks the signature of the checksum list and the
+      checksum of the" archive, from repo="https://github.com/oy-ai/konyok" and base="$repo/releases/latest/download".
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 3a92a6ef2525c82ad5390ef65947a773453c7c098a6d09b43a3adc23aee1c478
+  - url: https://raw.githubusercontent.com/oy-ai/konyok/main/docs/limits.md
+    shows: '"It is not on crates.io, because we patch CubeCL, burn-dispatch and MiniJinja in `vendor/` and such patches do
+      not reach crates.io users. Install the ready-made build or build it from git."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 4e65a9c96934b39cf5045f04720d77d868c95d8a377ca17f2a0c1cdd722ea83e
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: 'serving reach on the engine reading: a continuous-batching scheduler with up to 64 requests per Metal decode
+    call, and a paged KV store whose pages are shared across sequences with a common prefix, with a prompt cache that resumes
+    from a shared prompt beginning; each model runs on one device, with no tensor, pipeline or expert splitting and no weight
+    tiering, so it has BATCH and KV but not SPLIT; two below vllm'
+  value: Local engine for eight architectures (Qwen4, Qwen3.x dense and MoE, Gemma 4, Dory, with DeepSeek-V4.1 and Hy4 experimental);
+    continuous batching with 1 to 8 slots by default on Metal and up to 64 requests per decode call; paged KV memory with
+    prefix sharing and a prompt cache across slots; MTP drafting; one device per model; Metal on Apple silicon supported,
+    Vulkan, CUDA and Windows in progress, ROCm a compile target; OpenAI-compatible chat, completions and embeddings. A project-published
+    benchmark, not repeated outside the project, puts it at 1,036 against llama.cpp 1.2.0's 492 tokens per second at 64 concurrent
+    requests on one M5 Ultra.
+  relative_to: vllm
+  relation: two_below
+  confidence: medium
+  note: konyok answers many requests at once on Apple silicon and keeps their attention cache in shared pages, so a prompt
+    that starts like an earlier one resumes from the common beginning. Each model runs on a single device, with no way to
+    split a larger model across GPUs or machines as llama.cpp and MLX LM can, so it sits two tiers below vLLM. Its lead over
+    llama.cpp under heavy concurrency is the project's own measurement on one Mac.
+  last_verified: '2026-12-30'
+  comparison:
+    last_attested: '2026-12-30'
+    sources:
+    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
+      shows: 'README: "Continuous batching of incoming requests, chunked prefill, prefix caching", "Tensor, pipeline, data,
+        expert, and context parallelism for distributed inference" and "Disaggregated prefill, decode, and encode".'
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
+  sources:
+  - url: https://raw.githubusercontent.com/oy-ai/konyok/main/crates/konyok-cache/README.md
+    shows: '"a paged key-value store (ref-counted pages shared between sequences with a common prefix, copy-on-write of a
+      partial last page)", "a prefix prompt cache keyed by a token-block hash chain, and a continuous-batching scheduler that
+      packs the decode tokens of running slots plus prefill chunks into one forward batch per step".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 431c8ebdac9210afb1f52edb3fb2ff05cc256d9d515d224e03963b2391307335
+  - url: https://raw.githubusercontent.com/oy-ai/konyok/main/CHANGELOG.md
+    shows: 'Under [0.1.0] - 2026-12-27: "The prompt cache with several slots also serves a prompt that only starts like an
+      earlier one, such as one with an edited last message or another chat with the same system prompt." and "Metal: a decode
+      call holds up to 64 requests (32 before)."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: f3abddee66a9c03e97e3c5bff1a754349fcf14d431efdb605f4767550534cb6b
+  - url: https://raw.githubusercontent.com/oy-ai/konyok/main/docs/models.md
+    shows: '"A slot is one request being answered. Further requests wait."; slots by default "1 to 8, as many as fit in half
+      of the free memory budget" for Qwen4, Qwen3.8-Flash-Next, DeepSeek-V4.1 and Hy4 on Metal, and "2" for every other model;
+      "DeepSeek-V4.1 and Hy4 are experimental."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 5ab8f365f94d7802263d57486d689ceb665d1be8a4201a390615f3a374e8aef3
+  - url: https://raw.githubusercontent.com/oy-ai/konyok/main/docs/limits.md
+    shows: 'Hardware table: Metal on Apple silicon "**supported**"; Vulkan and CUDA "in progress"; ROCm "compile target only".
+      In the config "these devices are called `metal:0`, `vulkan:0`, `cuda:0`, `flex` and `cube-cpu`", and each model names
+      one device.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 4e65a9c96934b39cf5045f04720d77d868c95d8a377ca17f2a0c1cdd722ea83e
+  - url: https://raw.githubusercontent.com/oy-ai/konyok/main/docs/benchmarks.md
+    shows: '"Everything here ran on a Mac Studio with an M5 Ultra and 512 GB, unless a section says otherwise. Nobody outside
+      the project has repeated these runs yet."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 149081331d9fd6ef54f4f61e8914566798fef782cae869ea932dea6f3f2cf774
