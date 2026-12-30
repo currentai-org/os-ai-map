@@ -64,26 +64,25 @@ openness:
     establishes:
     - source
 adoption:
-  level: 2
-  reach: 1K-10K stars
-  signal_type: stars_fallback
-  confidence: low
-  note: 'GitHub stars are the only adoption signal published for garak: no download, install or customer
-    figure exists for the scanner. A star is not a use, so this measures interest rather than how much the
-    tool is actually run.'
-  last_verified: '2026-11-08'
-  derived_from:
-    observation_snapshot_id: d16c5435f7d3e101bf6430dcfe978d1bf623c8d0a130082636c90f19d5c74f06
-    source_run_id: 0fe7a437-266f-46f5-8950-81c9d83aef8f
-    route_id: github.stargazers_count
-    measured_level: 2
-    measurement_as_of: '2026-11-08'
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is measured by monthly PyPI downloads of garak, the package the README installs. The volume
+    more than doubled in December 2026, so the band rests on a recent rise. Installs from a source checkout
+    are not counted.
+  banded_quantity: 163,303 PyPI downloads of garak from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://api.github.com/repos/NVIDIA/garak
-    shows: stargazers_count = 8,783 for NVIDIA/garak
-    accessed: '2026-08-12'
+  - url: https://raw.githubusercontent.com/NVIDIA/garak/HEAD/README.md
+    shows: The standard install is "python -m pip install -U garak".
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: ba67da74f40f077bb6a5b61ec63d8dcd55deaf676b78009b8c570391cbbad34f
+    content_sha256: 8ff2914dd19b91292cb6bcdd7b3f0939a015047f89086db7eefe051c36927a45
+  - url: https://pypi.org/pypi/garak/json
+    shows: PyPI record for garak, "LLM vulnerability scanner", linked to github.com/NVIDIA/garak.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: d17ad9e1f5a617aca4a1ee627147977e1f17c4feae047b1b3e148449474fab0b
 capability:
   score: 4
   basis: feature_matrix

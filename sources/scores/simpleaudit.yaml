@@ -55,24 +55,23 @@ openness:
     content_sha256: 7b3f45a5a6c6c8fcc5619ad4092083d508ba1615be1d9fedde510f82a9d8f61a
 adoption:
   level: 1
-  reach: <1K stars
-  signal_type: stars_fallback
+  reach: <10K
+  signal_type: usage_volume
   confidence: medium
-  note: GitHub stars are the only signal published for SimpleAudit, since no download, install or customer
-    figure exists. A star is not a use, so this reading stays directional rather than precise.
-  last_verified: '2026-09-27'
-  derived_from:
-    observation_snapshot_id: 2a431741f05c9cc586b2c7db14d01fc2413b766172ad1a36a9a4fa6059bbcc1c
-    source_run_id: cc59d576-0d62-4b01-b9ff-b381d1139f05
-    route_id: github.stargazers_count
-    measured_level: 1
-    measurement_as_of: '2026-09-27'
+  note: Adoption is measured by monthly PyPI downloads of simpleaudit, the package the README installs.
+    Installs from a source checkout are not counted.
+  banded_quantity: 2,992 PyPI downloads of simpleaudit from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://api.github.com/repos/kelkalot/simpleaudit
-    shows: stargazers_count = 20 for kelkalot/simpleaudit
-    accessed: '2026-08-12'
+  - url: https://raw.githubusercontent.com/kelkalot/simpleaudit/HEAD/README.md
+    shows: The README installs with "pip install -U simpleaudit".
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: 320a6e22ca4266bf39e82295d235ec0e0730a87217ac1bc1bf8f6602599cb08b
+    content_sha256: 558290be417e21735bb974aef67b16a4a3a7bd131e8fe31ed563df6ee0e0fade
+  - url: https://pypi.org/pypi/simpleaudit/json
+    shows: PyPI record for simpleaudit, "Lightweight AI Safety Auditing Framework", linked to github.com/simulamet/simpleaudit.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c3bd6575a62a213b6c6b5d15ed03029ba38f0f1f4b6b25ff188940b540f633b0
 capability:
   score: 3
   basis: feature_matrix

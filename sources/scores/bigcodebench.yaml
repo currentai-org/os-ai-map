@@ -70,40 +70,25 @@ openness:
     - source
     - core-gated
 adoption:
-  level: 2
-  reach: 1K-10K stars
-  signal_type: stars_fallback
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
   confidence: medium
-  note: BigCodeBench's only adoption signal is GitHub stars across its two repositories, the benchmark harness
-    and its sibling evaluation harness, since neither publishes a PyPI or install figure. Stars alone cannot
-    place a benchmark past a modest reading, because a star is not a use, and the harness repository is
-    now archived and read-only, so its star count is fixed going forward.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: github.stargazers_count
-    measured_level: 2
-    measurement_as_of: '2026-12-27'
-    raw_value: 1583
+  note: Adoption is measured by monthly PyPI downloads of bigcodebench, the evaluation package the README
+    installs. The repository is archived, and the older sibling harness, bigcode-evaluation-harness, is
+    installed from source and not counted.
+  banded_quantity: 4,599 PyPI downloads of bigcodebench from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://github.com/bigcode-project/bigcodebench
-    shows: 503 stars; leaderboard with 163 models
-    accessed: '2026-06-04'
-  - url: https://huggingface.co/spaces/bigcode/bigcodebench-leaderboard
-    shows: active leaderboard ranking evaluated models
-    accessed: '2026-06-04'
-  - url: https://api.github.com/repos/bigcode-project/bigcodebench
-    shows: stargazers_count = 519, forks 75, archived = true, pushed_at 2026-01-03 for bigcode-project/bigcodebench
-    accessed: '2026-08-13'
+  - url: https://raw.githubusercontent.com/bigcode-project/bigcodebench/HEAD/README.md
+    shows: The README installs the benchmark with "pip install bigcodebench --upgrade".
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: bebda17678b2d1c7f8b2deb692937ead3b4e73a135683940be4db6f947762561
-  - url: https://api.github.com/repos/bigcode-project/bigcode-evaluation-harness
-    shows: stargazers_count = 1,054, forks 261 for bigcode-project/bigcode-evaluation-harness, the second
-      declared repo
-    accessed: '2026-08-13'
+    content_sha256: 4aa8cbfa3111e92db886583d554a3c9e8f14561d47261d6441c069835e3bdc28
+  - url: https://pypi.org/pypi/bigcodebench/json
+    shows: PyPI record for bigcodebench, "Evaluation package for BigCodeBench", linked to github.com/bigcode-project/bigcodebench.
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: f36d7d39467a86266ac743ad9e39ac8eea1e94c8b7ec9ec7d1cd89aaf24fa1ed
+    content_sha256: 2d204cbd35b7a67b66ebfce9113d47433341eb4dcbc106502c18da05f14256ec
 capability:
   score: 3
   basis: feature_matrix

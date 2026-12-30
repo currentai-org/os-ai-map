@@ -67,26 +67,24 @@ openness:
     content_sha256: 27bae23eb12c3f618733edf78fce606ed68d35b1ed83ed495e8933116dbd6437
 adoption:
   level: 2
-  reach: 1K-10K stars
-  signal_type: stars_fallback
-  confidence: low
-  note: GitHub stars are the only usage signal for OGX; the project publishes no download or usage figure.
-    Stars alone cannot place this higher, because a star reflects attention rather than use, and OGX's recent
-    rename from Llama Stack further muddles any historical comparison.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: github.stargazers_count
-    measured_level: 2
-    measurement_as_of: '2026-12-27'
-    raw_value: 8482
+  reach: 10K-100K
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is measured by monthly PyPI downloads of ogx, the server package the README installs. Downloads
+    under its earlier name, Llama Stack, are not added.
+  banded_quantity: 35,404 PyPI downloads of ogx from 2026-11-30 to 2026-12-29
   sources:
-  - url: https://github.com/ogx-ai/ogx
-    shows: ~8.4k stars; no download/usage figure published
-    accessed: '2026-08-13'
+  - url: https://raw.githubusercontent.com/ogx-ai/ogx/HEAD/README.md
+    shows: The README installs the server with "uv pip install ogx".
+    accessed: '2026-12-30'
     http_status: 200
-    content_sha256: de5ccf9111c512af57e35cf2ea36eba5654a9bfd774638f9a409611448d6535b
+    content_sha256: cc600a90aae45cbcc643e57f3c83128d63d472798145e92b068b81951ca3101f
+  - url: https://pypi.org/pypi/ogx/json
+    shows: PyPI record for ogx, "Open-source, OpenAI-compatible API server with pluggable providers", linked
+      to github.com/ogx-ai/ogx.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 82fcebe401a67caa60d083e4f1a7440105610ef1380f787d021e3c259f521da5
 capability:
   score: 3
   basis: feature_matrix
