@@ -1,0 +1,39 @@
+# Which discovered artifacts are public before anyone has reviewed them.
+#
+# An artifact that belongs to no product is listed if a person approved it as a candidate for the
+# map, or if it passes every limit for its type here. One that a person rejected is never listed.
+# A listed artifact has no scores and is not counted as a product.
+#
+# The daily screening on Artio takes its limits from this file, so changing one needs no code change.
+#
+# artifact_type  A type in data/artifact_types.yaml. A type with no entry needs a person's approval.
+# minimums       The lowest value that passes, by metric. A metric with no reading does not pass.
+version: 1
+limits:
+- artifact_type: repo
+  minimums:
+    github_stars: 1000
+    goodailist_contributors: 5
+  updated_within_days: 365
+  exclude_archived: true
+  # Being on this list is what shows that a repo is about AI.
+  required_catalog: goodailist
+  # Matches only repos that the catalog gives a category.
+  exclude_catalog_categories: [Tutorials, Lists]
+- artifact_type: model
+  minimums:
+    huggingface_downloads_30d: 10000
+    huggingface_likes: 10
+  # The same model saved in another format, such as GGUF or 8-bit. Fine-tuned models stay.
+  exclude_converted_copies: true
+- artifact_type: dataset
+  minimums:
+    huggingface_downloads_30d: 10000
+    huggingface_likes: 10
+- artifact_type: package
+  # npm and other registries join once their downloads are collected for every package.
+  artifact_sources: [pypi]
+  minimums:
+    pypi_downloads_30d: 10000
+  # The package links to a repo that is on the map or passes the repo limits above.
+  requires_listed_repo: true
