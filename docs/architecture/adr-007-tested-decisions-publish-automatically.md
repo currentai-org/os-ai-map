@@ -1,10 +1,10 @@
 # ADR-007: People approve the rules; tested decisions publish automatically
 
-**Status:** Proposed 2026-12-30. It has no effect until a person accepts it. After that, each kind of
-decision still waits for its own test and its own approval (*Before a kind goes automatic*).
-**Amends, once accepted and for each kind that is switched on:**
-[ADR-004](adr-004-machine-proposals-and-the-public-tail.md), items 1, 2 and 4, and its rule that a
-product's first score goes to a person.
+**Status:** Accepted 2026-12-30. No kind of decision is switched on yet. Each one waits for its own
+test and its own approval (*Before a kind goes automatic*).
+**Amends, for each kind once it is switched on:**
+[ADR-004](adr-004-machine-proposals-and-the-public-tail.md), items 1, 2 and 4, its rule that a
+product's first score goes to a person, and its rule that every merge is human.
 **Leaves in force:** the rest of ADR-004, including its table of score changes, and
 [ADR-006](adr-006-public-rules-scoring-on-the-platform.md).
 
@@ -31,7 +31,7 @@ items instead of on the rules that produce them.
 | **Discovered artifact** | The limits in `methods/discovery/`. Agents settle the ones the limits hold as unclear | The measurements each limit names. For a held one, a quote from its own page showing that it is about AI | It is delisted and recorded as rejected |
 | **New product, or corrected product details** | Two agents, working separately | A working artifact, the organization behind it, a published category or none, and a check that the map doesn't already have it. Every fact has a quote and a link | It is taken off the public map and its record is kept |
 | **Score change** | ADR-004's table, unchanged | As ADR-004 says | The score returns to its last accepted value |
-| **First score of a new product** | Two agents agree on the facts, and the fixed formula gives the score. Only on an axis that has switched | A quote and a link for every fact | The product shows as unscored on that axis |
+| **First score of a new product** | Two agents agree on the facts, and the fixed formula gives the score, including the first openness class. Only on an axis that has switched | A quote and a link for every fact | The product shows as unscored on that axis |
 | **Routine code change** | A reviewer who didn't write it, and every check | *What counts as routine code*, below | The change is reverted |
 
 **Two agents** answer the same fixed questions in separate runs, and neither sees the other's
