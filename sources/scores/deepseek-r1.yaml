@@ -71,15 +71,27 @@ adoption:
 capability:
   score: 4
   basis: benchmark
-  basis_detail: AIME/MATH-500/GPQA/SWE-bench
-  value: AIME 2024 79.8, MATH-500 97.3, GPQA Diamond 71.5, MMLU 90.8, SWE-bench Verified 49.2, LiveCodeBench
-    65.9 (HF card, vs OpenAI o1)
+  basis_detail: AIME, GPQA Diamond, SWE-bench Verified and LiveCodeBench, from the R1-0528 model card
+  value: 'DeepSeek-R1-0528, the current R1 version: AIME 2024 91.4, AIME 2025 87.5, GPQA Diamond 81.0, SWE-bench
+    Verified 57.6, LiveCodeBench (2408-2505) 73.3 (HF card, vendor-reported; the January 2025 R1 scored
+    79.8, 70.0, 71.5, 49.2 and 63.5 on the same rows)'
   confidence: high
   note: DeepSeek-R1 was a frontier open reasoning model at its January 2025 release, matching or beating
-    OpenAI's o1 on AIME, MATH-500 and LiveCodeBench; the figures are vendor-reported on its Hugging Face
-    card. Newer DeepSeek releases, including the V4 family, have since surpassed it.
+    OpenAI's o1 on AIME, MATH-500 and LiveCodeBench. Its current version, DeepSeek-R1-0528, improves on
+    those results, and DeepSeek describes it as approaching OpenAI's o3 and Gemini 2.5 Pro. All of these
+    figures are DeepSeek's own, from its Hugging Face cards. Newer DeepSeek releases, including the V4 family,
+    have since surpassed it.
   last_verified: '2026-09-29'
   sources:
+  - url: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+    shows: 'The R1-0528 card says "the current version being DeepSeek-R1-0528" and that its performance
+      is "approaching that of leading models, such as O3 and Gemini 2.5 Pro". Its table gives the January
+      R1 and then R1-0528: "AIME 2024 (Pass@1)" 79.8 and 91.4, "AIME 2025 (Pass@1)" 70.0 and 87.5, "GPQA-Diamond
+      (Pass@1)" 71.5 and 81.0, "SWE Verified (Resolved)" 49.2 and 57.6, "LiveCodeBench (2408-2505) (Pass@1)"
+      63.5 and 73.3. It has no MATH-500 row.'
+    accessed: '2026-12-28'
+    http_status: 200
+    content_sha256: 8d519b0d63b032c77ed718b4d088c9c2be1dbe5ddaac77e27a105460cd420ceb
   - url: https://huggingface.co/deepseek-ai/DeepSeek-R1
     shows: The card benchmark table lists "AIME 2024 (Pass@1)", "MATH-500 (Pass@1)", "LiveCodeBench (Pass@1-COT)"
       and "SWE Verified (Resolved)" rows with the R1 column at 79.8, 97.3, 65.9 and 49.2, plus a GPQA Diamond
