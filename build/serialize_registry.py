@@ -50,12 +50,15 @@ Emitted tables (one CSV each, written to build/registry/):
   artifact_main_products
                         artifact_kind, artifact_id, artifact_url, product_slug
                         (grain: one row per artifact that several products list and that
-                         names its main one; the first two columns join `product_artifacts`)
+                         names its main one; the first two columns join `product_artifacts`, or
+                         `product_pages` on its type and URL when the artifact is a web page)
   category_preferred_signals
                         category_slug, axis, position, signal
                         (best first, from 1; no rows for a category that sets none)
 
 The last three exist only in `data/`, so they are read from there and not from `sources/`.
+`publish_registry` refuses the whole publish when a table that has loaded before has no rows, so
+removing the last alias, ending or preferred signal from the repo needs its table dropped first.
 A category's stage and gaps are computed from scores, so `serialize_scores` publishes them.
 
 `arxiv` exists so citation lookups join on an exact identifier. Matching papers
