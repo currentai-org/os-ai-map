@@ -1,0 +1,134 @@
+product: kda
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI
+    source:
+      value: public
+    core-gated:
+      value: ungated
+  confidence: high
+  note: The repository root, the engine workflows and the GPU skills each carry the Apache-2.0 text, and the Humanize runtime
+    the workflows run on is Apache-2.0 as well. NVIDIA Research publishes the whole system as a research project with nothing
+    sold beside it. The coding agents it drives are brought by the user and are not part of what the repository ships.
+  raw: license:Apache-2.0(OSI);source:public;core-gated:ungated
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/NVlabs/kda/main/LICENSE
+    shows: LICENSE opens "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved." followed by the verbatim
+      Apache License text, "Version 2.0, January 2004". engine/LICENSE and skills/LICENSE are byte-identical to it.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: d07c0367e2861e7fe70fa1b679f879f4fa2f9138ade4457d44ecf8b2e135bb45
+    establishes:
+    - license
+  - url: https://api.github.com/repos/NVlabs/kda
+    shows: 'Repository record for NVlabs/kda: "private": false, "fork": false, "archived": false, license "spdx_id": "Apache-2.0".'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c96d480538a884f0a43a253612b64bd234e1a15dcbead09c2685156fb9a35ad1
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/NVlabs/kda/main/README.md
+    shows: 'README says "KDA uses coding agents to optimize CUDA kernels for real workloads." and "KDA is licensed under the
+      [Apache License 2.0](LICENSE)." Searched the body for enterprise, license key, paid, commercial and proprietary: none.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 0c5773a84e970d2c71811eda77bcfe9c1d6123c484f7d487af28f00cdf92bc74
+    establishes:
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/NVlabs/kda/git/trees/HEAD?recursive=1
+    shows: Recursive tree of 576 entries, not truncated, holding engine/, launcher/, skills/, src/kda/, tasks/, workflows/
+      and runtimes/ Dockerfiles. No path contains ee/, enterprise, commercial or proprietary.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 0eeaea97f279e4d01642e2674884ed42e5040a8ff41ab40018714884b20a25c3
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/NVlabs/kda/main/pyproject.toml
+    shows: 'pyproject declares name = "kernel-design-agents", description = "Workflows, GPU skills, and independent evaluation
+      for coding agents that optimize CUDA kernels.", license = "Apache-2.0", and the host group host = ["hmz[kimi,tui]==0.5.0b1"].
+      Searched the body for enterprise, license key, paid, commercial and proprietary: none.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 7285ec7b8bffae6e1584c90082e470eb38180025b1f3f9887d58d899779ff265
+    establishes:
+    - core-gated
+  - url: https://pypi.org/pypi/hmz/0.5.0b1/json
+    shows: PyPI record for hmz 0.5.0b1, the Humanize workflow runtime KDA pins, with "license_expression":"Apache-2.0" and
+      its source at https://github.com/humanfia/humanize.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 852244261d00cfd25417a1198ebc1addf020ba52d6c19482ad5704bb5450a8c8
+    establishes:
+    - license
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 1,991 GitHub stargazers on NVlabs/kda, the product's repository
+  note: KDA is cloned and run from its repository and has no package on PyPI, so GitHub stars are the only adoption signal.
+    A star is not a use, and the kernels the system produces reach serving engines as upstream pull requests that carry no
+    measurable link back to it.
+  sources:
+  - url: https://api.github.com/repos/NVlabs/kda
+    shows: 'Repository record for NVlabs/kda: "stargazers_count": 1991.'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: c96d480538a884f0a43a253612b64bd234e1a15dcbead09c2685156fb9a35ad1
+  - url: https://pypi.org/pypi/kernel-design-agents/json
+    shows: PyPI returns 404 for kernel-design-agents, the project name in KDA's pyproject, so no package download route exists.
+    accessed: '2026-12-30'
+    http_status: 404
+    content_sha256: b82014934f66beeb9e05a37f65357c4b50db0349d25d68d818ed0319dd4feb40
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: 'category feature matrix: one optimization family, applied broadly'
+  value: Agent-driven kernel optimization for any operator packaged as a task, in five kernel languages, on NVIDIA Hopper
+    and Blackwell GPUs only, with a correctness-first judge and serving-engine handoff workflows for SGLang.
+  relative_to: tensorrt
+  relation: one_below
+  confidence: low
+  note: KDA applies one technique, coding agents rewriting and tuning a kernel against a judge, to any operator packaged as
+    a task, in five kernel languages on NVIDIA Hopper and Blackwell GPUs. Its built-in tasks cover attention, mixture-of-experts
+    and linear-attention operators, and its engine workflows hand optimized kernels to a serving engine. It does no graph-level
+    compilation of its own and targets one vendor, a step below TensorRT.
+  last_verified: '2026-12-30'
+  sources:
+  - url: https://raw.githubusercontent.com/NVlabs/kda/main/README.md
+    shows: README says "Each task defines the operator, workloads, baseline and accuracy targets." and "The built-in tasks
+      target NVIDIA B200, GB200, B300 and GB300." and that all eight built-in tasks "support CUDA C++, CuTe DSL, Triton, TileLang
+      and" TIRx.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: 0c5773a84e970d2c71811eda77bcfe9c1d6123c484f7d487af28f00cdf92bc74
+  - url: https://raw.githubusercontent.com/NVlabs/kda/main/skills/README.md
+    shows: Skills README says "KDA ships three skills." and maps h100 and h200 to sm_90a with sm90-hardware, b200 and gb200
+      to sm_100a and b300 and gb300 to sm_103a with sm100-hardware.
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: fa9e335347a1092713b0e8027f98c4d22f078e3a9338ba9b5679717548db70de
+  - url: https://arxiv.org/abs/2612.38337
+    shows: 'Technical report abstract: "In end-to-end LLM serving on NVIDIA B300 GPUs, KDA speeds up mean time per output
+      token by 1.13-1.42x over SGLang" and "53 pull requests written with KDA have been merged upstream."'
+    accessed: '2026-12-30'
+    http_status: 200
+    content_sha256: babc327dc106bae7753c7872f5728475e5214e8f36f6cf18e4842d33d8e8682c
+  comparison:
+    last_attested: '2026-12-30'
+    sources:
+    - url: https://raw.githubusercontent.com/NVIDIA/TensorRT/main/README.md
+      shows: README still describes the repository as "the Open Source Software (OSS) components of NVIDIA TensorRT", including
+        "the sources for TensorRT plugins and ONNX parser, as well as sample applications", beside the TensorRT GA release,
+        a full compilation path to NVIDIA GPU engines that KDA does not perform.
+      accessed: '2026-12-30'
+      http_status: 200
+      content_sha256: ea3f1477fafbb4d37f014566f5280538a87102622438b420c9421e24ffb428b7
