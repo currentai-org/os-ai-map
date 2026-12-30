@@ -98,6 +98,7 @@ claims.
 | [`architecture/adr-004-machine-proposals-and-the-public-tail.md`](architecture/adr-004-machine-proposals-and-the-public-tail.md) | The tail tier, who may merge what, which score changes publish without a person, and where an LLM may judge |
 | [`architecture/adr-005-closed-product-inclusion.md`](architecture/adr-005-closed-product-inclusion.md) | Why closed products are on the map, and the guidance for the borderline ones |
 | [`architecture/adr-006-public-rules-scoring-on-the-platform.md`](architecture/adr-006-public-rules-scoring-on-the-platform.md) | Who owns scoring: public rules here, scoring code on the platform, and what a switch requires |
+| [`architecture/adr-007-tested-decisions-publish-automatically.md`](architecture/adr-007-tested-decisions-publish-automatically.md) | Which decisions can publish without a person, the test each must pass first, and what stops them |
 | [`architecture/current-state-dag.md`](architecture/current-state-dag.md) | Generated dependency graph |
 
 The inventory those documents specify is [`warehouse/assets.yaml`](../warehouse/assets.yaml),

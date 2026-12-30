@@ -2,6 +2,9 @@
 
 **Status:** Accepted 2026-09-03. Amended 2026-12-29: items 1, 2 and 4 of the decision, and the
 section *What publishes without a person*.
+**Amended by:** [ADR-007](adr-007-tested-decisions-publish-automatically.md), which lets tested kinds of
+decision publish without a person. Until a kind is switched on there, this ADR applies to it as
+written.
 **Supersedes:** two rulings in the 2026-07-30 autopilot design: "no bot opens PRs" and
 "tail products are excluded from the public visualization".
 
