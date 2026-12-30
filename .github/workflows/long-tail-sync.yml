@@ -21,7 +21,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  # The commit to main is pushed with the bot's token, not this one.
+  contents: read
 
 # Serialized: this commits and pushes to main, and two overlapping runs race on the push.
 concurrency:
@@ -31,8 +32,11 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    environment: map-bot
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
@@ -47,7 +51,24 @@ jobs:
       - name: The counts must pass their own gate before they are committed
         run: uv run python -m build.check_long_tail
 
+      # The bot's token, made only now, so nothing above runs with write access to main. The key is
+      # in the `map-bot` environment, which only a workflow running on main can read.
+      - name: Get the bot's token
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.MAP_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.MAP_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Let git push with it
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+        run: gh auth setup-git
+
       - name: Commit the snapshot
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
         run: |
           if git diff --quiet sources/snapshots/long_tail.json; then
             echo "No change to the long-tail counts."
@@ -56,5 +77,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sources/snapshots/long_tail.json
-          git commit -m "chore(sources): recompute the long-tail universe counts [bot]"
+          git commit -m "chore(sources): recompute the long-tail universe counts [bot]" -m "[skip ci]"
           git push

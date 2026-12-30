@@ -90,10 +90,15 @@ password or seat.
 
 ### 3. Move the two workflows to the bot
 
-`regenerate.yml` and `long-tail-sync.yml` commit to `main` as `github-actions[bot]`. A pull request
-makes them use the bot's token. After it merges, run `regenerate` once by hand and confirm that it
-finishes. A push with the bot's token starts other workflows, which a push with the workflow token
-doesn't, so the pull request has to keep `regenerate` from starting itself.
+`regenerate.yml` and `long-tail-sync.yml` push to `main` with the bot's token, which they read from the
+`map-bot` environment. Steps 1 and 2 come first: without the key, both workflows fail. Then run
+`regenerate` once by hand and confirm that it finishes. If it can't get the token, revert the pull
+request that moved them.
+
+A push with the bot's token starts other workflows, so both commits say `[skip ci]`. A batch that the bot
+commits must not say it, because `regenerate` has to run after one. The commits still name
+`github-actions[bot]` as their author, which `build.convert_layout` uses to find the last generated
+commit. The bot is the account that pushes them.
 
 ### 4. Require the checks on `main`
 

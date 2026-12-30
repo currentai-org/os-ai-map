@@ -196,6 +196,8 @@ So the file changes go through a PR first, and only then does the tag get cut.
     moved. Before the first release to a dataset, run the workflow by hand with `rehearse_repo` set
     to a private test dataset, so the first real publish is not the first time the upload path
     runs. A repo release and a dataset release name the same data, so do not skip this step.
+    If no run started, the tagged commit may be one of the bot's, which say `[skip ci]`: run the
+    workflow by hand from the tag, with `rehearse_repo` empty.
 12. **(Optional) GitHub Release.** Create a release from tag `vX.Y.Z`, pasting that version's
     changelog section (the same text the tag carries) as the body. Do not invent release notes.
 
