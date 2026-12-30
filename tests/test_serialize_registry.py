@@ -5,7 +5,16 @@ the two things that would silently corrupt downstream joins: identifier parsing
 and reference integrity.
 """
 
-from build.serialize_registry import ROOT, TABLES, artifact_id, build_registry, category_layers
+from build import data_format
+from build.serialize_registry import (
+    ROOT,
+    TABLES,
+    artifact_id,
+    build_registry,
+    category_layers,
+    data_only_rows,
+    end_of_life_row,
+)
 from build.validate import load_sources
 
 
@@ -687,3 +696,89 @@ def test_categories_export_carries_the_group_columns():
     row = next(r for r in tables["categories"] if r["slug"] == "base")
     assert (row["arc_name"], row["layer"]) == ("Model components", "model_components")
     assert (row["group_name"], row["group_slug"]) == ("Models", "models")
+
+
+def test_every_product_with_an_artifact_reaches_the_export():
+    """A product whose only artifact is a web page must not read as having none.
+
+    The exceptions are the products `data_format` lets through without an artifact, and the
+    ones whose links are all GitHub accounts, which `build_registry` warns about by name.
+    """
+    data, unreadable = data_format.load(ROOT)
+    assert unreadable == []
+    tables, errors, warnings = build_registry(load_sources(ROOT), data)
+    assert errors == []
+    exported = {r["product_slug"] for t in ("product_artifacts", "product_pages") for r in tables[t]}
+    missing = set(data["products"]) - exported - data_format.NO_ARTIFACT
+    assert {s for s in missing if not any(f"'{s}': github url names no repo" in w for w in warnings)} == set()
+
+
+def test_each_main_product_joins_an_artifact_it_shares():
+    data, _ = data_format.load(ROOT)
+    tables, _, _ = build_registry(load_sources(ROOT), data)
+    listed: dict[tuple, set] = {}
+    for row in tables["product_artifacts"]:
+        listed.setdefault((row["artifact_kind"], row["artifact_id"]), set()).add(row["product_slug"])
+    for row in tables["product_pages"]:
+        listed.setdefault((row["artifact_type"], row["url"]), set()).add(row["product_slug"])
+    mains = tables["artifact_main_products"]
+    keys = [(r["artifact_kind"], r["artifact_id"]) for r in mains]
+    assert mains and len(keys) == len(set(keys))
+    for row, key in zip(mains, keys):
+        assert row["product_slug"] in listed[key] and len(listed[key]) > 1, key
+
+
+def _data(products=None, categories=None):
+    types = data_format.read_yaml(ROOT / "data" / "artifact_types.yaml")
+    return {"artifact_types": types, "products": products or {}, "categories": categories or {}}
+
+
+def test_product_pages_keep_the_full_address_and_only_web_pages():
+    rows, errors = data_only_rows(_data(products={
+        "one": {"artifacts": [{"type": "homepage", "url": "https://example.com/One/"},
+                              {"type": "repo", "url": "https://github.com/a/b"}]},
+        "two": {"artifacts": [{"type": "model", "url": "https://example.com/two"},
+                              {"type": "model", "url": "https://huggingface.co/a/b"}]},
+    }))
+    assert errors == []
+    assert rows["product_pages"] == [
+        {"product_slug": "one", "artifact_type": "homepage", "url": "https://example.com/One/"},
+        {"product_slug": "two", "artifact_type": "model", "url": "https://example.com/two"},
+    ]
+
+
+def test_a_shared_artifact_gets_one_row_naming_its_main_product():
+    entry = {"type": "repo", "url": "https://github.com/a/b", "main_product": "two"}
+    rows, _ = data_only_rows(_data(products={"one": {"artifacts": [entry]},
+                                             "two": {"artifacts": [entry]}}))
+    assert rows["artifact_main_products"] == [
+        {"artifact_kind": "github", "artifact_id": "a/b",
+         "artifact_url": "https://github.com/a/b", "product_slug": "two"}]
+
+
+def test_preferred_signals_keep_their_order():
+    rows, _ = data_only_rows(_data(categories={
+        "a": {"preferred_signals": {"adoption": ["pypi_downloads_30d", "github_stars"]}}, "b": {}}))
+    assert [(r["category_slug"], r["axis"], r["position"], r["signal"])
+            for r in rows["category_preferred_signals"]] == [
+        ("a", "adoption", 1, "pypi_downloads_30d"), ("a", "adoption", 2, "github_stars")]
+
+
+def test_an_ending_with_no_exact_day_has_no_end_date():
+    row = end_of_life_row("gone", {
+        "on_or_before": "2026-09-11", "source": "https://example.com", "shows": "x",
+        "ended": {"confirmed": "2026-09-28", "source": "https://example.com/end"}})
+    assert (row["end_date"], row["on_or_before"], row["ended_confirmed"]) == (
+        "", "2026-09-11", "2026-09-28")
+    assert set(row) == set(TABLES["product_end_of_life"])
+
+
+def test_organization_aliases_and_category_order():
+    tables, _, _ = build_registry(_sources(
+        organizations={"ai2": {"display_name": "Ai2", "aliases": ["old-ai2"]}},
+        taxonomy={"arcs": [{"name": "A", "layer": "infrastructure", "groups": [
+            {"name": "G", "slug": "g", "categories": [
+                "zeta", {"name": "alpha", "status": "preliminary"}]}]}]}))
+    assert tables["organization_aliases"] == [{"alias": "old-ai2", "org_slug": "ai2"}]
+    assert tables["category_order"] == [{"category_slug": "zeta", "display_order": 1},
+                                        {"category_slug": "alpha", "display_order": 2}]

@@ -537,6 +537,27 @@ assets:
   status: active
   materialized: true
   verified_at: '2026-08-23'
+- id: registry.artifact_main_products
+  table: currentai.registry.artifact_main_products
+  kind: registry
+  authority: repo
+  population: gap_map
+  release_path: true
+  role: governed-output
+  consumer_checks:
+    repository: checked
+    platform_notebooks: checked
+    platform_models: checked
+    external: unknown
+  external_consumers: none_confirmed
+  grain: one row per artifact that several products list and that names its main product
+  producer: build/serialize_registry.py + build/publish_registry.py
+  publication_role: payload_input
+  refresh: CI push on merge to main
+  dataset_id: 6b735d7b-e38e-41e8-a951-d4d7f3fbf331
+  status: staged
+  materialized: false
+  verified_at: '2026-12-30'
 - id: registry.axis_assessments
   table: currentai.registry.axis_assessments
   kind: registry
@@ -648,6 +669,27 @@ assets:
   status: active
   materialized: true
   verified_at: '2026-08-20'
+- id: registry.category_gaps
+  table: currentai.registry.category_gaps
+  kind: registry
+  authority: repo
+  population: gap_map
+  release_path: true
+  role: governed-output
+  consumer_checks:
+    repository: checked
+    platform_notebooks: checked
+    platform_models: checked
+    external: unknown
+  external_consumers: none_confirmed
+  grain: one row per (category_slug, position), published categories only
+  producer: build/serialize_scores.py + build/publish_registry.py
+  publication_role: payload_input
+  refresh: CI push on merge to main
+  dataset_id: 6b735d7b-e38e-41e8-a951-d4d7f3fbf331
+  status: staged
+  materialized: false
+  verified_at: '2026-12-30'
 - id: registry.category_license_tiers
   table: currentai.registry.category_license_tiers
   kind: registry
@@ -676,6 +718,48 @@ assets:
   status: active
   materialized: true
   verified_at: '2026-08-20'
+- id: registry.category_order
+  table: currentai.registry.category_order
+  kind: registry
+  authority: repo
+  population: gap_map
+  release_path: true
+  role: governed-output
+  consumer_checks:
+    repository: checked
+    platform_notebooks: checked
+    platform_models: checked
+    external: unknown
+  external_consumers: none_confirmed
+  grain: one row per category slug
+  producer: build/serialize_registry.py + build/publish_registry.py
+  publication_role: payload_input
+  refresh: CI push on merge to main
+  dataset_id: 6b735d7b-e38e-41e8-a951-d4d7f3fbf331
+  status: staged
+  materialized: false
+  verified_at: '2026-12-30'
+- id: registry.category_preferred_signals
+  table: currentai.registry.category_preferred_signals
+  kind: registry
+  authority: repo
+  population: gap_map
+  release_path: true
+  role: governed-output
+  consumer_checks:
+    repository: checked
+    platform_notebooks: checked
+    platform_models: checked
+    external: unknown
+  external_consumers: none_confirmed
+  grain: one row per (category_slug, axis, position); no rows until a category sets preferred_signals
+  producer: build/serialize_registry.py + build/publish_registry.py
+  publication_role: payload_input
+  refresh: CI push on merge to main
+  dataset_id: 6b735d7b-e38e-41e8-a951-d4d7f3fbf331
+  status: staged
+  materialized: false
+  verified_at: '2026-12-30'
 - id: registry.category_scoring_rules
   table: currentai.registry.category_scoring_rules
   kind: registry
@@ -706,6 +790,27 @@ assets:
   status: active
   materialized: true
   verified_at: '2026-08-20'
+- id: registry.category_stages
+  table: currentai.registry.category_stages
+  kind: registry
+  authority: repo
+  population: gap_map
+  release_path: true
+  role: governed-output
+  consumer_checks:
+    repository: checked
+    platform_notebooks: checked
+    platform_models: checked
+    external: unknown
+  external_consumers: none_confirmed
+  grain: one row per category slug, published categories only
+  producer: build/serialize_scores.py + build/publish_registry.py
+  publication_role: payload_input
+  refresh: CI push on merge to main
+  dataset_id: 6b735d7b-e38e-41e8-a951-d4d7f3fbf331
+  status: staged
+  materialized: false
+  verified_at: '2026-12-30'
 - id: registry.evidence_abstentions
   table: currentai.registry.evidence_abstentions
   kind: registry
@@ -807,6 +912,27 @@ assets:
   status: staged
   materialized: false
   verified_at: '2026-09-03'
+- id: registry.organization_aliases
+  table: currentai.registry.organization_aliases
+  kind: registry
+  authority: repo
+  population: gap_map
+  release_path: true
+  role: governed-output
+  consumer_checks:
+    repository: checked
+    platform_notebooks: checked
+    platform_models: checked
+    external: unknown
+  external_consumers: none_confirmed
+  grain: one row per alias
+  producer: build/serialize_registry.py + build/publish_registry.py
+  publication_role: payload_input
+  refresh: CI push on merge to main
+  dataset_id: 6b735d7b-e38e-41e8-a951-d4d7f3fbf331
+  status: staged
+  materialized: false
+  verified_at: '2026-12-30'
 - id: registry.organizations
   table: currentai.registry.organizations
   kind: registry
@@ -943,6 +1069,27 @@ assets:
   status: active
   materialized: true
   verified_at: '2026-08-20'
+- id: registry.product_end_of_life
+  table: currentai.registry.product_end_of_life
+  kind: registry
+  authority: repo
+  population: gap_map
+  release_path: true
+  role: governed-output
+  consumer_checks:
+    repository: checked
+    platform_notebooks: checked
+    platform_models: checked
+    external: unknown
+  external_consumers: none_confirmed
+  grain: one row per product that declares end_of_life
+  producer: build/serialize_registry.py + build/publish_registry.py
+  publication_role: payload_input
+  refresh: CI push on merge to main
+  dataset_id: 6b735d7b-e38e-41e8-a951-d4d7f3fbf331
+  status: staged
+  materialized: false
+  verified_at: '2026-12-30'
 - id: registry.product_lineage
   table: currentai.registry.product_lineage
   kind: registry
@@ -1026,6 +1173,27 @@ assets:
   status: active
   materialized: true
   verified_at: '2026-08-20'
+- id: registry.product_pages
+  table: currentai.registry.product_pages
+  kind: registry
+  authority: repo
+  population: gap_map
+  release_path: true
+  role: governed-output
+  consumer_checks:
+    repository: checked
+    platform_notebooks: checked
+    platform_models: checked
+    external: unknown
+  external_consumers: none_confirmed
+  grain: one row per (product_slug, url) web page that identifies the product
+  producer: build/serialize_registry.py + build/publish_registry.py
+  publication_role: payload_input
+  refresh: CI push on merge to main
+  dataset_id: 6b735d7b-e38e-41e8-a951-d4d7f3fbf331
+  status: staged
+  materialized: false
+  verified_at: '2026-12-30'
 - id: registry.product_score_sources
   table: currentai.registry.product_score_sources
   kind: registry
