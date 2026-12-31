@@ -194,7 +194,11 @@ BASELINE_SNAPSHOT_ID = "9bd4d93a6fc67a2b9d89d91adeb4bb3f4fd9b612cc26e6647c67210c
 # The row sets were dumped against main and diffed: 329 rows on both sides, and the only differences are
 # falcon, granite-guardian, hermes, olmoe-instruct, pythia, qwen3guard and rwkv, which go from a level to an
 # abstention because the frozen snapshot observed only some of the checkpoints they now declare.
-MEASUREMENTS_DIGEST = "19ee73b84d13f1da2f84e3c79444e492a7b6ba4f3a3d7a22b7c49a037c3016ab"
+# Moved 2026-12-31, 329 -> 327, when the third re-check test's corrections landed. The row sets were dumped
+# against main and diffed: llamafirewall and pyrit lose their star rows, because each now declares its own PyPI
+# package and the frozen snapshot has no PyPI observation for it, and llama and smoltalk go from a level to an
+# abstention, because the snapshot observed only some of the checkpoints or datasets they now declare.
+MEASUREMENTS_DIGEST = "a23237ca0be902abd7096471326a50f3a8c8916d1725eb68d392b623867d37fd"
 # Moved 2026-09-01 by the areal and xtuner relabels (#435): a recorded instrument change
 # is a declaration change, which is one of the four things this digest tracks. Both
 # levels stay where they were.
@@ -227,7 +231,8 @@ MEASUREMENTS_DIGEST = "19ee73b84d13f1da2f84e3c79444e492a7b6ba4f3a3d7a22b7c49a037
 # Moved 2026-10-27, 339 -> 338, when syfthub's declaration left OpenMined/syft-hub-sdk (same place).
 # Moved 2026-12-30, 338 -> 337, by the alpacaeval declaration (same place).
 # Moved 2026-12-30, 337 -> 329, by the eight package declarations (same place).
-MEASUREMENT_COUNT = 329
+# Moved 2026-12-31, 329 -> 327, by two package declarations (same place).
+MEASUREMENT_COUNT = 327
 ROUTING_POLICY_VERSION = "2"
 
 
@@ -836,11 +841,13 @@ def test_the_baseline_abstains_only_on_partial_coverage(measurement_rows):
     # never observed. llama-guard since 2026-12-22 the same way: it declares all six Llama Guard checkpoints
     # (R-2026-10-17-b), and the snapshot observed only Llama-Guard-3-8B. falcon, granite-guardian, hermes,
     # olmoe-instruct, pythia, qwen3guard and rwkv since 2026-12-31 the same way: each declares its other
-    # first-party checkpoints (R-2026-10-17-b), which the snapshot never observed.
+    # first-party checkpoints (R-2026-10-17-b), which the snapshot never observed. llama and smoltalk since
+    # 2026-12-31 the same way, with their other first-party checkpoints and datasets.
     assert abstained == {
         "alia-40b", "composable-kernel", "deepseek-instruct", "falcon", "glm", "granite-guardian", "hermes",
-        "inkling", "librechat", "llama-guard", "luciole", "maple-ai", "mimo-pro", "minimax", "olmo-instruct",
-        "olmoe-instruct", "pythia", "qwen", "qwen-coder", "qwen-instruct", "qwen3guard", "rwkv", "zephyr",
+        "inkling", "librechat", "llama", "llama-guard", "luciole", "maple-ai", "mimo-pro", "minimax", "olmo-instruct",
+        "olmoe-instruct", "pythia", "qwen", "qwen-coder", "qwen-instruct", "qwen3guard", "rwkv",
+        "smoltalk", "zephyr",
     }
     for row in measurement_rows:
         if row["measured_level"] is None:
