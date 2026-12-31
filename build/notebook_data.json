@@ -236,18 +236,19 @@
             ]
           },
           "adoption": {
-            "level": 3,
-            "reach": "100K-1M",
+            "level": 4,
+            "reach": "1M-10M",
             "signal_type": "usage_volume",
             "confidence": "medium",
-            "note": "Adoption is measured as Hugging Face downloads summed across the five declared artifacts spanning Llama 3.1 and Llama 4. The older Llama-3.1-8B checkpoint still accounts for most of that reach, even though the capability reading is taken on Llama 4 Maverick -- reach and capability sit on different releases of the same family.",
-            "last_verified": "2026-12-27",
+            "note": "Adoption counts Hugging Face downloads of the pretrained Llama models from Llama 2 to Llama 4. The small models of Llama 3.1 and 3.2 draw about three quarters of them and Llama 4 almost none, although the capability reading is taken on Llama 4 Maverick. Chat, instruct and guard models are separate entries or not counted here, and the quantized FP8 copy is left out.",
+            "banded_quantity": "1,392,815 Hugging Face downloads in the 30 days to 2026-12-27, summed over the declared models that draw at least 1,900",
             "sources": [
               {
-                "url": "https://huggingface.co/meta-llama/Llama-3.1-405B",
-                "shows": "405,929 downloads in the last 30 days, from the map's weekly Hugging Face count, summed across 5 Hugging Face listings",
-                "accessed": "2026-12-27",
-                "measured": true
+                "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/README.md",
+                "shows": "The README's model table lists Llama 2 in 7B, 13B and 70B, Llama 3.2 in 1B and 3B, and Llama 3.2-Vision in 11B and 90B among Meta's Llama releases.",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "359f890bf9e436eb4f88c4e27c1a961e93033d3faf468171213f4b83e97d0280"
               },
               {
                 "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-405B",
@@ -402,15 +403,25 @@
               }
             ]
           },
-          "overall_score": 3.0,
+          "overall_score": 3.3,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 3.0,
+          "maturity": 3.3,
           "mature": false,
           "freshness": {
             "date": "2026-11-15",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-11",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-31",
+                "reason": "Set on 2026-12-31 from a hand-read sum of Hugging Face downloads across the newly declared repositories, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           }
         },
         {
@@ -30114,19 +30125,13 @@
             ]
           },
           "adoption": {
-            "level": 1,
-            "reach": "<10K",
+            "level": 2,
+            "reach": "10K-100K",
             "signal_type": "usage_volume",
-            "confidence": "high",
-            "note": "Adoption is measured by Hugging Face downloads of the single published checkpoint over the trailing month, the only usage channel on record for AIFS.",
-            "last_verified": "2026-12-27",
+            "confidence": "medium",
+            "note": "Adoption counts Hugging Face downloads of all seven AIFS models: four single-forecast versions, two ensemble versions and a sub-seasonal one. The newest single-forecast version draws the most, about a quarter. The total is not far above the cutoff for this level, so it could slip back.",
+            "banded_quantity": "14,447 Hugging Face downloads in a 30-day reading from late December 2026, summed over the declared models",
             "sources": [
-              {
-                "url": "https://huggingface.co/ecmwf/aifs-single-1.0",
-                "shows": "956 downloads in the last 30 days, from the map's weekly Hugging Face count",
-                "accessed": "2026-12-27",
-                "measured": true
-              },
               {
                 "url": "https://huggingface.co/api/models/ecmwf/aifs-single-1.0",
                 "shows": "downloads: 365; likes: 53; gated: false; private: false.",
@@ -30154,15 +30159,25 @@
               }
             ]
           },
-          "overall_score": 1.7,
+          "overall_score": 2.0,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 1.7,
+          "maturity": 2.0,
           "mature": false,
           "freshness": {
             "date": "2026-12-18",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-21",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-31",
+                "reason": "Set on 2026-12-31 from a hand-read sum of Hugging Face downloads across the newly declared repositories, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           }
         },
         {
@@ -66021,11 +66036,10 @@
       "group": "Data",
       "group_slug": "data",
       "stage": {
-        "num": 4,
-        "name": "Competitive Open Ecosystem"
+        "num": 5,
+        "name": "Mature Open Ecosystem"
       },
       "gaps": [
-        "resiliency",
         "disclosure"
       ],
       "products": [
@@ -74336,19 +74350,13 @@
             ]
           },
           "adoption": {
-            "level": 3,
-            "reach": "10K-100K",
+            "level": 4,
+            "reach": "100K-1M",
             "signal_type": "usage_volume",
             "confidence": "high",
-            "note": "Adoption is measured by Hugging Face downloads of HuggingFaceTB/smoltalk, the only usage channel on record for SmolTalk.",
-            "last_verified": "2026-12-27",
+            "note": "Adoption counts Hugging Face downloads of SmolTalk and its successor SmolTalk2, which draw a similar number each. The smaller smol-smoltalk subset and the multilingual and generated offshoots are left out.",
+            "banded_quantity": "169,091 Hugging Face downloads in a 30-day reading from late December 2026, summed over the declared datasets",
             "sources": [
-              {
-                "url": "https://huggingface.co/datasets/HuggingFaceTB/smoltalk",
-                "shows": "94,818 downloads in the last 30 days, from the map's weekly Hugging Face count",
-                "accessed": "2026-12-27",
-                "measured": true
-              },
               {
                 "url": "https://huggingface.co/api/datasets/HuggingFaceTB/smoltalk",
                 "shows": "30,281 downloads in the trailing 30 days for HuggingFaceTB/smoltalk",
@@ -74390,15 +74398,25 @@
               }
             ]
           },
-          "overall_score": 4.0,
+          "overall_score": 4.5,
           "overall_basis": "adoption_and_capability",
-          "tier": "strong",
-          "maturity": 4.0,
-          "mature": false,
+          "tier": "leading",
+          "maturity": 4.5,
+          "mature": true,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-11",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-31",
+                "reason": "Set on 2026-12-31 from a hand-read sum of Hugging Face downloads across the newly declared repositories, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
           "version_note": "Component datasets keep the terms of their own sources, which the card documents.",
           "lineage": {
@@ -80242,28 +80260,15 @@
             "reach": "100K-1M",
             "signal_type": "usage_volume",
             "confidence": "high",
-            "note": "Adoption is measured by Hugging Face downloads summed across the three official harborframework release mirrors: terminal-bench-2.0, 2.1 and 3.0. Third-party mirrors of the dataset are excluded from the count, and so is the legacy PyPI harness, which measures installs of the old evaluation tool rather than use of the dataset.",
-            "last_verified": "2026-12-27",
+            "note": "Adoption counts Hugging Face downloads of the four official harborframework mirrors: versions 2.0, 2.1 and 3.0, and the one that follows the current release. Third-party mirrors, the separate science benchmark and the leaderboard data are left out, and so is the legacy PyPI harness, which measures installs of the old evaluation tool rather than use of the dataset.",
+            "banded_quantity": "587,241 Hugging Face downloads in a 30-day reading from late December 2026, summed over the declared datasets",
             "sources": [
-              {
-                "url": "https://huggingface.co/datasets/harborframework/terminal-bench-2.0",
-                "shows": "417,893 downloads in the last 30 days, from the map's weekly Hugging Face count, summed across 3 Hugging Face listings",
-                "accessed": "2026-12-27",
-                "measured": true
-              },
               {
                 "url": "https://huggingface.co/api/datasets?author=harborframework",
                 "shows": "the org's dataset list with 30-day downloads — terminal-bench-2.0 37,797, terminal-bench-2.1 14,616, terminal-bench-3.0 13,259 (plus leaderboard/results and lfs auxiliaries not counted)",
                 "accessed": "2026-09-01",
                 "http_status": 200,
                 "content_sha256": "414e77f3d0cbd3ae43a19498864e571decc853992cb690a624c08079f51cc8e8"
-              },
-              {
-                "url": "https://pypistats.org/api/packages/terminal-bench/recent",
-                "shows": "last_month 81,412 for the legacy pypi harness — recorded, not banded",
-                "accessed": "2026-09-01",
-                "http_status": 200,
-                "content_sha256": "9b6d7b707119de3a7fcd84f2db430559d65ed295a09923b01b099eb27b49155f"
               },
               {
                 "url": "https://huggingface.co/api/datasets/harborframework/terminal-bench-2.0",
@@ -80312,8 +80317,18 @@
           "mature": false,
           "freshness": {
             "date": "2026-10-07",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-13",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-31",
+                "reason": "Set on 2026-12-31 from a hand-read sum of Hugging Face downloads across the newly declared repositories, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
           "version_note": "The org renamed from laude-institute to harbor-framework and the original repo is now terminal-bench-1; the product's numbers are the official harborframework Hub mirrors, whose 2.0 card states it is a read-only mirror of the GitHub source. PyPI terminal-bench is the legacy harness, superseded by harbor, and is left undeclared."
         },
@@ -84270,7 +84285,7 @@
             "reach": "1K-10K stars",
             "signal_type": "stars_fallback",
             "confidence": "medium",
-            "note": "This project has no PyPI package, so GitHub stars are the only usage signal published for it, and a star is not a use. Development has stopped, but the project is still widely referenced as the RedPajama-v2 quality-signal pipeline.",
+            "note": "GitHub stars are the signal, and a star is not a use. The pipeline is run from its repository. The redpajama-data package on PyPI is a single release from April 2023, before version 2 of the dataset, so its few downloads don't measure this pipeline.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -84278,6 +84293,13 @@
                 "shows": "4,995 stars, from the map's weekly GitHub count",
                 "accessed": "2026-12-27",
                 "measured": true
+              },
+              {
+                "url": "https://pypi.org/pypi/redpajama-data/json",
+                "shows": "PyPI record for redpajama-data 0.0.1, \"An Open Source Recipe to Reproduce LLaMA training dataset\", linked to github.com/togethercomputer/RedPajama-Data.",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "23b625fec31511b3d28aed81df68f22e64e43a5613e4c63e3b533258b19a1307"
               },
               {
                 "url": "https://api.github.com/repos/togethercomputer/RedPajama-Data",
@@ -136106,7 +136128,7 @@
             "reach": ">10K stars",
             "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "MAX serving publishes no download, user or token figure, leaving GitHub stars as the only available signal. A star is not a download, and modular/modular is a single repository shared by MAX and Mojo, so an unknown share of its stars belongs to the language rather than to the serving product.",
+            "note": "GitHub stars are the signal, and a star is not a use. The repository is shared by MAX and Mojo, so an unknown share of its stars belongs to the language. Modular's max package on PyPI covers only one way to install the engine, and no count was found for the conda packages its guide lists first.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -136114,6 +136136,13 @@
                 "shows": "30,326 stars, from the map's weekly GitHub count",
                 "accessed": "2026-12-27",
                 "measured": true
+              },
+              {
+                "url": "https://pypi.org/pypi/max/json",
+                "shows": "PyPI record for max, \"The Modular Accelerated Xecution (MAX) framework\", linked to github.com/modular/modular.",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "858596c73df9b9479df86807c14a0f897bf2a2cb0207ce45a9179b20cebab139"
               },
               {
                 "url": "https://github.com/modular/modular",
@@ -177546,7 +177575,7 @@
             "reach": "1K-10K stars",
             "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "The npm package @oomol-lab/open-connector shows zero downloads for the trailing month, but that is not a sign of disuse: the README distributes the runtime primarily as a GHCR Docker image and lists npm only as an embeddable option. Container registries publish no download count this map can read, leaving GitHub stars as the only usable signal.",
+            "note": "GitHub stars are the signal, and a star is not a use. The README runs the product from a container image on GitHub's registry, which publishes no download count this map can read. The npm package covers only programs that embed the connector, so its downloads don't count gateways in use.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -196487,25 +196516,26 @@
             ]
           },
           "adoption": {
-            "level": 2,
-            "reach": "1K-10K stars",
-            "signal_type": "stars_fallback",
-            "confidence": "low",
-            "note": "No download, install or customer figure is published for LlamaFirewall, so GitHub stars on the PurpleLlama monorepo are the only available adoption signal. A star is not a use, so this measures visibility rather than how much the firewall is actually run.",
-            "last_verified": "2026-12-27",
+            "level": 1,
+            "reach": "<10K",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "Adoption is measured by monthly PyPI downloads of llamafirewall, the package the README installs. Installs from a source checkout are not counted. Stars belong to the whole PurpleLlama repository, which also holds other tools.",
+            "banded_quantity": "3,744 PyPI downloads of llamafirewall in a 30-day reading from late December 2026",
             "sources": [
               {
-                "url": "https://github.com/meta-llama/PurpleLlama",
-                "shows": "4,543 stars, from the map's weekly GitHub count",
-                "accessed": "2026-12-27",
-                "measured": true
+                "url": "https://raw.githubusercontent.com/meta-llama/PurpleLlama/main/LlamaFirewall/README.md",
+                "shows": "The README installs the framework with \"pip install llamafirewall\".",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "9bf4c794eae9870c6d9403490949eec85568c275229775f9477a72e48b679d12"
               },
               {
-                "url": "https://api.github.com/repos/meta-llama/PurpleLlama",
-                "shows": "stargazers_count = 4,344 for meta-llama/PurpleLlama",
-                "accessed": "2026-08-12",
+                "url": "https://pypi.org/pypi/llamafirewall/json",
+                "shows": "PyPI record for llamafirewall, \"a framework designed to detect and mitigate AI centric security risks\", linked to github.com/meta-llama/PurpleLlama.",
+                "accessed": "2026-12-31",
                 "http_status": 200,
-                "content_sha256": "7a99a0334fd37e10991f75b19a20202936b78c05c467eca5059aaf415421ba1f"
+                "content_sha256": "9ccffac883a917c5f23d22a32e901e17f655ba95890fbe79897a212b9476b629"
               }
             ]
           },
@@ -196541,15 +196571,25 @@
               }
             ]
           },
-          "overall_score": 3.0,
+          "overall_score": 2.5,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 3.0,
+          "maturity": 2.5,
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-11",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-31",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-31 from a hand-read count of PyPI downloads of llamafirewall, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
           "version_note": "The guard models LlamaFirewall loads, Prompt Guard 2 and Llama Guard, are separate entries on this map."
         },
@@ -198551,24 +198591,18 @@
           },
           "adoption": {
             "level": 2,
-            "reach": "1K-10K stars",
-            "signal_type": "stars_fallback",
-            "confidence": "low",
-            "note": "GitHub stars are the only adoption signal published for PyRIT: no download, install or customer figure exists for the framework. A star is not a use, and Microsoft's backing is provenance rather than evidence of adoption.",
-            "last_verified": "2026-12-27",
+            "reach": "10K-100K",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "Adoption is measured by monthly PyPI downloads of pyrit, Microsoft's own package of the framework. Installs from a source checkout or a container are not counted.",
+            "banded_quantity": "82,550 PyPI downloads of pyrit in a 30-day reading from late December 2026",
             "sources": [
               {
-                "url": "https://github.com/microsoft/PyRIT",
-                "shows": "5,458 stars, from the map's weekly GitHub count",
-                "accessed": "2026-12-27",
-                "measured": true
-              },
-              {
-                "url": "https://api.github.com/repos/microsoft/PyRIT",
-                "shows": "stargazers_count = 4,285 for microsoft/PyRIT",
-                "accessed": "2026-08-12",
+                "url": "https://pypi.org/pypi/pyrit/json",
+                "shows": "PyPI record for pyrit, \"The Python Risk Identification Tool for LLMs (PyRIT) is a library used to assess the robustness of LLMs\"; its description links github.com/microsoft/PyRIT.",
+                "accessed": "2026-12-31",
                 "http_status": 200,
-                "content_sha256": "f74ca0fa624100bc06c38c2f55f166836f3ccf4007c06fdc8943a748cd6d9611"
+                "content_sha256": "8e73fc97b7023c5d6fecdb66b1a899c5e74100a95e87ae145216ccd425bc3965"
               }
             ]
           },
@@ -198611,8 +198645,17 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-31",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-31 from a hand-read count of PyPI downloads of pyrit, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           }
         },
         {
@@ -205637,29 +205680,18 @@
           },
           "adoption": {
             "level": 2,
-            "reach": "1K-10K stars",
-            "signal_type": "stars_fallback",
-            "confidence": "low",
-            "note": "WhyLabs' hosted platform has shut down, leaving GitHub stars on the whylogs repository as the only remaining signal, and a star is not a download or a use. The reading sits lower than stars alone would suggest because the commercial product is gone and the repository's release cadence has since stalled, reflecting residual open-source interest rather than a live platform.",
-            "last_verified": "2026-12-27",
+            "reach": "10K-100K",
+            "signal_type": "usage_volume",
+            "confidence": "medium",
+            "note": "WhyLabs' hosted platform has shut down, so adoption is measured by monthly PyPI downloads of whylogs, the profiling library that remains. LangKit installs whylogs with it, so its own downloads are not added.",
+            "banded_quantity": "62,019 PyPI downloads of whylogs in a 30-day reading from late December 2026",
             "sources": [
               {
-                "url": "https://github.com/whylabs/whylogs",
-                "shows": "2,843 stars, from the map's weekly GitHub count",
-                "accessed": "2026-12-27",
-                "measured": true
-              },
-              {
-                "url": "https://github.com/whylabs/whylogs",
-                "shows": "2.8k stars, latest release v1.6.4 (Dec 3, 2024)",
-                "accessed": "2026-06-04"
-              },
-              {
-                "url": "https://api.github.com/repos/whylabs/whylogs",
-                "shows": "stargazers_count = 2830 for whylabs/whylogs, with pushed_at 2025-01-10T20:14:49Z. No download, install or customer figure exists for this product, the hosted platform having shut down.",
-                "accessed": "2026-08-13",
+                "url": "https://pypi.org/pypi/whylogs/json",
+                "shows": "PyPI record for whylogs, \"Profile and monitor your ML data pipeline end-to-end\"; its description links github.com/whylabs/whylogs.",
+                "accessed": "2026-12-31",
                 "http_status": 200,
-                "content_sha256": "bc1b38a40321b70d3fb152bf6e879f75ab826a63d02fe121e31427e355d8ae28"
+                "content_sha256": "0fbec852af8570db44d1196269bb5cce3c6b5b1bdcbafd7c9830a077347500b8"
               }
             ]
           },
@@ -205703,10 +205735,19 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-29",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-31",
+                "reason": "The band was moved from GitHub stars to downloads on 2026-12-31 from a hand-read count of PyPI downloads of whylogs, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
-          "version_note": "WhyLabs, Inc. has discontinued operations, so the entry is scored on what remains runnable: the whylogs and LangKit libraries. The record declares no artifacts, which is why adoption has no signal route behind it."
+          "version_note": "WhyLabs, Inc. has discontinued operations, so the entry is scored on what remains runnable, the whylogs and LangKit libraries."
         },
         {
           "slug": "galileo",
@@ -249101,7 +249142,7 @@
             "reach": "1K-10K stars",
             "signal_type": "stars_fallback",
             "confidence": "low",
-            "note": "OpenLake is built from source or run from container images and Helm charts, with no package-registry channel of its own, so GitHub stars are the only adoption signal available. A star reflects interest rather than confirmed use, so it cannot show how many deployments are actually running OpenLake.",
+            "note": "GitHub stars are the signal, and a star is not a use. The openlake-vllm package on PyPI covers only the cache for vLLM on x86-64 Linux, while the container images, Helm charts and source builds publish no monthly count.",
             "last_verified": "2026-12-27",
             "sources": [
               {
@@ -249109,6 +249150,13 @@
                 "shows": "3,067 stars, from the map's weekly GitHub count",
                 "accessed": "2026-12-27",
                 "measured": true
+              },
+              {
+                "url": "https://pypi.org/pypi/openlake-vllm/json",
+                "shows": "PyPI record for openlake-vllm, which packages \"the OpenLake KV-cache client, the `openlaked` daemon, the OpenLake vLLM connector, and the OpenLake control-plane UI for Linux\".",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "8a908630ecb34afd429fe2c984ba4e1cfd4125867c1dc3849c8ead1ffe629e8a"
               },
               {
                 "url": "https://api.github.com/repos/openlake-project/openlake",
