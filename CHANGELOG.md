@@ -33,6 +33,9 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Twelve model families now count downloads of all their main models instead of one or a few. On adoption, Pythia
+  moves from 1 to 4, Hermes from 1 to 3, Mistral Small, OLMoE Instruct and Qwen3Guard from 2 to 3, and RWKV, Falcon 3,
+  Evo 2, Prithvi-EO, TerraMind, Granite Guardian and Bielik from 1 to 2 ([#1438](https://github.com/currentai-org/os-ai-map/pull/1438)).
 - Adoption notes on 73 products no longer say that no download count exists, or that stars are the only
   signal, where GitHub or Docker Hub reports a running total. No score moved
   ([#1439](https://github.com/currentai-org/os-ai-map/pull/1439)).
