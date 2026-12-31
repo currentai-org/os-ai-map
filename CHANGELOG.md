@@ -36,7 +36,7 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 - Seven adoption scores now count downloads they had left out. Llama and SmolTalk move from 3 to 4 and AIFS from
   1 to 2 with their other models or datasets, and LlamaFirewall from 2 to 1 with its own package instead of stars.
   PyRIT, WhyLabs and Terminal-Bench keep their level
-  ([#PRNUM](https://github.com/currentai-org/os-ai-map/pull/PRNUM)).
+  ([#1441](https://github.com/currentai-org/os-ai-map/pull/1441)).
 - Twelve model families now count downloads of all their main models instead of one or a few. On adoption, Pythia
   moves from 1 to 4, Hermes from 1 to 3, Mistral Small, OLMoE Instruct and Qwen3Guard from 2 to 3, and RWKV, Falcon 3,
   Evo 2, Prithvi-EO, TerraMind, Granite Guardian and Bielik from 1 to 2 ([#1438](https://github.com/currentai-org/os-ai-map/pull/1438)).
