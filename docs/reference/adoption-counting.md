@@ -16,8 +16,9 @@ turns the count into a level.
    d. GitHub stars
    Do not use a lower one because its number looks better.
 2. If the main way to get the product publishes no monthly count, do not count a minor channel instead. If it publishes
-   a lifetime total with a start date (Docker Hub pulls, GitHub release downloads), divide it by the months since then
-   and use that as a floor, saying so in the note. Otherwise use stars.
+   a lifetime total (Docker Hub pulls, GitHub release downloads), take the difference between two dated readings about
+   30 days apart. With only one reading, divide the total by the months from its start date and use that as a floor.
+   Say in the note which one it is. Otherwise use stars.
 3. Closed products, hosted services and hardware with no published count are `unsettled`, even when they have a public
    repository with stars. So is a product whose only evidence is a customer list, revenue, an award, a leaderboard role,
    a lifetime count of users or a vendor's claim. A level the map already bases on such reported traction stays as it is
