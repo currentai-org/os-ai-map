@@ -86,23 +86,24 @@ adoption:
     http_status: 200
     content_sha256: 03307a335fcf791a6ecc737b535e45a0bcc80b9f8903c4f58026397a2d290b21
 capability:
-  score: 3
+  score: 2
   basis: feature_matrix
-  basis_detail: 'observability feature checklist: 5 of 14 features documented (2 of 7 monitoring, 3 of 7
-    evaluation); 5 to 8 is a 3'
-  value: 'Monitoring: traces that show tokens and cost for each model call, and user-built graphs that can
-    plot a metric or metadata against time. Evaluation: metrics that run on each traced call once added to
-    the application code, prompt versions with a default that can be switched or reverted, and custom LLM
-    metrics corrected with human feedback. Two of the five are close calls: the graphs against time appear
-    only in a documentation screenshot, and the scoring is set up in code rather than as a rule on the
-    platform. Without either, this would be a 2. Not found in the docs read: alerts, tracing across
-    services, automatic topic grouping, a query language or scheduled export, case-by-case comparison on the
-    same test set, assigned human review, a check that fails a build on a low score, or a simulated user.'
-  confidence: low
+  basis_detail: 'observability feature checklist: 3 of 14 features documented (1 of 7 monitoring, 2 of 7
+    evaluation); 2 to 4 is a 2'
+  value: 'Monitoring: traces that show tokens and cost for each model call. Evaluation: prompt versions with
+    a default that can be switched or reverted without a code change, and custom LLM metrics corrected with
+    human feedback. Two features come close but aren''t counted. Users can add graphs to a dataset''s
+    evaluation results, and a documentation screenshot offers time as an axis, but the docs describe no
+    dashboards that follow traces over time. The SDK can run a metric on a traced call, but only where the
+    application''s own code asks for it. Counting the graphs would still give a 2. Not found in the docs
+    read: alerts, tracing across services, automatic topic grouping, a query language or scheduled export,
+    case-by-case comparison on the same test set, assigned human review, a check that fails a build on a low
+    score, or a simulated user.'
+  confidence: medium
   note: 'RagaAI Catalyst traces agent runs with the tokens and cost of each model call, and pairs that with
-    prompt versioning, custom graphs and evaluation metrics that can be corrected with human feedback. Its
-    documentation describes no alerts, tracing across services or assigned human review, and scoring of live
-    calls has to be added in the application''s own code.'
+    prompt versioning and evaluation metrics that can be corrected with human feedback. Evaluations are
+    started by hand or from the application''s own code, and its documentation describes no alerts, tracing
+    across services or assigned human review.'
   last_verified: '2026-12-31'
   sources:
   - url: https://raw.githubusercontent.com/raga-ai-hub/RagaAI-Catalyst/main/ragaai_catalyst/tracers/utils/trace_json_converter.py
@@ -112,17 +113,12 @@ capability:
     http_status: 200
     content_sha256: 134fd07dc89030ca42b5062b341e25f0726195a15a96be5b90caa45518106a16
   - url: https://docs.raga.ai/ragaai-catalyst/concepts/analysis.md
-    shows: 'Analysis docs: "Select your **X-axis** and **Y-axis** data points based on the metrics and metadata
-      you wish to analyze." The text does not mention time.'
+    shows: 'Analysis docs: "a set of visual graphs and tables that summarize the results from your
+      evaluation", to which users can add graphs. Its Add Graph screenshot, from
+      September 2024, offers Timestamp Vs Metric; the text does not mention time.'
     accessed: '2026-12-31'
     http_status: 200
     content_sha256: 3c4988f62368c97fd4f5ae8010c79b626d65ec65deb7cd0a888a4305591e81ee
-  - url: https://1811327582-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FYbIiNdp1QbG4avl7VShw%2Fuploads%2FtpPcv7K4hwwmQyp1sGsX%2FScreenshot%202024-09-30%20at%202.33.10%E2%80%AFPM.png?alt=media
-    shows: The analysis page's screenshot of the Add Graph dialog, which lists Timestamp Vs Metadata and Timestamp
-      Vs Metric among the graph types. The file name dates it to September 2024.
-    accessed: '2026-12-31'
-    http_status: 200
-    content_sha256: 4ede23bac528dda7be9eb4b8f76c866e2c0a537cfa23a15ddef84d71a1bce89c
   - url: https://raw.githubusercontent.com/raga-ai-hub/RagaAI-Catalyst/main/docs/agentic_tracing.md
     shows: 'Agentic tracing docs, "add span level metric execution": "current_span().execute_metrics(" with
       a metric name, model and provider, called inside the traced function'
@@ -135,6 +131,12 @@ capability:
     accessed: '2026-12-31'
     http_status: 200
     content_sha256: a41d64ec3296200c6206ab6bd57f954de837c01aa3ab2a7183d175802a611c8d
+  - url: https://raw.githubusercontent.com/raga-ai-hub/RagaAI-Catalyst/main/README.md
+    shows: 'README: "Get default prompt by prompt_name" calls "prompt_manager.get_prompt(prompt_name)" with
+      no version, so the application picks up whichever version is the default'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4530edece36d9321326cbe0c81888872fbc14b32bd3e2b07db5a28595b353cde
   - url: https://docs.raga.ai/ragaai-catalyst/human-feedback-and-annotations/corrections-as-few-shot-examples.md
     shows: 'Feedback docs: "Enhance your custom metrics by incorporating the human feedback (scores and
       explanations) you provide"'
