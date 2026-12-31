@@ -37,21 +37,22 @@ openness:
     establishes:
     - availability
 adoption:
-  level: 3
-  reach: 10K-100K
+  level: 4
+  reach: 100K-1M
   signal_type: usage_volume
   confidence: high
-  note: Adoption is measured by Hugging Face downloads of nvidia/Nemotron-CC-v2, the only usage channel
-    on record for Nemotron-CC.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: huggingface_dataset.downloads_30d
-    measured_level: 3
-    measurement_as_of: '2026-12-27'
-    raw_value: 51604
+  note: Adoption counts Hugging Face downloads of the general, math, code and specialized sets. Nemotron-CC-v2 and its
+    2.1 supplement draw just over half of them. NVIDIA's GitHub code, legal, Indic and post-training sets are separate
+    releases and are left out, and version 1 is not on Hugging Face under NVIDIA's account.
+  banded_quantity: 147,231 Hugging Face downloads in a 30-day reading from late December 2026, summed over the declared
+    datasets
   sources:
+  - url: https://raw.githubusercontent.com/NVIDIA-NeMo/Nemotron/main/README.md
+    shows: The README's data catalogue lists Nemotron-CC-Code-v1 as "427.9B tokens from Common Crawl code pages using
+      Lynx + LLM pipeline" and Nemotron-CC-Math-v1 as "133B-token math dataset from Common Crawl using Lynx + LLM pipeline".
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 852824414c53cc8afb1156c121e20576dbe9dee6b44f3cafe9494e214d13a462
   - url: https://huggingface.co/api/datasets/nvidia/Nemotron-CC-v2
     shows: 45,663 downloads in the trailing 30 days for nvidia/Nemotron-CC-v2
     accessed: '2026-08-13'
