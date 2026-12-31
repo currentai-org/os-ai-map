@@ -54,7 +54,8 @@ turns the count into a level.
     during training, extra random seeds and ablations, example fine-tunes, tokenizers and adapters, and lines with their
     own name (a guard, coding, vision or reasoning model sold under another name).
 15. Datasets: count every set the maker released as part of the product, including the mixes and subsets it names in its
-    own release. Leave out raw or staging pools, file lists nobody trains on, cleaned copies and sets for a later release.
+    own release. Source sets that were released separately and only went into a mix are not part of the mix. Leave out
+    raw or staging pools, file lists nobody trains on, cleaned copies and sets for a later release.
 16. A model's training data and a dataset's evaluation tool are not part of its count.
 
 ## Stars
