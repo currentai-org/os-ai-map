@@ -76,21 +76,23 @@ openness:
     establishes:
     - code
 adoption:
-  level: 1
-  reach: <10K
+  level: 2
+  reach: 10K-100K
   signal_type: usage_volume
   confidence: low
-  note: The Hub reports zero downloads for the checkpoint repository, which holds only .pth files and no config.json,
-    so its counter likely misses real use. The level is the measured floor, not a claim that nobody uses the model.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: huggingface_model.downloads_30d
-    measured_level: 1
-    measurement_as_of: '2026-12-27'
-    raw_value: 0
+  note: Adoption is read from GitHub release downloads of the audio-visual sync weights, which the model's code fetches
+    once per install. The Hugging Face counter reports zero for the main weights because of their file format. The monthly
+    figure is an estimate, since the weekly record adds up all release files. The project's 2,533 GitHub stars point
+    to the same level.
+  banded_quantity: 'about 13,000 downloads a month of synchformer_state_dict.pth: 26,078 downloads of all release files
+    from 2026-11-29 to 2026-12-27, about 48% of them that file by its share of the lifetime total (202,132 of 421,612)'
   sources:
+  - url: https://raw.githubusercontent.com/hkchengrex/MMAudio/main/mmaudio/utils/download_utils.py
+    shows: The download list fetches synchformer_state_dict.pth and v1-44.pth from the v0.1 GitHub release and the mmaudio_*.pth
+      weights from Hugging Face.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: ba011e378f38fd50c0818217217e52fbd5c9065600ea5463551ad0184d54f4d4
   - url: https://huggingface.co/api/models/hkchengrex/MMAudio?expand[]=downloads&expand[]=likes&expand[]=cardData&expand[]=gated&expand[]=lastModified&expand[]=createdAt&expand[]=siblings
     shows: 'Hugging Face API record for hkchengrex/MMAudio: downloads 0, likes 131; siblings list no config.json.'
     accessed: '2026-09-27'
