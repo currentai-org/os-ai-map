@@ -206793,33 +206793,69 @@
             ]
           },
           "capability": {
-            "score": 4,
+            "score": 2,
             "basis": "feature_matrix",
-            "relative_to": "langfuse",
-            "relation": "at",
-            "value": "Has: project/dataset/prompt management, agentic tracing, metric-based evaluation (LLM-as-judge style configs with model/provider/threshold), synthetic data generation, guardrail management and red-teaming. No dedicated playground surface documented.",
+            "basis_detail": "observability feature checklist: 3 of 14 features documented (1 of 7 monitoring, 2 of 7 evaluation); 2 to 4 is a 2",
+            "value": "Monitoring: traces that show tokens and cost for each model call. Evaluation: prompt versions with a default that can be switched or reverted without a code change, and custom LLM metrics corrected with human feedback. Two features come close but aren't counted. Users can add graphs to a dataset's evaluation results, and a documentation screenshot offers time as an axis, but the docs describe no dashboards that follow traces over time. The SDK can run a metric on a traced call, but only where the application's own code asks for it. Counting the graphs would still give a 2. Not found in the docs read: alerts, tracing across services, automatic topic grouping, a query language or scheduled export, case-by-case comparison on the same test set, assigned human review, a check that fails a build on a low score, or a simulated user.",
             "confidence": "medium",
-            "note": "RagaAI Catalyst covers every dimension this category grades - tracing, evaluation, prompt and dataset management - plus synthetic data generation, guardrails and red-teaming that few peers in this category offer. That breadth keeps it level with Langfuse, even though none of it, unlike Langfuse, is self-hostable.",
-            "comparison": {
-              "last_attested": "2026-10-07",
-              "sources": [
-                {
-                  "url": "https://raw.githubusercontent.com/langfuse/langfuse/main/README.md",
-                  "shows": "README still lists Tracing, Prompt Management (\"centrally manage, version control, and collaboratively iterate on your prompts\"), Evaluations, Playground and Datasets as the current feature set, unchanged from when the comparison to Langfuse was set.",
-                  "accessed": "2026-10-07",
-                  "http_status": 200,
-                  "content_sha256": "d5a07630afeeaa4c11eda7c0d133941950805cb29ce84b13fa272eeb9a3794f5"
-                }
-              ]
-            },
-            "last_verified": "2026-10-07",
+            "note": "RagaAI Catalyst traces agent runs with the tokens and cost of each model call, and pairs that with prompt versioning and evaluation metrics that can be corrected with human feedback. Evaluations are started by hand or from the application's own code, and its documentation describes no alerts, tracing across services or assigned human review.",
+            "last_verified": "2026-12-31",
             "sources": [
               {
+                "url": "https://raw.githubusercontent.com/raga-ai-hub/RagaAI-Catalyst/main/ragaai_catalyst/tracers/utils/trace_json_converter.py",
+                "shows": "SDK trace code gives each model call its own token counts and cost: \"final_span[\"info\"][\"cost\"] = calculate_llm_cost(token_usage=token_usage\"",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "134fd07dc89030ca42b5062b341e25f0726195a15a96be5b90caa45518106a16"
+              },
+              {
+                "url": "https://docs.raga.ai/ragaai-catalyst/concepts/analysis.md",
+                "shows": "Analysis docs: \"a set of visual graphs and tables that summarize the results from your evaluation\", to which users can add graphs. Its Add Graph screenshot, from September 2024, offers Timestamp Vs Metric; the text does not mention time.",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "3c4988f62368c97fd4f5ae8010c79b626d65ec65deb7cd0a888a4305591e81ee"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/raga-ai-hub/RagaAI-Catalyst/main/docs/agentic_tracing.md",
+                "shows": "Agentic tracing docs, \"add span level metric execution\": \"current_span().execute_metrics(\" with a metric name, model and provider, called inside the traced function",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "96f12507f618eb4ad33534e9618c62f2014e962d5e90124161fcb241771140e0"
+              },
+              {
+                "url": "https://docs.raga.ai/ragaai-catalyst/prompt-playground/concepts.md",
+                "shows": "Prompt docs: \"Designate a default version for each prompt, simplifying deployment and testing.\" and \"Revert to previous versions if needed.\"",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "a41d64ec3296200c6206ab6bd57f954de837c01aa3ab2a7183d175802a611c8d"
+              },
+              {
                 "url": "https://raw.githubusercontent.com/raga-ai-hub/RagaAI-Catalyst/main/README.md",
-                "shows": "Table of contents and usage sections for Project Management, Dataset Management, Evaluation, Trace Management, Agentic Tracing, Prompt Management, Synthetic Data Generation, Guardrail Management and Red-teaming, each with a working code example.",
-                "accessed": "2026-10-07",
+                "shows": "README: \"Get default prompt by prompt_name\" calls \"prompt_manager.get_prompt(prompt_name)\" with no version, so the application picks up whichever version is the default",
+                "accessed": "2026-12-31",
                 "http_status": 200,
                 "content_sha256": "4530edece36d9321326cbe0c81888872fbc14b32bd3e2b07db5a28595b353cde"
+              },
+              {
+                "url": "https://docs.raga.ai/ragaai-catalyst/human-feedback-and-annotations/corrections-as-few-shot-examples.md",
+                "shows": "Feedback docs: \"Enhance your custom metrics by incorporating the human feedback (scores and explanations) you provide\"",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "6dae48fe1e75b8d18b2f78faf938342a67896503a2e2e82d559aba62dc591814"
+              },
+              {
+                "url": "https://docs.raga.ai/ragaai-catalyst/concepts/running-ragaai-evals/compare-datasets.md",
+                "shows": "Compare Datasets docs: \"juxtapose results from different datasets and compare the results side by side\", followed by steps that merge the datasets. It does not say that the same test case is matched across versions.",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "f0aaeb10bfc63de36c77bc0344cbfc188a731a6d22ac97de3a88e70b31902a60"
+              },
+              {
+                "url": "https://docs.raga.ai/llms.txt",
+                "shows": "Docs index of every page. No page on alerts, tracing across services, a query language, assigned review, build checks or simulated users.",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "29f1f0467f7e3b19f9a8817a2ca917a7d20e21a7b8b4962c612309aa1db2ad69"
               }
             ]
           },
@@ -206829,7 +206865,7 @@
           "maturity": null,
           "mature": false,
           "freshness": {
-            "date": "2026-10-07",
+            "date": "2026-12-31",
             "basis": "partial",
             "unconfirmed_axes": [
               "adoption",
@@ -270306,7 +270342,7 @@
   },
   "n_total": 1405,
   "n_active": 1400,
-  "generated": "2026-12-30",
+  "generated": "2026-12-31",
   "version": "0.7.0",
   "released": "2026-12-26",
   "contract": 2,
