@@ -99,8 +99,15 @@ a judgment.
   named in `found in:`. Links inside a linked document are NOT followed (the wiki-crawl trap),
   external URLs are not fetched (the docs site is not the repository's own instructions), and a
   linked document that answers non-200 is listed as unread the way a README is. A repository that
-  keeps its install page somewhere the README does not link is still a miss; the report says
-  which documents it read so a reader knows what was not.
+  keeps its install page somewhere the README does not link is caught only by the name lookup
+  below; the report says which documents it read so a reader knows what was not.
+- **PyPI is also asked for the product's own names.** `pyrit`, `whylogs`, `max` and `llamafirewall`
+  had no install line in any page read, so a README walk reported nothing while their notes denied a
+  package. `named_candidates` looks up the slug, display name, aliases and repository names. Such a
+  hit is reported only when the package's URLs or description give the declared repository's full path.
+  A stranger that merely shares the name is dropped, not printed. Its URL is often
+  `github.com/someone/<same name>`, which the `weak` grade can't tell from the project's own. npm,
+  crates.io and Docker Hub are not asked by name, so a package found only there is still a miss.
 - **A retrievable figure is not automatically the better instrument.** `uzu` on PyPI resolves to
   the right repository and drew 788 downloads a month against a Rust-primary distribution. The
   check prints the figure and the role; it does not compare it with the star count or call it a
@@ -249,6 +256,9 @@ _MD_LINK = re.compile(r"(?<!!)\[([^\]]*)\]\(\s*<?([^)\s>#]+)(?:#[^)]*)?>?\s*\)")
 _INSTALL_LINK = re.compile(r"install|setup|set-up|getting[-_ ]?started|quick[-_ ]?start|docker|deploy|download|usage", re.I)
 _LINKED_DOC_SUFFIXES = (".md", ".markdown", ".rst", ".txt")
 MAX_LINKED_DOCS = 6
+NAME_LOOKUP = "looked up on PyPI by name"
+_ABOUT_A_PACKAGE = re.compile(r"\b(?:pypi|pip|packages?|sdk|client)\b", re.I)
+_PYPI_NAME = re.compile(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$")
 README_NAMES = ("README.md", "README.rst", "README", "readme.md")
 
 
@@ -524,6 +534,13 @@ def declared_candidates(product: dict) -> list[Candidate]:
     return out
 
 
+def named_candidates(product: dict) -> list[Candidate]:
+    """PyPI names the product or its repositories would carry, for a package no install line names."""
+    names = own_names(product) | {_norm(repo) for _owner, repo in declared_repos(product)}
+    return [Candidate("pypi", name, NAME_LOOKUP) for name in sorted(names)
+            if _PYPI_NAME.match(name) and len(name) >= 3]
+
+
 # ----------------------------------------------------------------------------------------------
 # The three questions.
 
@@ -558,7 +575,8 @@ def grade_ownership(meta: dict, product: dict) -> tuple[str, str]:
     """(grade, evidence).
 
     strong: a package URL names the declared owner/repo in full.
-    weak:   a URL or the author names the PROJECT (not merely its owner); no repository link.
+    weak:   a URL or the author names the PROJECT (not merely its owner), or the package's name does
+            and its long description links the declared repository; no repository link in its URLs.
     none:   nothing in the metadata connects the two.
 
     There is no grade for "same owner, different repository". `typesense/typesense-python` is
@@ -583,10 +601,22 @@ def grade_ownership(meta: dict, product: dict) -> tuple[str, str]:
     author = meta.get("author") or ""
     if author and names & _name_tokens(author):
         return "weak", f"author \"{author}\" names the project; no link to the declared repository"
+    described = {(o.lower(), r.lower().rstrip(".").removesuffix(".git"))
+                 for o, r in _GITHUB_PATH.findall(meta.get("description") or "")}
+    package = meta.get("name") or ""
+    if names & (_name_tokens(package) | {_squash(package)}) and described & set(repos):
+        return "weak", f"the package's name and description name {'/'.join(sorted(described & set(repos))[0])}; no link in its URLs"
     declared = "/".join(repos[0]) if repos else "the project"
     if author:
         return "none", f"no URL or author names {declared}; author is \"{author}\""
     return "none", f"no URL or author names {declared}"
+
+
+def names_declared_repo(meta: dict, product: dict) -> bool:
+    """Whether the package's URLs or long description give a declared repository's full path."""
+    text = " ".join([*(v for v in (meta.get("urls") or {}).values() if v), meta.get("description") or ""])
+    found = {(o.lower(), r.lower().rstrip(".").removesuffix(".git")) for o, r in _GITHUB_PATH.findall(text)}
+    return bool(found & set(declared_repos(product)))
 
 
 def label_role(summary: str | None, product: dict) -> tuple[str, str]:
@@ -621,16 +651,25 @@ def _no_figure(status, transient: bool) -> str:
     return f"no figure - HTTP {status}"
 
 
-def read_pypi(name: str) -> tuple[dict | None, str, bool]:
-    """(meta, figure line, transient). meta is None when the registry did not answer 200."""
+def _pypi_meta(name: str) -> tuple[dict | None, int | None, bool]:
+    """(meta, http_status, transient)."""
     status, data, transient = _fetch_json(f"https://pypi.org/pypi/{name}/json")
     if data is None:
-        return None, _no_figure(status, transient), transient
+        return None, status, transient
     info = data.get("info") or {}
     urls = dict(info.get("project_urls") or {})
     if info.get("home_page"):
         urls.setdefault("home_page", info["home_page"])
-    meta = {"summary": info.get("summary"), "author": info.get("author") or info.get("author_email"), "urls": urls}
+    meta = {"summary": info.get("summary"), "author": info.get("author") or info.get("author_email"), "urls": urls,
+            "name": name, "description": info.get("description")}
+    return meta, status, False
+
+
+def read_pypi(name: str) -> tuple[dict | None, str, bool]:
+    """(meta, figure line, transient). meta is None when the registry did not answer 200."""
+    meta, status, transient = _pypi_meta(name)
+    if meta is None:
+        return None, _no_figure(status, transient), transient
     if not _FIGURES:
         return meta, _NOT_ASKED, False
     status, stats, transient = _fetch_json(f"https://pypistats.org/api/packages/{name}/recent")
@@ -869,13 +908,20 @@ def assess(slug: str, product: dict, score: dict,
             if (candidate.kind, candidate.name) not in seen:
                 seen.add((candidate.kind, candidate.name))
                 candidates.append(candidate)
+    candidates.extend(c for c in named_candidates(product) if (c.kind, c.name) not in seen)
 
     denial = denies_a_package(adoption)
     findings: list[Finding] = []
     for candidate in candidates:
         finding = Finding(slug=slug, candidate=candidate)
+        by_name = candidate.origin == NAME_LOOKUP
+        if by_name:
+            meta, _status, transient = _pypi_meta(candidate.name)
+            if not transient and (meta is None or not names_declared_repo(meta, product)):
+                continue  # a guess that names nothing, or a stranger's package, is not a finding
         prior = prior_judgment(adoption, candidate, denial)
-        if prior is not None:
+        # The looked-up name is usually the product's own, so a sentence must be about a package, not only name it.
+        if prior is not None and not (by_name and not _ABOUT_A_PACKAGE.search(prior)):
             finding.prior_judgment = prior
             findings.append(finding)
             continue

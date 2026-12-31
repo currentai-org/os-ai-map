@@ -107,23 +107,23 @@ openness:
     establishes:
     - license
 adoption:
-  level: 3
-  reach: 100K-1M
+  level: 4
+  reach: 1M-10M
   signal_type: usage_volume
   confidence: medium
-  note: Adoption is measured as Hugging Face downloads summed across the five declared artifacts spanning
-    Llama 3.1 and Llama 4. The older Llama-3.1-8B checkpoint still accounts for most of that reach, even
-    though the capability reading is taken on Llama 4 Maverick -- reach and capability sit on different
-    releases of the same family.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: huggingface_model.downloads_30d
-    measured_level: 3
-    measurement_as_of: '2026-12-27'
-    raw_value: 405929
+  note: Adoption counts Hugging Face downloads of the pretrained Llama models from Llama 2 to Llama 4. The small models
+    of Llama 3.1 and 3.2 draw about three quarters of them and Llama 4 almost none, although the capability reading
+    is taken on Llama 4 Maverick. Chat, instruct and guard models are separate entries or not counted here, and the
+    quantized FP8 copy is left out.
+  banded_quantity: 1,392,815 Hugging Face downloads in the 30 days to 2026-12-27, summed over the declared models that
+    draw at least 1,900
   sources:
+  - url: https://raw.githubusercontent.com/meta-llama/llama-models/main/README.md
+    shows: The README's model table lists Llama 2 in 7B, 13B and 70B, Llama 3.2 in 1B and 3B, and Llama 3.2-Vision in
+      11B and 90B among Meta's Llama releases.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 359f890bf9e436eb4f88c4e27c1a961e93033d3faf468171213f4b83e97d0280
   - url: https://huggingface.co/api/models/meta-llama/Llama-3.1-405B
     shows: 89,695 downloads in the trailing 30 days for meta-llama/Llama-3.1-405B
     accessed: '2026-10-07'

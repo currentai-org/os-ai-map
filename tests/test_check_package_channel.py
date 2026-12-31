@@ -21,6 +21,7 @@ from build.check_package_channel import (
     read_crates,
 )
 
+_NAMED_CANDIDATES = cpc.named_candidates
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "package_channel"
 
 
@@ -60,7 +61,15 @@ def registry(monkeypatch):
     monkeypatch.setattr(cpc, "fetch_text", fake_fetch_text)
     monkeypatch.setattr(cpc, "fetch", no_network)
     monkeypatch.setattr(cpc, "_PACE", 0.0)
+    monkeypatch.setattr(cpc, "named_candidates", lambda product: [])
     return answers
+
+
+@pytest.fixture
+def registry_by_name(registry, monkeypatch):
+    """`registry` with the PyPI name lookup on, which the other tests leave out to keep their maps short."""
+    monkeypatch.setattr(cpc, "named_candidates", _NAMED_CANDIDATES)
+    return registry
 
 
 def _product(slug: str, repo: str, description: str = "", **artifacts) -> dict:
@@ -647,3 +656,68 @@ def test_a_denial_that_names_the_package_does_not_hide_it(registry):
     [finding] = _uzu("uzu ships as a binary, not through a package registry. The uzu crate on PyPI counts "
                      "a different population.")
     assert finding.prior_judgment.startswith("The uzu crate"), "a judgment after the denial still counts"
+
+
+# ----------------------------------------------------------------------------------------------
+# The PyPI name lookup: packages no install line names.
+
+
+def _pypi_answer(name: str, info: dict, last_month: int = 5000) -> dict:
+    return {f"https://pypi.org/pypi/{name}/json": (200, json.dumps({"info": info}), False),
+            f"https://pypistats.org/api/packages/{name}/recent": (200, json.dumps({"data": {"last_month": last_month}}), False)}
+
+
+def test_a_package_no_install_line_names_contradicts_a_note_that_denies_one(registry_by_name):
+    """pyrit: the README has no install line and the package's URLs are empty, but its description links the repo."""
+    registry_by_name.update(_pypi_answer("pyrit", {
+        "summary": "A library used to assess the robustness of LLMs", "project_urls": None,
+        "description": "See https://github.com/microsoft/PyRIT for documentation."}))
+    note = "GitHub stars are the only adoption signal: no download, install or customer figure exists for the framework."
+    finding = _by_name(assess("pyrit", _product("pyrit", "microsoft/PyRIT"), _score(note), "No install line."), "pypi", "pyrit")
+    assert finding.ownership == "weak"
+    assert finding.contradicts == note
+
+
+def test_the_repository_name_is_looked_up_as_well_as_the_slug(registry_by_name):
+    registry_by_name.update(_pypi_answer("whylogs", {"summary": "Profile your data", "project_urls": {
+        "Source": "https://github.com/whylabs/whylogs"}}))
+    registry_by_name["https://pypi.org/pypi/whylabs/json"] = (404, None, False)
+    findings = assess("whylabs", _product("whylabs", "whylabs/whylogs"), _score(), "")
+    assert [f.candidate.name for f in findings] == ["whylogs"]
+    assert findings[0].ownership == "strong"
+
+
+def test_a_stranger_with_the_product_name_is_dropped_before_its_downloads_are_read(registry_by_name):
+    registry_by_name["https://pypi.org/pypi/atlas/json"] = (200, json.dumps({"info": {
+        "summary": "Something else", "author": "Nobody", "project_urls": {"Home": "https://example.org"}}}), False)
+    assert assess("atlas", _product("atlas", "acme/atlas"), _score("No package exists."), "") == []
+
+
+def test_a_strangers_repository_of_the_same_name_is_not_the_project(registry_by_name):
+    """goose: PyPI's package lives at github.com/steder/goose, which names the project and isn't it."""
+    registry_by_name["https://pypi.org/pypi/goose/json"] = (200, json.dumps({"info": {
+        "summary": "Basic SQL migration tool", "project_urls": {"Homepage": "https://github.com/steder/goose"}}}), False)
+    assert assess("goose", _product("goose", "aaif-goose/goose"), _score("No package exists."), "") == []
+
+
+def test_a_sentence_about_the_product_is_no_judgment_about_its_package(registry_by_name):
+    """max: "a star is not a download, and the repository is shared by MAX and Mojo" says nothing of the package."""
+    registry_by_name.update(_pypi_answer("max", {"summary": "The MAX framework", "project_urls": {
+        "Source": "https://github.com/modular/modular"}}))
+    registry_by_name["https://pypi.org/pypi/modular/json"] = (404, None, False)
+    note = "MAX serving publishes no download figure. A star is not a download, and the repository is shared by MAX and Mojo."
+    finding = _by_name(assess("max", _product("max", "modular/modular"), _score(note), ""), "pypi", "max")
+    assert finding.prior_judgment is None
+    assert finding.contradicts == "MAX serving publishes no download figure."
+
+
+def test_a_rate_limited_name_lookup_is_a_retry_and_not_a_miss(registry_by_name):
+    registry_by_name["https://pypi.org/pypi/atlas/json"] = (429, None, True)
+    findings = assess("atlas", _product("atlas", "acme/atlas"), _score("No package exists."), "")
+    assert findings[0].recommendation.startswith("RETRY")
+    assert findings[0].contradicts is None
+
+
+def test_a_description_link_alone_does_not_make_a_differently_named_package_the_projects():
+    meta = {"name": "langchain", "urls": {}, "author": None, "description": "Works with https://github.com/acme/atlas"}
+    assert grade_ownership(meta, _product("atlas", "acme/atlas"))[0] == "none"
