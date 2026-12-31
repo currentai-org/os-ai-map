@@ -164,23 +164,24 @@ adoption:
 capability:
   score: 4
   basis: benchmark
-  basis_detail: Artificial Analysis Intelligence Index; Artificial Analysis, Epoch AI and LMArena evaluations;
-    model-card evaluation table
+  basis_detail: Artificial Analysis, Epoch AI and LMArena evaluations; model-card evaluation table
   value: 'Artificial Analysis evaluations outside the Intelligence Index, which on v5.1.1 lists no index
     score for Gemma 4 31B: Gemma 4 31B (Reasoning) GPQA Diamond 85.7%, HLE 23.6%, IFBench 75.6% against
     Olmo 3.1 32B Think 59.1%, 6.3%, 66.0%; Gemma 4 31B (Non-reasoning) 76.3%, 11.8%, 53.5% against Phi-4
-    57.5%, 3.8%, 23.5%. Epoch AI runs: Gemma 4 31B self-hosted GPQA Diamond 86.6%, OTIS Mock AIME 84.4%,
-    and at minimal reasoning 75.8%, 73.3%, against Phi-4 56.1%, 13.8% and Mistral Large 4 (high) 88.1%,
-    98.3%. LMArena text, style control, 2026-11-11: Gemma 4 31B 1452, Inkling 1442, Mistral Large 4 1420,
-    Olmo 3.1 32B Think 1286, Phi-4 1256; non-English prompts 1438 against Mistral Large 4 1405. gemma-4-31B-it
-    model card: MMLU Pro 85.2%, GPQA Diamond 84.3%, AIME 2026 (no tools) 89.2%, LiveCodeBench v6 80.0%,
-    MMMU Pro 76.9%; multimodal on text and image across all sizes, audio native only on E2B/E4B/12B'
+    57.5%, 3.8%, 23.5%. Epoch AI runs: Gemma 4 31B self-hosted (no reasoning effort named) GPQA Diamond
+    86.6%, OTIS Mock AIME 84.4%, and at minimal reasoning 75.8%, 73.3%, against Phi-4 56.1%, 13.8% and Mistral
+    Large 4 (high) 88.1%, 98.3%. LMArena text, style control, 2026-11-11: Gemma 4 31B 1452, Inkling 1442,
+    Mistral Large 4 1420, Olmo 3.1 32B Think 1286, Phi-4 1256; non-English prompts 1438 against Mistral
+    Large 4 1405. gemma-4-31B-it model card: MMLU Pro 85.2%, GPQA Diamond 84.3%, AIME 2026 (no tools) 89.2%,
+    LiveCodeBench v6 80.0%, MMMU Pro 76.9%; multimodal on text and image across all sizes, audio native
+    only on E2B/E4B/12B'
   confidence: medium
-  note: Gemma 4 31B, the family's strongest model, scores 4 on version 5.0.1 of Artificial Analysis's Intelligence
-    Index, far behind Mistral Large 4 at 26, largely because it scores near zero on the index's agentic
-    tasks. In Artificial Analysis's and Epoch AI's own runs of science, math and instruction-following tests
-    it is well ahead of Phi-4 and OLMo 3.1 32B Think, and LMArena's human-preference ratings put it above
-    Mistral Large 4, including on non-English prompts.
+  note: Artificial Analysis lists no Intelligence Index score for Gemma 4 31B, the family's strongest model,
+    which scores zero on the coding and terminal tasks in that index. In Artificial Analysis's and Epoch
+    AI's own runs of science, math and instruction-following tests it is well ahead of Phi-4 and OLMo 3.1
+    32B Think. Epoch AI's runs put it level with Mistral Large 4 on graduate-level science questions and
+    behind it on competition math, and LMArena's human-preference ratings put it above Mistral Large 4,
+    including on non-English prompts.
   last_verified: '2026-11-13'
   sources:
   - url: https://huggingface.co/google/gemma-4-31B-it
@@ -209,30 +210,29 @@ capability:
     http_status: 200
     content_sha256: 045d1b1ec915fa862fbf7ed8604996cd42fe7c1bdb95b32d246491b9f22b551c
   - url: https://artificialanalysis.ai/models/gemma-4-31b
-    shows: 'Artificial Analysis page on Intelligence Index v5.0.1: "Gemma 4 31B (Reasoning) scores 4 on
-      the Artificial Analysis Intelligence Index, placing it at the lower end among comparable models (median:
-      8)", ranked "# 9 / 10" among open weights models of similar size (Small: 4B-40B parameters).'
-    accessed: '2026-11-13'
+    shows: 'Model page for Gemma 4 31B under "Artificial Analysis Intelligence Index v5.1.1": the model
+      summary gives no index score, reading "Unknown out of 4 units for Intelligence".'
+    accessed: '2026-12-31'
     http_status: 200
-    content_sha256: 577b4cbfd7c22b84744c51d4ab82414b201b4ce92c80d479ea6020f480191ec9
+    content_sha256: d80f9e0c13ba82a856fb6871d7b55fe4b4040fdaa993064ebda68b2047d4ec6d
   - url: https://artificialanalysis.ai/leaderboards/models
-    shows: 'Leaderboard model data on Intelligence Index v5.0.1, index score then the nine index evaluations
-      (AA-Briefcase, AutomationBench-AA, Terminal-Bench 4.0, FrontierCode-AA 2.0, AA-Omniscience, GDP.pdf,
-      HLE-Diamond, CritPt v2 (Hard Subset), Terminal-Bench-Science): Gemma 4 31B (Reasoning) 4.38 (368.6,
-      4.9%, 0.0%, 0.0%, -48.5, 6.0%, 7.2%, 4.0%, 0.0%); Granite 4.2 8B 5.10; Inkling (Xhigh) 12.48; Mistral
-      Large 4 (High) 26.12 (1347.7, 57.8%, 24.7%, 15.0%, 5.1, 17.6%, 17.3%, 27.0%, 4.3%). The same records
-      carry evaluations outside the index: gpqa-diamond, humanitys-last-exam and ifbench read 0.857, 0.236
-      and 0.756 for Gemma 4 31B (Reasoning) against 0.591, 0.063 and 0.660 for Olmo 3.1 32B Think, and 0.763,
-      0.118 and 0.535 for Gemma 4 31B (Non-reasoning) against 0.575, 0.038 and 0.235 for Phi-4; the Mistral
-      Large 4 (High) record carries none of the three.'
-    accessed: '2026-11-13'
+    shows: 'Leaderboard model records under "Artificial Analysis Intelligence Index v5.1.1". "Gemma 4 31B
+      (Reasoning)": intelligenceIndex null; gpqa-diamond, humanitys-last-exam and ifbench "0.856565656565657",
+      "0.236329935125116", "0.75578231292517"; terminalbench-4-1, frontiercode-2-0 and terminal-bench-science
+      0. "Gemma 4 31B (Non-reasoning)": index null; "0.762626262626263", "0.118164967562558", "0.53469387755102".
+      "Olmo 3.1 32B Think": index null; "0.590909090909091", "0.0625579240037071", "0.659863945578231".
+      "Phi-4": index null; "0.574747474747475", "0.0376", "0.235374149659864". "Mistral Large 4 (High)":
+      intelligenceIndex "24.4039183130241", and none of the three.'
+    accessed: '2026-12-31'
     http_status: 200
-    content_sha256: 650b4e6709a6639f123c130f723d0586978031db980e630659a4d0b2d4098aa1
+    content_sha256: 8840e68cbeebb96655b304aaec0d7f69d58e475bee552e1e4832647df6653416
   - url: https://epoch.ai/data/benchmark_data.zip
-    shows: 'Epoch AI benchmarking hub archive. Epoch''s own runs, member gpqa_diamond.csv (Best score across
-      scorers, stderr): gemma-4-31b-it_minimal 0.758 (0.031), phi-4 0.561, mistral-large-4-0_high 0.881;
-      member otis_mock_aime_2024_2025.csv: gemma-4-31b-it_minimal 0.733, phi-4 0.138, mistral-large-4-0_high
-      0.983. No Gemma 4 run at a higher reasoning effort is listed.'
-    accessed: '2026-11-13'
+    shows: 'Epoch AI benchmarking hub archive, Epoch''s own runs (Model version, mean score, best score).
+      Member "gpqa_diamond.csv": "gemma-4-31B-it-self-hosted,0.865530303030303" (stderr 0.019; the label
+      names no reasoning effort), "gemma-4-31b-it_minimal,0.7575757575757576", "phi-4,0.5606060606060606",
+      "mistral-large-4-0_high,0.8806818181818182" (stderr 0.019). Member "otis_mock_aime_2024_2025.csv":
+      "gemma-4-31B-it-self-hosted,0.8444444444444444" (stderr 0.049), "gemma-4-31b-it_minimal,0.7333333333333333",
+      "phi-4,0.1375", "mistral-large-4-0_high,0.9833333333333333" (stderr 0.006).'
+    accessed: '2026-12-31'
     http_status: 200
-    content_sha256: eb0b50dc148955936560d39f5844c0262b44c4a41362f1ffc64ff7bea0654657
+    content_sha256: e5dfc6d7b0e57d5a3acc4d1498c8ef009fac4690d5ccda47578e3dcae34ab6d0

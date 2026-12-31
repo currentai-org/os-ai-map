@@ -98,16 +98,18 @@ adoption:
 capability:
   score: 4
   basis: feature_matrix
-  value: pretrained face detection (RetinaFace, SCRFD), alignment, recognition embeddings (ArcFace), attributes
-    and optional RGB liveness in ready model packs that analyze any face image with no training; PersonAnalysis
-    (library 2.1) detects bodies and faces and matches them to people registered from reference photos,
-    also with no training; plus training code for detection and recognition
+  value: pretrained face detection (RetinaFace, SCRFD), alignment, recognition embeddings (ArcFace) and
+    attributes in ready model packs that analyze any face image with no training, with optional RGB liveness
+    from a separate addon model; PersonAnalysis (library 2.1) detects bodies and faces and matches them
+    to people registered from reference photos, also with no training; plus training code for detection
+    and recognition
   relative_to: ultralytics
   relation: at
   confidence: medium
   note: InsightFace detects and aligns faces in any photo and recognizes people the user enrolls by comparing
-    embeddings, so a new set of identities needs no training run. It covers one object class, faces, where
-    Ultralytics spans many tasks.
+    embeddings, so a new set of identities needs no training run. Its PersonAnalysis tool also detects whole
+    bodies and matches them to people registered from reference photos. It works only on faces and people,
+    where Ultralytics spans many tasks.
   comparison:
     last_attested: '2026-09-27'
     sources:
@@ -120,9 +122,12 @@ capability:
   last_verified: '2026-09-27'
   sources:
   - url: https://raw.githubusercontent.com/deepinsight/insightface/HEAD/python-package/README.md
-    shows: 'Python package README: "InsightFace provides face detection, recognition, alignment, and attributes
-      through Python and ONNX Runtime."; example "app = FaceAnalysis()" with the buffalo_l pack downloaded
-      on first use.'
-    accessed: '2026-09-27'
+    shows: 'Python package README, "InsightFace Python Library 2.2": "InsightFace provides face detection,
+      recognition, alignment, and attributes through Python and ONNX Runtime." "Optional features include
+      RGB liveness, PrivateFrame for video face blur/mosaic, PersonAnalysis for person detection and face/body
+      reference matching"; "PersonAnalysis detects bodies and faces and matches them to IDs you registered."
+      The liveness model is a separate addon: "The addon downloads automatically if missing and is verified
+      before loading." Example "app = FaceAnalysis()" downloads the buffalo_l pack on first use.'
+    accessed: '2026-12-31'
     http_status: 200
-    content_sha256: 16dd8e38ad332bb600ce82328513f0acd46191bf2a1932e294b91fba62993539
+    content_sha256: ee2e990172dc99e9f409352de6798abda40c623c30e27e057b5315f301a5e44e
