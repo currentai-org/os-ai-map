@@ -194,11 +194,14 @@ BASELINE_SNAPSHOT_ID = "9bd4d93a6fc67a2b9d89d91adeb4bb3f4fd9b612cc26e6647c67210c
 # The row sets were dumped against main and diffed: 329 rows on both sides, and the only differences are
 # falcon, granite-guardian, hermes, olmoe-instruct, pythia, qwen3guard and rwkv, which go from a level to an
 # abstention because the frozen snapshot observed only some of the checkpoints they now declare.
+# Moved 2026-12-31 again when five dataset families did the same: compar-ia-datasets, dolci, dolma-3,
+# nemotron-cc and the-stack-v2. The row sets were diffed: 329 rows on both sides, and only those five changed,
+# from a level to an abstention, for the same reason.
 # Moved 2026-12-31, 329 -> 327, when the third re-check test's corrections landed. The row sets were dumped
 # against main and diffed: llamafirewall and pyrit lose their star rows, because each now declares its own PyPI
 # package and the frozen snapshot has no PyPI observation for it, and llama and smoltalk go from a level to an
 # abstention, because the snapshot observed only some of the checkpoints or datasets they now declare.
-MEASUREMENTS_DIGEST = "a23237ca0be902abd7096471326a50f3a8c8916d1725eb68d392b623867d37fd"
+MEASUREMENTS_DIGEST = "504422c3fadb06022684886f7767648136669e350689b37848cb067c4a9488a2"
 # Moved 2026-09-01 by the areal and xtuner relabels (#435): a recorded instrument change
 # is a declaration change, which is one of the four things this digest tracks. Both
 # levels stay where they were.
@@ -841,13 +844,14 @@ def test_the_baseline_abstains_only_on_partial_coverage(measurement_rows):
     # never observed. llama-guard since 2026-12-22 the same way: it declares all six Llama Guard checkpoints
     # (R-2026-10-17-b), and the snapshot observed only Llama-Guard-3-8B. falcon, granite-guardian, hermes,
     # olmoe-instruct, pythia, qwen3guard and rwkv since 2026-12-31 the same way: each declares its other
-    # first-party checkpoints (R-2026-10-17-b), which the snapshot never observed. llama and smoltalk since
-    # 2026-12-31 the same way, with their other first-party checkpoints and datasets.
+    # first-party checkpoints (R-2026-10-17-b), which the snapshot never observed. compar-ia-datasets, dolci,
+    # dolma-3, nemotron-cc and the-stack-v2 since 2026-12-31 the same way, with their other first-party datasets.
+    # llama and smoltalk since 2026-12-31 the same way, with their other first-party checkpoints and datasets.
     assert abstained == {
-        "alia-40b", "composable-kernel", "deepseek-instruct", "falcon", "glm", "granite-guardian", "hermes",
-        "inkling", "librechat", "llama", "llama-guard", "luciole", "maple-ai", "mimo-pro", "minimax", "olmo-instruct",
-        "olmoe-instruct", "pythia", "qwen", "qwen-coder", "qwen-instruct", "qwen3guard", "rwkv",
-        "smoltalk", "zephyr",
+        "alia-40b", "compar-ia-datasets", "composable-kernel", "deepseek-instruct", "dolci", "dolma-3", "falcon",
+        "glm", "granite-guardian", "hermes", "inkling", "librechat", "llama", "llama-guard", "luciole", "maple-ai", "mimo-pro",
+        "minimax", "nemotron-cc", "olmo-instruct", "olmoe-instruct", "pythia", "qwen", "qwen-coder", "qwen-instruct",
+        "qwen3guard", "rwkv", "smoltalk", "the-stack-v2", "zephyr",
     }
     for row in measurement_rows:
         if row["measured_level"] is None:
