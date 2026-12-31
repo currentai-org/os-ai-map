@@ -104,20 +104,22 @@ openness:
     establishes:
     - data
 adoption:
-  level: 1
-  reach: <10K
+  level: 4
+  reach: 1M-10M
   signal_type: usage_volume
-  confidence: high
-  note: Adoption is measured as Hugging Face downloads for the single declared artifact, EleutherAI/pythia-12b.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: huggingface_model.downloads_30d
-    measured_level: 1
-    measurement_as_of: '2026-12-27'
-    raw_value: 7647
+  confidence: medium
+  note: Adoption counts Hugging Face downloads of the eighteen models in EleutherAI's own table, from 14M to 12B parameters.
+    Most of the volume goes to the models under 500M parameters, which fits a suite used for research. The extra random-seed
+    runs, dropout and intervention experiments and superseded v0 copies are left out.
+  banded_quantity: 1,622,843 Hugging Face downloads in the 30 days to 2026-12-27, summed over the declared models,
+    without a few that drew under 1,900
   sources:
+  - url: https://raw.githubusercontent.com/EleutherAI/pythia/main/README.md
+    shows: The README's model table links the eight sizes from 70M to 12B, each in a standard and a deduplicated
+      version, and the 14M and 31M models added in November 2023.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 04a0ab8f9ee82a4a0f03f98ac8c08645759a406d2662c1d535b31272c897206d
   - url: https://huggingface.co/api/models/EleutherAI/pythia-12b
     shows: 7,136 downloads in the trailing 30 days for EleutherAI/pythia-12b
     accessed: '2026-11-12'

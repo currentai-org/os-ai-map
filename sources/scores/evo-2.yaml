@@ -26,21 +26,22 @@ openness:
     content_sha256: 38b1bb7f55bcfe1a1d5710ede6a33a58d62ce7036b04266bc0c96bdda1ef16ef
     establishes: [weights, license]
 adoption:
-  level: 1
-  reach: <10K
+  level: 2
+  reach: 10K-100K
   signal_type: usage_volume
-  confidence: high
-  note: Downloads of the declared 7B checkpoint on Hugging Face are the adoption signal here, one size among
-    Evo 2's several published checkpoints.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: huggingface_model.downloads_30d
-    measured_level: 1
-    measurement_as_of: '2026-12-27'
-    raw_value: 1765
+  confidence: medium
+  note: Adoption counts Hugging Face downloads of the seven Evo 2 checkpoints in Arc Institute's own table. Nearly
+    all go to the 40B model, whose downloads rose sharply late in 2026. A fine-tune for one virus family and the copies
+    in the training framework's format are left out.
+  banded_quantity: 58,440 Hugging Face downloads in the 30 days to 2026-12-27, summed over the declared models, without
+    a few that drew under 1,900
   sources:
+  - url: https://raw.githubusercontent.com/ArcInstitute/evo2/main/README.md
+    shows: The README's checkpoint table lists evo2_40b, evo2_20b, evo2_7b, evo2_40b_base, evo2_7b_base, evo2_1b_base
+      and evo2_7b_262k, and a 7B model fine-tuned on Microviridae genomes.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 58787c8ef5cb4fba4c04322a4ceb9f174e2233ec22d4193622fb6bc67d651d89
   - url: https://huggingface.co/api/models/arcinstitute/evo2_7b
     shows: 'downloads: 1350; gated: false; private: false.'
     accessed: '2026-09-10'

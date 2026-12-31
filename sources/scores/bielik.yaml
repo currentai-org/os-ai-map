@@ -76,20 +76,15 @@ openness:
     - post-training-data
     - code
 adoption:
-  level: 1
-  reach: <10K
+  level: 2
+  reach: 10K-100K
   signal_type: usage_volume
-  confidence: high
-  note: Adoption is measured by Hugging Face downloads of the full-precision instruct model. SpeakLeash
-    also publishes quantized AWQ and GGUF copies, which are not declared and so are not counted here.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: huggingface_model.downloads_30d
-    measured_level: 1
-    measurement_as_of: '2026-12-27'
-    raw_value: 1429
+  confidence: medium
+  note: Adoption counts Hugging Face downloads of the full-precision Bielik models of every generation. The older
+    version 2.3 draws the largest share. The quantized copies, which draw more downloads than the models themselves,
+    are left out, along with the Bielik Guard classifiers and the Bielik One reasoning models.
+  banded_quantity: 16,752 Hugging Face downloads in the 30 days to 2026-12-27, summed over the declared models, without
+    a few that drew under 1,900
   sources:
   - url: https://huggingface.co/api/models/speakleash/Bielik-11B-v3.0-Instruct
     shows: '"downloads":5515 over the trailing 30 days for speakleash/Bielik-11B-v3.0-Instruct.'

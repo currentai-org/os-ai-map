@@ -41,22 +41,21 @@ openness:
     - weights
     - license
 adoption:
-  level: 1
-  reach: <10K
+  level: 2
+  reach: 10K-100K
   signal_type: usage_volume
-  confidence: medium
-  note: Adoption here is read from Hugging Face downloads for the declared checkpoint, granite-guardian-3.2-5b,
-    distilled from an 8B version that is not separately counted. That leaves the reading based on one size
-    in the family rather than its full reach.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: huggingface_model.downloads_30d
-    measured_level: 1
-    measurement_as_of: '2026-12-27'
-    raw_value: 6287
+  confidence: high
+  note: Adoption counts Hugging Face downloads of every Granite Guardian model from version 3.0 to 4.1, with no single
+    version drawing most of them. Quantized copies and the adapters that load on top of another model are left out.
+  banded_quantity: 33,263 Hugging Face downloads in the 30 days to 2026-12-27, summed over the declared models, without
+    a few that drew under 1,900
   sources:
+  - url: https://raw.githubusercontent.com/ibm-granite/granite-guardian/main/README.md
+    shows: The README's model table links Granite Guardian 4.1 8B, 3.3 8B, 3.2 5B and 3B-A800M, 3.1 8B and 2B, the
+      HAP 125M and 38M detectors, and two LoRA adapters.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 0098cf1218f9e7067a9f6c94b9aed2abd95b206b69fe1363584aae4947363004
   - url: https://huggingface.co/api/models/ibm-granite/granite-guardian-3.2-5b
     shows: 1,837 downloads in the trailing 30 days for ibm-granite/granite-guardian-3.2-5b
     accessed: '2026-08-13'
