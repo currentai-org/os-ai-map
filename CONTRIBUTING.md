@@ -15,7 +15,7 @@ uv run python -m build.validate   # must print "0 error(s)"
 Run `uv run python -m build.convert_layout generate` first if you edited anything in `data/`: the
 checks read copies that it writes to `sources/`. Leave those copies out of your commit.
 
-No API keys are needed to edit sources or run validation.
+No API keys are needed to edit records or run validation.
 
 ## The data model in one minute
 

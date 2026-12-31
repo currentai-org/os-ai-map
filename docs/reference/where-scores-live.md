@@ -3,8 +3,8 @@
 Every dataset in the `currentai` org, with every column name matched against
 `adopt|capab|combined_score|maturity|overall|score`.
 
-The short answer, and the distinction that gets missed: **`sources/` is the source of truth for
-all three axes, and `currentai.registry.product_scores` is a complete current mirror of it** —
+The short answer, and the distinction that gets missed: **`sources/scores/` is the source of
+truth for all three axes, and `currentai.registry.product_scores` is a complete current mirror of it** —
 every product, every axis, one row. What only openness has is a *recomputation*: the warehouse
 walks the ladder itself and `check_parity` fails if the two disagree. Adoption and capability are
 mirrored, not recomputed, so nothing in the warehouse can contradict them. Everything else that
@@ -33,7 +33,8 @@ them.
 
 One row per product per category, all three axes with their own confidence and
 `last_verified`, plus the derived `overall_score`, `maturity`, `is_mature` and `score_tier`.
-Published by `build/serialize_scores.py` on every push to `main` touching `sources/**`.
+Published by `build/serialize_scores.py` on every push to `main` touching `data/**`, `sources/**`,
+`methods/**` or the code that builds it.
 
 Two properties to know before querying it:
 

@@ -172,7 +172,8 @@ instrument can and cannot show.
 
 Corrections are welcome as
 [issues](https://github.com/currentai-org/os-ai-map/issues/new?template=report-an-error.yml) or
-pull requests against `sources/` in the source repository.
+pull requests against `data/` (products, organizations and categories) or `sources/scores/` (scores)
+in the source repository.
 
 ## License
 
