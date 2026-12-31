@@ -1,0 +1,217 @@
+product: atomic-agent
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI; the agent, CLI and terminal UI on main and the Electron desktop app on its release branch carry the same
+        MIT LICENSE
+    source:
+      value: public
+      detail: agent loop, tools, memory, CLI, terminal UI and sidecar build from main, and the desktop app from the commits
+        its desktop-v releases are cut from; the default local engine, Atomic Chat Core, is published in its own repository
+        with an MIT manifest, over an MIT fork of llama.cpp
+    core-gated:
+      value: ungated
+      detail: the terms of service say the software needs no account and Atomic Bot charges nothing for it, and neither
+        tree has an ee/, enterprise/, commercial/ or proprietary/ path or a license key
+  confidence: high
+  note: Atomic Agent is MIT-licensed, and its terminal app and desktop app both build from the public repository. The local
+    inference engine it installs by default is Atomic Bot's own and is also published, under an MIT license field, on top
+    of an MIT fork of llama.cpp. The terms of service state that the software is free and needs no account, and nothing
+    in the source is held back.
+  raw: license:MIT(OSI; the agent, CLI and terminal UI on main and the Electron desktop app on its release branch carry the
+    same MIT LICENSE);source:public(agent loop, tools, memory, CLI, terminal UI and sidecar build from main, and the desktop
+    app from the commits its desktop-v releases are cut from; the default local engine, Atomic Chat Core, is published in
+    its own repository with an MIT manifest, over an MIT fork of llama.cpp);core-gated:ungated(the terms of service say the
+    software needs no account and Atomic Bot charges nothing for it, and neither tree has an ee/, enterprise/, commercial/
+    or proprietary/ path or a license key)
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/AtomicBot-ai/atomic-agent/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: "MIT License", "Copyright (c) 2026 Atomic Bot", followed by the standard MIT permission
+      and warranty text with no added terms.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 808afbc7fc6d86fe37fff18275f4826d0bb184febf00a57b795ac77ddd4b317b
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/AtomicBot-ai/atomic-agent/HEAD/package.json
+    shows: 'Root manifest: "name": "atomic-agent", "version": "0.12.0", "license": "MIT", with bin entries "atomic-agent",
+      "atag" and "atomic-agent-sidecar".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4a8cf27a79672e291eeec3d3988b491cf321c3f744e147d72ef7dd30c87479c0
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/AtomicBot-ai/atomic-agent
+    shows: 'Repo record for AtomicBot-ai/atomic-agent: "fork": false, "archived": false, "language": "TypeScript", "spdx_id":
+      "MIT", "created_at": "2026-04-21T21:34:51Z", "pushed_at": "2026-12-18T12:29:16Z".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: c838797e1e845cf44b5a1646dc26624a9bd30f9bc925d0101caea0f398800ccb
+    establishes:
+    - source
+  - url: https://api.github.com/repos/AtomicBot-ai/atomic-agent/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 7,770 entries: src/agent (the loop and its tests), src/tools, src/memory,
+      src/cli, src/tui, src/sidecar, src/local-llm and the rest, with one root LICENSE and no ee/, enterprise/, commercial/
+      or proprietary/ path.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 723056add1adfe93f341e0ca3f66f26b0281fa5dc9f1f4dabb654fea78404c09
+    establishes:
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/AtomicBot-ai/atomic-agent/git/trees/79c7c037edc62f0c5d6a97608fa37d70131b20f9?recursive=1
+    shows: 'Recursive tree of the commit desktop-v0.0.14 was released from, "truncated": false, 10,183 entries: the same
+      agent tree plus desktop/ with desktop/LICENSE, desktop/main, desktop/renderer, desktop/preload and desktop/electron-builder.cjs,
+      and no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: ef4e14d571c9b861c7adc046baa6ca0dd783dd7126198f86ca4d60ceaf4740d4
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/AtomicBot-ai/atomic-agent/79c7c037edc62f0c5d6a97608fa37d70131b20f9/desktop/LICENSE
+    shows: 'desktop/LICENSE body, read in full: "MIT License", "Copyright (c) 2026 Atomic Bot", byte-identical to the root
+      LICENSE.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 808afbc7fc6d86fe37fff18275f4826d0bb184febf00a57b795ac77ddd4b317b
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/AtomicBot-ai/atomic-agent/HEAD/src/local-llm/core/core-state.ts
+    shows: 'export const CORE_REPO = "AtomicBot-ai/atomic-chat-core";'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4e9cfc73ea4316ceddf70105d5be83b95fb52449167eb06b6b3b722fc73e72ef
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-core/HEAD/package.json
+    shows: '"name": "@atomic-chat/core", "repository" git+https://github.com/AtomicBot-ai/atomic-chat-core.git, "description":
+      "Inference core of Atomic Chat: local llama.cpp/MLX/Foundation Models runtime, cloud providers, model router and the
+      OpenAI-compatible server on :1337.", "license": "MIT".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4353a9e3ab97440ee46f7a6ad4ac9f32e492e6e1cc6a4a8f491dc1bb1bb95e43
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/AtomicBot-ai/atomic-llama-cpp-turboquant/HEAD/LICENSE
+    shows: 'LICENSE body of the llama.cpp fork the engine installs builds from: "MIT License", "Copyright (c) 2023-2026 The
+      ggml authors".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/AtomicBot-ai/atomic-agent/HEAD/README.md
+    shows: '"The default engine is Atomic Chat Core, which installs and runs our TurboQuant `llama.cpp` build for your computer."
+      and "The standalone `llama.cpp` server remains a support-only fallback that the app does not show"; under Why Local-First,
+      "**No API costs with local models.**" and "Cloud providers and Fusion are opt-in."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 988f46bbe60ec9ace3030f4a2b42e3ad52aa6cad224a6aef9c941d95f9d1ff9e
+    establishes:
+    - source
+    - core-gated
+  - url: https://atomicagent.io/terms-of-service/
+    shows: '"Atomic Agent is provided by AtomicBot"; "Atomic Agent is free and open source, released under the MIT License.";
+      under 2. No Account, No Fee, "Using Atomic Agent does not require an account, and we charge nothing for the software."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: d400f7b03f1fca61b8db7d83f4f8d6c8f463b28dcc950acf6e738edb4731393e
+    establishes:
+    - license
+    - core-gated
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 3,683 GitHub stargazers on AtomicBot-ai/atomic-agent
+  note: GitHub stars are the signal read for Atomic Agent, which ships through an install script, release archives, a signed
+    apt and dnf repository, the Arch user repository and desktop installers rather than through a package registry that
+    counts downloads. Release downloads are lifetime totals that count each self-update again, and a star shows attention
+    rather than use.
+  sources:
+  - url: https://api.github.com/repos/AtomicBot-ai/atomic-agent
+    shows: 'Repo record for AtomicBot-ai/atomic-agent: "stargazers_count": 3683, "forks_count": 316.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: c838797e1e845cf44b5a1646dc26624a9bd30f9bc925d0101caea0f398800ccb
+  - url: https://api.github.com/repos/AtomicBot-ai/atomic-agent/releases
+    shows: Thirty releases from v0.6.6 to v0.12.0 and desktop-v0.0.1 to desktop-v0.0.14; v0.12.0 attaches tar.gz and zip
+      archives, deb and rpm packages and signed SHA256SUMS, desktop-v0.0.14 attaches DMG, AppImage, deb, rpm and Windows setup
+      files, and no registry package is named.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 0887d8096122cf5791561080f58cfea04f592abbec3fdb508de28773463d7654
+  - url: https://raw.githubusercontent.com/AtomicBot-ai/atomic-agent/HEAD/README.md
+    shows: 'Quick Install: curl -fsSL "https://atomicagent.io/install?from=github" | sh; "The installer downloads the release
+      archive, verifies the checksum, and installs the CLI"; "Arch Linux: `yay -S atomic-agent-bin`, or any other AUR helper."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 988f46bbe60ec9ace3030f4a2b42e3ad52aa6cad224a6aef9c941d95f9d1ff9e
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against hermes-agent
+  value: 'Autonomy: its own loop in which the model returns a batch of tool calls, grammar-constrained on local llama.cpp,
+    with compression between steps, approval gates and runs of up to 1,000 steps or two hours, plus unattended overnight runs
+    under a spend and time cap; tool use: browser through Playwright, files, shell, git, GitHub, documents, desktop clipboard
+    and windows, MCP client and server, Composio, Claude Code, Codex and Cursor plugin packages; multi-agent: Fusion, one
+    orchestrator model delegating to a pool of local or cloud workers, with optional per-worker git worktrees, a judge and
+    automatic replanning; memory: local SQLite store of profile facts, notes with hybrid recall, lessons and procedures;
+    model-agnostic: local llama.cpp by default, OpenAI-compatible, OpenRouter, Gemini and other providers, and Claude Code
+    or Codex subscriptions; channels: terminal UI, desktop app, HTTP and Tauri sidecar, Telegram and Discord. Project-published
+    GAIA run on the 53 entry-level validation tasks: 37 solved against Hermes Agent''s 31 on the same local model. Self-described developer preview.'
+  relative_to: hermes-agent
+  relation: at
+  confidence: medium
+  note: Atomic Agent runs its own agent loop over a browser, files and the shell, keeps a layered memory on disk, schedules
+    work and fans a job out from one planning model to a pool of workers, which is the feature set Hermes Agent offers. Its
+    makers ran both agents on the same local model over 53 entry-level tasks from the GAIA benchmark and report 37 solved
+    against 31. That
+    single run is the project's own, and nobody outside it has repeated it.
+  comparison:
+    last_attested: '2026-12-31'
+    sources:
+    - url: https://raw.githubusercontent.com/NousResearch/hermes-agent/HEAD/README.md
+      shows: 'Hermes Agent README: "A closed learning loop" with "Agent-curated memory with periodic nudges. Autonomous skill
+        creation after complex tasks."; "Built-in cron scheduler with delivery to any platform."; "Spawn isolated subagents
+        for parallel workstreams."'
+      accessed: '2026-12-31'
+      http_status: 200
+      content_sha256: cd99e3f2de890879bf5ffc2bf68dc9b7998373d5e30173c1576d098bee9165da
+    - url: https://api.github.com/repos/NousResearch/hermes-agent
+      shows: 'Repo record for NousResearch/hermes-agent: "archived": false, "pushed_at": "2026-12-31T18:44:02Z", "stargazers_count":
+        278541.'
+      accessed: '2026-12-31'
+      http_status: 200
+      content_sha256: 644e738dd03d5a0bd6f2c094d42bad333b317aa4d2520cfee51a73d1650bdba1
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/AtomicBot-ai/atomic-agent/HEAD/README.md
+    shows: '"A local-first AI agent that runs the control loop and all state on your machine."; "The model chooses actions.
+      Atomic Agent owns the loop, the state, the approvals, the traces, the stop conditions, and the failure boundaries.";
+      Fusion "One model plans and hands the independent bulk of a job (wide reads, drafts, tests) to a pool of workers via
+      `fusion.delegate`"; "Developer preview."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 988f46bbe60ec9ace3030f4a2b42e3ad52aa6cad224a6aef9c941d95f9d1ff9e
+  - url: https://raw.githubusercontent.com/AtomicBot-ai/atomic-agent/HEAD/eval-agents/docs/GAIA-L1-EXPERIMENT.md
+    shows: '"both driving the **same** local `qwen-3.6-35b-a3b` served by `llama-server`"; "**agent runtime** (atomic-agent
+      vs Hermes)"; environment table rows "atomic-agent version" `0.1.36` and "Hardware" "Apple
+      M4 Max (40-core GPU)".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 6a8aece247dab439102476c91500004dac5214a1ffff278dc59c1bc2545e62fd
+  - url: https://api.github.com/repos/AtomicBot-ai/atomic-agent/git/trees/HEAD?recursive=1
+    shows: 'The loop is in the published source: src/agent/ holds 111 entries, among them agent-contract.ts, agent-loop-cost-ceiling.test.ts,
+      agent-loop-overflow-compaction.test.ts and agent-loop-fusion-seams.test.ts, next to src/memory, src/scheduler and src/mcp.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 723056add1adfe93f341e0ca3f66f26b0281fa5dc9f1f4dabb654fea78404c09

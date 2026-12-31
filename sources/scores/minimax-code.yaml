@@ -1,0 +1,258 @@
+product: minimax-code
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI; first-party code, the root LICENSE and the first-party package manifests
+    - name: Apache-2.0
+      detail: OSI; the vendored OS sandbox under third_party/sandbox-runtime
+    source:
+      value: public
+      detail: the terminal UI, headless CLI, ACP server, agent harness and runtime packages and both SDKs build from the published
+        repository, with the Pi turn loop and the sandbox runtime vendored under third_party; the desktop app, its HTTP services
+        and cloud-executor code are excluded
+    core-gated:
+      value: ungated
+      detail: MiniMax states that source publication grants no access to its paid services, and the CLI runs on a user's own
+        OpenAI, Anthropic or Gemini-protocol key without a MiniMax login; the tree has no ee/, enterprise/, commercial/ or proprietary/
+        path. The mcode-tools client for MiniMax's managed media and connector services is pulled at build time as an MIT-declared
+        artifact from the public npm package rather than built from source
+    context:
+      service:
+        value: MiniMax Token Plan model access through a MiniMax account, with managed connectors, search and media tools drawing
+          on account credits, and a separately distributed desktop app
+  confidence: medium
+  note: MiniMax Code is MIT licensed, and its public repository holds the agent harness, terminal interface, headless mode,
+    editor server and SDKs, so it builds and runs from published source with a user's own model keys. MiniMax sells model
+    access and managed tools through its accounts and keeps its desktop app out of the repository, but nothing in the agent
+    itself is held back for a paid tier. The one prebuilt part is the client for those managed tools, taken from MiniMax's
+    public npm package.
+  raw: license:MIT(OSI; first-party code, the root LICENSE and the first-party package manifests)+Apache-2.0(OSI; the vendored
+    OS sandbox under third_party/sandbox-runtime);source:public(the terminal UI, headless CLI, ACP server, agent harness and
+    runtime packages and both SDKs build from the published repository, with the Pi turn loop and the sandbox runtime vendored
+    under third_party; the desktop app, its HTTP services and cloud-executor code are excluded);service:MiniMax Token Plan
+    model access through a MiniMax account, with managed connectors, search and media tools drawing on account credits, and
+    a separately distributed desktop app;core-gated:ungated(MiniMax states that source publication grants no access to its
+    paid services, and the CLI runs on a user's own OpenAI, Anthropic or Gemini-protocol key without a MiniMax login; the tree
+    has no ee/, enterprise/, commercial/ or proprietary/ path. The mcode-tools client for MiniMax's managed media and connector
+    services is pulled at build time as an MIT-declared artifact from the public npm package rather than built from source)
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: the standard "MIT License" text with the line "Copyright (c) 2026 MiniMax Code" and
+      no added terms.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 28bb5c2948742f9f8d27ed84882844d09dff07cb5df64f20729875e8582a18ea
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/LICENSE-STATUS.md
+    shows: '"The default license for first-party code is [MIT](LICENSE), including the root workspace and first-party package
+      manifests."; "`third_party/sandbox-runtime` remains **Apache-2.0**"; "npm packages, installers, paid services, third-party
+      accounts, and internal Git history remain separate from this source distribution."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 8aa32b807dd5bae4e8fb94c5de96ed91bb1e2d84b81c4a66ecd7cbfd9d4edc37
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/third_party/sandbox-runtime/LICENSE
+    shows: 'LICENSE body of the vendored sandbox runtime: the stock "Apache License" "Version 2.0, January 2004" text, 201 lines,
+      with the appendix line "Copyright 2025 Anthropic".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 1210bc93eb85dd786c33192d5bcb7153a93922fa99fbc1512af6a7199cb41080
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/package.json
+    shows: 'Root manifest: "name": "minimax-code", "version": "0.9.4", "description": "Standalone MiniMax Code TUI with managed
+      accounts, BYOK models, cloud tools, plugins and ACP.", "license": "MIT", with build, verify and "check:standalone" scripts.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: cec25b7a06d651a4115ba7783ffec2b05e1bc5d47495cfb0beffd926bc06d050
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/MiniMax-AI/minimax-code
+    shows: 'Repo record for MiniMax-AI/minimax-code: "fork": false, "archived": false, "language": "TypeScript", "spdx_id":
+      "MIT", "created_at": "2026-06-01T12:39:40Z", "pushed_at": "2026-12-30T14:20:56Z".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: ace0db8590b9c7cbab8a7a1716f1dfe0270c2ab5b42e95ee371d97c34f55293f
+    establishes:
+    - source
+  - url: https://api.github.com/repos/MiniMax-AI/minimax-code/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 7,976 entries: packages/ (tui, harness, agent-core, agent-modules,
+      agent-tools, local-runtime-v2, code-sdk, code-sdk-python, code-acp, mcode-tools-host and others), third_party/pi-mono
+      and third_party/sandbox-runtime, and release/public-source.json; no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 8266ef92435e3dee3c46a2f695b4d83344bb81357aa9656d4f57d56d684fd576
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/docs/publication-authorization.md
+    shows: '"The published source does not include the Desktop application''s source, internal Git history, private review
+      material, account data, logs, sessions, credentials, or later unreviewed additions. Source publication does not publish
+      an npm package or installer and does not grant access to paid services or third-party accounts."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 9d6b8d4f2365268d95015cf3bf2204a9709c81731a466a917cc8ed64ea4a3d50
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/docs/open-source-status.md
+    shows: '"The in-process runtime, public workspace dependencies, tools, and sandbox are included. Internal generated IDL,
+      the Desktop HTTP front door, and cloud-executor-only implementations are excluded."; "mcode-tools is extracted from
+      a pinned public npm package with archive and file-hash verification."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4ccf2dbf7409c5f0fd27b38adc33b4eabe8f05a277a2707ac12708a6678b050a
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/THIRD_PARTY_NOTICES.md
+    shows: '"**mcode-tools 0.0.4**: extracted unchanged from the public `@minimax-ai/code@0.3.11` package during the build.
+      Its distribution manifest declares MIT"'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 76cf1e90976f76b8fb04ed31a3ae3c96e75a349d962f3b8ce7c3cc914554704f
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/scripts/lib/mcode-tools-artifact.mjs
+    shows: 'The build pins "url: ''https://registry.npmjs.org/@minimax-ai/code/-/code-0.3.11.tgz''" and extracts only "package/embedded/mcode-tools/"
+      cli.mjs and manifest.json, checking "manifest.packageName !== ''@minimax/mcode-tools''" and a SHA-256 of the CLI.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: d0f3ff0a74195793a2a97d77bd9bf94d90ffa2aaf20ab2e717a83b30b57660fa
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/README.md
+    shows: '"Open-source agentic coding harness and local runtime"; "Token Plan requires an account with available credits.";
+      "BYOK does not require a MiniMax login."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: a85c3a8e00103f0ee46da47aca2126d57905dd9bc45abd141c48cb44b3513693
+    establishes:
+    - source
+    - core-gated
+adoption:
+  level: 3
+  reach: 100K-1M
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 184,155 npm downloads of @minimax-ai/code over 2026-12-01 to 2026-12-30, read 2026-12-31; the minimax-code-sdk
+    PyPI SDK and the @minimax-ai/code-sdk and @minimax-ai/code-acp npm packages are not summed in
+  note: Adoption is the trailing month of npm downloads of @minimax-ai/code, the package that installs the mcode command and
+    the one MiniMax's own install script fetches. Installs through the Chinese npm mirror the script offers, and users of
+    the separate desktop app, are not counted, so the figure is a lower bound on use. The SDK and editor-launcher packages
+    are left out because they drive an mcode installed separately.
+  sources:
+  - url: https://api.npmjs.org/downloads/point/last-month/@minimax-ai/code
+    shows: '"downloads":184155, "start":"2026-12-01", "end":"2026-12-30" for @minimax-ai/code.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: bd9fdc266edca0f64fcb161a0df8c88ed012ad229cb21d477755ec782500fde8
+  - url: https://registry.npmjs.org/@minimax-ai/code
+    shows: 'npm record for @minimax-ai/code: dist-tag latest 0.9.4 (published 2026-12-29), "license": "MIT", "description":
+      "Minimax Code — terminal coding agent", bins mcode and mcode-tools, 88 versions since 2026-08-14; a maintainer with a
+      minimax.io address; no repository field.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: f56cb7308efd2463c335cbc604820b53d5209cf84462ba2d7d43dd02d56cffb6
+  - url: https://filecdn.minimax.chat/public/install.sh
+    shows: 'Official installer: MCODE_PACKAGE_NAME=''@minimax-ai/code'', DEFAULT_NPM_REGISTRY=''https://registry.npmjs.org/''
+      by default, and ''https://registry.npmmirror.com/'' when MCODE_DOWNLOAD_MIRROR is cn.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: c48b77b4a777fdac463590119ec7037677bef82f74903e4619cb9d55c096b1d2
+  - url: https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/README.md
+    shows: 'Install section: "npm install -g @minimax-ai/code@latest --registry=https://registry.npmjs.org/"; the Python SDK
+      is installed with "pip install minimax-code-sdk".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: a85c3a8e00103f0ee46da47aca2126d57905dd9bc45abd141c48cb44b3513693
+  - url: https://pypistats.org/api/packages/minimax-code-sdk/recent
+    shows: '"last_month":287 downloads of minimax-code-sdk.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: f34e2b68ee08a663cdb358ca458d9a1a8d5cecbeaa96c3e77c5807a473cfe8ed
+  - url: https://pypi.org/pypi/minimax-code-sdk/json
+    shows: 'PyPI record for minimax-code-sdk 0.1.1, "Python SDK for driving the local MiniMax Code (mcode) agent.", Repository
+      https://github.com/MiniMax-AI/minimax-code.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 934f06452899e18782eafea43e42228834ceda5652bba62be01a3432a17917a7
+  - url: https://api.npmjs.org/downloads/point/last-month/@minimax-ai/code-acp
+    shows: '"downloads":21234 for @minimax-ai/code-acp, 2026-12-01 to 2026-12-30.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 31cfbe7529936721bc37736d54d66ddfe5d9d78f743caacefe8293edf0b9a0ae
+capability:
+  score: 5
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against openhands, with MiniMax's own same-model comparison of eight coding
+    harnesses as supporting evidence
+  value: 'Autonomy: terminal coding agent on its own harness over a vendored Pi turn loop, with plan mode, diff review, a
+    budgeted goal mode, 24-hour background shell tasks and a headless CI runner; tool use: file, search and shell tools batched
+    through model-written JavaScript in a QuickJS sandbox, headless Chrome automation, OS sandboxing, MCP with OAuth and on-demand
+    tool search, Plugin V1, hooks and skills; multi-agent: explore, worker and verifier subagents and the Bunny coordinator
+    preview with parallel spaces and delegated assignments; memory: token-budgeted compaction, fork and rewind; model-agnostic:
+    MiniMax accounts plus OpenAI, Anthropic and Gemini protocols; surfaces: ACP server, TypeScript and Python SDKs. Vendor-run:
+    57.59% on a 230-task set against 58.18% for Claude Code and 56.96% for OpenCode on one MiniMax M4 checkpoint, and 92.13
+    on Terminal-Bench 2.1.'
+  relative_to: openhands
+  relation: at
+  confidence: medium
+  note: MiniMax Code runs its own coding-agent loop with subagents, a long-running coordinator, OS sandboxing, MCP, plugins,
+    hooks, editor use and SDKs in two languages, the same ground OpenHands covers. In MiniMax's technical report, which runs
+    one MiniMax model through eight harnesses, it scores level with Claude Code, OpenCode and Codex while using fewer tokens
+    than any harness that scored as high. Those results come from MiniMax running its own model, not from an independent board.
+  comparison:
+    last_attested: '2026-12-31'
+    sources:
+    - url: https://index.openhands.dev/issue-resolution
+      shows: 'OpenHands Index Issue Resolution leaderboard, the root''s discriminating claim unchanged: "claude-fable-5 (SDK
+        v1.18.1)", "Average Score: 95.800"; "MiniMax-M3 (SDK v1.18.1)", "Average Score: 76.400".'
+      accessed: '2026-12-31'
+      http_status: 200
+      content_sha256: 3550670d64c73e1130c24114f0a31178e3542f38c7bf9876aa6842f9c3370b93
+    - url: https://raw.githubusercontent.com/OpenHands/OpenHands/main/README.md
+      shows: 'OpenHands README: "Run OpenHands, Claude Code, Codex, Gemini, Pi, OpenCode, or any ACP-compatible agent across
+        local, remote, and cloud backends."'
+      accessed: '2026-12-31'
+      http_status: 200
+      content_sha256: 8c04b4df8eefb8ea2a182568b1d659ee40759fea55ed744677b82abc5e0e2b73
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/README.md
+    shows: '"Default-on QuickJS tool orchestration (`run_code`)"; "Delegate bounded exploration, implementation, or verification
+      to built-in (`explore`, `worker`, `verifier`), custom, or Plugin-defined subagents."; "Plugin V1, Hooks & OS sandboxing";
+      "Supported `--api-format` protocols: `openai-completions`, `openai-responses`, `anthropic-messages`, and `google-generative-ai`."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: a85c3a8e00103f0ee46da47aca2126d57905dd9bc45abd141c48cb44b3513693
+  - url: https://api.github.com/repos/MiniMax-AI/minimax-code/git/trees/HEAD?recursive=1
+    shows: 'The loop is in the published source: packages/agent-core/src/pi-turn-runner/ (agent.ts, turn.ts, llm-reply-loop-guard.ts),
+      packages/harness/src/agent-host/assembly/, packages/agent-modules/ (context-manager, goal, mcp, permission, plugin-hooks,
+      skills and others) and packages/local-runtime-v2/src/service/bunny/.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 8266ef92435e3dee3c46a2f695b4d83344bb81357aa9656d4f57d56d684fd576
+  - url: https://arxiv.org/pdf/2612.13801
+    shows: 'Table 15, eight harnesses on the 230-task benchmark with one M4 checkpoint: claude-code 58.18, omp 57.64, minimax-code
+      57.59, opencode 56.96, codex 56.90; "consuming 57.1% fewer raw candidate tokens than Claude Code"; Table 12 gives Terminal-Bench
+      2.1 at 92.13, labeled "Internal evaluations on public benchmarks".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 921d66d2bab94c7e8decc4f3576f71f0acf64212550f8b10b11372f3e5eebe87
+  - url: https://arxiv.org/abs/2612.13801
+    shows: '"MiniMax Code: Harness Engineering for Agent Efficiency", dated 2026/12/08: "matching Claude Code''s frontier quality
+      using 57% fewer tokens" and "open-sourced under the MIT license".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4261feb848675511f6608115e2f708492c3ce82021fb2efb99bc743059265ea5
