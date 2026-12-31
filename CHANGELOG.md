@@ -33,6 +33,9 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Adoption notes on 73 products no longer say that no download count exists, or that stars are the only
+  signal, where GitHub or Docker Hub reports a running total. No score moved
+  ([#1439](https://github.com/currentai-org/os-ai-map/pull/1439)).
 - RagaAI Catalyst's capability score, re-read against the checklist of monitoring and evaluation features, from
   4 to 2 ([#1431](https://github.com/currentai-org/os-ai-map/pull/1431)).
 - Ten products scored on GitHub stars now count downloads of their own package. DeepTeam, garak and Guardrails AI
