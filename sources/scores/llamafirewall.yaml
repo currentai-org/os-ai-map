@@ -66,27 +66,25 @@ openness:
     http_status: 200
     content_sha256: 8cc15535a8a34b41888f644b339a1a9eb428af793a4f5e24df58a3e5b1487d74
 adoption:
-  level: 2
-  reach: 1K-10K stars
-  signal_type: stars_fallback
-  confidence: low
-  note: No download, install or customer figure is published for LlamaFirewall, so GitHub stars on the PurpleLlama
-    monorepo are the only available adoption signal. A star is not a use, so this measures visibility rather
-    than how much the firewall is actually run.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: github.stargazers_count
-    measured_level: 2
-    measurement_as_of: '2026-12-27'
-    raw_value: 4543
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  note: Adoption is measured by monthly PyPI downloads of llamafirewall, the package the README installs. Installs from
+    a source checkout are not counted. Stars belong to the whole PurpleLlama repository, which also holds other tools.
+  banded_quantity: 3,744 PyPI downloads of llamafirewall in a 30-day reading from late December 2026
   sources:
-  - url: https://api.github.com/repos/meta-llama/PurpleLlama
-    shows: stargazers_count = 4,344 for meta-llama/PurpleLlama
-    accessed: '2026-08-12'
+  - url: https://raw.githubusercontent.com/meta-llama/PurpleLlama/main/LlamaFirewall/README.md
+    shows: The README installs the framework with "pip install llamafirewall".
+    accessed: '2026-12-31'
     http_status: 200
-    content_sha256: 7a99a0334fd37e10991f75b19a20202936b78c05c467eca5059aaf415421ba1f
+    content_sha256: 9bf4c794eae9870c6d9403490949eec85568c275229775f9477a72e48b679d12
+  - url: https://pypi.org/pypi/llamafirewall/json
+    shows: PyPI record for llamafirewall, "a framework designed to detect and mitigate AI centric security risks", linked
+      to github.com/meta-llama/PurpleLlama.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 9ccffac883a917c5f23d22a32e901e17f655ba95890fbe79897a212b9476b629
 capability:
   score: 4
   basis: feature_matrix
