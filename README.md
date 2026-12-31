@@ -71,7 +71,7 @@ The complete method — the stage and gap formulas, per-axis sources, and stated
 
 ---
 
-## What's in `data/` and `sources/`
+## What's in `data/`, `sources/` and `methods/`
 
 One YAML file per record: four concerns plus the single `sources/taxonomy.yaml` manifest. This is
 what you edit.
@@ -97,7 +97,7 @@ categories in `sources/` are copies that a bot writes from `data/`.
 
 ## Run it locally
 
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). No API key is needed to edit sources or validate.
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). No API key is needed to edit records or validate.
 
 ```bash
 uv sync
@@ -122,7 +122,9 @@ Warehouse queries (via `pyoso`) need `OSO_API_KEY`; with `direnv`, place it in `
 
 | Path | Role |
 |------|------|
-| `sources/` | Curated YAML you edit: organizations, categories, products, scores, plus `taxonomy.yaml`, `allowlists/` and `snapshots/` |
+| `data/` | Curated YAML you edit: products, organizations and categories, one file each, plus the list of artifact types |
+| `sources/` | Curated YAML you edit: `scores/`, the candidates in `registry/`, `taxonomy.yaml` and other shared lists. Its `products/`, `organizations/` and `categories/` are copies generated from `data/` |
+| `methods/` | How the map scores: the shared rubrics, the rules for discovered artifacts, and which decisions may publish automatically |
 | `build/` | Deterministic validate → serialize → render pipeline |
 | `notebooks/` | Generated `ai-stack-map.py` + standalone companion notebooks |
 | `docs/` | JSON Schemas, contributor guides, methodology, and maintainer runbooks |

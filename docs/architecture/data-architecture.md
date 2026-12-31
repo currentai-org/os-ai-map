@@ -187,7 +187,7 @@ registry + observations → evaluation → releases
 
 ### 4.1 `currentai.registry`
 
-Purpose: the compiled, authoritative declaration layer from `sources/`.
+Purpose: the compiled, authoritative declaration layer from `data/`, `sources/` and `methods/`.
 
 Existing tables remain unless a migration explicitly replaces them:
 
@@ -1229,7 +1229,7 @@ Do not implement one giant workflow. Implement three connected DAGs with differe
 Trigger: merge to `main` affecting declarations or the canonical evaluator.
 
 ```text
-sources/*.yaml
+data/, sources/ and methods/ YAML
   → validate declarations
   → compile registry tables
   → calculate source digest and release ID
@@ -1545,7 +1545,7 @@ actually needs one.
 Three consequences worth stating, because each is a true claim the layout makes on its own:
 
 `models/registry/` does not exist, and must not. Every registry table is
-serialized from `sources/` by `build/serialize_registry.py` and `build/publish_registry.py`;
+serialized from `data/`, `sources/` and `methods/` by `build/serialize_registry.py` and `build/publish_registry.py`;
 there is no authored model to hold. Their `assets.yaml` entries name the build script as
 `source`. The absent directory asserts that nothing under `models/` produces a registry
 table.
