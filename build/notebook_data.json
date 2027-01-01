@@ -32733,33 +32733,33 @@
           "org_slug": "openbmb",
           "org": "OpenBMB",
           "type": "model",
-          "description": "MiniCPM-o is OpenBMB's omni-modal model line for live, full-duplex interaction on phones and other devices. MiniCPM-o 4.5, a 9B model built from SigLIP2, Whisper-medium, CosyVoice2 and Qwen3-8B, watches video and listens to audio at the same time as it answers in text and speech, and can clone a voice from a short reference clip. It shares a repository with MiniCPM-V.",
+          "description": "MiniCPM-o is OpenBMB's omni-modal model line for live, full-duplex interaction on phones and other devices. Its models watch video and listen to audio at the same time as they answer in text and speech, and MiniCPM-o 5.5 also reasons and calls tools while the conversation continues. It shares a repository with MiniCPM-V.",
           "openness": {
             "score": 3,
             "class": "open_weights",
-            "governing_release": "minicpm-o-4.5",
-            "components": "weights:open(safetensors and the speech decoder on the Hub, ungated);data:described(the 4.5 card mentions curated post-training data and professional voice-actor recordings; none is published for 4.5);code:partial(the shared finetune/ scripts name MiniCPM-o 2.6; 4.5 is fine-tuned through LLaMA-Factory and SWIFT guides);license:Apache-2.0(OSI; every MiniCPM-o checkpoint)",
+            "governing_release": "minicpm-o-5.5",
+            "components": "weights:open(MiniCPM-o 5.5 safetensors and its speech decoder on the Hub, ungated);data:closed(the 5.5 card says only that the model learned from multimodal training data; no dataset is named or published);code:partial(inference and serving code for 5.5; fine-tuning goes through LLaMA-Factory and SWIFT guides, none of which names 5.5);license:Apache-2.0(OSI; MiniCPM-o 5.5 weights and code, as for MiniCPM-o 4.5 and 2.6);superseded-release:MiniCPM-o 4.5(2026-02, still published under Apache-2.0, as is MiniCPM-o 2.6 (2025-01); superseded by 5.5 and not scored for openness)",
             "confidence": "high",
-            "note": "MiniCPM-o 4.5 is Apache 2.0 and ships its speech decoder with the weights. OpenBMB describes its post-training data and voice recordings but publishes neither, and offers fine-tuning guides rather than its own training recipe.",
-            "last_verified": "2026-09-27",
+            "note": "MiniCPM-o 5.5, the current release, is Apache 2.0 and ships its speech decoder with the weights. OpenBMB does not name or release the training data for 5.5, and publishes inference and serving code for it but no training recipe.",
+            "last_verified": "2027-01-01",
             "sources": [
               {
-                "url": "https://huggingface.co/api/models/openbmb/MiniCPM-o-4_5?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings&expand[]=private&expand[]=disabled",
-                "shows": "Hub metadata for MiniCPM-o-4_5: gated false, four safetensors shards plus a token2wav speech decoder, card license apache-2.0",
-                "accessed": "2026-12-12",
+                "url": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings&expand[]=private&expand[]=disabled",
+                "shows": "Hub record for openbmb/MiniCPM-o-5_5: \"gated\":false, \"private\":false, \"disabled\":false, cardData \"license\":\"apache-2.0\"; weights in \"model-00001-of-00016.safetensors\" to \"model-00016-of-00016.safetensors\", with the speech decoder under \"assets/token2wav_causal_vocoder/flow.pt\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "f6d3747a4560ca74d67a264d753c31daf26a0ec6ed529c50cabe60835d693726",
+                "content_sha256": "26ac181163a1176fc0d305cd9106c5ef302507ea44800be787a5bd14106612e6",
                 "establishes": [
                   "weights",
                   "license"
                 ]
               },
               {
-                "url": "https://huggingface.co/openbmb/MiniCPM-o-4_5/raw/main/README.md",
-                "shows": "\"Built on carefully designed post-training data and professional voice-actor recordings\"; \"We support fine-tuning with LLaMA-Factory, SWIFT\"; \"The MiniCPM-o/V model weights and code are open-sourced under the Apache-2.0 license\"",
-                "accessed": "2026-09-27",
+                "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5/raw/main/README.md",
+                "shows": "Card: \"The MiniCPM-o 5.5 model weights and code are released under the\" \"Apache License 2.0\"; \"MiniCPM-o 5.5 generates responses from patterns learned in multimodal training data\"; \"ready-to-run inference across\" vLLM, SGLang-Omni and llama.cpp-omni",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "4afc013f5f1e4471bdbee28515eb5be802ea2c80c8d89d4107c4d4aec439577a",
+                "content_sha256": "92acb82825e68134492fc4c907e65bb5d74fcef8fb17852879d89e0b3f1a713a",
                 "establishes": [
                   "data",
                   "code",
@@ -32767,11 +32767,42 @@
                 ]
               },
               {
-                "url": "https://huggingface.co/api/models?author=openbmb&search=MiniCPM-o&limit=100",
-                "shows": "Every MiniCPM-o checkpoint tagged license:apache-2.0",
-                "accessed": "2026-09-27",
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/docs/minicpm_o5dot5_en.md",
+                "shows": "MiniCPM-o 5.5 developer guide: \"Code and model weights are released under the\" \"Apache-2.0 License\"; its quick start covers \"Inference with Transformers\" and \"Inference with high-performance serving engines\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "46d212672fac7260c0a5f483ea692148ad675cac8f08958b13a5c5beaa2432fb",
+                "content_sha256": "2a10e0e9427b82a9a2a29a398f6c62609ba687b86a09a01d5e9d5ba699baa3ed",
+                "establishes": [
+                  "code",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/docs/deployment_en.md",
+                "shows": "Deployment and training guide: \"We support fine-tuning with LLaMA-Factory, SWIFT\"; its guide table has columns for \"MiniCPM-V 4.7\" and \"Previous MiniCPM-V/o Models\" and does not name MiniCPM-o 5.5",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "41912d599a6ac31a0954c1fd1d7ca56f0fc1f85b6273ba628c2aba29f4c469d1",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/LICENSE",
+                "shows": "LICENSE is the Apache License, \"Version 2.0, January 2004\"",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "186c8635e1f88660ec113f4935867a612e35b3124aca5c712d97e2e33d7eb677",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models?author=openbmb&search=MiniCPM-o&limit=100",
+                "shows": "Hub search: \"openbmb/MiniCPM-o-5_5\", \"openbmb/MiniCPM-o-5_5-gguf\", \"openbmb/MiniCPM-o-4_5\" and \"openbmb/MiniCPM-o-2_6\" each tagged \"license:apache-2.0\"",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "0339c5880a5ff67f673a38d8a2583031135cccb38566494df90d7ac06dbd1366",
                 "establishes": [
                   "license"
                 ]
@@ -32785,7 +32816,7 @@
                 "parts": [
                   {
                     "value": "open",
-                    "detail": "safetensors and the speech decoder on the Hub, ungated"
+                    "detail": "MiniCPM-o 5.5 safetensors and its speech decoder on the Hub, ungated"
                   }
                 ]
               },
@@ -32794,8 +32825,8 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "described",
-                    "detail": "the 4.5 card mentions curated post-training data and professional voice-actor recordings; none is published for 4.5"
+                    "value": "closed",
+                    "detail": "the 5.5 card says only that the model learned from multimodal training data; no dataset is named or published"
                   }
                 ]
               },
@@ -32805,7 +32836,7 @@
                 "parts": [
                   {
                     "value": "partial",
-                    "detail": "the shared finetune/ scripts name MiniCPM-o 2.6; 4.5 is fine-tuned through LLaMA-Factory and SWIFT guides"
+                    "detail": "inference and serving code for 5.5; fine-tuning goes through LLaMA-Factory and SWIFT guides, none of which names 5.5"
                   }
                 ]
               },
@@ -32815,7 +32846,17 @@
                 "parts": [
                   {
                     "value": "Apache-2.0",
-                    "detail": "OSI; every MiniCPM-o checkpoint"
+                    "detail": "OSI; MiniCPM-o 5.5 weights and code, as for MiniCPM-o 4.5 and 2.6"
+                  }
+                ]
+              },
+              {
+                "key": "superseded-release",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "MiniCPM-o 4.5",
+                    "detail": "2026-02, still published under Apache-2.0, as is MiniCPM-o 2.6 (2025-01); superseded by 5.5 and not scored for openness"
                   }
                 ]
               }
@@ -32865,7 +32906,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-27",
-            "basis": "verified"
+            "basis": "verified",
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -52361,34 +52403,33 @@
           "org_slug": "google",
           "org": "Google",
           "type": "model",
-          "description": "Veo is Google DeepMind's video generation model line, which generates video with native audio from text and image prompts. It is served through the Gemini API and Google's Flow filmmaking tool in standard, Fast and Lite tiers, with 4K output and portrait formats.",
+          "description": "Veo is Google DeepMind's video generation model line, which generates video with native audio from text and image prompts. Developers reach it on Google Cloud's Gemini platform in standard, Fast and Lite tiers, with 4K output and portrait formats, and it is also offered in Google's Flow filmmaking tool.",
           "openness": {
             "score": 1,
             "class": "closed",
-            "components": "weights:closed(no weights are distributed; served only as a hosted app and API);data:closed;code:closed;license:Proprietary(Gemini API terms, which bar attempts to extract or replicate the model)",
+            "components": "weights:closed(no weights are distributed; served only as a hosted model);data:closed;code:closed;license:Proprietary(Google Cloud terms, which bar reverse engineering or extracting the models of its AI services)",
             "confidence": "high",
-            "note": "Veo is available only through Google's API and apps, and Google's terms forbid extracting the model. No weights, training data or code are published.",
-            "last_verified": "2026-09-26",
+            "note": "Veo is offered only as a hosted service; developers reach it through Google Cloud's Gemini platform, whose terms forbid reverse engineering or extracting its models. No weights, training data or code are published.",
+            "last_verified": "2027-01-01",
             "sources": [
               {
-                "url": "https://ai.google.dev/gemini-api/docs/video",
-                "shows": "\"The Gemini API offers two models for generating video, Gemini Omni Flash and Veo\"; both are served as API models.",
-                "accessed": "2026-09-26",
+                "url": "https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate",
+                "shows": "Veo 3.1 on Google Cloud's Gemini platform: \"Veo 3.1 is our latest line of video generation models\"; \"veo-3.1-generate-001\", \"Launch stage: GA\", retirement \"May 4, 2027 or later\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "7b037910da3670da3befc43d5e1f8e47dca44a5741c636053797f49b47c0042e",
+                "content_sha256": "89e7825c9f06380e87e1923a264b756422ab5b73d54301839fdcdc989550342f",
                 "establishes": [
                   "weights",
                   "data",
-                  "code",
-                  "license"
+                  "code"
                 ]
               },
               {
-                "url": "https://ai.google.dev/gemini-api/terms",
-                "shows": "Gemini API terms: users may not \"reverse engineer, extract or replicate any component of the Services\".",
-                "accessed": "2026-09-26",
+                "url": "https://cloud.google.com/terms/service-terms",
+                "shows": "Service Specific Terms, AI/ML use restrictions: \"Customer will not, and will not allow End Users to, reverse engineer or extract any components of an AI/ML Service, Software, or its models\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "423de29fe8c2b5c0ce499a9bc88a42fe15ae485e501dd0a5ab45776718f2b234",
+                "content_sha256": "ebc58299f191f6b6fcc122da92fd9e64b29821f2238cfe1f20e6219751bf2d12",
                 "establishes": [
                   "license",
                   "weights"
@@ -52403,7 +52444,7 @@
                 "parts": [
                   {
                     "value": "closed",
-                    "detail": "no weights are distributed; served only as a hosted app and API"
+                    "detail": "no weights are distributed; served only as a hosted model"
                   }
                 ]
               },
@@ -52431,7 +52472,7 @@
                 "parts": [
                   {
                     "value": "Proprietary",
-                    "detail": "Gemini API terms, which bar attempts to extract or replicate the model"
+                    "detail": "Google Cloud terms, which bar reverse engineering or extracting the models of its AI services"
                   }
                 ]
               }
@@ -52494,7 +52535,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-17"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Gemini Omni Flash, which Google presents as a separate Gemini model family and its default for video in the Gemini API, is not part of this entry."
         },
@@ -223328,19 +223369,19 @@
           "org_slug": "roboflow",
           "org": "Roboflow",
           "type": "model",
-          "description": "Real-time transformer object detector from Roboflow, released in sizes from Nano to 2XL with instance-segmentation and keypoint variants. The published sizes were found by neural architecture search, and the detection and segmentation heads were pretrained on Objects365 pseudo-labeled with SAM2. The rfdetr package fine-tunes and runs the checkpoints, and the two largest detection sizes ship separately under Roboflow's platform license.",
+          "description": "Real-time transformer object detector from Roboflow, released in detection sizes from Atto to 2XL with instance-segmentation and keypoint variants. The published sizes were found by neural architecture search, and the detection and segmentation heads were pretrained on Objects365 pseudo-labeled with SAM2. The rfdetr package fine-tunes and runs the checkpoints, and its optional rfdetr[plus] extension adds the smallest and largest detection sizes.",
           "openness": {
             "score": 2,
             "class": "restricted",
-            "components": "weights:open(Nano to Large and all segmentation sizes on the Hub);data:documented-not-released(Objects365 pseudo-labeled with SAM2, then COCO; labels not released);code:partial(fine-tuning code; the architecture search runs on the Roboflow platform);license:Apache-2.0(code and Nano-Large weights)+PML-1.0(Roboflow Platform Model License on the XL and 2XL detection weights)",
+            "components": "weights:open(Nano to Large and all segmentation sizes on the Hub);data:documented-not-released(Objects365 pseudo-labeled with SAM2, then COCO; labels not released);code:partial(fine-tuning code; the architecture search runs on the Roboflow platform);license:Apache-2.0(the rfdetr package, Nano to Large detection weights, every segmentation size and the keypoint preview)+PML-1.0(Roboflow Platform Model License on the Atto, Femto, Pico, XL and 2XL detection weights, which ship in the optional rfdetr[plus] extension, and on RF-DETR NAS models)",
             "confidence": "medium",
-            "note": "Most of the line is Apache-2.0, code and weights alike. The two largest detection models are the exception: they ship in a separate rfdetr_plus package under Roboflow's Platform Model License, which allows use only under a Roboflow platform plan or other agreement and an account in good standing. The map treats the most restrictive license on any distributed checkpoint as the line's, so that platform license governs here. PML-1.0 does not permit commercial use, so the license tier is commercial_forbidden.",
-            "last_verified": "2026-09-26",
+            "note": "The rfdetr package, the Nano to Large detection models and every segmentation and keypoint model are Apache 2.0. The Atto, Femto, Pico, XL and 2XL detection sizes and the NAS models use Roboflow's Platform Model License, the strictest across the line's sizes and so the one that governs: it allows use only under a Roboflow plan or agreement, and commercial self-hosting needs an Enterprise add-on.",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/roboflow/rf-detr/HEAD/LICENSE",
                 "shows": "LICENSE is the Apache License, Version 2.0, \"Copyright 2025 Roboflow, Inc.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "8cabf52c61130fc97a7e5da5e3685ccf44841c0c53d6f881189369b136603cca",
                 "establishes": [
@@ -223349,10 +223390,10 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/roboflow/rf-detr/HEAD/README.md",
-                "shows": "README License section: \"The open-source rfdetr package and Apache-designated model weights are licensed under Apache License 2.0.\" / \"Plus components, including the rfdetr_plus extension and RF-DETR-XL / RF-DETR-2XL detection models, are licensed under PML 1.0.\"",
-                "accessed": "2026-09-26",
+                "shows": "README: \"The `rfdetr` package, RF-DETR Nano, Small, Medium and Large detection, every RF-DETR-Seg size (Nano through 2XLarge), and RF-DETR Keypoint are released under the Apache 2.0 license\"; \"RF-DETR Atto, Femto, Pico, XL and 2XL detection ship in the optional `rfdetr[plus]` extension\", and the License table lists them \"and RF-DETR NAS models\" under \"Roboflow Platform Model License (PML 1.0)\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "2626e785682875b615fbf95f36a29f74495cc543a18ae62c266312e3de50d0e8",
+                "content_sha256": "91f4863b144e1a892b7fc1d012bbc5cd7e6433ef183e1079770b7d23ef61d845",
                 "establishes": [
                   "license",
                   "weights"
@@ -223360,30 +223401,30 @@
               },
               {
                 "url": "https://roboflow.com/platform-model-license-1-0",
-                "shows": "Platform Model License 1.0: \"You may only use, reproduce, modify, or distribute the Software if you ... have accepted and are complying with the terms (including pricing, usage limits, and other usage metrics) of a separate platform plan\".",
-                "accessed": "2026-09-26",
+                "shows": "Platform Model License 1.0: \"You may only use, reproduce, modify, or distribute the Software if you\" and any entity you represent \"have accepted and are complying with the terms (including pricing, usage limits, and other usage metrics) of a separate platform plan\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "c27e0870f73808905dfc6f2e3839a7bb8e6249bf136d330545dd35a5e991afe3",
+                "content_sha256": "beaaca6ce906baa06c0efaad130ed7c00a0d1b956fea39fc2200623edc19ba3f",
                 "establishes": [
                   "license"
                 ]
               },
               {
                 "url": "https://roboflow.com/licensing",
-                "shows": "Roboflow licensing table: \"RF-DETR (XL and 2XL) | Object Detection | PML 1.0\"; \"RF-DETR (Nano to Large) | Object Detection | Apache-2.0\".",
-                "accessed": "2026-09-26",
+                "shows": "Roboflow licensing: \"RF-DETR (Atto, Femto, Pico, XL and 2XL)\" and NAS listed under \"PML 1.0\", \"RF-DETR (Nano to Large)\" under \"Apache-2.0\"; for the PML models, \"yes on Roboflow Cloud, on any plan. Self-hosting them commercially needs the Enterprise add-on.\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "19ebad65bcbc6ca574b4237fb07b1fff0a2f2048a5126103cf7a977629c344c4",
+                "content_sha256": "05b1dc53ac8ec8c500061a79259eb494233a0c4d31eea492d898283f3440eee0",
                 "establishes": [
                   "license"
                 ]
               },
               {
-                "url": "https://huggingface.co/api/models?author=Roboflow&sort=downloads&limit=50&expand[]=downloads&expand[]=cardData&expand[]=gated",
-                "shows": "Roboflow's Hub listing: every RF-DETR checkpoint (base, nano, small, medium, large and the seg sizes) tagged apache-2.0 and not gated.",
-                "accessed": "2026-09-26",
+                "url": "https://huggingface.co/api/models?author=Roboflow&sort=downloads&limit=50&expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=private&expand[]=disabled",
+                "shows": "Roboflow's Hub listing: every RF-DETR checkpoint, from \"Roboflow/rf-detr-nano\" to \"Roboflow/rf-detr-seg-xxlarge\", carries \"license\":\"apache-2.0\" with \"gated\":false, \"private\":false and \"disabled\":false",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "f2dd817a08ab4f533b1e90a5ad95c4430e264632aa97ae05f89b2954bbff86ef",
+                "content_sha256": "ece650cbec00376c9cc6d53ac2f12005455eea3366802a4f374b086ed81e823f",
                 "establishes": [
                   "weights",
                   "license"
@@ -223391,20 +223432,20 @@
               },
               {
                 "url": "https://arxiv.org/html/2511.09554v2",
-                "shows": "Paper: \"First, we pseudo-label Objects-365 ... with SAM2 ... to allow us to pre-train the segmentation and detection heads on the same data.\" No release of the pseudo-labeled set is stated.",
-                "accessed": "2026-09-26",
+                "shows": "Paper: \"First, we pseudo-label Objects-365\" with SAM2 \"to allow us to pre-train the segmentation and detection heads on the same data\". No release of the pseudo-labeled set is stated.",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "711c36f71b15d725fff017ee9ad251814b6af3e9569d600d5530eabb048f39fa",
+                "content_sha256": "1d3311f961fa85fd002e50ace6f9ca0f997f8b8bab05d5d52cfbed50c5e3f9fd",
                 "establishes": [
                   "data"
                 ]
               },
               {
                 "url": "https://ungh.cc/repos/roboflow/rf-detr/files/develop",
-                "shows": "Repository tree at develop includes src/rfdetr/training/ (trainer.py, cli.py) and a train-coco2017 cookbook.",
-                "accessed": "2026-09-26",
+                "shows": "Repository tree at develop includes \"src/rfdetr/training/trainer.py\", \"src/rfdetr/training/cli.py\" and \"docs/cookbooks/train-coco2017.ipynb\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "9c5eaa9bc53e69083caa949980d40e20591611b50a0a8d0f9a85b91af8ec7a35",
+                "content_sha256": "26ae573718e741ead83ea4c9bc272d475572b8068902f92f385b498690acc541",
                 "establishes": [
                   "code"
                 ]
@@ -223412,9 +223453,9 @@
               {
                 "url": "https://raw.githubusercontent.com/roboflow/rf-detr/HEAD/docs/learn/train/index.md",
                 "shows": "Training docs: \"Fine-tune from COCO-pretrained checkpoints (Nano to 2XLarge) for fastest convergence\".",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "d1cbf007d45f768cf4580ef39765627281f3346b9b647480246f6768adb6ea11",
+                "content_sha256": "c85eedb4444b185ac40a9fc88da170ded1e3a6fe705d84fbb9fc724768887f58",
                 "establishes": [
                   "code"
                 ]
@@ -223458,11 +223499,11 @@
                 "parts": [
                   {
                     "value": "Apache-2.0",
-                    "detail": "code and Nano-Large weights"
+                    "detail": "the rfdetr package, Nano to Large detection weights, every segmentation size and the keypoint preview"
                   },
                   {
                     "value": "PML-1.0",
-                    "detail": "Roboflow Platform Model License on the XL and 2XL detection weights"
+                    "detail": "Roboflow Platform Model License on the Atto, Femto, Pico, XL and 2XL detection weights, which ship in the optional rfdetr[plus] extension, and on RF-DETR NAS models"
                   }
                 ]
               }
@@ -223532,7 +223573,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
