@@ -1,0 +1,141 @@
+product: fastsdcpu
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI
+    source:
+      value: public
+      detail: the app, its PyTorch, OpenVINO and GGUF pipelines and every interface build from the published repository; it
+        ships no model weights, which download from Hugging Face on first use under their own licenses
+    core-gated:
+      value: ungated
+      detail: an individual developer's project with no paid tier, hosted edition or license key, and the tree has no enterprise
+        path
+  confidence: high
+  note: FastSD CPU is MIT-licensed, and the app with all its backends and interfaces builds from the public repository. It
+    bundles no model weights. The models it fetches keep their own terms, which the README warns are sometimes non-commercial,
+    as for the default SD Turbo conversion, but those weights are not part of what the project ships. Its author sells no
+    edition beside the code.
+  raw: license:MIT(OSI);source:public(the app, its PyTorch, OpenVINO and GGUF pipelines and every interface build from the
+    published repository; it ships no model weights, which download from Hugging Face on first use under their own licenses);core-gated:ungated(an
+    individual developer's project with no paid tier, hosted edition or license key, and the tree has no enterprise path)
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/rupeshs/fastsdcpu/main/LICENSE
+    shows: 'LICENSE body, read in full: the standard "MIT License" text headed "Copyright (c) 2023 Rupesh Sreeraman", with
+      no added terms.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 35f7f7ca25ac1e017281812d25dcb42406052ef8b2e9ea20e197918a586cf0e5
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/rupeshs/fastsdcpu/main/Readme.md
+    shows: '"FastSD CPU is available as open source under the [MIT license](LICENSE). The models have their own licenses, and
+      some of them are for non-commercial use only."; "Original author and maintainer - [Rupesh Sreeraman](https://github.com/rupeshs)".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 995b7815d8b93cef4920a5214a2f604e1d2950edda3af783090700c6e038154d
+    establishes:
+    - license
+    - core-gated
+  - url: https://api.github.com/repos/rupeshs/fastsdcpu
+    shows: 'Repo record for rupeshs/fastsdcpu: "fork": false, "archived": false, "language": "Python", "spdx_id": "MIT", "created_at":
+      "2023-10-19T18:03:26Z", "pushed_at": "2026-12-26T11:15:07Z", owner "type": "User".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 5cab514008e48b50cb928137d3bc6b8678e109c12bec9ca50345d5da1202a0d7
+    establishes:
+    - source
+  - url: https://api.github.com/repos/rupeshs/fastsdcpu/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 168 entries: src/, configs/, docs/, a Dockerfile, install and start
+      scripts, LICENSE and THIRD-PARTY-LICENSES; models/, lora_models/ and controlnet_models/ hold only readme placeholders,
+      no file is a weights format, and there is no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 3166044cb172b813bf11162311cc451c4581e0f2cc97a0d4bf0cd453e49518bc
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/rupeshs/fastsdcpu/main/docs/openvino.md
+    shows: 'Default models table: "[rupeshs/sd-turbo-openvino](https://huggingface.co/rupeshs/sd-turbo-openvino) | SD Turbo
+      | 1 | Default model, research use only"; "The model is downloaded from Hugging Face on first use."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 0fd11a138c5e3a2f924d34bfb4a4ceb96b880f0d284248ea1ce69622e8ee1dfb
+    establishes:
+    - source
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 2,254 GitHub stargazers on rupeshs/fastsdcpu
+  note: GitHub stars are the signal read for FastSD CPU, which installs from a clone or a source release through its own
+    scripts and is published on no package registry. Its releases attach no binaries, and its Docker setup builds the image
+    locally, so no channel counts installs. A star shows attention rather than use.
+  sources:
+  - url: https://api.github.com/repos/rupeshs/fastsdcpu
+    shows: 'Repo record for rupeshs/fastsdcpu: "stargazers_count": 2254, "forks_count": 230.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 5cab514008e48b50cb928137d3bc6b8678e109c12bec9ca50345d5da1202a0d7
+  - url: https://api.github.com/repos/rupeshs/fastsdcpu/releases
+    shows: 'Thirty releases from v1.0.0-beta.29 (2024-03-29) to v1.0.0-beta.650 (2026-12-12), every one "prerelease": true
+      with "assets": [], so only GitHub''s source archives are offered.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: d661e77a2a52677f31a980036404aa51c29196a544a9eb4a3e48326f7e8a60e0
+  - url: https://raw.githubusercontent.com/rupeshs/fastsdcpu/main/docker-compose.yml
+    shows: 'Compose file: service "fastsdcpu" with "build: ." and port "7860:7860"; no registry image is pulled.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: b3d8c8073443bad3476c44f851818abff2466c70201023edf62fb828d46f7b86
+capability:
+  score: 2
+  basis: feature_matrix
+  basis_detail: category software matrix, placed against stable-diffusion-cpp
+  value: 'Image generation and editing across several local families: Stable Diffusion 1.5 and SDXL (with SD Turbo, SDXL
+    Turbo, SDXS, Hyper-SD, SDXL Lightning, LCM and LCM-LoRA), SSD-1B, FLUX.1 schnell, FLUX.2 Klein, FLUX.3 Image Klein,
+    SANA Sprint, Iris 3B, Fibo 2.0 Edit Turbo and Qwen-Image 2.1 DMD2, through PyTorch, OpenVINO and GGUF; LoRA, ControlNet
+    and upscalers; no video, audio or 3D model and no workflow graph.'
+  relative_to: stable-diffusion-cpp
+  relation: one_below
+  confidence: high
+  note: FastSD CPU runs many image model families on CPUs and Intel accelerators, from the distilled Stable Diffusion line
+    to FLUX Klein and Qwen-Image. It sits a step below stable-diffusion.cpp because every model it runs makes or edits
+    images; it runs no video model.
+  comparison:
+    last_attested: '2026-12-31'
+    sources:
+    - url: https://raw.githubusercontent.com/leejet/stable-diffusion.cpp/master/README.md
+      shows: 'README Supported Models table: an "**Image**" row from "SD1.x/SD2.x" and "SDXL" through "FLUX.3 Klein" and
+        "Qwen Image 2.1", and a "**Video**" row listing "MiniMax-H3", "Wan2.1/Wan2.2", "LTX-2.3/LTX-2.5", "HunyuanVideo
+        1.5" and "LingBot-Video".'
+      accessed: '2026-12-31'
+      http_status: 200
+      content_sha256: 5e02d9ca20d961c4221fcaff9c6e318d8924c2acaae95437a9f97f5d78c0043f
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/rupeshs/fastsdcpu/main/docs/features.md
+    shows: 'Models list: "SD Turbo, SDXL Turbo and SDXS-512-0.9", "Hyper-SD and SDXL Lightning", "LCM models, including SDXL
+      and SSD-1B", "FLUX.1 schnell (OpenVINO, int4)", "SANA Sprint (OpenVINO)", "FLUX.2 klein 4B (OpenVINO), text to image
+      and image editing", "Bonsai image (1 bit) and FLUX.2 Klein [GGUF models](gguf.md)".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 76938dc360ed5e4dbd8a0543ac0df2de141e9df3379d8475d5a4c4fd783eeea7
+  - url: https://raw.githubusercontent.com/rupeshs/fastsdcpu/main/configs/openvino-lcm-models.txt
+    shows: 'Default OpenVINO model list ending "OpenVINO/FLUX.1-schnell-int4-ov", "rupeshs/sana-sprint-0.6b-openvino-int4",
+      "rupeshs/flux2-klein-4b-int4-ov", "rupeshs/iris-3b-int8-ov", "rupeshs/flux3-image-klein-int4-ov", "rupeshs/fibo2-edit-turbo-int4-ov",
+      "rupeshs/qwen-image-2.1-dmd2-2step-ov-int4".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 96cd9215e1f3f1e40e28240f157caea2f0ff05abe60731995194f815cdb814a6
+  - url: https://raw.githubusercontent.com/rupeshs/fastsdcpu/main/Readme.md
+    shows: '"**Fast Stable Diffusion image generation and editing on CPU, Intel GPU and NPU**"; "**Three backends** - PyTorch,
+      [OpenVINO](docs/openvino.md) and [GGUF](docs/gguf.md)"; "**Interfaces** - Web UI, desktop GUI (Qt) and command line".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 995b7815d8b93cef4920a5214a2f604e1d2950edda3af783090700c6e038154d

@@ -1,0 +1,143 @@
+product: caramel
+openness:
+  score: 3
+  class: open_weights
+  components:
+    license:
+    - name: Apache-2.0
+      detail: weights; the Hugging Face card declares apache-2.0, the LICENSE is the stock text, and the NOTICE asks redistributors
+        to credit Cloudy
+    - name: Apache-2.0
+      detail: caramel.py inference code and the web.py demo page in the GitHub repository
+    weights:
+      value: open
+      detail: model, vocoder and voice safetensors on Hugging Face, ungated
+    data:
+      value: closed
+      detail: no training data is named or published; the NOTICE says only that the model was distilled from VoxCPM2
+    code:
+      value: partial
+      detail: inference, streaming and a local web page; no training or distillation code
+  confidence: high
+  note: Caramel's weights download from Hugging Face without a gate under Apache-2.0, and its inference code carries the same
+    license; the VoxCPM2 model it was distilled from is Apache-2.0 too. Neither the training data nor the code that distilled
+    it is published, which makes it an open-weights release rather than a fully open one.
+  raw: license:Apache-2.0(weights; the Hugging Face card declares apache-2.0, the LICENSE is the stock text, and the NOTICE
+    asks redistributors to credit Cloudy)+Apache-2.0(caramel.py inference code and the web.py demo page in the GitHub repository);weights:open(model,
+    vocoder and voice safetensors on Hugging Face, ungated);data:closed(no training data is named or published; the NOTICE
+    says only that the model was distilled from VoxCPM2);code:partial(inference, streaming and a local web page; no training
+    or distillation code)
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://huggingface.co/api/models/naklecha/caramel-2?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: 'Hub API record: "gated":false, "private":false, "disabled":false, cardData "license":"apache-2.0", {"rfilename":"model.safetensors"},
+      {"rfilename":"vocoder.safetensors"}, {"rfilename":"LICENSE"} and {"rfilename":"NOTICE"} in siblings, "createdAt":"2026-12-16T01:37:18.000Z";
+      no base_model or datasets field.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4e59603dece426a18737b17372f7140f8b9c72c89e6f3c907533becf98547c15
+    establishes:
+    - weights
+    - license
+    - data
+  - url: https://huggingface.co/naklecha/caramel-2/raw/main/LICENSE
+    shows: 'LICENSE body on the model repository, read in full: stock "Apache License", "Version 2.0, January 2004" text ending
+      with the unfilled appendix line "Copyright [yyyy] [name of copyright owner]" and no added terms.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+  - url: https://huggingface.co/naklecha/caramel-2/raw/main/NOTICE
+    shows: '"Copyright 2026 Cloudy Softwares Inc. (https://cloudy.so)"; "This product includes the Caramel-2 model weights and
+      inference code developed by Cloudy"; "Distilled from VoxCPM2 by OpenBMB (Apache License 2.0)."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: fbcaaf333db910e44f017df16ef68cc35e75f0e822a4a09b4f06dd9e67404ce1
+    establishes:
+    - license
+    - data
+  - url: https://huggingface.co/naklecha/caramel-2/raw/main/README.md
+    shows: 'Model card: "| `caramel.py` | runs the model, the same file as on GitHub |"; under license, "Apache 2.0. You can
+      use it, change it, fine-tune it and sell things made with it."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: e3db77be56f7e021d718a5f70c5c76fc728d8c9157e46cdc43e4eb2b7cf11daf
+    establishes:
+    - license
+    - code
+  - url: https://api.github.com/repos/naklecha/caramel-2
+    shows: 'Repository record for naklecha/caramel-2: "fork": false, "archived": false, license "spdx_id": "Apache-2.0", "created_at":
+      "2026-12-16T01:37:29Z".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 99b96e9f5cf55a90b2d57f91729fec4a4b89a07b071a549bf13e1834a8f773e0
+    establishes:
+    - license
+    - code
+  - url: https://api.github.com/repos/naklecha/caramel-2/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree: .gitignore, LICENSE, NOTICE, README.md, caramel.py, cover.png, requirements.txt and web.py. No training,
+      distillation or dataset files.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: b21d40ef651d836e4680ff32a32f623569a14b6d30ab715258c8c3c70ba8e275
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/naklecha/caramel-2/HEAD/LICENSE
+    shows: 'Repository LICENSE body, read in full: byte-identical to the model repository''s copy, the stock "Apache License",
+      "Version 2.0, January 2004" text with no added terms.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+adoption:
+  level: 2
+  reach: 10K-100K
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 14,891 Hugging Face downloads of naklecha/caramel-2 in the trailing 30 days, equal to its all-time count;
+    the repository was created 2026-12-16, so the window covers fifteen days
+  note: Caramel's adoption is counted in Hugging Face downloads of its weights, which the GitHub repository's setup steps fetch
+    from the Hub. The model was published about two weeks before the reading, so the trailing-month figure covers only its
+    first half-month.
+  sources:
+  - url: https://huggingface.co/api/models/naklecha/caramel-2?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: '"downloads":14891, "downloadsAllTime":14891 and "createdAt":"2026-12-16T01:37:18.000Z" for naklecha/caramel-2.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4e59603dece426a18737b17372f7140f8b9c72c89e6f3c907533becf98547c15
+capability:
+  score: 1
+  basis: feature_matrix
+  basis_detail: no board presence; the card's word error rate and UTMOS figures come from its own unpublished passages
+  value: English synthesis in two voices with six tones, pause hints, model-generated laughs and disfluencies, and streaming
+    48 kHz output on Apple silicon; a self-reported 3.60% word error rate and 3.74 UTMOS over 90 in-house passages; no entry
+    on the Artificial Analysis TTS leaderboard.
+  confidence: low
+  note: An expressive two-voice English synthesizer whose card tests it only on its own passages and says it has not yet been
+    compared with other voice models. Listeners have not rated it on the public arena, so it sits below Kokoro.
+  relative_to: kokoro
+  relation: one_below
+  comparison:
+    last_attested: '2026-12-31'
+    sources:
+    - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+      shows: '"Kokoro 82M v1.0" ranks 76th at an Elo of 1062, "95% interval 1052 to 1072", flagged open weights; "There are
+        21 open weights models out of 118 total."'
+      accessed: '2026-12-31'
+      http_status: 200
+      content_sha256: e845d661457c4fcfe056120a301fd00a10de04d507d67ff89520e09634697f1a
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://huggingface.co/naklecha/caramel-2/raw/main/README.md
+    shows: 'Model card: "We had each voice read 90 passages, almost 20,000 words in total"; "| words it got wrong | 3.06% |
+      4.13% | **3.60%** |"; "We haven''t compared it side by side with other voice models yet."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: e3db77be56f7e021d718a5f70c5c76fc728d8c9157e46cdc43e4eb2b7cf11daf
+  - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+    shows: The board has no Caramel row. "There are 21 open weights models out of 118 total."
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: e845d661457c4fcfe056120a301fd00a10de04d507d67ff89520e09634697f1a

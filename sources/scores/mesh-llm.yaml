@@ -1,0 +1,228 @@
+product: mesh-llm
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI; the LICENSE text in both the mesh-llm and Skippy repositories, while the Cargo and Python manifests declare MIT OR
+        Apache-2.0 without shipping an MIT text
+    source:
+      value: public
+      detail: the Rust host, CLI, console and SDKs build from the published repository, and each release bundles a Skippy runtime built
+        from the public Mesh-LLM/skippy repository at a pinned commit
+    core-gated:
+      value: ungated
+      detail: the README calls the project free and open source and nothing is sold beside it; the Lightning payment plugins let node
+        operators bill one another, and neither repository tree has an ee/, enterprise/, commercial/ or proprietary/ path
+  confidence: high
+  note: Mesh LLM and its Skippy engine are both published under Apache-2.0, and every release builds the host from this repository and
+    bundles a Skippy runtime built from the public Skippy repository. The project describes itself as free and open source and sells
+    no edition of it. Its Lightning payment plugins let node operators charge each other for inference, a feature of the software rather
+    than a paid tier.
+  raw: license:Apache-2.0(OSI; the LICENSE text in both the mesh-llm and Skippy repositories, while the Cargo and Python manifests declare
+    MIT OR Apache-2.0 without shipping an MIT text);source:public(the Rust host, CLI, console and SDKs build from the published repository,
+    and each release bundles a Skippy runtime built from the public Mesh-LLM/skippy repository at a pinned commit);core-gated:ungated(the
+    README calls the project free and open source and nothing is sold beside it; the Lightning payment plugins let node operators bill
+    one another, and neither repository tree has an ee/, enterprise/, commercial/ or proprietary/ path)
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/Mesh-LLM/mesh-llm/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: the stock "Apache License" "Version 2.0, January 2004" text with the appendix line "Copyright
+      2024 Block, Inc." and no added terms.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 44459b86c2e96fdbfd8a6b5c33d30d4b04b5293fcb2ec96fe4dcc4e0f90b8962
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/Mesh-LLM/mesh-llm/HEAD/Cargo.toml
+    shows: 'Workspace manifest: license = "MIT OR Apache-2.0", version = "0.81.0", members under mesh/crates, and Skippy crates pulled
+      from https://github.com/Mesh-LLM/skippy; "MeshLLM loads Skippy''s native runtime at run time and never links llama.cpp".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 90e5d981fdbe751bc922efd70df43fff469fb21ae150073989f39d8f2d59da1e
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/Mesh-LLM/skippy/HEAD/LICENSE
+    shows: 'Skippy LICENSE body, byte-identical to the mesh-llm one: the stock "Apache License" "Version 2.0, January 2004" text with
+      "Copyright 2024 Block, Inc." and no added terms.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 44459b86c2e96fdbfd8a6b5c33d30d4b04b5293fcb2ec96fe4dcc4e0f90b8962
+    establishes:
+    - license
+  - url: https://api.github.com/repos/Mesh-LLM/mesh-llm
+    shows: 'Repo record for Mesh-LLM/mesh-llm: "fork": false, "archived": false, "language": "Rust", "spdx_id": "Apache-2.0", "created_at":
+      "2026-02-11T03:18:27Z", "pushed_at": "2026-12-31T15:59:09Z".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 5a9518dd910856c629ea0471518c945509247ab25d26d55f3437638b0d4244a1
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/Mesh-LLM/mesh-llm/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 4,246 entries: mesh/crates (host, CLI, routing, transport, console, plugin host),
+      mesh/sdk (kotlin, node, python, swift), install scripts and one root LICENSE beside mesh/sdk/python/LICENSE, with no ee/, enterprise/,
+      commercial/ or proprietary/ path.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 64f0022d539bfbd27f79c619e977111a935760830d06b6caca43c8616c7b9719
+    establishes:
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/Mesh-LLM/skippy
+    shows: 'Repo record for Mesh-LLM/skippy: "fork": false, "archived": false, "visibility": "public", "spdx_id": "Apache-2.0", "created_at":
+      "2026-11-17T01:30:12Z".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4f3c40eb274121d1d0f4afcd68131e38408cfc68fb28c3adb4c5e9e524eff33c
+    establishes:
+    - source
+  - url: https://api.github.com/repos/Mesh-LLM/skippy/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of Skippy HEAD, "truncated": false, 4,711 entries: crates/ (runtime, serving, cache, topology, CLI), llama_cpp/
+      with the pinned llama.cpp metadata and patch queue, and a root LICENSE, with no ee/, enterprise/, commercial/ or proprietary/
+      path.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 7845ceeefcfa5f5f40b3674510f73192f52b21a7566378dd3078cd712de27914
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/Mesh-LLM/mesh-llm/HEAD/RELEASE.md
+    shows: '"Each archive carries the default Skippy runtime for its platform, built from source at the Skippy commit this source pins,
+      and the host downloads a GPU runtime from Skippy when a machine needs one."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: cb35702222bbdffb0e8616050d827470f155c04cd766893b7fa1c3541ec6ba02
+    establishes:
+    - source
+  - url: https://raw.githubusercontent.com/Mesh-LLM/mesh-llm/HEAD/README.md
+    shows: '"Mesh LLM is free and open source, thanks to the hard work of contributors and sponsors."; Spiral, General Inference and
+      Depot are thanked "for backing the project".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 017d5ccc20d392beb029fe907609f0a2372ae40f0fb846fda9ff16c05589f5dd
+    establishes:
+    - core-gated
+  - url: https://raw.githubusercontent.com/Mesh-LLM/mesh-llm/HEAD/earnings.md
+    shows: '"Set a price for a model you serve, or pay another node for inference over Bitcoin Lightning."; "**Developer preview.**
+      These examples use real funds."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: dad91842baff5b413762e82af7e39c7472113ebc62f1dd6449269d3d4602677a
+    establishes:
+    - core-gated
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 4,444 GitHub stargazers on Mesh-LLM/mesh-llm, the product's only declared artifact, read 2026-12-31
+  note: Mesh LLM installs from archives attached to its GitHub releases, through its install script, a Homebrew tap, Debian and Arch
+    packages and container images on GitHub's registry, none of which the map can count, so GitHub stars are the only adoption signal.
+    Release download totals are dominated by a runtime manifest that running nodes fetch, and the npm package carries only the embedding
+    SDK. A star marks attention rather than use.
+  sources:
+  - url: https://api.github.com/repos/Mesh-LLM/mesh-llm
+    shows: 'Repo record for Mesh-LLM/mesh-llm: "stargazers_count": 4444, "forks_count": 574.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 5a9518dd910856c629ea0471518c945509247ab25d26d55f3437638b0d4244a1
+  - url: https://api.github.com/repos/Mesh-LLM/mesh-llm/releases
+    shows: Thirty releases from v0.72.1 (2026-06-30) to v0.81.0 (2026-12-11), each attaching per-platform archives; on v0.80.0, "native-runtimes.json"
+      has 94,058 downloads against 238 for the most-downloaded archive.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: d41d90e1fc0d8eb12f977fff9730fd5a668e1cbdfef2857c927211f673f260f1
+  - url: https://meshllm.cloud/install.sh
+    shows: The install script resolves releases through "https://api.github.com/repos/${REPO}/releases?per_page=20" and downloads from
+      "https://github.com/%s/releases/latest/download/%s".
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 88d39a76b19741db200ae6c39e0593605dad69974339e0077eed0b6701566fd2
+  - url: https://raw.githubusercontent.com/Mesh-LLM/mesh-packaging/HEAD/README.md
+    shows: 'Supported channels: Ubuntu 24.04 and Arch packages, a Homebrew package for Apple Silicon "pointing directly at the upstream
+      Metal archive", "npm: `@mesh-llm/sdk` addons" and GHCR runtime images; "npm does not publish the standalone `mesh-llm` CLI."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 61ba23042942cf89f2f5478678b2997e0820023d1a8c74a1e8b085facdc2f118
+  - url: https://api.npmjs.org/downloads/point/last-month/@mesh-llm/sdk
+    shows: 'npm downloads point API: 571 downloads for @mesh-llm/sdk over 2026-12-01 to 2026-12-30.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4429c9b983336848aea852125fe8deaf1f7fb79de88ff34b529f7c753bf63fd6
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: 'serving reach on the engine reading, counting Skippy, the llama.cpp-based engine the Mesh-LLM organization maintains
+    and bundles in every release: continuous batching, an in-memory prefix cache with KV offload and an optional disk tier, contiguous
+    layer-range splits of one model across machines, request routing over the peers serving a model that spreads load and favors a peer
+    holding the prompt''s prefix state, and CUDA, ROCm, Vulkan, Metal and CPU runtimes; it serves GGUF architectures llama.cpp implements,
+    with no general fallback loader, which keeps it one below vllm'
+  value: Rust host and CLI that join machines over QUIC/iroh into private or public meshes behind one OpenAI-compatible API (models,
+    chat completions, completions, Responses); Skippy engine on llama.cpp with continuous batching (two concurrent generations by default),
+    in-memory prefix cache, KV offload and optional disk and host-RAM cache tiers; contiguous layer-range splits of one model across
+    machines from layer packages; routing by model across the peers that serve it, spreading load, skipping busy nodes and favoring
+    a peer with known prefix state, plus sticky sessions; CUDA, ROCm, Vulkan, Metal and CPU runtimes on macOS, Linux and Windows; GGUF
+    weights only, from a certification matrix of model families; Mixture-of-Agents and Lightning payment plugins.
+  relative_to: vllm
+  relation: one_below
+  confidence: medium
+  note: Mesh LLM batches concurrent requests and reuses cached prompt prefixes on its Skippy engine, splits a model too large for one
+    machine into layer stages across several, and spreads requests over the machines serving a model, steering them to a peer that already
+    holds the prompt's cache, on NVIDIA, AMD, Apple and CPU hardware. It runs only the architectures llama.cpp implements, as GGUF files,
+    with no general loader for others as vLLM has, so it sits one tier below vLLM.
+  comparison:
+    last_attested: '2026-12-31'
+    sources:
+    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
+      shows: 'README: "Continuous batching of incoming requests, chunked prefill, prefix caching", "Tensor, pipeline, data, expert,
+        and context parallelism for distributed inference" and "Disaggregated prefill, decode, and encode".'
+      accessed: '2026-12-31'
+      http_status: 200
+      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/Mesh-LLM/skippy/HEAD/README.md
+    shows: '"Built on llama.cpp, Skippy adds production-focused model and runtime management, OpenAI- and Anthropic-compatible APIs,
+      explicit pipeline parallelism, multi-tier KV caching, memory-aware scheduling, and hardware-specific optimizations."; "Skippy
+      supports CPU inference and GPU acceleration through Metal, CUDA, ROCm, and Vulkan."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 37a30c1e42ec9523773cc7bb8ddf49501ba1012f45fbc51a45426a28d4eed0e1
+  - url: https://raw.githubusercontent.com/Mesh-LLM/skippy/HEAD/docs/SERVING_SETTINGS.md
+    shows: The example serving file sets prefix_cache = "auto", kv_cache_disk = "off", and under [scheduling] generation_concurrency
+      = 2 and continuous_batching = true.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 32b85b1818894bc1b58689675a9f958bc86435a760f6ae4107d7e6751005e721
+  - url: https://meshllm.cloud/docs/capabilities/kv-caching/
+    shows: '"Mesh trims the value and uses it as a cache and routing namespace."; "KV offload and unified-cache behavior remain automatic.";
+      "MESH_LLM_DISABLE_PREFIX_AFFINITY disables routing toward a peer with known prefix state."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 11f7d271ff7d72e1663dd86f87fd9e797e7ebdc317d8efa425c1ab7ca9a9499d
+  - url: https://meshllm.cloud/
+    shows: '"Requests spread across every machine serving a model. Faster machines take more of the traffic, busy ones are skipped."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 985dc8f88c4ecc1a3c1cc9cb8f9b1449dd6b1a6f222ddf55632d4c9341255981
+  - url: https://meshllm.cloud/docs/running-models/running-large-models/
+    shows: '"A split lets you run a supported model that needs more memory than one machine has."; "Mesh keeps the public request path
+      in one place while Skippy runs contiguous layer ranges on the machines that have the required package artifacts and capacity."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 3edde83360032ddcb810c555261b357c633454630f6c9921237c8c6580b80d1c
+  - url: https://meshllm.cloud/docs/running-models/hardware-support/
+    shows: 'Runtime table: Linux x86_64 "cuda for NVIDIA, rocm for supported AMD GPUs, vulkan, or cpu"; Apple silicon Mac "metal"; Windows
+      x64 the same four as Linux x86_64.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4c0769b16b84a16d60b703b050a4b83ea77045225a651584031bf87bf72201e7
+  - url: https://raw.githubusercontent.com/Mesh-LLM/skippy/HEAD/docs/FAMILY_STATUS.md
+    shows: '"Skippy serves GGUF weights from local files, Hugging Face, and admitted immutable packages. Use a published GGUF or convert
+      SafeTensors offline before running any of the models below."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 6b7d6db5b359f947d75274f3d1d4efbe8f642c52bb50fcc23fec3cdc4229a8e1
