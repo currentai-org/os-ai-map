@@ -558,11 +558,16 @@ def test_the_disambiguator_never_fires_on_the_real_corpus():
     """`_disambiguate` numbers by walk position, so it carries the very bug the natural keys
     exist to avoid. It is a guard against a future corpus, not a working part of the scheme —
     a red here means two source rows are genuinely indistinguishable and the key needs
-    widening, not that the suffix should be relied on."""
+    widening, not that the suffix should be relied on.
+
+    The payload is built here from `sources/`. The committed one is rebuilt only after a merge,
+    so reading it would pass the pull request that repeats a source and fail the one that fixes it."""
+    from build.closed_inclusion import load_inputs
     from build.neon_schema import _axis, _by_slug, _source_key
+    from build.serialize import build_payload
     from build.vocabulary import axes
 
-    payload = load_payload()
+    payload = build_payload(*load_inputs(), generated="1970-01-01")
     keys = [
         _source_key(slug, metric, source)
         for slug, _cid, product in _by_slug(payload)
