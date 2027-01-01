@@ -7,9 +7,9 @@ organizations:
 - name: jina-ai
   role: owner
 description: Jina AI's reranker line, from the v1 turbo and tiny English cross-encoders through v2-base-multilingual
-  to the v3 and v3.5 listwise rerankers. v3 is a 0.6B Qwen3-derived model with a "last but not late interaction"
-  architecture that attends across query and up to 64 documents inside one 131K-token window, reporting 61.94
-  nDCG@10 on BEIR.
+  to the v3 and v3.5 listwise rerankers. Both v3 and v3.5 are 0.6B models built on Qwen3-0.6B with a "last
+  but not late interaction" architecture that ranks a query against many documents in one forward pass, within
+  a context of up to 131K tokens; v3.5 is a drop-in upgrade to v3.
 artifacts:
 - type: model
   url: https://huggingface.co/jinaai/jina-reranker-v3
