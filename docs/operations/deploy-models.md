@@ -153,7 +153,7 @@ holds it against the `cron:` lines it quotes.
 
 | What | When (UTC) | Where the cron lives |
 |---|---|---|
-| `registry` static models | every push to `main` touching `sources/**` | `.github/workflows/registry.yml`, no cron |
+| `registry` static models | every push to `main` touching `data/**`, `sources/**`, `methods/**` or the code that builds them | `.github/workflows/registry.yml`, no cron |
 | `os-ai-map` schema in Neon (the site's serving layer) | a `workflow_dispatch` from `main`, which `regenerate.yml` sends after each completed regeneration | `.github/workflows/registry.yml`, no cron |
 | the same Neon load, merge or no merge | daily 03:17 | `.github/workflows/neon-daily.yml` |
 | `neon-freshness` (fails when Neon has no publish for the day) | daily 20:17 | `.github/workflows/neon-freshness.yml` |

@@ -173,7 +173,7 @@ ended, which is the next section. If the vendor moved the date, the record takes
 ### What a consumer sees
 
 `build/serialize.py` emits `date` and `source` onto the product row in the payload, so a consumer
-can say the product is ending and link the announcement. The `shows` quote stays in `sources/`:
+can say the product is ending and link the announcement. The `shows` quote stays in `data/`:
 the payload carries the claim, the repo carries the audit trail. `build/check_payload.py` fails
 on a row whose `end_of_life` it cannot read, because a malformed record renders as nothing and
 would leave the map looking as though it had checked and found no sunset. Rendering it is the

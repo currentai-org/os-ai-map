@@ -28,7 +28,7 @@ Dispatch a `Workflow`, **one agent per product**, in three stages: research → 
   artifacts are the *slowest* (no repo to read; the license comes from pricing pages), and
   categories run worst-coverage-first, so the early ones are the slow ones. Budget by the tail.
 - **Research agents return a packet and edit no file.** One agent per product fetches, re-derives,
-  and returns a structured packet; it never writes to `sources/`. The deterministic applier below
+  and returns a structured packet; it never writes to `data/` or `sources/`. The deterministic applier below
   is the only writer. Each packet carries, per axis: the exact `shows` extract (quoted verbatim
   from the fetched body, not paraphrased), the **method for any asserted negative** ("grepped the
   uncompressed sdist for `dpo`; none") — an unmethodded negative is rejected — and a **prose claim

@@ -60,22 +60,21 @@ openness:
     - weights
     - license
 adoption:
-  level: 2
-  reach: 10K-100K
+  level: 3
+  reach: 100K-1M
   signal_type: usage_volume
   confidence: high
-  note: Adoption is read from Hugging Face downloads for the 8B checkpoint, Qwen/Qwen3Guard-Gen-8B, the
-    only artifact counted here. No other checkpoint's downloads are recorded, so the reading reflects that
-    one size rather than the full family.
-  last_verified: '2026-12-27'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: huggingface_model.downloads_30d
-    measured_level: 2
-    measurement_as_of: '2026-12-27'
-    raw_value: 24244
+  note: Adoption counts Hugging Face downloads of all six Qwen3Guard models, the generative and the streaming versions
+    in three sizes each. The smallest generative model draws about three quarters of them.
+  banded_quantity: 219,550 Hugging Face downloads in the 30 days to 2026-12-27, summed over the declared models that draw
+    at least 1,900
   sources:
+  - url: https://raw.githubusercontent.com/QwenLM/Qwen3Guard/main/README.md
+    shows: 'The README''s model table lists six models: Qwen3Guard-Gen and Qwen3Guard-Stream, each in 0.6B, 4B and
+      8B.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: c173c51939ff87c032f991de11ddb2cc54a04aa2e4e86228be290bef4ee50ec3
   - url: https://huggingface.co/api/models/Qwen/Qwen3Guard-Gen-8B
     shows: 39,581 downloads in the trailing 30 days for Qwen/Qwen3Guard-Gen-8B
     accessed: '2026-08-12'

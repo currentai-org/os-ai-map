@@ -43,13 +43,13 @@ where it lives rather than restating it.
 
 | field | file | payload | renders as | reader |
 |---|---|---|---|---|
-| `description` | `products/<slug>.yaml` | `description` | the paragraph under the product name | visitor |
-| `comments` | `products/<slug>.yaml` | `version_note` | a smaller footnote under the description; absent when empty | visitor |
-| `openness.note` | `scores/<slug>.yaml` | `openness.note` | the `Why` row on the openness axis | visitor |
-| `adoption.note`, `capability.note` | `scores/<slug>.yaml` | `<axis>.note` | the `Detail` row on that axis | visitor |
-| `sources[].shows` | `scores/<slug>.yaml` | `<axis>.sources[].shows` | the line under each source URL | visitor |
-| category `comments`, `scoring_recipe.note` | `categories/<slug>.yaml` | not published | nothing | editor |
-| YAML `#` comments | `rubrics/`, `registry/`, `signal_routing.yaml`, … | not parsed | nothing | editor |
+| `description` | `data/products/<first character>/<slug>.yaml` | `description` | the paragraph under the product name | visitor |
+| `comments` | `data/products/<first character>/<slug>.yaml` | `version_note` | a smaller footnote under the description; absent when empty | visitor |
+| `openness.note` | `sources/scores/<slug>.yaml` | `openness.note` | the `Why` row on the openness axis | visitor |
+| `adoption.note`, `capability.note` | `sources/scores/<slug>.yaml` | `<axis>.note` | the `Detail` row on that axis | visitor |
+| `sources[].shows` | `sources/scores/<slug>.yaml` | `<axis>.sources[].shows` | the line under each source URL | visitor |
+| category `comments`, `scoring_recipe.note` | `data/categories/<slug>.yaml` | not published | nothing | editor |
+| YAML `#` comments | `methods/gap_map_v1/rubrics/`, `sources/registry/`, `sources/signal_routing.yaml`, … | not parsed | nothing | editor |
 | module docstrings | `build/*.py` | `--help` for the CLIs | nothing | editor |
 
 The score, class, level, reach, confidence, components and the `Verified <date>` freshness

@@ -33,6 +33,20 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Seven adoption scores now count downloads they had left out. Llama and SmolTalk move from 3 to 4 and AIFS from
+  1 to 2 with their other models or datasets, and LlamaFirewall from 2 to 1 with its own package instead of stars.
+  PyRIT, WhyLabs and Terminal-Bench keep their level. With SmolTalk at 4, Training & synthetic datasets moves from
+  stage 4 to 5
+  ([#1441](https://github.com/currentai-org/os-ai-map/pull/1441)).
+- Five dataset families now count downloads of all their main datasets instead of one. On adoption, Dolma 3 and
+  Nemotron-CC move from 3 to 4, Dolci and The Stack v2 from 2 to 3, and Compar:IA Datasets from 1 to 2
+  ([#1440](https://github.com/currentai-org/os-ai-map/pull/1440)).
+- Twelve model families now count downloads of all their main models instead of one or a few. On adoption, Pythia
+  moves from 1 to 4, Hermes from 1 to 3, Mistral Small, OLMoE Instruct and Qwen3Guard from 2 to 3, and RWKV, Falcon 3,
+  Evo 2, Prithvi-EO, TerraMind, Granite Guardian and Bielik from 1 to 2 ([#1438](https://github.com/currentai-org/os-ai-map/pull/1438)).
+- Adoption notes on 73 products no longer say that no download count exists, or that stars are the only
+  signal, where GitHub or Docker Hub reports a running total. No score moved
+  ([#1439](https://github.com/currentai-org/os-ai-map/pull/1439)).
 - RagaAI Catalyst's capability score, re-read against the checklist of monitoring and evaluation features, from
   4 to 2 ([#1431](https://github.com/currentai-org/os-ai-map/pull/1431)).
 - Ten products scored on GitHub stars now count downloads of their own package. DeepTeam, garak and Guardrails AI

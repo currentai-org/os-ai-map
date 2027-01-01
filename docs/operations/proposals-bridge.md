@@ -10,8 +10,8 @@ requests, never merge or set methodology).
 ## What a proposal is
 
 A proposal is a request, never the change. The applier for each kind re-derives what it writes
-with the repository's own tooling, so nothing in a row is copied into `sources/`. A wrong or stale
-proposal costs a fetch and nothing else, and a producer needs no write authority over the corpus.
+with the repository's own tooling, so nothing in a row is copied into `data/` or `sources/`. A wrong or
+stale proposal costs a fetch and nothing else, and a producer needs no write authority over the corpus.
 
 | Kind | Handler | What it writes | Label |
 |---|---|---|---|

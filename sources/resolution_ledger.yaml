@@ -4102,3 +4102,65 @@ resolutions:
   decided_on: '2026-12-30'
   note: 'The weights of facebookresearch/stem-fission, proposed separately for speech_audio. Held with the code: no
     category clearly holds music source separation. If a person admits it, the two are one product.'
+- artifact:
+    kind: huggingface_model
+    id: ai-forever/Kandinsky3D-tex
+  verdict: existing_product
+  relation: product_equivalence
+  resolves_to: kandinsky3d
+  decided_in: '#1435'
+  decided_on: '2026-12-31'
+  note: 'The texture half of Kandinsky3D. The ai-forever/Kandinsky3D README runs Kandinsky3D-geo to make a mesh from
+    an image and this model to texture it, so the two are one product, recorded in the kandinsky3d registry row.'
+- repo: IliasHad/orcah-studio
+  verdict: excluded_boundary
+  boundary: domain-applications
+  decided_in: '#1435'
+  decided_on: '2026-12-31'
+  note: 'Proposed for storage. "A local video knowledge base" that indexes a person''s videos and searches them in
+    natural language, built on ChromaDB, Whisper and Ollama or Gemini (README). An end-user application over a
+    vector store, not a store that other AI systems build on.'
+- repo: inanna-malick/metacog
+  verdict: excluded_boundary
+  boundary: agent-skill-and-plugin-content
+  decided_in: '#1435'
+  decided_on: '2026-12-31'
+  note: 'Proposed for orchestration_agents. A set of prompts served over MCP: a tool named change_cognitive_state
+    whose effect is "entirely limited to cognitive state" (README). It plans and runs nothing and connects to no
+    outside system, so it is authored prompt content rather than an agent or a connector.'
+- repo: trailhq/Trail-Code
+  verdict: excluded_boundary
+  boundary: coding-agent-developer-tooling
+  decided_in: '#1435'
+  decided_on: '2026-12-31'
+  note: 'Proposed for orchestration_agents. "A decision inbox for Claude Code and Codex" that lists the sessions
+    waiting on a person and lets teammates join them (README). Tooling around coding agents, as #1369 ruled for
+    tilework-tech/nori-cli.'
+- artifact:
+    kind: huggingface_model
+    id: oracomputing/Muse-Glimmer-1.5-30B-Ora-1.9bpw-OR
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1435'
+  decided_on: '2026-12-31'
+  note: 'A 1.9-bit quantization of meta-models/Muse-Glimmer-1.5-30B, without its vision encoder and with no new
+    training described (model card). A compressed copy of another vendor''s model, not a distinct model line, as
+    #1162 ruled for a quantized DeepSeek V4.1 Flash.'
+- artifact:
+    kind: huggingface_model
+    id: unifiedenergy11/PhaseQwen4-35B-A3B
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1435'
+  decided_on: '2026-12-31'
+  note: 'A Q4_K_M GGUF of Qwen4-35B-A3B with a rank-32 LoRA baked into its attention weights and the expert weights
+    unmodified (model card). A modification of another vendor''s model, as #1177 ruled for berialabs/qwen4-35b-gollum.'
+- repo: rakesh0x/OpenCardboard
+  verdict: unresolved
+  decided_in: '#1435'
+  decided_on: '2026-12-31'
+  note: 'Proposed for media_generation. A desktop video editor that its own built-in AI chat or any MCP client drives, and that
+    "never generates video" (README), so it does not meet media_generation''s test. It raises the question #1326 left
+    open for bndrwe/bob: whether agent-operated content tools belong on the map. A person decides.'
