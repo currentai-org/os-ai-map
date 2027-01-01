@@ -1,0 +1,207 @@
+product: tundra
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI; stock MIT text carrying both the Strata contributors' and Alexey
+        Fateev's copyright, and vendored components under MIT, BSD-3-Clause and Apache-2.0
+    source:
+      value: public
+      detail: the CUDA engine under engine/, the Python serving layer under terminal/,
+        the web and desktop apps and the FROST quantization tools build from the published
+        repository with the documented CMake presets
+    core-gated:
+      value: ungated
+      detail: an individual developer's project with no paid tier, hosted edition
+        or license key, and the tree has no ee/, enterprise/, commercial/ or proprietary/
+        path
+    context:
+      steering-vector-terms:
+        value: Qwen-Community-License-1.0
+        detail: an optional, off-by-default Qwen3.8-Flash-Next control vector; it
+          does not govern the MIT engine
+      cuda-runtime-terms:
+        value: NVIDIA-CUDA-EULA
+        detail: unmodified CUDA runtime and cuBLAS DLLs in the Windows archive, outside
+          the MIT grant; the Linux archive uses the system CUDA runtime
+  confidence: medium
+  note: Tundra's CUDA engine, serving layer, apps and weight tools are all in its
+    public MIT repository, built on the MIT-licensed Strata engine, and its author
+    sells nothing beside them. The Windows archive carries NVIDIA's CUDA runtime under
+    NVIDIA's own terms, and a steering vector derived from a Qwen model, off by default,
+    keeps that model's license.
+  raw: license:MIT(OSI; stock MIT text carrying both the Strata contributors' and
+    Alexey Fateev's copyright, and vendored components under MIT, BSD-3-Clause and
+    Apache-2.0);source:public(the CUDA engine under engine/, the Python serving layer
+    under terminal/, the web and desktop apps and the FROST quantization tools build
+    from the published repository with the documented CMake presets);core-gated:ungated(an
+    individual developer's project with no paid tier, hosted edition or license key,
+    and the tree has no ee/, enterprise/, commercial/ or proprietary/ path);steering-vector-terms:Qwen-Community-License-1.0(an
+    optional, off-by-default Qwen3.8-Flash-Next control vector; it does not govern
+    the MIT engine);cuda-runtime-terms:NVIDIA-CUDA-EULA(unmodified CUDA runtime and
+    cuBLAS DLLs in the Windows archive, outside the MIT grant; the Linux archive uses
+    the system CUDA runtime)
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/alesha-pro/Tundra/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: the standard "MIT License" text headed "Copyright
+      (c) 2026 Niko1221 and the Strata contributors" and "Copyright (c) 2026 Alexey
+      Fateev (alesha-pro)", with no added terms.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 788e5524de1a932ede60568d0d800287e8a37108a1f356ef3c41693934b590ed
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/alesha-pro/Tundra/HEAD/THIRD_PARTY_LICENSES.md
+    shows: 'Index: "Strata 0.2.43 | MIT", ggml MIT, zstd decoder BSD-3-Clause, "Experimental
+      speed projection | Qwen Community License 1.0"; CUDA runtime DLLs in the Windows
+      package are "For use only with this application".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: b128cfb325723b74bae10b5256b9ec6a1084d2fe8f8d2af091da00d589afdebf
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/alesha-pro/Tundra/HEAD/terminal/data/experimental-speed-projection/README.md
+    shows: '"experimental-speed-projection (EXPERIMENTAL, off by default)"; "the Qwen
+      Community License 1.0 of the model applies to it."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 64f9db774b32962ad55729b6daa672bec6aaf4c37b5178871da2a0ac20d5b953
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/alesha-pro/Tundra/HEAD/NOTICE
+    shows: '"An independent distribution based on Strata 0.2.43 (5a390ff9c)."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 9b8f1858a066b54be04fd59f3bd5727e333cb216067ce919cf19125bcf4a521b
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/alesha-pro/Tundra
+    shows: 'Repo record for alesha-pro/Tundra: "fork": false, "archived": false, "language":
+      "C++", "spdx_id": "MIT", "created_at": "2026-12-26T08:00:49Z", "pushed_at":
+      "2027-01-01T13:56:44Z", owner "type": "User".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 472f0c29560ccd199329c09283eefacfc166a85fbbffc32733e4d9b0b70c61c4
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/alesha-pro/Tundra/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 8,865 entries: engine/ (CUDA
+      sources, third_party), terminal/ serving layer, app/, tools/ and a root LICENSE,
+      NOTICE and THIRD_PARTY_LICENSES.md, with no ee/, enterprise/, commercial/ or
+      proprietary/ path.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0b08c3d75bc715ed48bc26efc133a96ba20d18836d8f8dbcacfc0cc910be0602
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/alesha-pro/Tundra/HEAD/downstream/docs/BUILDING.md
+    shows: 'Linux source build: "(cd engine && cmake --preset ampere-first && cmake
+      --build --preset ampere-first -j 10)"; "Strata releases are no longer imported
+      automatically."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 7c74aa56f2ca5bef49f37b4d7dc658baa3dc3b2f8a1f057ea49a4a3e840559c4
+    establishes:
+    - source
+adoption:
+  level: 1
+  reach: <1K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 498 GitHub stargazers on alesha-pro/Tundra
+  note: Tundra installs from archives attached to its GitHub releases, whose download
+    counters are lifetime totals, and from a Docker build that fetches the same archives,
+    so GitHub stars are the only signal. A star shows attention rather than use.
+  sources:
+  - url: https://api.github.com/repos/alesha-pro/Tundra
+    shows: 'Repo record for alesha-pro/Tundra: "stargazers_count": 498, "forks_count":
+      73.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 472f0c29560ccd199329c09283eefacfc166a85fbbffc32733e4d9b0b70c61c4
+  - url: https://api.github.com/repos/alesha-pro/Tundra/releases
+    shows: Six releases, v0.1.0 (2026-12-27) to v0.3.1 (2027-01-01), each attaching
+      Linux and Windows CUDA 12.8 archives with lifetime download counts only.
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: a0c1f210192cbacf9b985a81d94fb0d76d72db6529a0663836c7e58b4711e5cd
+  - url: https://raw.githubusercontent.com/alesha-pro/Tundra/HEAD/docs/SERVING.md
+    shows: '"The image build downloads the matching published Linux release."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 527fe5f7e8c932b91125e0ed90f77fc364c51719e4b20d19b17d807323cd115a
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: 'serving reach on the engine reading, counting the Strata code it
+    maintains: concurrent chats on batch slots (--parallel) and concurrent slots on
+    the Glimmer and Inkling runners; prefix caching with a pinned host-RAM conversation
+    archive and INT8 KV streamed from RAM; layer splits and tensor parallelism across
+    up to four GPUs, with experts or Engram tables offloaded to RAM or NVMe; a router
+    that weighs slots and cached prefixes over replicas on one host only, published
+    builds for NVIDIA Ampere only and model-specific runners with no fallback loader,
+    which keeps it one below vllm'
+  value: CUDA 12.8 engine for NVIDIA Ampere (sm_86 prebuilt for Linux and Windows,
+    sm_80 from source), built on Strata 0.2.43 with ggml-derived kernels; runners
+    for Qwen4-35B-A3B, Qwen3.8-Flash-Next, Muse Glimmer 1.5, Inkling 2 Mini, Mistral
+    5 Nano, Hy4.1-Flash and DeepSeek V4.1 Flash, GGUF and its own FROST packs; batch
+    slots for concurrent chats; prefix caching, a pinned RAM conversation archive
+    and INT8 or split GPU/RAM KV; layer split and tensor parallelism on one, two or
+    four GPUs, expert offload to RAM or NVMe; replica groups behind a prefix-aware
+    router on one host; DFlash-2, DSpark and MTP drafting; LoRA and steering vectors;
+    web app and OpenAI- and Anthropic-compatible APIs. The source tree keeps Strata's
+    HIP, SYCL and Metal backend directories, which Tundra neither documents nor ships.
+  relative_to: vllm
+  relation: one_below
+  confidence: medium
+  note: Tundra serves several chats at once, keeps reusable conversation state in
+    a pinned RAM archive, and splits a model across up to four GPUs or keeps part
+    of it in system RAM or on NVMe. Its router spreads requests over replicas on one
+    workstation only, its builds target NVIDIA Ampere cards alone, and it runs only
+    the model families it has runners for, so it sits a step below vLLM.
+  comparison:
+    last_attested: '2027-01-01'
+    sources:
+    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
+      shows: 'README: "Continuous batching of incoming requests, chunked prefill,
+        prefix caching", "Tensor, pipeline, data, expert, and context parallelism
+        for distributed inference" and "Disaggregated prefill, decode, and encode".'
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/alesha-pro/Tundra/HEAD/docs/SERVING.md
+    shows: '"Start with `--parallel 2` on a runner with batch slots."; "The router
+      considers available slots, cached prefixes and the estimated time to the first
+      token."; "`--kv-archive-gb 4` sets a 4 GiB pinned host-memory budget per engine."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 527fe5f7e8c932b91125e0ed90f77fc364c51719e4b20d19b17d807323cd115a
+  - url: https://raw.githubusercontent.com/alesha-pro/Tundra/HEAD/downstream/docs/HARDWARE.md
+    shows: '"The Tundra v0.3.1 Linux package targets `sm_86`. A100 uses `sm_80` and
+      needs a source build."; Hy4.1-Flash: "Add `--tp 2` or `--tp 4` for more cards.
+      `--offload ram` or `--offload nvme` places the Engram table."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: ba9e1b6f40effa22ca7916b08a980d60666e43f2fcabd1e8452c4e935c3a5ed7
+  - url: https://raw.githubusercontent.com/alesha-pro/Tundra/HEAD/CHANGELOG.md
+    shows: '0.3.0: Muse-Glimmer "adds fast prompt processing, concurrent chat slots
+      with a shared memory budget"; "Route requests across mixed replica groups, reuse
+      conversations from a pinned RAM archive".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 38df452bccdd0cbcd06eb6ad705818d834ba874d8b85c58a0c2710b2918118df
+  - url: https://raw.githubusercontent.com/alesha-pro/Tundra/HEAD/README.md
+    shows: '"With FROST4, keeping 98,304 INT8 cache positions on the card and streaming
+      the rest from RAM gave **196.56 tok/s** after 261,888 prompt tokens."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 565f6466c6a9525b48b1636c9a1e6aa113e3bf33c39407627caaa609ed4df483

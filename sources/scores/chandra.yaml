@@ -73,26 +73,31 @@ openness:
     establishes:
     - license
 adoption:
-  level: 2
-  reach: 10K-100K
+  level: 3
+  reach: 100K-1M
   signal_type: usage_volume
   confidence: high
-  note: Chandra's adoption is read from PyPI downloads of chandra-ocr over the trailing month, the only
-    usage signal recorded for the package.
-  last_verified: '2026-12-14'
-  derived_from:
-    observation_snapshot_id: a8acefe32a6e79548bf8a300ec4c1c28fc063d4ac8c4caa8df954decc2371f37
-    source_run_id: 812b9c59-998c-4d4d-a394-f85aa6972dbe
-    route_id: pypi.downloads_30d
-    measured_level: 2
-    measurement_as_of: '2026-12-14'
-    raw_value: 16606
+  note: Adoption counts Hugging Face downloads of the Chandra weights, nearly all of them the second version. The chandra-ocr
+    package on PyPI loads the same weights and draws about a fiftieth as many downloads, so most people run the model
+    without it. Use through the hosted API is not counted.
+  banded_quantity: 757,046 Hugging Face downloads in a 30-day reading on 2027-01-01, summed over the two declared models
   sources:
-  - url: https://pypistats.org/api/packages/chandra-ocr/recent
-    shows: 'pypistats for chandra-ocr: last_month 15,411 downloads, last_week 2,914.'
-    accessed: '2026-12-18'
+  - url: https://huggingface.co/api/models/datalab-to/chandra-ocr-2?expand[]=downloads
+    shows: 'datalab-to/chandra-ocr-2: downloads 755797, the trailing 30 days as read on 2027-01-01.'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: dc9afc97fc94f73e607cd33b33ebc25e958447ce1a7ad395357f09dca55505c4
+    content_sha256: f800b0e52413544c729a132a078e3842bb9e29be013e5b669e9b3826fe4ca44e
+  - url: https://huggingface.co/api/models/datalab-to/chandra?expand[]=downloads
+    shows: 'datalab-to/chandra: downloads 1249, the trailing 30 days as read on 2027-01-01.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 80f2d69f4e1637a8878af1fe67e621eceec364cead4a38776510f556ac7aa364
+  - url: https://raw.githubusercontent.com/datalab-to/chandra/master/README.md
+    shows: The README says chandra_vllm pulls "the `datalab-to/chandra-ocr-2` weights", that "The `hf` method downloads
+      the same weights", and links the weights on Hugging Face.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 61d6f273712afd8a9f04bd707fd2151656fcb7236adb4c8d217fae995388025a
 capability:
   score: 4
   basis: feature_matrix

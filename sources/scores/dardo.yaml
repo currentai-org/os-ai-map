@@ -1,0 +1,225 @@
+product: dardo
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI; Dardo's own Rust workspace, the Mac app and the Windows and Linux
+        previews
+    - name: Apache-2.0
+      detail: OSI; Cohere Transcribe Nano in ONNX form, the default on-device speech
+        model the Mac app downloads at setup, following the Apache-2.0 base model
+    source:
+      value: public
+      detail: the planner, live loop, speech pipeline, safety gate, Mac app and the
+        Windows and Linux previews build from the published Cargo workspace, and the
+        default speech model downloads from Hugging Face without a gate
+    core-gated:
+      value: ungated
+      detail: no paid tier, hosted edition, account or license key; the README and
+        homepage call Dardo free, and the tree has no ee/, enterprise/, commercial/
+        or proprietary/ path
+    context:
+      models:
+        value: none-bundled
+        detail: Claude Code on the user's own Claude plan by default, or Codex CLI
+          on a ChatGPT plan, an API key, or a local model through Ollama, LM Studio,
+          vLLM or any OpenAI-compatible server
+      optional-speech-models:
+        value: Parakeet TDT 0.6B v3 and Parakeet Ultra, CC-BY-4.0 weights
+        detail: alternatives chosen in settings; the default speech model is Apache-2.0,
+          so they do not govern
+  confidence: high
+  note: Dardo's own code is MIT, and the speech model it downloads to hear the user
+    on the Mac is Apache-2.0, following Cohere's base model. Manu Rueda sells no edition
+    and asks for no account; the planning model is whatever the user already pays
+    for or runs, so none ships with Dardo.
+  raw: license:MIT(OSI; Dardo's own Rust workspace, the Mac app and the Windows and
+    Linux previews)+Apache-2.0(OSI; Cohere Transcribe Nano in ONNX form, the default
+    on-device speech model the Mac app downloads at setup, following the Apache-2.0
+    base model);source:public(the planner, live loop, speech pipeline, safety gate,
+    Mac app and the Windows and Linux previews build from the published Cargo workspace,
+    and the default speech model downloads from Hugging Face without a gate);core-gated:ungated(no
+    paid tier, hosted edition, account or license key; the README and homepage call
+    Dardo free, and the tree has no ee/, enterprise/, commercial/ or proprietary/
+    path);models:none-bundled(Claude Code on the user's own Claude plan by default,
+    or Codex CLI on a ChatGPT plan, an API key, or a local model through Ollama, LM
+    Studio, vLLM or any OpenAI-compatible server);optional-speech-models:Parakeet
+    TDT 0.6B v3 and Parakeet Ultra, CC-BY-4.0 weights(alternatives chosen in settings;
+    the default speech model is Apache-2.0, so they do not govern)
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/manurueda/dardo/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: the standard "MIT License" text under "Copyright
+      (c) 2026 Freefall contributors", with no added terms.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 88609e5af51d7179633b2f967375596b4d99dc9f3c58d713d3be57b23ba9d9ad
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/manurueda/dardo/HEAD/README.md
+    shows: '"[MIT](LICENSE), as the original."; "Wait for its ears, a speech model
+      of 481 MB."; credits "Cohere (Apache 2.0), NVIDIA and Moondream (CC BY 4.0)
+      for the speech models"; "Does it cost me anything besides my plan?" answered
+      "No. There is no account to make, either."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 1547178a927007e94b6593630f6c21619d2e65c497083fc5396182b9b4eecdd5
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/manurueda/dardo/HEAD/brain/speech/src/on_device/catalog.rs
+    shows: '"The speech models Dardo runs itself"; "so the first is the default.";
+      the first entry is spec "cohere:transcribe-2-nano" with repo "melser/cohere-transcribe-2.0-nano-onnx",
+      followed by two Parakeet entries.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: e8a0bd169f76bb7ff3cc6616a405f4d43501df5b0e1489e29601d5186f7f0861
+    establishes:
+    - license
+    - source
+  - url: https://huggingface.co/api/models/melser/cohere-transcribe-2.0-nano-onnx?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=cardData&expand[]=baseModels
+    shows: 'Model record for melser/cohere-transcribe-2.0-nano-onnx: "gated":false,
+      "private":false, "disabled":false; cardData "license":"apache-2.0" with base_model
+      CohereLabs/cohere-transcribe-2.0-nano; siblings include LICENSE, NOTICE.md and
+      the encoder and decoder ONNX files.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 2b0f101548098acb41bae0107b2695ac177675ec7d8f3f351b4b4602d373f4a9
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/manurueda/dardo
+    shows: 'Repo record for manurueda/dardo: "fork": false, "archived": false, "language":
+      "Rust", "spdx_id": "MIT", "created_at": "2026-12-22T10:15:14Z", "pushed_at":
+      "2027-01-01T18:21:24Z", owner type "User".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: b508420bfcebe246f10dff503da55f34e8da9407459c243072c4895d157aa1b5
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/manurueda/dardo/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 3,024 entries: brain/ crates
+      including planner, live, speech, gate, decide and vault, mac/ (app, eyes, hands,
+      voice), windows/, linux/, protocol/ and notices/, one root LICENSE with Unicode
+      data license files beside two text crates, and no ee/, enterprise/, commercial/
+      or proprietary/ path.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: c95610cb78d378d5880c94a3adf739c18d973b3d091a8573598b01d951d88b1f
+    establishes:
+    - source
+    - core-gated
+  - url: https://heydardo.com/
+    shows: '"What does it cost?" answered "Dardo is free. What you ask for counts
+      toward your plan, or costs what your API key costs."; "No new account, no tracking,
+      open source."; the page links the code and the MIT license, with no pricing
+      or paid edition.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 7fa54a32a00f84023ebae0e8909c76fbfe516f97f8ba844a36059389854e3e26
+    establishes:
+    - core-gated
+adoption:
+  level: 1
+  reach: <1K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 236 GitHub stargazers on manurueda/dardo
+  note: GitHub stars are the signal read for Dardo, which ships as zip archives attached
+    to its GitHub releases rather than through a package registry the map measures.
+    Release downloads also count the app's own automatic updates, the repository is
+    under two weeks old, and a star shows attention rather than use.
+  sources:
+  - url: https://api.github.com/repos/manurueda/dardo
+    shows: 'Repo record for manurueda/dardo: "stargazers_count": 236, "forks_count":
+      18.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: b508420bfcebe246f10dff503da55f34e8da9407459c243072c4895d157aa1b5
+  - url: https://api.github.com/repos/manurueda/dardo/releases
+    shows: Thirty releases listed, from v0.4.74 (2026-12-24) to v0.6.2 (2026-12-31),
+      each attaching Dardo-for-Mac.zip and from v0.4.79 Dardo-for-Windows.zip and
+      Dardo-for-Linux.tar.gz as GitHub release assets; no registry package is named.
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 95b3f5d11e5871035da82a289d280d4634baf531fbf5d0f0f1aace5a54eb4db9
+  - url: https://raw.githubusercontent.com/manurueda/dardo/HEAD/README.md
+    shows: '"From then on it keeps itself up to date."; the install steps download
+      Dardo-for-Mac.zip from the latest GitHub release and name no package manager.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 1547178a927007e94b6593630f6c21619d2e65c497083fc5396182b9b4eecdd5
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against bungee; the author's own spoken-task
+    count and simulated-app runs cited as context
+  value: 'Voice-driven desktop computer-use agent with its own loop on macOS: always-on
+    listening with on-device transcription in 14 languages, instant commands such
+    as open, scroll and press that need no model, then a planner that shows the model
+    the screen and the accessibility tree, runs the steps it writes while it is still
+    writing, and checks that each shows in the app before it counts as done; long
+    requests become a crossed-off list that new requests join; announced actions wait
+    three seconds to be cancelled, payments wait for "yes, pay", and Esc twice stops
+    it; plans on Claude Code by default or on ChatGPT, API or local models; Claude
+    Code can hand it a request over MCP. Author-reported 27 of 30 spoken tasks; no
+    standard benchmark; Windows and Linux are typed previews.'
+  relative_to: bungee
+  relation: at
+  confidence: low
+  note: Dardo runs its own loop of reading the screen, acting and checking the result
+    across the apps on one Mac, driven by voice and planned through the user's own
+    Claude Code. That puts it level with Bungee, a desktop agent of the same shape.
+    Neither reports a standard benchmark, and Dardo's task results come from the author's
+    own runs, some in a drawn practice app.
+  comparison:
+    last_attested: '2027-01-01'
+    sources:
+    - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/README.md
+      shows: 'The peer''s README: "Every action passes a safety table in code that
+        the model cannot argue with."; "Before acting, Bungee writes down the state
+        and how to reverse the step."; on a real screen "`gpt-6.1-terra` in Drive
+        mode 107 of 118 (91%)".'
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: 9d0bbdee759388d7fab1229af7a9fb3b46e09eb880af2da961dac981980b1cc1
+    - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/ARCHITECTURE.md
+      shows: '"Engine: look → resolve target → gate → ask → journal → act → check";
+        "There is one model per task and no judge model."'
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: 28a0aa662b2cbeec716560d03ef914994a603d9b931acbd1602914f5267190a1
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/manurueda/dardo/HEAD/README.md
+    shows: '"Dardo is an agent for your computer that you control by talking."; the
+      What is inside table: "A picture of the screen, and what macOS says is on it",
+      "Real clicks and real keys", "A step counts as done when the app shows it";
+      "In our own test it did 27 of 30 spoken tasks right."; to type a request, turn
+      on **Let other programs use Dardo** and ask from Claude Code.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 1547178a927007e94b6593630f6c21619d2e65c497083fc5396182b9b4eecdd5
+  - url: https://raw.githubusercontent.com/manurueda/dardo/HEAD/brain/planner/src/planner/mod.rs
+    shows: '"One task, turn by turn: show the model the screen"; "writes while it
+      is still writing, check what happened, and ask again."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: f6e4e22c0e526dca5af6e3e50f1ef58765903d8ae00a3ae8ca239c06dae0cf11
+  - url: https://raw.githubusercontent.com/manurueda/dardo/HEAD/BENCHMARKS.md
+    shows: '"All of it was measured on one MacBook with an M3 Max and macOS 27"; the
+      whole-task runs used "a drawn mail app that reacts to clicks and keys", with
+      "Done right | 24 of 24 | 24 of 24" for the Rust and Python brains.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 78943ce2edfca12c889602399168cce7a714cce815d7ea7bf583240fddbbe3c1
+  - url: https://raw.githubusercontent.com/manurueda/dardo/HEAD/DIFFERENCES.md
+    shows: '"**A list of a long request.** Three parts or more are on the screen";
+      "`dardo mcp` talks over standard input and output."; "**A step waits for the
+      screen**, not for a fixed time."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 5a1e2decbba69c9a2661c320389f985817203115dd32e7be6db60d50d0ac3f62

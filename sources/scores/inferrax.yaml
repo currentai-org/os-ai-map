@@ -1,0 +1,169 @@
+product: inferrax
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI; stock MIT text, and the vendored surgecore scheduler is the author's
+        own code from EasyDeL, whose snapshot README names Apache-2.0
+    source:
+      value: public
+      detail: the Rust engine, the Metal kernels under native/, the vendored surgecore
+        scheduler and the macOS app under app/ all build from the published repository
+        with Cargo
+    core-gated:
+      value: ungated
+      detail: an individual developer's project with no paid tier, hosted edition
+        or license key; the tree has no ee/, enterprise/, commercial/ or proprietary/
+        path, and the engine loads any MLX SafeTensors folder or Hugging Face repository,
+        not only the author's pre-packed checkpoints
+  confidence: medium
+  note: Inferrax's engine, Metal kernels, bundled scheduler and Mac app are all in
+    its public MIT repository, and its author sells nothing beside them. The pre-packed
+    checkpoints on its Hugging Face organization are a convenience, since the engine
+    loads any MLX SafeTensors folder or Hugging Face repository as well.
+  raw: license:MIT(OSI; stock MIT text, and the vendored surgecore scheduler is the
+    author's own code from EasyDeL, whose snapshot README names Apache-2.0);source:public(the
+    Rust engine, the Metal kernels under native/, the vendored surgecore scheduler
+    and the macOS app under app/ all build from the published repository with Cargo);core-gated:ungated(an
+    individual developer's project with no paid tier, hosted edition or license key;
+    the tree has no ee/, enterprise/, commercial/ or proprietary/ path, and the engine
+    loads any MLX SafeTensors folder or Hugging Face repository, not only the author's
+    pre-packed checkpoints)
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/erfanzar/inferrax/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: the standard "MIT License" text headed "Copyright
+      (c) 2026 Erfan Zare Chavoshi", with no added terms.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 2c2c0c6846c1c1e2513adb5c9dbe082b231768ccd37bcdbbad2fe9545370b47f
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/erfanzar/inferrax/HEAD/Cargo.toml
+    shows: 'Package manifest: name = "inferrax", license = "MIT", publish = false,
+      and surgecore = { path = "vendor/surgecore" }.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 7c2c9ca17c1fd890cf1b6c8829e0fc4f6b8355fc3402c8ef4939a15da33d1faf
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/erfanzar/inferrax/HEAD/vendor/surgecore/README.md
+    shows: '"`src/engine` and `src/kv` are unmodified from [EasyDeL]"; "Copyright
+      2026 The EASYDEL Author @erfanzar (Erfan Zare Chavoshi). Apache-2.0".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 93d91659535916a8f7f82189bd6229251171dee21b205aed6c342c40a3def415
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/erfanzar/inferrax
+    shows: 'Repo record for erfanzar/inferrax: "fork": false, "archived": false, "language":
+      "Rust", "spdx_id": "MIT", "created_at": "2026-12-22T23:17:36Z", "pushed_at":
+      "2026-12-31T15:40:53Z", owner "type": "User".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 24dd3488fb61385631d7061f7c2292a4e21b573fa3e2336a1c12f576cbde2ff6
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/erfanzar/inferrax/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 236 entries: src/ (engine,
+      scheduler, server, model graphs), native/ Metal kernels, vendor/surgecore, app/
+      and one root LICENSE, with no ee/, enterprise/, commercial/ or proprietary/
+      path.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0f14c742db9909c7724f5b41d89d3d9e0e78bf4d68bf0ceb90f70caa52fc4fbc
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/erfanzar/inferrax/HEAD/README.md
+    shows: '"You are **not** locked to the hub — `--model` and `--draft` accept **any**
+      local MLX SafeTensors directory, local `.rax` archive, or any Hugging Face `org/repo`
+      you want."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 67c5204662723ffa11a4cb275ace6954a0823d2fdf85d03c21ecf7d9a0218954
+    establishes:
+    - core-gated
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 1,172 GitHub stargazers on erfanzar/inferrax
+  note: Inferrax is built from source with Cargo, with no package on crates.io and
+    no files attached to its releases, so GitHub stars are the only signal. A star
+    shows attention rather than use.
+  sources:
+  - url: https://api.github.com/repos/erfanzar/inferrax
+    shows: 'Repo record for erfanzar/inferrax: "stargazers_count": 1172, "forks_count":
+      99.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 24dd3488fb61385631d7061f7c2292a4e21b573fa3e2336a1c12f576cbde2ff6
+  - url: https://api.github.com/repos/erfanzar/inferrax/releases
+    shows: Three releases, v0.1.0 (2026-12-23) to v0.2.0 (2026-12-28), none a prerelease,
+      each with an empty "assets" list.
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: f01bd532f58b1ebab32802d490e0951bc326a2e51c92d33cca2dcad83f828f5d
+  - url: https://crates.io/api/v1/crates/inferrax
+    shows: crates.io answers 404 for a crate named inferrax.
+    accessed: '2027-01-01'
+    http_status: 404
+    content_sha256: 05eded3f5ec2008f563d48cb5ff7a5644c761c4af25179f44b19bbc333c194bf
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: 'serving reach on the engine reading: continuous batching of concurrent
+    requests in its surgecore scheduler; a two-tier RAM and SSD prefix cache that
+    survives restarts; mixture-of-experts weights memory-mapped from the SSD with
+    only routed experts held in a capped GPU slab pool, so models larger than memory
+    run; Metal on Apple silicon only, one machine, natively implemented architectures
+    only with no fallback loader, which keeps it one below vllm'
+  value: Rust engine with Metal 4.1 kernels and Metal 4.0/3.2 fallback paths for Apple
+    silicon; continuous batching with concurrent requests (--cc); RAM and persistent
+    SSD prefix caches that restore across restarts; INT8 or FP16 KV; bounded mixture-of-experts
+    residency that streams experts from memory-mapped SafeTensors on the SSD; speculative
+    decoding with DFlash2, DSpark and MTP drafters; LoRA adapters; native implementations
+    of DeepSeek V3/V4/V4.1, Muse Glimmer, Inkling 2, Mistral Large 5, Qwen4 MoE and
+    Qwen3.5/Qwen3-Next, with image input on Qwen; OpenAI- and Anthropic-compatible
+    server, agent CLI launchers, .rax packer and macOS app.
+  relative_to: vllm
+  relation: one_below
+  confidence: medium
+  note: Inferrax batches concurrent requests, keeps prompt caches in memory and on
+    the SSD across restarts, and runs mixture-of-experts models far larger than a
+    Mac's memory by reading the experts each token needs from the SSD. It runs only
+    on Apple silicon, only the model families it implements itself, and on one machine,
+    so it sits a step below vLLM.
+  comparison:
+    last_attested: '2027-01-01'
+    sources:
+    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
+      shows: 'README: "Continuous batching of incoming requests, chunked prefill,
+        prefix caching", "Tensor, pipeline, data, expert, and context parallelism
+        for distributed inference" and "Disaggregated prefill, decode, and encode".'
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/erfanzar/inferrax/HEAD/README.md
+    shows: '"`src/scheduler.rs`, `vendor/surgecore/` — continuous batching, two-tier
+      RAM + SSD prefix caching"; "SafeTensors shards are `mmap`-ed read-only without
+      eagerly loading experts"; "Apple Silicon macOS only, inference-only."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 67c5204662723ffa11a4cb275ace6954a0823d2fdf85d03c21ecf7d9a0218954
+  - url: https://raw.githubusercontent.com/erfanzar/inferrax/HEAD/vendor/surgecore/README.md
+    shows: '"`src/engine` and `src/kv` are unmodified from [EasyDeL]"; the snapshot
+      omits the Python bindings and keeps "scheduler replay fixtures".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 93d91659535916a8f7f82189bd6229251171dee21b205aed6c342c40a3def415

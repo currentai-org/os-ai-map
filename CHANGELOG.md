@@ -18,6 +18,8 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- A daily load of the map's snapshot into database tables of its own, for the public API, which isn't open
+  yet ([#1461](https://github.com/currentai-org/os-ai-map/pull/1461)).
 - Eight tables in the export to the warehouse, for facts it left out: official pages, the main product of
   each shared artifact, end-of-life dates, old organization slugs, category order, and each category's
   stage, gaps and preferred signals
@@ -35,6 +37,9 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 - NCHLT named-entity corpora moves from 1 to 2 on adoption, now that its six single-language datasets count too
   ([#PRNUM](https://github.com/currentai-org/os-ai-map/pull/PRNUM)).
+- Four products move up on adoption after a fresh count: MCP Bundles and RewardBench from 3 to 4, Chandra from 2 to 3,
+  and FlashQLA from 1 to 2. Chandra now counts downloads of its model weights instead of its PyPI package
+  ([#1448](https://github.com/currentai-org/os-ai-map/pull/1448)).
 - Seven adoption scores now count downloads they had left out. Llama and SmolTalk move from 3 to 4 and AIFS from
   1 to 2 with their other models or datasets, and LlamaFirewall from 2 to 1 with its own package instead of stars.
   PyRIT, WhyLabs and Terminal-Bench keep their level. With SmolTalk at 4, Training & synthetic datasets moves from
