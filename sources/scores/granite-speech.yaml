@@ -14,65 +14,78 @@ openness:
       detail: fine-tuning notebooks and inference; no training pipeline
     license:
     - name: Apache-2.0
-      detail: granite-speech-5.0-470m-turboctc and every 3.x and 4.x checkpoint
+      detail: granite-speech-5.0-2b, granite-speech-5.0-470m-turboctc and every 3.x and 4.x checkpoint
     context:
       substitutable-variant:
         value: granite-speech-5.0-470m-turboctc-nc
-        detail: the same 470M architecture trained with GigaSpeech and SPGISpeech added, under CC-BY-NC-SA-4.0; its card
-          points commercial users to the Apache-2.0 model, which fully substitutes for it, so it does not set the score
+        detail: the same 470M architecture trained with GigaSpeech and SPGISpeech added, under CC-BY-NC-SA-4.0;
+          its card points commercial users to the Apache-2.0 model, which fully substitutes for it, so it
+          does not set the score
   governing_release: granite-speech-5.0 (470m-turboctc)
   confidence: medium
-  note: IBM's current Granite Speech 5.0 model and every earlier checkpoint are Apache-2.0 and download freely. The training
-    data are public corpora plus synthetic sets IBM has not released, and only fine-tuning notebooks are published. A
-    non-commercial 5.0 variant exists, but it is the same model trained on more data and IBM points commercial users
-    to the Apache-2.0 one.
-  raw: weights:open(safetensors and GGUF checkpoints on the Hub, ungated);data:partial(third-party public corpora named
-    in each card, plus synthetic sets that are not released);code:partial(fine-tuning notebooks and inference; no training
-    pipeline);license:Apache-2.0(granite-speech-5.0-470m-turboctc and every 3.x and 4.x checkpoint);substitutable-variant:granite-speech-5.0-470m-turboctc-nc(the
-    same 470M architecture trained with GigaSpeech and SPGISpeech added, under CC-BY-NC-SA-4.0; its card points commercial
-    users to the Apache-2.0 model, which fully substitutes for it, so it does not set the score)
-  last_verified: '2026-09-27'
+  note: IBM's current Granite Speech 5.0 models, 2B and 470M, and every earlier checkpoint are Apache-2.0
+    and download freely. The training data are public corpora plus synthetic sets IBM has not released,
+    and only fine-tuning notebooks are published. A non-commercial 5.0 variant exists, but it is the same
+    model trained on more data and IBM points commercial users to the Apache-2.0 one.
+  raw: weights:open(safetensors and GGUF checkpoints on the Hub, ungated);data:partial(third-party public
+    corpora named in each card, plus synthetic sets that are not released);code:partial(fine-tuning notebooks
+    and inference; no training pipeline);license:Apache-2.0(granite-speech-5.0-2b, granite-speech-5.0-470m-turboctc
+    and every 3.x and 4.x checkpoint);substitutable-variant:granite-speech-5.0-470m-turboctc-nc(the same
+    470M architecture trained with GigaSpeech and SPGISpeech added, under CC-BY-NC-SA-4.0; its card points
+    commercial users to the Apache-2.0 model, which fully substitutes for it, so it does not set the score)
+  last_verified: '2027-01-01'
   sources:
   - url: https://huggingface.co/api/models?author=ibm-granite&search=speech&limit=1000&expand[]=downloads&expand[]=createdAt&expand[]=tags&expand[]=gated
-    shows: 'Family listing: eleven ibm-granite speech repositories tagged "license:apache-2.0" and granite-speech-5.0-470m-turboctc-nc
-      tagged "license:cc-by-nc-sa-4.0", all ungated.'
-    accessed: '2026-09-27'
+    shows: Hub listing of IBM Granite speech repositories, all ungated, including "ibm-granite/granite-speech-5.0-470m-turboctc"
+      and the newer "ibm-granite/granite-speech-5.0-2b", tagged license:apache-2.0; only the -nc variant
+      is tagged license:cc-by-nc-sa-4.0.
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 277e3f77871b7114cbff58bfa74cedd6ecc82143eed3568c7dfe1174e0afc93e
+    content_sha256: fb4b438eae484e280ef2f114615335a1ad947aea525a5ac1797927f4b7624eca
     establishes:
     - weights
     - license
   - url: https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc/raw/main/README.md
-    shows: 'Card: "Granite Speech 5.0 TurboCTC is a compact 470 million parameter English ASR model"; "It was trained
-      on approximately 60,000 hours of English audio from public corpora"; "Our training data is entirely comprised of
-      publicly available datasets or of synthetic data generated from public corpora".'
-    accessed: '2026-09-27'
+    shows: 'Model card of Granite Speech 5.0 TurboCTC, now a multilingual model: "Our training data is entirely
+      composed of publicly available datasets or of synthetic data generated from public corpora", under
+      an Apache 2.0 license.'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: bc346dd8fed3b66303a112957bb35e0186913bf7f431af26058390dd69a93195
+    content_sha256: f751783521b10f7a063bde101b66d4617ec65d8ec878f24af0847160da902684
     establishes:
     - data
     - license
   - url: https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc-nc/raw/main/README.md
     shows: 'Card: "This model is intended for research and non-commercial use-only. See [Granite Speech 5.0 Turbo CTC](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc)
       if interested in commercial use."; "It was trained on approximately 75,000 hours of English audio from public corpora".'
-    accessed: '2026-09-27'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: a942cf3f7b64d0abca8088d1dfbf6f2858b956463727dd02fab1391674ac262e
+    content_sha256: eb2f8127b615621c9bdc904fdf18d3f2232eb2f350f6b71987ff02c3a329c5e0
     establishes:
     - license
   - url: https://raw.githubusercontent.com/ibm-granite/granite-speech-models/main/notebooks/finetune_granite_speech_5_turboctc.ipynb
-    shows: Fine-tuning notebook for Granite Speech 5.0 TurboCTC in the code repository.
-    accessed: '2026-09-27'
+    shows: Fine-tuning notebook in the code repository, titled "Fine-tuning `granite-speech-5.0-470m-turboctc` to a new language", with a Trainer-based training loop.
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 398b3057b7c04532802fe55ea945a757e03b9d3e6c6ca21ecce966ccc82eafbf
+    content_sha256: 7355c132ebf70ea42ec26acfd3a215008e0708fc3e36fb7d4d2d2c060a6ac144
     establishes:
     - code
   - url: https://raw.githubusercontent.com/ibm-granite/granite-speech-models/main/README.md
-    shows: 'README: "**License:** [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)".'
-    accessed: '2026-09-27'
+    shows: The code repository README says its models are "trained on public and synthetic data and, except for one research model, released under Apache 2.0" and now leads with granite-speech-5.0-2b as the most accurate model.
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 782c8594307ac8f8b1d299749b71f391aa7bc815778c6ba10604ba1deb9f5b50
+    content_sha256: d270523c18eacd09b153abbcc794a2425c9521dd600eff5c0dbcdbbb0303c3a8
     establishes:
+    - license
+  - url: https://huggingface.co/ibm-granite/granite-speech-5.0-2b/raw/main/README.md
+    shows: 'Model card of Granite Speech 5.0 2B, license: apache-2.0. It was trained on "390,000 hours of
+      audio from public corpora for ASR and AST as well as synthetic datasets"; the synthetic sets are not
+      linked.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: eee38ea28d381b4932bf6ca36027c09cfe0c26bab04b48c79d7b00abb4fd5d2c
+    establishes:
+    - data
     - license
 adoption:
   level: 3
