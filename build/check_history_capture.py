@@ -1,14 +1,15 @@
 """Did every history model capture its upstream's latest sweep?
 
-Why it exists. Each upstream feed keeps one sweep and replaces it every Sunday, and a history model
-adds that sweep under its date. A week not captured before the next sweep is gone for good, and the
+Why it exists. Each upstream feed keeps one sweep and replaces it at the next (daily for
+`signal_packages`, Sunday for the others), and a history model adds that sweep under its date
+(daily at 08:00 UTC). A sweep not captured before the next one is gone for good, and the
 platform sends no notice when a scheduled model run fails or reads a stale upstream. Ruling
 R-2026-11-28-d makes this check the notice: `.github/workflows/history-capture.yml` runs it Sunday
 and Wednesday at 10:00 UTC, and a failure opens an issue through `report-failure.yml`.
 
 What it compares. For each model in `currentai.osaimap_history` (R-2026-11-28-a), the latest
 `observed_date` it holds against the latest sweep date its upstream holds, taken from the same
-upstream column the model dates its rows by (R-2026-11-28-c). It compares each model with its own
+upstream column the model dates its rows by (R-2026-12-31-a). It compares each model with its own
 upstream, never with the calendar, so:
 
   * a successful run that read a stale upstream is caught: the model's date is behind;
@@ -21,7 +22,7 @@ Outcomes, one per model: `ok`; `behind` (the model's latest date is older than i
 `unreadable` (a query failed, including a table that does not exist yet); `no_sweep` (the upstream
 holds no dated row). Every outcome but `ok` exits 1. A model whose latest date is NEWER than its
 upstream's is reported as `ahead` and also fails: it means the model is dated by something other
-than the upstream sweep, which R-2026-11-28-c forbids.
+than the upstream sweep, which R-2026-12-31-a forbids.
 
 The two models in trial (R-2026-11-28-e, -f) run in scratch, so they have no production table to
 check. Each is added to `HISTORY_MODELS` when its review passes and it is created here. A model
