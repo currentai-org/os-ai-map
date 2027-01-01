@@ -2,79 +2,94 @@ product: qwen-omni
 openness:
   score: 1
   class: closed
-  governing_release: qwen3.5-omni
+  governing_release: qwen3.8-omni-flash
   components:
     weights:
       value: closed
-      detail: Qwen3.5-Omni is served only through Alibaba Cloud Model Studio; no Qwen3.5-Omni weights are
-        published on the Hub or in the QwenLM GitHub organization
+      detail: Qwen3.8-Omni-Flash is served only through Alibaba Cloud Model Studio; no Qwen3.8-Omni weights
+        are published on the Hub or in the QwenLM GitHub organization
     data:
       value: closed
-      detail: nothing is published for Qwen3.5-Omni
+      detail: nothing is published for Qwen3.8-Omni-Flash
     code:
       value: closed
-      detail: no code is published for Qwen3.5-Omni
+      detail: no training or inference code is published for Qwen3.8-Omni-Flash; Qwen-Live-Harness, the
+        open-source agent harness in the QwenLM organization, runs on the hosted Realtime API
     license:
     - name: Proprietary
-      detail: Qwen3.5-Omni is available only under Model Studio API terms
+      detail: Qwen3.8-Omni-Flash is available only under Model Studio API terms
     context:
       prior-release:
         value: distributed
         detail: 'Qwen3-Omni (and Qwen2.5-Omni): safetensors on the Hub, ungated, under Apache-2.0, with
           inference cookbooks and serving code only and no post-training data'
+      superseded-release:
+        value: Qwen3.5-Omni
+        detail: the earlier hosted release, still offered on Model Studio for spoken replies, with no weights
+          published; superseded by Qwen3.8-Omni-Flash and not scored
   confidence: high
-  note: 'Qwen3.5-Omni can only be used through Alibaba Cloud''s API, and no weights have been published
-    for it; Qwen3.8-Omni-Flash is hosted only too. The previous generation, Qwen3-Omni, remains downloadable
-    under Apache 2.0. The open line trails the vendor''s closed release. A separate availability attribute
-    that would record that gap is tracked in #727.'
-  raw: 'weights:closed(Qwen3.5-Omni is served only through Alibaba Cloud Model Studio; no Qwen3.5-Omni weights
-    are published on the Hub or in the QwenLM GitHub organization);data:closed(nothing is published for
-    Qwen3.5-Omni);code:closed(no code is published for Qwen3.5-Omni);license:Proprietary(Qwen3.5-Omni is
-    available only under Model Studio API terms);prior-release:distributed(Qwen3-Omni (and Qwen2.5-Omni):
-    safetensors on the Hub, ungated, under Apache-2.0, with inference cookbooks and serving code only and
-    no post-training data)'
+  note: 'Qwen3.8-Omni-Flash, the current release, and Qwen3.5-Omni before it can only be used through Alibaba
+    Cloud''s API, and no weights have been published for either. Qwen3-Omni, the newest release with downloadable
+    weights, remains available under Apache 2.0, so the open line trails the vendor''s closed releases.
+    A separate availability attribute that would record that gap is tracked in #727.'
+  raw: 'weights:closed(Qwen3.8-Omni-Flash is served only through Alibaba Cloud Model Studio; no Qwen3.8-Omni
+    weights are published on the Hub or in the QwenLM GitHub organization);data:closed(nothing is published
+    for Qwen3.8-Omni-Flash);code:closed(no training or inference code is published for Qwen3.8-Omni-Flash;
+    Qwen-Live-Harness, the open-source agent harness in the QwenLM organization, runs on the hosted Realtime
+    API);license:Proprietary(Qwen3.8-Omni-Flash is available only under Model Studio API terms);prior-release:distributed(Qwen3-Omni
+    (and Qwen2.5-Omni): safetensors on the Hub, ungated, under Apache-2.0, with inference cookbooks and
+    serving code only and no post-training data);superseded-release:Qwen3.5-Omni(the earlier hosted release,
+    still offered on Model Studio for spoken replies, with no weights published; superseded by Qwen3.8-Omni-Flash
+    and not scored)'
   last_verified: '2026-09-27'
   sources:
   - url: https://huggingface.co/api/models/Qwen/Qwen3-Omni-30B-A3B-Instruct?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings
-    shows: 'Hub metadata for Qwen3-Omni-30B-A3B-Instruct: gated false, safetensors weight shards, card license other
-      with license_name apache-2.0'
-    accessed: '2026-09-26'
+    shows: 'Hub metadata for Qwen3-Omni-30B-A3B-Instruct: gated false, safetensors weight shards, card license
+      other with license_name apache-2.0'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 742a9ba85f3ae470a337e98141bfa9291ce3b04e1c65a8d1048bf8497c9ea3d9
+    content_sha256: ad64faec14bcc436116d19ca8078d0e2f0c061ae3394713e9d2d0736f807d661
   - url: https://cdn.jsdelivr.net/gh/QwenLM/Qwen3-Omni@main/LICENSE
-    shows: The repository LICENSE is the Apache License, Version 2.0, with no added field-of-use or revenue clause
-    accessed: '2026-09-26'
+    shows: The repository LICENSE is the Apache License, Version 2.0, with no added field-of-use or revenue
+      clause
+    accessed: '2027-01-01'
     http_status: 200
     content_sha256: 8d5eb5f806d01e8f5ea2c5a52f7d68ebc54b196b1cfbe1cd5dfa4b94e482a9c6
   - url: https://cdn.jsdelivr.net/gh/QwenLM/Qwen3-Omni@main/README.md
-    shows: 'Repository README: model downloads, inference and vLLM serving instructions and cookbooks; no training
-      scripts and no post-training dataset links'
-    accessed: '2026-09-26'
+    shows: 'Repository README: model downloads, inference and vLLM serving instructions and cookbooks; no
+      training scripts and no post-training dataset links'
+    accessed: '2027-01-01'
     http_status: 200
     content_sha256: 013dbbd14768e7767a05d6a5da8dffecd0b8f36938eedaa6a5000c26484f4603
   - url: https://huggingface.co/api/models?author=Qwen&search=Qwen3.5-Omni&limit=100
     shows: 'An empty list: no Qwen3.5-Omni weights are published under the Qwen organization on the Hub'
-    accessed: '2026-09-27'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  - url: https://huggingface.co/api/models?author=Qwen&search=Qwen3.8-Omni&limit=100
+    shows: 'An empty list: no Qwen3.8-Omni weights are published under the Qwen organization on the Hub'
+    accessed: '2027-01-01'
     http_status: 200
     content_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
     establishes:
     - weights
   - url: https://www.alibabacloud.com/help/en/model-studio/qwen-omni
-    shows: 'Model Studio Qwen-Omni documentation (last updated Sep 18, 2026): "Choose Qwen3.8-Omni-Flash
-      for text analysis and Qwen3.5-Omni for speech output", called through the DashScope API as qwen3.5-omni-plus
-      and qwen3.8-omni-flash with an API key; no download.'
-    accessed: '2026-09-27'
+    shows: 'Model Studio Qwen-Omni page, "Last Updated:Dec 22, 2026": "Choose an example by output type:
+      Qwen3.8-Omni-Flash for text analysis, or Qwen3.5-Omni for speech generation."; each is called by model
+      name through the API with an API key, and no download is offered.'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: dc1fd339c4b3cc5320b209c75a2dcf62df13a519efca637f38d9c8a6aa127345
+    content_sha256: ecdec4d7b4c3e5bc9645650329a112209a827fdf4b629c2fe064d28c92b1f6b9
     establishes:
     - weights
     - license
   - url: https://api.github.com/search/repositories?q=org:QwenLM+omni
     shows: 'GitHub search of the QwenLM organization for omni: four repositories, Qwen3-Omni, Qwen2.5-Omni,
-      Qwen-Live-Harness and Omnilingua-Bench; no Qwen3.5-Omni code or data repository.'
-    accessed: '2026-09-27'
+      Qwen-Live-Harness ("An open-source agent harness powered by the Qwen Omni Realtime API") and Omnilingua-Bench;
+      no Qwen3.5-Omni or Qwen3.8-Omni code or data repository.'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 782148f9b029ea4d16fb71cf59399982526c2a1601e9651046e3b107c38cd842
+    content_sha256: 8ef4757601d991a180782e8ededc5782fdb06c418a70e18ef67bdee009aa0ded
     establishes:
     - data
     - code
@@ -84,7 +99,7 @@ adoption:
   signal_type: usage_volume
   confidence: high
   note: Hugging Face downloads over the trailing 30 days, summed across Alibaba's own Qwen3-Omni and Qwen2.5-Omni
-    checkpoints. Use of the hosted Qwen3.5-Omni API is not counted.
+    checkpoints. Use of the hosted Qwen-Omni APIs is not counted.
   last_verified: '2026-11-08'
   derived_from:
     observation_snapshot_id: d16c5435f7d3e101bf6430dcfe978d1bf623c8d0a130082636c90f19d5c74f06
@@ -107,9 +122,9 @@ capability:
   value: Qwen3.8-Omni-Flash, the current release, is hosted on Alibaba Cloud Model Studio. It takes text,
     images, audio and video in one request and answers in text, with a 1M-token context, tool calling and
     web search; its realtime variant, Qwen3.8-Omni-Flash-Realtime, holds full-duplex audio and video conversations
-    and answers in text and speech. Qwen3.5-Omni, the earlier hosted release, remains the model for spoken
-    replies over the non-realtime API, with voice cloning. The open-weight Qwen3-Omni takes the same four
-    inputs and answers in text and streaming speech.
+    and answers in text and speech. Qwen3.5-Omni, the earlier hosted release, also answers in speech over
+    the non-realtime API, with voice cloning. The open-weight Qwen3-Omni takes the same four inputs and
+    answers in text and streaming speech.
   confidence: high
   note: Qwen3.8-Omni-Flash understands audio and video natively alongside images and text, and its realtime
     version holds live spoken conversations, answering in speech as well as text. Both are served only through
