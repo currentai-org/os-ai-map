@@ -15,32 +15,39 @@ openness:
   confidence: high
   note: GPT-4o is available only through the OpenAI API, with no downloadable weights. OpenAI publishes
     neither its training data nor its training code.
-  last_verified: '2026-11-12'
+  last_verified: '2027-01-01'
   raw: weights:closed;data:closed;code:closed;license:Proprietary(API-only)
   sources:
   - url: https://developers.openai.com/api/docs/models/gpt-4o
-    shows: 'OpenAI API model page describing GPT-4o as "is our versatile, high-intelligence flagship model"
-      that "accepts both text and image inputs, and produces text outputs", sold per token ("Pricing is
-      based on the number of tokens used") and pinned through API snapshots ("Snapshots let you lock in
-      a specific version of the model"). Searched the body for weights, download, open-weight and Hugging
-      Face: none, and no training corpus or training code is published.'
-    accessed: '2026-11-12'
+    shows: 'OpenAI''s API model page for GPT-4o says it "accepts both text and image inputs, and produces
+      text outputs", sells it per token ("Pricing is based on the number of tokens used, or other metrics
+      based on the model type") and now adds "This model is deprecated." Searched the page for weights,
+      download, open-weight, Hugging Face, training data, training code and license: none.'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 3be4550bea0abf8aeb7aec11c5b3438fc6107214d87284afce9d3cb3d91b05d0
+    content_sha256: ae29725fc84bc9dcf1a331fbe9c8a4fe9f74a7b0ad98ace33cbc5319d9a0dadb
     establishes:
     - weights
     - data
     - code
-    - license
   - url: https://artificialanalysis.ai/models/gpt-4o
-    shows: Artificial Analysis states "GPT-4o (Nov '24) is a proprietary model and OpenAI has not disclosed
-      the model size or parameter count" and measures it only on the vendor endpoint - "generates output
-      at 167.9 tokens per second (based on OpenAI"; no open-weights provider is listed.
-    accessed: '2026-09-29'
+    shows: Artificial Analysis says "GPT-4o (Nov '24) is a proprietary model and OpenAI has not disclosed
+      the model size or parameter count" and measures it only through OpenAI's own API ("based on OpenAI's
+      API").
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 6f03fdd0816e5309785ea4f568cf7e95bed2ed6bbd6817fcb833feb2f29e63d7
+    content_sha256: a0cd766ee9e5d37cef7decb3e2fe67eb467b0814f46bde447c9be92c90b86d79
     establishes:
     - weights
+    - license
+  - url: https://openai.com/policies/services-agreement/
+    shows: 'OpenAI Services Agreement, which governs GPT-4o on the API: "Customer obtains only a limited
+      right to use the Services", and customers may not "Reverse Engineer any aspect of the Services or
+      the systems used to provide the Services".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0776f92b988923a9f3c90f928211114631ae3bcf33911e6ce7814875f050abdc
+    establishes:
     - license
 adoption:
   level: null

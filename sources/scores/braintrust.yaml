@@ -10,71 +10,78 @@ openness:
       detail: OSI, client SDKs only; JS/TS repo is Apache-2.0, Python package metadata declares MIT
     self-host:
       value: enterprise-only
-      detail: hybrid
+      detail: customer's own cloud, operated by Braintrust
     context:
       platform:
         value: proprietary
         detail: Brainstore custom DB, evals/tracing/automation all SaaS
   confidence: high
   note: Braintrust's client SDKs for logging, tracing and evaluations are open source under Apache-2.0.
-    The Brainstore backend, dashboards and automation are proprietary, and the only self-hosting route is
-    an Enterprise-plan hybrid deployment where Braintrust runs the UI and authentication, so the platform
-    itself is closed.
+    The Brainstore backend, dashboards and automation are proprietary, and new customers can keep data in
+    their own cloud only on the Enterprise plan, where Braintrust still operates the deployment, so the
+    platform itself is closed.
   raw: source:closed;license:Apache-2.0(OSI, client SDKs only; JS/TS repo is Apache-2.0, Python package
-    metadata declares MIT);self-host:enterprise-only(hybrid);platform:proprietary(Brainstore custom DB,
-    evals/tracing/automation all SaaS)
-  last_verified: '2026-09-29'
+    metadata declares MIT);self-host:enterprise-only(customer's own cloud, operated by Braintrust);platform:proprietary(Brainstore
+    custom DB, evals/tracing/automation all SaaS)
+  last_verified: '2027-01-01'
   sources:
   - url: https://github.com/braintrustdata/braintrust-sdk
-    shows: Repository README - "This repository contains Braintrust's JavaScript/TypeScript SDKs and integrations",
-      with the core SDK described as being "for logging, tracing, evals, and CLI". Its License section reads
-      Apache-2.0. Nothing in the repository is the platform itself.
-    accessed: '2026-08-13'
+    shows: GitHub page of the Braintrust JavaScript SDK repository (the old braintrust-sdk address redirects
+      here); the README says "This repository contains Braintrust's JavaScript/TypeScript SDKs and integrations"
+      and the sidebar shows an Apache-2.0 license.
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 67b40e12540ea77b2a06da3181f07e9ca2e0141b8bd13d3a5f8afb00bec74722
+    content_sha256: 5684ea519dc4e5779187ca3592992efb6588f9217e5f45e58b348da1b77e1520
     establishes:
     - license
   - url: https://raw.githubusercontent.com/braintrustdata/braintrust-sdk/main/LICENSE
     shows: The SDK repository license file is the Apache License text, with "Licensed under the Apache License,
       Version 2.0" and "Copyright 2023 Braintrust Data LLC".
-    accessed: '2026-09-29'
+    accessed: '2027-01-01'
     http_status: 200
     content_sha256: 298fa93827e185134178c06f5853558944f3d408d6a8148df892eed6b327836f
     establishes:
     - license
   - url: https://raw.githubusercontent.com/braintrustdata/braintrust-sdk/main/README.md
-    shows: The SDK repository README says "This repository contains Braintrust's JavaScript/TypeScript SDKs
-      and integrations" and lists the core package as "Core JavaScript/TypeScript SDK for logging, tracing,
-      evals, and CLI." with a license section of "Apache-2.0".
-    accessed: '2026-09-29'
+    shows: The SDK README says "This repository contains Braintrust's JavaScript/TypeScript SDKs and integrations",
+      lists the core package as "Core JavaScript/TypeScript SDK for logging, tracing, and evals." and ends
+      with a License section of Apache-2.0.
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: ab1bdd7e8cd200592b1fb48ed0e970ec6adc4da008aa874fce602a17b582d5ca
+    content_sha256: f8f901820c29b9d6c5026fa0c7c56bdfe57fb0713109873f7433c4a70aec83cf
     establishes:
     - license
   - url: https://raw.githubusercontent.com/braintrustdata/braintrust-sdk-python/main/py/pyproject.toml
     shows: The Python SDK package metadata describes the package as "SDK for integrating Braintrust" and
       declares its license as "license = " MIT.
-    accessed: '2026-09-29'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 56fce6f0d57ba09e79f3569b3d1a3eb1e944b22ba84c8efff99c706446557c73
+    content_sha256: ed3f5400aeda1f4d5bf6d16ec46d2e6e3cff7c1211f331c23a870100c51d45f9
     establishes:
     - license
   - url: https://www.braintrust.dev/
-    shows: The homepage describes the proprietary backend, "Brainstore, the database built for AI data at
-      scale", and offers only "Deploy Brainstore data plane on your own infrastructure" for self-hosting,
-      next to "SOC 2 Type II certified".
-    accessed: '2026-09-29'
+    shows: 'The homepage presents the hosted platform and its database, "Brainstore, the observability database.",
+      and links only to "Open source libraries and tools" on GitHub. Searched the page for self-host and
+      source code: none.'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 29d8d2deb5dd0959c8899d47aa9e2f99316cc596381cff215c151385fd6930e7
+    content_sha256: b294c32d16a2c5908807234fd5b90483588b4036f8b67922cb5e48c1d4364e03
     establishes:
     - source
-  - url: https://www.braintrust.dev/docs/admin/self-hosting
-    shows: The self-hosting docs say "Braintrust offers a self-hosted deployment option that separates data
-      storage from platform management" and that "Braintrust provides the managed UI, authentication, and
-      platform updates", with the option limited to the "Enterprise plan".
-    accessed: '2026-09-29'
+  - url: https://docs.braintrust.dev/admin/deployment
+    shows: 'Deployment options, hosted or in the customer''s own cloud: "The data plane runs inside your
+      dedicated cloud environment", while "Braintrust operates both planes in each option".'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 4ef26905e6c767a594ee0cf3ecd9eb08f02b3ef3c155791436d60f066c103427
+    content_sha256: 9924df847a7f43cf2d8b12d78752724b7f15a7a9fdff9738b76de35b0b22fc8e
+    establishes:
+    - self-host
+  - url: https://docs.braintrust.dev/plans-and-limits
+    shows: 'Plans page: the Enterprise plan has "flexible deployment options, including BYOC", while Starter
+      and Pro are hosted only.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 36968d4e003c57199bf18a7e022d0b5a8b84259d10dca0aa00552eb32df5b001
     establishes:
     - self-host
 adoption:

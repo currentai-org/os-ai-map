@@ -5,10 +5,11 @@ openness:
   components:
     weights:
       value: open
-      detail: safetensors behind a click-through contact-sharing gate
+      detail: safetensors; 2.0 is ungated, and the March 2026 release sits behind a click-through contact-sharing
+        gate
     data:
       value: closed
-      detail: the card names no training corpus
+      detail: neither card names a training corpus
     code:
       value: partial
       detail: transformers inference code only
@@ -16,28 +17,50 @@ openness:
     - name: Apache-2.0
       detail: OSI
   confidence: medium
-  note: Cohere Transcribe's weights are Apache-2.0, an OSI-approved license, behind a gate that asks only for contact
-    details. Cohere does not say what the model was trained on and publishes inference code alone.
-  raw: weights:open(safetensors behind a click-through contact-sharing gate);data:closed(the card names no training
-    corpus);code:partial(transformers inference code only);license:Apache-2.0(OSI)
-  last_verified: '2026-09-27'
+  note: Cohere Transcribe's weights are Apache-2.0, an OSI-approved license. The current 2.0 release has
+    no access gate, and the March 2026 release asks only for contact details. Cohere does not say what the
+    model was trained on and publishes inference code alone.
+  raw: weights:open(safetensors; 2.0 is ungated, and the March 2026 release sits behind a click-through
+    contact-sharing gate);data:closed(neither card names a training corpus);code:partial(transformers inference
+    code only);license:Apache-2.0(OSI)
+  last_verified: '2027-01-01'
   sources:
   - url: https://huggingface.co/api/models/CohereLabs/cohere-transcribe-03-2026
-    shows: '"license:apache-2.0" tag, "gated":"auto", with model.safetensors in the file list.'
-    accessed: '2026-09-27'
+    shows: 'Hub record for the March 2026 release, "CohereLabs/cohere-transcribe-03-2026": license apache-2.0, gated auto, with model.safetensors in the file list.'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 40c400c8c3406378ae7ac396807015c9d596bf260735afdfb236eca7d821f307
+    content_sha256: 93bc346ce4755ded76ab48233971e449467cb2b0a245fff44c97c570dfe5fa3b
     establishes:
     - weights
     - license
   - url: https://huggingface.co/CohereLabs/cohere-transcribe-03-2026
-    shows: 'Model page: "You need to agree to share your contact information to access this model"; the card describes
-      the architecture ("trained from scratch") and inference with transformers, and names no training dataset.'
-    accessed: '2026-09-27'
+    shows: 'The March 2026 model page asks users to share contact details first: "You need to agree to share
+      your Hugging Face information to access this model". The card says "This model is governed by an Apache
+      2.0 license." and covers inference through transformers. It names no training corpus.'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: b1c06450926565d62bb8dc44b018dfa1a7e743f187d7c96a5d569f7ebc4e5232
+    content_sha256: 8d2f0c443404ebf2732c34606c2f89b014e992fc325b1f527d1b6d2504aac235
     establishes:
     - weights
+    - data
+    - code
+  - url: https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0
+    shows: 'Hub record for the newer "CohereLabs/cohere-transcribe-2.0": license apache-2.0, not gated,
+      with model.safetensors in the file list.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: f56155de617fb9f0fd28b3e0ee063985a9d8ce9294869c46ebcdc0a05a2e43de
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/main/README.md
+    shows: 'Cohere Transcribe 2 card, license: apache-2.0: the objective is "supervised cross-entropy on
+      output tokens, trained from scratch", with usage through transformers. Searched it for training corpus,
+      hours and training data: none.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 7767af78604a230f54d4743f21a3ec6b1ea5314ccbf5082b9a554877358b185a
+    establishes:
     - data
     - code
 adoption:
