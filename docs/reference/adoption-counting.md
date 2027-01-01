@@ -1,6 +1,6 @@
 # What counts toward adoption
 
-**Status:** draft. It decides what to count, for agents and people alike. It turns nothing automatic on: an agent's
+**Status:** approved 2027-01-01. It decides what to count, for agents and people alike. It turns nothing automatic on: an agent's
 decision still reaches the map through a person until ADR-007 lists adoption as a tested kind of decision.
 [The adoption guide](adoption.md) explains the axis. Where the two disagree, the guide and the
 [rulings log](../rulings/log.yaml) win until this file is corrected.
