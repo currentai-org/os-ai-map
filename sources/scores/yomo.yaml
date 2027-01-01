@@ -25,7 +25,7 @@ openness:
     is in src/ - router zipper serverless host tool invoker LLM and model providers auth and TLS - with no
     second license and no license key. Vivgrid sells a separate hosted serverless platform that the repo neither
     references nor requires);full-runtime-in-repo(Rust core+QUIC+multi-language SDKs);managed-hosting-by-Vivgrid-optional
-  last_verified: '2026-09-29'
+  last_verified: '2027-01-01'
   sources:
   - url: https://github.com/yomorun/yomo/blob/main/Cargo.toml
     shows: license = "Apache-2.0", name = "yomo", version = "2.0.4"
@@ -34,75 +34,69 @@ openness:
     shows: README License section links Apache License 2.0; Rust core, QUIC, serverless SDKs public
     accessed: '2026-07-09'
   - url: https://raw.githubusercontent.com/yomorun/yomo/main/Cargo.toml
-    shows: '[package] name = "yomo", version = "2.0.6", edition = "2024", license = "Apache-2.0", description
-      "A QUIC-based runtime for AI-LLM tool routing and serverless execution". The license is declared here
-      rather than in a root LICENSE file, which is why the GitHub API reports license null for this repo.'
-    accessed: '2026-08-12'
+    shows: Cargo.toml for the yomo package declares license "Apache-2.0" and the description "A QUIC-based
+      runtime for AI-LLM tool routing and serverless execution".
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 6ea01fafd6d3be812d16ac1e5311b51b784c6c4472b46a9a2a8afc64b78d0b3f
+    content_sha256: 79962238c32c2f1d410d8d2667b8d61fdfe2907cbd6edf5024cec173184763ff
     establishes:
     - license
   - url: https://api.github.com/repos/yomorun/yomo/contents/src
-    shows: 'The published runtime, module by module: agent_loop.rs, auth.rs, bridge.rs, client.rs, connector.rs,
-      http_auth.rs, llm_api.rs, llm_provider/, llm_stream_mapper.rs, metadata_mgr.rs, model_api.rs, model_api_provider/,
-      openai_http_mapping.rs, router.rs, serve_config.rs, serverless.rs, tls.rs, tool_api.rs, tool_invoker.rs,
-      tool_mgr.rs, zipper.rs and bin/. Routing, the serverless host, tool invocation, the OpenAI-compatible
-      surface, auth and transport are all here; nothing is stubbed out to a hosted service.'
-    accessed: '2026-08-12'
+    shows: GitHub API listing of the src directory, where the runtime is published module by module, such
+      as "llm_stream_mapper.rs", "provider_error_notifier.rs" and "https://api.github.com/repos/yomorun/yomo/contents/src/serverless.rs?ref=".
+      No enterprise, ee or proprietary directory is listed.
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: f8daafafbf3b5e9a7eca5349d759f65c39e07331e5f103983426ef97ebedf72d
+    content_sha256: 9480e7934674b6f2c2c98f32db022969a2c200691c83c2a28c97ee90fc67ff08
     establishes:
     - source
     - core-gated
   - url: https://vivgrid.com/
-    shows: Vivgrid sells "serverless LLM function calling that lets enterprise AI agents run their tools
-      in the cloud - with observability, evaluation, and globally distributed inference built in", with
-      a free tier and $200/month in credits for maintainers of approved open-source projects. The landing
-      page does not mention YoMo at all, so what is sold is a hosted platform beside the framework rather
-      than a piece of it.
-    accessed: '2026-08-12'
+    shows: Vivgrid, from the company behind YoMo, sells "serverless LLM function calling with observability,
+      evaluation, and global inference built in" as a hosted platform. The page links the yomorun GitHub
+      organization and offers no paid edition of YoMo.
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: e9a351d735ab01dd0784220cfe5f2b9f97af9afc0e18a75352761f5ac5809482
+    content_sha256: f8fe11b35137b9a5410ece896d90e69a4d105ac4864ea1c33d22d03cc76fcf23
     establishes:
     - core-gated
   - url: https://docs.rs/crate/yomo/latest/source/Cargo.toml
-    accessed: '2026-09-29'
+    accessed: '2027-01-01'
     establishes:
     - license
     http_status: 200
-    content_sha256: e88180518041767774ac5c4c3e684260d790edf9ba75cf459d4da2a0a963a7bf
-    shows: The published crate manifest of yomo, browsed on docs.rs, declares the license as "Apache-2.0"
-      and the repository as "https://github.com/yomorun/yomo", with the crate description "A QUIC-based
+    content_sha256: bc709d8f17dce1c90fa4bcac5206bfeddb0e8659a5ee1ca63cc2107511a6c482
+    shows: Cargo.toml for the yomo package declares license "Apache-2.0" and the description "A QUIC-based
       runtime for AI-LLM tool routing and serverless execution".
   - url: https://docs.rs/crate/yomo/2.1.3/source/README.md
-    accessed: '2026-09-29'
+    accessed: '2027-01-01'
     establishes:
     - license
     http_status: 200
-    content_sha256: 3eddad2de4f2b7756cb17b0a39eeb1800bf9e6ae6dee9fbeaa931db5376eae12
+    content_sha256: 3ae359f1fc42e85bd2f9ebafbfbe1af3b971d372a2229e8c848e33e36da87e72
     shows: The README of the published yomo 2.1.3 crate ends with a License section reading "[Apache License
       2.0](http://www.apache.org/licenses/LICENSE-2.0.html)".
   - url: https://docs.rs/crate/yomo/2.1.3/source/src/
-    accessed: '2026-09-29'
+    accessed: '2027-01-01'
     establishes:
     - source
     - core-gated
     http_status: 200
-    content_sha256: 74d0ff64bf462842674f038f7e502ab8f9f28b88f444139eb2b43825fc3bda4e
+    content_sha256: 78ddf8fe5691fe494ce5d3b75873d136c9b10cdb25fde83e1a4ad6827880127f
     shows: 'The docs.rs source browser for yomo 2.1.3 lists the runtime under src/: "agent_loop.rs", "auth.rs",
       "router.rs", "serverless.rs", "tls.rs", "tool_invoker.rs", "zipper.rs", "llm_provider" and "model_api_provider",
       so routing, the serverless host, tool invocation, auth and transport ship in the crate, and the description
       reads "A QUIC-based runtime for AI-LLM tool routing and serverless execution". Searched the listing
       for a second license, enterprise or license-key module: none.'
   - url: https://vivgrid.com/
-    accessed: '2026-09-29'
+    accessed: '2027-01-01'
     establishes:
     - core-gated
     http_status: 200
-    content_sha256: 4a483dde8a578dcd9369054b6478cab3d2f43beed5b8f9ca9b345aa159f3e1e7
-    shows: 'Vivgrid describes itself as "serverless LLM function calling that lets enterprise AI agents
-      run their tools in the cloud", a hosted platform; it offers "Maintainers of approved open-source projects
-      can request $200/month in free credits." Searched the body for self-host, on-prem and license: none.'
+    content_sha256: f8fe11b35137b9a5410ece896d90e69a4d105ac4864ea1c33d22d03cc76fcf23
+    shows: Vivgrid describes itself as "serverless LLM function calling that lets enterprise AI agents run
+      their tools in the cloud", a hosted platform; "Maintainers of approved open-source projects can request
+      $200/month in free credits."
 adoption:
   level: 2
   reach: 1K-10K stars
