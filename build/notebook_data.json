@@ -32733,33 +32733,33 @@
           "org_slug": "openbmb",
           "org": "OpenBMB",
           "type": "model",
-          "description": "MiniCPM-o is OpenBMB's omni-modal model line for live, full-duplex interaction on phones and other devices. MiniCPM-o 4.5, a 9B model built from SigLIP2, Whisper-medium, CosyVoice2 and Qwen3-8B, watches video and listens to audio at the same time as it answers in text and speech, and can clone a voice from a short reference clip. It shares a repository with MiniCPM-V.",
+          "description": "MiniCPM-o is OpenBMB's omni-modal model line for live, full-duplex interaction on phones and other devices. Its models watch video and listen to audio at the same time as they answer in text and speech, and MiniCPM-o 5.5 also reasons and calls tools while the conversation continues. It shares a repository with MiniCPM-V.",
           "openness": {
             "score": 3,
             "class": "open_weights",
-            "governing_release": "minicpm-o-4.5",
-            "components": "weights:open(safetensors and the speech decoder on the Hub, ungated);data:described(the 4.5 card mentions curated post-training data and professional voice-actor recordings; none is published for 4.5);code:partial(the shared finetune/ scripts name MiniCPM-o 2.6; 4.5 is fine-tuned through LLaMA-Factory and SWIFT guides);license:Apache-2.0(OSI; every MiniCPM-o checkpoint)",
+            "governing_release": "minicpm-o-5.5",
+            "components": "weights:open(MiniCPM-o 5.5 safetensors and its speech decoder on the Hub, ungated);data:closed(the 5.5 card says only that the model learned from multimodal training data; no dataset is named or published);code:partial(inference and serving code for 5.5; fine-tuning goes through LLaMA-Factory and SWIFT guides, none of which names 5.5);license:Apache-2.0(OSI; MiniCPM-o 5.5 weights and code, as for MiniCPM-o 4.5 and 2.6);superseded-release:MiniCPM-o 4.5(2026-02, still published under Apache-2.0, as is MiniCPM-o 2.6 (2025-01); superseded by 5.5 and not scored for openness)",
             "confidence": "high",
-            "note": "MiniCPM-o 4.5 is Apache 2.0 and ships its speech decoder with the weights. OpenBMB describes its post-training data and voice recordings but publishes neither, and offers fine-tuning guides rather than its own training recipe.",
-            "last_verified": "2026-09-27",
+            "note": "MiniCPM-o 5.5, the current release, is Apache 2.0 and ships its speech decoder with the weights. OpenBMB does not name or release the training data for 5.5, and publishes inference and serving code for it but no training recipe.",
+            "last_verified": "2027-01-01",
             "sources": [
               {
-                "url": "https://huggingface.co/api/models/openbmb/MiniCPM-o-4_5?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings&expand[]=private&expand[]=disabled",
-                "shows": "Hub metadata for MiniCPM-o-4_5: gated false, four safetensors shards plus a token2wav speech decoder, card license apache-2.0",
-                "accessed": "2026-12-12",
+                "url": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings&expand[]=private&expand[]=disabled",
+                "shows": "Hub record for openbmb/MiniCPM-o-5_5: \"gated\":false, \"private\":false, \"disabled\":false, cardData \"license\":\"apache-2.0\"; weights in \"model-00001-of-00016.safetensors\" to \"model-00016-of-00016.safetensors\", with the speech decoder under \"assets/token2wav_causal_vocoder/flow.pt\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "f6d3747a4560ca74d67a264d753c31daf26a0ec6ed529c50cabe60835d693726",
+                "content_sha256": "26ac181163a1176fc0d305cd9106c5ef302507ea44800be787a5bd14106612e6",
                 "establishes": [
                   "weights",
                   "license"
                 ]
               },
               {
-                "url": "https://huggingface.co/openbmb/MiniCPM-o-4_5/raw/main/README.md",
-                "shows": "\"Built on carefully designed post-training data and professional voice-actor recordings\"; \"We support fine-tuning with LLaMA-Factory, SWIFT\"; \"The MiniCPM-o/V model weights and code are open-sourced under the Apache-2.0 license\"",
-                "accessed": "2026-09-27",
+                "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5/raw/main/README.md",
+                "shows": "Card: \"The MiniCPM-o 5.5 model weights and code are released under the\" \"Apache License 2.0\"; \"MiniCPM-o 5.5 generates responses from patterns learned in multimodal training data\"; \"ready-to-run inference across\" vLLM, SGLang-Omni and llama.cpp-omni",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "4afc013f5f1e4471bdbee28515eb5be802ea2c80c8d89d4107c4d4aec439577a",
+                "content_sha256": "92acb82825e68134492fc4c907e65bb5d74fcef8fb17852879d89e0b3f1a713a",
                 "establishes": [
                   "data",
                   "code",
@@ -32767,11 +32767,42 @@
                 ]
               },
               {
-                "url": "https://huggingface.co/api/models?author=openbmb&search=MiniCPM-o&limit=100",
-                "shows": "Every MiniCPM-o checkpoint tagged license:apache-2.0",
-                "accessed": "2026-09-27",
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/docs/minicpm_o5dot5_en.md",
+                "shows": "MiniCPM-o 5.5 developer guide: \"Code and model weights are released under the\" \"Apache-2.0 License\"; its quick start covers \"Inference with Transformers\" and \"Inference with high-performance serving engines\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "46d212672fac7260c0a5f483ea692148ad675cac8f08958b13a5c5beaa2432fb",
+                "content_sha256": "2a10e0e9427b82a9a2a29a398f6c62609ba687b86a09a01d5e9d5ba699baa3ed",
+                "establishes": [
+                  "code",
+                  "license"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/docs/deployment_en.md",
+                "shows": "Deployment and training guide: \"We support fine-tuning with LLaMA-Factory, SWIFT\"; its guide table has columns for \"MiniCPM-V 4.7\" and \"Previous MiniCPM-V/o Models\" and does not name MiniCPM-o 5.5",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "41912d599a6ac31a0954c1fd1d7ca56f0fc1f85b6273ba628c2aba29f4c469d1",
+                "establishes": [
+                  "code"
+                ]
+              },
+              {
+                "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/LICENSE",
+                "shows": "LICENSE is the Apache License, \"Version 2.0, January 2004\"",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "186c8635e1f88660ec113f4935867a612e35b3124aca5c712d97e2e33d7eb677",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models?author=openbmb&search=MiniCPM-o&limit=100",
+                "shows": "Hub search: \"openbmb/MiniCPM-o-5_5\", \"openbmb/MiniCPM-o-5_5-gguf\", \"openbmb/MiniCPM-o-4_5\" and \"openbmb/MiniCPM-o-2_6\" each tagged \"license:apache-2.0\"",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "0339c5880a5ff67f673a38d8a2583031135cccb38566494df90d7ac06dbd1366",
                 "establishes": [
                   "license"
                 ]
@@ -32785,7 +32816,7 @@
                 "parts": [
                   {
                     "value": "open",
-                    "detail": "safetensors and the speech decoder on the Hub, ungated"
+                    "detail": "MiniCPM-o 5.5 safetensors and its speech decoder on the Hub, ungated"
                   }
                 ]
               },
@@ -32794,8 +32825,8 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "described",
-                    "detail": "the 4.5 card mentions curated post-training data and professional voice-actor recordings; none is published for 4.5"
+                    "value": "closed",
+                    "detail": "the 5.5 card says only that the model learned from multimodal training data; no dataset is named or published"
                   }
                 ]
               },
@@ -32805,7 +32836,7 @@
                 "parts": [
                   {
                     "value": "partial",
-                    "detail": "the shared finetune/ scripts name MiniCPM-o 2.6; 4.5 is fine-tuned through LLaMA-Factory and SWIFT guides"
+                    "detail": "inference and serving code for 5.5; fine-tuning goes through LLaMA-Factory and SWIFT guides, none of which names 5.5"
                   }
                 ]
               },
@@ -32815,7 +32846,17 @@
                 "parts": [
                   {
                     "value": "Apache-2.0",
-                    "detail": "OSI; every MiniCPM-o checkpoint"
+                    "detail": "OSI; MiniCPM-o 5.5 weights and code, as for MiniCPM-o 4.5 and 2.6"
+                  }
+                ]
+              },
+              {
+                "key": "superseded-release",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "MiniCPM-o 4.5",
+                    "detail": "2026-02, still published under Apache-2.0, as is MiniCPM-o 2.6 (2025-01); superseded by 5.5 and not scored for openness"
                   }
                 ]
               }
@@ -32865,7 +32906,8 @@
           "mature": false,
           "freshness": {
             "date": "2026-09-27",
-            "basis": "verified"
+            "basis": "verified",
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -52361,34 +52403,33 @@
           "org_slug": "google",
           "org": "Google",
           "type": "model",
-          "description": "Veo is Google DeepMind's video generation model line, which generates video with native audio from text and image prompts. It is served through the Gemini API and Google's Flow filmmaking tool in standard, Fast and Lite tiers, with 4K output and portrait formats.",
+          "description": "Veo is Google DeepMind's video generation model line, which generates video with native audio from text and image prompts. Developers reach it on Google Cloud's Gemini platform in standard, Fast and Lite tiers, with 4K output and portrait formats, and it is also offered in Google's Flow filmmaking tool.",
           "openness": {
             "score": 1,
             "class": "closed",
-            "components": "weights:closed(no weights are distributed; served only as a hosted app and API);data:closed;code:closed;license:Proprietary(Gemini API terms, which bar attempts to extract or replicate the model)",
+            "components": "weights:closed(no weights are distributed; served only as a hosted model);data:closed;code:closed;license:Proprietary(Google Cloud terms, which bar reverse engineering or extracting the models of its AI services)",
             "confidence": "high",
-            "note": "Veo is available only through Google's API and apps, and Google's terms forbid extracting the model. No weights, training data or code are published.",
-            "last_verified": "2026-09-26",
+            "note": "Veo is offered only as a hosted service; developers reach it through Google Cloud's Gemini platform, whose terms forbid reverse engineering or extracting its models. No weights, training data or code are published.",
+            "last_verified": "2027-01-01",
             "sources": [
               {
-                "url": "https://ai.google.dev/gemini-api/docs/video",
-                "shows": "\"The Gemini API offers two models for generating video, Gemini Omni Flash and Veo\"; both are served as API models.",
-                "accessed": "2026-09-26",
+                "url": "https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate",
+                "shows": "Veo 3.1 on Google Cloud's Gemini platform: \"Veo 3.1 is our latest line of video generation models\"; \"veo-3.1-generate-001\", \"Launch stage: GA\", retirement \"May 4, 2027 or later\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "7b037910da3670da3befc43d5e1f8e47dca44a5741c636053797f49b47c0042e",
+                "content_sha256": "89e7825c9f06380e87e1923a264b756422ab5b73d54301839fdcdc989550342f",
                 "establishes": [
                   "weights",
                   "data",
-                  "code",
-                  "license"
+                  "code"
                 ]
               },
               {
-                "url": "https://ai.google.dev/gemini-api/terms",
-                "shows": "Gemini API terms: users may not \"reverse engineer, extract or replicate any component of the Services\".",
-                "accessed": "2026-09-26",
+                "url": "https://cloud.google.com/terms/service-terms",
+                "shows": "Service Specific Terms, AI/ML use restrictions: \"Customer will not, and will not allow End Users to, reverse engineer or extract any components of an AI/ML Service, Software, or its models\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "423de29fe8c2b5c0ce499a9bc88a42fe15ae485e501dd0a5ab45776718f2b234",
+                "content_sha256": "ebc58299f191f6b6fcc122da92fd9e64b29821f2238cfe1f20e6219751bf2d12",
                 "establishes": [
                   "license",
                   "weights"
@@ -52403,7 +52444,7 @@
                 "parts": [
                   {
                     "value": "closed",
-                    "detail": "no weights are distributed; served only as a hosted app and API"
+                    "detail": "no weights are distributed; served only as a hosted model"
                   }
                 ]
               },
@@ -52431,7 +52472,7 @@
                 "parts": [
                   {
                     "value": "Proprietary",
-                    "detail": "Gemini API terms, which bar attempts to extract or replicate the model"
+                    "detail": "Google Cloud terms, which bar reverse engineering or extracting the models of its AI services"
                   }
                 ]
               }
@@ -52494,7 +52535,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-17"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Gemini Omni Flash, which Google presents as a separate Gemini model family and its default for video in the Gemini API, is not part of this entry."
         },
@@ -63714,14 +63755,14 @@
             "components": "weights:open;data:open(the paper releases the community training data);code:open(training code in LeRobot);license:Apache-2.0(weights and code)",
             "confidence": "high",
             "note": "Weights, training code and training data are all released, under Apache-2.0, so the model can be retrained from what is published.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/api/models/lerobot/smolvla_base",
                 "shows": "Hub API for lerobot/smolvla_base: license:apache-2.0, gated false, model.safetensors (450,046,176 parameters).",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "cc2cd2ec746114d22f12b366c03a38a9b2c4c1dbe44dc4a8ce7a756a697fefe4",
+                "content_sha256": "4c30762cee99d2528400d5da3851392a103521ce665d6fcfac055c2a1fb6fc61",
                 "establishes": [
                   "license",
                   "weights"
@@ -63729,10 +63770,10 @@
               },
               {
                 "url": "https://arxiv.org/abs/2506.01844",
-                "shows": "Paper abstract: \"a small, efficient, and community-driven VLA ... We ... release all code, pretrained models, and training data.\"",
-                "accessed": "2026-09-26",
+                "shows": "Paper abstract: \"a small, efficient, and community-driven VLA\" and \"release all code, pretrained models, and training data.\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "b79ac5f8ad8446d216a09f658834f24c595f625371141689ea6d1f674fc6141e",
+                "content_sha256": "1960cb66eb6ebbc03e05c192d366ed0cffca0a236d5b3119481919d53ddbaa68",
                 "establishes": [
                   "data",
                   "code"
@@ -63740,10 +63781,10 @@
               },
               {
                 "url": "https://huggingface.co/lerobot/smolvla_base/raw/main/README.md",
-                "shows": "Card: \"Reference implementation: https://github.com/huggingface/lerobot\".",
-                "accessed": "2026-09-26",
+                "shows": "Card: \"**Reference implementation:** https://github.com/huggingface/lerobot\".",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "a484071b8d7d0591452f795813fb54af9199fc1c48ef1ee995358d5ba07ee070",
+                "content_sha256": "1c4eab155e159a5fd3fd6c4d5f770c43f056665d73e11c0584e47f8b824d3c98",
                 "establishes": [
                   "code"
                 ]
@@ -63751,9 +63792,9 @@
               {
                 "url": "https://repos.ecosyste.ms/api/v1/hosts/GitHub/repositories/huggingface%2Flerobot",
                 "shows": "Repository record for huggingface/lerobot, the code: license apache-2.0.",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "d4ae0ead4c44cef885d64fbdb73cd8148fe83fc7b1a7398d0ba75b3de98a28e7",
+                "content_sha256": "d221186549a1e863b2f540f270d32a632d11a879bcf14df424a7ba0e3761b69e",
                 "establishes": [
                   "code",
                   "license"
@@ -63762,9 +63803,9 @@
               {
                 "url": "https://arxiv.org/html/2506.01844",
                 "shows": "Paper: pretrained on 481 public community datasets from Hugging Face; \"SmolVLA is pretrained on public community datasets\".",
-                "accessed": "2026-09-27",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "7c29c280d3f3284040af6489e832d21907c3abe813acd25668ffa0cd254f6c10",
+                "content_sha256": "323784e0f85806b0a5deeeca7024917bbb79167f9f5bbebdbcd9f4c70e7c049f",
                 "establishes": [
                   "data"
                 ]
@@ -63871,7 +63912,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -209560,12 +209601,12 @@
             "components": "license:MIT(OSI; the root LICENSE prefixes the MIT text with an Adobe copyright notice);source:public(Python encoder, decoder and remover; a JavaScript decoder; a Rust implementation);core-gated:ungated",
             "confidence": "high",
             "note": "Every implementation is MIT-licensed; the root LICENSE opens with an Adobe notice that points back to that same license. The repository is Adobe's official open-source implementation of the published method.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/adobe/trustmark/main/LICENSE",
                 "shows": "\"Copyright 2023 Adobe All Rights Reserved. NOTICE: Adobe permits you to use, modify, and distribute this file in accordance with the terms of the license agreement accompanying it. MIT License\"",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "58d47a5cdfaaceda98925d845e8207d90336c62347a2383f95962b667b1cdaf5",
                 "establishes": [
@@ -209575,7 +209616,7 @@
               {
                 "url": "https://raw.githubusercontent.com/adobe/trustmark/main/rust/LICENSE",
                 "shows": "\"MIT License Copyright (c) 2024 Adobe\"",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "5101fce3a8f8faf8f30f10729c3d086e051a06ea23b41b49e0c58e79e0525b49",
                 "establishes": [
@@ -209584,10 +209625,10 @@
               },
               {
                 "url": "https://ungh.cc/repos/adobe/trustmark/files/main",
-                "shows": "Full file listing, 91 paths; no ee/, enterprise/, commercial/ or proprietary/ directory",
-                "accessed": "2026-09-26",
+                "shows": "Full file listing: implementations under \"python/trustmark/trustmark.py\", \"python-hailo/trustmark_hailo/pipeline.py\", \"js/tm_watermark.js\", \"rust/src/lib.rs\" and \"cpp/src/main.cpp\"; no ee/, enterprise/, commercial/ or proprietary/ directory",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "ee3311faa77b43542fb55d3228aa965941012390670b7ac07cb01c2e77e6e031",
+                "content_sha256": "774f773140120e50133c05e0f91193082312c590a900c54ad6ab27812bbcbc83",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -209596,9 +209637,9 @@
               {
                 "url": "https://raw.githubusercontent.com/adobe/trustmark/main/README.md",
                 "shows": "\"the official, open source implementation of TrustMark watermarking for the Content Authenticity Initiative\"",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "fb80c4d69c800289c234a65a754c416f3c448134e5e4620f7b107f5828c47b6f",
+                "content_sha256": "e7a8dc8a6b18c26facd52089e62a4edeb4c6331827529d9b4a1fab65be0110d1",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -209696,7 +209737,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Tagged self-attested: anyone can decode the mark with the open decoder, but the mark carries an identifier, not a signature."
         },
@@ -210880,12 +210921,12 @@
             "components": "license:AGPL-3.0(OSI; the open option of a dual license with the ValidMind Commercial License, at the user's choice);source:partial(the test library is public; the documentation platform it logs to is a closed hosted service)",
             "confidence": "high",
             "note": "The library is dual-licensed under AGPL-3.0 or ValidMind's commercial license, but it is the client half of the product: the documentation it produces is assembled on the ValidMind Platform, a hosted service whose source is not published.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/validmind/validmind-library/main/LICENSE",
                 "shows": "\"DUAL LICENSE NOTICE This software is dual-licensed under the GNU Affero General Public License version 3 (AGPL-3.0) and the ValidMind Commercial License. Users may choose to use the software under either\"",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "5e89cf51fc23beb0b93a66e5df2fa4a345ae6dbd71746ffb9f3bc86e4651287c",
                 "establishes": [
@@ -210895,7 +210936,7 @@
               {
                 "url": "https://raw.githubusercontent.com/validmind/validmind-library/main/README.pypi.md",
                 "shows": "\"you use the ValidMind Library to run tests and log documentation to the ValidMind Platform\"; \"The ValidMind Platform — A cloud-hosted user in...\"",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "abb7b959bbc9bf79fa5f4f3f7d0d7e86c01d70a28b058f2157e0ce05e1f6b3e9",
                 "establishes": [
@@ -210904,10 +210945,10 @@
               },
               {
                 "url": "https://ungh.cc/repos/validmind/validmind-library/files/main",
-                "shows": "Full file listing of validmind/validmind-library main, 820 paths: the Python library, tests and notebooks",
-                "accessed": "2026-09-26",
+                "shows": "Full file listing of validmind/validmind-library main: the Python library (\"validmind/client_config.py\"), tests (\"tests/test_validmind_tests_module.py\") and notebooks (\"notebooks/quickstart/quickstart_documentation.ipynb\")",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "4107a1c7db26768571a789d10a13797dcb431c74faa95ffcf857a677f8852936",
+                "content_sha256": "6e8ed4c6e46032d8224c5827436b8a2a846df055aba4bf98c8e1d899145d7803",
                 "establishes": [
                   "source"
                 ]
@@ -210988,7 +211029,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Scored as the open client of a closed platform: the library runs tests, but the documentation it feeds is assembled on ValidMind's hosted service. Tagged self-attested."
         },
@@ -211265,12 +211306,12 @@
             "components": "license:Apache-2.0(OSI);source:public;core-gated:ungated",
             "confidence": "high",
             "note": "The reference implementation is Apache-2.0 and complete for research use. Its README says it is not an official Google product and not meant for production, and nothing is sold beside it.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/google-deepmind/synthid-text/main/LICENSE",
                 "shows": "Apache License, Version 2.0, full text",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
                 "establishes": [
@@ -211279,10 +211320,10 @@
               },
               {
                 "url": "https://ungh.cc/repos/google-deepmind/synthid-text/files/main",
-                "shows": "Full file listing, 18 paths: the library, detectors and notebooks; no ee/, enterprise/, commercial/ or proprietary/ directory",
-                "accessed": "2026-09-26",
+                "shows": "Full file listing: the library and detectors (\"src/synthid_text/synthid_mixin.py\", \"src/synthid_text/detector_bayesian.py\", \"src/synthid_text/detector_frequentist.py\") and notebooks (\"notebooks/synthid_text_huggingface_integration.ipynb\"); no ee/, enterprise/, commercial/ or proprietary/ directory",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "b19550288a5e875ac2cf69e780a96814eb6501ddb854388346339cee07c179b8",
+                "content_sha256": "6483a6068f0d7cbed11f055ff3a4d4e458d69c43e1bfe2f98fdd68e0a99fb683",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -211290,10 +211331,10 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/google-deepmind/synthid-text/main/README.md",
-                "shows": "\"a reference implementation of the SynthID Text watermarking and detection capabilities for the research paper published in Nature. It is not intended for production use.\"; \"This is not an official Google product.\"",
-                "accessed": "2026-09-26",
+                "shows": "README: \"a reference implementation of the SynthID Text watermarking and detection capabilities\"; \"It is not intended for production use.\"; \"This is not an official Google product.\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "5fd70fde4e99dcf0923f090955d8899a8820a35966b0d7647cc5b62ad3b04406",
+                "content_sha256": "4601bb5c928d211f84e48af0242bf74ad955e4fe1407074915b965b5201e73b0",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -211383,7 +211424,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Tagged self-attested: detection needs the watermarking keys the generator used, so only the key holder can check."
         },
@@ -220031,12 +220072,12 @@
             "components": "weights:open(TabPFN-2 to 3.5 checkpoints on the Hub, ungated; the package asks for license acceptance on first use);data:closed(synthetic prior; the generator is not released);code:partial(inference and fine-tuning code; no pretraining code);license:Apache-2.0(code)+TABPFN-3-License-v1.0(non-commercial weights license; 2.5, 2.6 and 3.5 carry their own non-commercial licenses)",
             "confidence": "medium",
             "note": "The package code is Apache-2.0, but every current checkpoint - TabPFN-2.5, 2.6, 3 and the default 3.5 - is under a Prior Labs license that allows testing, evaluation and research only, and extends that limit to the model's outputs. Production use needs a commercial license. Only the older TabPFN-2 weights are Apache-2.0 with an attribution clause. TABPFN-3-License-v1.0 does not permit commercial use, so the license tier is commercial_forbidden.",
-            "last_verified": "2026-09-26",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://cdn.jsdelivr.net/gh/PriorLabs/TabPFN@main/LICENSE",
                 "shows": "LICENSE is the Apache License, Version 2.0, with the appendix template and no filled-in copyright line; NOTICE names Prior Labs GmbH.",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
                 "establishes": [
@@ -220046,7 +220087,7 @@
               {
                 "url": "https://huggingface.co/Prior-Labs/tabpfn_3/raw/main/LICENSE",
                 "shows": "TABPFN-3 License v1.0 grants a license to use the model \"solely for your Non-Commercial Purposes\", defined as \"use for testing, evaluation, or research not tied to commercial gain, production deployment, or revenue generation\".",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "dca491280b68f471312a15d54add7b8e724adf19fb0e113544b1ef91e060f5d5",
                 "establishes": [
@@ -220057,7 +220098,7 @@
               {
                 "url": "https://huggingface.co/Prior-Labs/tabpfn_3_5/raw/main/LICENSE",
                 "shows": "TABPFN-3.5 License v1.0 (revised September 9, 2026) uses the same \"solely for your Non-Commercial Purposes\" grant.",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "9570fdd687bb76ed45499412ad57d6ba949848e6d731f1242572bb57f2f73ae1",
                 "establishes": [
@@ -220066,10 +220107,10 @@
               },
               {
                 "url": "https://cdn.jsdelivr.net/gh/PriorLabs/TabPFN@main/README.md",
-                "shows": "README: \"The TabPFN-2.5, TabPFN-2.6, TabPFN-3 and TabPFN-3.5 model weights are released under non-commercial licenses\" and \"TabPFN-3.5 is used by default\"; the repository is the \"Core implementation for fast and local inference\".",
-                "accessed": "2026-09-26",
+                "shows": "README: \"The TabPFN-2.5, TabPFN-2.6, TabPFN-3, TabPFN-3.5 and TabPFN-3.5-Fast model weights are released under non-commercial licenses\" and \"TabPFN-3.5 is used by default\"; the repository is the \"Core implementation for fast and local inference\".",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "18b4469ec443eeb5d2bea20655395aac16ab092225ab94fb6e05ef4d4d369d8c",
+                "content_sha256": "3ad6f441c7a101b138f4dc954da42154ec234fa5a52471ca37269d865a9ebd28",
                 "establishes": [
                   "license",
                   "code"
@@ -220078,7 +220119,7 @@
               {
                 "url": "https://huggingface.co/Prior-Labs/tabpfn_3/raw/main/README.md",
                 "shows": "TabPFN-3 card: \"TabPFN-3 is trained purely on synthetic tabular tasks.\" and \"Inference code can be found at https://github.com/PriorLabs/TabPFN\".",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "53d61ea9bbf605c42892d13c53afb78e5ba8a6d1513d89db86736a620d3c9e81",
                 "establishes": [
@@ -220089,9 +220130,9 @@
               {
                 "url": "https://docs.priorlabs.ai/cookbook/pretrain_nanotabpfn.md",
                 "shows": "The only pretraining walkthrough Prior Labs documents is a teaching model: \"This is a teaching model, not the production TabPFN.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "87dda45a82d147da0539291c27b43859a732e77d83c3ecb286fb1fb9a37496cb",
+                "content_sha256": "fea4912f541aef83e5fbb03a2505d253b160b78ae24ccc2cc6281a29c122ce7d",
                 "establishes": [
                   "data",
                   "code"
@@ -220100,9 +220141,19 @@
               {
                 "url": "https://huggingface.co/api/models?author=Prior-Labs&sort=downloads&limit=50",
                 "shows": "Prior-Labs Hub listing: TabPFN-v2-clf, TabPFN-v2-reg, tabpfn_2_5, tabpfn_2_6, tabpfn_3 and tabpfn_3_5, each tagged license:other.",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "0611a226917f32714572f4e7e6660f03906a4c1efbf9535fd06d00d125f45595",
+                "content_sha256": "c07b85ea49906c163c9eebfb49d2d293330d2ebd492dfceea1dc6396ed02cd48",
+                "establishes": [
+                  "weights"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/api/models/Prior-Labs/tabpfn_3_5?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings",
+                "shows": "Hub record for Prior-Labs/tabpfn_3_5: gated false, private false, disabled false; files \"tabpfn-v3.5-20260909.safetensors\" and \"tabpfn-v3.5-fast-20260909.safetensors\".",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "577486e5f7e4ed3b02889db1cb8e836e5d1c79272d770dd86b44a3ff2f464298",
                 "establishes": [
                   "weights"
                 ]
@@ -220213,7 +220264,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -223318,19 +223369,19 @@
           "org_slug": "roboflow",
           "org": "Roboflow",
           "type": "model",
-          "description": "Real-time transformer object detector from Roboflow, released in sizes from Nano to 2XL with instance-segmentation and keypoint variants. The published sizes were found by neural architecture search, and the detection and segmentation heads were pretrained on Objects365 pseudo-labeled with SAM2. The rfdetr package fine-tunes and runs the checkpoints, and the two largest detection sizes ship separately under Roboflow's platform license.",
+          "description": "Real-time transformer object detector from Roboflow, released in detection sizes from Atto to 2XL with instance-segmentation and keypoint variants. The published sizes were found by neural architecture search, and the detection and segmentation heads were pretrained on Objects365 pseudo-labeled with SAM2. The rfdetr package fine-tunes and runs the checkpoints, and its optional rfdetr[plus] extension adds the smallest and largest detection sizes.",
           "openness": {
             "score": 2,
             "class": "restricted",
-            "components": "weights:open(Nano to Large and all segmentation sizes on the Hub);data:documented-not-released(Objects365 pseudo-labeled with SAM2, then COCO; labels not released);code:partial(fine-tuning code; the architecture search runs on the Roboflow platform);license:Apache-2.0(code and Nano-Large weights)+PML-1.0(Roboflow Platform Model License on the XL and 2XL detection weights)",
+            "components": "weights:open(Nano to Large and all segmentation sizes on the Hub);data:documented-not-released(Objects365 pseudo-labeled with SAM2, then COCO; labels not released);code:partial(fine-tuning code; the architecture search runs on the Roboflow platform);license:Apache-2.0(the rfdetr package, Nano to Large detection weights, every segmentation size and the keypoint preview)+PML-1.0(Roboflow Platform Model License on the Atto, Femto, Pico, XL and 2XL detection weights, which ship in the optional rfdetr[plus] extension, and on RF-DETR NAS models)",
             "confidence": "medium",
-            "note": "Most of the line is Apache-2.0, code and weights alike. The two largest detection models are the exception: they ship in a separate rfdetr_plus package under Roboflow's Platform Model License, which allows use only under a Roboflow platform plan or other agreement and an account in good standing. The map treats the most restrictive license on any distributed checkpoint as the line's, so that platform license governs here. PML-1.0 does not permit commercial use, so the license tier is commercial_forbidden.",
-            "last_verified": "2026-09-26",
+            "note": "The rfdetr package, the Nano to Large detection models and every segmentation and keypoint model are Apache 2.0. The Atto, Femto, Pico, XL and 2XL detection sizes and the NAS models use Roboflow's Platform Model License, the strictest across the line's sizes and so the one that governs: it allows use only under a Roboflow plan or agreement, and commercial self-hosting needs an Enterprise add-on.",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/roboflow/rf-detr/HEAD/LICENSE",
                 "shows": "LICENSE is the Apache License, Version 2.0, \"Copyright 2025 Roboflow, Inc.\"",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "8cabf52c61130fc97a7e5da5e3685ccf44841c0c53d6f881189369b136603cca",
                 "establishes": [
@@ -223339,10 +223390,10 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/roboflow/rf-detr/HEAD/README.md",
-                "shows": "README License section: \"The open-source rfdetr package and Apache-designated model weights are licensed under Apache License 2.0.\" / \"Plus components, including the rfdetr_plus extension and RF-DETR-XL / RF-DETR-2XL detection models, are licensed under PML 1.0.\"",
-                "accessed": "2026-09-26",
+                "shows": "README: \"The `rfdetr` package, RF-DETR Nano, Small, Medium and Large detection, every RF-DETR-Seg size (Nano through 2XLarge), and RF-DETR Keypoint are released under the Apache 2.0 license\"; \"RF-DETR Atto, Femto, Pico, XL and 2XL detection ship in the optional `rfdetr[plus]` extension\", and the License table lists them \"and RF-DETR NAS models\" under \"Roboflow Platform Model License (PML 1.0)\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "2626e785682875b615fbf95f36a29f74495cc543a18ae62c266312e3de50d0e8",
+                "content_sha256": "91f4863b144e1a892b7fc1d012bbc5cd7e6433ef183e1079770b7d23ef61d845",
                 "establishes": [
                   "license",
                   "weights"
@@ -223350,30 +223401,30 @@
               },
               {
                 "url": "https://roboflow.com/platform-model-license-1-0",
-                "shows": "Platform Model License 1.0: \"You may only use, reproduce, modify, or distribute the Software if you ... have accepted and are complying with the terms (including pricing, usage limits, and other usage metrics) of a separate platform plan\".",
-                "accessed": "2026-09-26",
+                "shows": "Platform Model License 1.0: \"You may only use, reproduce, modify, or distribute the Software if you\" and any entity you represent \"have accepted and are complying with the terms (including pricing, usage limits, and other usage metrics) of a separate platform plan\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "c27e0870f73808905dfc6f2e3839a7bb8e6249bf136d330545dd35a5e991afe3",
+                "content_sha256": "beaaca6ce906baa06c0efaad130ed7c00a0d1b956fea39fc2200623edc19ba3f",
                 "establishes": [
                   "license"
                 ]
               },
               {
                 "url": "https://roboflow.com/licensing",
-                "shows": "Roboflow licensing table: \"RF-DETR (XL and 2XL) | Object Detection | PML 1.0\"; \"RF-DETR (Nano to Large) | Object Detection | Apache-2.0\".",
-                "accessed": "2026-09-26",
+                "shows": "Roboflow licensing: \"RF-DETR (Atto, Femto, Pico, XL and 2XL)\" and NAS listed under \"PML 1.0\", \"RF-DETR (Nano to Large)\" under \"Apache-2.0\"; for the PML models, \"yes on Roboflow Cloud, on any plan. Self-hosting them commercially needs the Enterprise add-on.\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "19ebad65bcbc6ca574b4237fb07b1fff0a2f2048a5126103cf7a977629c344c4",
+                "content_sha256": "05b1dc53ac8ec8c500061a79259eb494233a0c4d31eea492d898283f3440eee0",
                 "establishes": [
                   "license"
                 ]
               },
               {
-                "url": "https://huggingface.co/api/models?author=Roboflow&sort=downloads&limit=50&expand[]=downloads&expand[]=cardData&expand[]=gated",
-                "shows": "Roboflow's Hub listing: every RF-DETR checkpoint (base, nano, small, medium, large and the seg sizes) tagged apache-2.0 and not gated.",
-                "accessed": "2026-09-26",
+                "url": "https://huggingface.co/api/models?author=Roboflow&sort=downloads&limit=50&expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=private&expand[]=disabled",
+                "shows": "Roboflow's Hub listing: every RF-DETR checkpoint, from \"Roboflow/rf-detr-nano\" to \"Roboflow/rf-detr-seg-xxlarge\", carries \"license\":\"apache-2.0\" with \"gated\":false, \"private\":false and \"disabled\":false",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "f2dd817a08ab4f533b1e90a5ad95c4430e264632aa97ae05f89b2954bbff86ef",
+                "content_sha256": "ece650cbec00376c9cc6d53ac2f12005455eea3366802a4f374b086ed81e823f",
                 "establishes": [
                   "weights",
                   "license"
@@ -223381,20 +223432,20 @@
               },
               {
                 "url": "https://arxiv.org/html/2511.09554v2",
-                "shows": "Paper: \"First, we pseudo-label Objects-365 ... with SAM2 ... to allow us to pre-train the segmentation and detection heads on the same data.\" No release of the pseudo-labeled set is stated.",
-                "accessed": "2026-09-26",
+                "shows": "Paper: \"First, we pseudo-label Objects-365\" with SAM2 \"to allow us to pre-train the segmentation and detection heads on the same data\". No release of the pseudo-labeled set is stated.",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "711c36f71b15d725fff017ee9ad251814b6af3e9569d600d5530eabb048f39fa",
+                "content_sha256": "1d3311f961fa85fd002e50ace6f9ca0f997f8b8bab05d5d52cfbed50c5e3f9fd",
                 "establishes": [
                   "data"
                 ]
               },
               {
                 "url": "https://ungh.cc/repos/roboflow/rf-detr/files/develop",
-                "shows": "Repository tree at develop includes src/rfdetr/training/ (trainer.py, cli.py) and a train-coco2017 cookbook.",
-                "accessed": "2026-09-26",
+                "shows": "Repository tree at develop includes \"src/rfdetr/training/trainer.py\", \"src/rfdetr/training/cli.py\" and \"docs/cookbooks/train-coco2017.ipynb\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "9c5eaa9bc53e69083caa949980d40e20591611b50a0a8d0f9a85b91af8ec7a35",
+                "content_sha256": "26ae573718e741ead83ea4c9bc272d475572b8068902f92f385b498690acc541",
                 "establishes": [
                   "code"
                 ]
@@ -223402,9 +223453,9 @@
               {
                 "url": "https://raw.githubusercontent.com/roboflow/rf-detr/HEAD/docs/learn/train/index.md",
                 "shows": "Training docs: \"Fine-tune from COCO-pretrained checkpoints (Nano to 2XLarge) for fastest convergence\".",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "d1cbf007d45f768cf4580ef39765627281f3346b9b647480246f6768adb6ea11",
+                "content_sha256": "c85eedb4444b185ac40a9fc88da170ded1e3a6fe705d84fbb9fc724768887f58",
                 "establishes": [
                   "code"
                 ]
@@ -223448,11 +223499,11 @@
                 "parts": [
                   {
                     "value": "Apache-2.0",
-                    "detail": "code and Nano-Large weights"
+                    "detail": "the rfdetr package, Nano to Large detection weights, every segmentation size and the keypoint preview"
                   },
                   {
                     "value": "PML-1.0",
-                    "detail": "Roboflow Platform Model License on the XL and 2XL detection weights"
+                    "detail": "Roboflow Platform Model License on the Atto, Femto, Pico, XL and 2XL detection weights, which ship in the optional rfdetr[plus] extension, and on RF-DETR NAS models"
                   }
                 ]
               }
@@ -223522,7 +223573,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-14"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
