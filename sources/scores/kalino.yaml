@@ -1,0 +1,261 @@
+product: kalino
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI; root LICENSE, stock text with the appendix left unfilled, over
+        the Rust crates and the Mac, Windows and Linux clients
+    source:
+      value: public
+      detail: the agent, engine, planners, safety gate, voice pipeline and the desktop
+        clients build from the published Cargo workspace, and the local voice models
+        download from Hugging Face without a gate
+    core-gated:
+      value: ungated
+      detail: no paid tier, hosted edition, Kalino account or license key; the homepage
+        calls it free and open source, and the tree has no ee/, enterprise/, commercial/
+        or proprietary/ path
+    context:
+      models:
+        value: none-bundled
+        detail: a ChatGPT plan, a Claude, DeepSeek, Gemini or OpenAI key, or a self-hosted
+          Qwen4 model behind vLLM, llama.cpp, Ollama or LM Studio
+      voice-models:
+        value: Apache-2.0, MIT and BSD-2-Clause weights
+        detail: Qwen3-ASR 0.6B in ONNX form for recognition, Silero VAD and Smart
+          Turn v3, downloaded for on-device speech by default; cloud speech services
+          or a speech server of the user's own replace them
+  confidence: high
+  note: Kalino's agent, desktop clients and voice pipeline are published under Apache
+    2.0 in one public repository, and the project sells no edition and needs no account.
+    The speech models it downloads to hear the user locally are openly licensed, and
+    the planning model is whichever service or self-hosted model the user picks.
+  raw: license:Apache-2.0(OSI; root LICENSE, stock text with the appendix left unfilled,
+    over the Rust crates and the Mac, Windows and Linux clients);source:public(the
+    agent, engine, planners, safety gate, voice pipeline and the desktop clients build
+    from the published Cargo workspace, and the local voice models download from Hugging
+    Face without a gate);core-gated:ungated(no paid tier, hosted edition, Kalino account
+    or license key; the homepage calls it free and open source, and the tree has no
+    ee/, enterprise/, commercial/ or proprietary/ path);models:none-bundled(a ChatGPT
+    plan, a Claude, DeepSeek, Gemini or OpenAI key, or a self-hosted Qwen4 model behind
+    vLLM, llama.cpp, Ollama or LM Studio);voice-models:Apache-2.0, MIT and BSD-2-Clause
+    weights(Qwen3-ASR 0.6B in ONNX form for recognition, Silero VAD and Smart Turn
+    v3, downloaded for on-device speech by default; cloud speech services or a speech
+    server of the user's own replace them)
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/anycua/kalino/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: stock "Apache License", "Version 2.0, January
+      2004" text with the appendix placeholder "Copyright [yyyy] [name of copyright
+      owner]" left unfilled; no added terms.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/anycua/kalino/HEAD/README.md
+    shows: '"## License" followed by "Apache-2.0"; "By default, speech is recognized
+      on your computer, whichever model you use, so your voice never leaves it."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 60138f47d5beafcefe3a8d7d14b6883a6859ef827605e2a2500aedd1d947fd6c
+    establishes:
+    - license
+  - url: https://api.github.com/repos/anycua/kalino
+    shows: 'Repo record for anycua/kalino: "fork": false, "archived": false, "language":
+      "Rust", "spdx_id": "Apache-2.0", "created_at": "2026-12-21T04:56:46Z", "pushed_at":
+      "2027-01-01T17:06:20Z", owner type "Organization".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: fa9d3f2996c838faff9cc6184cafcc90996a4a7999f2dff6a22d00824b00b58b
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/anycua/kalino/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 449 entries: crates/ (agent,
+      desktop, engine, judge, planner, voice, wire, kalino), client/ (mac, linux,
+      win, tauri, ui), protocol/ and tests/, one root LICENSE with upstream license
+      files beside vendored libraries, and no ee/, enterprise/, commercial/ or proprietary/
+      path.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 90ce2a7654ccd1320b45f464dcf3c67c9dc0c3428c96b3acf609008885aa0346
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/anycua/kalino/HEAD/crates/voice/models.json
+    shows: '"The open models of the voice, each at a pinned revision of its Hugging
+      Face repo"; recognizer repo "csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25",
+      silero repo "istupakov/silero-vad-onnx", smart_turn repo "pipecat-ai/smart-turn-v3".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 069f7a983082a32221c59908471dab6fd108ae31b54a15582ecb1120551563dd
+    establishes:
+    - source
+  - url: https://huggingface.co/api/models/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=cardData&expand[]=baseModels
+    shows: 'Model record for csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25:
+      "gated":false, "private":false, "disabled":false; siblings include conv_frontend.onnx,
+      encoder.int8.onnx and decoder.int8.onnx; the card names no license.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 729a2d7f64878ab0e3eec7debe10891a7bc598d94dbabcc365b58b9eb4b20e05
+    establishes:
+    - source
+  - url: https://huggingface.co/api/models/Qwen/Qwen3-ASR-0.6B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=cardData
+    shows: 'Model record for Qwen/Qwen3-ASR-0.6B: "gated":false; cardData "license":"apache-2.0".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: f282eaab2a59f44a7326656ccd6034397d1e1e15851057654ef1ec825e07f9d7
+    establishes:
+    - source
+  - url: https://huggingface.co/api/models/istupakov/silero-vad-onnx?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=cardData&expand[]=baseModels
+    shows: 'Model record for istupakov/silero-vad-onnx: "gated":false, "private":false,
+      "disabled":false; cardData "license":"mit"; siblings include silero_vad.onnx.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 693792aea881cd48bc03d6a669d257641ab8ad1a4ac45bfdda2572573530b8bc
+    establishes:
+    - source
+  - url: https://huggingface.co/api/models/pipecat-ai/smart-turn-v3?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=cardData&expand[]=baseModels
+    shows: 'Model record for pipecat-ai/smart-turn-v3: "gated":false, "private":false,
+      "disabled":false; cardData "license":"bsd-2-clause".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 21eb188b549aeec12f58640f8e282a08509b6f5e21b4690a8286151e03251ff7
+    establishes:
+    - source
+  - url: https://heykalino.com/
+    shows: '"Free and open source. Install it with a single command."; the page links
+      Docs, GitHub and PyPI and names Apache-2.0, with no pricing or paid edition.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 604255caddc21dfe51607354fefa23c501cb195b329a86873cb26b95250882d9
+    establishes:
+    - core-gated
+  - url: https://heykalino.com/privacy/
+    shows: '"It does not require a Kalino account or send usage analytics to the Kalino
+      project."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 7aedc76fd13d6674842200a5a85396b700fe65ac04a1cec0b02cf6f1d698ac1f
+    establishes:
+    - core-gated
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: low
+  banded_quantity: 1,584 PyPI downloads of kalino in the last month (pypistats, read
+    2027-01-01); the package was first uploaded on 2026-12-21
+  note: PyPI downloads of kalino, the package the README installs first, measure its
+    use over the trailing month. The package has existed for less than two weeks,
+    raw download volume includes CI and mirror traffic, and the one-line installers
+    for macOS, Linux and Windows fetch release archives from GitHub that the PyPI
+    count does not include.
+  sources:
+  - url: https://pypistats.org/api/packages/kalino/recent
+    shows: last_month = 1,584 downloads for kalino (last_week 1,248, last_day 87).
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 45d309dd38679908f8961cda47feb3125d5da598f1590ed0f020c924b79a5fcd
+  - url: https://pypi.org/pypi/kalino/json
+    shows: 'PyPI record for kalino: summary "The open-source Skydive: talk to your
+      computer, and it does the work.", license_expression "Apache-2.0"; release 0.1.0
+      uploaded 2026-12-21T05:30:00 and 0.2.5 as platform wheels for macOS, Linux and
+      Windows that carry the program.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 15a8a91a782c424a9e5a4665171e0bb5c73385fe2164cfa24b61c3e7a02a36bf
+  - url: https://raw.githubusercontent.com/anycua/kalino/HEAD/README.md
+    shows: 'Quick start: "uv tool install kalino" first, then "curl -LsSf https://heykalino.com/install.sh
+      | sh" and a PowerShell installer as the alternatives.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 60138f47d5beafcefe3a8d7d14b6883a6859ef827605e2a2500aedd1d947fd6c
+  - url: https://api.github.com/repos/anycua/kalino/releases
+    shows: Seven releases from v0.1.0 (2026-12-21) to v0.2.5 (2026-12-30); from v0.2.0
+      each attaches per-platform kalino-<version> archives for Linux, macOS and Windows
+      with SHA256SUMS as GitHub release assets.
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 15fa6f899677562c2333dc13f32e5877b7b81b877465938e6edd0529e5fc0e77
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against bungee; the community SkyBench
+    job-application task cited as context
+  value: 'Voice-driven desktop computer-use agent with its own loop on macOS, Windows
+    and Linux: full-duplex listening while it acts, so a request can be changed or
+    stopped mid-task and it re-plans; reads screenshots and the front window''s controls
+    through accessibility, and clicks, types and opens apps; a safety gate asks before
+    the step that sends, deletes or pays; on-device speech recognition by default;
+    planners for a ChatGPT plan, the Claude, DeepSeek, Gemini and OpenAI APIs and
+    a self-hosted Qwen model. First among open-source entries on SkyBench''s job-application
+    form task on macOS and Linux with Claude Opus 5.6, a handful of runs per platform;
+    no standard benchmark.'
+  relative_to: bungee
+  relation: at
+  confidence: low
+  note: Kalino runs its own loop of reading the screen and acting across the apps
+    on one desktop, and keeps listening while it works so a spoken correction takes
+    effect at once. That puts it level with Bungee, a desktop agent of the same shape.
+    Its strongest result is a small community test of filling in one job-application
+    form, not a standard benchmark.
+  comparison:
+    last_attested: '2027-01-01'
+    sources:
+    - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/README.md
+      shows: 'The peer''s README: "Every action passes a safety table in code that
+        the model cannot argue with."; "Before acting, Bungee writes down the state
+        and how to reverse the step."; on a real screen "`gpt-6.1-terra` in Drive
+        mode 107 of 118 (91%)".'
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: 9d0bbdee759388d7fab1229af7a9fb3b46e09eb880af2da961dac981980b1cc1
+    - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/ARCHITECTURE.md
+      shows: '"Engine: look → resolve target → gate → ask → journal → act → check";
+        "There is one model per task and no judge model."'
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: 28a0aa662b2cbeec716560d03ef914994a603d9b931acbd1602914f5267190a1
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/anycua/kalino/HEAD/README.md
+    shows: '"is the open-source Skydive: a voice agent for your computer. Say what
+      you want, and it clicks, types and opens things while you watch."; "Change the
+      request halfway and it re-plans at once. Say \"wait\" and it stops. It asks
+      before it sends, deletes or pays."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 60138f47d5beafcefe3a8d7d14b6883a6859ef827605e2a2500aedd1d947fd6c
+  - url: https://heykalino.com/docs/
+    shows: The first start offers "an API (Claude, DeepSeek, Gemini or OpenAI), a
+      ChatGPT subscription, or Qwen4 on your own GPU"; "Kalino asks before the one
+      step that sends, posts, deletes or pays."; "Esc stops the current action".
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: aef56b24fe8c13e2a0c641e7190320477030e3f195cae92b72ba2827943dc025
+  - url: https://raw.githubusercontent.com/anycua/kalino/HEAD/crates/agent/src/agent.rs
+    shows: 'The agent''s HTTP API: "POST /run", "GET  /observe", "GET  /elements"
+      (the front window''s controls, "each with a ref held across readings") and "GET  /mic".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0086426c5d4523d9002bad41716000d421d0ceafe1d3b7737380a8e76e5cc7eb
+  - url: https://raw.githubusercontent.com/anycua/kalino/HEAD/crates/planner/src/lib.rs
+    shows: '"The planners: what the model is told and asked, and what its replies
+      come to as the core''s decisions."; modules vlm ("a Qwen model served on a machine
+      of the user''s own"), claude and chatgpt.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 7fe46461369ad500beb7d2d4dd541ef27fdc57f86cefb1b7320ce5a4e62a60d9
+  - url: https://0xtigerclaw.github.io/skybench/
+    shows: SkyBench, "How well can OpenAI Skydive and its alternatives turn a CV into
+      a completed job application?"; the macOS Safari table lists Kalino 0.2.1 with
+      Claude Opus 5.6 at 100%, 3 of 3 runs, tied at rank 1 with OpenAI Skydive and
+      Freefall 0.3.0; the Linux Chromium table ranks Kalino 0.2.1 with Claude Opus
+      5.6 first at 100%, 5 of 5 runs.
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 374a1765858abf8d2de8eb2cc5264b8e50c063f73644d8cdc926eccbcef97009

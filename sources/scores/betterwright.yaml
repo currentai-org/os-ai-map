@@ -1,0 +1,212 @@
+product: betterwright
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI; root LICENSE over the runtime, CLI, MCP server, SDK, built-in agent
+        and the Chromium patches and build scripts; NOTICE.md says its attribution
+        request adds no condition
+    source:
+      value: public
+      detail: the TypeScript runtime and the source patches and build scripts for
+        the managed BetterChromium browser are in the published repository, and the
+        browser builds ship as GitHub release assets
+    core-gated:
+      value: ungated
+      detail: no paid tier, hosted edition or license key; the homepage lists the
+        software at price 0, the cloud browsers it can attach to are third-party services
+        keyed by the caller, and the tree has no ee/, enterprise/, commercial/ or
+        proprietary/ path
+    context:
+      ad-blocker:
+        value: MPL-2.0
+        detail: Ghostery adblocker, a dependency that is on by default and can be
+          switched off; its filter lists keep their upstream licenses
+  confidence: high
+  note: BetterWright's runtime, MCP server, SDK and built-in agent are MIT, and the
+    patches and scripts that build its own Chromium are in the same public repository.
+    Nothing is held back for a paid edition; the cloud browsers it can attach to are
+    other companies' services that the user signs up for separately.
+  raw: license:MIT(OSI; root LICENSE over the runtime, CLI, MCP server, SDK, built-in
+    agent and the Chromium patches and build scripts; NOTICE.md says its attribution
+    request adds no condition);source:public(the TypeScript runtime and the source
+    patches and build scripts for the managed BetterChromium browser are in the published
+    repository, and the browser builds ship as GitHub release assets);core-gated:ungated(no
+    paid tier, hosted edition or license key; the homepage lists the software at price
+    0, the cloud browsers it can attach to are third-party services keyed by the caller,
+    and the tree has no ee/, enterprise/, commercial/ or proprietary/ path);ad-blocker:MPL-2.0(Ghostery
+    adblocker, a dependency that is on by default and can be switched off; its filter
+    lists keep their upstream licenses)
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/BetterWright/betterwright/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: the standard "MIT License" text under "Copyright
+      (c) 2026 The BetterWright Project and contributors", with no added terms.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: ff7a7553d55985bb3c47c1af4882d7239f3f55d178e475471a178c491e7f0dad
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/BetterWright/betterwright/HEAD/NOTICE.md
+    shows: '"BetterWright is licensed under the MIT License."; "This attribution request
+      does not add a condition to the MIT License."; the optional ad-blocking feature
+      uses Ghostery adblocker, "licensed under MPL-2.0".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 5105cb98c2af70eb9b77afbdac500d6af6088e0737e18618d71cb7a99d82ea4c
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/BetterWright/betterwright/HEAD/package.json
+    shows: '"license": "MIT", "version": "2.10.0"; dependencies @ghostery/adblocker-playwright,
+      playwright-core and tldts.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 13f088ad8a8a5b4510f0040882611caeffbfcf1409c5dbaebb7a69a22f514df2
+    establishes:
+    - license
+  - url: https://api.github.com/repos/BetterWright/betterwright
+    shows: 'Repo record for BetterWright/betterwright: "fork": false, "archived":
+      false, "language": "TypeScript", "spdx_id": "MIT", "created_at": "2026-07-13T15:56:44Z",
+      "pushed_at": "2026-12-21T23:47:21Z", owner type "Organization".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 3492c8de72d6012c05de9b4c5689106e7d5a492c2f2f4276fccdf10620d4d664
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/BetterWright/betterwright/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 536 entries: src/ with mcp-server.ts,
+      agent.ts, vault.ts, credential-fill.ts and guard-proxy.ts, patches/chromium-150
+      to chromium-156 holding Chromium and V8 patches, scripts/chromium with build.sh
+      and apply-patches.sh, one root LICENSE, and no ee/, enterprise/, commercial/
+      or proprietary/ path.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: b267dcc21218a04b4c97f7c3e3fdef4518fa766b56c9ef9a8fc3124b9b27dc50
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/BetterWright/betterwright/HEAD/docs/browser-providers.md
+    shows: '"BetterWright''s default browser is always the managed BetterChromium
+      fork —"; "the pinned, source-patched Chromium that `betterwright setup` installs";
+      a named cloud provider takes the caller''s own key, as in "apiKey: \"bb_live_…\",
+      // or BROWSERBASE_API_KEY".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: f0f58f6e5df27bd3f31477bfd62a6dd40dbe2ee41edc01c4fd48da9ec60238c7
+    establishes:
+    - source
+    - core-gated
+  - url: https://api.github.com/repos/BetterWright/betterwright/releases
+    shows: Release betterchromium-156.0.8078.90-r1 (2026-11-04) attaches betterchromium-linux-x64.zip,
+      betterchromium-mac-arm64.zip, betterchromium-win-x64.zip and SHA256SUMS; v2.10.0
+      (2026-12-21) is the latest runtime release.
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 8487536b6cbb83725f4f2da31c2972d528ac750e972cbdda1f1f6af034ee3869
+    establishes:
+    - source
+  - url: https://betterwright.com/
+    shows: 'Structured data "offers": { "@type": "Offer", "price": "0", "priceCurrency":
+      "USD" }; the page offers "bun install -g betterwright" and lists cloud browsers
+      from Kernel, Browserbase, Steel and others, with no paid edition of its own.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 4619fc68b807a3a5646cb8713df3e872ccc71bddebb353c06d4e56a0a2401d49
+    establishes:
+    - core-gated
+adoption:
+  level: 2
+  reach: 10K-100K
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 34,484 npm downloads of betterwright from 2026-12-02 to 2026-12-31
+  note: npm downloads of betterwright, the package its install instructions use for
+    the command-line tool, the MCP server and the SDK alike, measure its use over
+    the trailing month. Raw download volume includes CI and mirror traffic, and each
+    upgrade is counted again.
+  sources:
+  - url: https://api.npmjs.org/downloads/point/last-month/betterwright
+    shows: '"downloads":34484 for betterwright from 2026-12-02 to 2026-12-31.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 8472eb8f4100c80f9890af856ee06ee1b7069bceb5cc3abfcde8065497329cc0
+  - url: https://registry.npmjs.org/betterwright
+    shows: 'The betterwright package, "A persistent, policy-guarded Playwright browser
+      for AI agents with network controls, trusted credential filling, proof screenshots,
+      and CAPTCHA helpers.", license MIT, repository github.com/BetterWright/betterwright,
+      "created": "2026-07-14T17:10:59.387Z", latest 2.10.0.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: b588a59289626e70696a216bb06aae0a4207f4616e70e868fa0bf4990b44bf36
+  - url: https://raw.githubusercontent.com/BetterWright/betterwright/HEAD/README.md
+    shows: 'Quickstart: "bun install -g betterwright"; the SDK is installed with "bun
+      add betterwright" and the MCP server registered with "claude mcp add betterwright
+      -- bunx betterwright mcp".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 89acc7fc10b841ca9f73632ac0cf9b6253821c8c069d26967597f23dd428d856
+capability:
+  score: 4
+  basis: feature_matrix
+  value: a curated surface over one persistent browser - Playwright snippets in a
+    sandboxed worker, compact accessibility snapshots with element references and
+    diffs, proof screenshots, downloads, recording, network policy, live view and
+    handoff to a person - served as a CLI, an MCP server and a JavaScript SDK, with
+    an encrypted credential vault that detects login forms, fills and submits stored
+    or generated passwords and returns only account metadata to the agent; runs locally
+    on its own patched Chromium, a local browser, a CDP endpoint or a third-party
+    cloud browser keyed by the caller; an optional built-in agent loop
+  relative_to: playwright-mcp
+  relation: one_above
+  confidence: medium
+  note: 'BetterWright gives an agent a curated set of tools over one system, a browser,
+    as Playwright MCP does, and adds a password vault that signs in to sites itself
+    so the agent never handles the secret. Playwright MCP leaves signed-in state to
+    a file the user prepares, which is what puts BetterWright a step above it. It
+    hosts nothing: the browser runs on the user''s machine or on a cloud service the
+    user pays separately.'
+  comparison:
+    last_attested: '2027-01-01'
+    sources:
+    - url: https://raw.githubusercontent.com/microsoft/playwright-mcp/main/README.md
+      shows: 'The peer''s README: a tool list including browser_click over one browser,
+        with "--storage-state <path> | path to the storage state file for isolated
+        sessions." as a file the caller supplies.'
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: 3718594e701d9841574a58e85e5e538c8e5ea153de802fc8477a8e5725ec26eb
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/BetterWright/betterwright/HEAD/README.md
+    shows: '"Use the **CLI**, **MCP server**, or **JavaScript/TypeScript SDK** to
+      give your"; "The optional **built-in agent** accepts a"; "The browser runtime
+      itself does not require a model or an API key."; "handoff lets a person complete
+      a step such as MFA before the agent resumes."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 89acc7fc10b841ca9f73632ac0cf9b6253821c8c069d26967597f23dd428d856
+  - url: https://raw.githubusercontent.com/BetterWright/betterwright/HEAD/docs/credentials.md
+    shows: '"BetterWright includes an encrypted password vault by default."; `list()`
+      "never returns a password or other secret."; the fill operation is also "`browser_login`
+      in MCP and Pi."; "Generated passwords use a two-phase flow so a rejected signup
+      never becomes a" saved login.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 4f1524b5439273e05794e2f4f0b2c19809a41a05be3be2bf32cfb1e03706e9ff
+  - url: https://raw.githubusercontent.com/BetterWright/betterwright/HEAD/docs/browser-providers.md
+    shows: 'Besides the managed fork, a launch may use "A caller-supplied local Chromium
+      binary", "Any CDP WebSocket endpoint" or "A named cloud provider: BetterWright
+      mints a session over the" provider''s REST API.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: f0f58f6e5df27bd3f31477bfd62a6dd40dbe2ee41edc01c4fd48da9ec60238c7
+  - url: https://betterwright.com/
+    shows: '"Your agent decides." "BetterWright drives."; "Owns the task. Reads a
+      snapshot, picks the next step." for the agent layer and "Owns the session. Network
+      policy, credential vault, snapshots, live view." for BetterWright.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 4619fc68b807a3a5646cb8713df3e872ccc71bddebb353c06d4e56a0a2401d49

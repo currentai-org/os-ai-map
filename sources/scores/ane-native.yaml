@@ -1,0 +1,148 @@
+product: ane-native
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: BSD-3-Clause
+      detail: OSI; stock BSD 3-Clause text
+    source:
+      value: public
+      detail: the whole C and C++ library, its headers, examples and benchmarks build
+        from the published repository with CMake; it calls macOS's private AppleNeuralEngine
+        framework, a part of the operating system rather than of the library
+    core-gated:
+      value: ungated
+      detail: an individual developer's project with no paid tier, hosted edition
+        or license key, and the tree has no ee/, enterprise/, commercial/ or proprietary/
+        path
+  confidence: medium
+  note: ane-native's whole library is in its public BSD-3-Clause repository, and its
+    author sells nothing beside it. It calls a private Neural Engine framework that
+    ships with macOS, which belongs to the operating system rather than to the library.
+  raw: license:BSD-3-Clause(OSI; stock BSD 3-Clause text);source:public(the whole
+    C and C++ library, its headers, examples and benchmarks build from the published
+    repository with CMake; it calls macOS's private AppleNeuralEngine framework, a
+    part of the operating system rather than of the library);core-gated:ungated(an
+    individual developer's project with no paid tier, hosted edition or license key,
+    and the tree has no ee/, enterprise/, commercial/ or proprietary/ path)
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/paoloanzn/ane-native/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: the standard "BSD 3-Clause License" text headed
+      "Copyright (c) 2026, Paolo Anzani", with no added terms.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: c0624dede3dfc4258df39bdb0958b2fdb28470326e1c2075c0cb6cf2a6594fa8
+    establishes:
+    - license
+    - core-gated
+  - url: https://api.github.com/repos/paoloanzn/ane-native
+    shows: 'Repo record for paoloanzn/ane-native: "fork": false, "archived": false,
+      "language": "C++", "spdx_id": "BSD-3-Clause", "created_at": "2026-12-01T09:45:11Z",
+      "pushed_at": "2026-12-26T17:09:56Z", owner "type": "User".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: f1fdef38a80f8587d5b72a03695a69ac136437bc000e11575a3b2ad3c52c1faa
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/paoloanzn/ane-native/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 69 entries: src/ane.cpp, include/ane/,
+      examples/, tests/, benchmarks/, docs/ and one root LICENSE, with no ee/, enterprise/,
+      commercial/ or proprietary/ path.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: bb6e15b7480f23bfefe53314f3dc7ebc55ccc4f79bee19d22c64254d93e305ee
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/paoloanzn/ane-native/HEAD/README.md
+    shows: '"The runtime uses macOS’s private `AppleNeuralEngine.framework`. The verified
+      configuration is M4, macOS 26.7.1 (25G241), and Apple clang 21.0.0."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0681c138740c72d01c176f232b94141c444c7caeef069d590f7ebc039608f3f9
+    establishes:
+    - source
+adoption:
+  level: 1
+  reach: <1K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 302 GitHub stargazers on paoloanzn/ane-native
+  note: ane-native is pulled into a project from its release source archives through
+    CMake or built from a clone, with no package registry that counts installs, so
+    GitHub stars are the only signal. A star shows attention rather than use.
+  sources:
+  - url: https://api.github.com/repos/paoloanzn/ane-native
+    shows: 'Repo record for paoloanzn/ane-native: "stargazers_count": 302, "forks_count":
+      25.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: f1fdef38a80f8587d5b72a03695a69ac136437bc000e11575a3b2ad3c52c1faa
+  - url: https://api.github.com/repos/paoloanzn/ane-native/releases
+    shows: Three releases, v0.1.0-alpha and v0.1.0 (2026-12-01) and v0.2.0 (2026-12-03),
+      each attaching one source tarball with a lifetime download count.
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: b4ff561db4baedcf36e9d68f6bd332e21190f66d2bc7975731bfc5028b85df3a
+  - url: https://raw.githubusercontent.com/paoloanzn/ane-native/HEAD/README.md
+    shows: '"Choose a version from [Releases](https://github.com/paoloanzn/ane-native/releases)
+      and copy its `FetchContent` snippet into your `CMakeLists.txt`"'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0681c138740c72d01c176f232b94141c444c7caeef069d590f7ebc039608f3f9
+capability:
+  score: 2
+  basis: feature_matrix
+  basis_detail: 'serving reach on the on-device reading: one device class (Apple silicon
+    Macs) and one backend (the Neural Engine), fixed-shape FP16 graphs at batch 1
+    built from its own operations or supplied as MIL, with no model converter or CPU/GPU
+    dispatch; one below apple-core-ml-runtime, which schedules converted models across
+    CPU, GPU and Neural Engine on every Apple device class'
+  value: 'C and C++17 library for the Apple Neural Engine on Apple silicon Macs: a
+    graph builder with matmul, add, mul, relu, tanh, gelu, sigmoid, softmax, transpose
+    and reduce_mean that generates MIL and packs weights, or hand-written MIL with
+    MILBlob weights; compiled sessions reused across evaluations; batch always 1,
+    up to 1,024 values and 4 GiB of weights per graph; experimental Metal interop
+    sharing IOSurfaces and events with GPU work; MobileNetV2 benchmark against Core
+    ML; verified on M4 with macOS 26.7.1.'
+  relative_to: apple-core-ml-runtime
+  relation: one_below
+  confidence: medium
+  note: ane-native compiles and runs any graph Apple's compiler accepts on the Neural
+    Engine of an Apple silicon Mac, built from its own operations or written in MIL.
+    It reaches that one accelerator, one input at a time, and has no converter for
+    trained models, where Core ML schedules converted models across the CPU, GPU and
+    Neural Engine of every Apple device, so it sits a step below Core ML.
+  comparison:
+    last_attested: '2027-01-01'
+    sources:
+    - url: https://developer.apple.com/tutorials/data/documentation/coreml.json
+      shows: Core ML runs models on device "leveraging the CPU, GPU, and Neural Engine
+        while minimizing its memory footprint and power consumption".
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: 06b54c785334abe76d4909a8b37913f345322a3d122871c19dcd455118c31185
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://raw.githubusercontent.com/paoloanzn/ane-native/HEAD/README.md
+    shows: '"ane-native runs inference on the Apple Neural Engine from C or C++17.";
+      "Both paths use Apple’s compiler and return the same kind of session: write
+      inputs, evaluate, and read outputs."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0681c138740c72d01c176f232b94141c444c7caeef069d590f7ebc039608f3f9
+  - url: https://raw.githubusercontent.com/paoloanzn/ane-native/HEAD/docs/api-guide.md
+    shows: 'Graph operations table: "Specify `{channels, height, width}`; batch is
+      always 1."; "For operators outside this set, supply MIL directly."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: f55cb35bb6f2deeed66636e0a5707e29039d8fe22dc555ecab3bdf5105c7816a
+  - url: https://raw.githubusercontent.com/paoloanzn/ane-native/HEAD/benchmarks/README.md
+    shows: 'MobileNetV2 on Apple M4, batch 1: "Core ML CPU + ANE 0.573 ms/image",
+      "ane-native 0.395 ms/image".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 2c3dc1933e5e188251913053a9959ee335cc61f4b7fc72071054964ec4c930fd

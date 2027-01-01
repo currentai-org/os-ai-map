@@ -1,0 +1,176 @@
+product: sensenova-decision
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: Apache-2.0, ungated on HF; BF16 model.safetensors plus SenseTime's own
+        GGUF, Q8 and Q4 builds
+    data:
+      value: closed
+      detail: the card and README name no training or fine-tuning data
+    code:
+      value: partial
+      detail: Python and GGUF inference, HTTP service and Gradio demo; no training
+        scripts
+    license:
+    - name: Apache-2.0
+      detail: OSI; weights and SenseNova inference code, on a Qwen3.5-4B base also
+        under Apache-2.0
+  governing_release: sensenova-decision-4b
+  confidence: high
+  note: The 4B weights and SenseTime's own quantized builds download without an access
+    request under Apache-2.0. SenseTime publishes inference and serving code but neither
+    the training data nor the training code, so the model cannot be rebuilt from what
+    is released.
+  raw: weights:open(Apache-2.0, ungated on HF; BF16 model.safetensors plus SenseTime's
+    own GGUF, Q8 and Q4 builds);data:closed(the card and README name no training or
+    fine-tuning data);code:partial(Python and GGUF inference, HTTP service and Gradio
+    demo; no training scripts);license:Apache-2.0(OSI; weights and SenseNova inference
+    code, on a Qwen3.5-4B base also under Apache-2.0)
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://huggingface.co/api/models/sensenova/SenseNova-Decision-4B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: 'Hub API record for sensenova/SenseNova-Decision-4B: "gated":false, "private":false,
+      "disabled":false, cardData "license":"apache-2.0", one weight file "model.safetensors";
+      baseModels relation "finetune" of "Qwen/Qwen3.5-4B".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 94ec7b62fe11719d5da1da5bdb7e8134e96d0553089e37111858c97875f5eb77
+    establishes:
+    - weights
+    - license
+  - url: https://huggingface.co/sensenova/SenseNova-Decision-4B/raw/main/LICENSE
+    shows: 'LICENSE body: stock "Apache License Version 2.0, January 2004" text, with
+      the appendix placeholder "Copyright [yyyy] [name of copyright owner]".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+  - url: https://huggingface.co/sensenova/SenseNova-Decision-4B/raw/main/README.md
+    shows: 'Card: "This repository contains the BF16 weights and Python inference
+      code"; "The model weights, documentation and SenseNova inference code are licensed
+      under **Apache-2.0**"; no section on training data or training code.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 291fc99df48b21f960c8cbfe38d0a1afcdaa3310f640f3b07250dd194043cd02
+    establishes:
+    - weights
+    - data
+    - code
+    - license
+  - url: https://api.github.com/repos/OpenSenseNova/SenseNova-Decision
+    shows: 'Repo record for OpenSenseNova/SenseNova-Decision: "fork": false, "archived":
+      false, "spdx_id": "Apache-2.0".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 6af7f67ca93420ab87c2fc2122b7b2d442805b2fe7573d726fbc82515b08c80e
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/OpenSenseNova/SenseNova-Decision/main/README.md
+    shows: 'README license table: "SenseNova inference code | Apache 2.0" and "Model
+      weights | Apache 2.0"; sections cover Python (Safetensors) and C++ (GGUF) inference,
+      the Gradio demo and the HTTP API, and no training pipeline.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: ed0f5d52103998ced5dfe6b391053940f99540e4f0a90c39328a5272c332690d
+    establishes:
+    - code
+    - data
+  - url: https://raw.githubusercontent.com/OpenSenseNova/SenseNova-Decision/main/LICENSE
+    shows: 'LICENSE body: stock "Apache License Version 2.0, January 2004" text, identical
+      to the model repository''s LICENSE.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+adoption:
+  level: 2
+  reach: 10K-100K
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 59,634 Hugging Face downloads in the trailing 30 days summed across
+    SenseNova-Decision-4B (3,093), -GGUF (13,808), -GGUF-Q8 (21,265) and -GGUF-Q4
+    (21,468), each equal to its all-time count; the repositories were created 2026-12-21
+    to 2026-12-23, so the window covers about ten days
+  note: Adoption is counted in Hugging Face downloads of the safetensors checkpoint
+    and the three GGUF repositories SenseTime publishes, most of them for the GGUF
+    builds. The model was published about ten days before the reading, so the trailing-month
+    figure covers only its first days.
+  sources:
+  - url: https://huggingface.co/api/models/sensenova/SenseNova-Decision-4B?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: '"downloads":3093, "downloadsAllTime":3093 and "createdAt":"2026-12-21T12:38:31.000Z"
+      for sensenova/SenseNova-Decision-4B.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 94ec7b62fe11719d5da1da5bdb7e8134e96d0553089e37111858c97875f5eb77
+  - url: https://huggingface.co/api/models/sensenova/SenseNova-Decision-4B-GGUF?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: '"downloads":13808, "downloadsAllTime":13808 and "createdAt":"2026-12-21T14:50:21.000Z"
+      for sensenova/SenseNova-Decision-4B-GGUF; baseModels relation "quantized" of
+      sensenova/SenseNova-Decision-4B.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: f5432ad6dc6e55e783ed6a6bdfe06e5b1e19bdf2cec26121510de145892d0c02
+  - url: https://huggingface.co/api/models/sensenova/SenseNova-Decision-4B-GGUF-Q8?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: '"downloads":21265, "downloadsAllTime":21265 and "createdAt":"2026-12-23T09:32:40.000Z"
+      for sensenova/SenseNova-Decision-4B-GGUF-Q8; baseModels relation "quantized"
+      of sensenova/SenseNova-Decision-4B.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 520f1004093def7ca51ae5209be9577023095bdbedbea5a6addff0e0949ba76f
+  - url: https://huggingface.co/api/models/sensenova/SenseNova-Decision-4B-GGUF-Q4?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: '"downloads":21468, "downloadsAllTime":21468 and "createdAt":"2026-12-23T09:32:41.000Z"
+      for sensenova/SenseNova-Decision-4B-GGUF-Q4; baseModels relation "quantized"
+      of sensenova/SenseNova-Decision-4B.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 85008f36bf85bf00ca0709a514aabee151a48dcdd51b4bc2f1569cfc493dd1d1
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: image, multi-image and video input with box and temporal grounding,
+    from the model card and repository README
+  value: 'SenseNova-Decision-4B: text, one or several images, or one video of up to
+    3,600 seconds in a 256K-token context; out come option probabilities over 1-255
+    candidates, true/false probabilities, 1-10 scores, bounding boxes and event time
+    spans. RefCOCO/+/g Acc@0.5 90.97% and Video-187 temporal grounding mIoU 65.07%
+    on the card. No free-text answers, no document-reading benchmark and no online
+    agent benchmark.'
+  confidence: medium
+  relative_to: minicpm-v
+  relation: at
+  comparison:
+    last_attested: '2027-01-01'
+    sources:
+    - url: https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B/raw/main/README.md
+      shows: 'MiniCPM-V card, unchanged: "It builds on the family''s single-image,
+        multi-image, and video understanding capabilities".'
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: 85c95f1782003035481e037250e864fa05ad03c0c9986b6a5e6b567e7e090bed
+  note: SenseNova-Decision reads single images, several images together and hour-long
+    videos, and locates objects by box and events by time span, which puts it level
+    with MiniCPM-V. Confidence is medium because it returns choices, scores and locations
+    rather than written answers, and reports no document-reading benchmark.
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://huggingface.co/sensenova/SenseNova-Decision-4B/raw/main/README.md
+    shows: 'Card: "The 4B-parameter model supports text, image, and video inputs and
+      offers a context window of up to 256K tokens"; "Multiple images | Supply images
+      in order in the `images` array"; "Video duration | Up to 3,600 seconds"; "It
+      does not generate open-ended text"; RefCOCO/+/g "`Acc@0.5` 90.97%", Video-187
+      temporal grounding "mIoU 65.07%".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 291fc99df48b21f960c8cbfe38d0a1afcdaa3310f640f3b07250dd194043cd02
+  - url: https://raw.githubusercontent.com/OpenSenseNova/SenseNova-Decision/main/README.md
+    shows: 'README question types: Choice, Score, Noul, "Box | One image and an object
+      to locate" and "Temporal Grounding | One video and an event to locate"; showcase
+      of gameplay, visual inspection and web-navigation choices, with no online agent
+      benchmark reported.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: ed0f5d52103998ced5dfe6b391053940f99540e4f0a90c39328a5272c332690d

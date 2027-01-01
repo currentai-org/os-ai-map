@@ -1,0 +1,267 @@
+product: kandinsky3d
+openness:
+  score: 3
+  class: open_weights
+  components:
+    weights:
+      value: open
+      detail: the two geometry diffusion transformers with their decoders, and the
+        texture model, download from Hugging Face without a gate
+    data:
+      value: described
+      detail: the release post describes the geometry training set, about 13 million
+        3D objects from game assets, 3D printing and CAD filtered and rebalanced to
+        about a million, and says the texture model was trained on selected Objaverse
+        objects with PBR textures; neither set is released
+    code:
+      value: partial
+      detail: inference pipelines, a ComfyUI integration and install scripts; no training
+        code
+    license:
+    - name: Apache-2.0
+      detail: the Kandinsky3D code and both checkpoints, including the texture transformer
+        adapted from CogView4-6B and the CogView4-6B autoencoder bundled with it
+    - name: DINOv3-License
+      detail: Meta's DINOv3 ViT-H+ image encoder, which the geometry model needs and
+        loads from a gated Hugging Face repository
+    context:
+      background-remover:
+        value: CC-BY-NC-4.0
+        detail: BRIA's RMBG-2.0, fetched from a gated repository only when an RGB
+          image is given; an image with its own transparency mask skips it
+  confidence: high
+  note: Kandinsky3D's code and both checkpoints are Apache-2.0 and download without
+    a gate. The geometry model also needs Meta's DINOv3 image encoder, which downloads
+    from a gated repository under Meta's own license; that license bars some uses,
+    such as military ones, but not commercial use. Only inference code is published,
+    and the training sets are described in the release post but not released. Removing
+    an image's background uses BRIA's RMBG-2.0, which is for non-commercial use only;
+    supplying an image with its own transparency mask avoids it.
+  raw: weights:open(the two geometry diffusion transformers with their decoders, and
+    the texture model, download from Hugging Face without a gate);data:described(the
+    release post describes the geometry training set, about 13 million 3D objects
+    from game assets, 3D printing and CAD filtered and rebalanced to about a million,
+    and says the texture model was trained on selected Objaverse objects with PBR
+    textures; neither set is released);code:partial(inference pipelines, a ComfyUI
+    integration and install scripts; no training code);license:Apache-2.0(the Kandinsky3D
+    code and both checkpoints, including the texture transformer adapted from CogView4-6B
+    and the CogView4-6B autoencoder bundled with it)+DINOv3-License(Meta's DINOv3
+    ViT-H+ image encoder, which the geometry model needs and loads from a gated Hugging
+    Face repository);background-remover:CC-BY-NC-4.0(BRIA's RMBG-2.0, fetched from
+    a gated repository only when an RGB image is given; an image with its own transparency
+    mask skips it)
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://huggingface.co/api/models/ai-forever/Kandinsky3D-geo?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hugging Face API record for ai-forever/Kandinsky3D-geo: "gated":false,"private":false,"disabled":false;
+      files include coarse_transformer/diffusion_pytorch_model.safetensors, coarse_vae/diffusion_pytorch_model.safetensors,
+      transformer/diffusion_pytorch_model.safetensors and vae/diffusion_pytorch_model.safetensors;
+      cardData license apache-2.0.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0dfb12f5074f9c7ddb8c15a8ea56d57c1dc1acec9f8260d7bb639033b5ec618f
+    establishes:
+    - weights
+  - url: https://huggingface.co/api/models/ai-forever/Kandinsky3D-tex?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hugging Face API record for ai-forever/Kandinsky3D-tex: "gated":false,"private":false,"disabled":false;
+      files include transformer/diffusion_pytorch_model-00001-of-00003.safetensors
+      to -00003-of-00003, vae/diffusion_pytorch_model.safetensors, LICENSE and NOTICE;
+      cardData license apache-2.0.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 9d1b0d25e60e8ebfbf865699a3bdfa635fbe3a2d11c81a43c64594e1b6b921ae
+    establishes:
+    - weights
+  - url: https://huggingface.co/ai-forever/Kandinsky3D-tex/raw/main/README.md
+    shows: 'Model card: "The model checkpoint and configuration files in this repository
+      are released under the [Apache License 2.0](LICENSE)."; "Kandinsky3D Texture
+      is based on [CogView4-6B](https://huggingface.co/zai-org/CogView4-6B), whose
+      model weights are distributed under Apache 2.0."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: a20d2f7b4870f301a0ae19476551a77a50b6ba07e3499072681abc34e194b53f
+    establishes:
+    - license
+  - url: https://huggingface.co/ai-forever/Kandinsky3D-tex/raw/main/NOTICE
+    shows: 'NOTICE: "This model repository is distributed under the Apache License,
+      Version 2.0."; "The bundled VAE is sourced from CogView4-6B, as recorded in
+      vae/config.json."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: eefd02cb486d49eb8c8d3772c17d9c5c389049d1470d83383c54b8fd4f8b3734
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/zai-org/CogView4-6B?expand[]=gated&expand[]=cardData
+    shows: 'Hugging Face API record: "gated":false; cardData "license":"apache-2.0".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 9a98f104bf332f4fc3ceea3a2b64471891e39bc2903f81e9ff6b14efa269cfed
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/ai-forever/Kandinsky3D/HEAD/LICENSE
+    shows: 'LICENSE body: "Apache License", "Version 2.0, January 2004", the unmodified
+      Apache 2.0 text with its appendix.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/ai-forever/Kandinsky3D/HEAD/README.md
+    shows: 'README: "the code in this repository is licensed under the [Apache License,
+      Version 2.0](LICENSE)."; "The geometry pipeline also loads [DINOv3 ViT-H+](https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m);
+      request access to that gated repository"; "For RGB images, pass `remove_background=True`
+      to the Python pipeline to use [BRIA RMBG-2.0](https://huggingface.co/briaai/RMBG-2.0)."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 9921bc033d88003bf1d773a362f7957da8a7881e7253f5967d68a34f38f510f2
+    establishes:
+    - license
+    - code
+  - url: https://raw.githubusercontent.com/ai-forever/Kandinsky3D/HEAD/THIRD_PARTY_NOTICES.md
+    shows: 'Third-party notices: "Model weights and external dependencies retain their
+      respective licenses and terms. The Apache License 2.0 for this repository does
+      not grant rights to those materials beyond their own applicable terms."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 08b023ec365a1666658bb79079e8a47ed8db3e17972f3f19505ed3554a8e25d2
+    establishes:
+    - license
+  - url: https://huggingface.co/ai-forever/Kandinsky3D-geo/raw/main/README.md
+    shows: 'Model card: "DINOv3 weights and its image processor are not bundled. Before
+      loading the pipeline, request access to the upstream DINOv3 repository on Hugging
+      Face"; "For RGBA input with an existing alpha channel, background removal is
+      not run. The upstream model card currently describes RMBG-2.0 as source-available
+      for non-commercial use".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 7fbcbb8ff599205535d3ad3582edca925f4fd9658eee359154b6eb5a848cb569
+    establishes:
+    - license
+  - url: https://huggingface.co/ai-forever/Kandinsky3D-geo/raw/main/model_index.json
+    shows: 'Pipeline index: "dino_model_id": "facebook/dinov3-vith16plus-pretrain-lvd1689m",
+      with a pinned "dino_revision".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 6b1c6a742f1c8a7dd50a3c7e7fdcf8b6d652cd7dd04a0283c433bc89a85d5ea1
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/facebook/dinov3-vith16plus-pretrain-lvd1689m?expand[]=gated&expand[]=cardData
+    shows: 'Hugging Face API record: "gated":"manual"; cardData "license_name":"dinov3-license".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: e6cc7a7b7bbedf2048cb83b81c6d8349e3ec4f11349bf063f88add1039a14050
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/briaai/RMBG-2.0?expand[]=gated&expand[]=cardData
+    shows: 'Hugging Face API record: "gated":"auto"; cardData "license_name":"bria-rmbg-2.0",
+      "license_link":"https://creativecommons.org/licenses/by-nc/4.0/deed.en"; "Bria
+      AI Model weights are open source for non commercial use only".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0ac46332e8de02fcb8fd94e7fd4dffa045584bc45d617da7e9eec088a26a2513
+    establishes:
+    - license
+  - url: https://api.github.com/repos/ai-forever/Kandinsky3D
+    shows: 'GitHub API record: "fork":false, "archived":false, license "spdx_id":"Apache-2.0",
+      description "Image-to-3D Generation with PBR Materials", created 2026-12-29.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 5f3e3dbc39f355dee87f24affbebc43373a243cc9bef704ac6d67ba93d7d0592
+    establishes:
+    - license
+  - url: https://api.github.com/repos/ai-forever/Kandinsky3D/git/trees/HEAD?recursive=1
+    shows: 'Repository tree: generate.py, generate_texture.py, comfyui/, install.sh,
+      build_extensions.py and the kandinsky3d package with its pipelines/kandinsky3d_geometry
+      and pipelines/kandinsky3d_texture inference pipelines; no training script or
+      training configuration.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: e732ac772ab8f8409d600041901d3f9523edaf20acbb65e42c6b8caf8f8fce96
+    establishes:
+    - code
+  - url: https://habr.com/ru/companies/sberbank/articles/1126662/
+    shows: 'Release post on the Sber company blog, in Russian: "Для создания новой
+      генеративной модели использовалось порядка 13 миллионов трёхмерных объектов
+      из различных категорий, включая игровые ассеты, 3D-печать и CAD, отфильтрованные
+      в 800 тысяч репрезентативных объектов." (about 13 million 3D objects, filtered
+      to 800 thousand); "В выборке осталось около миллиона объектов." (about a million
+      objects remained after rebalancing); on the texture model: "Для обучения использовали
+      отобранные объекты Objaverse с PBR-текстурами."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 108c7da4598b18e4e9b64af6c8a80f85cb75ff4a8f9f13f8ad725da4a3d38cf8
+    establishes:
+    - data
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: high
+  banded_quantity: 1,171 Hugging Face downloads in the trailing 30 days, 641 of ai-forever/Kandinsky3D-geo
+    and 530 of ai-forever/Kandinsky3D-tex, read 2027-01-01; both repositories were
+    created 2026-12-25, so the window covers a week
+  note: Adoption is counted in Hugging Face downloads of the geometry and texture
+    weights, the one place they are published. They went up about a week before the
+    reading, so the trailing-month figure covers only that week.
+  sources:
+  - url: https://huggingface.co/api/models/ai-forever/Kandinsky3D-geo?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hugging Face API record for ai-forever/Kandinsky3D-geo: "downloads":641
+      in the trailing 30 days; "createdAt":"2026-12-25T13:53:45.000Z".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0dfb12f5074f9c7ddb8c15a8ea56d57c1dc1acec9f8260d7bb639033b5ec618f
+  - url: https://huggingface.co/api/models/ai-forever/Kandinsky3D-tex?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hugging Face API record for ai-forever/Kandinsky3D-tex: "downloads":530
+      in the trailing 30 days; "createdAt":"2026-12-25T13:56:05.000Z".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 9d1b0d25e60e8ebfbf865699a3bdfa635fbe3a2d11c81a43c64594e1b6b921ae
+capability:
+  score: 3
+  basis: benchmark
+  basis_detail: 'Kandinsky3D model card: a user preference study and ULIP-2 and Uni3D
+    scores on the authors'' internal set of about 900 images, against BLIP-3D, Hunyuan3D
+    2.1 and TRELLIS.2, which the 3D Arena image-to-3D render board ranks'
+  value: 'Kandinsky3D model card, about 900 images, five votes per pair: raters preferred
+    Kandinsky3D in 55.8% of pairs against 21.2% for BLIP-3D, 56.8% against 20.3% for
+    Hunyuan3D 2.1 and 59.4% against 19.4% for TRELLIS.2; ULIP-2 0.23046 and Uni3D
+    0.34566 against 0.22113 and 0.33431 for BLIP-3D and 0.21385 and 0.33029 for TRELLIS.2.
+    On the 3D Arena render board, 25 entries as served 2027-01-01, BLIP-3D is 9th
+    and Hunyuan3D-2.1 10th, in the upper half, and TRELLIS.2-4B 19th, in the lower
+    half; Kandinsky3D has no entry.'
+  confidence: low
+  relative_to: hunyuan-3d
+  relation: at
+  comparison:
+    last_attested: '2027-01-01'
+    sources:
+    - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
+      shows: 'Re-read of the peer: render-board entries "Hunyuan3D-2" (rank 8, score
+        1288) and "Hunyuan3D-2.1" (rank 10, score 1276) of 25, both in the upper half.'
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: e7f2ccb53d8bf876701d675a52b5c97faa1570cc3cc2e9515db5345398829dd8
+  note: No public arena ranks Kandinsky3D yet, so it is placed on its authors' own
+    comparison. In their preference study raters chose its meshes far more often than
+    those of two generators the arena ranks in its upper half, Hunyuan3D 2.1 and BLIP-3D,
+    and of TRELLIS.2 in its lower half, and it also leads them on two automatic shape-matching
+    scores. The images and raters were the authors' own, and the arena has not yet
+    ranked Kandinsky3D.
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://huggingface.co/ai-forever/Kandinsky3D-geo/raw/main/README.md
+    shows: 'Model card, "User preference": "For each image in the benchmark, users
+      compared the Kandinsky3D mesh with one generated by another model"; rows "BLIP-3D
+      | **55.8%** | 21.2%", "TRELLIS.2 | **59.4%** | 19.4%", "Hunyuan3D 2.1 | **56.8%**
+      | 20.3%"; "Geometry benchmarks": "We ran all six models on the same images from
+      our internal dataset of about 900 objects".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 7fbcbb8ff599205535d3ad3582edca925f4fd9658eee359154b6eb5a848cb569
+  - url: https://3d-arena-3d-arena.hf.space/api/leaderboard?vote_type=render
+    shows: 'Render board, 25 entries from "PicGen3D" (rank 1) to "3DTopia-XL" (rank
+      25): "BLIP-3D" rank 9 (score 1281), "Hunyuan3D-2.1" rank 10 (score 1276), "TRELLIS.2-4B"
+      rank 19 (score 1131); no Kandinsky3D entry.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: e7f2ccb53d8bf876701d675a52b5c97faa1570cc3cc2e9515db5345398829dd8
