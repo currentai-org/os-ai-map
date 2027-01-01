@@ -49,14 +49,15 @@ turns the count into a level.
     not only the repositories listed. The maker's own mirrors on Hugging Face count, even when the original is
     distributed somewhere that publishes no count.
 12. Generations: the record's description and links say which ones the product covers, not its display name. Count all of
-    those, and every other generation the maker released under the same line. If the name, the description and the links
-    point to different products, answer `unsettled` and say that the record needs correcting. A generation that is a
-    product of its own on the map is not counted twice.
+    those, and every other generation the maker released under the same line. A display name that names only the newest
+    generation is not a conflict. If the description and the links point to different products, answer `unsettled` and say
+    that the record needs correcting. A generation that is a product of its own on the map is not counted twice.
 13. Base and instruct (chat) versions: if the product's name or description says which one it is, count that one. If it
     covers the whole family, count both.
-14. Leave out: quantized or converted copies (GGUF, GPTQ, AWQ, FP8, MLX, ONNX), other people's copies, checkpoints saved
-    during training, extra random seeds and ablations, example fine-tunes, tokenizers and adapters, and lines with their
-    own name (a guard, coding, vision or reasoning model sold under another name).
+14. Count the maker's own copies at full precision in every format it ships (GGUF, MLX or ONNX, for example). Leave out:
+    quantized copies (such as GPTQ, AWQ, FP8 or a Q4 GGUF), other people's copies, checkpoints saved during training,
+    extra random seeds and ablations, example fine-tunes, tokenizers and adapters, and lines with their own name (a guard,
+    coding, vision or reasoning model sold under another name).
 15. Datasets: count every set the maker released as part of the product, including the mixes and subsets it names in its
     own release. Source sets that were released separately and only went into a mix are not part of the mix. Leave out
     raw or staging pools, file lists nobody trains on, cleaned copies and sets for a later release.
