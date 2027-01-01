@@ -1,0 +1,247 @@
+product: pingo
+openness:
+  score: 2
+  class: restricted
+  governing_release: Pingo pt-BR edge 2.0.1 and Pingo English edge 1.0.2
+  components:
+    license:
+    - name: CC-BY-NC-4.0
+      detail: weights and audio of both the Portuguese 2.0.1 and English 1.0.2 models;
+        SemFence's code is PolyForm Noncommercial 1.0.0, and commercial use of either
+        needs SemFence's written permission
+    weights:
+      value: open
+      detail: model.safetensors and C weight headers for both models on Hugging Face,
+        ungated
+    data:
+      value: partial
+      detail: the Portuguese training speech and sentence sets are published by SemFence,
+        and the English model trains on the public tiny-voca set; the Portuguese pronunciation
+        dictionary and the alignment scripts are not published
+    code:
+      value: open
+      detail: training scripts for the reader, vocoder and joint stage, exporters,
+        C and ESP32 engines and the Python package
+    context:
+      superseded-release:
+        value: Pingo pt-BR v1 and English 1.0.0
+        detail: weights under CC BY 4.0, and code up to pt-BR 2.0.0 and English 1.0.1
+          under Apache-2.0; copies obtained under those terms keep them, and they
+          are not scored
+  confidence: high
+  note: Pingo's weights download from Hugging Face without a gate, but they are licensed
+    for non-commercial use only, and the code that runs and trains them is too; a
+    company needs SemFence's written permission to use either. Earlier versions released
+    under CC BY 4.0 and Apache-2.0 keep those terms only for copies taken at the time.
+  raw: license:CC-BY-NC-4.0(weights and audio of both the Portuguese 2.0.1 and English
+    1.0.2 models; SemFence's code is PolyForm Noncommercial 1.0.0, and commercial
+    use of either needs SemFence's written permission);weights:open(model.safetensors
+    and C weight headers for both models on Hugging Face, ungated);data:partial(the
+    Portuguese training speech and sentence sets are published by SemFence, and the
+    English model trains on the public tiny-voca set; the Portuguese pronunciation
+    dictionary and the alignment scripts are not published);code:open(training scripts
+    for the reader, vocoder and joint stage, exporters, C and ESP32 engines and the
+    Python package);superseded-release:Pingo pt-BR v1 and English 1.0.0(weights under
+    CC BY 4.0, and code up to pt-BR 2.0.0 and English 1.0.1 under Apache-2.0; copies
+    obtained under those terms keep them, and they are not scored)
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://huggingface.co/api/models/semfence/pingo-ptbr-edge?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: 'Hub API record for semfence/pingo-ptbr-edge: "gated":false, "private":false,
+      "disabled":false, cardData "license":"cc-by-nc-4.0", "datasets":["semfence/ptbr-synthetic-speech","semfence/ptbr-sentences"],
+      "trained-from-scratch" in tags, {"rfilename":"model.safetensors"}, {"rfilename":"LICENSE-WEIGHTS.md"}
+      and {"rfilename":"train/train_joint.py"} in siblings; no base_model field.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 12abbb6aee8b5fc5e83f3cd98326119ee5397dfe4b811a78ded868c042dd8d35
+    establishes:
+    - weights
+    - license
+    - data
+    - code
+  - url: https://huggingface.co/semfence/pingo-ptbr-edge/raw/main/LICENSE-WEIGHTS.md
+    shows: '"`model.safetensors`, `weights/`, `samples/`, e os pesos dentro de `dist/`
+      e de qualquer biblioteca ou firmware feito com eles | [CC BY-NC 4.0]"; "Código
+      da SemFence | [PolyForm Noncommercial 1.0.0](LICENSE)"; "The model is free for
+      non-commercial use under CC BY-NC 4.0, with credit to SemFence. Commercial use
+      needs written permission from SemFence".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 571f5e7b8d7ddbb67fe9a537c7d4f1a9259bd39f38945be433c6867a5435f431
+    establishes:
+    - license
+  - url: https://huggingface.co/semfence/pingo-ptbr-edge/raw/main/LICENSE
+    shows: 'LICENSE body, read in full: "Required Notice: Copyright 2026 SemFence
+      (https://semfence.com)", then the stock "PolyForm Noncommercial License 1.0.0"
+      text: "Any noncommercial purpose is a permitted purpose."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: ae4cfcac4260f8185995aa609e814f7416db60a8cc281e26a27a84762097ec37
+    establishes:
+    - license
+  - url: https://huggingface.co/semfence/pingo-ptbr-edge/raw/main/THIRD_PARTY.md
+    shows: '"Training speech | [ptbr-synthetic-speech](https://huggingface.co/datasets/semfence/ptbr-synthetic-speech),
+      SemFence, made with [Chatterbox Multilingual pt-BR]"; "Layout of the reader
+      | [PiVo-1.4M]" "design ideas and dimensions from its report; code written from
+      scratch, no weights used"; "The vocoder, both C engines, the text front end
+      and the training scripts are our own code."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 13b4997872487e51b086b0ffc27ceefbc8b13a3a545683164f84e8327aad78fe
+    establishes:
+    - data
+    - code
+  - url: https://huggingface.co/semfence/pingo-ptbr-edge/raw/main/train/README.md
+    shows: '"Each phoneme got its duration from an alignment of the audio, with the
+      pronunciations of dizione-ptbr."; "The scripts of steps 2 and 3 depend on our
+      internal folders and are not included."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: e3cdafedb9535dc79c1569737cb705da2130816416ef3dc3927eff5bb527bc88
+    establishes:
+    - data
+    - code
+  - url: https://huggingface.co/api/datasets/semfence/ptbr-synthetic-speech
+    shows: 'Hub API record for the training set: "private":false, "gated":false, "license:cc-by-4.0",
+      train, validation and test Parquet files and generation/scripts/gen_dataset.py
+      in siblings.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 2222da6830e87a5be489dc7f5949d254e4848ad2d491c800a58fada52b6f1f16
+    establishes:
+    - data
+  - url: https://huggingface.co/api/models/semfence/pingo-en-edge?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: 'Hub API record for semfence/pingo-en-edge: "gated":false, "private":false,
+      "disabled":false, cardData "license":"cc-by-nc-4.0", "datasets":["n4ze3m/tiny-voca"],
+      "trained-from-scratch" in tags; no base_model field.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: e7bb488a62c0a435ad97738f322899722ef4f475c144a045add17ba6f41abc61
+    establishes:
+    - weights
+    - license
+    - data
+  - url: https://huggingface.co/semfence/pingo-en-edge/raw/main/LICENSE-WEIGHTS.md
+    shows: '"The model and its code are free for **non-commercial use**. **Commercial
+      use needs written permission from SemFence.**"; "SemFence code | [PolyForm Noncommercial
+      1.0.0](LICENSE)"; "Version 1.0.0 was published with weights under CC BY 4.0".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: ea3d055c2dd03dd20cb88e45e0c2c60669de81faad3716ed475e6b6b9f630242
+    establishes:
+    - license
+  - url: https://huggingface.co/semfence/pingo-en-edge/raw/main/README.md
+    shows: 'English card: "**Data:** [tiny-voca](https://huggingface.co/datasets/n4ze3m/tiny-voca),
+      24 kHz synthetic speech"; "All the scripts are in [`train/`](train), one per
+      step."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 8eeeab5987bea1be333bb842659e763333b4c52139119654b38af47bbb315030
+    establishes:
+    - data
+    - code
+  - url: https://api.github.com/repos/SemFence/pingo-ptbr-edge
+    shows: 'Repository record: "fork": false, "archived": false, description "Pingo
+      edge: text-to-speech in Brazilian Portuguese and English that runs on a plain
+      ESP32 and in the browser.", license "spdx_id": "NOASSERTION", "created_at":
+      "2026-11-24T01:05:14Z".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 1b889ba89e7ce1bf19a1a9f806829c099e3e50c41cf54bb092e5cb8f388645d2
+    establishes:
+    - license
+    - code
+  - url: https://raw.githubusercontent.com/SemFence/pingo-ptbr-edge/main/LICENSE.md
+    shows: '"Pesos, áudios de exemplo e qualquer biblioteca ou firmware feito com
+      os pesos, inclusive em `installer/`, `web/` e `lab/` | [CC BY-NC 4.0]"; "Até
+      27/12/2026 este repositório usava CC BY 4.0 nos pesos e Apache-2.0 no código.
+      Cópias obtidas com aquelas licenças continuam com elas."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: fabbbd6a4ae365328dc39ba070c8e553ec326e139b7ba2c61042d62e49bf3664
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/SemFence/pingo-ptbr-edge/main/LICENSE-CODE.md
+    shows: 'Code license body on GitHub, read in full: byte-identical to the Hugging
+      Face LICENSE, the "PolyForm Noncommercial License 1.0.0" with SemFence''s required
+      notice.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: ae4cfcac4260f8185995aa609e814f7416db60a8cc281e26a27a84762097ec37
+    establishes:
+    - license
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 288 Hugging Face downloads in the trailing 30 days, summed over
+    semfence/pingo-ptbr-edge (158) and semfence/pingo-en-edge (130); each equals its
+    all-time count, and the English model was created 2026-12-27
+  note: Pingo's adoption is counted in Hugging Face downloads of its Portuguese and
+    English models together. The English model was published five days before the
+    reading, so its share covers only its first days.
+  sources:
+  - url: https://huggingface.co/api/models/semfence/pingo-ptbr-edge?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: '"downloads":158, "downloadsAllTime":158 and "createdAt":"2026-11-24T01:04:30.000Z"
+      for semfence/pingo-ptbr-edge.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 12abbb6aee8b5fc5e83f3cd98326119ee5397dfe4b811a78ded868c042dd8d35
+  - url: https://huggingface.co/api/models/semfence/pingo-en-edge?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: '"downloads":130, "downloadsAllTime":130 and "createdAt":"2026-12-27T16:49:18.000Z"
+      for semfence/pingo-en-edge.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: e7bb488a62c0a435ad97738f322899722ef4f475c144a045add17ba6f41abc61
+capability:
+  score: 2
+  basis: benchmark
+  basis_detail: no board presence; self-reported word error rates on 100 Portuguese
+    sentences per voice from the MiniMax multilingual test set and on held-out tiny-voca
+    sentences for English
+  value: Brazilian Portuguese and English synthesis in two voices each, streamed at
+    24 kHz and faster than real time on a 240 MHz ESP32; Portuguese word errors of
+    0.81% (female) and 0.48% (male) on 100 MiniMax test sentences per voice, transcribed
+    by Whisper large-v3-turbo; no entry on the Artificial Analysis TTS leaderboard.
+  confidence: low
+  note: A two-voice synthesizer small enough to speak from a microcontroller. Listeners
+    have not rated it on the public arena, and its cards set it only beside its own
+    first version and another small model the arena does not list, reporting error
+    rates on public test sentences, so it sits level with Kokoro and no higher.
+  relative_to: kokoro
+  relation: at
+  comparison:
+    last_attested: '2027-01-01'
+    sources:
+    - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+      shows: Row 77 is "Kokoro 82M v1.0" at an Elo of 1062, "95% interval 1052 to
+        1072"; "There are 21 open weights models out of 118 total."
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: 3a7d987b34b4d84a91bd694f40eafd1af84b1dfdd53edb594c2f83f40cb5eae1
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://huggingface.co/semfence/pingo-ptbr-edge/raw/main/README.md
+    shows: 'Portuguese card: "| Palavras erradas, feminina / masculina | 0,81% / 1,09%
+      | **0,81% / 0,48%** |"; "Palavras erradas: 100 frases do conjunto MiniMax em
+      português por voz, transcritas pelo Whisper large-v3-turbo, com o normalizador
+      do Open TTS Leaderboard."; "ESP32 a 240 MHz, sem PSRAM | 1,74× o tempo real
+      com os pesos na flash, 4,03× na RAM".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0e2ce49ee01d7200c22e58a8b747a216f85d5c0ca5152d717ba3898532c57924
+  - url: https://huggingface.co/semfence/pingo-en-edge/raw/main/README.md
+    shows: 'English card: "| Word error rate, from plain text, 293 held-out sentences
+      per voice | 0.80% | 0.75% |"; "The sentences are from the test split of tiny-voca.";
+      a side-by-side table against "[stealth-tts](https://huggingface.co/shadow-line/stealth-tts)
+      0.1.0".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 8eeeab5987bea1be333bb842659e763333b4c52139119654b38af47bbb315030
+  - url: https://artificialanalysis.ai/text-to-speech/leaderboard
+    shows: The board has no Pingo row. "There are 21 open weights models out of 118
+      total."
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 3a7d987b34b4d84a91bd694f40eafd1af84b1dfdd53edb594c2f83f40cb5eae1

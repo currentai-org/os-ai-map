@@ -1,0 +1,250 @@
+product: dreamlite
+openness:
+  score: 2
+  class: restricted
+  components:
+    weights:
+      value: open
+      detail: the DreamLite2 base and four-step mobile checkpoints, each bundled with
+        its text encoder and image decoder, download from Hugging Face without a gate
+    data:
+      value: closed
+      detail: the paper describes the training stages but names no training set, and
+        none is released
+    code:
+      value: partial
+      detail: inference scripts and pipelines only; no training code
+    license:
+    - name: CC-BY-NC-4.0
+      detail: the DreamLite2 base and mobile weights
+    - name: Apache-2.0
+      detail: the Qwen3.5 text encoder bundled in each checkpoint, from Qwen3.5-0.8B
+    - name: MIT
+      detail: the TAEF2 image autoencoder bundled in each checkpoint
+    context:
+      inference-code:
+        value: Apache-2.0
+        detail: the DreamLite2 inference code on GitHub
+      first-release:
+        value: CC-BY-NC-4.0
+        detail: the first DreamLite base and mobile weights, published in April 2026
+  governing_release: DreamLite2 (December 2026)
+  confidence: high
+  note: DreamLite2's weights download without a gate but are licensed for non-commercial
+    use only. Its inference code is Apache-2.0, and the text encoder and image decoder
+    bundled with the weights come from permissively licensed projects, but neither
+    changes what the weights allow. No training code or training data is published.
+    The first DreamLite carried the same non-commercial license.
+  raw: weights:open(the DreamLite2 base and four-step mobile checkpoints, each bundled
+    with its text encoder and image decoder, download from Hugging Face without a
+    gate);data:closed(the paper describes the training stages but names no training
+    set, and none is released);code:partial(inference scripts and pipelines only;
+    no training code);license:CC-BY-NC-4.0(the DreamLite2 base and mobile weights)+Apache-2.0(the
+    Qwen3.5 text encoder bundled in each checkpoint, from Qwen3.5-0.8B)+MIT(the TAEF2
+    image autoencoder bundled in each checkpoint);inference-code:Apache-2.0(the DreamLite2
+    inference code on GitHub);first-release:CC-BY-NC-4.0(the first DreamLite base
+    and mobile weights, published in April 2026)
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://huggingface.co/api/models/ByteDance/DreamLite2?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hugging Face API record for ByteDance/DreamLite2: "gated":false,"private":false,"disabled":false;
+      files include DreamLite2-base/transformer/diffusion_pytorch_model.safetensors,
+      DreamLite2-base/text_encoder/model.safetensors, DreamLite2-base/vae/diffusion_pytorch_model.safetensors,
+      the same under DreamLite2-mobile/, and DreamLite2-base/LICENSE and DreamLite2-mobile/LICENSE;
+      cardData license cc-by-nc-4.0.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 02399d8e597e982e599a1bf4bd74204a00f36aa98b0a50a0069ddea27eb42f9f
+    establishes:
+    - weights
+  - url: https://huggingface.co/ByteDance/DreamLite2/raw/main/README.md
+    shows: 'Model card: "The model weights are released under CC BY-NC 4.0. Commercial
+      use is not permitted by this license."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 75d6a9981b4cf173fa94ddf800924133da5b3e8b03e19e0516e936291e59cf14
+    establishes:
+    - license
+  - url: https://huggingface.co/ByteDance/DreamLite2/raw/main/DreamLite2-base/LICENSE
+    shows: 'LICENSE body: "Attribution-NonCommercial 4.0 International", the Creative
+      Commons BY-NC 4.0 legal code; DreamLite2-mobile/LICENSE and the GitHub WEIGHTS_LICENSE
+      carry the same text.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: db2e35513dbadcdc67f5819a3bfee2777786538dd3531620cd5fbd4b6ed6e538
+    establishes:
+    - license
+  - url: https://huggingface.co/ByteDance/DreamLite2/raw/main/DreamLite2-base/README.md
+    shows: 'Checkpoint card: "The bundle already contains the transformer, Qwen3.5
+      text encoder, tokenizer, TAEF2 VAE, and scheduler components."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 3f5bb417091fff89409077a212f217df291ab1839bd5f341969929f5caf97087
+    establishes:
+    - license
+    - weights
+  - url: https://huggingface.co/api/models/Qwen/Qwen3.5-0.8B?expand[]=gated&expand[]=cardData
+    shows: 'Hugging Face API record: "gated":false; cardData "license":"apache-2.0".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 48a7283d3303b884a08f7e8dddee84b7d9bda4007c4fb38de86fa2a988c9007a
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models/madebyollin/taef2?expand[]=gated&expand[]=cardData
+    shows: 'Hugging Face API record: "gated":false; cardData "license":"mit".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 1b3ab2bbf5736a4cede5c00979887f1e850606d70ff4c6ff4f9d39466645b9ac
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/bytedance/DreamLite2/HEAD/README.md
+    shows: 'README: "The DreamLite2 code is licensed under [Apache 2.0](LICENSE).
+      DreamLite2 model weights are licensed under [CC BY-NC 4.0](WEIGHTS_LICENSE).";
+      "We officially released the [inference code](./infer.py) and [model weights](https://huggingface.co/ByteDance/DreamLite2).";
+      "DreamLite2 builds on [DreamLite](https://github.com/ByteVisionLab/DreamLite)."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 9c8a8337b428b3664566ad0562d9bd9ea28d9f4dcf50900e59c1ba1ae3b240d6
+    establishes:
+    - license
+    - code
+  - url: https://raw.githubusercontent.com/bytedance/DreamLite2/HEAD/LICENSE
+    shows: 'LICENSE body: "Apache License", "Version 2.0, January 2004", the Apache
+      2.0 text.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: f9e2070c247517b1ddf65f7b11b393484a18da91a958fd18a97bd0f241c3125c
+    establishes:
+    - license
+  - url: https://api.github.com/repos/bytedance/DreamLite2
+    shows: 'GitHub API record: "fork":false, "archived":false, license "spdx_id":"Apache-2.0",
+      created 2026-12-30.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: ba9ab94a762d5272a046b95b86dc272857f6e972862d9d59f137945b7bd56edb
+    establishes:
+    - license
+  - url: https://api.github.com/repos/bytedance/DreamLite2/git/trees/HEAD?recursive=1
+    shows: 'Repository tree, 25 files: infer.py, infer_mobile.py, requirements.txt
+      and the dreamlite2 package''s models and pipelines; no training script or training
+      configuration.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 37791afed35ee4649f90d8cb98762844c3c28cad8dc7f135f74d87e6fb53e1b6
+    establishes:
+    - code
+  - url: https://arxiv.org/html/2612.12225
+    shows: 'Paper, section 4.2.1 "Progressive Omni Pre-Training": "During pretraining,
+      we adopt a three-stage curriculum that progressively increases image resolution
+      and introduces more complex conditioning tasks."; no training dataset is named
+      or linked.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: ec41a04998d44aa76f3d8a5b00262b9f4a413ab568badd12cc1c1c1c98320fcc
+    establishes:
+    - data
+  - url: https://huggingface.co/api/models/carlofkl/DreamLite-base?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hugging Face API record for carlofkl/DreamLite-base, the first release''s
+      weights: "gated":false; cardData license cc-by-nc-4.0.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 94ab996dbb65994da19ad780f273c3a0d6da0538ffdfd1e0d8177f26c8bc86b6
+  - url: https://raw.githubusercontent.com/ByteVisionLab/DreamLite/HEAD/README.md
+    shows: 'First-release README: "Download the weights from [DreamLite-base](https://huggingface.co/carlofkl/DreamLite-base)
+      (28 steps) or [DreamLite-mobile](https://huggingface.co/carlofkl/DreamLite-mobile)
+      (4 steps)."; "Built upon a pruned mobile U-Net backbone".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 76455f4df7e30fdeb51f160d71b8fccf28107c037f8c12ead8f01594133bc4ce
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: medium
+  banded_quantity: 2,247 Hugging Face downloads in the trailing 30 days, 464 of carlofkl/DreamLite-base
+    and 1,783 of carlofkl/DreamLite-mobile, the first release's weights, and 0 of
+    ByteDance/DreamLite2, created 2026-12-30, read 2027-01-01
+  note: Adoption is counted in Hugging Face downloads of the line's weights. DreamLite2
+    went up two days before the reading and its counter still read zero, so the figure
+    comes almost entirely from the first release.
+  sources:
+  - url: https://huggingface.co/api/models/ByteDance/DreamLite2?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hugging Face API record for ByteDance/DreamLite2: "downloads":0, "downloadsAllTime":0;
+      "createdAt":"2026-12-30T12:01:33.000Z".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 02399d8e597e982e599a1bf4bd74204a00f36aa98b0a50a0069ddea27eb42f9f
+  - url: https://huggingface.co/api/models/carlofkl/DreamLite-base?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hugging Face API record for carlofkl/DreamLite-base: "downloads":464 in
+      the trailing 30 days.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 94ab996dbb65994da19ad780f273c3a0d6da0538ffdfd1e0d8177f26c8bc86b6
+  - url: https://huggingface.co/api/models/carlofkl/DreamLite-mobile?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes&expand[]=cardData&expand[]=createdAt&expand[]=lastModified
+    shows: 'Hugging Face API record for carlofkl/DreamLite-mobile: "downloads":1783
+      in the trailing 30 days.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: a062b976a99357566b17e95c4637d42361da871d22672b1d5a21fe7582c51e92
+  - url: https://raw.githubusercontent.com/ByteVisionLab/DreamLite/HEAD/README.md
+    shows: 'First-release README, on GitHub under ByteVisionLab/DreamLite: "Download
+      the weights from [DreamLite-base](https://huggingface.co/carlofkl/DreamLite-base)
+      (28 steps) or [DreamLite-mobile](https://huggingface.co/carlofkl/DreamLite-mobile)
+      (4 steps)."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 76455f4df7e30fdeb51f160d71b8fccf28107c037f8c12ead8f01594133bc4ce
+capability:
+  score: 2
+  basis: benchmark
+  basis_detail: 'DreamLite2 paper, main results table: GenEval, GenEval2, DPG-Bench
+    and the Qwen benchmark against FLUX.2 [klein] 4B and FLUX 3 Image Klein, which
+    the Artificial Analysis Text to Image Arena overall board ranks'
+  value: 'DreamLite2 paper, main results: DreamLite2 scores 0.75 on GenEval, 66.3
+    on GenEval2, 85.1 on DPG-Bench and 46.0 on the Qwen benchmark, against 0.77, 67.1,
+    82.8 and 47.0 for FLUX.2-klein-4B and 0.78, 77.2, 85.8 and 53.1 for FLUX.3-Klein.
+    On AA-Image-T2I v2.1, 88 entries as served 2027-01-01, FLUX 3 Image Klein is 36th,
+    in the upper half, and FLUX.2 [klein] 4B 86th, in the lower half; no DreamLite
+    model has an entry.'
+  confidence: low
+  relative_to: flux
+  relation: one_below
+  comparison:
+    last_attested: '2027-01-01'
+    sources:
+    - url: https://artificialanalysis.ai/image/leaderboard/text-to-image
+      shows: 'Re-read of the peer: "AA-Image-T2I v2.1 Leaderboard - Top AI Image Models",
+        88 entries; "FLUX 3 Image Klein", the best-placed downloadable FLUX model,
+        is 36th at an Elo of 1037, in the upper half.'
+      accessed: '2027-01-01'
+      http_status: 200
+      content_sha256: ca30e55947313c65293acc0952210fbe050c3c6f181a738d95c4bbee2a739e71
+  note: No public arena ranks DreamLite, so it is placed on its authors' results on
+    shared public benchmarks. There DreamLite2 scores about level with FLUX.2 [klein]
+    4B, which the image arena ranks near the foot of its lower half, and below FLUX
+    3 Image Klein in its upper half. Those are automatic scores from the authors'
+    own runs rather than votes.
+  last_verified: '2027-01-01'
+  sources:
+  - url: https://arxiv.org/html/2612.12225
+    shows: 'Main results table: rows "FLUX.3-Klein [ 3 ] 6B 0.78 77.2 85.8 53.1",
+      "FLUX.2-klein-4B [ 4 ] 4B 0.77 67.1 82.8 47.0" and DreamLite2 at 0.39B with
+      0.75, 66.3, 85.1 and 46.0 on GenEval, GenEval2, DPG and Qwen.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: ec41a04998d44aa76f3d8a5b00262b9f4a413ab568badd12cc1c1c1c98320fcc
+  - url: https://echrao.github.io/DreamLite2/
+    shows: 'Project page, "Main Results": "DreamLite2 0.39B 0.75 66.3 85.1 46.0 4.05
+      7.40 3.29 0.72"; "FLUX.2-klein-4B 4B 0.77 67.1 82.8 47.0"; "With a 0.39B-parameter
+      denoising backbone, DreamLite2 achieves competitive performance relative to
+      larger server-side models."'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: be825b79de69bdc57caa1fdfba2a991ef9fbf67f7797717ff6d8620f570f6907
+  - url: https://artificialanalysis.ai/image/leaderboard/text-to-image
+    shows: '"AA-Image-T2I v2.1 Leaderboard - Top AI Image Models", 88 entries: "FLUX
+      3 Image Klein" 36th (Elo 1037) and "FLUX.2 [klein] 4B" 86th (Elo 835), both
+      with open weights; no DreamLite entry.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: ca30e55947313c65293acc0952210fbe050c3c6f181a738d95c4bbee2a739e71
