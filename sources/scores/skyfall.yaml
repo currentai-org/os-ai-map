@@ -1,0 +1,208 @@
+product: skyfall
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI; Skyfall's own Swift app, command-line tool and scripts
+    - name: Apache-2.0
+      detail: OSI; the Gemma 4 E2B Skyfall fine-tune that setup downloads as the required planning and screen model, following
+        Google's Apache-2.0 base, and the bundled LiteRT-LM runtime libraries
+    source:
+      value: public
+      detail: the menu-bar app, CLI, planning cascade and live loop, MCP bridge, voice pipeline and benchmarks build from
+        the published Swift package, and the required model's weights download from Hugging Face without a gate
+    core-gated:
+      value: ungated
+      detail: no paid tier, hosted edition or license key; the README and homepage call Skyfall free and open source and ask
+        only for GitHub Sponsors, and the tree has no ee/, enterprise/, commercial/ or proprietary/ path
+    context:
+      optional-voice-model:
+        value: Parakeet TDT 0.6B v3, CC-BY-4.0 weights
+        detail: the recommended speech model, offered at setup and skippable; Apple's SpeechAnalyzer replaces it with no download,
+          so it does not govern
+  confidence: high
+  note: Skyfall's own code is MIT, and the Gemma 4 E2B fine-tune it needs to plan and read the screen is Apache-2.0, like
+    Google's base model and the runtime libraries the app bundles. Kamil Pyć sells no edition of it and asks only for sponsorship.
+    The optional Parakeet speech model carries attribution terms, but voice can be skipped and Apple's own speech recognition
+    used instead.
+  raw: license:MIT(OSI; Skyfall's own Swift app, command-line tool and scripts)+Apache-2.0(OSI; the Gemma 4 E2B Skyfall fine-tune
+    that setup downloads as the required planning and screen model, following Google's Apache-2.0 base, and the bundled LiteRT-LM
+    runtime libraries);source:public(the menu-bar app, CLI, planning cascade and live loop, MCP bridge, voice pipeline and
+    benchmarks build from the published Swift package, and the required model's weights download from Hugging Face without
+    a gate);optional-voice-model:Parakeet TDT 0.6B v3, CC-BY-4.0 weights(the recommended speech model, offered at setup and
+    skippable; Apple's SpeechAnalyzer replaces it with no download, so it does not govern);core-gated:ungated(no paid tier,
+    hosted edition or license key; the README and homepage call Skyfall free and open source and ask only for GitHub Sponsors,
+    and the tree has no ee/, enterprise/, commercial/ or proprietary/ path)
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/PycKamil/skyfall/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: the standard "MIT License" text under "Copyright (c) 2026 Kamil Pyć", with no added
+      terms.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 87460b8cdd95fc3b438912009adbe32a947ee93f20aa68d46e41ac5a770de2d9
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/PycKamil/skyfall/HEAD/THIRD_PARTY_NOTICES.md
+    shows: '"Code and scripts in this repository are MIT (see `LICENSE`); the items below are not."; liblitert-lm.dylib and
+      libLiteRtDispatch_AppleCoreAI.dylib are listed as Apache-2.0; "Parakeet TDT 0.6B v3 int8 (sherpa-onnx export) | CC-BY-4.0
+      (weights), Apache-2.0 (packaging)".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 5445da61bffed5f670c616feb4671911d56d63b7559a9c451ace54f93f4f0da7
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/PycKamil/skyfall/HEAD/config/models.lock
+    shows: '[model] block: "name: Gemma 4 E2B Skyfall (Core AI, 4k context)", a url pinned to one revision of huggingface.co/KamilPyc/gemma-4-E2B-skyfall-coreai,
+      "license: Apache-2.0", "gated: false".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: f41f8167be2f108734ab59d60162ca2476f90d3f87363c0a63cb61cf3e77c757
+    establishes:
+    - license
+    - source
+  - url: https://huggingface.co/api/models/KamilPyc/gemma-4-E2B-skyfall-coreai?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=downloads&expand[]=cardData&expand[]=createdAt&expand[]=lastModified&expand[]=tags&expand[]=baseModels
+    shows: 'Model record for KamilPyc/gemma-4-E2B-skyfall-coreai: "gated":false, "private":false, "disabled":false; cardData
+      "license":"apache-2.0" with base_model google/gemma-4-E2B-it-qat-mobile-transformers; siblings include gemma-4-E2B-skyfall_coreai_4k.litertlm.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: dee2a78187481b26beffd54df7f74fce8ce8c5942539d18938d8bede04a993e2
+    establishes:
+    - license
+    - source
+  - url: https://huggingface.co/api/models/google/gemma-4-E2B-it-qat-mobile-transformers?expand[]=gated&expand[]=private&expand[]=disabled&expand[]=siblings&expand[]=cardData
+    shows: 'Model record for google/gemma-4-E2B-it-qat-mobile-transformers: "gated":false; cardData "license":"apache-2.0".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: b7ce8fbd58b9d23d2db5a091a51cb99519475a9e4c5671a168999a2ecb2c3a42
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/PycKamil/skyfall/HEAD/README.md
+    shows: Onboarding downloads "the required Gemma 4 E2B Core AI model (~3.2 GB), then choose the recommended Parakeet voice
+      model (~500 MB) or skip voice for now"; "Apple SpeechAnalyzer can replace Parakeet and Silero VAD without another model
+      download."; "Skyfall is free and open source."
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 426703b0772663e51b774c9c5ec8ff586d1ad5ebd0f5967ed04b8b180d1e04ca
+    establishes:
+    - license
+    - core-gated
+  - url: https://api.github.com/repos/PycKamil/skyfall
+    shows: 'Repo record for PycKamil/skyfall: "fork": false, "archived": false, "language": "Swift", "spdx_id": "MIT", "created_at":
+      "2026-12-19T22:45:06Z", "pushed_at": "2026-12-30T17:01:23Z".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: c36db2279aeb827f0919b02c7e86c0131aba29417cdc877a5d68aaa62d64b731
+    establishes:
+    - source
+  - url: https://api.github.com/repos/PycKamil/skyfall/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 481 entries: swift/Sources with SkyfallCore (Cascade.swift, NextStep.swift,
+      Router.swift, Safety.swift), SkyfallSession, SkyfallApp, SkyfallVoice, SkyfallOnboarding, SkyfallLiteRT and the skyfall
+      CLI, config/models.lock and runtime.lock, one root LICENSE and THIRD_PARTY_NOTICES.md, with no ee/, enterprise/, commercial/
+      or proprietary/ path.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: d6821b9df32741308a6d65c1c66b0602743b78bcdbf83a068f4989d4bff5dc00
+    establishes:
+    - source
+    - core-gated
+  - url: https://skyfallmac.github.io/
+    shows: '"Free and open source. Alpha. Needs Apple silicon and macOS 27 or later."; the page links Download for macOS,
+      Build from source and the GitHub repository, with no pricing or paid edition.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 841f22bce36e6a299a7374fd7470eb668f9a64ba9f9e617c35191a80191e417b
+    establishes:
+    - core-gated
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 3,437 GitHub stargazers on PycKamil/skyfall
+  note: GitHub stars are the signal read for Skyfall, which ships as a disk image attached to its GitHub releases and as a
+    Homebrew cask, neither of them a channel the map measures. Release downloads also count the app's own automatic updates,
+    the repository is under two weeks old, and a star shows attention rather than use.
+  sources:
+  - url: https://api.github.com/repos/PycKamil/skyfall
+    shows: 'Repo record for PycKamil/skyfall: "stargazers_count": 3437, "forks_count": 279.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: c36db2279aeb827f0919b02c7e86c0131aba29417cdc877a5d68aaa62d64b731
+  - url: https://api.github.com/repos/PycKamil/skyfall/releases
+    shows: Sixteen releases from v0.1.0 (2026-12-21) to v0.4.1 (2026-12-28), each attaching a Skyfall-<version>.dmg as a GitHub
+      release asset; no registry package is named.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 7fc208d6a88ae87e78076a7f241021eea3f6e03fb007dbcefab1e6c7627d5505
+  - url: https://formulae.brew.sh/api/cask/skyfall.json
+    shows: Homebrew cask "skyfall" in "tap":"homebrew/cask", "Computer-use agent that runs on local models", downloading Skyfall-0.4.1.dmg
+      from the GitHub release, with "auto_updates":true and 374 installs in 30 days.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 3a2bfde6c4998beba4fe7479d7eecb79a67b3438a8204d14d549be68bacbb531
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against bungee; the author's own simulated-app task bench cited as context
+  value: 'Desktop computer-use agent with its own loop on macOS: instant rules answer common commands with no model, then
+    a router picks one of eight step types and a decide call picks the element from the accessibility tree, with screen text
+    and screenshot pointing for controls the tree lacks; each live step is re-checked against the screen before it is posted,
+    then a planner picks the next until the request is done, a question is needed, a step repeats or 20 actions pass; per-app
+    permission, confirmation of irreversible steps, a stop shortcut and undo; runs only on a local Gemma 4 E2B fine-tune on
+    the Neural Engine; on-device voice; an MCP server through which Claude Code, Codex or Cursor act step by step under per-agent
+    limits. Author-reported 49 of 52 tasks on simulated apps for model 1.1; no standard benchmark; alpha.'
+  relative_to: bungee
+  relation: at
+  confidence: low
+  note: Skyfall runs its own loop of reading the screen, picking a step and checking it across the apps on one Mac, entirely
+    on a small local model tuned for it, and lets coding agents act through it over MCP. That puts it level with Bungee, a
+    desktop agent of the same shape. Neither reports a standard benchmark, and Skyfall's task results come from simulated
+    apps rather than a real screen.
+  comparison:
+    last_attested: '2026-12-31'
+    sources:
+    - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/README.md
+      shows: 'The peer''s README: "Every action passes a safety table in code that the model cannot argue with."; "Before
+        acting, Bungee writes down the state and how to reverse the step."; on a real screen "`gpt-6.1-terra` in Drive mode
+        107 of 118 (91%)".'
+      accessed: '2026-12-31'
+      http_status: 200
+      content_sha256: 9d0bbdee759388d7fab1229af7a9fb3b46e09eb880af2da961dac981980b1cc1
+    - url: https://raw.githubusercontent.com/sherwinvishesh/bungee/main/ARCHITECTURE.md
+      shows: '"Engine: look → resolve target → gate → ask → journal → act → check"; "There is one model per task and no judge
+        model."'
+      accessed: '2026-12-31'
+      http_status: 200
+      content_sha256: 28a0aa662b2cbeec716560d03ef914994a603d9b931acbd1602914f5267190a1
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/PycKamil/skyfall/HEAD/README.md
+    shows: '"A local-first computer-use agent for macOS."; once allowed, Skyfall "decides the next step until the request
+      is done, the cascade asks a question, the same step would repeat, or the 20-action limit is reached."; "Claude Code
+      and other tools that speak the Model Context Protocol (MCP) can read windows and work in apps through Skyfall."; "Skyfall
+      is alpha software."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 426703b0772663e51b774c9c5ec8ff586d1ad5ebd0f5967ed04b8b180d1e04ca
+  - url: https://raw.githubusercontent.com/PycKamil/skyfall/HEAD/swift/Sources/SkyfallCore/NextStep.swift
+    shows: '"The live loop''s planner": "After a live step the loop asks what comes next."; the NextStep cases are click,
+      type, press, open, scroll, complete, ask, refuse and stuck.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 9cca710afd635ee452a2424b5da7f3253968feaac1c2d23bc35f1ce7ff39414d
+  - url: https://huggingface.co/KamilPyc/gemma-4-E2B-skyfall-coreai/raw/main/README.md
+    shows: 'Model card: "Gemma 4 E2B fine-tuned for [Skyfall]"; "Finishes whole tasks in Skyfall''s task bench (52) | 50 |
+      49"; "Screenshots: it still misses about half of the targets".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: bf7153a980e9e981c9915ef7eae5b0cb4353b55b8c5b3f6c670e51ac637de1c8
+  - url: https://api.github.com/repos/PycKamil/skyfall/git/trees/HEAD?recursive=1
+    shows: 'The loop is in the published source: swift/Sources/SkyfallCore holds Cascade.swift, NextStep.swift, Router.swift
+      and Safety.swift, SkyfallSession holds LiveControl.swift, AgentRelay.swift and AgentLimits.swift, and SkyfallTaskBench
+      holds the simulated-app task bench.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: d6821b9df32741308a6d65c1c66b0602743b78bcdbf83a068f4989d4bff5dc00
