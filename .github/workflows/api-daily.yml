@@ -1,0 +1,51 @@
+# The public API's daily load: copy the newest complete snapshot of the `osai_v0` marts from Artio
+# into the site's Postgres, in a schema of its own. build/publish_api.py says what it refuses.
+#
+# The snapshot is made at about 15:00 UTC, and Artio and GitHub both start scheduled work late.
+# The second run is for a day when the first came too early: it loads nothing if the snapshot is
+# already live, and it fails, which opens an issue, if the day still has none. The API then keeps
+# serving the last good snapshot under its own date.
+#
+# It reads no score file and reloads no registry, so it can't disturb the daily comparison.
+name: api-daily
+on:
+  schedule:
+    - cron: "20 16 * * *"
+    - cron: "20 19 * * *"
+  workflow_dispatch:
+    inputs:
+      check:
+        description: Report the newest snapshot and the room in the database, and load nothing
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Its own queue: two loads at once would each see the other's unfinished schema as a leftover. The
+# website's loads use other schemas, so they needn't wait for this one.
+concurrency:
+  group: api-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # The secret is the owner credential of a database the site reads live, so never a branch.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Load the newest snapshot
+        env:
+          OSO_API_KEY: ${{ secrets.OSO_API_KEY }}
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          MODE: ${{ inputs.check && '--check' || github.event.schedule == '20 19 * * *' && '--require-today' || '' }}
+        run: |
+          set -o pipefail
+          uv run python -m build.publish_api $MODE | tee -a "$GITHUB_STEP_SUMMARY"

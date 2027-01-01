@@ -18,6 +18,8 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Added
 
+- A daily load of the map's snapshot into database tables of its own, for the public API, which isn't open
+  yet ([#1461](https://github.com/currentai-org/os-ai-map/pull/1461)).
 - Eight tables in the export to the warehouse, for facts it left out: official pages, the main product of
   each shared artifact, end-of-life dates, old organization slugs, category order, and each category's
   stage, gaps and preferred signals

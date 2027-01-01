@@ -157,6 +157,7 @@ holds it against the `cron:` lines it quotes.
 | `os-ai-map` schema in Neon (the site's serving layer) | a `workflow_dispatch` from `main`, which `regenerate.yml` sends after each completed regeneration | `.github/workflows/registry.yml`, no cron |
 | the same Neon load, merge or no merge | daily 03:17 | `.github/workflows/neon-daily.yml` |
 | `neon-freshness` (fails when Neon has no publish for the day) | daily 20:17 | `.github/workflows/neon-freshness.yml` |
+| the public API's snapshot (`build.publish_api`), into `osai_v0_s<day>_<id>` | daily 16:20 and 19:20 | `.github/workflows/api-daily.yml` |
 | `observations` dataset (the adoption rollup the reconciliation reads) | daily 08:00 | dataset cron, timezone UTC |
 | `identity` dataset | Sunday 05:30 | dataset cron, timezone UTC |
 | `osaimap_history` dataset (the six history models; each adds its upstream's latest sweep under that sweep's date, R-2026-12-31-a) | daily 08:00 | dataset cron, timezone UTC |
@@ -389,6 +390,22 @@ dispatch replaced #820's waiting push run and its OSO publish never happened. OS
 queue in `registry-oso-publish` and Neon loads in `registry-neon-publish`, so one can never
 displace the other. Back-to-back merges still coalesce within a target, and that is harmless:
 the run that survives checks out the newer commit.
+
+**The public API has tables of its own on the same instance.** `api-daily.yml` copies the newest
+complete `osai_v0` snapshot from Artio into a new schema, `osai_v0_s<day>_<id>`, and then moves one
+row in `osai_v0.snapshots`, which every endpoint reads first. A failed load moves nothing, so the
+last good snapshot stays live. A replaced one is dropped after 24 hours, the life of a page cursor.
+The load stops short of 80% of the database's size limit, because the website shares it. The fields
+each endpoint returns are built in `build/api_shape.py`. To see the newest snapshot and the room
+left, without loading anything:
+
+```bash
+gh workflow run api-daily.yml --ref main -f check=true
+```
+
+To go back to an earlier snapshot, while its schema still exists, set `replaced_at` on the current
+row of `osai_v0.snapshots` and clear it on the earlier one, in one transaction. The next scheduled
+run loads the newest snapshot again, so disable the workflow first.
 
 See `docs/reference/where-scores-live.md` for what the schema holds, the three dates it
 carries, and what it deliberately does not have.
