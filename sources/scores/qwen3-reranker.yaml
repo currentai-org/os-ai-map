@@ -61,32 +61,28 @@ adoption:
 capability:
   score: 4
   basis: benchmark
-  basis_detail: MMEB-v2 retrieval, MMTEB retrieval, JinaVDR and ViDoRe v3 for the VL line; BEIR nDCG@10
-    for the text line
+  basis_detail: BEIR nDCG@10 on Jina's unified top-100 reranking protocol for the text line, with MIRACL,
+    RTEB and Struct-IR alongside it
   relative_to: harrier-oss
   relation: one_below
-  value: Qwen3-Reranker-4B reports 61.16 BEIR nDCG@10 across the text cross-encoders, over 100 languages
-    at 32K context with an instruction-aware interface. The Qwen3-VL-Reranker results are excluded with
-    the VL line itself.
+  value: 'Qwen3-Reranker-4B on Jina''s unified top-100 protocol (jina-reranker-v3.5 card): 62.28 BEIR nDCG@10,
+    76.56 MIRACL and 77.68 RTEB, plus 55.6 on Struct-IR''s controlled pool. The text cross-encoders cover
+    over 100 languages at 32K context with an instruction-aware interface. The Qwen3-VL-Reranker line is
+    not part of this product.'
   confidence: high
-  note: Qwen3 Reranker is a multilingual, long-context cross-encoder with published retrieval results on
-    both text and visual-document tasks. Harrier-OSS reports a higher result on Multilingual MTEB v2, but
-    that is an embedder benchmark, so the two are compared only indirectly.
+  note: Qwen3 Reranker's text cross-encoders cover more than 100 languages at a 32K context, and in Jina's
+    comparison table the 4B model leads the multilingual, RTEB and structured-data columns while sitting
+    just below Jina Reranker v3.5 on BEIR. Harrier-OSS reports a higher result on Multilingual MTEB v2,
+    but that is an embedder benchmark, so the two are compared only indirectly.
   last_verified: '2026-11-16'
   sources:
-  - url: https://huggingface.co/Qwen/Qwen3-VL-Reranker-2B/raw/main/README.md
-    shows: Model performance table lists Qwen3-VL-Reranker-8B at "| Qwen3-VL-Reranker-8B | 8B | 79.2 | 80.7
-      | 55.8 | 86.3 | 74.9 | 83.6 | 66.7 |" (MMEB-v2 retrieval average, MMTEB retrieval, JinaVDR, ViDoRe
-      v3), above jina-reranker-m0.
-    accessed: '2026-11-16'
+  - url: https://huggingface.co/jinaai/jina-reranker-v3.5/raw/main/README.md
+    shows: Jina's table "under a unified top-100 protocol" lists "| Qwen3-Reranker-4B | 4.0B | 62.28 | **76.56**
+      | **77.68** | **55.6** |" under BEIR, MIRACL, RTEB and Struct-IR, where "Struct-IR uses a controlled-pool
+      protocol".
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: f5b8fb5e489fffb19561a523e081d28d2d46187079199ba2326c374efa662272
-  - url: https://huggingface.co/jinaai/jina-reranker-v3/raw/main/README.md
-    shows: Third-party comparison table on the jina-reranker-v3 card lists "| Qwen3-Reranker-4B | 4.0B |
-      61.16 | 67.52 | 67.52 | 73.91 |" under BEIR, MIRACL, MKQA and CoIR.
-    accessed: '2026-11-16'
-    http_status: 200
-    content_sha256: d1ab4558cb180b462140d38eb67305aa86f868d30fa094f7744147a11bb4809e
+    content_sha256: da4fd1e360aef1139a5e0dc12cee19093e1fb7958a46682df062430a2a990ffc
   - url: https://huggingface.co/Qwen/Qwen3-Reranker-4B/raw/main/README.md
     shows: 'Model card states "Supported Languages: 100+ Languages" and "Context Length: 32k", and its table
       lists "| Text Reranking   | [Qwen3-Reranker-4B](https://huggingface.co/Qwen/Qwen3-Reranker-4B)   |

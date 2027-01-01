@@ -157,9 +157,9 @@ holds it against the `cron:` lines it quotes.
 | `os-ai-map` schema in Neon (the site's serving layer) | a `workflow_dispatch` from `main`, which `regenerate.yml` sends after each completed regeneration | `.github/workflows/registry.yml`, no cron |
 | the same Neon load, merge or no merge | daily 03:17 | `.github/workflows/neon-daily.yml` |
 | `neon-freshness` (fails when Neon has no publish for the day) | daily 20:17 | `.github/workflows/neon-freshness.yml` |
-| `observations` dataset (the adoption rollup the reconciliation reads) | Sunday 03:30 | dataset cron, timezone UTC |
+| `observations` dataset (the adoption rollup the reconciliation reads) | daily 08:00 | dataset cron, timezone UTC |
 | `identity` dataset | Sunday 05:30 | dataset cron, timezone UTC |
-| `osaimap_history` dataset (the six history models; each adds its upstream's latest sweep under that sweep's date) | Sunday 08:00 | dataset cron, timezone UTC |
+| `osaimap_history` dataset (the six history models; each adds its upstream's latest sweep under that sweep's date, R-2026-12-31-a) | daily 08:00 | dataset cron, timezone UTC |
 | `history-capture` (fails when a history model is behind its upstream's latest sweep, R-2026-11-28-d) | Sunday and Wednesday 10:00 | `.github/workflows/history-capture.yml`, run when the repository variable `HISTORY_CAPTURE_CHECK` is `on` |
 | `evidence` dataset | Monday 03:00 | dataset cron, timezone UTC |
 | `scores` dataset | Monday 04:00 | dataset cron, timezone UTC |
