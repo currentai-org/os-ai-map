@@ -89,7 +89,7 @@ RECOMPUTED_KINDS = frozenset({"FULL", "VIEW"})
 ROW_KEY_OPTIONS = ("uniqueKeyColumns", "timeColumn", "partitionGrain")
 CHECK_DONE = frozenset({"SUCCESS", "FAILED", "CANCELED"})
 # The production dataset that holds only observation-history models (R-2026-11-28-a), and the
-# column every one of them keys on: the upstream sweep's date (R-2026-11-28-c).
+# column every one of them keys on: the upstream sweep's date (R-2026-12-31-a).
 HISTORY_DATASET = "osaimap_history"
 HISTORY_DATE_COLUMN = "observed_date"
 # A commit runs the dataset check once more before it releases. For an 18-model dataset that took

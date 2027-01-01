@@ -1,0 +1,209 @@
+product: agensh
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: MIT
+      detail: OSI; Agensh's own launcher, services, skills and benchmark scripts, and the Gitea binary and compiled Mattermost
+        Team Edition its installer downloads
+    - name: PostgreSQL
+      detail: OSI; the PostgreSQL server the installer downloads to hold Mattermost's state
+    source:
+      value: public
+      detail: the launcher, agent skill, shared-context board, event router, identity service, model proxy, skills and benchmark
+        runners all build from the published repository
+    core-gated:
+      value: ungated
+      detail: no paid tier, hosted edition or license key; the workers run under the user's own harness login, and the tree
+        has no ee/, enterprise/, commercial/ or proprietary/ path
+    context:
+      harnesses:
+        value: the workers are Claude Code or Copilot CLI sessions (closed) or Codex (Apache-2.0) or Pi (MIT) sessions that
+          the user installs and signs in to, and the open two are accepted in their place
+  confidence: high
+  note: Agensh is MIT-licensed, and the Gitea, Mattermost and PostgreSQL servers it installs to coordinate a team carry open
+    licenses too. Its workers are coding-agent sessions the user already runs and pays for through their own vendors; Claude
+    Code and Copilot are closed, but Codex and Pi are open and serve in their place, and Microsoft sells nothing alongside
+    it.
+  raw: license:MIT(OSI; Agensh's own launcher, services, skills and benchmark scripts, and the Gitea binary and compiled Mattermost
+    Team Edition its installer downloads)+PostgreSQL(OSI; the PostgreSQL server the installer downloads to hold Mattermost's
+    state);source:public(the launcher, agent skill, shared-context board, event router, identity service, model proxy, skills
+    and benchmark runners all build from the published repository);harnesses:the workers are Claude Code or Copilot CLI sessions
+    (closed) or Codex (Apache-2.0) or Pi (MIT) sessions that the user installs and signs in to, and the open two are accepted
+    in their place;core-gated:ungated(no paid tier, hosted edition or license key; the workers run under the user's own harness
+    login, and the tree has no ee/, enterprise/, commercial/ or proprietary/ path)
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/microsoft/Agensh/HEAD/LICENSE
+    shows: 'LICENSE body, read in full: the standard "MIT License" text under "Copyright (c) Microsoft Corporation.", with
+      no added terms.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/microsoft/Agensh/HEAD/README.md
+    shows: '"Code is licensed under the [MIT License](LICENSE)."; "We support [Copilot](https://github.com/github/copilot-cli),
+      [Codex](https://github.com/openai/codex), [Claude Code](https://github.com/anthropics/claude-code), and [Pi](https://github.com/earendil-works/pi)
+      as underlying single-agent harnesses."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 264abcb3ec977b9f87cb4fc9878df1816e14abae07024bba2e55d53b430374f5
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/microsoft/Agensh
+    shows: 'Repo record for microsoft/Agensh: "fork": false, "archived": false, "language": "Python", "spdx_id": "MIT", "created_at":
+      "2026-08-27T02:56:13Z", "pushed_at": "2026-12-30T06:15:54Z".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: c57b3059a0400d908f0af606908659269302eb5677a54d9749ce31b5d1dae8ec
+    establishes:
+    - source
+  - url: https://api.github.com/repos/microsoft/Agensh/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 263 entries: agensh/ (launcher, installer and skill), core/ (agent
+      adapters, board-service, mini-router, proxy, secret-service), skills/, tasks/ (ProgramBench, DeepSWE, Terminal-Bench-Science)
+      and one root LICENSE, with no ee/, enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 51a3ae103891600dcc4e6f8cd822911ad78fab2060a9afd4219a5d911de6689e
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/microsoft/Agensh/HEAD/agensh/README.md
+    shows: '"Everything is a process of one user on one system."; "one of the harnesses, installed and signed in as you use
+      it. No root, no Docker, nothing system-wide."; "The workers reach their model as your own sessions do, with your login."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: b065c308f0758361ced979aeedd4aa1c6ca3df88d1515ccf9dc5d39a7b466980
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/microsoft/Agensh/HEAD/agensh/install.py
+    shows: 'Pinned downloads: "https://dl.gitea.com/gitea/28.5.0/gitea-28.5.0-linux-amd64.xz", "https://releases.mattermost.com/10.6.6/mattermost-team-10.6.6-linux-amd64.tar.gz"
+      and the embedded-postgres-binaries 17.12.0 jar, each with arm64 builds.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 1bb23e91e35d4949a0533d49b905df6e436da2f399c1497ea62e1808858dc3a7
+    establishes:
+    - license
+    - source
+  - url: https://raw.githubusercontent.com/go-gitea/gitea/main/LICENSE
+    shows: 'Gitea LICENSE body: "Copyright (c) 2016 The Gitea Authors" and "Copyright (c) 2015 The Gogs Authors" over the
+      standard MIT permission text.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: ed2f10a9d78b8c6c9ef33f1420d0eb266981891caf2f15d630553f02dc60d3ae
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/mattermost/mattermost/master/LICENSE.txt
+    shows: '"You are licensed to use compiled versions of the Mattermost platform produced by Mattermost, Inc. under an MIT
+      LICENSE".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 0a3d65b9301f91005b53db73d0ec354246e01b8d9b9b241cdf1cb4491031843f
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/postgres/postgres/master/COPYRIGHT
+    shows: 'PostgreSQL COPYRIGHT: "Permission to use, copy, modify, and distribute this software and its documentation for
+      any purpose, without fee, and without a written agreement is hereby granted".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 3d6af92ff8a4c2cdf69afb1cf44edea727922f5cd0cf8b5f72b11cdecac8fdfd
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/openai/codex/main/LICENSE
+    shows: 'Codex LICENSE body: the standard "Apache License" text, "Version 2.0, January 2004".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/earendil-works/pi/main/LICENSE
+    shows: 'Pi LICENSE body: "MIT License", "Copyright (c) 2026 Earendil Inc.", with the standard permission text.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 4780a6e9d4b2213784027092b8f305d49059728495fab1ddb93f3c6fb8b283c7
+    establishes:
+    - license
+adoption:
+  level: 2
+  reach: 1K-10K stars
+  signal_type: stars_fallback
+  confidence: low
+  banded_quantity: 2,278 GitHub stargazers on microsoft/Agensh
+  note: GitHub stars are the signal read for Agensh, which is installed by cloning its repository and running its install
+    script, with no package on PyPI or npm and no files attached to its releases. A star shows attention rather than use.
+  sources:
+  - url: https://api.github.com/repos/microsoft/Agensh
+    shows: 'Repo record for microsoft/Agensh: "stargazers_count": 2278, "forks_count": 292.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: c57b3059a0400d908f0af606908659269302eb5677a54d9749ce31b5d1dae8ec
+  - url: https://api.github.com/repos/microsoft/Agensh/releases
+    shows: Seven releases, v1.0 (2026-10-23) to v1.6 (2026-12-29), none of them a prerelease, and every one with an empty
+      "assets" list.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 3e4b63ebdd5284c5b2c3dc1e5b88ac896e153e83747024dd936f1f6e82c2fbef
+  - url: https://raw.githubusercontent.com/microsoft/Agensh/HEAD/README.md
+    shows: 'Quick start: "git clone https://github.com/microsoft/Agensh && cd Agensh" then "./install.sh".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 264abcb3ec977b9f87cb4fc9878df1816e14abae07024bba2e55d53b430374f5
+capability:
+  score: 3
+  basis: feature_matrix
+  basis_detail: category feature matrix, placed against firstmate
+  value: 'Coordination: a team of Claude Code, Codex, Copilot or Pi sessions with no central orchestrator, each worker claiming,
+    doing, verifying and merging sub-tasks asynchronously; shared infrastructure it runs itself: a Gitea repository per task,
+    a Mattermost chat and a shared-context board of findings and work claims kept across continued runs; skills: CI gates
+    on main and pull requests, independent testers, peer review, deadline and idle watchdogs, adaptive team size, token budgets;
+    scale: published runs up to 1,024 workers on one task; evidence: its authors'' ProgramBench, DeepSWE and Terminal-Bench
+    runs comparing team sizes, no third-party benchmark. Not an agent loop of its own.'
+  relative_to: firstmate
+  relation: one_above
+  confidence: medium
+  note: 'Agensh directs coding agents the user already runs rather than being one, the same layer as firstmate, but it brings
+    its own coordination services: a shared repository, chat and a board of work claims, with optional CI gates, testers and
+    peer review. Its authors report gains on ProgramBench as one task grows from a single worker to teams of hundreds and
+    more, which firstmate has no counterpart to; the runs compare team sizes rather than placing it against other agents.'
+  comparison:
+    last_attested: '2026-12-31'
+    sources:
+    - url: https://raw.githubusercontent.com/kunchenguid/firstmate/main/README.md
+      shows: '"There is no app to install: this repository is the product, a folder of instructions, skills and scripts your
+        agent follows."; "It runs a crew of agents for you, each in its own clean git worktree, and brings back pull requests
+        ready for your review."'
+      accessed: '2026-12-31'
+      http_status: 200
+      content_sha256: 792b71e12e547114fcdde8b90bff91d466745e961b9c7924dcb42cf984c62b31
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/microsoft/Agensh/HEAD/README.md
+    shows: '"Agensh is a self-organized multi-agent harness that scales to 1,024 agents."; "On **Pandoc**, the final test-pass
+      rate rises from **33.89% with 1 agent** to **50.94% with 128 agents** and **55.06% with 1,024 agents** under the same
+      six-hour budget."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 264abcb3ec977b9f87cb4fc9878df1816e14abae07024bba2e55d53b430374f5
+  - url: https://arxiv.org/abs/2609.26781
+    shows: 'arXiv 2609.26781, "Agensh: Scaling Organizational Intelligence to 1,024 Agents", submitted 22 Sep 2026: "Scaling
+      from 1 to 128 agents raises the mean final test-pass rate from 19.31% to 28.78%".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: ab4a781cd64c124e75b3e6926527478168e460090ccdb5c1c9849e8ea7a24f8a
+  - url: https://raw.githubusercontent.com/microsoft/Agensh/HEAD/agensh/README.md
+    shows: '"A team is a set of workers, each a session of one harness (Claude Code, Codex, Copilot or Pi), that share a workspace
+      (a Gitea repository), a message interface (Mattermost) and a shared context (the board). There is no orchestrator among
+      them".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: b065c308f0758361ced979aeedd4aa1c6ca3df88d1515ccf9dc5d39a7b466980
+  - url: https://raw.githubusercontent.com/microsoft/Agensh/HEAD/skills/README.md
+    shows: The skill library lists `ci_gate.py` ("`main` keeps passing its full suite"), `tester.py` ("Independent testers
+      beside the team"), `peer_review.py`, `adaptive_n_agent.py` ("The adaptive team size") and `token_budget.py`.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: e56c974992e645094d4c5e7d8733ad24701efca2549cf327212ba89d5b61e973

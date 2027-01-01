@@ -291,7 +291,8 @@ cap who may use the artifact, or at what scale — not on the license family's r
   condition: a licensee running a model-as-a-service business whose group revenue exceeds USD 10
   billion over any twelve months must pass Z.ai's security review before any commercial use. That is
   a revenue bound on commercial use, which permits commercial use for everyone below it, so it is a 3
-  whatever the threshold.
+  whatever the threshold. **GLM-5.4-License** is the same text with the threshold lowered to USD 1
+  billion, and it lands in the same tier for the same reason.
 
 ### A compound license resolves on all of its parts
 

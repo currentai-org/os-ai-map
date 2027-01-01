@@ -5,86 +5,108 @@ openness:
   components:
     weights:
       value: open
-      detail: GLM-5.3 License
+      detail: GLM-5.4 License, ungated on Hugging Face
     data:
       value: closed
+      detail: no training corpus released or declared on the card
     code:
       value: partial
-      detail: inference and deployment code only
+      detail: serving recipes and fine-tuning frameworks only, no pretraining code
     license:
-    - name: GLM-5.3-License
-      detail: commercial use permitted, except that a model-as-a-service operator above USD 10 billion in
+    - name: GLM-5.4-License
+      detail: commercial use permitted, except that a model-as-a-service operator above USD 1 billion in
         annual revenue must first pass a Z.ai security review
     context:
-      sibling-sku:
-        value: GLM-5.3-Flash
-        detail: a smaller, separately trained model in the same release, MIT
-  governing_release: glm-5-3
+      superseded-release:
+        value: GLM-5.3
+        detail: under the GLM-5.3 License, the same terms with the bound at USD 10 billion. GLM-5.3-Flash,
+          a smaller model released beside it, is MIT. Both stay published and neither is scored
+  governing_release: glm-5-4
   confidence: high
-  note: 'GLM-5.3 ships its weights under the custom GLM-5.3 License. It reads like MIT with one bound: a
-    company running a model-as-a-service business with more than USD 10 billion in annual revenue must pass
-    a Z.ai security review before any commercial use. The training data is closed and only inference and
-    deployment code is published. GLM-5.2 and the smaller GLM-5.3-Flash ship under plain MIT, and the GLM-4
-    releases carried the GLM-4 License.'
-  raw: weights:open(GLM-5.3 License);data:closed;code:partial(inference and deployment code only);license:GLM-5.3-License(commercial
-    use permitted, except that a model-as-a-service operator above USD 10 billion in annual revenue must
-    first pass a Z.ai security review);sibling-sku:GLM-5.3-Flash(a smaller, separately trained model in
-    the same release, MIT)
-  last_verified: '2026-11-12'
+  note: 'GLM-5.4 ships its weights under the custom GLM-5.4 License. It reads like MIT with one bound: a
+    company running a model-as-a-service business with more than USD 1 billion in annual revenue must pass
+    a Z.ai security review before any commercial use. Everyone below it may use the model commercially.
+    The training data is closed, and only serving and fine-tuning tooling is published.'
+  raw: weights:open(GLM-5.4 License, ungated on Hugging Face);data:closed(no training corpus released or
+    declared on the card);code:partial(serving recipes and fine-tuning frameworks only, no pretraining code);license:GLM-5.4-License(commercial
+    use permitted, except that a model-as-a-service operator above USD 1 billion in annual revenue must
+    first pass a Z.ai security review);superseded-release:GLM-5.3(under the GLM-5.3 License, the same terms
+    with the bound at USD 10 billion. GLM-5.3-Flash, a smaller model released beside it, is MIT. Both stay
+    published and neither is scored)
+  last_verified: '2027-01-01'
   sources:
+  - url: https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE
+    shows: The "GLM-5.4 License" grants rights "to deal in the Software without restriction" but requires
+      that a Model as a Service operator whose revenue "exceeds 1 billion US dollars" must "pass Z.AI's
+      security review before using the Software or its derivative works for any commercial purpose".
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 12802fe4b47b1bf247a923efa228ae1ccff067430685800e29c5690aa0eb8c04
+    establishes:
+    - license
+    - weights
+  - url: https://huggingface.co/api/models/zai-org/GLM-5.4
+    shows: 'The record for "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer" has private
+      and disabled false and is ungated, lists safetensors weight shards, and its card declares license
+      "other" with no training dataset.'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 56fa322fc424078cffdea3676f7139300a0141bda169dbeafb3adb4484c181f0
+    establishes:
+    - weights
+    - data
+  - url: https://huggingface.co/zai-org/GLM-5.4/raw/main/README.md
+    shows: 'Model card front matter declares "license: other" and no training dataset, and introduces GLM-5.4
+      as "our first flagship model built on the Loop Transformer architecture".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: b86d66392ca47d9d74686ff0988b0b4310d1d1bb41dbcad6f9fc7bedba4e20b7
+    establishes:
+    - data
+  - url: https://raw.githubusercontent.com/zai-org/GLM-5/main/README.md
+    shows: The GLM-5 README's "Serve GLM-5 Series Models Locally" section gives GLM-5.4 recipes for SGLang,
+      vLLM, TokenSpeed and Transformers, and "Fine-tuning GLM-5 Series Models" points to Slime, "the reinforcement
+      learning framework used by the GLM team", and ms-swift. It names no pretraining code.
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: eeebaa20bca0ce546c49d2b6db4c7e501117d60fdd665629f0ff8bebf4d9d90c
+    establishes:
+    - code
+  - url: https://huggingface.co/zai-org/GLM-5.4-FP8/raw/main/LICENSE
+    shows: The FP8 build carries the same "GLM-5.4 License", with the Model as a Service bound at "exceeds
+      1 billion US dollars".
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 12802fe4b47b1bf247a923efa228ae1ccff067430685800e29c5690aa0eb8c04
+    establishes:
+    - license
+  - url: https://huggingface.co/zai-org/GLM-5.4-BF16/raw/main/LICENSE
+    shows: The BF16 build carries the same "GLM-5.4 License", with the Model as a Service bound at "exceeds
+      1 billion US dollars".
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 12802fe4b47b1bf247a923efa228ae1ccff067430685800e29c5690aa0eb8c04
+    establishes:
+    - license
+  - url: https://docs.z.ai/guides/llm/glm-5.4
+    shows: Z.ai's model page says GLM-5.4 "is Z.ai’s latest flagship model and the first built on the Loop
+      Transformer architecture" and "reuses 28 layers of the GLM-5 base model across two iterations".
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: b63e54b6a438447a9669600dbd605613390e28abe6fb6c3fd1a5fcf8293578ec
   - url: https://huggingface.co/zai-org/GLM-5.3/raw/main/LICENSE
     shows: The "GLM-5.3 License" grants rights "to deal in the Software without restriction" but requires
       that a Model as a Service operator whose revenue "exceeds 10 billion US dollars" must "pass Z.AI's
       security review before using the Software or its derivative works for any commercial purpose".
-    accessed: '2026-11-12'
+    accessed: '2027-01-01'
     http_status: 200
     content_sha256: 96e1622099fc9d6b70c9760f007d99e66d7497eec636b63c60fe208401e9170c
-    establishes:
-    - license
-    - weights
-  - url: https://huggingface.co/zai-org/GLM-5.3/raw/main/README.md
-    shows: 'Model card front matter declares "license: other" and "license_name: glm-5.3" and no training
-      dataset; the card says "GLM-5.3 uses the same base model as GLM-5.2" and that every gain comes from
-      post-training.'
-    accessed: '2026-11-12'
-    http_status: 200
-    content_sha256: ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf
-    establishes:
-    - weights
-    - data
-    - license
-  - url: https://raw.githubusercontent.com/zai-org/GLM-5/main/README.md
-    shows: 'The GLM-5 repository README covers inference and deployment for the family: "GLM-5.3 uses the
-      same base model as GLM-5.2" and its download table links "https://huggingface.co/zai-org/GLM-5.3".'
-    accessed: '2026-11-12'
-    http_status: 200
-    content_sha256: 78ebb1936e94a4c4412bca2abc1c9cbe599455df12fb1373e75c495cb043651e
-    establishes:
-    - code
   - url: https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/LICENSE
     shows: 'GLM-5.3-Flash ships under the plain MIT text: "MIT License" and "Copyright (c) 2026 Z.AI Co.,
       Ltd".'
-    accessed: '2026-11-12'
+    accessed: '2027-01-01'
     http_status: 200
     content_sha256: 30b85b6b9659f2e78aa259f8faf5d920a68dee7c9ced3fa6dba1f19f2bc4fca1
-  - url: https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE
-    shows: '"MIT License / Copyright (c) 2026 Zhipu AI / Permission is hereby granted, free of charge ...
-      without restriction" - the unmodified MIT text.'
-    accessed: '2026-08-13'
-    http_status: 200
-    content_sha256: 33cc77e2eea44d80990be22430aadee6ef78df2854f0dee99aa36c272569215c
-    establishes:
-    - license
-  - url: https://huggingface.co/api/models/zai-org/GLM-5.2
-    shows: 'card license `mit`, `gated: false`, `private: false`, 2,662,328 downloads and 4,944 likes; no
-      corpus declared on the card.'
-    accessed: '2026-08-13'
-    http_status: 200
-    content_sha256: 8e5a09b75c4c1dfd1104da3303ff61fc55526981554ff390a3d81a7d0063d573
-    establishes:
-    - weights
-    - data
-    - license
 adoption:
   level: 4
   reach: 1M-10M
