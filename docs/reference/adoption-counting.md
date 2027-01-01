@@ -1,6 +1,6 @@
 # What counts toward adoption
 
-**Status:** approved 2027-01-01. It decides what to count, for agents and people alike. It turns nothing automatic on: an agent's
+**Status:** proposed. It decides what to count, for agents and people alike. It turns nothing automatic on: an agent's
 decision still reaches the map through a person until ADR-007 lists adoption as a tested kind of decision.
 [The adoption guide](adoption.md) explains the axis. Where the two disagree, the guide and the
 [rulings log](../rulings/log.yaml) win until this file is corrected.
@@ -17,12 +17,15 @@ turns the count into a level.
    Do not use a lower one because its number looks better.
 2. If the main way to get the product publishes no monthly count, do not count a minor channel instead. If it publishes
    a lifetime total (Docker Hub pulls, GitHub release downloads), take the difference between two dated readings about
-   30 days apart. With only one reading, divide the total by the months from its start date and use that as a floor.
-   Say in the note which one it is. Otherwise use stars.
+   30 days apart. With only one reading, an agent answers `unsettled`: the average since release says nothing certain
+   about the latest month. The one exception is a lifetime total below the cutoff for level 2, which makes level 1
+   certain. A person may still use the lifetime average as [the adoption guide](adoption.md) describes. If it publishes
+   neither, use stars.
 3. Closed products, hosted services and hardware with no published count are `unsettled`, even when they have a public
    repository with stars. So is a product whose only evidence is a customer list, revenue, an award, a leaderboard role,
    a lifetime count of users or a vendor's claim. A level the map already bases on such reported traction stays as it is
-   until a person changes it.
+   until a person changes it. This is where an agent stops. A person may still set a level from a cumulative count of
+   people or accounts, as R-2026-12-20-b allows.
 4. Never add different kinds together: not models with datasets, not Hugging Face with a package registry, not downloads
    with installs. The one exception is the same product shipped as its own package on more than one package registry
    (for example PyPI and npm): add those.
@@ -78,4 +81,5 @@ turns the count into a level.
     (R-2026-12-07-b in `docs/rulings/log.yaml`).
 20. Agents never swap one instrument for another, such as stars for downloads. That is a question of what to count, so it
     goes to a person.
-21. A higher level needs the same result in two readings at least a week apart.
+21. A higher level from an agent needs the same result in two readings at least a week apart. A person correcting a record
+    that left out a package or repository doesn't have to wait.
