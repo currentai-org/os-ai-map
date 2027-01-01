@@ -2440,7 +2440,7 @@
         },
         {
           "slug": "glm",
-          "product": "GLM-5.3",
+          "product": "GLM-5.4",
           "org_slug": "zhipu-z-ai",
           "org": "Z.ai",
           "type": "model",
@@ -2448,73 +2448,94 @@
           "openness": {
             "score": 3,
             "class": "open_weights",
-            "components": "weights:open(GLM-5.3 License);data:closed;code:partial(inference and deployment code only);license:GLM-5.3-License(commercial use permitted, except that a model-as-a-service operator above USD 10 billion in annual revenue must first pass a Z.ai security review);sibling-sku:GLM-5.3-Flash(a smaller, separately trained model in the same release, MIT)",
-            "governing_release": "glm-5-3",
+            "components": "weights:open(GLM-5.4 License, ungated on Hugging Face);data:closed(no training corpus released or declared on the card);code:partial(serving recipes and fine-tuning frameworks only, no pretraining code);license:GLM-5.4-License(commercial use permitted, except that a model-as-a-service operator above USD 1 billion in annual revenue must first pass a Z.ai security review);superseded-release:GLM-5.3(under the GLM-5.3 License, the same terms with the bound at USD 10 billion. GLM-5.3-Flash, a smaller model released beside it, is MIT. Both stay published and neither is scored)",
+            "governing_release": "glm-5-4",
             "confidence": "high",
-            "note": "GLM-5.3 ships its weights under the custom GLM-5.3 License. It reads like MIT with one bound: a company running a model-as-a-service business with more than USD 10 billion in annual revenue must pass a Z.ai security review before any commercial use. The training data is closed and only inference and deployment code is published. GLM-5.2 and the smaller GLM-5.3-Flash ship under plain MIT, and the GLM-4 releases carried the GLM-4 License.",
-            "last_verified": "2026-11-12",
+            "note": "GLM-5.4 ships its weights under the custom GLM-5.4 License. It reads like MIT with one bound: a company running a model-as-a-service business with more than USD 1 billion in annual revenue must pass a Z.ai security review before any commercial use. Everyone below it may use the model commercially. The training data is closed, and only serving and fine-tuning tooling is published.",
+            "last_verified": "2027-01-01",
             "sources": [
               {
-                "url": "https://huggingface.co/zai-org/GLM-5.3/raw/main/LICENSE",
-                "shows": "The \"GLM-5.3 License\" grants rights \"to deal in the Software without restriction\" but requires that a Model as a Service operator whose revenue \"exceeds 10 billion US dollars\" must \"pass Z.AI's security review before using the Software or its derivative works for any commercial purpose\".",
-                "accessed": "2026-11-12",
+                "url": "https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE",
+                "shows": "The \"GLM-5.4 License\" grants rights \"to deal in the Software without restriction\" but requires that a Model as a Service operator whose revenue \"exceeds 1 billion US dollars\" must \"pass Z.AI's security review before using the Software or its derivative works for any commercial purpose\".",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "96e1622099fc9d6b70c9760f007d99e66d7497eec636b63c60fe208401e9170c",
+                "content_sha256": "12802fe4b47b1bf247a923efa228ae1ccff067430685800e29c5690aa0eb8c04",
                 "establishes": [
                   "license",
                   "weights"
                 ]
               },
               {
-                "url": "https://huggingface.co/zai-org/GLM-5.3/raw/main/README.md",
-                "shows": "Model card front matter declares \"license: other\" and \"license_name: glm-5.3\" and no training dataset; the card says \"GLM-5.3 uses the same base model as GLM-5.2\" and that every gain comes from post-training.",
-                "accessed": "2026-11-12",
+                "url": "https://huggingface.co/api/models/zai-org/GLM-5.4",
+                "shows": "The record for \"GLM-5.4: Toward Generalized Coding with Our First Loop Transformer\" has private and disabled false and is ungated, lists safetensors weight shards, and its card declares license \"other\" with no training dataset.",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf",
+                "content_sha256": "56fa322fc424078cffdea3676f7139300a0141bda169dbeafb3adb4484c181f0",
                 "establishes": [
                   "weights",
-                  "data",
-                  "license"
+                  "data"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/zai-org/GLM-5.4/raw/main/README.md",
+                "shows": "Model card front matter declares \"license: other\" and no training dataset, and introduces GLM-5.4 as \"our first flagship model built on the Loop Transformer architecture\".",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "b86d66392ca47d9d74686ff0988b0b4310d1d1bb41dbcad6f9fc7bedba4e20b7",
+                "establishes": [
+                  "data"
                 ]
               },
               {
                 "url": "https://raw.githubusercontent.com/zai-org/GLM-5/main/README.md",
-                "shows": "The GLM-5 repository README covers inference and deployment for the family: \"GLM-5.3 uses the same base model as GLM-5.2\" and its download table links \"https://huggingface.co/zai-org/GLM-5.3\".",
-                "accessed": "2026-11-12",
+                "shows": "The GLM-5 README's \"Serve GLM-5 Series Models Locally\" section gives GLM-5.4 recipes for SGLang, vLLM, TokenSpeed and Transformers, and \"Fine-tuning GLM-5 Series Models\" points to Slime, \"the reinforcement learning framework used by the GLM team\", and ms-swift. It names no pretraining code.",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "78ebb1936e94a4c4412bca2abc1c9cbe599455df12fb1373e75c495cb043651e",
+                "content_sha256": "eeebaa20bca0ce546c49d2b6db4c7e501117d60fdd665629f0ff8bebf4d9d90c",
                 "establishes": [
                   "code"
                 ]
               },
               {
+                "url": "https://huggingface.co/zai-org/GLM-5.4-FP8/raw/main/LICENSE",
+                "shows": "The FP8 build carries the same \"GLM-5.4 License\", with the Model as a Service bound at \"exceeds 1 billion US dollars\".",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "12802fe4b47b1bf247a923efa228ae1ccff067430685800e29c5690aa0eb8c04",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://huggingface.co/zai-org/GLM-5.4-BF16/raw/main/LICENSE",
+                "shows": "The BF16 build carries the same \"GLM-5.4 License\", with the Model as a Service bound at \"exceeds 1 billion US dollars\".",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "12802fe4b47b1bf247a923efa228ae1ccff067430685800e29c5690aa0eb8c04",
+                "establishes": [
+                  "license"
+                ]
+              },
+              {
+                "url": "https://docs.z.ai/guides/llm/glm-5.4",
+                "shows": "Z.ai's model page says GLM-5.4 \"is Z.ai’s latest flagship model and the first built on the Loop Transformer architecture\" and \"reuses 28 layers of the GLM-5 base model across two iterations\".",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "b63e54b6a438447a9669600dbd605613390e28abe6fb6c3fd1a5fcf8293578ec"
+              },
+              {
+                "url": "https://huggingface.co/zai-org/GLM-5.3/raw/main/LICENSE",
+                "shows": "The \"GLM-5.3 License\" grants rights \"to deal in the Software without restriction\" but requires that a Model as a Service operator whose revenue \"exceeds 10 billion US dollars\" must \"pass Z.AI's security review before using the Software or its derivative works for any commercial purpose\".",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "96e1622099fc9d6b70c9760f007d99e66d7497eec636b63c60fe208401e9170c"
+              },
+              {
                 "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/LICENSE",
                 "shows": "GLM-5.3-Flash ships under the plain MIT text: \"MIT License\" and \"Copyright (c) 2026 Z.AI Co., Ltd\".",
-                "accessed": "2026-11-12",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "30b85b6b9659f2e78aa259f8faf5d920a68dee7c9ced3fa6dba1f19f2bc4fca1"
-              },
-              {
-                "url": "https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE",
-                "shows": "\"MIT License / Copyright (c) 2026 Zhipu AI / Permission is hereby granted, free of charge ... without restriction\" - the unmodified MIT text.",
-                "accessed": "2026-08-13",
-                "http_status": 200,
-                "content_sha256": "33cc77e2eea44d80990be22430aadee6ef78df2854f0dee99aa36c272569215c",
-                "establishes": [
-                  "license"
-                ]
-              },
-              {
-                "url": "https://huggingface.co/api/models/zai-org/GLM-5.2",
-                "shows": "card license `mit`, `gated: false`, `private: false`, 2,662,328 downloads and 4,944 likes; no corpus declared on the card.",
-                "accessed": "2026-08-13",
-                "http_status": 200,
-                "content_sha256": "8e5a09b75c4c1dfd1104da3303ff61fc55526981554ff390a3d81a7d0063d573",
-                "establishes": [
-                  "weights",
-                  "data",
-                  "license"
-                ]
               }
             ],
             "bucket": "open-ish",
@@ -2525,7 +2546,7 @@
                 "parts": [
                   {
                     "value": "open",
-                    "detail": "GLM-5.3 License"
+                    "detail": "GLM-5.4 License, ungated on Hugging Face"
                   }
                 ]
               },
@@ -2534,7 +2555,8 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "closed"
+                    "value": "closed",
+                    "detail": "no training corpus released or declared on the card"
                   }
                 ]
               },
@@ -2544,7 +2566,7 @@
                 "parts": [
                   {
                     "value": "partial",
-                    "detail": "inference and deployment code only"
+                    "detail": "serving recipes and fine-tuning frameworks only, no pretraining code"
                   }
                 ]
               },
@@ -2553,18 +2575,18 @@
                 "context": false,
                 "parts": [
                   {
-                    "value": "GLM-5.3-License",
-                    "detail": "commercial use permitted, except that a model-as-a-service operator above USD 10 billion in annual revenue must first pass a Z.ai security review"
+                    "value": "GLM-5.4-License",
+                    "detail": "commercial use permitted, except that a model-as-a-service operator above USD 1 billion in annual revenue must first pass a Z.ai security review"
                   }
                 ]
               },
               {
-                "key": "sibling-sku",
+                "key": "superseded-release",
                 "context": true,
                 "parts": [
                   {
-                    "value": "GLM-5.3-Flash",
-                    "detail": "a smaller, separately trained model in the same release, MIT"
+                    "value": "GLM-5.3",
+                    "detail": "under the GLM-5.3 License, the same terms with the bound at USD 10 billion. GLM-5.3-Flash, a smaller model released beside it, is MIT. Both stay published and neither is scored"
                   }
                 ]
               }
@@ -2652,9 +2674,9 @@
           "freshness": {
             "date": "2026-11-12",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-20"
+            "latest_axis_confirmation": "2027-01-01"
           },
-          "version_note": "Capability is read on GLM-5.4, while openness still follows GLM-5.3 until the GLM-5.4 License is read. Neither release is among the declared artifacts, so the adoption reading still sums GLM-4 through GLM-5.2."
+          "version_note": "Neither GLM-5.3 nor GLM-5.4 is among the declared artifacts yet, so the adoption reading still sums GLM-4 through GLM-5.2."
         },
         {
           "slug": "kimi",
@@ -32890,7 +32912,7 @@
             "confidence": "high",
             "relative_to": "qwen-omni",
             "relation": "at",
-            "note": "MiniCPM-o sees, listens and speaks at the same time, taking continuous video and audio and answering in text and speech, and its Video-MME score matches Qwen3-Omni's. It sits level with Qwen-Omni, with speech in two languages rather than ten.",
+            "note": "MiniCPM-o sees, listens and speaks at the same time, taking continuous video and audio and answering in text and speech, and its Video-MME score matches Qwen3-Omni's. It sits level with Qwen-Omni, though it speaks two languages where Qwen3-Omni speaks ten.",
             "last_verified": "2026-09-27",
             "sources": [
               {
@@ -33070,41 +33092,48 @@
           "org_slug": "alibaba-cloud",
           "org": "Alibaba Cloud",
           "type": "model",
-          "description": "Qwen-Omni is Alibaba's omni-modal model line, which takes text, images, audio and video as input and answers in text or in streaming natural speech. Its current release, Qwen3.5-Omni, is served only through Alibaba Cloud's API. The earlier Qwen3-Omni, a mixture-of-experts Thinker-Talker model with Instruct, Thinking and audio Captioner checkpoints, and Qwen2.5-Omni before it remain downloadable.",
+          "description": "Qwen-Omni is Alibaba's omni-modal model line, which takes text, images, audio and video as input and answers in text or in streaming natural speech. Alibaba serves its newer releases, including realtime versions for live spoken conversation, only through its Cloud API. The open-weight Qwen3-Omni, a mixture-of-experts Thinker-Talker model with Instruct, Thinking and audio Captioner checkpoints, and Qwen2.5-Omni before it remain downloadable.",
           "openness": {
             "score": 1,
             "class": "closed",
-            "governing_release": "qwen3.5-omni",
-            "components": "weights:closed(Qwen3.5-Omni is served only through Alibaba Cloud Model Studio; no Qwen3.5-Omni weights are published on the Hub or in the QwenLM GitHub organization);data:closed(nothing is published for Qwen3.5-Omni);code:closed(no code is published for Qwen3.5-Omni);license:Proprietary(Qwen3.5-Omni is available only under Model Studio API terms);prior-release:distributed(Qwen3-Omni (and Qwen2.5-Omni): safetensors on the Hub, ungated, under Apache-2.0, with inference cookbooks and serving code only and no post-training data)",
+            "governing_release": "qwen3.8-omni-flash",
+            "components": "weights:closed(Qwen3.8-Omni-Flash is served only through Alibaba Cloud Model Studio; no Qwen3.8-Omni weights are published on the Hub or in the QwenLM GitHub organization);data:closed(nothing is published for Qwen3.8-Omni-Flash);code:closed(no training or inference code is published for Qwen3.8-Omni-Flash; Qwen-Live-Harness, the open-source agent harness in the QwenLM organization, runs on the hosted Realtime API);license:Proprietary(Qwen3.8-Omni-Flash is available only under Model Studio API terms);prior-release:distributed(Qwen3-Omni (and Qwen2.5-Omni): safetensors on the Hub, ungated, under Apache-2.0, with inference cookbooks and serving code only and no post-training data);superseded-release:Qwen3.5-Omni(the earlier hosted release, still offered on Model Studio for spoken replies, with no weights published; superseded by Qwen3.8-Omni-Flash and not scored)",
             "confidence": "high",
-            "note": "Qwen3.5-Omni, the current release, can only be used through Alibaba Cloud's API, and no weights have been published for it; Qwen3.8-Omni-Flash is hosted only too. The previous generation, Qwen3-Omni, remains downloadable under Apache 2.0. The open line trails the vendor's closed release. A separate availability attribute that would record that gap is tracked in #727.",
+            "note": "Qwen3.8-Omni-Flash, the current release, and Qwen3.5-Omni before it can only be used through Alibaba Cloud's API, and no weights have been published for either. Qwen3-Omni, the newest release with downloadable weights, remains available under Apache 2.0, so the open line trails the vendor's closed releases. A separate availability attribute that would record that gap is tracked in #727.",
             "last_verified": "2026-09-27",
             "sources": [
               {
                 "url": "https://huggingface.co/api/models/Qwen/Qwen3-Omni-30B-A3B-Instruct?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings",
                 "shows": "Hub metadata for Qwen3-Omni-30B-A3B-Instruct: gated false, safetensors weight shards, card license other with license_name apache-2.0",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "742a9ba85f3ae470a337e98141bfa9291ce3b04e1c65a8d1048bf8497c9ea3d9"
+                "content_sha256": "ad64faec14bcc436116d19ca8078d0e2f0c061ae3394713e9d2d0736f807d661"
               },
               {
                 "url": "https://cdn.jsdelivr.net/gh/QwenLM/Qwen3-Omni@main/LICENSE",
                 "shows": "The repository LICENSE is the Apache License, Version 2.0, with no added field-of-use or revenue clause",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "8d5eb5f806d01e8f5ea2c5a52f7d68ebc54b196b1cfbe1cd5dfa4b94e482a9c6"
               },
               {
                 "url": "https://cdn.jsdelivr.net/gh/QwenLM/Qwen3-Omni@main/README.md",
                 "shows": "Repository README: model downloads, inference and vLLM serving instructions and cookbooks; no training scripts and no post-training dataset links",
-                "accessed": "2026-09-26",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "013dbbd14768e7767a05d6a5da8dffecd0b8f36938eedaa6a5000c26484f4603"
               },
               {
                 "url": "https://huggingface.co/api/models?author=Qwen&search=Qwen3.5-Omni&limit=100",
                 "shows": "An empty list: no Qwen3.5-Omni weights are published under the Qwen organization on the Hub",
-                "accessed": "2026-09-27",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              {
+                "url": "https://huggingface.co/api/models?author=Qwen&search=Qwen3.8-Omni&limit=100",
+                "shows": "An empty list: no Qwen3.8-Omni weights are published under the Qwen organization on the Hub",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
                 "establishes": [
@@ -33113,10 +33142,10 @@
               },
               {
                 "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-omni",
-                "shows": "Model Studio Qwen-Omni documentation (last updated Sep 18, 2026): \"Choose Qwen3.8-Omni-Flash for text analysis and Qwen3.5-Omni for speech output\", called through the DashScope API as qwen3.5-omni-plus and qwen3.8-omni-flash with an API key; no download.",
-                "accessed": "2026-09-27",
+                "shows": "Model Studio Qwen-Omni page, \"Last Updated:Dec 22, 2026\": \"Choose an example by output type: Qwen3.8-Omni-Flash for text analysis, or Qwen3.5-Omni for speech generation.\"; each is called by model name through the API with an API key, and no download is offered.",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "dc1fd339c4b3cc5320b209c75a2dcf62df13a519efca637f38d9c8a6aa127345",
+                "content_sha256": "ecdec4d7b4c3e5bc9645650329a112209a827fdf4b629c2fe064d28c92b1f6b9",
                 "establishes": [
                   "weights",
                   "license"
@@ -33124,10 +33153,10 @@
               },
               {
                 "url": "https://api.github.com/search/repositories?q=org:QwenLM+omni",
-                "shows": "GitHub search of the QwenLM organization for omni: four repositories, Qwen3-Omni, Qwen2.5-Omni, Qwen-Live-Harness and Omnilingua-Bench; no Qwen3.5-Omni code or data repository.",
-                "accessed": "2026-09-27",
+                "shows": "GitHub search of the QwenLM organization for omni: four repositories, Qwen3-Omni, Qwen2.5-Omni, Qwen-Live-Harness (\"An open-source agent harness powered by the Qwen Omni Realtime API\") and Omnilingua-Bench; no Qwen3.5-Omni or Qwen3.8-Omni code or data repository.",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "782148f9b029ea4d16fb71cf59399982526c2a1601e9651046e3b107c38cd842",
+                "content_sha256": "8ef4757601d991a180782e8ededc5782fdb06c418a70e18ef67bdee009aa0ded",
                 "establishes": [
                   "data",
                   "code"
@@ -33142,7 +33171,7 @@
                 "parts": [
                   {
                     "value": "closed",
-                    "detail": "Qwen3.5-Omni is served only through Alibaba Cloud Model Studio; no Qwen3.5-Omni weights are published on the Hub or in the QwenLM GitHub organization"
+                    "detail": "Qwen3.8-Omni-Flash is served only through Alibaba Cloud Model Studio; no Qwen3.8-Omni weights are published on the Hub or in the QwenLM GitHub organization"
                   }
                 ]
               },
@@ -33152,7 +33181,7 @@
                 "parts": [
                   {
                     "value": "closed",
-                    "detail": "nothing is published for Qwen3.5-Omni"
+                    "detail": "nothing is published for Qwen3.8-Omni-Flash"
                   }
                 ]
               },
@@ -33162,7 +33191,7 @@
                 "parts": [
                   {
                     "value": "closed",
-                    "detail": "no code is published for Qwen3.5-Omni"
+                    "detail": "no training or inference code is published for Qwen3.8-Omni-Flash; Qwen-Live-Harness, the open-source agent harness in the QwenLM organization, runs on the hosted Realtime API"
                   }
                 ]
               },
@@ -33172,7 +33201,7 @@
                 "parts": [
                   {
                     "value": "Proprietary",
-                    "detail": "Qwen3.5-Omni is available only under Model Studio API terms"
+                    "detail": "Qwen3.8-Omni-Flash is available only under Model Studio API terms"
                   }
                 ]
               },
@@ -33185,6 +33214,16 @@
                     "detail": "Qwen3-Omni (and Qwen2.5-Omni): safetensors on the Hub, ungated, under Apache-2.0, with inference cookbooks and serving code only and no post-training data"
                   }
                 ]
+              },
+              {
+                "key": "superseded-release",
+                "context": true,
+                "parts": [
+                  {
+                    "value": "Qwen3.5-Omni",
+                    "detail": "the earlier hosted release, still offered on Model Studio for spoken replies, with no weights published; superseded by Qwen3.8-Omni-Flash and not scored"
+                  }
+                ]
               }
             ]
           },
@@ -33193,7 +33232,7 @@
             "reach": "1M-10M",
             "signal_type": "usage_volume",
             "confidence": "high",
-            "note": "Hugging Face downloads over the trailing 30 days, summed across Alibaba's own Qwen3-Omni and Qwen2.5-Omni checkpoints. Use of the hosted Qwen3.5-Omni API is not counted.",
+            "note": "Hugging Face downloads over the trailing 30 days, summed across Alibaba's own Qwen3-Omni and Qwen2.5-Omni checkpoints. Use of the hosted Qwen-Omni APIs is not counted.",
             "last_verified": "2026-11-08",
             "sources": [
               {
@@ -33214,18 +33253,32 @@
           "capability": {
             "score": 5,
             "basis": "feature_matrix",
-            "basis_detail": "modalities understood and produced, from the Model Studio documentation and the Qwen3.5-Omni technical report",
-            "value": "Qwen3.5-Omni (hosted on Alibaba Cloud Model Studio): any combination of text, images, audio and video in one request, up to 3 hours of audio or 1 hour of video; speech generation with voice cloning. The technical report gives a 256k context and claims state of the art on 215 audio and audio-visual subtasks. Qwen3.8-Omni-Flash, a separate hosted model, covers text output for analysis.",
+            "basis_detail": "modalities understood and produced, from the Model Studio documentation for Qwen3.8-Omni-Flash, its realtime variant and Qwen3.5-Omni, the Qwen3.8-Omni technical report and the Qwen3-Omni model card",
+            "value": "Qwen3.8-Omni-Flash, the current release, is hosted on Alibaba Cloud Model Studio. It takes text, images, audio and video in one request and answers in text, with a 1M-token context, tool calling and web search; its realtime variant, Qwen3.8-Omni-Flash-Realtime, holds full-duplex audio and video conversations and answers in text and speech. Qwen3.5-Omni, the earlier hosted release, also answers in speech over the non-realtime API, with voice cloning. The open-weight Qwen3-Omni takes the same four inputs and answers in text and streaming speech.",
             "confidence": "high",
-            "note": "Qwen3.5-Omni understands audio and video natively alongside images and text and answers in streaming speech as well as text, the widest range of inputs and outputs in this category. Its state-of-the-art claims on audio and audio-visual tasks are Alibaba's own.",
+            "note": "Qwen3.8-Omni-Flash understands audio and video natively alongside images and text, and its realtime version holds live spoken conversations, answering in speech as well as text. Both are served only through Alibaba's API; the downloadable Qwen3-Omni takes the same four inputs and also answers in streaming speech.",
             "last_verified": "2026-09-27",
             "sources": [
               {
                 "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-omni",
-                "shows": "Model Studio documentation, last updated Dec 22, 2026. Qwen3.5-Omni: \"Supports any combination of text with images, audio, and video in a single request\"; \"Up to 3 hours of audio or 1 hour of video\"; custom voices only on qwen3.5-omni-plus and qwen3.5-omni-flash. Qwen3.8-Omni-Flash is offered for text analysis and Qwen3.5-Omni for speech generation.",
-                "accessed": "2026-12-28",
+                "shows": "Model Studio Qwen-Omni page, \"Last Updated:Dec 22, 2026\": Qwen3.8-Omni-Flash takes \"Text, images, audio, video\", is \"Text output only\" and \"The context length is 1M tokens.\"; Qwen3.5-Omni is the \"Omni-modal model with audio output\": \"When you need spoken replies, you can use Qwen3.5-Omni below.\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "ac1b5604cc39e5b3234c3b3fa3abb77a2696e05088a8239fe68870ad4cf11785"
+                "content_sha256": "ac0a1f391b6ddb4fe75ff8bb0c18cc6f90082cb272d73e9d66e5c9a3736b66a3"
+              },
+              {
+                "url": "https://www.alibabacloud.com/help/en/model-studio/realtime",
+                "shows": "Model Studio Qwen-Omni-Realtime page, \"Last Updated:Dec 28, 2026\": Qwen3.8-Omni-Flash-Realtime \"supports full-duplex audio and video interaction, accepts text, image, streaming audio, and video input, and returns text and audio\"; qwen3.5-omni-plus-realtime is the \"example for earlier models:\"",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "c25747b0732f619ccc913b558a89622360daf46bd3002bcf96b2ae45dd2c87d4"
+              },
+              {
+                "url": "https://arxiv.org/abs/2609.25611",
+                "shows": "Abstract of \"Qwen3.8-Omni: Towards Native Omni-Modal Agents\": \"We introduce Qwen3.8-Omni-Flash, a natively multimodal agentic model for real-world multimodal productivity\"; the model \"extends the context window to one million tokens\".",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "407973ea96638fd0cf22098d4a0e78e5fa33051ab93098c684ce99bc6a816a81"
               },
               {
                 "url": "https://arxiv.org/abs/2604.15804",
@@ -33243,8 +33296,8 @@
               },
               {
                 "url": "https://arxiv.org/abs/2509.17765",
-                "shows": "Abstract: across 36 audio and audio-visual benchmarks Qwen3-Omni reaches open-source state of the art on 32, with a theoretical first-packet latency of 234 ms",
-                "accessed": "2026-09-27",
+                "shows": "Abstract: \"Across 36 audio and audio-visual benchmarks, Qwen3-Omni achieves open-source SOTA on 32 benchmarks and overall SOTA on 22\"; \"It supports text interaction in 119 languages, speech understanding in 19 languages, and speech generation in 10 languages.\"",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "367e8b919955698da58d7f042ba15db8375560a1e9b35a9c51265f902c3d3696"
               }
@@ -33260,7 +33313,7 @@
             "basis": "verified",
             "latest_axis_confirmation": "2026-11-08"
           },
-          "version_note": "The current release, Qwen3.5-Omni, is hosted-only, while Qwen3-Omni and Qwen2.5-Omni remain downloadable under Apache 2.0. It scores 1/closed on the current release, and the older open line trails it. A separate availability attribute that would record that gap is tracked in #727."
+          "version_note": "Alibaba's newer releases are hosted-only, while Qwen3-Omni and Qwen2.5-Omni remain downloadable under Apache 2.0. Openness is read on the newest release, so the line scores 1/closed and its open releases trail it. A separate availability attribute that would record that gap is tracked in #727."
         },
         {
           "slug": "videollama",
@@ -36288,14 +36341,14 @@
             "components": "weights:open(safetensors on the Hub behind a click-through license acknowledgement);data:described(WebLI, CC3M-35L, OpenImages and WIT are named for pretraining; the mix and transfer data are not published);code:open(the PaliGemma fine-tuning trainer and transfer configs in google-research/big_vision);license:Gemma-License(the Gemma Terms of Use, which list PaliGemma and PaliGemma 2 and incorporate the Prohibited Use Policy)",
             "confidence": "high",
             "note": "PaliGemma is released under the Gemma Terms of Use, which carry Google's prohibited-use policy and require passing its restrictions on to anyone downstream. Google publishes the fine-tuning code but not the pretraining data.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/api/models/google/paligemma2-3b-mix-224?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings&expand[]=private&expand[]=disabled",
                 "shows": "Hub metadata for paligemma2-3b-mix-224: gated manual (license acknowledgement), two safetensors shards, card license gemma",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "a924b3a9db4bc66cd8cba5ec8dd3cf4fa48b5ae73a1affdb4c7e81c21a9af36a",
+                "content_sha256": "2e9bcb10c2f5137124c2c21c59c6a1ecfe4df4832cc45f3f80b9f5243e9b8684",
                 "establishes": [
                   "weights",
                   "license"
@@ -36304,7 +36357,7 @@
               {
                 "url": "https://ai.google.dev/gemma/terms",
                 "shows": "\"Gemma Terms of Use\"; the Appendix lists PaliGemma and PaliGemma 2; section 3.2 incorporates the Gemma Prohibited Use Policy",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "9296cfd65baa0f25d3f96330942aaab57659a8fe8ad0dbfe776d57a5ddd08069",
                 "establishes": [
@@ -36314,9 +36367,9 @@
               {
                 "url": "https://huggingface.co/google/paligemma2-3b-mix-224",
                 "shows": "The card names WebLI, CC3M-35L, VQ2A-CC3M-35L, OpenImages and WIT as pretraining data; \"fine-tuned on a mixture of academic tasks\"; no dataset link",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "3a9f18b16175aafaac43bfc40bbd05d4d28c920b82c246a2c19c859ccb36cc26",
+                "content_sha256": "d984e86777ce8608dbe67055870018a1454a12ef0ae41c1c3a82e4c99e3b910c",
                 "establishes": [
                   "data"
                 ]
@@ -36324,7 +36377,7 @@
               {
                 "url": "https://raw.githubusercontent.com/google-research/big_vision/main/big_vision/configs/proj/paligemma/README.md",
                 "shows": "\"How to run PaliGemma fine-tuning\" with big_vision.trainers.proj.paligemma.train and transfer configs",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "c9b435f758ab3a134ee59a0f28160f3d7401f0a9fc49e96e39f221b80407f48e",
                 "establishes": [
@@ -36334,7 +36387,7 @@
               {
                 "url": "https://raw.githubusercontent.com/google-research/big_vision/main/big_vision/trainers/proj/paligemma/train.py",
                 "shows": "The PaliGemma trainer in big_vision",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "6b28b5454ccfc9dfe544fe3069dcb84757aae3b92333f5a4a33b8756346347fb",
                 "establishes": [
@@ -36444,7 +36497,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -37715,14 +37768,14 @@
             "components": "weights:open(safetensors on the Hub, ungated);data:described(the trillions of pretraining tokens are described; TRAIN.md ships only small example sets drawn from third-party data);code:open(the unified pretraining and fine-tuning pipeline (train/pretrain_unified_navit.py, scripts/train.sh));license:Apache-2.0(OSI; the checkpoint and the repository)",
             "confidence": "high",
             "note": "BAGEL's weights and training code are Apache 2.0, so the pipeline can be rerun on new data. The pretraining corpus is described but not released, so the model itself cannot be rebuilt.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/api/models/ByteDance-Seed/BAGEL-7B-MoT?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings&expand[]=private&expand[]=disabled",
                 "shows": "Hub metadata for BAGEL-7B-MoT: gated false, ema.safetensors and ae.safetensors, card license apache-2.0",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "85cef72741ce6b1cf20629d2c73520651a397eb13ed27664260d3be7f6a8c846",
+                "content_sha256": "697ec1aae9aaa9c0930fbf58877a91897d7b4989792c410fad7a6201bb007ee9",
                 "establishes": [
                   "weights",
                   "license"
@@ -37731,7 +37784,7 @@
               {
                 "url": "https://cdn.jsdelivr.net/gh/ByteDance-Seed/Bagel@main/TRAIN.md",
                 "shows": "\"We provide data examples for T2I, Editing, and VLM tasks\" built from FLUX.1-dev outputs, SEED-Data-Edit and LLaVA-OneVision-Data",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "6ed31fccf87d7d21aada227460407cdf6b84e72784e1ffa43d248295c3e21aa1",
                 "establishes": [
@@ -37741,7 +37794,7 @@
               {
                 "url": "https://cdn.jsdelivr.net/gh/ByteDance-Seed/Bagel@main/scripts/train.sh",
                 "shows": "The launch script for train/pretrain_unified_navit.py",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "8da4a28455e41adf42e706bea637401d4c6ae27c8d8cc91b782800a7c6f993fd",
                 "establishes": [
@@ -37751,7 +37804,7 @@
               {
                 "url": "https://cdn.jsdelivr.net/gh/ByteDance-Seed/Bagel@main/LICENSE",
                 "shows": "The repository LICENSE is the Apache License, Version 2.0",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
                 "establishes": [
@@ -37861,7 +37914,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -59388,12 +59441,12 @@
             "components": "license:Apache-2.0(OSI; the license file is spelled LICENCE.txt);source:public(nunchux-ai/nunchaku);core-gated:ungated(no ee, enterprise, commercial or proprietary path; a research group's release whose README offers consulting and sponsorship contact but no paid edition of the engine)",
             "confidence": "high",
             "note": "Nunchaku is released under Apache 2.0 with its full source public. Its authors offer consulting and partnership to companies but no separate paid build of the engine.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/nunchux-ai/nunchaku/main/LICENCE.txt",
                 "shows": "LICENCE.txt body: \"Apache License / Version 2.0, January 2004\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "db35c2604c01d3c252b29a20342c0c332a28210b432c8a0559568abd70854834",
                 "establishes": [
@@ -59403,7 +59456,7 @@
               {
                 "url": "https://ungh.cc/repos/nunchux-ai/nunchaku/files/main",
                 "shows": "Full file list: no ee/, enterprise/, commercial/ or proprietary/ path; LICENCE.txt is the only license file.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "6921795eddc8de86ab7dfb7f5fa726cbc60635fbca8506b72cb2d32b2661aac4",
                 "establishes": [
@@ -59414,7 +59467,7 @@
               {
                 "url": "https://raw.githubusercontent.com/nunchux-ai/nunchaku/main/README.md",
                 "shows": "README Contact Us: \"For enterprises interested in adopting SVDQuant or Nunchaku, including technical consulting, sponsorship opportunities, or partnership inquiries, please contact us\"; no paid edition is named.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "d8abacaeb29519eb76e6dc6ccc926b4cc81261a8a723d06c5e88bccb245bd56b",
                 "establishes": [
@@ -59514,7 +59567,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "The PyPI project named nunchaku is an unrelated data-segmentation library; this engine ships as wheels on its GitHub releases, so no package is declared."
         },
@@ -59531,12 +59584,12 @@
             "components": "license:MIT(OSI; covers the library code. The weights carry CC-BY-NC-4.0 in a separate LICENSE_weights file and are scored on musicgen);source:public(facebookresearch/audiocraft);core-gated:ungated(no ee, enterprise, commercial or proprietary path; a Meta research release with no paid or hosted edition named)",
             "confidence": "high",
             "note": "The AudioCraft code is MIT-licensed and fully public, training code included, and Meta offers no paid edition of it. The model weights the library loads are licensed separately for non-commercial use only, which is recorded on MusicGen rather than here.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/audiocraft/main/LICENSE",
                 "shows": "LICENSE body: \"MIT License / Copyright (c) Meta Platforms, Inc. and affiliates.\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
                 "establishes": [
@@ -59546,7 +59599,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/audiocraft/main/LICENSE_weights",
                 "shows": "LICENSE_weights body: \"Attribution-NonCommercial 4.0 International\", covering the model weights rather than the code.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "336255dc30193e8e15d689d9481bb05673d89055718f3a96923a7ffb99adbbaf",
                 "establishes": [
@@ -59556,7 +59609,7 @@
               {
                 "url": "https://ungh.cc/repos/facebookresearch/audiocraft/files/main",
                 "shows": "Full file list: no ee/, enterprise/, commercial/ or proprietary/ path; LICENSE and LICENSE_weights are the license files.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "f10853520335b535561f445547f7d7eafc278d2aa84ed12155add765daa1b814",
                 "establishes": [
@@ -59567,7 +59620,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/audiocraft/main/README.md",
                 "shows": "README: \"The code in this repository is released under the MIT license\" and \"The models weights in this repository are released under the CC-BY-NC 4.0 license\"; no paid or hosted edition is named.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "0240bd901c60c42508680e6beb580574836fd44b8476e721f811831fd2780638",
                 "establishes": [
@@ -59666,7 +59719,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Scored as the library. The MusicGen weights it loads are their own entry, and their non-commercial terms are recorded there."
         },
@@ -59867,12 +59920,12 @@
             "components": "license:AGPL-3.0(OSI; the LICENSE.txt body is the GNU Affero General Public License version 3);source:public(AUTOMATIC1111/stable-diffusion-webui);core-gated:ungated(no ee, enterprise, commercial or proprietary path; a community project with no vendor and no paid or hosted edition named)",
             "confidence": "high",
             "note": "The web UI is released under the AGPL version 3 with its full source public. It is a community project with no company behind it and no paid edition.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/AUTOMATIC1111/stable-diffusion-webui/master/LICENSE.txt",
                 "shows": "LICENSE.txt body: \"GNU AFFERO GENERAL PUBLIC LICENSE / Version 3, 19 November 2007 / Copyright (c) 2023 AUTOMATIC1111\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "c62d3d5c30fb226893faa5002a7fa4c159e1660d1298534fdd1d1efe28730067",
                 "establishes": [
@@ -59882,7 +59935,7 @@
               {
                 "url": "https://ungh.cc/repos/AUTOMATIC1111/stable-diffusion-webui/files/master",
                 "shows": "Full file list: no ee/, enterprise/, commercial/ or proprietary/ path.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "428c96c0208dbc26b0ba1777e574692a60abef86995cf55172f0fa79e015dd65",
                 "establishes": [
@@ -59893,7 +59946,7 @@
               {
                 "url": "https://raw.githubusercontent.com/AUTOMATIC1111/stable-diffusion-webui/master/README.md",
                 "shows": "README: \"A web interface for Stable Diffusion, implemented using Gradio library\"; installation is from this repository, and the only other route named is third-party online services.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "bd853b26858ab8f5065d2e6b90b3552ff8f169977140f3b77a96ed1753bfe916",
                 "establishes": [
@@ -59993,7 +60046,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "The repository is not archived, but its last release predates the newer image families that forks and successors such as Forge support."
         },
@@ -61014,12 +61067,12 @@
             "components": "license:Apache-2.0(code and environments)+CC-BY-NC-4.0(the bundled assets);source:public;core-gated:ungated",
             "confidence": "medium",
             "note": "The simulator and its environments are Apache-2.0, but the assets they load are CC BY-NC 4.0, so a company cannot use the tasks as shipped in a commercial product without replacing the assets. CC-BY-NC-4.0 covers a part the product requires and does not permit commercial use, so the license tier is noncommercial.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/main/LICENSE",
                 "shows": "LICENSE: the Apache License, Version 2.0 text.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
                 "establishes": [
@@ -61029,7 +61082,7 @@
               {
                 "url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/main/README.md",
                 "shows": "README license section: \"All rigid body environments in ManiSkill are licensed under fully permissive licenses (e.g., Apache-2.0). The assets are licensed under CC BY-NC 4.0.\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "304da9c2fdf69bf8944e1293a5c1bf146c434b2e6acd7604a46b3cfbfdfac10f",
                 "establishes": [
@@ -61041,7 +61094,7 @@
               {
                 "url": "https://ungh.cc/repos/mani-skill/ManiSkill/files/main",
                 "shows": "Full listing of the main branch, 1,490 paths, including per-robot asset LICENSE files and LICENSE-3RD-PARTY; no enterprise, ee or commercial path.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "09e9960e7af21a6605bc45dad2437266120a046e45b34d4cde76b6022af33d29",
                 "establishes": [
@@ -61144,7 +61197,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "The repository moved from haosulab/ManiSkill to mani-skill/ManiSkill; the PyPI metadata still points at the old address."
         },
@@ -61541,12 +61594,12 @@
             "components": "license:MIT(CARLA code)+CC-BY(CARLA assets, version not stated);source:public(builds against Epic's Unreal Engine, under Epic's own terms);core-gated:ungated",
             "confidence": "medium",
             "note": "CARLA's own code is MIT and its maps, buildings and vehicles are under a Creative Commons attribution license. The engine underneath is Epic's Unreal Engine, which has its own terms and is reached through an Epic Games account. CC-BY restricts neither who may use it nor at what scale, so the license tier is permissive_non_osi.",
-            "last_verified": "2026-12-27",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/carla-simulator/carla/HEAD/LICENSE",
                 "shows": "LICENSE: MIT License, \"Copyright (c) 2024 Computer Vision Center (CVC) at the Universitat Autonoma de Barcelona (UAB)\".",
-                "accessed": "2026-12-27",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "41dfdc66f64b59ffb73f66ec6986ee554b97a84c3a701c20df7d5b0e6115ac68",
                 "establishes": [
@@ -61556,7 +61609,7 @@
               {
                 "url": "https://raw.githubusercontent.com/carla-simulator/carla/HEAD/README.md",
                 "shows": "README licenses: \"CARLA specific code is distributed under the MIT License. CARLA specific assets are distributed under the CC-BY License.\"; \"Unreal Engine 5 follows its own license terms\", and building needs the CARLA fork of Unreal Engine reached through a linked Epic Games account.",
-                "accessed": "2026-12-27",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "8c3cd3cbc506713023cea93a786f9ec68e8c69e869aba9d3cae73543e23c8989",
                 "establishes": [
@@ -61568,7 +61621,7 @@
               {
                 "url": "https://ungh.cc/repos/carla-simulator/carla/files/ue58-dev",
                 "shows": "Full listing of the ue58-dev branch (3,532 paths), the branch the README now documents as current; no ee/, enterprise/, commercial/ or proprietary/ directory.",
-                "accessed": "2026-12-27",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "106668c9c756f4ec71193ecd9a2abb3b9b422d26c2c0155e56f14940548d4cd3",
                 "establishes": [
@@ -61665,7 +61718,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-27"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -63456,12 +63509,12 @@
             "components": "weights:open(public GCS bucket);data:closed(10k+ hours of robot data, not released);code:open(training, fine-tuning and inference);license:Apache-2.0(openpi repository code)+Gemma-License(checkpoint weights, built on Google's PaliGemma; openpi ships the Gemma terms as LICENSE_GEMMA.txt and LeRobot tags its port of pi0_base as gemma)",
             "confidence": "medium",
             "note": "The repository code and training pipeline are Apache-2.0, but the base and expert checkpoints are built on Google's PaliGemma, whose terms carry forward to any model built from its weights. The more than ten thousand hours of robot data the checkpoints were further trained on is not published.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://cdn.jsdelivr.net/gh/Physical-Intelligence/openpi/LICENSE",
                 "shows": "LICENSE: the Apache License, Version 2.0 text.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
                 "establishes": [
@@ -63471,7 +63524,7 @@
               {
                 "url": "https://cdn.jsdelivr.net/gh/Physical-Intelligence/openpi/README.md",
                 "shows": "README: base checkpoints pi0_base, pi0_fast_base and pi05_base and expert checkpoints download from gs://openpi-assets; \"pre-trained on 10k+ hours of robot data\" with no dataset named; fine-tuning guide and configs; no separate license for the checkpoints.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "567fc57766bd736664f50126cab8145af4071ca16cc5e238f2b11e369169c3b5",
                 "establishes": [
@@ -63484,7 +63537,7 @@
               {
                 "url": "https://ungh.cc/repos/Physical-Intelligence/openpi/files/main",
                 "shows": "Repository tree: training and fine-tuning scripts and configs in the repository.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "1f15381ec4762c5c6fbe6df11e2790a792feeb8d8593ea4ce6bfe187d1cfe6be",
                 "establishes": [
@@ -63494,9 +63547,9 @@
               {
                 "url": "https://huggingface.co/api/models/lerobot/pi0_base",
                 "shows": "Hub API for LeRobot's port lerobot/pi0_base: cardData license \"gemma\", base_model \"google/paligemma-3b-pt-224\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "335ba0db868ec3c93c74eb23360a400981b3e843ae9e766daa4a8cd93cfff3e1",
+                "content_sha256": "30446ec284275ebc9a19a6a483264cfe77e34a2cc9514cd4f7ccde26f9b7a1d4",
                 "establishes": [
                   "license"
                 ]
@@ -63504,7 +63557,7 @@
               {
                 "url": "https://raw.githubusercontent.com/Physical-Intelligence/openpi/main/src/openpi/models/pi0.py",
                 "shows": "Model source: \"import openpi.models.gemma as _gemma\" and the architecture builds a PaliGemma module (self.PaliGemma = nnx.Dict(llm=llm, img=img)), not a lookalike.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "24b32d7c6ed5e409459afa8ca5af96a4dae09c2dcdf48e828907e411f4f12342",
                 "establishes": [
@@ -63514,7 +63567,7 @@
               {
                 "url": "https://raw.githubusercontent.com/Physical-Intelligence/openpi/main/src/openpi/training/weight_loaders.py",
                 "shows": "Defines a PaliGemmaWeightLoader that \"Loads weights from the official PaliGemma checkpoint\" so as to \"support the action expert which is used by the Pi0 model\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "a54ac3222f81f8c6233241bc16b6f369c9416cdaa83f7058f96f7ddcfde1a3b4",
                 "establishes": [
@@ -63524,7 +63577,7 @@
               {
                 "url": "https://raw.githubusercontent.com/Physical-Intelligence/openpi/main/LICENSE_GEMMA.txt",
                 "shows": "openpi's root carries the \"Gemma Terms of Use\", last modified February 21, 2024, beside its Apache-2.0 LICENSE.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "3e2c24001f9ef57bf7ec959a3658fbb49cdad113cdf394c264da9d16f9bdd132",
                 "establishes": [
@@ -63534,7 +63587,7 @@
               {
                 "url": "https://ai.google.dev/gemma/terms",
                 "shows": "Gemma Terms of Use, Appendix names PaliGemma and PaliGemma 2 as covered models, and section 1.1(e) defines a Model Derivative to include a model created by transferring the patterns of Gemma's weights to make it perform similarly.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "9296cfd65baa0f25d3f96330942aaab57659a8fe8ad0dbfe776d57a5ddd08069",
                 "establishes": [
@@ -63641,7 +63694,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -63657,12 +63710,12 @@
             "components": "weights:open(RDT2 and RDT-1B checkpoints on the Hub);data:described(RDT2's 10,000+ hours of UMI data described, not released);code:open(training and fine-tuning scripts);license:Apache-2.0(RDT2)+MIT(RDT-1B)",
             "confidence": "high",
             "note": "Weights and training code are released under Apache-2.0 and MIT. The first release also published its fine-tuning data, but the ten thousand hours of gripper recordings that RDT2 learned from are described and not published.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/thu-ml/RDT2/main/LICENSE",
                 "shows": "RDT2 LICENSE: Apache License 2.0, \"Copyright [2025] [TSAIL Group, Tsinghua University]\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "317647eae7b35507707cb40d4b8446ee5462ca40bf86f1ee666f642ece53d4fd",
                 "establishes": [
@@ -63672,7 +63725,7 @@
               {
                 "url": "https://huggingface.co/robotics-diffusion-transformer/RDT2-VQ/raw/main/README.md",
                 "shows": "RDT2-VQ card: license apache-2.0, base_model Qwen/Qwen2.5-VL-7B-Instruct.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "f8d0d375dbd7b293baf436ef5ed974c90af50fdbbeed5be2a62fd62787470ee6",
                 "establishes": [
@@ -63683,7 +63736,7 @@
               {
                 "url": "https://huggingface.co/robotics-diffusion-transformer/rdt-1b/raw/main/README.md",
                 "shows": "rdt-1b card: \"All the code, pre-trained model weights, and data are licensed under the MIT license\"; pretrained on 46 datasets including RT-1, RH20T, DROID and BridgeData V2.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "aac6b8468d9706a864a0e72c10124fba02ddbc53a1b6fa514f100f1d2aa5ea48",
                 "establishes": [
@@ -63694,7 +63747,7 @@
               {
                 "url": "https://huggingface.co/api/models/robotics-diffusion-transformer/RDT2-VQ?expand[]=siblings&expand[]=gated&expand[]=private&expand[]=disabled",
                 "shows": "Hub API for RDT2-VQ: four safetensors shards, ungated.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "dc781114c967f7977619af677514ca3e80604bd1dc3edb09b65dade0d4d6e246",
                 "establishes": [
@@ -63704,7 +63757,7 @@
               {
                 "url": "https://raw.githubusercontent.com/thu-ml/RDT2/main/README.md",
                 "shows": "RDT2 README: trained on \"10,000+ hours\" of UMI gripper data across \"100+ different indoor scenes\"; no dataset release for it.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "ebbc3f8a26e1fc882ddc38637444a43404b8f2ad30b6fb52fbb45c2325484557",
                 "establishes": [
@@ -63714,7 +63767,7 @@
               {
                 "url": "https://ungh.cc/repos/thu-ml/RDT2/files/main",
                 "shows": "RDT2 tree: rdt/train.py, vla_trainer.py, scripts/finetune_full_param.sh, finetune_lora.sh.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "c5cedc3d408765f30c07f642623c61ab92d22ecb094b64cb71a41bb66df1b8eb",
                 "establishes": [
@@ -63828,7 +63881,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -63844,12 +63897,12 @@
             "components": "weights:open;data:open(the Open X-Embodiment mixture);code:open(pretraining, training and fine-tuning scripts);license:MIT(checkpoints and code, per the card)+Llama-2-Community-License(the Llama 2 language model inside the weights)",
             "confidence": "medium",
             "note": "The data, the training code and the checkpoints are all public, and the project releases them under MIT. The language model inside the weights is Meta's Llama 2, though, and Llama 2 comes under Meta's community license, which caps use by very large services.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/openvla/openvla-7b/raw/main/README.md",
                 "shows": "Card: \"All OpenVLA checkpoints, as well as our training codebase are released under an MIT License\"; fine-tuned from prism-dinosiglip-224px, whose \"Language Model: Llama-2\"; pretraining dataset Open X-Embodiment, 970K episodes.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "16449c659127df8f4d0f43958be0d114be41e94317f5fc72740d84eab99c5624",
                 "establishes": [
@@ -63860,7 +63913,7 @@
               {
                 "url": "https://raw.githubusercontent.com/meta-llama/llama/main/LICENSE",
                 "shows": "Llama 2 Community License Agreement: the terms under which Meta distributes the Llama 2 weights, covering their use, reproduction, distribution and modification.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "f28d05612fee8ef09283d4e755c468080b13d1cd92c9ae1aa52c84b075799e23",
                 "establishes": [
@@ -63870,9 +63923,9 @@
               {
                 "url": "https://huggingface.co/api/models/openvla/openvla-7b",
                 "shows": "Hub API for openvla/openvla-7b: license:mit tag, gated false, safetensors weights.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "c2cecc2d91d01907cd3d930c0d3e93083bd21f171ff50ee4795606143fb6475b",
+                "content_sha256": "6a6934516dbf18aed3faecc6b1b3dcff3e8d75f48062846aee03dd6ed3540da2",
                 "establishes": [
                   "weights"
                 ]
@@ -63880,7 +63933,7 @@
               {
                 "url": "https://ungh.cc/repos/openvla/openvla/files/main",
                 "shows": "Repository tree: scripts/pretrain.py, vla-scripts/train.py, vla-scripts/finetune.py.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "07c2600d428f3a0c7c8d519dfd5249113fe5df73644dc626ea233d3baf64eb9f",
                 "establishes": [
@@ -63890,7 +63943,7 @@
               {
                 "url": "https://cdn.jsdelivr.net/gh/openvla/openvla/LICENSE",
                 "shows": "LICENSE: MIT License, \"Copyright (c) 2024 Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "c4ee2ba5958af03d74b1d3dfa174e3749171d689fb4c23cc170749c05ae3eeb5",
                 "establishes": [
@@ -63996,7 +64049,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "GitHub marks the openvla repository as a fork of TRI-ML/prismatic-vlms, the codebase it grew from; it is OpenVLA's own repository. It has had no commits since March 2025."
         },
@@ -64013,12 +64066,12 @@
             "components": "weights:open;data:open(the named Open X-Embodiment mixture);code:open(pretraining and fine-tuning);license:MIT(code and checkpoints)",
             "confidence": "high",
             "note": "Everything needed to rebuild Octo is public: MIT weights and code, the pretraining and fine-tuning scripts, and a card that lists each Open X-Embodiment dataset in the training mix with its share.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://cdn.jsdelivr.net/gh/octo-models/octo/LICENSE",
                 "shows": "LICENSE: MIT License, \"Copyright (c) 2023 Robotic AI & Learning Lab Berkeley\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "8c891a7dd06fdaa873aa011ff0b2773a3ccfe6d123f6b9a9fc589db718aec1d1",
                 "establishes": [
@@ -64028,9 +64081,9 @@
               {
                 "url": "https://huggingface.co/api/models/rail-berkeley/octo-base-1.5",
                 "shows": "Hub API for rail-berkeley/octo-base-1.5: license:mit, gated false.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "e57d3359e79d6617a55c10cf697dceab14542eb5433afc068a2a474257216c22",
+                "content_sha256": "2efd511e9095111b237e873071aac1707dd678418176842cd7c10017846ab95b",
                 "establishes": [
                   "license",
                   "weights"
@@ -64039,7 +64092,7 @@
               {
                 "url": "https://huggingface.co/rail-berkeley/octo-base-1.5/raw/main/README.md",
                 "shows": "octo-base-1.5 card: \"trained on a mix of datasets from the Open X-Embodiment dataset\" with the mixture listed by weight (Fractal, Kuka, Bridge 17% each, BC-Z 9.1%, and more).",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "0a0491b6bb70312e6b52d5131e88b9e4eb70d4e32e54053545ab9e2639a340e6",
                 "establishes": [
@@ -64049,7 +64102,7 @@
               {
                 "url": "https://ungh.cc/repos/octo-models/octo/files/main",
                 "shows": "Repository tree: scripts/train.py, scripts/finetune.py, scripts/configs/octo_pretrain_config.py and octo/data/oxe/oxe_dataset_mixes.py, which defines the Open X-Embodiment training mixes.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "dc4aed0062c9c83601124b113c0ac5f11d914939d59c5ebf652a8a6b8b690bbe",
                 "establishes": [
@@ -64159,7 +64212,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Development stopped after the 1.5 release in mid-2024."
         },
@@ -65467,12 +65520,12 @@
             "components": "license:none(no license in the repository or on the project page);access:public;dataset_card:present(project page and paper)",
             "confidence": "medium",
             "note": "The data downloads freely, but the team behind it has published no license, so there is no written permission to reuse it. LeRobot's copy on the Hub carries Apache-2.0, a label the converter chose rather than one the DROID authors granted.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://ungh.cc/repos/droid-dataset/droid/files/main",
                 "shows": "Repository tree, 238 files: no LICENSE, COPYING or license file of any name.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "616dc24163d16fcc89e703b7c1fc349134f90a80e4d2483b9c1740f2ce51240e",
                 "establishes": [
@@ -65482,7 +65535,7 @@
               {
                 "url": "https://droid-dataset.github.io/",
                 "shows": "Project page: dataset scale, download instructions via TFDS and GCS; the word license does not appear.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "48e7283e8fa77441818ac74f833e7b2529b78ba750cd3808750fc63a45e84b20",
                 "establishes": [
@@ -65494,7 +65547,7 @@
               {
                 "url": "https://huggingface.co/datasets/lerobot/droid_1.0.1/raw/main/README.md",
                 "shows": "LeRobot's Hub copy lerobot/droid_1.0.1: card metadata license apache-2.0, set by the converter; ungated.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "3d276a23ec940ed927a580e4bc2af527f3f7bcb64b64a6261abf6746810e4f2c",
                 "establishes": [
@@ -65594,7 +65647,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Neither the DROID repository nor its website states a license. The Hub copy declared here is LeRobot's conversion, which labels itself Apache-2.0 on its own authority."
         },
@@ -65998,12 +66051,12 @@
             "components": "form_factor:board(a complete robot arm, sold assembled or built from the design);schematics:open(full CAD under CERN-OHL-S-2.0);toolchain:open(Apache-2.0 control, ROS 2, teleop and simulation packages)",
             "confidence": "medium",
             "note": "The full CAD is under a strongly reciprocal CERN open-hardware license, and every software package that drives the arm is Apache-2.0.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/enactic/openarm/main/README.md",
                 "shows": "README repository table: openarm_hardware \"CERN-OHL-S-2.0\" with \"CAD, STL and BOM for OpenArm, Cell and KER\"; openarm_description, openarm_can, openarm_ros2, openarm_teleop, openarm_isaac_lab, openarm_mujoco, openarm_dataset all \"Apache-2.0\"; a \"Purchase Your OpenArm!\" callout: \"assembled or DIY, and join the global community!\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "680f565f6a46bc44f0e3f1eb4f69e6168a39c38f0dc36000a5f913493256964b",
                 "establishes": [
@@ -66015,7 +66068,7 @@
               {
                 "url": "https://raw.githubusercontent.com/enactic/openarm_hardware/main/LICENSE.txt",
                 "shows": "openarm_hardware LICENSE.txt: \"CERN Open Hardware Licence Version 2 - Strongly Reciprocal\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a",
                 "establishes": [
@@ -66025,7 +66078,7 @@
               {
                 "url": "https://raw.githubusercontent.com/enactic/openarm_hardware/main/README.md",
                 "shows": "openarm_hardware README: \"All CAD files needed to build, print, and customize the OpenArm hardware platform\" on Google Drive, with GitHub Releases as mirrors.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "987ef42a6f28422970c870fed12c9b1c2908850dabd773c10da14bc7679e8ec3",
                 "establishes": [
@@ -66035,9 +66088,9 @@
               {
                 "url": "https://docs.openarm.dev/",
                 "shows": "Docs: \"Hardware and software — CAD, firmware, control code, and simulation tools — are openly available\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "18b48c4d86a5e9f2bddfefda5d9dc1601a50f3cd9f7f39492311f0caec9b93a8",
+                "content_sha256": "d71b9a32308a63c9dcd5f956a66263fa05fbf732496fd5cfd9567eb26a0fb023",
                 "establishes": [
                   "toolchain"
                 ]
@@ -66128,7 +66181,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "The CAD files live on Google Drive, which the project names as the source of truth, with snapshots mirrored to GitHub releases of the openarm_hardware repository."
         },
@@ -90319,12 +90372,12 @@
             "components": "license:cc-by-4.0;access:public;dataset_card:present",
             "confidence": "high",
             "note": "The translations carry an attribution-only license and download from Hugging Face without a gate.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/google/smol/raw/main/README.md",
                 "shows": "Card front matter: \"license: cc-by-4.0\"; describes SmolDoc, SmolSent, GATITOS and the factuality annotations.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "ed1996cb6e9b01b5f4588bd7d9ae5ed642d278d26d5795e20d176540b6a88b85",
                 "establishes": [
@@ -90335,9 +90388,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/google/smol",
                 "shows": "gated: false; license tag cc-by-4.0.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "b88614c593de2b03c456478def948826396aecf445d41bcbd117acebf6dee28c",
+                "content_sha256": "e62c56b122079833e69e154ec8def742b89a46f30dfd549e8867ad057eb98d7e",
                 "establishes": [
                   "availability"
                 ]
@@ -90439,7 +90492,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -93972,12 +94025,12 @@
             "components": "license:cc-by-nc-sa-3.0(Health documents)+cc-by-nc-4.0(Tech documents);access:public(Hugging Face repository is not gated);dataset_card:present(short card with layout, languages, domains and licenses; paper linked)",
             "confidence": "high",
             "note": "The data downloads without a gate, but both licenses bar commercial use: share-alike non-commercial terms for the health documents and non-commercial terms for the technology ones.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/masakhane/AfriDocMT/raw/main/README.md",
                 "shows": "\"License: CC BY-NC-SA 3.0 for Health, and CC BY-NC 4.0 for Tech\"; \"all human-translated from English\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "915cea082b62e8a970fcc6b4b3343a2c0a50dd7d05af93b3fe784aa42340a33a",
                 "establishes": [
@@ -93988,9 +94041,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/masakhane/AfriDocMT",
                 "shows": "\"gated\": false.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "48b60c4aad201a7f575e5720c1d9e0f1b939db1f30182bcea0929e072505c1c0",
+                "content_sha256": "8ef7f601606644ea06e6d460611c279cb5f6404a997baccbd37fc6f1399e9531",
                 "establishes": [
                   "availability"
                 ]
@@ -94099,7 +94152,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -95237,14 +95290,14 @@
             "components": "license:cc-by-4.0(metadata of all three repositories);access:auto(Hugging Face gated: auto, behind a form asking first and last name, country, company and intended use);dataset_card:present(card gives per-district audio and transcription hours and language breakdowns)",
             "confidence": "high",
             "note": "All three Vaani repositories carry CC BY 4.0. Each sits behind a form asking for name, country, company and intended use, which Hugging Face approves automatically, so the data is open but not anonymous to fetch.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/api/datasets/ARTPARK-IISc/Vaani",
                 "shows": "\"gated\": \"auto\"; license \"cc-by-4.0\"; extra_gated_fields: First Name, Last Name, Country, Company, \"I want to use this dataset for\" (Research, Academic, Commercial, Education).",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "08b5f9eba83b1f41b6a731199c3961421c68041656d0cc994df885150b038659",
+                "content_sha256": "756f13e2a0b399f55bb5012eeef434a5d7d721226d23fcaf20e3a55ca7e2fd1a",
                 "establishes": [
                   "availability",
                   "license"
@@ -95253,9 +95306,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ARTPARK-IISc/Vaani-transcription-part",
                 "shows": "\"gated\": \"auto\"; tag \"license:cc-by-4.0\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "98bf8b2661fe0758096a7e08937bd544e8ebbb654b9f7de50f32ca0dce3e9662",
+                "content_sha256": "50acf92b91ee7b739440ba9589aef0f61498a6a085c00970e7d5d1278e1cd35c",
                 "establishes": [
                   "availability",
                   "license"
@@ -95264,9 +95317,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0",
                 "shows": "\"gated\": \"auto\"; tag \"license:cc-by-4.0\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "3da204958bff34a5303660cebfee7312f062227514fb02716b18ca26214ae6d0",
+                "content_sha256": "8780c02d65f97049ccf4d7186955b37bbb8495d3fb199da223b65e200f27d190",
                 "establishes": [
                   "availability",
                   "license"
@@ -95275,9 +95328,9 @@
               {
                 "url": "https://huggingface.co/datasets/ARTPARK-IISc/Vaani",
                 "shows": "Card: \"~31278 hours of spontaenous,image-prompted speech by 156K speakers across 165 districts\"; per-district audio and transcription hours.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "f307e185a8fce27adb4dba6996f9437a7490f72d761b63217abf284ea41b59ed",
+                "content_sha256": "303101c5ed5c946abed87c09ba7f82efae5302f6645406fd427e079d77db6512",
                 "establishes": [
                   "documentation"
                 ]
@@ -95403,7 +95456,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -96700,14 +96753,14 @@
             "components": "license:cc-by-4.0(card License section and metadata);access:auto(Hugging Face gate asks for contact information and approves automatically);dataset_card:present(card describes the pipeline, format and benchmark)",
             "confidence": "high",
             "note": "The audio and transcripts are under an attribution-only license, and the Hugging Face form that asks for contact details approves requests automatically. The processing pipeline is described on the card and in the paper.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/ai4bharat/indicvoices_r",
                 "shows": "\"You need to agree to share your Hugging Face information to access this dataset\"; License: \"CC-BY-4.0\"; data processing pipeline listed (HTDemucs, VoiceFixer, DeepFilterNet3)",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "040ba71b4a33b8d9e90cdb204d3cd75da001cc31707aed78ddc1e63adcbf6868",
+                "content_sha256": "46dd5e654f5b8e9f51d9589e7469f269d4482f911d7a3c9f4a43a4655cbb735b",
                 "establishes": [
                   "availability",
                   "documentation",
@@ -96717,9 +96770,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ai4bharat/indicvoices_r",
                 "shows": "gated: auto; cardData license: cc-by-4.0",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "5564264dc3a53b4a470efd4a1d3b6425a6243f4e5692a29aba56bdaf4400f3f6",
+                "content_sha256": "02cf1d769382a9394d7bcd369c56ac03968650fa29281194ea285ef0f4a2580e",
                 "establishes": [
                   "availability",
                   "license"
@@ -96818,7 +96871,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -96858,14 +96911,14 @@
             "components": "license:cc-by-4.0(card License section and metadata);access:auto(Hugging Face gate asks for contact information and approves automatically);dataset_card:present(card describes speaking styles and per-speaker hours)",
             "confidence": "high",
             "note": "Every recording is under an attribution-only license, released through a Hugging Face form that approves automatically once contact details are given.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/ai4bharat/Rasa",
                 "shows": "\"You need to agree to share your Hugging Face information to access this dataset\"; License \"CC-BY-4.0\"; statistics table totals 1145.44 hours and 640,950 utterances",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "c154fe312c0c7ea8c70b6acd3f988697b45376d78fe38e8e7ecd32a60c8a85ff",
+                "content_sha256": "f03b35d2b3dd4879b50fae69f012f269badc6f9d074f761d39faaf19f066527d",
                 "establishes": [
                   "availability",
                   "documentation",
@@ -96875,9 +96928,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ai4bharat/Rasa",
                 "shows": "gated: auto; cardData license: cc-by-4.0",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "04c2df31005af423eacdc066e39bd78e5a40068a98e8328e99bc49e8d37f2642",
+                "content_sha256": "7f649bded8152a06b50fb7f6df6d7cc0e50f147a202297e96de13564e55b3240",
                 "establishes": [
                   "availability",
                   "license"
@@ -96969,7 +97022,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "The card cites an Interspeech 2024 paper but links no arXiv entry, so none is listed."
         },
@@ -97158,12 +97211,12 @@
             "components": "license:cc-by-4.0(card metadata and license badge);access:public;dataset_card:present(card describes domains, subsets, splits and per-language counts)",
             "confidence": "high",
             "note": "The documents are released under an attribution-only license with no gate, and the alignment code is public in the GitHub repository.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/ai4bharat/Pralekha/raw/main/README.md",
                 "shows": "license: cc-by-4.0; License badge \"CC BY 4.0\"; alignable and unalignable subsets with language-wise statistics",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "b9e95fb57b5047cb0839c27301056e5001ddf1b542a1df816b1dcdfcebb0fb71",
                 "establishes": [
@@ -97174,9 +97227,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ai4bharat/Pralekha",
                 "shows": "gated: false; cardData license: cc-by-4.0",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "95b6d05cfeb8b94f4e6b3fbc8c0151f9af929d045b233d70429303a7da19c69a",
+                "content_sha256": "ba83b3507fd4cc6d90326082c8c16ac0776202e4877e720727d8e282b1e35934",
                 "establishes": [
                   "availability"
                 ]
@@ -97184,7 +97237,7 @@
               {
                 "url": "https://raw.githubusercontent.com/AI4Bharat/Pralekha/master/README.md",
                 "shows": "README for the alignment pipeline: setup, input directory structure and usage",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "36b990c940f40bbb721750f4552fe0f85a4b0f8740f2e14c9d40ec1f771ec4ae",
                 "establishes": [
@@ -97276,7 +97329,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -97753,12 +97806,12 @@
             "components": "license:cc-by-4.0(card Licensing section; not set in the metadata);access:public;dataset_card:present(card describes sources, structure, annotation fields and quality checks)",
             "confidence": "medium",
             "note": "The card releases the corpus under an attribution-only license with no gate. The audio itself is taken from YouTube and state television archives, and the card does not say how rights to it were cleared.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/ASLP-lab/UrduSpeech/raw/main/README.md",
                 "shows": "\"This dataset is released under the Creative Commons Attribution 4.0 International (CC-BY-4.0) license.\"; \"Sources: YouTube and Pakistan Television (PTV) archival content\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "87703ab066db1eb24988448308476f56aa4c1e7e2db9e41e4c330e30f646cbd6",
                 "establishes": [
@@ -97769,9 +97822,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/ASLP-lab/UrduSpeech",
                 "shows": "gated: false; no license in cardData",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "ffa78b0e73048b641117b2c11433e16cfb4f2d4213bf6ee827957358e72f8054",
+                "content_sha256": "af22f1290448c9c4879791ae60932d186b7f94e0d2270e02456b5c1e6a4f6bf4",
                 "establishes": [
                   "availability"
                 ]
@@ -97861,7 +97914,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -99167,12 +99220,12 @@
             "components": "license:mixed-per-subset(The loader code is Apache-2.0 (repo LICENSE); each loaded dataset carries its own license, exposed through the library's metadata);access:public(pip install seacrowd; dataloaders fetch from each dataset's own host);dataset_card:present(README documents the library, and every dataloader carries a datasheet with license, description and citation)",
             "confidence": "high",
             "note": "The loader code is open source, but the corpora it serves come from many publishers, each on its own terms. What a user may do with the data therefore depends on which dataset is loaded, and the library reports that license alongside each one.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/SEACrowd/seacrowd-datahub/master/LICENSE",
                 "shows": "Apache License, Version 2.0, January 2004",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
                 "establishes": [
@@ -99182,7 +99235,7 @@
               {
                 "url": "https://raw.githubusercontent.com/SEACrowd/seacrowd-datahub/master/README.md",
                 "shows": "\"`seacrowd` also supports loading the metadata (e.g., license, description, citation, etc.) of the dataloaders\"; install with `pip install seacrowd`",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "1e6d18b72017957effc0b480f47b27e401e61384b1623f2b0427e7d52327ac69",
                 "establishes": [
@@ -99194,7 +99247,7 @@
               {
                 "url": "https://huggingface.co/datasets/SEACrowd/nusax_senti/raw/main/README.md",
                 "shows": "Loader card for NusaX-Senti: dataset homepage https://github.com/IndoNLP/nusax, \"Source: 1.0.0. SEACrowd: 2024.06.20.\", license CC BY-SA 4.0",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "39f6344f3c421ef6d19c02bc9b62b0a33788742d0f330407fe4c02e719860e85",
                 "establishes": [
@@ -99292,7 +99345,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Scored as the hub and its library. The datasets it loads keep their own publishers and licenses, and the Hugging Face mirrors under the SEACrowd account are loaders for those datasets rather than new releases."
         },
@@ -100646,12 +100699,12 @@
             "components": "license:odc-by(card metadata; source datasets keep their own terms);access:public(ungated);dataset_card:partial(lists files, example counts and original sources, but not how the splits were derived)",
             "confidence": "high",
             "note": "The files download without a gate under a permissive license and name the datasets they were cut from. The card lists files rather than explaining how they were built, so the method has to be read from the Typhoon-S report.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/typhoon-ai/typhoon-s-sovereign-capability-dataset/raw/main/README.md",
                 "shows": "license: odc-by; \"Training and evaluation datasets for Section 3, Thai language models used in the Typhoon-S project\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "9ca513194c59c5cf17d46b4d885deaa120c6ca5f2544b2929383fbec9af47cf4",
                 "establishes": [
@@ -100662,9 +100715,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/typhoon-ai/typhoon-s-sovereign-capability-dataset",
                 "shows": "gated: false; license:odc-by",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "0c2753ec1ac15debcda7e9a31410a2aea6f3f1cfe4202ce79913259af1cd2ed1",
+                "content_sha256": "f38097d728986e80f57214e514676cda4fad7ba40a414fd26b9ed8adc6bf79a9",
                 "establishes": [
                   "availability",
                   "license"
@@ -100777,7 +100830,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -102669,12 +102722,12 @@
             "components": "license:not-clearly-stated-on-card(No license on the UberText 2.0 page, the lang.org.ua corpora card, or the UNLP 2023 paper; the paper lists \"Freely available for download under a permissive license\" as a design goal and argues fair use.);access:public(Direct download links on lang.org.ua, no registration.);dataset_card:present(Corpus page with composition and download layers; UNLP 2023 paper.)",
             "confidence": "medium",
             "note": "The corpus downloads directly with no registration, but neither its page nor its paper names a license; the paper argues that the use of the texts falls within fair use and Ukrainian copyright law. The maintainers offer to remove texts at a rights holder's request.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://lang.org.ua/en/ubertext/",
                 "shows": "Composition of five subcorpora and download links for base, cleansed, sentence-split and tokenized layers; no license statement.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "20ef7c56576f80549386263a1fb6077eea7bcbe2da843ac43c8043bb4c15d31e",
                 "establishes": [
@@ -102686,7 +102739,7 @@
               {
                 "url": "https://lang.org.ua/static/downloads/preprints/ubertext_paper.pdf",
                 "shows": "\"We believe that our use of these texts falls within the bounds of fair use and Ukrainian copyright law ... we are willing to remove any texts from our corpus upon request\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "dd8e6e5e344957557bf9fc704c380dd368f575b23b0a96216efb87245a64f449",
                 "establishes": [
@@ -102696,9 +102749,9 @@
               {
                 "url": "https://lang.org.ua/en/corpora/",
                 "shows": "Corpora card: \"A 3.27-billion-token corpus of modern Ukrainian: news, Wikipedia, fiction, court decisions and social media\"; no license field for UberText 2.0.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "23432f728b84af5ac86d4672b9863b9317e186d6d20b81608f0819bb04c163ee",
+                "content_sha256": "4aedbd9d4fdabd9e6d8e37948397c11eac77cabbe043f39eda0f90ee3b6557f4",
                 "establishes": [
                   "documentation",
                   "license"
@@ -102796,7 +102849,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -103503,12 +103556,12 @@
             "components": "license:not-clearly-stated-on-card(No LICENSE file (all variants 404); data README says copyright belongs to the original authors or translators and the data is used for research.);access:public;dataset_card:present(Data README describes structure and splits; the paper describes sources.)",
             "confidence": "medium",
             "note": "The files are in a public GitHub repository, but the text belongs to the original book and article authors, and the README offers it for research only, with copyright questions sent to a named contact.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/ZhangShiyue/ChrEn/main/data/README.md",
                 "shows": "\"The copyright of the data belongs to original book/article authors or translators (hence, used for research purpose; and please contact Dr. Benjamin Frey for other copyright questions).\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "78e11e9f89e0d46eed271eac8dada17cb760de6d005f925665261addc1b1b7c2",
                 "establishes": [
@@ -103519,7 +103572,7 @@
               {
                 "url": "https://raw.githubusercontent.com/ZhangShiyue/ChrEn/main/README.md",
                 "shows": "\"This repository contains the data/code/demo for the following paper\"; links data, code and demo.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "bf557db5614d99a0429980ae1e6e923fab4be6307e118a775f0f7f201dd757ae",
                 "establishes": [
@@ -103630,7 +103683,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -103650,12 +103703,12 @@
             "components": "license:MIT(the LICENSE file at the root of a repository that holds only the README and the corpus files; the eight outside sources keep whatever terms they had);access:public;dataset_card:present",
             "confidence": "medium",
             "note": "The corpus sits in a public GitHub repository under an MIT license file, and the repository holds nothing but the README and the corpus. The sentences come from eight outside sources, and the README does not say what terms those sources set.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/pln-fing-udelar/jojajovai/main/LICENSE",
                 "shows": "MIT License, \"Copyright (c) 2022 Grupo PLN, UdelaR\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "5a6a2352acac4caf130b53bcfd1c11c35452a6e366c9e28fee6c929046156324",
                 "establishes": [
@@ -103665,7 +103718,7 @@
               {
                 "url": "https://raw.githubusercontent.com/pln-fing-udelar/jojajovai/main/README.md",
                 "shows": "\"a Guarani-Spanish parallel corpus of about 30,000 sentence pairs, structured as a set of different sources\"; no license statement; \"The file jojajovai_all.csv contains the data\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "c47f9314dbfa48ab7e1329fac16889bfff984a5b4430045b5db64646ed1509e2",
                 "establishes": [
@@ -103770,7 +103823,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "The LREC 2022 paper the README cites was not opened, so the collection details come from the README."
         },
@@ -103790,12 +103843,12 @@
             "components": "license:apache-2.0;access:public;dataset_card:partial(Card names the paper and license but its source, collection and curation sections are unfilled template text.)",
             "confidence": "medium",
             "note": "The corpus downloads from Hugging Face without a gate under Apache-2.0. The card says nothing about where the non-Wikipedia text came from, which the QuBERT paper covers only in outline.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://huggingface.co/datasets/Llamacha/monolingual-quechua-iic/raw/main/README.md",
                 "shows": "\"license: apache-2.0\"; \"Licensing Information Apache-2.0\"; Source Data sections read \"More Information Needed\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "2def8d758843b46a89659c7a16c8b8356c7f79ad8699efb489691d79490b29ff",
                 "establishes": [
@@ -103806,9 +103859,9 @@
               {
                 "url": "https://huggingface.co/api/datasets/Llamacha/monolingual-quechua-iic",
                 "shows": "gated: false; license tag apache-2.0.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "2b4ca689f5ecc7011aa2c38c5d7145de3449345baabf096504fda267e3fbede4",
+                "content_sha256": "0059d23c6ffe09963657acca1e71860587c75154eaa2fc49cb56c6de8f330d7d",
                 "establishes": [
                   "availability"
                 ]
@@ -103904,7 +103957,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -105179,12 +105232,12 @@
             "components": "license:not-clearly-stated-on-card(Not distributed; the MMS paper names no data license.);access:closed(The paper releases models, not the aligned data.);dataset_card:no(No card; paper section 3.1 describes collection and alignment.)",
             "confidence": "high",
             "note": "Meta released the models trained on this data but not the aligned recordings, which come from third-party Bible audio publishers.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://arxiv.org/pdf/2305.13516",
                 "shows": "\"The MMS models are available at https://github.com/pytorch/fairseq/tree/master/examples/mms\"; data drawn from \"Faith Comes By Hearing, goto.bible and bible.com\"; no data download is offered.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "f83bf79e989b901b8fbf344d5940b1820534d67fd4bb3af5695d844825fbe490",
                 "establishes": [
@@ -105196,7 +105249,7 @@
               {
                 "url": "https://arxiv.org/abs/2305.13516",
                 "shows": "\"a new dataset based on readings of publicly available religious texts\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "4d774422eb5e2f9c1ae121e002f7d74d4b9837df76414b48cdd6ab5a5c8d4ea1",
                 "establishes": [
@@ -105290,7 +105343,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -105318,14 +105371,14 @@
             "components": "license:not-clearly-stated-on-card(Not distributed; the Sarvam-1 post names no data license.);access:closed(Described in the Sarvam-1 post; only the model is downloadable.);dataset_card:no(No card; the blog gives composition and quality comparisons.)",
             "confidence": "high",
             "note": "Sarvam released the Sarvam-1 model trained on this corpus but not the corpus itself.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://www.sarvam.ai/blogs/sarvam-1",
                 "shows": "\"Our training corpus, which we call Sarvam-2T, encompasses ~2 trillion Indic tokens in total\"; \"The model can be downloaded from 🤗 Hub\"; no corpus download offered.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "a8e185c79fefdc8f23e95b67ce24ca6132cfadb228ec3125ff3f53fc99252065",
+                "content_sha256": "a360a35e4b613fe7b4b364a957d08633c965e8cafeb021783a7c50e023e74a5e",
                 "establishes": [
                   "availability",
                   "documentation",
@@ -105412,7 +105465,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         }
       ]
@@ -176280,12 +176333,12 @@
             "components": "license:Apache-2.0(OSI);source:public(the schema, the specification and both libraries);core-gated:ungated(no tier withheld; the spec and schema are the product)",
             "confidence": "high",
             "note": "Apache-2.0 covers the specification, the JSON schema and both reference libraries, and nothing is held back.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/agentclientprotocol/agent-client-protocol/main/LICENSE",
                 "shows": "The LICENSE body: the verbatim Apache License 2.0 text.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "f250d08cee4549b22b3b4aaaf3a743473336fd280316df5d0340717e5127a221",
                 "establishes": [
@@ -176295,9 +176348,9 @@
               {
                 "url": "https://api.github.com/repos/agentclientprotocol/agent-client-protocol",
                 "shows": "Repository metadata: spdx_id Apache-2.0, not archived, description \"A protocol for connecting any editor to any agent\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "781e61cc9b6b415125abbf8fd9d7da04753979c90a2c33bb14f1fd691fffd0c2",
+                "content_sha256": "6a3316f72d96e72c8e25c2d4f42cba7c1ba4a65cc91b9d1d9df155bc5f2e1857",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -176386,7 +176439,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "It sits beside MCP rather than competing with it: MCP standardizes how an agent reaches tools; this standardizes how an editor reaches an agent."
         },
@@ -176403,12 +176456,12 @@
             "components": "license:MIT(OSI);source:public(the specification, the reference HTTP implementation and the SDKs);self-host:yes(the protocol and its SDKs are the product);core-gated:ungated(no vendor tier; the transport is the caller's choice)",
             "confidence": "high",
             "note": "MIT covers the specification, the reference implementation and the SDK matrix, and the license file is the plain MIT text with no added terms.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/ag-ui-protocol/ag-ui/main/LICENSE",
                 "shows": "The LICENSE body: the verbatim MIT text. Its copyright line reads \"Copyright (c) 2025\" and names no holder.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241",
                 "establishes": [
@@ -176418,9 +176471,9 @@
               {
                 "url": "https://api.github.com/repos/ag-ui-protocol/ag-ui",
                 "shows": "Repository metadata: spdx_id MIT, not archived, not a fork, description \"AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "37dc8b31f1d5b24df0ff34534d10ca1f8426ddc554227956ac81636420aa4047",
+                "content_sha256": "387a14e56536b3473dc3754c113ac46a16b00f4abe4d889c8cbfd46b8e74284b",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -176526,7 +176579,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "The fourth specification on this map and the one that completes the set its own README describes: \"MCP gives agents tools / A2A allows agents to communicate with other agents / AG-UI brings agents into user-facing applications\". Born from CopilotKit's partnership with LangChain and CrewAI, and its MIT copyright line names no holder."
         },
@@ -176544,12 +176597,12 @@
             "components": "license:Apache-2.0(OSI; new code and specification contributions)+MIT(OSI; contributions predating the relicensing);source:public(the specification, the SDK packages and the examples);self-host:yes(the specification and its SDK are the product);core-gated:ungated(nothing withheld)",
             "confidence": "high",
             "note": "Open source under the MCP project's dual transition licence, with the body cited because the classifier reports NOASSERTION over it.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-apps/main/LICENSE",
                 "shows": "The LICENSE body, read rather than the classifier's label: the MCP project's licensing transition file, Apache-2.0 for new contributions with MIT retained where consent was not given. That shape is why the API reports NOASSERTION.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a",
                 "establishes": [
@@ -176559,9 +176612,9 @@
               {
                 "url": "https://api.github.com/repos/modelcontextprotocol/ext-apps",
                 "shows": "Repository metadata: not archived, not a fork, description \"Official repo for spec & SDK of MCP Apps protocol - standard for UIs embedded AI chatbots, served by MCP servers\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "38ec7b19b9befb5896b721b09325ea158a28a74cb791d25bd4f2c0149a84db01",
+                "content_sha256": "3dc4ce41e7de7ffa492b0ba765d9a536de1c032e1be4d27f785ba60989c1209b",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -176664,7 +176717,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -178784,12 +178837,12 @@
             "components": "license:Apache-2.0(OSI; new code and specification contributions)+MIT(OSI; contributions predating the transition);source:public(the registry service and its API);core-gated:ungated(the hosted instance runs the published code)",
             "confidence": "high",
             "note": "The LICENSE is the protocol's own transition file: Apache-2.0 for new code, MIT retained for contributions whose authors did not consent to relicensing, and CC-BY-4.0 for documentation other than the specification. The documentation licence is recorded separately because it does not govern the artifact you run.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/modelcontextprotocol/registry/main/LICENSE",
                 "shows": "The LICENSE body, read rather than the classifier's label: it opens \"The MCP project is undergoing a licensing transition from the MIT License to the Apache License, Version 2.0\" and then carries the Apache terms, with MIT retained for pre-transition contributions. That transition preamble is what GitHub's classifier cannot match, and it is why the API reports NOASSERTION.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a",
                 "establishes": [
@@ -178799,9 +178852,9 @@
               {
                 "url": "https://api.github.com/repos/modelcontextprotocol/registry",
                 "shows": "Repository metadata: not archived, description \"A community driven registry service for Model Context Protocol (MCP) servers.\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "51a7d09d5b8fb35b53d60e4df4869bc61a0442027f3010387e90c4b77d90b94e",
+                "content_sha256": "1c38b0d553d5dad09a2cf3a2408ca62f67812c25b741a6b1bbbd309f9376fa92",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -178894,7 +178947,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "GitHub's classifier reports NOASSERTION because the LICENSE opens with a licensing transition notice before the Apache text; the body is the same file the specification repository carries."
         },
@@ -178912,12 +178965,12 @@
             "components": "license:Apache-2.0(OSI; new code and specification contributions)+MIT(OSI; contributions predating the relicensing);source:public(the bundle specification, the CLI and the loader);self-host:yes(the specification and its SDK are the product);core-gated:ungated(nothing withheld)",
             "confidence": "high",
             "note": "Open source under the MCP project's dual transition licence, with the body cited because the classifier reports NOASSERTION over it.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/LICENSE",
                 "shows": "The LICENSE body, read rather than the classifier's label: the MCP project's licensing transition file, Apache-2.0 for new contributions with MIT retained where consent was not given. That shape is why the API reports NOASSERTION.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a",
                 "establishes": [
@@ -178927,9 +178980,9 @@
               {
                 "url": "https://api.github.com/repos/modelcontextprotocol/mcpb",
                 "shows": "Repository metadata: not archived, not a fork, description \"Desktop Extensions: One-click local MCP server installation in desktop apps\" - the pre-rename name.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "f6e3f2ed083555d9fad0e055860af0bf53efba94c36078067ee1319c22350bb3",
+                "content_sha256": "16420950d208172c83132b5e0139e5dfeb56a3d7ed87483aa92fc2941b130b4a",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -179032,7 +179085,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Two things a reader will otherwise trip over. The project is mid-rename from DXT (Desktop Extensions) to MCPB (MCP Bundles) - the CLI and the npm package both moved, and the GitHub description still says Desktop Extensions - and its README still points at the old `anthropics/mcpb` URLs rather than the `modelcontextprotocol` org it now lives in. It is also the least recently pushed record in this category, at 2026-05-26."
         },
@@ -180351,12 +180404,12 @@
             "components": "license:Proprietary(API-only);source:closed(no self-hostable component; a single hosted endpoint);managed:cloud SaaS with API keys, one task per successful tool call against the account's Zapier plan from January 5, 2027, and no tasks during the free period before then",
             "confidence": "high",
             "note": "Zapier MCP is closed and hosted end to end. Every client connects to one Zapier endpoint, the documentation offers no self-hosting option, and what the service provides is the credential estate Zapier holds on the caller's behalf.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://docs.zapier.com/mcp/overview/how-connections-work.md",
                 "shows": "The connections documentation: \"Every MCP client connects to the same endpoint\" (https://mcp.zapier.com/api/v1/connect) and \"Zapier MCP supports the Model Context Protocol over Streamable HTTP only.\" No self-hosted or source-available option appears.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "6af4310e3d51acabcb2f8b70e81a8d84b74ea423e12f7cc5ee72b250bc2b3b1b",
                 "establishes": [
@@ -180460,7 +180513,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -180476,14 +180529,14 @@
             "components": "license:Proprietary(API-only);source:partial(the integration components, the actions and triggers Connect serves as tools, are published, and the managed runtime, credential store and proxy are not);managed:cloud SaaS with API keys, hosted runtime, per-user credential storage, usage-based pricing;repository-license:Pipedream Source Available License 1.0(covers the published repository and bars any commercial use, including a competing hosted service)",
             "confidence": "high",
             "note": "Pipedream publishes the code of the actions and triggers that Connect serves as tools, under its own source-available license that bars commercial use. The managed runtime that runs them, the credential vault and the proxy are not published, so only part of what makes it a product is public.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://pipedream.com/connect",
                 "shows": "The product page: \"Every integration ships with tools from Pipedream's public registry: actions that write to APIs, and triggers that stream events to your app\", \"All on GitHub — extend any tool or write your own\", and \"Requests run in Pipedream's managed runtime — no OAuth apps to register, nothing to host or scale\". No self-hosting option is offered.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "615872ce582898426808c5e1fe197d3bb02edd7aad9009f6a369ba99c4764961",
+                "content_sha256": "2e80e302ca134546f7d7a05b2f98b2dc45eac39ce5cd9276da7c9ce44d47547c",
                 "establishes": [
                   "license",
                   "source",
@@ -180493,7 +180546,7 @@
               {
                 "url": "https://raw.githubusercontent.com/PipedreamHQ/pipedream/master/README.md",
                 "shows": "The repository README lists \"The code for all pre-built integration components\" among its contents and says \"You can find the code for all pre-built actions in the components directory\". The runtime that executes them is not in it.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "0f45acae13c2d06b064b51cf35232d39c05af0bb72276ae6b94e0a2f8a58af4d",
                 "establishes": [
@@ -180605,7 +180658,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Scored as Connect, the managed-auth product, rather than Pipedream's workflow platform. Note for a later re-read: the integration counts on the documentation pages are rendered client-side and absent from the fetched bytes - the figures here come from the product page, which carries them."
         },
@@ -180908,12 +180961,12 @@
             "components": "license:MIT(OSI);source:public;core-gated:ungated(the published server builds whole from this repository; three toolsets exist only on GitHub's hosted server);hosted:Remote GitHub MCP Server(adds the copilot, copilot_spaces and github_support_docs_search toolsets);no-feature-gated-core",
             "confidence": "high",
             "note": "The server is MIT-licensed and first-party, and the published repository builds the whole server from source. GitHub's hosted Remote GitHub MCP Server adds three toolsets the local build does not carry: Copilot, Copilot Spaces and support-docs search. Those are features of the hosted service rather than code withheld from this repository.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/github/github-mcp-server/main/LICENSE",
                 "shows": "Plain MIT License text: \"Copyright (c) 2025 GitHub\" and \"Permission is hereby granted, free of charge\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "9e48ecfa18e2b15169746a3c97beda4d1d6c6796097038498ca434ca7e0ccd44",
                 "establishes": [
@@ -180923,7 +180976,7 @@
               {
                 "url": "https://raw.githubusercontent.com/github/github-mcp-server/main/README.md",
                 "shows": "README documents building from source (\"Build the complete package with\") and lists \"Additional Toolsets in Remote GitHub MCP Server\": \"copilot_spaces\" and \"github_support_docs_search\" among them.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "deae89dfda54ad85c09069358202a898321b4d97be6e8704b91d5c3309169ea4",
                 "establishes": [
@@ -181034,7 +181087,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -181050,12 +181103,12 @@
             "components": "license:MIT(OSI);source:public;core-gated:ungated(the whole server is in the repository; the hosted Remote Notion MCP is a separate implementation);hosted:Remote Notion MCP(separate hosted implementation with semantic search, AI Connector search and Markdown page editing);maintenance:unmaintained(the README says the repository is no longer actively maintained or supported);no-feature-gated-core",
             "confidence": "high",
             "note": "The server is MIT-licensed and first-party, and the whole server is in the repository. Notion no longer actively maintains it and points users to Remote Notion MCP, a separate hosted implementation that adds semantic search, search across connected apps and Markdown page editing. Those are features of the hosted service, not code withheld from this repository.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/makenotion/notion-mcp-server/main/LICENSE",
                 "shows": "MIT permission grant: \"Copyright (c) 2025 Notion Labs, Inc.\" and \"Permission is hereby granted, free of charge\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "2fd3e5272a40483e9cc8140136b4438708a496ea2da2537b98f0f2bbb68148ee",
                 "establishes": [
@@ -181065,7 +181118,7 @@
               {
                 "url": "https://raw.githubusercontent.com/makenotion/notion-mcp-server/main/package.json",
                 "shows": "package.json for \"@notionhq/notion-mcp-server\" declares \"license\": \"MIT\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "aef8860e1db223c1cdfc46fd3687e698daa411b69b22fa2a1b9665be2e3ea163",
                 "establishes": [
@@ -181075,7 +181128,7 @@
               {
                 "url": "https://raw.githubusercontent.com/makenotion/notion-mcp-server/main/README.md",
                 "shows": "README: \"This repository is a separate, self-hosted MCP\" \"server implementation that is no longer actively maintained or supported.\" Its comparison table lists \"Keyword search only\" and \"Limited to two page-content tools\" for this project against Remote Notion MCP.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "468780ddcb869de184be0ec42810446024b9e6b98041b253cb991f63ddd2a66a",
                 "establishes": [
@@ -181196,7 +181249,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -181709,12 +181762,12 @@
             "components": "license:Apache-2.0(OSI);source:public(the framework, the bindings and the grid);self-host:yes(build and run it yourself);core-gated:ungated(nothing withheld from the published tree)",
             "confidence": "high",
             "note": "Selenium is Apache-2.0 across the project. The framework, the language bindings and the grid all build from the public tree, and nothing is withheld from it.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/SeleniumHQ/selenium/trunk/LICENSE",
                 "shows": "The LICENSE body: the verbatim Apache License 2.0 text.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "307012b4481479a56605420e81db14686a0274d246d06d224c363ee09297d330",
                 "establishes": [
@@ -181724,9 +181777,9 @@
               {
                 "url": "https://api.github.com/repos/SeleniumHQ/selenium",
                 "shows": "Repository metadata: spdx_id Apache-2.0, not archived, not a fork, description \"A browser automation framework and ecosystem.\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "e502700d19f0af1dbf5fdb591bd8d836c03ab35ba4bd5e3789c11562d8f67a2e",
+                "content_sha256": "f7d8a59ed275e81295977d9549ea04b503268597228b876471abf8f225b81867",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -181827,7 +181880,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "The PyPI package is one language binding of several rather than the product, which the adoption note says rather than leaving a reader to assume the figure covers everything."
         },
@@ -182291,12 +182344,12 @@
             "components": "license:MIT(OSI);source:public(the server and its tooling);self-host:yes(npx, runs on your machine);core-gated:ungated(nothing withheld from the published tree)",
             "confidence": "high",
             "note": "MIT over the whole server. A hosted relay exists for remote clients; the execution stays local.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/main/LICENSE",
                 "shows": "The LICENSE body: the verbatim MIT text under \"Copyright (c) 2024-2025 Eduard Ruzga and Desktop Commander Contributors\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "e77cff545e0506903bf6a4bf29169fa40911eb76d70d239267df10c5c59370dd",
                 "establishes": [
@@ -182306,9 +182359,9 @@
               {
                 "url": "https://api.github.com/repos/wonderwhy-er/DesktopCommanderMCP",
                 "shows": "Repository metadata: spdx_id MIT, not archived, not a fork, description \"This is MCP server for Claude that gives it terminal control, file system search and diff file editing capabilities\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "229564dc527ca105ea402c8c94fbcc0c090fd32d9a8966ee546819478e4579ad",
+                "content_sha256": "9af1c5da716741faa5200141bcd3b79a4b63091d8594ad1f9d59d1792a751259",
                 "establishes": [
                   "source",
                   "core-gated"
@@ -182409,7 +182462,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -211479,12 +211532,12 @@
             "components": "license:Apache-2.0(OSI);source:public;core-gated:ungated",
             "confidence": "high",
             "note": "Recorder, verifier, witness client and report server are all in the Apache-2.0 repository, and the project states that the record format is open and free to implement. The author plans to fund it with a hosted witness service, which is offered beside the code rather than carved out of it.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/bkuan001/halo-record/main/LICENSE",
                 "shows": "Apache License, Version 2.0, full text",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "764be65873212601b2d560e29156ed756985c17cf13e463b6f9f483e77c5ae24",
                 "establishes": [
@@ -211494,7 +211547,7 @@
               {
                 "url": "https://raw.githubusercontent.com/bkuan001/halo-record/main/NOTICE",
                 "shows": "\"halo-record Copyright 2026 Halo Record, Inc. and contributors Licensed under the Apache License, Version 2.0\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "99adb765142b7540d3b482d2fd5ad5cc0870d899575799c275fdea8245dec9fb",
                 "establishes": [
@@ -211504,7 +211557,7 @@
               {
                 "url": "https://ungh.cc/repos/bkuan001/halo-record/files/main",
                 "shows": "Full file listing of bkuan001/halo-record main, now 195 paths; still no ee/, enterprise/, commercial/ or proprietary/ directory.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "0a281027fafe5f71edf8e7ddae798c92cad629532eea7f0b5f4c0b5a434a2760",
                 "establishes": [
@@ -211515,7 +211568,7 @@
               {
                 "url": "https://raw.githubusercontent.com/bkuan001/halo-record/main/README.md",
                 "shows": "\"The record format is open and free to implement. This package is the reference implementation: recorder, verifier, witness client, and report server.\"; \"A hosted, recognized witness is how this project will sustain itself.\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "61805c0b4b2804df7714eb4a9a6afd78b13a09e2346fe0532717ed433c4fcc30",
                 "establishes": [
@@ -211607,7 +211660,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Tagged independently verifiable, with the limit its own documentation states: the chain alone cannot catch the party running the recorder unless a checkpoint was shared."
         },
@@ -211774,12 +211827,12 @@
             "components": "license:CC-BY-ND-4.0(the specification text: share it unmodified, with attribution; not on the software tier list)+Apache-2.0(the implementation and examples, OSI; the croissant-rdf subdirectory is MIT);source:public;core-gated:ungated",
             "confidence": "medium",
             "note": "The specification is published in full under CC BY-ND 4.0, so anyone may share it unmodified but nobody may distribute a changed version; MLCommons adds that it may be adapted for internal use and extended by reference. The mlcroissant library and the examples are Apache-2.0, and one contributed subdirectory is MIT. A format is the text that defines it, so the stricter license governs.",
-            "last_verified": "2026-12-30",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/mlcommons/croissant/HEAD/README.md",
                 "shows": "Licensing section: \"Croissant implementation and examples are licensed under Apache 2\", and the specification \"is licensed under CC BY-ND 4.0\". It adds that users \"are free to remix and adapt the Croissant specification for their internal use\" and may distribute additions if the specification \"is referenced through a link\" and \"itself isn't changed\".",
-                "accessed": "2026-12-30",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "932edb71fa76c3829868eff523ea651444159c6fe95c486c4931ed7d1db60e10",
                 "establishes": [
@@ -211791,7 +211844,7 @@
               {
                 "url": "https://cdn.jsdelivr.net/gh/mlcommons/croissant@main/LICENSE.md",
                 "shows": "Apache License, Version 2.0, full text",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
                 "establishes": [
@@ -211801,7 +211854,7 @@
               {
                 "url": "https://cdn.jsdelivr.net/gh/mlcommons/croissant@main/croissant-rdf/LICENSE",
                 "shows": "\"MIT License Copyright (c) 2024 David Steinberg\" for the croissant-rdf subdirectory",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "18f3e8d562ecd4a8fadccabf2895fe7eee2a5af43282fdc8038994c7cd234a5b",
                 "establishes": [
@@ -211811,7 +211864,7 @@
               {
                 "url": "https://ungh.cc/repos/mlcommons/croissant/files/main",
                 "shows": "Full file listing of mlcommons/croissant main, 782 paths; no ee/, enterprise/, commercial/ or proprietary/ directory",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "1c397c309828ce4d4cab9a4262d5449a5af2dd1d3f2ecc47a29c196d55c69764",
                 "establishes": [
@@ -211921,7 +211974,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-30"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Scored as the format and its reference library, not the hubs that serve it. Tagged self-attested: a validator checks the structure, not the truth of what it records."
         },
@@ -212505,12 +212558,12 @@
             "components": "license:MIT(OSI; the suite index and AudioSeal, Video Seal, Watermark Anything, DistSeal and WMAR code)+Apache-2.0(OSI; TextSeal)+CC-BY-NC-4.0(Stable Signature, radioactive-watermark and the COCO-trained Watermark Anything weights, non-commercial only);source:public",
             "confidence": "high",
             "note": "Most of the suite is MIT or Apache-2.0, but Stable Signature, the radioactive watermark and one set of Watermark Anything weights are released for non-commercial use only. Taken as one product, the suite is only as open as its most restrictive member, so it reads as source-available. CC-BY-NC-4.0 covers a part the product requires and does not permit commercial use, so the license tier is noncommercial.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/content-seal/main/LICENSE",
                 "shows": "MIT License, Copyright (c) Facebook, Inc. and its affiliates",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
                 "establishes": [
@@ -212520,7 +212573,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/audioseal/main/LICENSE",
                 "shows": "MIT License, Copyright (c) Meta Platforms, Inc. and affiliates",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
                 "establishes": [
@@ -212530,7 +212583,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/videoseal/main/LICENSE",
                 "shows": "MIT License, Copyright (c) Meta Platforms, Inc. and affiliates",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173",
                 "establishes": [
@@ -212540,7 +212593,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/watermark-anything/main/LICENSE",
                 "shows": "MIT License, Copyright (c) Facebook, Inc. and its affiliates",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
                 "establishes": [
@@ -212550,7 +212603,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/watermark-anything/main/README.md",
                 "shows": "The COCO-trained weights released for reproducibility: \"this model is under the CC-BY-NC License (LICENSE-COCO)\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "83956b2b71c89c07fdaa6ca43cdd92b65edd8a8437901cdc6647517c2cd4e677",
                 "establishes": [
@@ -212560,7 +212613,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/distseal/main/LICENSE",
                 "shows": "MIT License, Copyright (c) Meta Platforms, Inc. and affiliates",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173",
                 "establishes": [
@@ -212570,7 +212623,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/wmar/main/LICENSE",
                 "shows": "MIT License, Copyright (c) Facebook, Inc. and its affiliates",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
                 "establishes": [
@@ -212580,7 +212633,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/textseal/main/LICENSE",
                 "shows": "Apache License, Version 2.0, full text",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "ba98c8ddd697437378ff98e4533a904fe8ca6b74d02d188d77ae723e528af8ac",
                 "establishes": [
@@ -212590,7 +212643,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/stable_signature/main/LICENSE",
                 "shows": "\"Attribution-NonCommercial 4.0 International\" (CC BY-NC 4.0), full text",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "bc8f60ee50544b2dd70b4bc90e22de503aa23b317d284046a479811f2e06f396",
                 "establishes": [
@@ -212600,7 +212653,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/radioactive-watermark/main/LICENSE",
                 "shows": "\"Attribution-NonCommercial 4.0 International\" (CC BY-NC 4.0), full text",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "bc8f60ee50544b2dd70b4bc90e22de503aa23b317d284046a479811f2e06f396",
                 "establishes": [
@@ -212610,7 +212663,7 @@
               {
                 "url": "https://raw.githubusercontent.com/facebookresearch/content-seal/main/README.md",
                 "shows": "Suite index linking AudioSeal, Video Seal, Pixel Seal, Watermark Anything, Stable Signature, TextSeal, DistSeal, WMAR and radioactive watermarking; \"The code is licensed under an MIT license\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "9650830fce3ce3ccd7f76d56fce352bd8c8a1076cb6c514a00b7ab3a09630efd",
                 "establishes": [
@@ -212743,7 +212796,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Treated as one suite, so the most restrictive member license governs. Tagged self-attested: members ship open detectors, but a mark is a statistical signal, not a signed claim."
         },
@@ -212972,12 +213025,12 @@
             "components": "license:Apache-2.0(OSI);source:public;core-gated:ungated",
             "confidence": "high",
             "note": "The whole toolkit, test engine and plugins included, is Apache-2.0, and it is maintained by a foundation under Singapore's IMDA rather than a vendor with a paid tier.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/aiverify-foundation/aiverify/main/LICENSE",
                 "shows": "Apache License, Version 2.0, full text",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "63a6b58f3c9a72b8009e9ae74533c7aadca133f21a95d63aa014dae446bb9d2d",
                 "establishes": [
@@ -212987,7 +213040,7 @@
               {
                 "url": "https://raw.githubusercontent.com/aiverify-foundation/aiverify/main/aiverify-test-engine/LICENSE",
                 "shows": "Apache License, Version 2.0, full text, for the test engine",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "95234272430f006e2714b09f6719dfa823495e0e5c5178794526753db8af86b3",
                 "establishes": [
@@ -212997,7 +213050,7 @@
               {
                 "url": "https://ungh.cc/repos/aiverify-foundation/aiverify/files/main",
                 "shows": "Full file listing of aiverify-foundation/aiverify main, 2,348 paths; no ee/, enterprise/, commercial/ or proprietary/ directory",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "a608b2e372ab623d6ec027859e0d714bff710cda88db9fc87f415a207e686769",
                 "establishes": [
@@ -213008,7 +213061,7 @@
               {
                 "url": "https://raw.githubusercontent.com/aiverify-foundation/aiverify/main/README.md",
                 "shows": "\"the AI Verify Foundation, a subsidiary under the IMDA\"; \"AI Verify is an AI governance testing framework and software toolkit\"; \"a single integrated toolkit that operates within an enterprise environment\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "ea1fc32bf00ace98885f433646c074fbfe1df124ce86a656e8b158d64d380588",
                 "establishes": [
@@ -213107,7 +213160,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Tagged self-attested: the organization testing its own model produces the report."
         },
@@ -213124,12 +213177,12 @@
             "components": "license:Apache-2.0(OSI);source:public;core-gated:ungated",
             "confidence": "medium",
             "note": "The framework and benchmark suite are Apache-2.0 and maintained jointly by two research institutes and a company, with the whole suite in the public repository.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/compl-ai/compl-ai/main/LICENSE",
                 "shows": "Apache License, Version 2.0, full text",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "cc4d4de0920b0d3912203b5d9aa76728ac4a11087f55da9ea00576db7d1e34e2",
                 "establishes": [
@@ -213139,7 +213192,7 @@
               {
                 "url": "https://ungh.cc/repos/compl-ai/compl-ai/files/main",
                 "shows": "Full file listing of compl-ai/compl-ai main, 288 paths; no ee/, enterprise/, commercial/ or proprietary/ directory",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "30d06144376b1d0be66acb3053b82c1048d4880d5cedbfd681b5a76ce9369d63",
                 "establishes": [
@@ -213150,7 +213203,7 @@
               {
                 "url": "https://raw.githubusercontent.com/compl-ai/compl-ai/main/README.md",
                 "shows": "README: \"ComplAI is a compliance-centered evaluation framework for LLMs created and maintained by\" ETH Zurich, INSAIT and LatticeFlow AI (each a link: \"[ETH Zurich]\", \"[INSAIT]\", \"[LatticeFlow AI]\"), with the arXiv paper linked; it names no enterprise edition or paid tier.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "d35837f14508910277e84a9081ca2a0c8d6df45d8e585801df873f4d6566db06",
                 "establishes": [
@@ -213242,7 +213295,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Placed here rather than in evaluation code because its output is a report mapped to the EU AI Act. Tagged self-attested."
         },
@@ -213508,12 +213561,12 @@
             "components": "license:MIT(OSI);source:public(Python package, web frontend and backend);core-gated:ungated",
             "confidence": "medium",
             "note": "Package, frontend and backend are all in the MIT-licensed repository, and nothing in its tree sits under other terms.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://cdn.jsdelivr.net/gh/mlte-team/mlte@master/LICENSE",
                 "shows": "\"MIT License Copyright (c) 2022 Kyle Dotterrer\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "9e9e5ba1454198c314c76a6c0682471a8fa5dd40cca7bdf0cb250ebf892ceff4",
                 "establishes": [
@@ -213523,7 +213576,7 @@
               {
                 "url": "https://ungh.cc/repos/mlte-team/mlte/files/master",
                 "shows": "Full file listing of mlte-team/mlte master, 764 paths; no ee/, enterprise/, commercial/ or proprietary/ directory",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "c59034ad15a8817cfdc5862b29482a94119fb0497590176fe9b6fbae4ffcbb65",
                 "establishes": [
@@ -213534,7 +213587,7 @@
               {
                 "url": "https://cdn.jsdelivr.net/gh/mlte-team/mlte@master/README.md",
                 "shows": "\"MLTE (pronounced \\\"melt\\\") is a framework and infrastructure for evaluating machine learning models and systems\"; frontend and backend install as optional dependencies",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "ab1c2309d90d7f4ec4ea6ae9c521c54fd23dc4625af9d3c0309c5c7c3e349a40",
                 "establishes": [
@@ -213627,7 +213680,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           },
           "version_note": "Tagged self-attested: its reports are generated by the team being evaluated."
         },
@@ -222113,12 +222166,12 @@
             "components": "license:Apache-2.0(OSI; the documentation is CC BY-NC-ND and the corpora carry their own terms);source:public(github.com/nltk/nltk);core-gated:ungated(community-driven; nothing sold)",
             "confidence": "high",
             "note": "The code is Apache-2.0 and builds whole from the public repository, which has no enterprise, commercial or pro directory. Its documentation is under a non-commercial Creative Commons license and each corpus carries its own terms, but those cover the manuals and the data, not the library.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://cdn.jsdelivr.net/gh/nltk/nltk@develop/LICENSE.txt",
                 "shows": "LICENSE.txt is the Apache License, Version 2.0 text with the unfilled appendix template.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
                 "establishes": [
@@ -222128,7 +222181,7 @@
               {
                 "url": "https://cdn.jsdelivr.net/gh/nltk/nltk@develop/README.md",
                 "shows": "README: \"NLTK source code is distributed under the Apache 2.0 License.\" / \"NLTK documentation is distributed under the Creative Commons Attribution-Noncommercial-No Derivative Works 3.0 United States license.\" / \"Copyright (C) 2001-2026 NLTK Project\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "9dc947adb012ce2431f225334d21515705bdb06cf97b6249646bde6403347981",
                 "establishes": [
@@ -222139,7 +222192,7 @@
               {
                 "url": "https://www.nltk.org/",
                 "shows": "Homepage: \"Best of all, NLTK is a free, open source, community-driven project.\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "cf6307682d4245f7ee96dcd07b0649fdb0932b6a8d87afdbc9761652a5c3dd90",
                 "establishes": [
@@ -222149,7 +222202,7 @@
               {
                 "url": "https://data.jsdelivr.com/v1/packages/gh/nltk/nltk@develop?structure=flat",
                 "shows": "Flat file listing of develop, 498 paths, with no ee, enterprise, commercial or pro directory.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "fd531d2aee047a791dd6d49d7ee912abb649824378fa54a9134ee01efb0bba14",
                 "establishes": [
@@ -222248,7 +222301,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -240635,12 +240688,12 @@
             "components": "license:Proprietary;service:proprietary(AWS managed service);source:closed(no implementation is published; the SageMaker Python SDK is a client)",
             "confidence": "high",
             "note": "Amazon SageMaker Pipelines is a managed AWS service with no published implementation. AWS provides a Python SDK to author and submit pipelines, but the orchestration service that runs them is unpublished and provisions its own compute rather than being self-hostable.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html",
                 "shows": "AWS's own documentation: 'Amazon SageMaker Pipelines is a purpose-built workflow orchestration service to automate machine learning development', with 'auto-scaling serverless infrastructure - you don't need to manage the underlying orchestration infrastructure to run Pipelines, which allows you to focus on core ML tasks. SageMaker AI automatically provisions, scales, and shuts down the pipeline orchestration compute resources.' Establishes a managed service with no published implementation.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "385eb4356db8e3c6b0ee7b0cfda8a21437e71984019f796231dc868f6178f7ee",
                 "establishes": [
@@ -240726,7 +240779,7 @@
           "freshness": {
             "date": "2026-09-15",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -253154,12 +253207,12 @@
             "components": "license:Apache-2.0(OSI);source:public;core-gated:ungated",
             "confidence": "high",
             "note": "Apache-2.0 license body confirmed. The repository is public and unarchived and builds the CLI, the Rust core and the Oxen Server, and the README describes no paid tier, enterprise edition or license-gated build beside it - Oxen Hub is a separately sold hosted service rather than a piece withheld from the published code.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://github.com/Oxen-AI/Oxen/blob/main/LICENSE",
                 "shows": "LICENSE file is the verbatim Apache-2.0 text.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "117fd1fb0a70a3dce4ea53a15eefbd7510e7f71276c9d014d7b0cd398d0ad9e9",
                 "establishes": [
@@ -253169,9 +253222,9 @@
               {
                 "url": "https://api.github.com/repos/Oxen-AI/Oxen",
                 "shows": "Repo metadata - license spdx_id Apache-2.0, private false, archived false, default branch main - for Oxen-AI/Oxen.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "302f3232eb3566bb0a9afdbdc589081574f788fba61930a90d82d77c9dd36af4",
+                "content_sha256": "8bedd4f8ec664bc5c03ad4cd661b4062e257cd91947e607f865f6ae6ecdd823f",
                 "establishes": [
                   "license",
                   "source"
@@ -253180,7 +253233,7 @@
               {
                 "url": "https://github.com/Oxen-AI/Oxen/blob/main/README.md",
                 "shows": "README describes a git-like data version control system with a self-hostable Oxen Server, with no paid tier, enterprise edition or license-key-gated build beside the Apache-2.0 code, only the separately sold Oxen Hub.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "4fbd3981d0bfecde1902d67c4721e57b191d3123d070b8cfa5a4ea5f47c345f4",
                 "establishes": [
@@ -253291,7 +253344,7 @@
           "freshness": {
             "date": "2026-09-24",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
@@ -254085,12 +254138,12 @@
             "components": "license:proprietary(SaaS, API-first);source:closed(search engine core);oss:client/UI-libraries-only(InstantSearch);managed:Algolia-Cloud",
             "confidence": "high",
             "note": "Algolia's search engine runs only as a hosted service under a subscription agreement, and its source is neither published nor offered for self-hosting. The code Algolia does publish as open source is client-side, such as the MIT-licensed InstantSearch UI library, and contains no search engine.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://www.algolia.com/products/ai-search/",
                 "shows": "The AI Search page presents a hosted API: \"Algolia AI Search is an API-first solution that combines keyword and semantic techniques to deliver fast, relevant results\". Searched the body for self-host, on-prem, source-available and license: none; its open-source mentions are a navigation link and a contact entry for Algolia's open-source program.",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
                 "content_sha256": "417615d587b7078835b3112b13a54adabbd86359b90fa2e7c772d98655a2aacd",
                 "establishes": [
@@ -254102,9 +254155,9 @@
               {
                 "url": "https://www.algolia.com/policies/terms/",
                 "shows": "Algolia's terms of service are a subscription to a hosted service: the agreement is \"made for the purpose of granting Subscriber a limited subscription to use Algolia\" hosted search, the subscriber \"shall not reverse engineer, decompile, translate, disassemble or otherwise attempt to extract any or all of the source code of the Services\", and the open source Algolia offers is described as \"certain language specific codes that enable easy communication with Algolia Software\".",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "2d38f5492a84aa1a7962c2a02c629e3f01fa8fc594b9f46143436cca2af052a4",
+                "content_sha256": "7fac166b6bf4197724716cb9769df2b202b76de44adc88d6eeb287bb2dc2e78c",
                 "establishes": [
                   "license",
                   "source"
@@ -254216,7 +254269,7 @@
           "freshness": {
             "date": "2026-09-17",
             "basis": "partial",
-            "latest_axis_confirmation": "2026-12-29",
+            "latest_axis_confirmation": "2027-01-01",
             "unconfirmed_axes": [
               "adoption"
             ],
@@ -262166,12 +262219,12 @@
             "components": "form_factor:chipset(accelerator sold as a PCIe card and in eight-card servers; scored as the silicon);datasheets:public(RNGD datasheet, the published specification page and the ISCA 2024 architecture paper);retail:open_market(NXT RNGD servers orderable from FuriosaAI; single cards through its access program)",
             "confidence": "high",
             "note": "FuriosaAI publishes a datasheet, a full specification page and a peer-reviewed paper on the chip's architecture, and takes orders for its eight-card servers directly. The chip's design files are not published.",
-            "last_verified": "2026-12-29",
+            "last_verified": "2027-01-01",
             "sources": [
               {
                 "url": "https://cdn.prod.website-files.com/69289524195a1f9e06ade49b/6979171827e7b80294ca6913_4b1b72a5b8212206153cb0e1a2ea346b_fai-datasheetRNGD-19-v1.1-A4-CMYK.pdf",
                 "shows": "RNGD datasheet: \"180 W TDP\", \"48 GB HBM3 Capacity\", \"256 MB On-chip SRAM\", \"512 TFLOPS (FP8)\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "establishes": [
                   "datasheets",
                   "form_factor"
@@ -262182,7 +262235,7 @@
               {
                 "url": "https://furiosa.ai/download/FuriosaAI-tensor-contraction-processor-isca24",
                 "shows": "ISCA 2024 paper \"TCP: A Tensor Contraction Processor for AI Workloads\", FuriosaAI",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "establishes": [
                   "datasheets"
                 ],
@@ -262192,7 +262245,7 @@
               {
                 "url": "https://cdn.prod.website-files.com/69289524195a1f9e06ade49b/6a20c7b1786d953b2ababff5_DatasheetsRNGD-Server-ENG-210x297mm-master-20260603-02.pdf",
                 "shows": "NXT RNGD Server datasheet: \"Available to order today.\"",
-                "accessed": "2026-12-29",
+                "accessed": "2027-01-01",
                 "establishes": [
                   "retail"
                 ],
@@ -262279,7 +262332,7 @@
           "freshness": {
             "date": "2026-09-26",
             "basis": "verified",
-            "latest_axis_confirmation": "2026-12-29"
+            "latest_axis_confirmation": "2027-01-01"
           }
         },
         {
