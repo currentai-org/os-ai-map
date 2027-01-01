@@ -82239,18 +82239,26 @@
             ]
           },
           "adoption": {
-            "level": 3,
-            "reach": "10K-100K",
+            "level": 4,
+            "reach": "100K-1M",
             "signal_type": "usage_volume",
             "confidence": "high",
-            "note": "Adoption is measured by Hugging Face downloads summed across the two declared datasets, allenai/reward-bench and allenai/reward-bench-2. RewardBench is a widely used reward-model leaderboard, but this reading tracks the measured download count rather than that reputation.",
-            "last_verified": "2026-12-06",
+            "note": "Adoption is measured by Hugging Face downloads summed across RewardBench and RewardBench 2. The original set draws about three quarters of them. The separate results sets and the PyPI evaluation tool are not counted.",
+            "banded_quantity": "221,973 Hugging Face downloads in a 30-day reading on 2027-01-01, summed over the two declared datasets",
             "sources": [
               {
-                "url": "https://huggingface.co/datasets/allenai/reward-bench",
-                "shows": "10K-100K downloads in the last 30 days, from the map's weekly Hugging Face count, summed across 2 Hugging Face listings",
-                "accessed": "2026-12-06",
-                "measured": true
+                "url": "https://huggingface.co/api/datasets/allenai/reward-bench?expand[]=downloads",
+                "shows": "allenai/reward-bench: downloads 170793, the trailing 30 days as read on 2027-01-01.",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "cdc47dfe864be59c5ca7618c393f8f2c2f72df4f87c34b70fdc2bdee61baab9e"
+              },
+              {
+                "url": "https://huggingface.co/api/datasets/allenai/reward-bench-2?expand[]=downloads",
+                "shows": "allenai/reward-bench-2: downloads 51180, the trailing 30 days as read on 2027-01-01.",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "69195ab74caa63110063f695c4785b155f7de60886cae6f92024bd95b58ad3d3"
               },
               {
                 "url": "https://huggingface.co/api/datasets/allenai/reward-bench",
@@ -82285,15 +82293,25 @@
               }
             ]
           },
-          "overall_score": 3.0,
+          "overall_score": 4.0,
           "overall_basis": "adoption_only",
-          "tier": null,
-          "maturity": 3.0,
+          "tier": "strong",
+          "maturity": 4.0,
           "mature": false,
           "freshness": {
             "date": "2026-10-07",
-            "basis": "verified",
-            "latest_axis_confirmation": "2027-01-01"
+            "basis": "partial",
+            "latest_axis_confirmation": "2027-01-01",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-31",
+                "reason": "Raised on 2026-12-31 from a hand-read count of Hugging Face downloads of the two declared datasets, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
           "version_note": "One product covering RewardBench and RewardBench 2; the repo README fronts both with datasets, results and leaderboard links. PyPI rewardbench's home_page points at a 404 path, so no pypi artifact is declared."
         },
@@ -87101,25 +87119,33 @@
             ]
           },
           "adoption": {
-            "level": 2,
-            "reach": "10K-100K",
+            "level": 3,
+            "reach": "100K-1M",
             "signal_type": "usage_volume",
             "confidence": "high",
-            "note": "Chandra's adoption is read from PyPI downloads of chandra-ocr over the trailing month, the only usage signal recorded for the package.",
-            "last_verified": "2026-12-14",
+            "note": "Adoption counts Hugging Face downloads of the Chandra weights, nearly all of them the second version. The chandra-ocr package on PyPI loads the same weights and draws about a fiftieth as many downloads, so most people run the model without it. Use through the hosted API is not counted.",
+            "banded_quantity": "757,046 Hugging Face downloads in a 30-day reading on 2027-01-01, summed over the two declared models",
             "sources": [
               {
-                "url": "https://pypi.org/project/chandra-ocr/",
-                "shows": "16,606 downloads in the last 30 days, from the map's weekly PyPI count",
-                "accessed": "2026-12-14",
-                "measured": true
+                "url": "https://huggingface.co/api/models/datalab-to/chandra-ocr-2?expand[]=downloads",
+                "shows": "datalab-to/chandra-ocr-2: downloads 755797, the trailing 30 days as read on 2027-01-01.",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "f800b0e52413544c729a132a078e3842bb9e29be013e5b669e9b3826fe4ca44e"
               },
               {
-                "url": "https://pypistats.org/api/packages/chandra-ocr/recent",
-                "shows": "pypistats for chandra-ocr: last_month 15,411 downloads, last_week 2,914.",
-                "accessed": "2026-12-18",
+                "url": "https://huggingface.co/api/models/datalab-to/chandra?expand[]=downloads",
+                "shows": "datalab-to/chandra: downloads 1249, the trailing 30 days as read on 2027-01-01.",
+                "accessed": "2027-01-01",
                 "http_status": 200,
-                "content_sha256": "dc9afc97fc94f73e607cd33b33ebc25e958447ce1a7ad395357f09dca55505c4"
+                "content_sha256": "80f2d69f4e1637a8878af1fe67e621eceec364cead4a38776510f556ac7aa364"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/datalab-to/chandra/master/README.md",
+                "shows": "The README says chandra_vllm pulls \"the `datalab-to/chandra-ocr-2` weights\", that \"The `hf` method downloads the same weights\", and links the weights on Hugging Face.",
+                "accessed": "2026-12-31",
+                "http_status": 200,
+                "content_sha256": "61d6f273712afd8a9f04bd707fd2151656fcb7236adb4c8d217fae995388025a"
               }
             ]
           },
@@ -87161,15 +87187,25 @@
               }
             ]
           },
-          "overall_score": 2.8,
+          "overall_score": 3.4,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 2.8,
+          "maturity": 3.4,
           "mature": false,
           "freshness": {
             "date": "2026-12-13",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-12-18"
+            "basis": "partial",
+            "latest_axis_confirmation": "2026-12-18",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-31",
+                "reason": "Set on 2026-12-31 from a hand-read sum of Hugging Face downloads across the newly declared repositories, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
           "version_note": "The code and the weights carry different licenses; see the openness note."
         },
@@ -181382,18 +181418,19 @@
             ]
           },
           "adoption": {
-            "level": 3,
-            "reach": "100K-1M",
+            "level": 4,
+            "reach": "1M-10M",
             "signal_type": "usage_volume",
             "confidence": "medium",
-            "note": "Adoption is measured as npm downloads of `@anthropic-ai/mcpb`. The package is mid-rename from `@anthropic-ai/dxt`, so installs may still be split across the two names and this count reflects only the new one.",
-            "last_verified": "2026-11-07",
+            "note": "Adoption is measured as npm downloads of `@anthropic-ai/mcpb`, the command-line tool that builds and checks bundles. The package was renamed from `@anthropic-ai/dxt`, whose remaining installs are not added.",
+            "banded_quantity": "1,333,420 npm downloads of @anthropic-ai/mcpb from 2026-12-01 to 2026-12-30",
             "sources": [
               {
-                "url": "https://www.npmjs.com/package/@anthropic-ai/mcpb",
-                "shows": "100K-1M downloads in the last 30 days, from the map's weekly npm count",
-                "accessed": "2026-11-07",
-                "measured": true
+                "url": "https://api.npmjs.org/downloads/point/2026-12-01:2026-12-30/@anthropic-ai/mcpb",
+                "shows": "npm downloads point API: 1333420 downloads for `@anthropic-ai/mcpb` from 2026-12-01 to 2026-12-30.",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "c88be0bf6444605e26f264e3930c390054ca90cd6b6fc0fe4ba1e1b2f3562999"
               },
               {
                 "url": "https://api.npmjs.org/downloads/point/last-month/@anthropic-ai/mcpb",
@@ -181421,15 +181458,25 @@
               }
             ]
           },
-          "overall_score": 3.0,
+          "overall_score": 4.0,
           "overall_basis": "adoption_only",
-          "tier": null,
-          "maturity": 3.0,
+          "tier": "strong",
+          "maturity": 4.0,
           "mature": false,
           "freshness": {
             "date": "2026-09-17",
-            "basis": "verified",
-            "latest_axis_confirmation": "2027-01-01"
+            "basis": "partial",
+            "latest_axis_confirmation": "2027-01-01",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-31",
+                "reason": "Raised on 2026-12-31 from a hand-read count of npm downloads, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           },
           "version_note": "Two things a reader will otherwise trip over. The project is mid-rename from DXT (Desktop Extensions) to MCPB (MCP Bundles) - the CLI and the npm package both moved, and the GitHub description still says Desktop Extensions - and its README still points at the old `anthropics/mcpb` URLs rather than the `modelcontextprotocol` org it now lives in. It is also the least recently pushed record in this category, at 2026-05-26."
         },
@@ -238959,18 +239006,19 @@
             ]
           },
           "adoption": {
-            "level": 1,
-            "reach": "<10K",
+            "level": 2,
+            "reach": "10K-100K",
             "signal_type": "usage_volume",
             "confidence": "high",
-            "note": "PyPI downloads of `flash-qla` are the adoption signal here; its README documents `pip install flash-qla` as the install path, and the package description links back to the QwenLM/FlashQLA repository.",
-            "last_verified": "2026-11-06",
+            "note": "Adoption is measured by PyPI downloads of `flash-qla`, which the README installs. Weekly downloads grew about eightfold from September to late December.",
+            "banded_quantity": "26,329 PyPI downloads of flash-qla, mirrors included, from 2026-12-01 to 2026-12-30",
             "sources": [
               {
-                "url": "https://pypi.org/project/flash-qla/",
-                "shows": "<10K downloads in the last 30 days, from the map's weekly PyPI count",
-                "accessed": "2026-11-06",
-                "measured": true
+                "url": "https://pypistats.org/api/packages/flash-qla/overall?mirrors=true",
+                "shows": "pypistats daily downloads of flash-qla with mirrors: the 30 days from 2026-12-01 to 2026-12-30 add up to 26329.",
+                "accessed": "2027-01-01",
+                "http_status": 200,
+                "content_sha256": "5da064c7255e03c6847381a1e36dc77291102ea3f179770455ef163cc884ae80"
               },
               {
                 "url": "https://pypistats.org/api/packages/flash-qla/recent",
@@ -239020,15 +239068,24 @@
               ]
             }
           },
-          "overall_score": 1.5,
+          "overall_score": 2.0,
           "overall_basis": "adoption_and_capability",
           "tier": null,
-          "maturity": 1.5,
+          "maturity": 2.0,
           "mature": false,
           "freshness": {
             "date": "2026-10-07",
-            "basis": "verified",
-            "latest_axis_confirmation": "2026-11-06"
+            "basis": "partial",
+            "unconfirmed_axes": [
+              "adoption"
+            ],
+            "verification_holds": [
+              {
+                "axis": "adoption",
+                "since": "2026-12-31",
+                "reason": "Raised on 2026-12-31 from a hand-read count of PyPI downloads, which sets a level but earns no date. The axis waits for the first scheduled reconciliation that measures the same level. That run's re-dating PR dates the axis and releases this hold."
+              }
+            ]
           }
         },
         {
