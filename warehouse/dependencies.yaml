@@ -437,7 +437,7 @@ dependencies:
 - table: currentai.signal_packages.downloads
   purpose: package_adoption_signal
   expected_grain: one row per (product_slug, artifact_kind, package) over a 30-day window
-  freshness_requirement: <= 8 days (weekly platform refresh)
+  freshness_requirement: <= 2 days (daily platform refresh)
   required_by:
   - build/check_artifacts.py
   - build/check_channel_authority.py
@@ -453,13 +453,13 @@ dependencies:
     local_sha256: 44db3f7e001d285aa3638235fff2fdbda5d73bd22ebbac191ef2ed480ee8a85f
     synced_at: '2026-10-27'
   platform_schedule:
-    cron: 0 1 * * 0
+    cron: 0 7 * * *
     timezone: UTC
     last_observed_trigger: SCHEDULED
 - table: currentai.signal_packages.downloads_pypi
   purpose: package_adoption_signal
   expected_grain: one row per (artifact_kind, package), PyPI only, over the declared packages
-  freshness_requirement: <= 8 days (weekly platform refresh)
+  freshness_requirement: <= 2 days (daily platform refresh)
   required_by:
   - warehouse/models/signal_packages/downloads.sql
   verified_revision: 2
@@ -473,13 +473,13 @@ dependencies:
     local_sha256: af564439b27ef9936e5e54a3828ea95d2c337fd5494662994a541157ca8701ae
     synced_at: '2026-10-27'
   platform_schedule:
-    cron: 0 1 * * 0
+    cron: 0 7 * * *
     timezone: UTC
     last_observed_trigger: MANUAL
 - table: currentai.signal_packages.downloads_registry
   purpose: package_adoption_signal
   expected_grain: one row per (artifact_kind, package), npm and crates
-  freshness_requirement: <= 8 days (weekly platform refresh)
+  freshness_requirement: <= 2 days (daily platform refresh)
   required_by:
   - warehouse/models/signal_packages/downloads.sql
   verified_revision: 2
@@ -493,13 +493,13 @@ dependencies:
     local_sha256: 9371224688151f0a2bc203957ed0282c1965c86850ed60a3632054e3ed074bfe
     synced_at: '2026-10-27'
   platform_schedule:
-    cron: 0 1 * * 0
+    cron: 0 7 * * *
     timezone: UTC
     last_observed_trigger: MANUAL
 - table: currentai.signal_packages.package_metadata
   purpose: package_release_metadata
   expected_grain: one row per (product_slug, artifact_kind, package)
-  freshness_requirement: <= 8 days (weekly platform refresh)
+  freshness_requirement: <= 2 days (daily platform refresh)
   required_by:
   - build/check_history_capture.py
   - build/snapshot_counters.py
@@ -517,28 +517,28 @@ dependencies:
     local_sha256: ec280a373c90ccc6860d2ebfd3046dac2574999ded072bff8db4bc03f4a8b63d
     synced_at: '2026-09-28'
   platform_schedule:
-    cron: 0 1 * * 0
+    cron: 0 7 * * *
     timezone: UTC
     last_observed_trigger: MANUAL
 - table: currentai.signal_packages.downloads_daily
   purpose: package_download_history
   expected_grain: one row per (product_slug, artifact_kind, package, day)
-  freshness_requirement: <= 8 days (weekly platform refresh)
+  freshness_requirement: <= 2 days (daily platform refresh)
   required_by:
   - warehouse/models/signal_packages/downloads.sql
   - warehouse/models/signal_packages/downloads_registry.sql
-  verified_revision: 3
+  verified_revision: 9
   owner: oso
   files:
     model: warehouse/models/signal_packages/downloads_daily.py
   mirror:
     model_id: ef473295-4c8d-4523-aea6-a992b035c77c
-    revision: 3
-    hash: 96541b1c15045c2cd50dcb96a1a734917cea6a8541fcb4d9aba00219a5003b11
-    local_sha256: 07652abbff06663d60bbcde7ef02f596f9df74e22702a9a412575e8960d1fad2
-    synced_at: '2026-09-20'
+    revision: 9
+    hash: 5deb6db863b2c137826007053b1e35cd7e820c213d72ab0298b0968bb4bdbe77
+    local_sha256: b0163e904847f94021d4f06dcf2207b9458297b591d6ab0db3a3a1c403138c91
+    synced_at: '2026-12-31'
   platform_schedule:
-    cron: 0 1 * * 0
+    cron: 0 7 * * *
     timezone: UTC
     last_observed_trigger: SCHEDULED
 - table: currentai.language_representation.classification
@@ -903,7 +903,7 @@ dependencies:
 - table: currentai.osaimap_history.github_artifact_state
   purpose: osaimap_history_github_artifact_state
   expected_grain: one row per (product_slug, repo, observed_date)
-  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  freshness_requirement: each upstream sweep (platform dataset cron daily 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
   required_by:
   - build/check_history_capture.py
   verified_revision: 3
@@ -917,13 +917,13 @@ dependencies:
     local_sha256: a9329c960ab42c5a994306d741d405528e6c05240a307aa2db90ed8d38031b72
     synced_at: '2026-12-12'
   platform_schedule:
-    cron: 0 8 * * 0
+    cron: 0 8 * * *
     timezone: UTC
     last_observed_trigger: null
 - table: currentai.osaimap_history.packages_package_metadata
   purpose: osaimap_history_package_metadata
   expected_grain: one row per (product_slug, artifact_kind, package, observed_date)
-  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  freshness_requirement: each upstream sweep (platform dataset cron daily 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
   required_by:
   - build/check_history_capture.py
   verified_revision: 3
@@ -937,13 +937,13 @@ dependencies:
     local_sha256: f422f895aa81cbc4a5007f792639e8729913ad2a923e201596f6af803dc1cc67
     synced_at: '2026-12-12'
   platform_schedule:
-    cron: 0 8 * * 0
+    cron: 0 8 * * *
     timezone: UTC
     last_observed_trigger: null
 - table: currentai.osaimap_history.huggingface_artifact_state
   purpose: osaimap_history_huggingface_artifact_state
   expected_grain: one row per (product_slug, artifact_kind, artifact_id, observed_date)
-  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  freshness_requirement: each upstream sweep (platform dataset cron daily 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
   required_by:
   - build/check_history_capture.py
   verified_revision: 3
@@ -957,13 +957,13 @@ dependencies:
     local_sha256: 23c039ef6bef8c2703417e0134b8ff80e88b8d5ab048fb07a0906a8bcd184ddc
     synced_at: '2026-12-12'
   platform_schedule:
-    cron: 0 8 * * 0
+    cron: 0 8 * * *
     timezone: UTC
     last_observed_trigger: null
 - table: currentai.osaimap_history.goodailist_repo_catalog
   purpose: osaimap_history_goodailist_catalog
   expected_grain: one row per (repo, observed_date)
-  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  freshness_requirement: each upstream sweep (platform dataset cron daily 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
   required_by:
   - build/check_history_capture.py
   verified_revision: 3
@@ -977,13 +977,13 @@ dependencies:
     local_sha256: b0c3f3bd2dcc647d9f3412eae4311ebf706ed786e65e8bb59f1a0b4a849de920
     synced_at: '2026-12-12'
   platform_schedule:
-    cron: 0 8 * * 0
+    cron: 0 8 * * *
     timezone: UTC
     last_observed_trigger: null
 - table: currentai.osaimap_history.openrouter_models
   purpose: osaimap_history_openrouter_models
   expected_grain: one row per (model_id, observed_date)
-  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  freshness_requirement: each upstream sweep (platform dataset cron daily 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
   required_by:
   - build/check_history_capture.py
   verified_revision: 3
@@ -997,13 +997,13 @@ dependencies:
     local_sha256: 5200b21abb01cef6255a6b587e495ee2c49f92525f864b3735f7b5a4eddb03be
     synced_at: '2026-12-12'
   platform_schedule:
-    cron: 0 8 * * 0
+    cron: 0 8 * * *
     timezone: UTC
     last_observed_trigger: null
 - table: currentai.osaimap_history.hfhub_model_universe
   purpose: osaimap_history_hfhub_model_universe
   expected_grain: one row per (hf_id, observed_date)
-  freshness_requirement: weekly (platform dataset cron Sunday 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
+  freshness_requirement: each upstream sweep (platform dataset cron daily 08:00 UTC, after the upstream's sweep; build.check_history_capture checks Sunday and Wednesday)
   required_by:
   - build/check_history_capture.py
   verified_revision: 3
@@ -1017,6 +1017,6 @@ dependencies:
     local_sha256: bf6601d5dad24b0781e20ee3b2f199326334e2aa6729c8ef8596fbd7cfcf68d0
     synced_at: '2026-12-12'
   platform_schedule:
-    cron: 0 8 * * 0
+    cron: 0 8 * * *
     timezone: UTC
     last_observed_trigger: null

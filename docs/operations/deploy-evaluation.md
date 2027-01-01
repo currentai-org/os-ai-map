@@ -189,7 +189,7 @@ queue (below). It opens one PR per run when a date moved or the persistent queue
 list every match the run did not date with its reason, such as a hold, a stored date newer than
 the observation, or a route that does not sum every download channel the record sums.
 
-It runs behind the observations it reads. `observations` sweeps Sunday 03:30 UTC, so the Monday
+It runs behind the observations it reads. `observations` runs daily at 08:00 UTC, so the Monday
 slot reads a table the chain recomputed the day before.
 
 **Only a live, bound read can date anything.** The job passes `--live`, and the read is bracketed

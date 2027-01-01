@@ -1179,7 +1179,7 @@ and contracts for the models, and owns the rules below and the tools that enforc
 
 **What a history model is.** Each upstream feed is full-refresh and keeps only its latest sweep. A
 history model is incremental by unique key: it selects that sweep and adds `observed_date`, the
-date of the upstream's own sweep time, never the job's clock (R-2026-11-28-c). Its unique key is
+date of the upstream's own sweep time, never the job's clock (R-2026-12-31-a). Its unique key is
 the upstream's natural key plus `observed_date`, so a run after a new sweep adds one row per key
 for the new date, a second run over the same sweep adds nothing, and earlier dates are never
 touched.
@@ -1191,8 +1191,9 @@ it, `osaimap_history.product_adoption` (11.1a rule 4). The list of models, with 
 sweep column, is `HISTORY_MODELS` in `build/check_history_capture.py`; a model in trial joins it, with its
 dependency contract, when its production table is created.
 
-**Schedule.** Every history model runs weekly, Sunday 08:00 UTC, after the last upstream sweep
-(R-2026-11-28-c). A failed run can be repeated at any time before the upstream's next sweep.
+**Schedule.** Every history model runs daily at 08:00 UTC, after the last upstream sweep
+(R-2026-12-31-a). `signal_packages` sweeps daily and the other upstreams weekly, so on most days only
+the package history gains a date. A failed run can be repeated at any time before the upstream's next sweep.
 
 **A missed week.** It cannot be recovered once the upstream sweeps again, and the platform sends no
 notice. `.github/workflows/history-capture.yml` runs `build.check_history_capture` Sunday and

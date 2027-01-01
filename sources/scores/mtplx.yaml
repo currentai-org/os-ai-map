@@ -1,0 +1,172 @@
+product: mtplx
+openness:
+  score: 5
+  class: open_source
+  components:
+    license:
+    - name: Apache-2.0
+      detail: OSI; stock LICENSE text, and a NOTICE file whose in-product attribution demand the license itself treats as
+        informational
+    source:
+      value: public
+      detail: the C++ and Metal engine under native/, the Python package and server, and the Swift Mac app under apps/MTPLXApp
+        all build from the published repository; vendored kernels keep their own Apache-2.0 or MIT terms
+    core-gated:
+      value: ungated
+      detail: an individual's project with no paid tier, hosted edition or license key; the README calls it free and open
+        source, and the tree has no enterprise path
+  confidence: medium
+  note: MTPLX's native Metal engine, its Python server and the Swift source of its Mac app are all in the public Apache-2.0
+    repository, and its author sells nothing beside them. The NOTICE file asks anything built on MTPLX to show "Powered by
+    MTPLX" inside the product, but the license says a NOTICE file is informational and does not change its terms, so the
+    grant stays the standard Apache one.
+  raw: license:Apache-2.0(OSI; stock LICENSE text, and a NOTICE file whose in-product attribution demand the license itself
+    treats as informational);source:public(the C++ and Metal engine under native/, the Python package and server, and the
+    Swift Mac app under apps/MTPLXApp all build from the published repository; vendored kernels keep their own Apache-2.0
+    or MIT terms);core-gated:ungated(an individual's project with no paid tier, hosted edition or license key; the README
+    calls it free and open source, and the tree has no enterprise path)
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/youssofal/MTPLX/main/LICENSE
+    shows: 'LICENSE body, read in full: the standard "Apache License" text headed "Version 2.0, January 2004", running through
+      "END OF TERMS AND CONDITIONS" and the unfilled appendix boilerplate; section 4(d) reads "The contents of the NOTICE
+      file are for informational purposes only and do not modify the License."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/youssofal/MTPLX/main/NOTICE
+    shows: '"Copyright 2026 Youssof Altoukhi"; "This NOTICE file is part of the Apache License 2.0 terms for MTPLX"; anything
+      built on MTPLX "must display the following attribution within the product itself": "Powered by MTPLX"; vendored kernels
+      from vllm-metal, dflash-mlx and oMLX are listed under "the Apache License 2.0" and Layr Labs code under "MIT-licensed".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 1e8b891c7b3f82e7ac6ebae3dbb1bb67bfa2558ea37b4812e2dc151bb8df8d20
+    establishes:
+    - license
+  - url: https://api.github.com/repos/youssofal/MTPLX
+    shows: 'Repo record for youssofal/MTPLX: "fork": false, "archived": false, "language": "Python", "spdx_id": "Apache-2.0",
+      "created_at": "2026-05-02T00:59:09Z", "pushed_at": "2026-12-29T19:17:23Z", owner type "User".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 5a20fcdf4a5de1be2226fa8cab1ebf672ae479d05f501311f7e73c95e2657e47
+    establishes:
+    - license
+    - source
+  - url: https://api.github.com/repos/youssofal/MTPLX/git/trees/HEAD?recursive=1
+    shows: 'Recursive tree of HEAD, "truncated": false, 3,400 entries: native/ with CMakeLists.txt and the engine sources
+      (native/engine/executor.mm, batch_mtp.h, expert_stream.mm), native_extensions/, the mtplx/ Python package with mtplx/batching/
+      and Metal kernels, and apps/MTPLXApp with Package.swift and its Swift Sources; one root LICENSE and NOTICE, and no ee/,
+      enterprise/, commercial/ or proprietary/ path.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 421dd682445f29b863a1a8a7920e825ff50f1066d311a81e6193b82f1195b95f
+    establishes:
+    - source
+    - core-gated
+  - url: https://raw.githubusercontent.com/youssofal/MTPLX/main/README.md
+    shows: '"It is a free, open-source Mac app and command-line tool for Apple Silicon, M1 to M5."; "It runs on an engine
+      of its own, written in C++ and Metal."; "Built by [Youssof Altoukhi](https://github.com/youssofal)."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: e42844394a6cb7599273e9c34fbec332090be8dd932e9a34fbdc736c539b8fc3
+    establishes:
+    - source
+    - core-gated
+adoption:
+  level: 1
+  reach: <10K
+  signal_type: usage_volume
+  confidence: low
+  banded_quantity: 8,502 PyPI downloads of mtplx in the trailing 30 days, read 2026-12-31
+  note: PyPI downloads of the mtplx package, which links back to this repository, are the measured signal. The Mac app carries
+    its own copy of the engine and downloads from GitHub releases, as the Homebrew tap's wheels do, and those counters
+    are lifetime totals that the app's updater also re-downloads, so they are not summed and the figure is a floor.
+  sources:
+  - url: https://pypistats.org/api/packages/mtplx/recent
+    shows: last_month 8,502 downloads for mtplx (last_week 2,515, last_day 114).
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: c309ecafb1a926ed3f02c8cb28cf581e9159bb85e372263cdc38ee3ccd21eeac
+  - url: https://pypi.org/pypi/mtplx/json
+    shows: 'PyPI record for mtplx 3.2.1, "MTPLX V3: native Metal inference engine for Apple Silicon", Repository https://github.com/youssofal/MTPLX,
+      author Youssof Altoukhi, license Apache-2.0; eight macOS arm64 wheels for Python 3.11 to 3.14 and a source tarball.'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: f9ac028785b97e973bb847fcd4fb06ab39731fcdd2f6af5a11c8f7928e960249
+  - url: https://mtplx.com/download
+    shows: The download page links the app as "https://github.com/youssofal/MTPLX/releases/download/v3.2.1/MTPLX-3.2.1.dmg".
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 1bb49f5afb48bb791126497dac9f4b4733731a3c7839c768fc4280d31e957f75
+  - url: https://raw.githubusercontent.com/youssofal/homebrew-mtplx/HEAD/Formula/mtplx.rb
+    shows: 'Homebrew tap file: desc "Native Metal inference engine for local language models on Apple Silicon", installing the
+      prebuilt wheel from "https://github.com/youssofal/MTPLX/releases/download/v3.2.1/mtplx-3.2.1-cp313-cp313-macosx_15_0_arm64.whl".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 291ebf67f22549ed126de494edbbd52011bfe7685c200c98ea139666eb5958ef
+  - url: https://api.github.com/repos/youssofal/MTPLX/releases
+    shows: Thirty releases from v2.6.0 to v3.2.1; each from v3.0.0 attaches an MTPLX-<version>.dmg, macOS arm64 wheels and
+      a source tarball as release assets, with lifetime download counts only.
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 77455422b4fd2e0ed8e907b00a1b433500671920a53fafd6534521260873f837
+capability:
+  score: 4
+  basis: feature_matrix
+  basis_detail: 'serving reach on the engine reading: overlapping Qwen 4 requests share decode rounds through its V3 scheduler
+    and Inkling 2 Mini streams advance together in one engine call per round; a paged KV cache, a warm-prefix session bank
+    in RAM that lets requests sharing a prompt restore it, and an SSD session tier; experts of a model larger than memory
+    read from the SSD; Apple silicon only, one machine, no multi-node serving, which keeps it one below vllm'
+  value: 'Local engine for Apple silicon in C++, Metal and MLX, with exact speculative decoding from a model''s own MTP head
+    or block drafting; Qwen 4, Qwen 3.x, Mistral 5 Nano, Inkling 2 Mini, Gemma 4, Ternary Bonsai 2, MiMo and an autoregressive-only
+    route for Laguna; batching depends on the model: overlapping Qwen 4 text requests share decode rounds, Inkling 2 Mini
+    runs many streams per engine round, Mistral 5 Nano chats take turns; paged KV cache, a warm-prefix session bank and an
+    SSD session cache that survives restarts; mixture-of-experts packs larger than memory read idle experts from the SSD,
+    one chat at a time; OpenAI- and Anthropic-compatible server with embeddings and reranking; Mac app and CLI.'
+  relative_to: vllm
+  relation: one_below
+  confidence: medium
+  note: MTPLX serves several coding agents at once on one Mac, sharing decode rounds between requests for Qwen 4 and Inkling
+    2 Mini, keeps conversations in a paged cache with saved prefixes in memory and on the SSD, and runs mixture-of-experts
+    models larger than memory by reading idle experts from the SSD. It runs on Apple silicon only, batches only some of its
+    models, and has no serving across machines, so it sits a step below vLLM.
+  comparison:
+    last_attested: '2026-12-31'
+    sources:
+    - url: https://raw.githubusercontent.com/vllm-project/vllm/main/README.md
+      shows: 'README: "Continuous batching of incoming requests, chunked prefill, prefix caching", "Tensor, pipeline, data,
+        expert, and context parallelism for distributed inference" and "Disaggregated prefill, decode, and encode".'
+      accessed: '2026-12-31'
+      http_status: 200
+      content_sha256: ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e
+  last_verified: '2026-12-31'
+  sources:
+  - url: https://raw.githubusercontent.com/youssofal/MTPLX/main/docs/concurrency.md
+    shows: '"Qwen4 can batch compatible requests automatically and Inkling 2 Mini can share rounds across streams. Mistral
+      5 Nano chats write in turns"; "When compatible text requests overlap, the V3 scheduler can share decode work using the
+      model''s own MTP head."; the single-request path runs with "paged KV cache, custom kernels, compiled verify bank".'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: 3a45a1bc0e8df07d81383e0c6100b52347b7135dac09572a0d6e41a1a88e2d94
+  - url: https://raw.githubusercontent.com/youssofal/MTPLX/main/docs/concurrency/inkling2-streams.md
+    shows: '"It is on by default: there is no flag to set."; "The hub advances all of them with one call to the engine";
+      "Sub-agents that share a long system prompt read it once."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: ff01fd17d2077e4d3a70706f8fb6c25be6ec98a824ff265e595f234dac9bdf22
+  - url: https://raw.githubusercontent.com/youssofal/MTPLX/main/docs/server.md
+    shows: '"Every conversation''s KV state is kept warm in RAM after a turn"; "Committed sessions are also written to `~/.mtplx/session-bank/` (or `--ssd-session-cache-dir`)
+      so they restore after a restart."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: e87d2fff5231e73bdabf872929fca11be64e255e78215b3440410c5d262fcf11
+  - url: https://raw.githubusercontent.com/youssofal/MTPLX/main/README.md
+    shows: '"A Mac that cannot hold the whole model keeps the experts in use in memory and reads the others from the SSD when
+      they are needed."; "a warm-prefix session bank keeps multi-turn chats fast, and a default-on SSD session cache restores
+      sessions near-instantly across restarts"; "Not a CUDA project. MTPLX is Apple Silicon first, built in custom C++, Metal
+      and MLX."'
+    accessed: '2026-12-31'
+    http_status: 200
+    content_sha256: e42844394a6cb7599273e9c34fbec332090be8dd932e9a34fbdc736c539b8fc3

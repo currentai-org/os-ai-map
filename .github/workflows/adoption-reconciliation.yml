@@ -23,9 +23,9 @@
 # record sums, which is undercoverage rather than agreement (R-2026-10-16-a; ezkl and
 # supermemory were dated that way in #1217).
 #
-# Weekly, on the cadence the signal tables run on: the collectors recompute Sunday 01:00-03:00 UTC
-# and the `observations` dataset sweeps Sunday 03:30, so this slot reads a table the chain has
-# already rebuilt.
+# Weekly, after the signal tables it reads: most collectors recompute Sunday 01:00-03:00 UTC,
+# `signal_packages` daily at 07:00 and the `observations` dataset daily at 08:00, so this slot reads
+# a table that Sunday's run has already rebuilt.
 #
 # The cron below is NOT what makes the date weekly, and nothing here should be read as claiming
 # that it is. A configured cron is a line of YAML; what a date actually rests on is the trigger of

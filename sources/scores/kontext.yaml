@@ -24,7 +24,7 @@ openness:
   note: The Kontext daemon that evaluates policy and records decisions is MIT-licensed and runs on the user's machine,
     but on its own it only observes. Blocking an action needs the managed daemon, which enrolls with a token from
     Kontext's hosted workspace and fetches its policies there, and that workspace is free only up to a monthly allowance.
-  last_verified: '2026-11-20'
+  last_verified: '2027-01-01'
   raw: license:MIT(daemon, hooks, CLI and local Guard runtime)+MIT(bundled step-safety model, copyright Microsoft
     Corporation);source:public;core-gated:gated(the local-only kontext guard path runs hooks in observe mode, and
     Cedar enforcement comes only through the managed daemon, which enrolls with an install token from the hosted
@@ -34,14 +34,14 @@ openness:
   sources:
   - url: https://raw.githubusercontent.com/kontext-security/kontext/main/LICENSE
     shows: The root LICENSE is the MIT License, "Copyright (c) 2026 Kontext contributors".
-    accessed: '2026-11-20'
+    accessed: '2027-01-01'
     http_status: 200
     content_sha256: 1415acd8fb5c20809374300f43c603c03fd04630f1cf68f15fef78c19f95123f
     establishes:
     - license
   - url: https://raw.githubusercontent.com/kontext-security/kontext/main/internal/guard/stepsafety/model/LICENSE
     shows: The bundled step-safety model directory carries an MIT License, "Copyright (c) Microsoft Corporation".
-    accessed: '2026-11-20'
+    accessed: '2027-01-01'
     http_status: 200
     content_sha256: 646f8936b8ddcd14e13e578ff6857e368780b0d1a4f6066bee89211923a373e2
     establishes:
@@ -50,7 +50,7 @@ openness:
     shows: The Guard page says "kontext guard ... is the standalone, local-only path" with no login, and that the
       managed daemon "uses its install token to fetch managed configuration"; its public/private boundary puts the
       daemon and Cedar policy in the public CLI.
-    accessed: '2026-11-20'
+    accessed: '2027-01-01'
     http_status: 200
     content_sha256: 1e691f62fc17fc9e7f9d32dc8e005534225b450a0cdbe2875a12fba29f4ef3d8
     establishes:
@@ -59,7 +59,7 @@ openness:
   - url: https://raw.githubusercontent.com/kontext-security/kontext/main/internal/guard/cli/cli.go
     shows: The standalone Guard command prints "Local hooks run in observe mode. Cedar enforcement is provided by
       the managed daemon configured through kontext setup or MDM."
-    accessed: '2026-11-20'
+    accessed: '2027-01-01'
     http_status: 200
     content_sha256: f4b965b686104bde360e48aeef45263fe523f68d27074bdf22129f5ca1a74808
     establishes:
@@ -67,17 +67,17 @@ openness:
   - url: https://docs.kontext.security/guides/how-decisions-work.md
     shows: The docs say "The workspace sends policy to the endpoint and receives records afterward", and that the
       endpoint keeps the last policy it received while offline.
-    accessed: '2026-11-20'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: c2f5ed2402ab1d4787dfa1de5a4a0ed743e14ebc35f783cee0dd0b79a682fdaf
+    content_sha256: cf82f7e3a1916f7cec51cc21bd49ebbc185d676e7134bec3acc3ba5898330a99
     establishes:
     - core-gated
   - url: https://kontext.security
-    shows: The site's pricing lists Free at $0 with 5,000 transactions a month, Team at $500 a month with 100,000
-      transactions, and custom Enterprise pricing.
-    accessed: '2026-11-20'
+    shows: 'Kontext homepage pricing: "Free: $0; 5,000 transactions a month. Team: $500/month; 100,000 transactions,
+      then $1 per 1,000." and "Enterprise pricing is custom."'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 4ef093e439267b81ac21429ee848f323628b8e428e43a120a055a4d4355bf842
+    content_sha256: 6885f250db8f9184e262328005c94c57d0b8087ca8f090f1079d5e904694c015
     establishes:
     - core-gated
 adoption:
