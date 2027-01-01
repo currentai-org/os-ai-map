@@ -74,6 +74,7 @@ both read as authoritative. This applies within a file as much as across them.
 | [`reference/data-format.md`](reference/data-format.md) | The files under `data/` where products, organizations and categories are edited, and the copies generated from them |
 | [`reference/openness.md`](reference/openness.md) | The openness ladders, license tiers, and classes |
 | [`reference/adoption.md`](reference/adoption.md) | The adoption bands and instruments |
+| [`reference/adoption-counting.md`](reference/adoption-counting.md) | Rules for what counts toward adoption: packages, model and dataset families, stars, close calls |
 | [`reference/capability.md`](reference/capability.md) | The capability axis and the peer-comparison instrument |
 | [`reference/evidence-and-freshness.md`](reference/evidence-and-freshness.md) | What `last_verified` means, how an axis earns it, the gates |
 | [`reference/where-scores-live.md`](reference/where-scores-live.md) | Which axis is in the repo, which is in the warehouse, and which tables only look like scores |
