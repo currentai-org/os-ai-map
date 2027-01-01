@@ -33,6 +33,8 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- NCHLT named-entity corpora moves from 1 to 2 on adoption, now that its six single-language datasets count too
+  ([#PRNUM](https://github.com/currentai-org/os-ai-map/pull/PRNUM)).
 - Seven adoption scores now count downloads they had left out. Llama and SmolTalk move from 3 to 4 and AIFS from
   1 to 2 with their other models or datasets, and LlamaFirewall from 2 to 1 with its own package instead of stars.
   PyRIT, WhyLabs and Terminal-Bench keep their level. With SmolTalk at 4, Training & synthetic datasets moves from
