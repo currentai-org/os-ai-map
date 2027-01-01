@@ -4164,3 +4164,24 @@ resolutions:
   note: 'Proposed for media_generation. A desktop video editor that its own built-in AI chat or any MCP client drives, and that
     "never generates video" (README), so it does not meet media_generation''s test. It raises the question #1326 left
     open for bndrwe/bob: whether agent-operated content tools belong on the map. A person decides.'
+- artifact:
+    kind: huggingface_model
+    id: Kreflux-AI/Kreflux-Reward-27B
+  verdict: unresolved
+  decided_in: '#1453'
+  decided_on: '2027-01-01'
+  note: 'Proposed for finetuned_chat. A scalar reward model (sequence classification, one label) that scores answers
+    for reranking and RLHF/DPO and generates no tokens (model card), not a chat or reasoning assistant. The card pairs
+    it with Kreflux-AI/Kreflux-Reward-9B as one family, so any row is kreflux-reward. No category holds reward models;
+    a person decides.'
+- artifact:
+    kind: huggingface_model
+    id: ZefanCai/LastKV-Qwen4-Preview
+  verdict: excluded_boundary
+  relation: product_equivalence
+  boundary: adapters-and-derivative-checkpoints
+  decided_in: '#1453'
+  decided_on: '2027-01-01'
+  note: 'Proposed for multimodal_models. A KV-cache retrofit of Qwen/Qwen4-35B-A3B (base_model finetune) with trained
+    adapters, served through the LastKV library''s vLLM overlay (model card). A modification of another vendor''s
+    model, as #1357 ruled for latentport/LPTune-Qwen4-35b-Efficient; the MIT library is a separate candidate.'
