@@ -680,11 +680,15 @@ def test_load_inputs_reads_the_declaration_off_the_registry():
     assert inputs.declared_artifacts["cua-driver"] == {"github", "pypi"}
     # minicpm-ocr: its companion Jev scores OCR output, other publishers' included, and does no OCR.
     assert inputs.non_primary_artifacts["minicpm-ocr"] == {("huggingface_model", "openbmb/MiniCPM-OCR-Jev")}
+    # chandra: its PyPI package loads the Hugging Face weights it declares, the same shape as qwen-asr's.
+    assert inputs.non_primary_artifacts["chandra"] == {("pypi", "chandra-ocr")}
+    assert inputs.declared_artifacts["chandra"] == {"github", "huggingface_model"}
     # Nothing else declares one, so nothing else can have moved.
     assert set(inputs.non_primary_artifacts) == {
         "hexabot", "yomo", "afrobench", "qdrant", "milvus", "langtrace", "carla", *speech_packages,
         "zkml", *vision_packages, *traction_repos, *rulings_r, "pi-coding-agent", "kimi-code-cli", "skyrl", "muse-glimmer",
         "muse-spark", "tinfoil", "areal", "openmausbot", "cua-driver", "minicpm-ocr",
+            "chandra",
     }
 
 
