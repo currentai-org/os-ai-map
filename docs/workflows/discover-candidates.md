@@ -93,7 +93,7 @@ the row behind fails `validate` as a duplicate.
 Load every category through `build.taxonomy.category_statuses(taxonomy)`, published and
 preliminary alike. Then load the existing corpus:
 
-- **current slugs** — the filename stems of `sources/products/*.yaml`;
+- **current slugs** — the filename stems of `data/products/*/*.yaml`;
 - **retired slugs** — the `aliases:` list on each of those records. There is no
   `sources/slug_aliases.yaml`; the single alias mapping was deleted in #157 because two
   renames of the same retired slug silently kept whichever came last. Aliases now live on
@@ -117,7 +117,7 @@ candidate — see the emit contract below.
 
 1. Against current product slugs.
 2. Against the retired slugs derived in step 1 — the union of every `aliases:` entry across
-   `sources/products/*.yaml`. A retired slug means the thing was deliberately consolidated or
+   `data/products/*/*.yaml`. A retired slug means the thing was deliberately consolidated or
    dropped, and re-adding it re-opens a settled decision. `amazon-nova-pro` is the shape to
    watch for: a SKU that was folded into `amazon-nova` and reads like a new product.
 3. Against the existing registry rows loaded in step 1 — every `slug` and every declared

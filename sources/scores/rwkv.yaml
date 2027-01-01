@@ -89,21 +89,15 @@ openness:
     http_status: 200
     content_sha256: b33e848f11d7f1200cc14504abd995bbcc229075967b8278eb917b412c26a2d3
 adoption:
-  level: 1
+  level: 2
+  reach: 10K-100K
   signal_type: usage_volume
   confidence: medium
-  note: Adoption is measured as Hugging Face downloads summed across the two repositories RWKV declares,
-    rather than GitHub stars, which had overstated the family's reach. Counting every repository under the
-    BlinkDL and RWKV organizations would read higher, but only the artifacts a product declares count toward
-    it.
-  reach: <10K
-  last_verified: '2026-11-29'
-  derived_from:
-    observation_snapshot_id: 687cb55b77eb1173227e85915586b2d8c4f141940eac6e6cea320b16c49fba41
-    source_run_id: 95aee76b-bbcb-4ff0-bba7-24d149237a55
-    route_id: huggingface_model.downloads_30d
-    measured_level: 1
-    measurement_as_of: '2026-11-29'
+  note: Adoption counts Hugging Face downloads of the RWKV-7 generation, most of them from the repository that holds
+    the G1 models. The older RWKV-4, 5 and 6 repositories are left out. Counting them too would put the family near
+    the next level, so this reading is on the low side.
+  banded_quantity: 54,484 Hugging Face downloads in the 30 days to 2026-12-27, summed over the declared models that draw
+    at least 1,900
   sources:
   - url: https://huggingface.co/api/models/BlinkDL/rwkv-7-world
     shows: 4,395 downloads in the trailing 30 days for BlinkDL/rwkv-7-world
