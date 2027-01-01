@@ -36,7 +36,7 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 ### Changed
 
 - NCHLT named-entity corpora moves from 1 to 2 on adoption, now that its six single-language datasets count too
-  ([#PRNUM](https://github.com/currentai-org/os-ai-map/pull/PRNUM)).
+  ([#1463](https://github.com/currentai-org/os-ai-map/pull/1463)).
 - Four products move up on adoption after a fresh count: MCP Bundles and RewardBench from 3 to 4, Chandra from 2 to 3,
   and FlashQLA from 1 to 2. Chandra now counts downloads of its model weights instead of its PyPI package
   ([#1448](https://github.com/currentai-org/os-ai-map/pull/1448)).
