@@ -2,57 +2,92 @@ product: minicpm-o
 openness:
   score: 3
   class: open_weights
-  governing_release: minicpm-o-4.5
+  governing_release: minicpm-o-5.5
   components:
     weights:
       value: open
-      detail: safetensors and the speech decoder on the Hub, ungated
+      detail: MiniCPM-o 5.5 safetensors and its speech decoder on the Hub, ungated
     data:
-      value: described
-      detail: the 4.5 card mentions curated post-training data and professional voice-actor recordings; none is
-        published for 4.5
+      value: closed
+      detail: the 5.5 card says only that the model learned from multimodal training data; no dataset is
+        named or published
     code:
       value: partial
-      detail: the shared finetune/ scripts name MiniCPM-o 2.6; 4.5 is fine-tuned through LLaMA-Factory and SWIFT
-        guides
+      detail: inference and serving code for 5.5; fine-tuning goes through LLaMA-Factory and SWIFT guides,
+        none of which names 5.5
     license:
     - name: Apache-2.0
-      detail: OSI; every MiniCPM-o checkpoint
+      detail: OSI; MiniCPM-o 5.5 weights and code, as for MiniCPM-o 4.5 and 2.6
+    context:
+      superseded-release:
+        value: MiniCPM-o 4.5
+        detail: 2026-02, still published under Apache-2.0, as is MiniCPM-o 2.6 (2025-01); superseded by
+          5.5 and not scored
   confidence: high
-  note: MiniCPM-o 4.5 is Apache 2.0 and ships its speech decoder with the weights. OpenBMB describes its post-training
-    data and voice recordings but publishes neither, and offers fine-tuning guides rather than its own training
-    recipe.
-  raw: weights:open(safetensors and the speech decoder on the Hub, ungated);data:described(the 4.5 card mentions
-    curated post-training data and professional voice-actor recordings; none is published for 4.5);code:partial(the
-    shared finetune/ scripts name MiniCPM-o 2.6; 4.5 is fine-tuned through LLaMA-Factory and SWIFT guides);license:Apache-2.0(OSI;
-    every MiniCPM-o checkpoint)
-  last_verified: '2026-09-27'
+  note: MiniCPM-o 5.5, the current release, is Apache 2.0 and ships its speech decoder with the weights.
+    OpenBMB does not name or release the training data for 5.5, and publishes inference and serving code
+    for it but no training recipe.
+  raw: weights:open(MiniCPM-o 5.5 safetensors and its speech decoder on the Hub, ungated);data:closed(the
+    5.5 card says only that the model learned from multimodal training data; no dataset is named or published);code:partial(inference
+    and serving code for 5.5; fine-tuning goes through LLaMA-Factory and SWIFT guides, none of which names
+    5.5);license:Apache-2.0(OSI; MiniCPM-o 5.5 weights and code, as for MiniCPM-o 4.5 and 2.6);superseded-release:MiniCPM-o
+    4.5(2026-02, still published under Apache-2.0, as is MiniCPM-o 2.6 (2025-01); superseded by 5.5 and
+    not scored)
+  last_verified: '2027-01-01'
   sources:
-  - url: https://huggingface.co/api/models/openbmb/MiniCPM-o-4_5?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings&expand[]=private&expand[]=disabled
-    shows: 'Hub metadata for MiniCPM-o-4_5: gated false, four safetensors shards plus a token2wav speech decoder,
-      card license apache-2.0'
-    accessed: '2026-12-12'
+  - url: https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5?expand[]=downloads&expand[]=cardData&expand[]=gated&expand[]=createdAt&expand[]=lastModified&expand[]=siblings&expand[]=private&expand[]=disabled
+    shows: 'Hub record for openbmb/MiniCPM-o-5_5: "gated":false, "private":false, "disabled":false, cardData
+      "license":"apache-2.0"; weights in "model-00001-of-00016.safetensors" to "model-00016-of-00016.safetensors",
+      with the speech decoder under "assets/token2wav_causal_vocoder/flow.pt"'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: f6d3747a4560ca74d67a264d753c31daf26a0ec6ed529c50cabe60835d693726
+    content_sha256: 26ac181163a1176fc0d305cd9106c5ef302507ea44800be787a5bd14106612e6
     establishes:
     - weights
     - license
-  - url: https://huggingface.co/openbmb/MiniCPM-o-4_5/raw/main/README.md
-    shows: '"Built on carefully designed post-training data and professional voice-actor recordings"; "We support
-      fine-tuning with LLaMA-Factory, SWIFT"; "The MiniCPM-o/V model weights and code are open-sourced under the
-      Apache-2.0 license"'
-    accessed: '2026-09-27'
+  - url: https://huggingface.co/openbmb/MiniCPM-o-5_5/raw/main/README.md
+    shows: 'Card: "The MiniCPM-o 5.5 model weights and code are released under the" "Apache License 2.0";
+      "MiniCPM-o 5.5 generates responses from patterns learned in multimodal training data"; "ready-to-run
+      inference across" vLLM, SGLang-Omni and llama.cpp-omni'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 4afc013f5f1e4471bdbee28515eb5be802ea2c80c8d89d4107c4d4aec439577a
+    content_sha256: 92acb82825e68134492fc4c907e65bb5d74fcef8fb17852879d89e0b3f1a713a
     establishes:
     - data
     - code
     - license
-  - url: https://huggingface.co/api/models?author=openbmb&search=MiniCPM-o&limit=100
-    shows: Every MiniCPM-o checkpoint tagged license:apache-2.0
-    accessed: '2026-09-27'
+  - url: https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/docs/minicpm_o5dot5_en.md
+    shows: 'MiniCPM-o 5.5 developer guide: "Code and model weights are released under the" "Apache-2.0 License";
+      its quick start covers "Inference with Transformers" and "Inference with high-performance serving
+      engines"'
+    accessed: '2027-01-01'
     http_status: 200
-    content_sha256: 46d212672fac7260c0a5f483ea692148ad675cac8f08958b13a5c5beaa2432fb
+    content_sha256: 2a10e0e9427b82a9a2a29a398f6c62609ba687b86a09a01d5e9d5ba699baa3ed
+    establishes:
+    - code
+    - license
+  - url: https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/docs/deployment_en.md
+    shows: 'Deployment and training guide: "We support fine-tuning with LLaMA-Factory, SWIFT"; its guide
+      table has columns for "MiniCPM-V 4.7" and "Previous MiniCPM-V/o Models" and does not name MiniCPM-o
+      5.5'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 41912d599a6ac31a0954c1fd1d7ca56f0fc1f85b6273ba628c2aba29f4c469d1
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/LICENSE
+    shows: LICENSE is the Apache License, "Version 2.0, January 2004"
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 186c8635e1f88660ec113f4935867a612e35b3124aca5c712d97e2e33d7eb677
+    establishes:
+    - license
+  - url: https://huggingface.co/api/models?author=openbmb&search=MiniCPM-o&limit=100
+    shows: 'Hub search: "openbmb/MiniCPM-o-5_5", "openbmb/MiniCPM-o-5_5-gguf", "openbmb/MiniCPM-o-4_5" and
+      "openbmb/MiniCPM-o-2_6" each tagged "license:apache-2.0"'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: 0339c5880a5ff67f673a38d8a2583031135cccb38566494df90d7ac06dbd1366
     establishes:
     - license
 adoption:
