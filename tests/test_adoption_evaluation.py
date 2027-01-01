@@ -197,7 +197,11 @@ BASELINE_SNAPSHOT_ID = "9bd4d93a6fc67a2b9d89d91adeb4bb3f4fd9b612cc26e6647c67210c
 # Moved 2026-12-31 again when five dataset families did the same: compar-ia-datasets, dolci, dolma-3,
 # nemotron-cc and the-stack-v2. The row sets were diffed: 329 rows on both sides, and only those five changed,
 # from a level to an abstention, for the same reason.
-MEASUREMENTS_DIGEST = "783c62dabd94e0f9312b1fe7762779fbf1bb4643023581a3ad5a6b46b40ac376"
+# Moved 2026-12-31, 329 -> 327, when the third re-check test's corrections landed. The row sets were dumped
+# against main and diffed: llamafirewall and pyrit lose their star rows, because each now declares its own PyPI
+# package and the frozen snapshot has no PyPI observation for it, and llama and smoltalk go from a level to an
+# abstention, because the snapshot observed only some of the checkpoints or datasets they now declare.
+MEASUREMENTS_DIGEST = "504422c3fadb06022684886f7767648136669e350689b37848cb067c4a9488a2"
 # Moved 2026-09-01 by the areal and xtuner relabels (#435): a recorded instrument change
 # is a declaration change, which is one of the four things this digest tracks. Both
 # levels stay where they were.
@@ -230,7 +234,8 @@ MEASUREMENTS_DIGEST = "783c62dabd94e0f9312b1fe7762779fbf1bb4643023581a3ad5a6b46b
 # Moved 2026-10-27, 339 -> 338, when syfthub's declaration left OpenMined/syft-hub-sdk (same place).
 # Moved 2026-12-30, 338 -> 337, by the alpacaeval declaration (same place).
 # Moved 2026-12-30, 337 -> 329, by the eight package declarations (same place).
-MEASUREMENT_COUNT = 329
+# Moved 2026-12-31, 329 -> 327, by two package declarations (same place).
+MEASUREMENT_COUNT = 327
 ROUTING_POLICY_VERSION = "2"
 
 
@@ -841,11 +846,12 @@ def test_the_baseline_abstains_only_on_partial_coverage(measurement_rows):
     # olmoe-instruct, pythia, qwen3guard and rwkv since 2026-12-31 the same way: each declares its other
     # first-party checkpoints (R-2026-10-17-b), which the snapshot never observed. compar-ia-datasets, dolci,
     # dolma-3, nemotron-cc and the-stack-v2 since 2026-12-31 the same way, with their other first-party datasets.
+    # llama and smoltalk since 2026-12-31 the same way, with their other first-party checkpoints and datasets.
     assert abstained == {
         "alia-40b", "compar-ia-datasets", "composable-kernel", "deepseek-instruct", "dolci", "dolma-3", "falcon",
-        "glm", "granite-guardian", "hermes", "inkling", "librechat", "llama-guard", "luciole", "maple-ai", "mimo-pro", "minimax",
-        "nemotron-cc", "olmo-instruct", "olmoe-instruct", "pythia", "qwen", "qwen-coder", "qwen-instruct",
-        "qwen3guard", "rwkv", "the-stack-v2", "zephyr",
+        "glm", "granite-guardian", "hermes", "inkling", "librechat", "llama", "llama-guard", "luciole", "maple-ai", "mimo-pro",
+        "minimax", "nemotron-cc", "olmo-instruct", "olmoe-instruct", "pythia", "qwen", "qwen-coder", "qwen-instruct",
+        "qwen3guard", "rwkv", "smoltalk", "the-stack-v2", "zephyr",
     }
     for row in measurement_rows:
         if row["measured_level"] is None:

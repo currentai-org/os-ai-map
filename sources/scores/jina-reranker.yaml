@@ -117,27 +117,32 @@ adoption:
 capability:
   score: 4
   basis: benchmark
-  basis_detail: BEIR nDCG@10, with MIRACL, MKQA and CoIR alongside it
+  basis_detail: BEIR nDCG@10 on Jina's unified top-100 reranking protocol (jina-embeddings-v5-text-small
+    first stage), with MIRACL, RTEB and Struct-IR alongside it
   relative_to: qwen3-reranker
   relation: at
-  value: 61.94 BEIR nDCG@10 at 0.6B, plus 66.83 MIRACL, 67.92 MKQA and 70.64 CoIR; listwise over up to
-    64 documents in a 131K-token window.
+  value: 'jina-reranker-v3.5 at 0.6B on Jina''s unified top-100 protocol: 63.20 BEIR nDCG@10, 74.11 MIRACL
+    and 70.95 RTEB, plus 48.3 on Struct-IR''s controlled pool, against 62.28, 76.56, 77.68 and 55.6 for
+    Qwen3-Reranker-4B on the same table; listwise within a 131K-token context.'
   confidence: high
-  note: Jina Reranker v3 scores 61.94 BEIR nDCG@10, level with Qwen3-Reranker-4B's 61.16 on the same table
-    despite using a sixth of the parameters, and both are multilingual with a long context. The comparison
-    comes from Jina's own published table, the only one that reports both models together.
+  note: Jina Reranker v3.5 scores slightly higher than Qwen3-Reranker-4B on BEIR in Jina's own comparison
+    table, with about a seventh of the parameters, but trails it on the table's multilingual, RTEB and structured-data
+    columns. Only Jina's own tables report the two models together, and on this one neither leads across
+    the board.
   last_verified: '2026-11-16'
   sources:
-  - url: https://huggingface.co/jinaai/jina-reranker-v3/raw/main/README.md
-    shows: Card reports jina-reranker-v3 at 61.94 BEIR, 66.83 MIRACL, 67.92 MKQA and 70.64 CoIR at 0.6B
-      in a table that also lists Qwen3-Reranker-4B at 61.16 BEIR; it describes "up to 64 documents simultaneously
-      within 131K token context".
-    accessed: '2026-11-16'
-    http_status: 200
-    content_sha256: d1ab4558cb180b462140d38eb67305aa86f868d30fa094f7744147a11bb4809e
   - url: https://huggingface.co/jinaai/jina-reranker-v3.5/raw/main/README.md
-    shows: The v3.5 card lists jina-reranker-v3.5 at 63.20 BEIR against 62.28 for Qwen3-Reranker-4B, though
-      Qwen3-Reranker-4B leads on MIRACL (76.56 vs 74.11) and RTEB.
-    accessed: '2026-11-16'
+    shows: Compared "under a unified top-100 protocol", the table lists "| **jina-reranker-v3.5** | 0.6B
+      | **63.20** | <u>74.11</u> | <u>70.95</u> | <u>48.3</u> |" against "| Qwen3-Reranker-4B | 4.0B | 62.28
+      | **76.56** | **77.68** | **55.6** |" (BEIR, MIRACL, RTEB, Struct-IR); the model "supports up to 131K
+      tokens of context".
+    accessed: '2027-01-01'
     http_status: 200
     content_sha256: da4fd1e360aef1139a5e0dc12cee19093e1fb7958a46682df062430a2a990ffc
+  - url: https://huggingface.co/jinaai/jina-reranker-v3/raw/main/README.md
+    shows: 'The v3 card links "Successor: v3.5" and asks users to prefer jina-reranker-v3.5 "for new projects
+      — it is a drop-in upgrade with stronger domain / multilingual / structured rankings and faster listwise
+      inference".'
+    accessed: '2027-01-01'
+    http_status: 200
+    content_sha256: d1ab4558cb180b462140d38eb67305aa86f868d30fa094f7744147a11bb4809e
