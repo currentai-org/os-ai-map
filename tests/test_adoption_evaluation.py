@@ -683,14 +683,12 @@ def test_load_inputs_reads_the_declaration_off_the_registry():
     # chandra: its PyPI package loads the Hugging Face weights it declares, the same shape as qwen-asr's.
     assert inputs.non_primary_artifacts["chandra"] == {("pypi", "chandra-ocr")}
     assert inputs.declared_artifacts["chandra"] == {"github", "huggingface_model"}
-    # mmaudio: the Hub reports zero for its .pth-only repository, which measures the file format, not use.
-    assert inputs.non_primary_artifacts["mmaudio"] == {("huggingface_model", "hkchengrex/MMAudio")}
     # Nothing else declares one, so nothing else can have moved.
     assert set(inputs.non_primary_artifacts) == {
         "hexabot", "yomo", "afrobench", "qdrant", "milvus", "langtrace", "carla", *speech_packages,
         "zkml", *vision_packages, *traction_repos, *rulings_r, "pi-coding-agent", "kimi-code-cli", "skyrl", "muse-glimmer",
         "muse-spark", "tinfoil", "areal", "openmausbot", "cua-driver", "minicpm-ocr",
-            "chandra", "mmaudio",
+            "chandra",
     }
 
 

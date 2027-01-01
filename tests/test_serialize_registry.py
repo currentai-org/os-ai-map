@@ -482,9 +482,6 @@ def test_the_declared_non_primary_artifacts_are_the_ones_that_were_ruled_on():
         ("openmausbot", "npm", "openmausbot"),
         # chandra's inference package loads the Hub weights it declares, the speech models' decision.
         ("chandra", "pypi", "chandra-ocr"),
-        # mmaudio's Hub repository holds only .pth files, so the Hub reports zero and measures the
-        # file format. It bands on GitHub release downloads of a file every install fetches.
-        ("mmaudio", "huggingface_model", "hkchengrex/MMAudio"),
     } | {("afrobench", "huggingface_dataset", repo) for repo in AFROBENCH_MEMBERS} | {
         (slug, "pypi", package) for slug, package in SPEECH_MODEL_PACKAGES.items()
     } | {(slug, "pypi", package) for slug, package in VISION_MODEL_PACKAGES.items()} | {
