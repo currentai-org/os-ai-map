@@ -16,22 +16,22 @@ openness:
     - name: Apache-2.0
       detail: code and Nano-Large weights
     - name: PML-1.0
-      detail: Roboflow Platform Model License on the Atto, Femto, Pico, XL and 2XL detection weights
+      detail: Roboflow Platform Model License on the XL and 2XL detection weights
   confidence: medium
-  note: Most of RF-DETR, including its code, the Nano-to-Large detection weights and every segmentation
-    size, ships under Apache-2.0. Five sizes at the small and large ends of the line (Atto, Femto, Pico,
-    XL and 2XL) are distributed only through Roboflow's paid rfdetr[plus] extension under its Platform Model
-    License, which requires a Roboflow plan or an enterprise agreement for commercial use, and that license
-    governs the line as a whole.
+  note: 'Most of the line is Apache-2.0, code and weights alike. The two largest detection models are the
+    exception: they ship in a separate rfdetr_plus package under Roboflow''s Platform Model License, which
+    allows use only under a Roboflow platform plan or other agreement and an account in good standing. The
+    map treats the most restrictive license on any distributed checkpoint as the line''s, so that platform
+    license governs here. PML-1.0 does not permit commercial use, so the license tier is commercial_forbidden.'
   raw: weights:open(Nano to Large and all segmentation sizes on the Hub);data:documented-not-released(Objects365
-    pseudo-labeled with SAM2, then COCO; labels not released);code:partial(fine-tuning code; the architecture
-    search runs on the Roboflow platform);license:Apache-2.0(code and Nano-Large weights)+PML-1.0(Roboflow
-    Platform Model License on the Atto, Femto, Pico, XL and 2XL detection weights)
-  last_verified: '2026-12-31'
+    pseudo-labeled with SAM2, then COCO; labels not released);code:partial(fine-tuning code; the architecture search
+    runs on the Roboflow platform);license:Apache-2.0(code and Nano-Large weights)+PML-1.0(Roboflow Platform Model
+    License on the XL and 2XL detection weights)
+  last_verified: '2026-09-26'
   sources:
   - url: https://raw.githubusercontent.com/roboflow/rf-detr/HEAD/LICENSE
     shows: LICENSE is the Apache License, Version 2.0, "Copyright 2025 Roboflow, Inc."
-    accessed: '2026-12-31'
+    accessed: '2026-09-26'
     http_status: 200
     content_sha256: 8cabf52c61130fc97a7e5da5e3685ccf44841c0c53d6f881189369b136603cca
     establishes:
@@ -40,9 +40,9 @@ openness:
     shows: 'README License section: "The open-source rfdetr package and Apache-designated model weights are licensed
       under Apache License 2.0." / "Plus components, including the rfdetr_plus extension and RF-DETR-XL / RF-DETR-2XL
       detection models, are licensed under PML 1.0."'
-    accessed: '2026-12-31'
+    accessed: '2026-09-26'
     http_status: 200
-    content_sha256: 91f4863b144e1a892b7fc1d012bbc5cd7e6433ef183e1079770b7d23ef61d845
+    content_sha256: 2626e785682875b615fbf95f36a29f74495cc543a18ae62c266312e3de50d0e8
     establishes:
     - license
     - weights
@@ -50,48 +50,48 @@ openness:
     shows: 'Platform Model License 1.0: "You may only use, reproduce, modify, or distribute the Software if you
       ... have accepted and are complying with the terms (including pricing, usage limits, and other usage metrics)
       of a separate platform plan".'
-    accessed: '2026-12-31'
+    accessed: '2026-09-26'
     http_status: 200
-    content_sha256: 10a8728d1cfed22d2f9581a14e453b96ec51fb6156f9717c69e5c799fa880197
+    content_sha256: c27e0870f73808905dfc6f2e3839a7bb8e6249bf136d330545dd35a5e991afe3
     establishes:
     - license
   - url: https://roboflow.com/licensing
-    shows: 'Roboflow licensing table: "RF-DETR (Atto, Femto, Pico, XL and 2XL) | Object Detection | PML
-      1.0"; "RF-DETR (Nano to Large) | Object Detection | Apache-2.0".'
-    accessed: '2026-12-31'
+    shows: 'Roboflow licensing table: "RF-DETR (XL and 2XL) | Object Detection | PML 1.0"; "RF-DETR (Nano to Large)
+      | Object Detection | Apache-2.0".'
+    accessed: '2026-09-26'
     http_status: 200
-    content_sha256: 42ae279220765e34a03c9012b5652729c1bde0538342d97e872a0a97fff886f9
+    content_sha256: 19ebad65bcbc6ca574b4237fb07b1fff0a2f2048a5126103cf7a977629c344c4
     establishes:
     - license
   - url: https://huggingface.co/api/models?author=Roboflow&sort=downloads&limit=50&expand[]=downloads&expand[]=cardData&expand[]=gated
     shows: 'Roboflow''s Hub listing: every RF-DETR checkpoint (base, nano, small, medium, large and the seg sizes)
       tagged apache-2.0 and not gated.'
-    accessed: '2026-12-31'
+    accessed: '2026-09-26'
     http_status: 200
-    content_sha256: e4abd3af31e6ff5732bfd9fa24974cc4d09a2ec2e76d0fdbf49f0b4eb429ad5f
+    content_sha256: f2dd817a08ab4f533b1e90a5ad95c4430e264632aa97ae05f89b2954bbff86ef
     establishes:
     - weights
     - license
   - url: https://arxiv.org/html/2511.09554v2
     shows: 'Paper: "First, we pseudo-label Objects-365 ... with SAM2 ... to allow us to pre-train the segmentation
       and detection heads on the same data." No release of the pseudo-labeled set is stated.'
-    accessed: '2026-12-31'
+    accessed: '2026-09-26'
     http_status: 200
-    content_sha256: 1d3311f961fa85fd002e50ace6f9ca0f997f8b8bab05d5d52cfbed50c5e3f9fd
+    content_sha256: 711c36f71b15d725fff017ee9ad251814b6af3e9569d600d5530eabb048f39fa
     establishes:
     - data
   - url: https://ungh.cc/repos/roboflow/rf-detr/files/develop
     shows: Repository tree at develop includes src/rfdetr/training/ (trainer.py, cli.py) and a train-coco2017 cookbook.
-    accessed: '2026-12-31'
+    accessed: '2026-09-26'
     http_status: 200
-    content_sha256: fbd509e85e0a0ab14bd43846258844142b31d329dc0798725d25244f77dc5d33
+    content_sha256: 9c5eaa9bc53e69083caa949980d40e20591611b50a0a8d0f9a85b91af8ec7a35
     establishes:
     - code
   - url: https://raw.githubusercontent.com/roboflow/rf-detr/HEAD/docs/learn/train/index.md
     shows: 'Training docs: "Fine-tune from COCO-pretrained checkpoints (Nano to 2XLarge) for fastest convergence".'
-    accessed: '2026-12-31'
+    accessed: '2026-09-26'
     http_status: 200
-    content_sha256: c85eedb4444b185ac40a9fc88da170ded1e3a6fe705d84fbb9fc724768887f58
+    content_sha256: d1cbf007d45f768cf4580ef39765627281f3346b9b647480246f6768adb6ea11
     establishes:
     - code
 adoption:
