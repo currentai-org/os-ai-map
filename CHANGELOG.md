@@ -35,6 +35,7 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- OpenDataLoader PDF's openness from 4 to 5, now that its paid accessibility features belong to a separate project.
 - Openness of three products, after a fresh reading of their licenses and releases: Dify from 2 to 4, now that its
   license is plain Apache-2.0, OpenLIT from 5 to 4, now that some features need its paid edition, and LiveBench
   from 5 to 1, now that version 2.0 keeps its scored tasks private. VerifyWise keeps its 2 under a new license.

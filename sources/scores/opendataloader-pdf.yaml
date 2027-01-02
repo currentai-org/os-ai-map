@@ -1,7 +1,7 @@
 product: opendataloader-pdf
 openness:
-  score: 4
-  class: open_core
+  score: 5
+  class: open_source
   components:
     license:
     - name: Apache-2.0
@@ -10,21 +10,21 @@ openness:
       value: public
       detail: opendataloader-project/opendataloader-pdf
     core-gated:
-      value: gated
-      detail: the README's capability matrix marks PDF/UA-1 and PDF/UA-2 export and an accessibility studio as Enterprise,
-        outside the Apache-2.0 source
+      value: ungated
+      detail: every extraction feature is in the Apache-2.0 source; PDF/UA export is sold through Accessure, a separate
+        project built on this parser
   confidence: high
-  note: The parser is released under the Apache License 2.0 with its source public, and every extraction feature is in
-    the open code. PDF/UA export and the visual accessibility editor are sold as an enterprise add-on, so part of the
-    product sits outside the published source.
+  note: The parser is released under the Apache License 2.0, and every extraction feature is in the public code. Accessibility
+    tagging moved to a separate project from the same maker, Accessure, whose paid edition adds PDF/UA export. Nothing
+    in the parser itself is held back.
   raw: license:Apache-2.0(OSI. the LICENSE body is the Apache License 2.0, and NOTICE names Hancom, Inc. as copyright
-    holder);source:public(opendataloader-project/opendataloader-pdf);core-gated:gated(the README's capability matrix
-    marks PDF/UA-1 and PDF/UA-2 export and an accessibility studio as Enterprise, outside the Apache-2.0 source)
-  last_verified: '2026-11-12'
+    holder);source:public(opendataloader-project/opendataloader-pdf);core-gated:ungated(every extraction feature is in
+    the Apache-2.0 source; PDF/UA export is sold through Accessure, a separate project built on this parser)
+  last_verified: '2027-01-02'
   sources:
   - url: https://raw.githubusercontent.com/opendataloader-project/opendataloader-pdf/main/LICENSE
     shows: 'LICENSE body: "Apache License / Version 2.0, January 2004", the stock text.'
-    accessed: '2026-11-12'
+    accessed: '2027-01-02'
     http_status: 200
     content_sha256: c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c
     establishes:
@@ -32,18 +32,36 @@ openness:
   - url: https://raw.githubusercontent.com/opendataloader-project/opendataloader-pdf/main/NOTICE
     shows: 'NOTICE: "OpenDataLoader PDF / Copyright 2025-2026 Hancom, Inc. / Licensed under the Apache License, Version
       2.0".'
-    accessed: '2026-11-12'
+    accessed: '2027-01-02'
     http_status: 200
     content_sha256: 5d9c19bfdbbf656c87869f597b8629517d27c4affdf3e71b14e19a14c2e2ef8b
     establishes:
     - license
   - url: https://raw.githubusercontent.com/opendataloader-project/opendataloader-pdf/main/README.md
-    shows: 'README summary "pricing: open-source core (data extraction, layout analysis, auto-tagging to Tagged PDF),
-      enterprise add-on (PDF/UA export, accessibility studio)"; capability matrix rows "PDF/UA-1, PDF/UA-2 export | Available
-      | Enterprise" and "Accessibility studio (visual editor) | Available | Enterprise".'
-    accessed: '2026-11-12'
+    shows: 'README: "The core library is **open-source under Apache 2.0** — free for commercial use. This includes all
+      extraction features"; "The tagged PDF output (`--format tagged-pdf`) moved to [OpenDataLoader PDF Accessure]".
+      Its feature table marks none of the parser''s features as Enterprise.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 663471b45863e35ea03cc9476411aa2ec9dd4439bf45bc30e1f9dd5219d4dd1c
+    content_sha256: 412cb022b81eb575e887dcad125928671303ab13c69bfffae0fdef8eb9cd1acc
+    establishes:
+    - license
+    - core-gated
+  - url: https://raw.githubusercontent.com/opendataloader-project/opendataloader-pdf-accessure/main/README.md
+    shows: 'Accessure README: "OpenDataLoader PDF turns PDFs into structured data for AI and RAG. Accessure is for PDF
+      accessibility: it tags PDFs and, in Enterprise, validates them and exports PDF/UA. Accessure is built on OpenDataLoader
+      PDF."'
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: df708b09b5635b52e211194588c4e9b7c1cc82612d090a1dfb0b609d71f0da98
+    establishes:
+    - core-gated
+  - url: https://ungh.cc/repos/opendataloader-project/opendataloader-pdf/files/main
+    shows: 'Full file listing of opendataloader-project/opendataloader-pdf main, 447 paths: the Java core and its Python
+      and Node.js packages. Searched the paths for an ee or enterprise directory: none.'
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: 7b72e4dd1242a53c5780eb57ea702d368df09336205220f63b580d54d6be0edc
     establishes:
     - source
     - core-gated
