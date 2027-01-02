@@ -5,66 +5,68 @@ openness:
   components:
     weights:
       value: closed
-      detail: Qwen-Image 3.0 and 3.0-Pro are listed only as Model Studio API models; no Hugging Face repository
-        exists for them
+      detail: Qwen-Image 3.5 is listed only as a Model Studio API model; no Hugging Face repository exists
+        for it
     data:
       value: closed
-      detail: nothing is published for Qwen-Image 3.0
+      detail: nothing is published for Qwen-Image 3.5
     code:
       value: closed
-      detail: no code is published for Qwen-Image 3.0
+      detail: no code is published for Qwen-Image 3.5
     license:
     - name: Proprietary
-      detail: Qwen-Image 3.0 is available only under Model Studio API terms
+      detail: Qwen-Image 3.5 is available only under Model Studio API terms
     context:
       prior-release:
         value: distributed
-        detail: 'Qwen-Image-2.1 (and earlier): downloadable; 2.1 under the Qwen Research License Agreement, non-commercial
-          only, and Qwen-Image to Qwen-Image-2512 under Apache-2.0'
-  governing_release: Qwen-Image 3.0
+        detail: 'Qwen-Image-2.1 (and earlier): downloadable; 2.1 under the Qwen Research License Agreement,
+          non-commercial only, and Qwen-Image to Qwen-Image-2512 under Apache-2.0'
+  governing_release: Qwen-Image 3.5
   confidence: medium
-  note: 'Qwen-Image 3.0, the current release, can only be used through Alibaba Cloud''s API, with no weights
-    published. The newest downloadable release, Qwen-Image-2.1, is licensed for non-commercial use only,
-    and the older Apache 2.0 releases are two generations behind. The open line trails the vendor''s closed
-    release. A separate availability attribute that would record that gap is tracked in #727.'
-  raw: 'weights:closed(Qwen-Image 3.0 and 3.0-Pro are listed only as Model Studio API models; no Hugging Face repository
-    exists for them);data:closed(nothing is published for Qwen-Image 3.0);code:closed(no code is published for Qwen-Image
-    3.0);license:Proprietary(Qwen-Image 3.0 is available only under Model Studio API terms);prior-release:distributed(Qwen-Image-2.1
+  note: 'Qwen-Image 3.5, the current release, can only be used through Alibaba Cloud''s API, with no weights
+    published. The newest downloadable release, Qwen-Image-2.1, is licensed for non-commercial use only, and
+    the Apache 2.0 releases are older still. The open line trails the vendor''s closed release. A separate
+    availability attribute that would record that gap is tracked in #727.'
+  raw: 'weights:closed(Qwen-Image 3.5 is listed only as a Model Studio API model; no Hugging Face repository
+    exists for it);data:closed(nothing is published for Qwen-Image 3.5);code:closed(no code is published for
+    Qwen-Image 3.5);license:Proprietary(Qwen-Image 3.5 is available only under Model Studio API terms);prior-release:distributed(Qwen-Image-2.1
     (and earlier): downloadable; 2.1 under the Qwen Research License Agreement, non-commercial only, and Qwen-Image
     to Qwen-Image-2512 under Apache-2.0)'
-  last_verified: '2026-09-26'
+  last_verified: '2027-01-02'
   sources:
-  - url: https://www.alibabacloud.com/help/en/model-studio/qwen-image-api
-    shows: Model Studio lists "qwen-image-3.0-pro", "qwen-image-3.0" and "qwen-image-2.0-pro" as API models.
-    accessed: '2026-09-26'
+  - url: https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5
+    shows: 'Model Studio page for "qwen-image-3.5": "Qwen-Image-3.5 is a unified model for image generation
+      and editing", offered as an API model. Searched for weights, Hugging Face and download: none.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 4c1593df678ad8185bc41192bbaeff8dd2d05a96d015aeee762e1644645858fe
+    content_sha256: 1ad43ed40dcc140596c8e07ff95cb24fe6e1c7a494307d5210ca29e414dc6773
     establishes:
     - weights
     - license
     - data
     - code
-  - url: https://huggingface.co/api/models?author=Qwen&search=Qwen-Image&sort=downloads&direction=-1&limit=100
-    shows: 'Hugging Face listing of Qwen-Image repositories: Qwen-Image, -Edit, -Edit-2509, -Edit-2511, -Layered,
-      -2512 and -2.1; no Qwen-Image-2.0 or 3.0 repository.'
-    accessed: '2026-09-26'
+  - url: https://www.alibabacloud.com/help/en/model-studio/models
+    shows: 'Model Studio model list, updated December 31, 2026: "qwen-image-3.5 Image generation, iterative
+      editing, and transparent backgrounds".'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 182de359ef8e562675089654b074572e57bd4e0af2352998bb02800240c0e79e
+    content_sha256: 0e403c646c573d7381176c752aa98e725436ae1dd28277e5ec6be7cd71a1e071
+    establishes:
+    - weights
+  - url: https://huggingface.co/api/models?author=Qwen&search=Qwen-Image&sort=downloads&direction=-1&limit=100
+    shows: 'Hugging Face listing of Qwen-Image repositories: the newest are Qwen-Image-2.1 and Qwen-Image-2.1-Turbo;
+      no 3.0 or 3.5 repository.'
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: 25fa69bfca6125b9c173ca72ba68036a7a6967d81c7f79cf1678757a50987a82
     establishes:
     - weights
   - url: https://huggingface.co/Qwen/Qwen-Image-2.1/raw/main/LICENSE
-    shows: 'Qwen-Image-2.1 license body: "Qwen RESEARCH LICENSE AGREEMENT"; the grant is "FOR NON-COMMERCIAL PURPOSES
-      ONLY".'
-    accessed: '2026-09-26'
+    shows: 'Qwen-Image-2.1 license body: "Qwen RESEARCH LICENSE AGREEMENT"; the grant is "FOR NON-COMMERCIAL
+      PURPOSES ONLY".'
+    accessed: '2027-01-02'
     http_status: 200
     content_sha256: 8dc973f024ff95966bea25866efa443fd16776dcb1001e681e3d467ea572b28d
-    establishes:
-    - license
-  - url: https://cdn.jsdelivr.net/gh/QwenLM/Qwen-Image@main/LICENSE
-    shows: 'Qwen-Image repository LICENSE body: "Apache License Version 2.0, January 2004".'
-    accessed: '2026-09-26'
-    http_status: 200
-    content_sha256: b907c8234b565e5ecefff8232dbb6f1d603fbf9a47a3176db734dcae27175d08
     establishes:
     - license
 adoption:

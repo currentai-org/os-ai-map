@@ -35,6 +35,9 @@ Removed, Fixed, Security), one line, newest first, in plain past tense, with the
 
 ### Changed
 
+- Openness of three products, after a fresh reading of their licenses and releases: Dify from 2 to 4, now that its
+  license is plain Apache-2.0, OpenLIT from 5 to 4, now that some features need its paid edition, and LiveBench
+  from 5 to 1, now that version 2.0 keeps its scored tasks private. VerifyWise keeps its 2 under a new license.
 - NCHLT named-entity corpora moves from 1 to 2 on adoption, now that its six single-language datasets count too
   ([#1463](https://github.com/currentai-org/os-ai-map/pull/1463)).
 - Four products move up on adoption after a fresh count: MCP Bundles and RewardBench from 3 to 4, Chandra from 2 to 3,

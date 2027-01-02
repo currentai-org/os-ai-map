@@ -3,58 +3,86 @@ openness:
   score: 4
   class: open_weights
   components:
-    weights: {value: open, detail: 'manually gated but downloadable uma-s and uma-m checkpoint files'}
-    data: {value: open, detail: 'OMol25, OMat24, OC20, ODAC23, and OMC25 training datasets published alongside the model'}
-    code: {value: open, detail: 'configs/uma/training_release ships uma_sm_direct_pretrain.yaml and uma_md_direct_pretrain.yaml with their backbone, dataset, tasks and element_refs configs, driven by the fairchem CLI, alongside the MIT inference and calculator library'}
+    weights:
+      value: open
+      detail: manually gated but downloadable uma-s and uma-m checkpoint files
+    data:
+      value: open
+      detail: OMol25, OMat24, OC20, ODAC23, and OMC25 training datasets published alongside the model
+    code:
+      value: open
+      detail: packages/fairchem-core/configs/uma/training_release ships uma_sm_direct_pretrain.yaml and uma_md_direct_pretrain.yaml
+        with their backbone, dataset, tasks and element_refs configs, driven by the fairchem CLI, alongside
+        the MIT inference and calculator library
     license:
-    - {name: FAIR-Chemistry-License-v1, detail: 'royalty-free commercial use with an acceptable-use policy and gated registration'}
-  raw: weights:open(manually gated but downloadable uma-s and uma-m checkpoint files);data:open(OMol25, OMat24, OC20, ODAC23, and OMC25 training datasets published alongside the model);code:open(configs/uma/training_release ships uma_sm_direct_pretrain.yaml and uma_md_direct_pretrain.yaml with their backbone, dataset, tasks and element_refs configs, driven by the fairchem CLI, alongside the MIT inference and calculator library);license:FAIR-Chemistry-License-v1(royalty-free commercial use with an acceptable-use policy and gated registration)
+    - name: FAIR-Chemistry-License-v1
+      detail: royalty-free commercial use with an acceptable-use policy and gated registration
+  raw: weights:open(manually gated but downloadable uma-s and uma-m checkpoint files);data:open(OMol25, OMat24,
+    OC20, ODAC23, and OMC25 training datasets published alongside the model);code:open(packages/fairchem-core/configs/uma/training_release
+    ships uma_sm_direct_pretrain.yaml and uma_md_direct_pretrain.yaml with their backbone, dataset, tasks and
+    element_refs configs, driven by the fairchem CLI, alongside the MIT inference and calculator library);license:FAIR-Chemistry-License-v1(royalty-free
+    commercial use with an acceptable-use policy and gated registration)
   confidence: high
-  note: Gating and an acceptable-use policy are identity and conduct conditions rather than a commercial ceiling, so the licence does not push UMA below the open-weights centre of gravity. The pretraining configs in configs/uma/training_release and the five published training datasets are what carry it above the open-weights centre of gravity.
-  last_verified: '2026-11-11'
+  note: Gating and an acceptable-use policy are identity and conduct conditions rather than a commercial ceiling,
+    so the licence does not push UMA below the open-weights centre of gravity. The pretraining configs in packages/fairchem-core/configs/uma/training_release
+    and the five published training datasets are what carry it above the open-weights centre of gravity.
+  last_verified: '2027-01-02'
   sources:
-  - url: https://api.github.com/repos/facebookresearch/fairchem/contents/configs/uma/training_release
-    shows: Lists uma_sm_direct_pretrain.yaml and uma_md_direct_pretrain.yaml beside uma_sm_conserve_finetune.yaml and uma_md_conserve_finetune.yaml, with backbone, dataset, tasks, element_refs and cluster config directories - the published pretraining recipe, not just inference code.
-    accessed: '2026-09-10'
+  - url: https://ungh.cc/repos/facebookresearch/fairchem/files/main
+    shows: 'File listing of facebookresearch/fairchem main: packages/fairchem-core/configs/uma/training_release
+      holds uma_sm_direct_pretrain.yaml and uma_md_direct_pretrain.yaml beside the two conserve_finetune configs,
+      with backbone, dataset, tasks, element_refs and cluster directories.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 789ca6b63aaa2462088121d372fbc5de2d479fa57d49b00896d38f6a7b2e1e43
-    establishes: [code]
+    content_sha256: b2e8e8e55cbb60f380884809f3008484d2707c803ce573ca0ffe88b0fd46abb2
+    establishes:
+    - code
   - url: https://huggingface.co/api/models/facebook/UMA
-    shows: '"gated": "manual", "private": false; siblings include checkpoints/uma-m-1p1.pt, uma-s-1p2.pt, uma-s-1p2p1.pt, plus newer uma-s-1, uma-s-1p1 and two 1p2p1 fine-tune checkpoints.'
-    accessed: '2026-11-11'
+    shows: '"gated": "manual", "private": false; siblings include checkpoints/uma-m-1p1.pt, uma-s-1p2.pt, uma-s-1p2p1.pt,
+      plus newer uma-s-1, uma-s-1p1 and two 1p2p1 fine-tune checkpoints.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 17af0b62485cc7f70c6771aa683e840efbf24b5432f507e33877d7e4717d7773
-    establishes: [weights, license]
+    content_sha256: f3eb9145c019d03cd3470c53ade957b4fd8dd3c42d2f1ba7af696831c1ef392a
+    establishes:
+    - weights
+    - license
   - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/docs/core/uma.md
-    shows: '"UMA is trained on 5 different DFT datasets": omol/OMol25, omat/OMat24, oc20/OC20, odac/ODAC23, omc/OMC25, each cited; oc25/OC25 and oc22/OC22 named as additional UMA-1.2 tasks.'
-    accessed: '2026-11-11'
+    shows: '"UMA is trained on 5 different DFT datasets": omol/OMol25, omat/OMat24, oc20/OC20, odac/ODAC23,
+      omc/OMC25, each cited; oc25/OC25 and oc22/OC22 named as additional UMA-1.2 tasks.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: de7834ede4c2ce52175a9cff80d06a94d50c83eb0dec5d2101a2da957c316736
-    establishes: [data]
+    content_sha256: fcfb0dad9b780e4b56ee5078f62aa23ecb8d201ae23c12b0cbd12c335b7b737a
+    establishes:
+    - data
   - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/LICENSE.md
-    shows: MIT License body for the fairchem library, read directly because the license endpoint reports NOASSERTION; the README adds that model and checkpoint licenses vary by application area.
-    accessed: '2026-11-11'
+    shows: MIT License body for the fairchem library, read directly because the license endpoint reports NOASSERTION;
+      the README adds that model and checkpoint licenses vary by application area.
+    accessed: '2027-01-02'
     http_status: 200
     content_sha256: 3e10827938aae9e591647722c830065a95b3af2721f0d7f02f373869b40fe81d
-    establishes: [license]
+    establishes:
+    - license
   - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/README.md
-    shows: Documents installation, pretrained-model instantiation, ASE calculators, molecular dynamics, D3 dispersion corrections and multi-GPU/LAMMPS inference; announces two new UMA-S-1.2.1 fine-tuned checkpoints, no pretraining or fine-tuning recipe of its own.
-    accessed: '2026-11-11'
+    shows: Documents installation, pretrained-model instantiation, ASE calculators, molecular dynamics, D3
+      dispersion corrections and multi-GPU/LAMMPS inference; announces two new UMA-S-1.2.1 fine-tuned checkpoints,
+      no pretraining or fine-tuning recipe of its own.
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: f5c86bcd1d7291e1eb66ecf3b7b84244031090f0371b0410f3db6209a4787243
-    establishes: [code]
-  - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/configs/uma/training_release/uma_sm_direct_pretrain.yaml
+    content_sha256: 2148a1e22289a49ad1f8dc36b042ff903aee85c9f4a61544f3e929eceafa8551
+    establishes:
+    - code
+  - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/packages/fairchem-core/configs/uma/training_release/uma_sm_direct_pretrain.yaml
     shows: 'defaults: cluster:h100, backbone:K4L2, dataset:uma, element_refs:uma_v1_hof_lin_refs, tasks:uma_direct;
       dataset_list: [oc20, omol, omat, odac, omc].'
-    accessed: '2026-11-11'
+    accessed: '2027-01-02'
     http_status: 200
     content_sha256: 770bc9edca8f7b018612929655b02655d7247e4e1488947b3ebebf997ecbb618
     establishes:
     - code
-  - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/configs/uma/training_release/uma_md_direct_pretrain.yaml
+  - url: https://raw.githubusercontent.com/facebookresearch/fairchem/main/packages/fairchem-core/configs/uma/training_release/uma_md_direct_pretrain.yaml
     shows: Same backbone/dataset/tasks/element_refs defaults block as the sm config, naming the md variant's
       run_name and training job config.
-    accessed: '2026-11-11'
+    accessed: '2027-01-02'
     http_status: 200
     content_sha256: e4bc997ae39e5e5d3f41ca6d0e8876bcc152800b2142eb5dd654a13b948fd332
     establishes:

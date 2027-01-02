@@ -1,68 +1,76 @@
 product: livebench
 openness:
-  score: 5
-  class: open
+  score: 1
+  class: closed
   components:
-    answers:
-      value: public
-      detail: ground_truth released
-    license:
-    - name: Apache-2.0/MIT
-      detail: repo LICENSE is Apache-2.0, carried over from FastChat; DATASHEET.md states the benchmark
-        suite is distributed under the Apache License 2.0
-    datasheet:
-      value: present
-      detail: docs/DATASHEET.md, a full datasheets-for-datasets questionnaire covering motivation, composition,
-        collection and distribution
     access:
-      value: ungated
-      detail: HF datasets download without a gate
+      value: held-out
+      detail: the scored LiveBench 2.0 task sets are private; one example task per category and a small demo
+        suite are published
+    license:
+    - name: Apache-2.0
+      detail: the harness, graders and example tasks; the scored tasks are not distributed
+    datasheet:
+      value: partial
+      detail: v1/docs/DATASHEET.md describes the frozen v1 suite, not the 2.0 tasks
     context:
-      questions:
+      prior-release:
         value: public
+        detail: 'LiveBench v1, frozen at the tag v1-final: questions and ground-truth answers on Hugging Face,
+          Apache-2.0'
+  governing_release: LiveBench 2.0
   confidence: high
-  note: All questions, answers, and code are released openly; rotation is for freshness, not access control.
-    The documentation is a full datasheets-for-datasets questionnaire in the repository rather than a
-    Hugging Face card, and it states the distribution license outright.
-  raw: questions:public;answers:public(ground_truth released);license:Apache-2.0/MIT(repo LICENSE is Apache-2.0,
-    carried over from FastChat; DATASHEET.md states the benchmark suite is distributed under the Apache
-    License 2.0);datasheet:present(docs/DATASHEET.md, a full datasheets-for-datasets questionnaire covering
-    motivation, composition, collection and distribution);access:ungated(HF datasets download without a
-    gate)
-  last_verified: '2026-10-13'
+  note: LiveBench 2.0, which now runs the leaderboard, keeps its scored tasks private so models can't train
+    on them. The code, graders and a few example tasks are open. The first version, with its questions and
+    answers, can still be downloaded but is frozen.
+  raw: 'access:held-out(the scored LiveBench 2.0 task sets are private; one example task per category and a
+    small demo suite are published);license:Apache-2.0(the harness, graders and example tasks; the scored tasks
+    are not distributed);datasheet:partial(v1/docs/DATASHEET.md describes the frozen v1 suite, not the 2.0
+    tasks);prior-release:public(LiveBench v1, frozen at the tag v1-final: questions and ground-truth answers
+    on Hugging Face, Apache-2.0)'
+  last_verified: '2027-01-02'
   sources:
-  - url: https://huggingface.co/datasets/livebench/reasoning
-    shows: public ground_truth column, release/removal dates
-    accessed: '2026-06-17'
-  - url: https://huggingface.co/datasets/livebench/reasoning/raw/main/README.md
-    shows: card describing the benchmark and linking the paper, leaderboard and datasheet; the declared
-      features include a `ground_truth` string column alongside `turns`, so the answers ship with the questions;
-      no gate and no license field in the card metadata
-    accessed: '2026-10-13'
+  - url: https://raw.githubusercontent.com/LiveBench/LiveBench/main/README.md
+    shows: 'README: "The scored task sets behind the leaderboard are private and are not released."; "This
+      repository holds what you need to run it yourself: the harness, the sandbox image, the graders, one example
+      task per category and a small demo suite."; "LiveBench v1, the one-shot question benchmark (ICLR 2025),
+      is frozen in `v1/` and at the tag `v1-final`."'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 88c6f322d82d166840b4f622ea07b06a77d50ffb1f6b7c2eec08f91dee786440
+    content_sha256: 6c25d7b686fa5a00ce5562f3f5e3355c36e264949e237a2b7b0035c266d235b7
     establishes:
     - access
-    - answers
-  - url: https://raw.githubusercontent.com/LiveBench/LiveBench/main/docs/DATASHEET.md
-    shows: 'the datasheets-for-datasets questionnaire, covering motivation, composition, collection, preprocessing,
-      uses, distribution and maintenance; under "When will the dataset be released/first distributed? What
-      license (if any) is it distributed under?": "The benchmark suite is public as of June 12, 2024, distributed
-      under the Apache License 2.0."'
-    accessed: '2026-10-13'
+    - license
+  - url: https://livebench.ai/
+    shows: Leaderboard site, titled "LiveBench 2.0 - A challenging, contamination-free long-horizon AI benchmark".
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: d370a476ffd1606b247d6d8ea13ced69b1a7785f4621b5e2a50f12fd4c2a297e
+    establishes:
+    - access
+  - url: https://raw.githubusercontent.com/LiveBench/LiveBench/main/LICENSE
+    shows: 'LICENSE body: Apache License, Version 2.0.'
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: 8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90
+    establishes:
+    - license
+  - url: https://raw.githubusercontent.com/LiveBench/LiveBench/main/v1/docs/DATASHEET.md
+    shows: 'Datasheets-for-datasets questionnaire for v1: "The benchmark suite is public as of June 12, 2024,
+      distributed under the Apache License 2.0."'
+    accessed: '2027-01-02'
     http_status: 200
     content_sha256: 8f5036b7330c01de1a9cd5a9f02a0e6f5d359bd08b210d7dde0635731fbce1f4
     establishes:
     - datasheet
-    - license
-  - url: https://raw.githubusercontent.com/LiveBench/LiveBench/main/LICENSE
-    shows: Apache License 2.0, prefaced "The original LICENSE from https://github.com/lm-sys/FastChat is
-      copied below"
-    accessed: '2026-10-13'
+  - url: https://huggingface.co/api/datasets?author=livebench&limit=100
+    shows: 'Hub listing: the v1 question, answer and judgment datasets, none modified since 2025-04-07, and
+      no dataset for 2.0.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 8fb1d09632b9c03b426c87654d62c5d8fb953643e51e6866f3446401903005c3
+    content_sha256: dc2527ab04fd5ea3b62b700e2f1ff708ea79ecbeb31589ee77cb3946a597e1a9
     establishes:
-    - license
+    - access
 adoption:
   level: 3
   signal_type: usage_volume

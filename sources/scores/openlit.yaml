@@ -1,7 +1,7 @@
 product: openlit
 openness:
-  score: 5
-  class: open_source
+  score: 4
+  class: open_core
   components:
     license:
     - name: Apache-2.0
@@ -9,62 +9,68 @@ openness:
     source:
       value: public
     core-gated:
-      value: ungated
+      value: gated
+      detail: custom roles, audit logs, alerts and instance administration need the OpenLIT Enterprise build
+        and a license key
     free_text:
     - OTel-native SDKs(Python/TS/Go)
-    - no enterprise-gated core observed
   confidence: high
-  note: Fully Apache-2.0, OpenTelemetry-native, no feature-gated core; vendor-neutral by design (exports
-    to any OTel backend).
-  raw: license:Apache-2.0(OSI);source:public;OTel-native SDKs(Python/TS/Go);no enterprise-gated core observed;core-gated:ungated
-  last_verified: '2026-09-29'
+  note: The platform and its SDKs are Apache-2.0 and free to self-host without usage limits. Custom roles,
+    audit logs and alerts come only with OpenLIT Enterprise, a separate build that needs a license key, so
+    part of the product sits outside the open code.
+  raw: license:Apache-2.0(OSI);source:public;core-gated:gated(custom roles, audit logs, alerts and instance
+    administration need the OpenLIT Enterprise build and a license key);OTel-native SDKs(Python/TS/Go)
+  last_verified: '2027-01-02'
   sources:
-  - url: https://github.com/openlit/openlit
-    shows: Repository page. License resolves to Apache-2.0 (spdxId "Apache-2.0"); the README strapline reads
-      "OpenTelemetry-native LLM Observability, GPU Monitoring, Guardrails, Evaluations, Prompt Management,
-      Vault, Playground" and the root listing includes docker-compose.yml with no ee/ or enterprise directory
-      beside it. 2,686 stars.
-    accessed: '2026-08-13'
+  - url: https://raw.githubusercontent.com/openlit/openlit/main/LICENSE
+    shows: 'LICENSE body: "Apache License / Version 2.0, January 2004".'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 97eb864c78858527d9aa2996af235c33c964c5fb443591012c16eb2ef8d6b31a
+    content_sha256: ff5c9af5dcef9934ca533c0581fe26af59f024f7bc3995fccaa1dac3f5bb7e65
     establishes:
     - license
-    - source
-    - core_gated
+  - url: https://raw.githubusercontent.com/openlit/openlit/main/README.md
+    shows: 'README: "Organisation-wide governance features such as custom roles, audit logs, and alerts are
+      part of [OpenLIT Enterprise]".'
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: 6847f839d1152ee852645d6ae768c1a0eee020cb3b7c52235c3d85acceda30ab
+    establishes:
+    - core-gated
+  - url: https://docs.openlit.io/latest/openlit/enterprise
+    shows: '"OpenLIT is open source under the Apache-2.0 license"; "OpenLIT Enterprise adds organisation-wide
+      governance, compliance, and alerting features on top of the same platform." The page explains "how to
+      get access to the enterprise build, and how licensing works".'
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: 54e9b1371a4c3b2f4b1c9f6f1f4544c8af5088a8df5ad11d78a274c6ab4f3691
+    establishes:
+    - license
+    - core-gated
   - url: https://openlit.io/pricing
-    shows: 'Pricing page: "OpenLIT OSS is free to self-host under Apache 2.0 with no license key and no
-      per-trace fee." and "Apache 2.0 licensed OpenLIT platform".'
-    accessed: '2026-09-29'
+    shows: 'Pricing page: the self-hosted edition is "Free on your servers, with no usage limits"; "Enterprise
+      brings those features to your own servers with a license key", said of ROI, the AI Assistant, Topics,
+      Improvements and Alerts.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 2f8301a211dea711d6aa8ccf1a6234140022ce946e368ae62c44cb123bc688b5
+    content_sha256: f6eb881ae6ea05964593afbbd11aa77ed2137fae71734ade00e673115ef5af56
     establishes:
-    - license
     - core-gated
   - url: https://pypi.org/pypi/openlit/json
-    shows: 'PyPI metadata for openlit: "License :: OSI Approved :: Apache Software License" and license
-      "Apache-2.0".'
-    accessed: '2026-09-29'
+    shows: PyPI metadata for openlit, license "Apache-2.0".
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 95ba7a8cefc7cd0709fedb2dbee9640651260da30554b39eebbd3ad9e7f54876
+    content_sha256: 1c31cf758640474fd98558788e5d7459998de0e2de532c998d080e759050b750
     establishes:
     - license
-  - url: https://docs.openlit.io/latest/openlit/installation
-    shows: 'Self-host docs: "OpenLIT is open source and is lightweight to self-host." with Docker Compose
-      and Helm deployment steps and no license key or enterprise build mentioned.'
-    accessed: '2026-09-29'
+  - url: https://api.github.com/repos/openlit/openlit/git/trees/main?recursive=1
+    shows: 'Recursive tree of openlit/openlit main, 3,882 paths, not truncated: the client application and
+      the Python and TypeScript SDKs.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: d992300968b7a05631779493e730958c79b1b4ca7a50820e307e07f4fdc21af0
+    content_sha256: dcce1ca4446210c81f469140583ee11dd6339bce8ddac73f8e259dfa21a526c9
     establishes:
     - source
-  - url: https://openlit.io/
-    shows: 'Home page: "Core platform Apache 2.0 licensed" and "Inspect the code, self-host for free with
-      no license key"; also labels an eBPF controller as Enterprise.'
-    accessed: '2026-09-29'
-    http_status: 200
-    content_sha256: 162ca29fc849c8bd5397af53c4930cee9639232b477f039159b1a13677692431
-    establishes:
-    - license
-    - core-gated
 adoption:
   level: 3
   reach: 100K-1M
