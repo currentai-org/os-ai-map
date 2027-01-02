@@ -1,50 +1,68 @@
 product: dify
 openness:
-  score: 2
-  class: source_available
+  score: 4
+  class: open_core
   components:
     license:
-    - name: Dify-Open-Source-License
-      detail: Apache-2.0-based,non-OSI,added-conditions:multi-tenant/branding-restrictions
+    - name: Apache-2.0
+      detail: OSI; the stock license text, without the multi-tenant and branding conditions it carried before
     source:
       value: public
-    free_text:
-    - cloud+enterprise-tiers
+    core-gated:
+      value: gated
+      detail: SSO, role-based access, SCIM and audit logs are sold as Dify Enterprise, outside the Community
+        Edition
   confidence: high
-  note: Dify publishes its full runtime under the Dify Open Source License, an Apache-2.0 derivative that
-    adds a multi-tenant hosting restriction and branding requirements; GitHub does not recognize it as OSI-approved.
-    Because those conditions restrict how the source can be run, not just read, Dify is source-available
-    rather than open source.
-  raw: license:Dify-Open-Source-License(Apache-2.0-based,non-OSI,added-conditions:multi-tenant/branding-restrictions);source:public;cloud+enterprise-tiers
-  last_verified: '2026-09-29'
+  note: Dify dropped the extra hosting and branding conditions from its license, so the code is now plain Apache-2.0.
+    Single sign-on, role-based access and audit logs belong to the paid Dify Enterprise edition, which is why
+    it is open core rather than fully open source.
+  raw: license:Apache-2.0(OSI; the stock license text, without the multi-tenant and branding conditions it
+    carried before);source:public;core-gated:gated(SSO, role-based access, SCIM and audit logs are sold as
+    Dify Enterprise, outside the Community Edition)
+  last_verified: '2027-01-02'
   sources:
-  - url: https://github.com/langgenius/dify
-    shows: full runtime published; GitHub reports no SPDX license badge for the Dify Open Source License;
-      152.3k stars, 24.0k forks
-    accessed: '2026-08-13'
-    http_status: 200
-    content_sha256: 4170a66bee478595e56a8e245c99ddec2e7258a608ad81969a9938504dd03313
-    establishes:
-    - source
   - url: https://raw.githubusercontent.com/langgenius/dify/main/LICENSE
-    shows: The LICENSE is a modified Apache License 2.0 that states "Dify is licensed under a modified version
-      of the Apache License 2.0, with the following additional conditions" and "you may not use the Dify
-      source code to operate a multi-tenant environment".
-    accessed: '2026-09-29'
+    shows: 'LICENSE body: "Apache License / Version 2.0, January 2004", with no additional conditions. Searched
+      for "multi-tenant" and "additional conditions": absent.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 232cf91474932d5110ed304e53b6b742a58463857c571fae803fdf2ac36d7bb3
+    content_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
     establishes:
     - license
   - url: https://raw.githubusercontent.com/langgenius/dify/main/README.md
-    shows: 'The README describes the platform and its license: "This repository is licensed under the [Dify
-      Open Source License](LICENSE), based on Apache 2.0 with additional conditions." plus a paid "Dify
-      Enterprise" offering.'
-    accessed: '2026-09-29'
+    shows: 'README: "Dify is licensed under the [Apache License, Version 2.0](LICENSE)."; "Run Dify Community
+      Edition on your own infrastructure with Docker Compose. For SSO, role-based access, and dedicated support,
+      see [Dify Enterprise]".'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: afce272cb7afce7505843406d36c661d9b4449045379d14aade0a885bf17fc51
+    content_sha256: 870c2cf014dfee6a48668bbe9ec640eefab7dfbe43d91065a3e02643b64e051a
+    establishes:
+    - license
+    - core-gated
+  - url: https://dify.ai/pricing
+    shows: Pricing page lists for the paid Enterprise plan "Exclusive Enterprise Features", "Multiple Workspaces
+      & Enterprise Management" and "SSO", beside a free Community edition.
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: 48835f7e2f2d6af21978fac04fbbb2a26cc2d42d494fd117cbdf144293786a2d
+    establishes:
+    - core-gated
+  - url: https://dify.ai/enterprise
+    shows: 'Enterprise page: "SSO via SAML/OIDC. Fine-grained RBAC down to workflow-level. SCIM provisioning."
+      and "Tamper-evident audit logs streamed to your SIEM."'
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: ae775b245345f402a3cfd9260e63ca52e498668e374f52e287a03e8df81c439a
+    establishes:
+    - core-gated
+  - url: https://api.github.com/repos/langgenius/dify/git/trees/main?recursive=1
+    shows: 'Recursive tree of langgenius/dify main, 23,321 paths, not truncated: the api, web and docker directories
+      of the full runtime.'
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: 5449bfcf38655f47ccad8ba40569fb63c035efd883f86269d20c6483990b7ca8
     establishes:
     - source
-    - license
 adoption:
   level: 3
   reach: '>10K stars'

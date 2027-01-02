@@ -5,73 +5,98 @@ openness:
   components:
     weights:
       value: open
-      detail: ZONOS2 (model.pth) and GGUF conversions on the Hub, ungated
+      detail: ZONOS3-Small and ZONOS3-Mini on the Hub, ungated
     data:
-      value: described
-      detail: more than six million hours of web-scale multilingual speech; not named or released
+      value: partial
+      detail: the openly licensed part of the speech training data is released, about 320,000 hours with audio,
+        of roughly 5 million hours used; the rest is described
     code:
       value: partial
-      detail: inference server and offline API; no training code
+      detail: inference engine, servers and conversion tools; no training code
     license:
     - name: Apache-2.0
-      detail: ZONOS2 weights per the Hub card and Zyphra's announcement; the ZONOS2 code repository is MIT
+      detail: ZONOS3 weights per the Hub cards and the announcement
     context:
       superseded-release:
-        value: Zonos-v0.1
-        detail: 2025 transformer and hybrid models, Apache-2.0, still published
-  governing_release: ZONOS2 (2026-06)
+        value: ZONOS2
+        detail: June 2026, Apache-2.0, and Zonos v0.1 (2025), both still published
+  governing_release: ZONOS3-Small (2026-12)
   confidence: medium
-  note: ZONOS2, the current release, downloads freely under Apache-2.0, as did Zonos v0.1 before it. Zyphra describes
-    its six million hours of training audio without naming or releasing them and publishes only inference code.
-  raw: weights:open(ZONOS2 (model.pth) and GGUF conversions on the Hub, ungated);data:described(more than six million
-    hours of web-scale multilingual speech; not named or released);code:partial(inference server and offline API; no
-    training code);license:Apache-2.0(ZONOS2 weights per the Hub card and Zyphra's announcement; the ZONOS2 code repository
-    is MIT);superseded-release:Zonos-v0.1(2025 transformer and hybrid models, Apache-2.0, still published)
-  last_verified: '2026-09-27'
+  note: ZONOS3, the current release, downloads freely under Apache-2.0. Zyphra now publishes the openly licensed
+    part of its speech training data, but most of the audio and the training code stay unpublished, so the
+    models can be used and adapted but not rebuilt.
+  raw: weights:open(ZONOS3-Small and ZONOS3-Mini on the Hub, ungated);data:partial(the openly licensed part
+    of the speech training data is released, about 320,000 hours with audio, of roughly 5 million hours used;
+    the rest is described);code:partial(inference engine, servers and conversion tools; no training code);license:Apache-2.0(ZONOS3
+    weights per the Hub cards and the announcement);superseded-release:ZONOS2(June 2026, Apache-2.0, and Zonos
+    v0.1 (2025), both still published)
+  last_verified: '2027-01-02'
   sources:
-  - url: https://www.zyphra.com/our-work/zonos2
-    shows: 'Announcement dated "Jun 12, 2026": "Zyphra has released ZONOS2, an Apache 2.0-licensed real-time text-to-speech
-      model"; "The ZONOS2 model weights are available on Hugging Face"; "we increased our training set from roughly 200,000
-      hours to over six million hours".'
-    accessed: '2026-09-27'
+  - url: https://huggingface.co/Zyphra/ZONOS3-Small/raw/main/README.md
+    shows: 'Model card: "Model weights are released under the **Apache 2.0** license."; "The openly licensed
+      ZONOS3 speech training data and ASR labels are indexed in [Zyphra/ZONOS3-dataset]"; "~5M hours of multilingual
+      speech".'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 8e08da3e7c10447b78154cd5dde944bb8f452243fbb6ba8fdd290e2c8e510ec6
+    content_sha256: 4abf00ae0332996c208abedff6c332163733c979ebf21a6c071c660ec5d9bfb5
     establishes:
     - weights
     - license
     - data
-  - url: https://huggingface.co/api/models/Zyphra/ZONOS2
-    shows: 'Hub record: tag "license:apache-2.0", "gated":false, and model.pth in the file list.'
-    accessed: '2026-09-27'
+  - url: https://huggingface.co/api/models/Zyphra/ZONOS3-Small
+    shows: 'Hub record: created 2026-12-17, tag "license:apache-2.0", "gated":false, with model.safetensors
+      among its files.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 81661d68c7fc663f46b69afadcb4284254de84d9308b4f34d33cbb7c66e2833f
+    content_sha256: e1f6e8b594e25d5db96b359c7011ea2bb0fdd061f4171bbb8ea67e6cfdef503c
     establishes:
     - weights
     - license
-  - url: https://raw.githubusercontent.com/Zyphra/ZONOS2/HEAD/LICENSE
-    shows: 'Code LICENSE: "MIT License" / "Copyright (c) 2026 Zyphra, Inc."'
-    accessed: '2026-09-27'
+  - url: https://huggingface.co/api/models/Zyphra/ZONOS3-Mini
+    shows: 'Hub record: created 2026-11-09, tag "license:apache-2.0", "gated":false, with weight files listed.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 98216c34413fa17aeaaba8aeec41d157609b6b8f6c07cf6250239128cf616bb5
+    content_sha256: b6a05a64f2ababdc1b127561a1e89a72f9b416cb5a108b4263baa67b443f8d81
     establishes:
+    - weights
     - license
-  - url: https://raw.githubusercontent.com/Zyphra/ZONOS2/HEAD/README.md
-    shows: 'README: "ZONOS2 is our latest text-to-speech model trained on more than 6 million hours of varied multilingual
-      speech"; the repository documents a server and offline inference only.'
-    accessed: '2026-09-27'
+  - url: https://www.zyphra.com/our-work/zonos3-small
+    shows: 'Announcement: "We are releasing ZONOS3-Small Apache 2.0"; "The ZONOS3-Small model weights are available
+      on Hugging Face and our runtimes are available on GitHub".'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 2a0d3c9316a2cc8c04220a1f9381ba71ebd7dadcd506d8d8570de1e8099c1c07
+    content_sha256: d6fff463ba298d6741101538b52c0f27678b1aba80233d4244edae9bdd258182
+    establishes:
+    - weights
+    - license
+    - code
+  - url: https://huggingface.co/datasets/Zyphra/ZONOS3-dataset/raw/main/README.md
+    shows: 'Dataset card: "The ZONOS3 training data whose publishers release it under an open licence, with
+      our ASR labels, split into one repository per licence family, plus one with only the labels of the datasets
+      whose audio we link to".'
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: 3d7a330d3085a45dc48dca43b37ad129b4af095671a9689f38097f51f29cd8ad
+    establishes:
+    - data
+  - url: https://raw.githubusercontent.com/Zyphra/ZONOS3-Small/main/README.md
+    shows: 'README: pretraining speech with transcripts is "~5M hours"; "The openly licensed portion of ZONOS3''s
+      speech training data and ASR labels is indexed in [Zyphra/ZONOS3-dataset]", "~320k hours" with audio.
+      It documents serving, conversion and export, and no training recipe.'
+    accessed: '2027-01-02'
+    http_status: 200
+    content_sha256: 3302f63b5e1e417fab6a27c1a240ea57af079b27a076c29c9b4cf17175129638
     establishes:
     - data
     - code
-  - url: https://huggingface.co/api/models?author=Zyphra&limit=100
-    shows: 'Hub listing: ZONOS2 created 2026-06-11 and Zonos-v0.1-transformer and -hybrid created 2025-02-06, all tagged
-      "license:apache-2.0".'
-    accessed: '2026-09-27'
+  - url: https://ungh.cc/repos/Zyphra/ZONOS3-Small/files/main
+    shows: 'Full file listing of Zyphra/ZONOS3-Small main, 475 paths. Searched the paths for train and finetune:
+      none.'
+    accessed: '2027-01-02'
     http_status: 200
-    content_sha256: 32ecfed076898e4b5b24ddabff987ca2ac4d73335bf28838d279813dbe3080b0
+    content_sha256: efd4b0d7abdb1d51a00c634285f9d52be82beed864166c8f485d050f458811e1
     establishes:
-    - license
+    - code
 adoption:
   level: 3
   reach: 100K-1M
